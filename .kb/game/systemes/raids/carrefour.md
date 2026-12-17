@@ -1,0 +1,26 @@
+---
+id: game.systemes.raids.carrefour
+titre: "Raids — sommaire"
+type: carrefour
+resume: "Point d'entrée sur les raids : à 8 par extension, en alliance à 24, sadique et fatal, butin hebdomadaire."
+tags: ["raids", "sommaire"]
+publics: ["tous"]
+patch: "7.58"
+maj: 2026-12-06
+fiabilite: R
+sources:
+  - sources/game/systemes-c.md#raids
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour"]
+---
+
+Les raids sont les contenus de groupe les plus longs. Notes du sujet :
+
+- [[game.systemes.raids.raids-normaux-fonctionnement]] : raids à 8, déblocage, inscription, récompenses.
+- [[game.systemes.raids.liste-raids-a-8-anciens]] : Bahamut, Alexander, Oméga (niveaux 50, 60, 70).
+- [[game.systemes.raids.liste-raids-a-8-recents]] : Éden, Pandæmonium, Arcadion (niveaux 80, 90, 100).
+- [[game.systemes.raids.raids-alliance]] : raids à 24 joueurs, comment ça marche.
+- [[game.systemes.raids.liste-raids-alliance]] : les six séries et le raid chaotique, avec quêtes de départ.
+- [[game.systemes.raids.sadique-et-fatal]] : les deux difficultés au-dessus, hors périmètre.
+- [[game.systemes.raids.butin-hebdomadaire]] : limites par semaine.
+
+Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.donjons.carrefour]].

@@ -1,0 +1,32 @@
+---
+id: game.artisanat.couturier.deblocage
+titre: "Couturier — comment le débloquer"
+type: pas-a-pas
+resume: "Parler à Maronne à Ul'dah - Faubourg de Thal (X:14.0 Y:13.2) : deux quêtes de niveau 1 ouvrent le Couturier, sans condition de quête dans les données du jeu."
+tags: ["couturier", "deblocage", "guilde", "artisanat"]
+publics: ["essai", "reprise", "enfants"]
+patch: "7.58"
+maj: 2026-12-06
+fiabilite: O
+perime_apres: 2027-02-19
+sources:
+  - sources/game/artisanat.md#deblocage
+  - sources/game/artisanat.md#verification-xivapi-du-2026-12-06
+  - sources/game/actions-xivapi/quetes-de-classe.csv
+liens: ["game.artisanat.couturier.elements-a-debloquer", "game.artisanat.general.carrefour", "game.artisanat.general.fonctionnement"]
+---
+Contexte : se faire accepter à la guilde des couturiers pour devenir Couturier (Weaver). Noms de quêtes, PNJ, lieux et coordonnées lus dans les données du jeu (XIVAPI v2, feuille `Quest`, version 7.58x1, 2026-12-06) [O].
+
+## Condition
+Le PNJ de la guilde propose la première quête à tout joueur : la quête a le niveau 1 et aucune quête préalable dans les données [O]. Les pages du Console Games Wiki exigent en plus d'avoir fini la quête de niveau 10 d'une classe de départ (« Disciple de la guerre ou de la magie ») [R] ; cette condition n'apparaît pas dans la feuille des quêtes, elle est donc `[?]` (probablement imposée par ailleurs).
+
+## Étapes
+1. Aller à Ul'dah - Faubourg de Thal, parler à **Maronne** (X:14.0 Y:13.2). [O]
+2. Quête *Premiers pas à la guilde des couturiers* (*So You Want to Be a Weaver*) (niveau 1) : accepter ; elle s'achève en parlant au PNJ. [O]
+3. Quête *La voie de la couture* (*Way of the Weaver*) (niveau 1, même PNJ) : débloque le Couturier ; récompenses d'après le wiki : un outil de départ « Weathered », 100 XP, 115 gils [R] (les données du jeu ne montrent pas de gils pour cette quête : montant `[?]`).
+4. La chaîne de classe continue avec Redolent Rose (Ul'dah - Faubourg de Thal X:14.4 Y:13.2), première quête *De fil en aiguille* (*My First Needle*) : [[game.artisanat.couturier.elements-a-debloquer]].
+
+## Repères
+- Guilde : guilde des couturiers, Ul'dah - Faubourg de Thal ; le PNJ ci-dessus est dans le bâtiment de la guilde, ses coordonnées sont celles de la carte de la ville [O].
+- Plusieurs métiers sont réunis dans la même ville : voir [[game.artisanat.general.fonctionnement]] pour comprendre ce qu'on y fait.
+- Il n'y a pas de limite à un seul métier : un personnage peut tous les prendre. Vue d'ensemble : [[game.artisanat.general.carrefour]].

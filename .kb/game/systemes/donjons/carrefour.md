@@ -1,0 +1,28 @@
+---
+id: game.systemes.donjons.carrefour
+titre: "Donjons — sommaire"
+type: carrefour
+resume: "Point d'entrée sur les donjons : fonctionnement, Renforts, une liste par extension, donjons à embranchements."
+tags: ["donjons", "sommaire"]
+publics: ["tous"]
+patch: "7.58"
+maj: 2026-12-06
+fiabilite: R
+sources:
+  - sources/game/systemes-c.md#donjons
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour"]
+---
+
+Un donjon est un contenu à 4 joueurs. Notes du sujet :
+
+- [[game.systemes.donjons.fonctionnement]] : groupe, synchro de niveau et d'IL, Outil de mission, récompenses, étiquette.
+- [[game.systemes.donjons.renforts-adjuration]] : faire les donjons avec des PNJ (Renforts, Adjuration).
+- [[game.systemes.donjons.liste-a-realm-reborn]] : niveaux 15 à 50.
+- [[game.systemes.donjons.liste-heavensward]] : niveaux 51 à 60.
+- [[game.systemes.donjons.liste-stormblood]] : niveaux 61 à 70.
+- [[game.systemes.donjons.liste-shadowbringers]] : niveaux 71 à 80.
+- [[game.systemes.donjons.liste-endwalker]] : niveaux 81 à 90.
+- [[game.systemes.donjons.liste-dawntrail]] : niveaux 91 à 100.
+- [[game.systemes.donjons.variantes-et-criterion]] : donjons à embranchements et alternatifs.
+
+Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.raids.carrefour]], [[game.glossaire.lexique.carrefour]].

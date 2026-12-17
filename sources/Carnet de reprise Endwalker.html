@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet de reprise Endwalker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : nuit d'Éorzéa (bleu profond) + or des menus + bleu cristal. Colonne de lecture large, navigation collante, fiches par rôle. Thème unique assumé. */
+:root{color-scheme:dark;--night:#0a0f24;--panel:#131a38;--panel2:#1a2450;--line:#2d3a72;--gold:#d8b76a;--gold2:#f3e0a8;--crystal:#74c6ff;--text:#e8ebf6;--muted:#a5aecd;--tank:#5b8be6;--heal:#6cc079;--dps:#e0655f;--warn:#f0b24a;--display:"Cinzel",Georgia,serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:var(--text);font:400 17px/1.55 var(--body)}
+a{color:var(--crystal)} a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,.spoil:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+section{padding-top:56px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold2);font-weight:600;background:var(--panel2);white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:14px 0}
+.en{color:var(--muted);font-size:.9em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5f0ff"/><stop offset=".5" stop-color="#74c6ff"/><stop offset="1" stop-color="#2b5fd0"/></linearGradient>
+    <linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e0a8"/><stop offset="1" stop-color="#b08d3e"/></linearGradient>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 18l8 6 8-6M16 26l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><rect x="11" y="5" width="26" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 14l2.6 6.4 6.4 2.6-6.4 2.6L24 32l-2.6-6.4-6.4-2.6 6.4-2.6z" fill="currentColor"/><circle cx="17" cy="11" r="1.5" fill="currentColor"/><circle cx="31" cy="37" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M37.4 10.6l-3.5 3.5M14.1 33.9l-3.5 3.5"/></g><path d="M24 19v10M19 24h10" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-house" viewBox="0 0 48 48"><path d="M6 23L24 7l18 16M11 20v21h26V20M20 41V29h8v12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-gate" viewBox="0 0 48 48"><path d="M9 43V21a15 15 0 0130 0v22M17 43V23a7 7 0 0114 0v20M5 43h38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 48 48"><path d="M13 8h24v28a5 5 0 01-5 5H13a5 5 0 005-5V8zM13 41a5 5 0 01-5-5v-3h10M23 16h9M23 23h9M23 30h6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M31 17l-4 10-10 4 4-10z" fill="currentColor"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 48 48"><ellipse cx="24" cy="15" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 15v9c0 3.3 6.3 6 14 6s14-2.7 14-6v-9M10 24v9c0 3.3 6.3 6 14 6s14-2.7 14-6v-9" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-hour" viewBox="0 0 48 48"><path d="M13 6h22M13 42h22M15 6c0 10 9 12 9 18s-9 8-9 18M33 6c0 10-9 12-9 18s9 8 9 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 48 48"><path d="M11 43V6M11 8h24l-5 8 5 8H11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(10,15,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top nav{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.top a{flex:none;color:var(--text);text-decoration:none;font-size:14.5px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.top a:hover{border-color:var(--gold);color:var(--gold2)}
+</style>
+<header class="top"><nav aria-label="Sections">
+<a href="#etat">État du jeu</a><a href="#jobs">Mes 3 jobs</a><a href="#systemes">XP et monnaies</a><a href="#shb">Shadowbringers</a><a href="#anciens">ARR · HW · SB</a><a href="#logement">Logement</a><a href="#donjons">Donjons EW</a><a href="#endwalker">Déblocages EW</a><a href="#route">Feuille de route</a><a href="#reserves">Réserves</a>
+</nav></header>
+
+<main>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr 240px;gap:28px;align-items:center;padding-top:44px}
+.hero h1{font-size:clamp(30px,5vw,50px);color:var(--gold2);letter-spacing:.02em}
+.hero .sub{color:var(--muted);font-size:19px;max-width:62ch;margin:12px 0 18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:14px;font-weight:600;padding:5px 11px;border-radius:6px;border:1px solid var(--gold);color:var(--gold2);background:rgba(216,183,106,.08)}
+.badge.c{border-color:var(--crystal);color:var(--crystal);background:rgba(116,198,255,.08)}
+.hero svg{width:100%;height:auto;max-width:240px;justify-self:center}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.key{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:16px 18px}
+.key h3{font-size:16px;color:var(--gold2);margin-bottom:6px}
+.key p{margin:0;font-size:15.5px;color:var(--text)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-width:150px;order:-1}.keys{grid-template-columns:1fr}}
+</style>
+<div class="hero">
+  <div>
+    <h1>Carnet de reprise Endwalker</h1>
+    <p class="sub">Final Fantasy XIV pour un joueur de retour : Paladin, Astromancien, Machiniste, tout ce qui se débloque hors épopée et un plan de jeu par priorité.</p>
+    <div class="badges">
+      <span class="badge">Patch 7.58 · 10 nov. 2026</span>
+      <span class="badge">Dawntrail · niveau max 100</span>
+      <span class="badge c">Evercold 8.0 le 23 février 2027 <span id="cd"></span></span>
+    </div>
+  </div>
+  <svg viewBox="0 0 240 280" role="img" aria-label="Illustration : cristal bleu">
+    <ellipse cx="120" cy="255" rx="70" ry="10" fill="#74c6ff" opacity=".18"/>
+    <g stroke="#0a0f24" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M120 10l52 78-52 160-52-160z" fill="url(#gC)"/>
+      <path d="M120 10l52 78H68z" fill="#eaf7ff" opacity=".55"/>
+      <path d="M120 88v160L68 88z" fill="#2b5fd0" opacity=".45"/>
+      <path d="M120 10v78" fill="none" stroke="#fff" opacity=".6"/>
+      <path d="M52 120l22 34-22 62-22-62z" fill="url(#gC)" opacity=".8"/>
+      <path d="M190 132l20 30-20 56-20-56z" fill="url(#gC)" opacity=".7"/>
+    </g>
+    <g fill="#f3e0a8"><path d="M30 40l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path d="M205 70l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/><circle cx="212" cy="30" r="2"/><circle cx="24" cy="92" r="1.6"/></g>
+  </svg>
+</div>
+<div class="keys">
+  <div class="key"><h3>Vos réflexes 5.x sont faux</h3><p>Les trois jobs ont été refondus. Paladin : rafale sous Combat acharné. Astromancien : cartes sans hasard. Machiniste : Hypercharge gratuite toutes les 2 minutes.</p></div>
+  <div class="key"><h3>La priorité</h3><p>Finir l'épopée 6.0 à 6.55 en Paladin ou Astromancien (file instantanée), roulettes quotidiennes, Wondrous Tails, courants éthérés, quêtes de rôle.</p></div>
+  <div class="key"><h3>À ne pas faire</h3><p>Garder ses mémoquartz de poétique (supprimés en 8.0), acheter de l'équipement 80-89, suivre un guide sans mention de patch.</p></div>
+</div>
+
+<style>
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.sh svg{width:38px;height:38px;color:var(--gold);flex:none}
+.sh h2{font-size:clamp(23px,3.4vw,31px);color:var(--gold2)}
+.lead{color:var(--muted);max-width:75ch;margin:4px 0 16px}
+h3.t{font-family:var(--body);font-weight:700;font-size:19px;color:var(--text);margin:26px 0 8px}
+.note{border-left:3px solid var(--warn);background:rgba(240,178,74,.08);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0;max-width:85ch}
+.note b{color:var(--warn)}
+ul.p{margin:8px 0;padding-left:22px;max-width:85ch} ul.p li{margin:4px 0}
+ol.p{margin:8px 0;padding-left:22px;max-width:85ch} ol.p li{margin:5px 0}
+</style>
+<section id="etat">
+  <div class="sh"><svg><use href="#i-hour"/></svg><h2>État du jeu en décembre 2026</h2></div>
+  <p class="lead">Apprenez vos jobs tels qu'ils sont aujourd'hui, sans investir à long terme dans ce qui disparaît avec la prochaine extension.</p>
+  <div class="tw"><table>
+    <tr><th>Élément</th><th>État</th><th>Source</th></tr>
+    <tr><td>Patch actuel</td><td><b>7.58</b>, déployé le 10 novembre 2026 (NA/EU)</td><td>Lodestone, Console Games Wiki</td></tr>
+    <tr><td>Extension en cours</td><td>Dawntrail (7.0, juillet 2024), niveau max 100</td><td></td></tr>
+    <tr><td>Dernier contenu majeur</td><td>7.5 « Trail to the Heavens » (28 avril 2026), puis 7.51 à 7.58</td><td>Lodestone, Gamer Escape</td></tr>
+    <tr><td>Nouveauté 7.58</td><td>Matchmaking et recherche d'équipe à l'échelle de la région (NA, EU)</td><td>Notes 7.58</td></tr>
+    <tr><td>Jobs en 7.58</td><td>Aucun ajustement</td><td>Lecture des notes par senseos.gg</td></tr>
+    <tr><td>Prochaine extension</td><td><b>Evercold (8.0)</b> le 23 février 2027, accès anticipé le 19 février</td><td>Lodestone via Gematsu</td></tr>
+    <tr><td>8.0 : jobs</td><td>Deux modes par job : <b>Reborn</b> (système actuel) et <b>Evolved</b> (rotation simplifiée). Nouveaux jobs Bastion (tank) et Zephyr (DPS physique à distance), en Evolved uniquement</td><td>Fan Festival 2026, rpgsite, PCGamesN</td></tr>
+    <tr><td>8.0 : progression</td><td>Mémoquartz plafonnés remplacés par des points d'activité hebdomadaires (Adventurer Activity). Les mémoquartz de <b>poétique sont supprimés</b></td><td>Q&amp;R officielle, Icy Veins</td></tr>
+  </table></div>
+  <h3 class="t">Ce que ça change pour vous</h3>
+  <ol class="p">
+    <li>Les guides de référence datent de 7.2 à 7.4 et restent valables : la 7.5 n'a retouché que des puissances, sans changer les rotations.</li>
+    <li>Dépensez vos mémoquartz de poétique avant la maintenance de la 8.0. Le sort du solde restant n'est pas connu.</li>
+    <li>N'achetez pas d'équipement de niveau 100 avec des gils : il sera remplacé dès les premières quêtes d'Evercold.</li>
+    <li>Le mode Reborn reprend le système actuel : ce que vous réapprenez maintenant reste utile après février.</li>
+  </ol>
+</section>
+
+<style>
+.common{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h4{margin:0 0 6px;font:700 16.5px var(--body);color:var(--gold2)}
+.card p{margin:0 0 6px;font-size:15.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.tab{font:700 16px var(--body);display:flex;align-items:center;gap:8px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;padding:10px 16px;cursor:pointer}
+.tab svg{width:22px;height:22px}
+.tab[data-r=tank]{--rc:var(--tank)}.tab[data-r=heal]{--rc:var(--heal)}.tab[data-r=dps]{--rc:var(--dps)}
+.tab svg{color:var(--rc)} .tab[aria-selected=true]{background:var(--panel2);box-shadow:inset 0 3px 0 var(--rc)}
+.job{border:1px solid var(--line);border-radius:0 8px 8px 8px;background:linear-gradient(180deg,var(--panel2),var(--panel) 160px);padding:22px;margin-bottom:18px}
+.job.tank{--rc:var(--tank)}.job.heal{--rc:var(--heal)}.job.dps{--rc:var(--dps)}
+.jh{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+.jh .em{width:64px;height:64px;flex:none;border-radius:50%;border:2px solid var(--rc);display:grid;place-items:center;background:var(--night)}
+.jh .em svg{width:38px;height:38px;color:var(--rc)}
+.jh h3{font-size:24px;color:var(--text)} .jh small{color:var(--muted);font:400 14.5px var(--body);display:block;margin-top:3px}
+.role{display:inline-block;font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--night);background:var(--rc);border-radius:4px;padding:2px 7px;margin-right:6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--night);border:1px solid var(--rc);border-radius:6px;padding:4px 9px;font-size:14.5px;font-weight:600}
+.flow i{color:var(--muted);font-style:normal}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.old{border-left:3px solid var(--dps);padding-left:12px;color:var(--muted)} .new{border-left:3px solid var(--heal);padding-left:12px}
+@media (max-width:760px){.common,.two{grid-template-columns:1fr}.job{padding:16px}}
+</style>
+<section id="jobs">
+  <div class="sh"><svg><use href="#i-scroll"/></svg><h2>Maîtriser vos trois jobs (80 à 90)</h2></div>
+  <p class="lead">Les noms d'actions sont ceux du Guide des jobs officiel français, avec le nom anglais entre parenthèses pour chercher dans les guides.</p>
+
+  <div class="common">
+    <div class="card"><h4>GCD : ne jamais s'arrêter</h4><p>Le temps de recharge global dure 2,5 s de base. Appuyer sur une mauvaise action vaut presque toujours mieux que ne rien lancer (The Balance).</p></div>
+    <div class="card"><h4>Aptitudes hors GCD (oGCD)</h4><p>Deux au maximum entre deux GCD. Une seule quand le GCD est court, par exemple pendant l'Hypercharge du Machiniste.</p></div>
+    <div class="card"><h4>Fenêtre de 2 minutes</h4><p>Divination, Combat acharné, Flambée : les gros buffs sont calés sur 60 et 120 s. Tout le groupe frappe fort en même temps.</p></div>
+    <div class="card"><h4>Où réapprendre</h4><p>Mannequins d'entraînement en ville. Hall of the Novice (niv. 15) pour les bases du rôle. <b>Stone, Sky, Sea</b> : quête <i>A Striking Opportunity</i> à Idyllshire (X:7.3 Y:6.0), puis Kholusia (X:23.8 Y:37.8) pour le niveau 80.</p></div>
+    <div class="card"><h4>Disparu depuis Shadowbringers</h4><p>Les ceintures et les gros chiffres (réduction des statistiques en 6.0). Les actions de rôle sont fixes par job.</p></div>
+    <div class="card"><h4>Quêtes de job</h4><p>Elles s'arrêtent au niveau 80 : <i>Worth Fighting For</i> (PLD, Ul'dah), <i>Love, Astrologically</i> (AST, Ishgard), <i>Machinists for the Morrow</i> (MCH, Ishgard). Ensuite, seulement des quêtes de rôle.</p></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Jobs">
+    <button class="tab" role="tab" data-r="tank" data-t="pld" aria-selected="true" id="tab-pld"><svg><use href="#i-shield"/></svg>Paladin</button>
+    <button class="tab" role="tab" data-r="heal" data-t="ast" aria-selected="false" id="tab-ast"><svg><use href="#i-star"/></svg>Astromancien</button>
+    <button class="tab" role="tab" data-r="dps" data-t="mch" aria-selected="false" id="tab-mch"><svg><use href="#i-gear"/></svg>Machiniste</button>
+  </div>
+
+  <article class="job tank" id="pld" role="tabpanel" aria-labelledby="tab-pld">
+    <div class="jh"><div class="em"><svg><use href="#i-shield"/></svg></div><div><h3>Paladin</h3><small><span class="role">Tank</span>Références : The Balance, Basic Guide 7.4 · Icy Veins 7.55</small></div></div>
+    <p>Rotation lente avec une grosse rafale toutes les 60 s, portée par deux buffs : <b>Combat acharné</b> (Fight or Flight) augmente tous les dégâts, <b>Requiescat</b> (Imperator au niveau 96) ouvre les sorts puissants. Très forte mitigation de groupe.</p>
+    <p><b>Jauge de serment :</b> remplie par les auto-attaques sous Volonté de fer. 50 points pour Schiltron sacré (Holy Sheltron), Intervention ou Couverture (Cover).</p>
+
+    <h3 class="t">Ce qui a changé depuis 5.x</h3>
+    <div class="two">
+      <div class="old"><b>Avant</b><br>Alternance du combo Rage de Halone et du combo Lame étripante (dégâts sur la durée), puis une série d'Esprit saint sous Requiescat.</div>
+      <div class="new"><b>Maintenant</b><br>6.3 : Lame étripante devient un coup unique débloqué par Combat acharné ; Requiescat est instantané et ouvre Confiteor.<br>7.0 : Autorité royale lance la chaîne Absolution, Oraison, Sépulcre et donne Puissance divine (un Esprit saint instantané). Garde extrême remplace Sentinelle au 92.</div>
+    </div>
+
+    <h3 class="t">Actions gagnées de 80 à 90</h3>
+    <div class="tw"><table>
+      <tr><th>Niv.</th><th>Gain</th></tr>
+      <tr><td>80</td><td><b>Confiteor</b>, prêt après Requiescat</td></tr>
+      <tr><td>82</td><td><b>Schiltron sacré</b> <span class="en">(Holy Sheltron)</span> et Intervention améliorée</td></tr>
+      <tr><td>84</td><td>Traits de puissance : Maîtrise de la magie divine II, Actions améliorées</td></tr>
+      <tr><td>86</td><td><b>Expiation</b> <span class="en">(Expiacion)</span>, remplace Esprits intérieurs ; aptitude de zone, 30 s</td></tr>
+      <tr><td>88</td><td>Voile divin amélioré <span class="en">(Divine Veil)</span></td></tr>
+      <tr><td>90</td><td><b>Lame de foi, Lame de vérité, Lame de vaillance</b> <span class="en">(Blade of Faith / Truth / Valor)</span>, à la suite de Confiteor</td></tr>
+      <tr><td>92 à 100</td><td>Garde extrême (92), Imperator (96), Lame d'honneur (100)</td></tr>
+    </table></div>
+
+    <h3 class="t">Rotation mono-cible</h3>
+    <p><b>Remplissage</b></p>
+    <div class="flow"><span>Lame rapide</span><i>›</i><span>Lame déchaînée</span><i>›</i><span>Autorité royale</span><i>›</i><span>Absolution</span><i>›</i><span>Oraison</span><i>›</i><span>Sépulcre</span><i>+</i><span>Esprit saint</span></div>
+    <p>Dépensez tous les effets obtenus avant la prochaine Autorité royale.</p>
+    <p><b>Rafale, toutes les 60 s</b></p>
+    <div class="flow"><span>Combat acharné</span><i>›</i><span>Requiescat</span><i>›</i><span>Lame étripante</span><i>›</i><span>Confiteor</span><i>›</i><span>Lame de foi</span><i>›</i><span>Lame de vérité</span><i>›</i><span>Lame de vaillance</span></div>
+    <p>Sous Combat acharné, ajoutez Cercle du destin (Circle of Scorn), Expiation et deux charges d'Irruption brutale (Intervene), puis vos meilleurs coups de remplissage, Sépulcre en tête.</p>
+    <p><b>Ouverture :</b> commencez à incanter Esprit saint environ 1,75 s avant le pull (Icy Veins), puis enchaînez sur la rafale. Au niveau 80, retirez les trois Lames.</p>
+
+    <h3 class="t">Multi-cibles</h3>
+    <ul class="p"><li>Jusqu'au niveau 93 : Éclipse totale puis Évidence (Total Eclipse, Prominence) dès 2 cibles ; Cercle sacré à la place d'Esprit saint dès 2 cibles.</li><li>Lame étripante reste rentable jusqu'à 3 cibles.</li><li>À partir du niveau 94 : Évidence à partir de 3 cibles.</li></ul>
+
+    <h3 class="t">Mitigation</h3>
+    <div class="tw"><table>
+      <tr><th>Outil</th><th>Quand</th></tr>
+      <tr><td>Rempart <span class="en">(Rampart)</span> · Sentinelle <span class="en">(Sentinel)</span></td><td>Gros pull ou tankbuster. Alternez-les, ne les empilez pas</td></tr>
+      <tr><td>Schiltron sacré</td><td>À chaque pack, dès 50 de jauge</td></tr>
+      <tr><td>Forteresse <span class="en">(Bulwark)</span></td><td>90 s de recharge : un pack sur deux</td></tr>
+      <tr><td>Invincible <span class="en">(Hallowed Ground)</span></td><td>Invulnérabilité, 420 s : sauve un pull raté</td></tr>
+      <tr><td>Voile divin <span class="en">(Divine Veil)</span></td><td>Bouclier de groupe sur les dégâts de zone</td></tr>
+      <tr><td>Passe d'armes <span class="en">(Passage of Arms)</span></td><td>−15 % pour le groupe derrière vous, juste avant un gros dégât de groupe</td></tr>
+      <tr><td>Rétorsion <span class="en">(Reprisal)</span></td><td>Réduit les dégâts des ennemis proches : packs et dégâts de groupe</td></tr>
+      <tr><td>Intervention · Couverture</td><td>Protéger un allié ou l'autre tank</td></tr>
+      <tr><td>Clémence <span class="en">(Clemency)</span></td><td>Soin d'urgence uniquement : grosse perte de dégâts</td></tr>
+    </table></div>
+
+    <h3 class="t">En donjon</h3>
+    <ul class="p"><li>Activez <b>Volonté de fer</b> (Iron Will) avant le premier pull.</li><li>Testez le soigneur sur un seul pack, puis tirez deux packs d'un mur à l'autre s'il suit.</li><li>Tournez les monstres dos au groupe, les cônes vers le mur.</li><li><b>Provocation</b> reprend l'aggro. En raid, l'autre tank utilise Dérobade (Shirk) après votre Provocation.</li><li>Interjection coupe une incantation, Coup bas étourdit, Portée de bras (Arm's Length) annule les projections.</li></ul>
+    <p><b>Statistiques :</b> Critique, puis Coup direct, puis Détermination. Évitez la Vivacité (The Balance 7.4).</p>
+  </article>
+
+  <article class="job heal" id="ast" role="tabpanel" aria-labelledby="tab-ast">
+    <div class="jh"><div class="em"><svg><use href="#i-star"/></svg></div><div><h3>Astromancien</h3><small><span class="role">Soigneur</span>Références : The Balance, Leveling Guide 7.3 · Icy Veins 7.55 · Console Games Wiki</small></div></div>
+    <p>Soigneur à régénérations avec beaucoup de soins hors GCD, et un soutien offensif par les cartes et <b>Divination</b> (buff de groupe, 120 s). Votre rôle principal est de faire des dégâts ; vous soignez quand c'est nécessaire (The Balance).</p>
+
+    <h3 class="t">Les cartes aujourd'hui : plus aucun hasard</h3>
+    <div class="tw"><table>
+      <tr><th>Tirage</th><th>Cartes</th><th>Effet</th></tr>
+      <tr><td rowspan="4"><b>Tirage astral</b><br><span class="en">(Astral Draw)</span></td><td>La Balance</td><td>Bonus de dégâts, plus fort sur mêlée et tank</td></tr>
+      <tr><td>La Flèche</td><td>+10 % de soins reçus</td></tr>
+      <tr><td>La Tour</td><td>Bouclier de 400 de puissance</td></tr>
+      <tr><td>Roi des couronnes <span class="en">(dès 70)</span></td><td>Dégâts de zone</td></tr>
+      <tr><td rowspan="4"><b>Tirage ombral</b><br><span class="en">(Umbral Draw)</span></td><td>L'Épieu</td><td>Bonus de dégâts, plus fort sur DPS à distance</td></tr>
+      <tr><td>Le Tronc</td><td>−10 % de dégâts subis</td></tr>
+      <tr><td>L'Aiguière</td><td>Régénération</td></tr>
+      <tr><td>Reine des couronnes</td><td>Soin de zone de 400</td></tr>
+    </table></div>
+    <ul class="p"><li>Les deux tirages alternent sur un même temps de recharge de 55 s. Chaque tirage rend 20 % de PM.</li><li>Les cartes se jouent avec Atout I, II, III (Play I/II/III) et Arcane mineur (Minor Arcana).</li><li>Le combat commence avec le jeu astral en main. Gardez les tirages astraux pour Divination.</li><li>Règle simple : <b>La Balance</b> sur le meilleur DPS de mêlée (le tank à défaut), <b>L'Épieu</b> sur le meilleur DPS à distance (ou vous-même).</li></ul>
+    <div class="two">
+      <div class="old"><b>Disparu</b><br>Sceaux, Astrodyne, Redraw, Sleeve Draw, et le choix de secte diurne ou nocturne (depuis 6.0).</div>
+      <div class="new"><b>Nouveau</b><br>Adepte de la neutralité ajoute des boucliers aux soins aspectés. Vitesse de la lumière a des charges (7.01). Inconscient collectif réduit les dégâts pendant 10 s (7.4).</div>
+    </div>
+
+    <h3 class="t">Actions gagnées de 80 à 90</h3>
+    <div class="tw"><table>
+      <tr><th>Niv.</th><th>Gain</th></tr>
+      <tr><td>80</td><td><b>Adepte de la neutralité</b> <span class="en">(Neutral Sect)</span> : +20 % sur les soins GCD, boucliers sur les soins aspectés</td></tr>
+      <tr><td>82</td><td>Malfaisance en chute <span class="en">(Fall Malefic)</span> et Extra Gravité <span class="en">(Gravity II)</span></td></tr>
+      <tr><td>85</td><td>Trait Magie curative améliorée</td></tr>
+      <tr><td>86</td><td><b>Exaltation</b> : −10 % de dégâts subis puis soin de 500</td></tr>
+      <tr><td>88</td><td>Rencontre céleste améliorée <span class="en">(Celestial Intersection)</span></td></tr>
+      <tr><td>90</td><td><b>Macrocosme / Microcosme</b> : sort de zone qui enregistre les dégâts subis par le groupe et en rend 50 % + 200 de puissance</td></tr>
+      <tr><td>92 à 100</td><td>Oracle (92), Hélios combiné (96), Signe solaire (100)</td></tr>
+    </table></div>
+
+    <h3 class="t">Ordre de priorité des soins</h3>
+    <ol class="p">
+      <li><b>Hors GCD d'abord :</b> Dignité essentielle (plus forte sur une cible basse, vers 30 à 50 % de PV), Rencontre céleste, Exaltation, Inconscient collectif, Opposition céleste, Horoscope, <b>Étoile terrestre</b> (posée 10 s à l'avance pour atteindre sa forme géante : soin de 540 à 710), Synastrie.</li>
+      <li><b>GCD si ça ne suffit pas :</b> Bienfaisance aspectée sur le tank, Hélios aspecté pour le groupe, Hélios, Bienfaisance II.</li>
+      <li><b>Le reste du temps, des dégâts :</b> Malfaisance et Conjonction supérieure (Combust, à renouveler sous 3 s) ; Gravité dès 2 à 3 cibles.</li>
+    </ol>
+
+    <h3 class="t">Planifier ses soins</h3>
+    <div class="two">
+      <div class="card"><h4>En donjon : alternez deux schémas</h4><p><b>Pull A :</b> Macrocosme, Divination, cartes.<br><b>Pull B :</b> Adepte de la neutralité, Synastrie sur le tank, Bienfaisance aspectée.<br>Posez l'Étoile terrestre dès que le tank s'arrête.</p></div>
+      <div class="card"><h4>En défi</h4><p>Gardez Inconscient collectif, Étoile terrestre et Macrocosme pour les dégâts de groupe annoncés par une barre d'incantation.</p></div>
+    </div>
+    <ul class="p"><li><b>PM :</b> Rêve lucide (Lucid Dreaming) dès 7 000 à 8 000 PM.</li><li><b>Magie prompte</b> (Swiftcast) pour ressusciter avec Ascendant (Ascend).</li><li><b>Guérison</b> (Esuna) pour les altérations dissipables ; un compte à rebours mortel (Doom) se retire par Guérison ou par un soin à 100 % selon le combat.</li><li><b>Secours</b> (Rescue) : avec prudence.</li></ul>
+  </article>
+
+  <article class="job dps" id="mch" role="tabpanel" aria-labelledby="tab-mch">
+    <div class="jh"><div class="em"><svg><use href="#i-gear"/></svg></div><div><h3>Machiniste</h3><small><span class="role">DPS à distance</span>Références : The Balance, Leveling Guide 7.2 · Icy Veins 7.55</small></div></div>
+    <p>DPS mobile, sans placement à respecter, à rafales courtes. Deux jauges à surveiller.</p>
+    <div class="two">
+      <div class="card"><h4>Chaleur</h4><p>Le combo et les outils en génèrent. À 50, <b>Hypercharge</b> ouvre 5 tirs rapides de 1,5 s : Pyro-explosion (Heat Blast), puis <b>Tir ardent</b> (Blazing Shot) au niveau 68. Une seule aptitude entre deux tirs.</p></div>
+      <div class="card"><h4>Batterie</h4><p>Ancre aérienne, Tronçonneuses rotatives et la fin du combo en génèrent. De 50 à 100 pour invoquer l'<b>Automate Reine</b> (niveau 80). Ne la laissez jamais déborder.</p></div>
+    </div>
+
+    <h3 class="t">Les outils : dès qu'ils sont prêts</h3>
+    <div class="flow"><span>Foreuse <span class="en">Drill</span></span><span>Ancre aérienne <span class="en">Air Anchor</span></span><span>Tronçonneuses rotatives <span class="en">Chain Saw · 90</span></span><span>Excavation <span class="en">96</span></span><span>Rafale de métal <span class="en">Full Metal Field · 100</span></span></div>
+    <p><b>Réassemblage</b> (Reassemble, coup critique direct garanti) va sur Foreuse en priorité. Dès le niveau 84, une charge se lance avant le pull.</p>
+
+    <h3 class="t">Flambée et Hypercharge, toutes les 2 minutes</h3>
+    <p><b>Flambée</b> (Wildfire) compte chaque coup de GCD porté pendant sa durée, 6 au maximum. Elle s'associe toujours à une Hypercharge. Deux ordres valides (Icy Veins 7.55) :</p>
+    <div class="flow"><span>Flambée</span><i>›</i><span>1 GCD</span><i>›</i><span>Hypercharge</span><i>›</i><span>5 × Tir ardent</span></div>
+    <div class="flow"><span>Hypercharge</span><i>›</i><span>Flambée</span><i>›</i><span>5 × Tir ardent</span><i>›</i><span>1 GCD</span></div>
+    <div class="two">
+      <div class="old"><b>Avant</b><br>Stabilisateur de canon donnait 50 de chaleur.</div>
+      <div class="new"><b>Maintenant</b><br>Stabilisateur de canon (Barrel Stabilizer) donne une Hypercharge gratuite toutes les 2 minutes, d'où la double Hypercharge. Décharge Gauss et Ricochet ont 3 charges, et les tirs sous Hypercharge réduisent leur recharge.</div>
+    </div>
+
+    <h3 class="t">Actions gagnées de 80 à 90</h3>
+    <div class="tw"><table>
+      <tr><th>Niv.</th><th>Gain</th></tr>
+      <tr><td>80</td><td><b>Automate Reine</b> <span class="en">(Automaton Queen)</span></td></tr>
+      <tr><td>82</td><td><b>Fusil à pompe</b> <span class="en">(Scattergun)</span>, zone</td></tr>
+      <tr><td>84</td><td>Deuxième charge de Réassemblage</td></tr>
+      <tr><td>86</td><td>Collisionneur royal <span class="en">(Crowned Collider)</span>, coup final automatique de la Reine</td></tr>
+      <tr><td>88</td><td>Tacticien amélioré</td></tr>
+      <tr><td>90</td><td><b>Tronçonneuses rotatives</b> <span class="en">(Chain Saw)</span>, +20 de batterie</td></tr>
+      <tr><td>92 à 100</td><td>Double échec et Échec et mat (92, remplacent Décharge Gauss et Ricochet), 2<sup>e</sup> charge de Foreuse (94), Excavation (96), Tacticien à −15 % (98), Rafale de métal (100)</td></tr>
+    </table></div>
+
+    <h3 class="t">Ouverture et alignement</h3>
+    <div class="flow"><span>Réassemblage avant le pull</span><i>›</i><span>Outils</span><i>›</i><span>Stabilisateur + Flambée + Hypercharge dans les buffs</span><i>›</i><span>Reine dans la fenêtre de 2 min</span></div>
+    <p>Au niveau 80 : une seule charge de Réassemblage, pas de Tronçonneuses. Au 90, The Balance conseille des outils légèrement retardés et une Reine par minute impaire.</p>
+
+    <h3 class="t">Multi-cibles et utilitaires</h3>
+    <ul class="p"><li>Fusil à pompe (Tir dispersé avant 82) dès 3 cibles.</li><li>Sous Hypercharge : <b>Arbalète automatique</b> (Auto Crossbow) à la place de Tir ardent.</li><li>Lance-toxine (Bioblaster) si les monstres vivent assez longtemps ; Lance-flammes (Flamethrower) sur les gros packs.</li><li><b>Tacticien</b> : mitigation de groupe, à utiliser généreusement, y compris sur les pulls. <b>Brise-arme</b> (Dismantle) réduit les dégâts d'une cible.</li><li>Écorche-tête (Head Graze) interrompt une incantation.</li></ul>
+  </article>
+
+  <h3 class="t">Quêtes de rôle Endwalker (85 à 90)</h3>
+  <p class="lead">Elles s'ouvrent vers la moitié de l'épopée 6.0, toutes à Radz-at-Han. Un des meilleurs gains d'XP hors épopée, à faire pour chaque rôle de niveau 85 ou plus.</p>
+  <div class="tw"><table>
+    <tr><th>Rôle</th><th>Première quête</th><th>PNJ</th><th>Lieu</th></tr>
+    <tr><td>Tank (Paladin)</td><td><i>Shrouded in Peril</i></td><td>Gridanian Delegate</td><td>Radz-at-Han X:7.6 Y:9.7</td></tr>
+    <tr><td>Soigneur (Astromancien)</td><td><i>Far from Free</i></td><td>Ala Mhigan Delegate</td><td>Radz-at-Han X:7.5 Y:9.6</td></tr>
+    <tr><td>DPS physique à distance (Machiniste)</td><td>Chaîne domienne, avec Yugiri</td><td>Doman Delegate</td><td>Radz-at-Han X:7.6 Y:9.4</td></tr>
+  </table></div>
+  <p>Terminer une chaîne permet de teindre l'armure de job de niveau 90 du rôle. Les cinq chaînes terminées ouvrent la quête finale <i>Bitter Cold</i>.</p>
+</section>
+
+<section id="systemes">
+  <div class="sh"><svg><use href="#i-coin"/></svg><h2>Gagner de l'XP, des objets et des monnaies</h2></div>
+  <p class="lead">Tout ce qui tourne à côté de l'épopée, avec la façon de le débloquer.</p>
+  <div class="tw"><table>
+    <tr><th>Système</th><th>Déblocage</th><th>Ce que ça rapporte</th></tr>
+    <tr><td><b>Missions aléatoires</b> <span class="en">(Duty Roulette)</span></td><td>Automatique</td><td>Bonus quotidien d'XP, de mémoquartz et de gils sur la première de chaque type. Reset à 15 h UTC. Pour vous : Leveling, Trials, Alliance Raids, Normal Raids, Main Scenario</td></tr>
+    <tr><td><b>Wondrous Tails</b></td><td>Niv. 60, <i>Keeping Up with the Aliapohs</i>, Khloe à Idyllshire</td><td>Carnet hebdomadaire : 9 sceaux pour une grosse récompense d'XP ou un objet au choix</td></tr>
+    <tr><td><b>Carnet de défis</b> <span class="en">(Challenge Log)</span></td><td>Niv. 15, <i>Rising to the Challenge</i>, Limsa Lominsa</td><td>Objectifs hebdomadaires : XP et gils</td></tr>
+    <tr><td><b>ALEA</b> <span class="en">(FATEs)</span></td><td>Automatique</td><td>Rangs partagés par zone (ShB, EW, DT) et gemmes bicolores pour matériaux et montures</td></tr>
+    <tr><td><b>Chasses</b> <span class="en">(The Hunt)</span></td><td>EW : <i>Perfect Specimens</i>, Northota, Old Sharlayan X:11.7 Y:13.2</td><td>Sacs de noix. Suivez les trains de rangs A et S organisés par les joueurs</td></tr>
+    <tr><td>Mandats <span class="en">(levequests)</span></td><td>Niv. 10</td><td>Surtout artisans et récolteurs</td></tr>
+    <tr><td><b>Tribus alliées</b></td><td>Par extension</td><td>Quêtes quotidiennes : XP, réputation, montures. EW : Arkasodara (combat), Omicron (récolte), Loporrits (artisanat)</td></tr>
+    <tr><td>Livraisons personnalisées</td><td>Par PNJ</td><td>Artisans et récolteurs. Anden et Margrat après la fin d'Endwalker</td></tr>
+    <tr><td><b>Donjons ultimes</b> <span class="en">(Deep Dungeons)</span></td><td>Palais des morts : niv. 17, <i>The House That Death Built</i>, New Gridania X:12.0 Y:13.1</td><td>Solo ou en groupe. Pilier des Cieux (60+), Eureka Orthos (81+), Pilgrim's Traverse (91+). Eureka Orthos est rarement la voie la plus rapide de 81 à 90</td></tr>
+    <tr><td>Exploration</td><td>Eureka (70), Bozja et Zadnor (80), Occult Crescent (100)</td><td>Bozja et Zadnor restent une méthode de leveling de 80 à 90</td></tr>
+    <tr><td>Gold Saucer</td><td>Niv. 15, <i>It Could Happen to You</i>, Ul'dah</td><td>Mini-jeux, Fashion Report hebdomadaire, Cactpot</td></tr>
+    <tr><td>Cartes au trésor</td><td>Récolte ou marché</td><td>Gils et matériaux, en groupe</td></tr>
+    <tr><td><b>Soutien de mission</b> <span class="en">(Duty Support, Trust)</span></td><td>Automatique</td><td>Tous les donjons de l'épopée Endwalker avec des PNJ : aucune file, aucune pression</td></tr>
+    <tr><td>Unreal</td><td>Idyllshire</td><td>Seulement au niveau 100</td></tr>
+  </table></div>
+
+  <h3 class="t">Mémoquartz (7.58)</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Plafond</th><th>Usage</th><th>Pour vous</th></tr>
+    <tr><td><b>Poétique</b></td><td>2 000 en stock, pas de plafond hebdomadaire</td><td>Équipement de rattrapage : niv. 80 IL 530 (Cryptlurker), <b>niv. 90 IL 660 (Credendum)</b></td><td><b>Votre monnaie principale.</b> À dépenser avant la 8.0</td></tr>
+    <tr><td>Mathematics</td><td>Sans plafond hebdo depuis 7.4</td><td>IL 750-760, niveau 100</td><td>Plus tard</td></tr>
+    <tr><td>Mnemonics</td><td>900 par semaine depuis 7.56</td><td>IL 780-790, niveau 100</td><td>Plus tard</td></tr>
+  </table></div>
+
+  <h3 class="t">Bonus d'XP</h3>
+  <div class="tw"><table>
+    <tr><th>Bonus</th><th>Valeur</th><th>Remarque</th></tr>
+    <tr><td><b>Bonus d'arsenal</b> <span class="en">(Armoury Bonus)</span></td><td>+100 % jusqu'à 90, +50 % de 90 à 100</td><td>Sur tout job de combat plus bas que votre job le plus haut : monter les deux autres derrière le premier va deux fois plus vite</td></tr>
+    <tr><td>Repos</td><td>+50 %</td><td>Se recharge en zone de repos et à l'auberge</td></tr>
+    <tr><td>Nourriture</td><td>+3 %</td><td>N'importe quel plat</td></tr>
+    <tr><td>Road to 90</td><td>+100 %</td><td>Mondes « Preferred » uniquement : vous ne l'avez probablement pas</td></tr>
+    <tr><td>Mentor et joueur de retour</td><td>20 % ou 50 %</td><td>Chiffre incertain selon les pages du wiki</td></tr>
+  </table></div>
+
+  <h3 class="t">La voie la plus rapide de 80 à 90</h3>
+  <div class="two">
+    <div class="card"><h4>Paladin et Astromancien</h4><p>Épopée, quêtes de rôle, roulettes quotidiennes, puis le donjon le plus haut disponible en boucle. Les files sont quasi instantanées.</p></div>
+    <div class="card"><h4>Machiniste</h4><p>Même base, mais la file DPS est longue : Soutien de mission, Bozja et Zadnor, ALEA et chasses Endwalker, Wondrous Tails.</p></div>
+  </div>
+</section>
+
+<style>
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.chk:last-child{border-bottom:none}
+.chk input{margin-top:5px;width:17px;height:17px;accent-color:var(--gold);flex:none}
+.chk:has(input:checked) span{color:var(--muted);text-decoration:line-through}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:10px 0 18px}
+.prio{display:inline-block;font:700 12.5px var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 8px;margin-top:18px}
+.prio.a{background:var(--gold);color:var(--night)}.prio.b{background:var(--crystal);color:var(--night)}.prio.c{background:var(--line);color:var(--text)}
+.prog{font-size:14.5px;color:var(--muted);margin-left:8px}
+</style>
+<section id="shb">
+  <div class="sh"><svg><use href="#i-compass"/></svg><h2>Rattrapage Shadowbringers</h2></div>
+  <div class="note"><b>Une idée à corriger.</b> Si vous avez commencé Endwalker, vous avez forcément terminé toute l'épopée 5.1 à 5.55 : elle est obligatoire. Ce qui vous manque, ce sont les contenus annexes ci-dessous. Cochez au fur et à mesure, la page s'en souvient sur cet appareil.</div>
+  <div class="tw"><table>
+    <tr><th>Fait</th><th>Contenu</th><th>Départ</th><th>Intérêt aujourd'hui</th></tr>
+    <tr><td><input type="checkbox" aria-label="Quêtes de rôle ShB"></td><td><b>Quêtes de rôle</b> puis finale <i>Shadow Walk with Me</i> et <i>Safekeeping</i></td><td>Finale : Glynard, Cristarium X:10.8 Y:15.3, après les 4 chaînes</td><td>Histoire excellente, XP pour les jobs sous 80</td></tr>
+    <tr><td><input type="checkbox" aria-label="Eden"></td><td><b>Eden</b> (raid normal, 3 volets)</td><td><i>In the Middle of Nowhere</i>, Cristarium</td><td>Histoire, glamour, roulette Normal Raids</td></tr>
+    <tr><td><input type="checkbox" aria-label="YoRHa"></td><td><b>YoRHa: Dark Apocalypse</b> (alliance à 24)</td><td><i>A Scandal in Komra</i>, Kholusia</td><td>Histoire, glamour, souvent tiré en roulette Alliance</td></tr>
+    <tr><td><input type="checkbox" aria-label="Werlyt"></td><td><b>The Sorrow of Werlyt</b> (3 défis)</td><td>Resistance Officer, Les Lochs X:11.3 Y:22.5</td><td>Histoire courte, montures en extrême</td></tr>
+    <tr><td><input type="checkbox" aria-label="Bozja"></td><td><b>Armes de la Résistance, Bozja, Zadnor</b></td><td><i>Hail to the Queen</i> à Kugane, puis <i>A New Playing Field</i> à Gangos</td><td>XP 80+, arme relique, Delubrum Reginae</td></tr>
+    <tr><td><input type="checkbox" aria-label="Extrêmes ShB"></td><td>Défis extrêmes</td><td>Quête annexe après chaque défi normal</td><td>Montures, pas indispensable</td></tr>
+    <tr><td><input type="checkbox" aria-label="Tribus ShB"></td><td>Tribus : Pixies, Qitari, Nains</td><td>Il Mheg, Rak'tika, Kholusia</td><td>Montures, glamour, peu d'XP pour vous</td></tr>
+    <tr><td><input type="checkbox" aria-label="Ishgard"></td><td>Restauration d'Ishgard</td><td>Ishgard, L'Assise</td><td>Très bon leveling d'artisanat</td></tr>
+    <tr><td><input type="checkbox" aria-label="Livraisons ShB"></td><td>Livraisons personnalisées</td><td>Ameliance, puis Anden après Endwalker</td><td>Gils, XP d'artisan</td></tr>
+    <tr><td><input type="checkbox" aria-label="Pêche en mer"></td><td>Pêche en mer</td><td>Limsa Lominsa, pêcheur</td><td>Nouvelle route en 7.5</td></tr>
+    <tr><td><input type="checkbox" aria-label="Vol Norvrandt"></td><td><b>Courants éthérés et vol</b></td><td>Chaque zone de Norvrandt</td><td>Indispensable pour les ALEA et les déplacements</td></tr>
+    <tr><td><input type="checkbox" aria-label="NG+"></td><td>Donjons optionnels, Trusts, New Game+</td><td>Journal, New Game+</td><td>Rejouer une histoire ou une quête de job manquée</td></tr>
+    <tr><td><input type="checkbox" aria-label="Chasses Norvrandt"></td><td>Chasses de Norvrandt</td><td>Contrats quotidiens</td><td>Sacs de noix</td></tr>
+    <tr><td><input type="checkbox" aria-label="Tales from the Shadows"></td><td>Tales from the Shadows</td><td><i>One Final Journey</i>, Mor Dhona, niv. 80</td><td>Histoire courte</td></tr>
+  </table></div>
+</section>
+
+<section id="anciens">
+  <div class="sh"><svg><use href="#i-flag"/></svg><h2>Rattrapage ARR, Heavensward, Stormblood</h2></div>
+  <p class="lead">Les déblocages souvent oubliés, par priorité. <span class="prog" id="pg"></span></p>
+  <span class="prio a">Indispensable</span>
+  <div class="list">
+    <label class="chk"><input type="checkbox"><span><b>Rang de Sous-lieutenant</b> (Second Lieutenant) dans votre grande compagnie : requis pour acheter un logement, ouvre aussi les escouades.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Glamour</b> : <i>If I Had a Glamour</i> (Thanalan occidental X:12 Y:14), commode à glamours et plaques. Gain de place énorme. La 7.5 a élargi l'Armoire.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Teintures</b> : <i>Color Your World</i>, niv. 15.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Servants</b> (retainers) et leurs tâches : stockage, vente au marché, objets.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Vol dans toutes les zones</b>, ARR compris : courants éthérés zone par zone.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Matérias</b> : sertissage (<i>Waking the Spirit</i>) et extraction (<i>Forging the Spirit</i>).</span></label>
+  </div>
+  <span class="prio b">Utile</span>
+  <div class="list">
+    <label class="chk"><input type="checkbox"><span>Escouades de grande compagnie : XP et objets.</span></label>
+    <label class="chk"><input type="checkbox"><span>Désynthèse (artisan niveau 30) : récupère des matériaux sur l'équipement de donjon.</span></label>
+    <label class="chk"><input type="checkbox"><span>Sacoche chocobo, compagnon chocobo, vitesse de monture par zone.</span></label>
+    <label class="chk"><input type="checkbox"><span>Raids normaux : Bahamut, Alexander, Omega.</span></label>
+    <label class="chk"><input type="checkbox"><span>Raids en alliance : Tour de Cristal (obligatoire), Shadow of Mhach, Return to Ivalice.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Hildibrand</b> (ARR, HW, SB) : prérequis des armes Manderville d'Endwalker.</span></label>
+    <label class="chk"><input type="checkbox"><span>Donjons optionnels (quêtes à icône bleue) : complètent la roulette Leveling.</span></label>
+    <label class="chk"><input type="checkbox"><span>JcJ : Crystalline Conflict et Frontline (niv. 30), récompenses de série.</span></label>
+    <label class="chk"><input type="checkbox"><span>Billets d'éthérite avec les sceaux de grande compagnie.</span></label>
+  </div>
+  <span class="prio c">Optionnel</span>
+  <div class="list">
+    <label class="chk"><input type="checkbox"><span>Anciennes armes reliques (Zodiac, Anima, Eureka) : glamour uniquement.</span></label>
+    <label class="chk"><input type="checkbox"><span>Gold Saucer : Triple Triad, courses de chocobos.</span></label>
+  </div>
+</section>
+
+<style>
+.houses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
+.h{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.h.rec{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.h h4{margin:0 0 4px;font:700 17px var(--body)} .h .px{font:700 21px var(--display);color:var(--gold2);margin:6px 0}
+.h p{margin:4px 0;font-size:15px} .h .tag{font:700 12px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+@media (max-width:900px){.houses{grid-template-columns:1fr 1fr}} @media (max-width:520px){.houses{grid-template-columns:1fr}}
+</style>
+<section id="logement">
+  <div class="sh"><svg><use href="#i-house"/></svg><h2>Logement</h2></div>
+  <p class="lead">Quatre façons d'avoir un chez-soi. Une seule est réaliste cette semaine.</p>
+  <div class="houses">
+    <div class="h rec"><span class="tag">Recommandé</span><h4>Appartement</h4><div class="px">500 000 gils</div><p>Niveau 50 et rang de Sous-lieutenant.</p><p>Pas de loterie, pas de démolition, dans tous les quartiers.</p></div>
+    <div class="h"><span class="tag">Si vous rejoignez une CL</span><h4>Chambre de compagnie libre</h4><div class="px">300 000 gils</div><p>La CL doit avoir une maison.</p><p>7.58 : on peut y renoncer à distance, meubles gardés 35 jours.</p></div>
+    <div class="h"><span class="tag">Plus tard</span><h4>Maison individuelle</h4><div class="px">3 à 50 M</div><p>Petit terrain 3 à 3,75 M, moyen 16 à 20 M, grand 40 à 50 M, plus un permis de 450 000 à 3 M.</p><p>Loterie : 5 jours d'inscription, 4 jours de résultats.</p></div>
+    <div class="h"><span class="tag">En groupe</span><h4>Maison de CL</h4><div class="px">Même grille</div><p>CL de rang 6, plus de 4 membres, 30 jours d'ancienneté.</p><p>Loterie également.</p></div>
+  </div>
+  <ul class="p">
+    <li><b>Quartiers :</b> La Brumée (Mist), Lavandière (Lavender Beds), La Coupe (Goblet), Shirogane, Empyrée (Ishgard, depuis 6.1).</li>
+    <li><b>Démolition automatique des maisons :</b> alerte à 30 jours sans visite, courriels à 35 et 42 jours, démolition à 45 jours (avis officiel du Lodestone). Entrez chez vous au moins une fois par mois.</li>
+    <li><b>7.5 :</b> plus de meubles autorisés (150 au lieu de 100 en appartement ou en chambre, 300 au lieu de 200 dans une petite maison).</li>
+    <li><b>8.x :</b> deux mises à jour majeures du logement sont annoncées, sans détail.</li>
+  </ul>
+  <div class="note"><b>Mon conseil.</b> Prenez un appartement dès que vous êtes Sous-lieutenant. Ne tentez la loterie qu'avec plusieurs millions de gils de côté, sur un petit terrain d'un quartier peu demandé, et attendez les annonces de la 8.x avant de viser plus grand.</div>
+</section>
+
+<style>
+.spoil{border-bottom:1px dashed var(--dps)}
+.js .spoil:not(.on){filter:blur(5px);cursor:pointer;user-select:none}
+.il{font-weight:700;color:var(--gold2)}
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:12px 0}
+.voc div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.voc b{display:block;color:var(--gold2)}
+.eti{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} @media (max-width:760px){.eti{grid-template-columns:1fr}}
+.eti .card{border-top:3px solid var(--rc)}
+</style>
+<section id="donjons">
+  <div class="sh"><svg><use href="#i-gate"/></svg><h2>Donjons et défis d'Endwalker</h2></div>
+  <ul class="p">
+    <li>4 joueurs : 1 tank, 1 soigneur, 2 DPS. Deux à trois packs de monstres entre chaque boss.</li>
+    <li>Chaque donjon exige un niveau et un <b>niveau d'objet (IL) minimum</b>. Au-dessus du niveau, vous êtes synchronisé.</li>
+    <li>Tous les donjons de l'épopée se font avec des PNJ par le Soutien de mission, ou avec des joueurs par la recherche de mission.</li>
+    <li>Les donjons de niveau 90 donnent des mémoquartz de poétique.</li>
+  </ul>
+  <p class="en">Les noms floutés révèlent des éléments d'intrigue. Cliquez pour les afficher.</p>
+  <div class="tw"><table>
+    <tr><th>Donjon</th><th>Niv.</th><th>IL min</th><th>Patch</th><th>Conseil, sans spoiler</th></tr>
+    <tr><td>The Tower of Zot</td><td>81</td><td class="il">500</td><td>6.0</td><td>Trois lanceuses de sorts : repérez la forme des zones (cercle ou anneau) avant qu'elles ne se résolvent</td></tr>
+    <tr><td>The Tower of Babil</td><td>83</td><td class="il">505</td><td>6.0</td><td>1<sup>er</sup> boss : magnétisme. Même charge, repoussé ; charges opposées, attiré</td></tr>
+    <tr><td>Vanaspati</td><td>85</td><td class="il">510</td><td>6.0</td><td>Zones au sol qui se chevauchent : restez mobile</td></tr>
+    <tr><td>Ktisis Hyperboreia</td><td>87</td><td class="il">515</td><td>6.0</td><td>Dernier boss : lisez les rayons et les reflets</td></tr>
+    <tr><td>The Aitiascope</td><td>89</td><td class="il">520</td><td>6.0</td><td>Combats rapides : s'écarter, puis se regrouper</td></tr>
+    <tr><td><span class="spoil" tabindex="0" role="button">The Dead Ends</span></td><td>90</td><td class="il">540</td><td>6.0</td><td>Dernier donjon de l'histoire 6.0</td></tr>
+    <tr><td>Smileton <span class="en">optionnel</span></td><td>90</td><td class="il">540</td><td>6.0</td><td><i>Cutting the Cheese</i>, Old Sharlayan X:11.8 Y:11.4</td></tr>
+    <tr><td>The Stigma Dreamscape <span class="en">optionnel</span></td><td>90</td><td class="il">540</td><td>6.0</td><td><i>Where No Loporrit Has Gone Before</i>, même PNJ</td></tr>
+    <tr><td>Alzadaal's Legacy</td><td>90</td><td class="il">560</td><td>6.1</td><td></td></tr>
+    <tr><td><span class="spoil" tabindex="0" role="button">The Fell Court of Troia</span></td><td>90</td><td class="il">575</td><td>6.2</td><td></td></tr>
+    <tr><td>Lapis Manalis</td><td>90</td><td class="il">590</td><td>6.3</td><td></td></tr>
+    <tr><td>The Aetherfont</td><td>90</td><td class="il">605</td><td>6.4</td><td>70 mémoquartz de poétique</td></tr>
+    <tr><td><span class="spoil" tabindex="0" role="button">The Lunar Subterrane</span></td><td>90</td><td class="il">620</td><td>6.5</td><td>100 mémoquartz de poétique</td></tr>
+  </table></div>
+  <div class="note"><b>Le piège du niveau d'objet.</b> Les donjons 6.1 à 6.5 demandent 560 à 620 d'IL. L'équipement de l'épopée ne suffit pas toujours : au niveau 90, achetez l'équipement Credendum (IL 660) avec vos mémoquartz de poétique.</div>
+
+  <h3 class="t">Défis</h3>
+  <ul class="p">
+    <li>Épopée 6.0 : The Dark Inside (83), <span class="spoil" tabindex="0" role="button">The Mothercrystal</span>, <span class="spoil" tabindex="0" role="button">The Final Day</span>.</li>
+    <li>Patchs 6.1 à 6.5 : <span class="spoil" tabindex="0" role="button">Storm's Crown, Mount Ordeals, The Voidcast Dais, The Abyssal Fracture</span>.</li>
+    <li>Chaque défi a une version extrême débloquée par une quête annexe : des montures surtout, à faire en recherche d'équipe une fois niveau 90.</li>
+  </ul>
+
+  <h3 class="t">Vocabulaire des mécaniques</h3>
+  <div class="voc">
+    <div><b>Package · stack</b>Tout le monde se regroupe sur le marqueur</div>
+    <div><b>Dispersion · spread</b>Chacun s'écarte</div>
+    <div><b>Tankbuster</b>Coup massif sur le tank : mitigation obligatoire</div>
+    <div><b>Dégâts de groupe · raidwide</b>Tout le monde est touché : mitigation et soins de groupe</div>
+    <div><b>Regard · gaze</b>Tournez le dos au boss</div>
+    <div><b>Projection · knockback</b>Anticipez la direction, ou Portée de bras / Stoïcisme</div>
+    <div><b>Liens · tethers</b>S'éloigner ou transmettre le lien, selon le combat</div>
+    <div><b>Tour</b>Quelqu'un doit se tenir dedans</div>
+    <div><b>Ligne · line stack</b>Regroupement en file face au boss</div>
+    <div><b>Enrage</b>Fin du combat si les dégâts sont trop faibles</div>
+  </div>
+
+  <h3 class="t">Étiquette par rôle</h3>
+  <div class="eti">
+    <div class="card" style="--rc:var(--tank)"><h4>Tank</h4><p>Gros pulls si le soigneur suit. Annoncez si vous découvrez le donjon.</p></div>
+    <div class="card" style="--rc:var(--heal)"><h4>Soigneur</h4><p>Faites des dégâts. Les DPS qui restent dans les zones ne sont pas votre priorité.</p></div>
+    <div class="card" style="--rc:var(--dps)"><h4>DPS</h4><p>Zone dès 3 cibles. Ne prenez jamais l'aggro avant le tank.</p></div>
+  </div>
+</section>
+
+<section id="endwalker">
+  <div class="sh"><svg><use href="#i-compass"/></svg><h2>Tout débloquer dans Endwalker</h2></div>
+  <h3 class="t">Pendant l'épopée 6.0 (80 à 90)</h3>
+  <div class="list">
+    <label class="chk"><input type="checkbox"><span><b>Courants éthérés et vol</b> dans chaque zone : Labyrinthos, Thavnair, Garlemald, Mare Lamentorum, Elpis, Ultima Thule.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Quêtes de rôle</b> dès 85 à Radz-at-Han (voir la section jobs).</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Sage</b> : <i>Sage's Path</i>, Limsa Lominsa, Entrepont X:9.4 Y:12.9. Niveau 70 requis.</span></label>
+    <label class="chk"><input type="checkbox"><span><b>Faucheur</b> (Reaper) : <i>The Killer Instinct</i>, Ul'dah, Faubourg de Nald X:13 Y:9. Niveau 70 requis.</span></label>
+    <label class="chk"><input type="checkbox"><span>Tribus Arkasodara (Thavnair) et Loporrits (Mare Lamentorum) dès que leurs zones sont ouvertes.</span></label>
+  </div>
+  <h3 class="t">Après la quête finale <i>Endwalker</i></h3>
+  <div class="tw"><table>
+    <tr><th>Fait</th><th>Déblocage</th><th>Quête, PNJ, lieu</th><th>Prérequis</th></tr>
+    <tr><td><input type="checkbox" aria-label="Île sanctuaire"></td><td><b>Île sanctuaire</b></td><td><i>Seeking Sanctuary</i>, Clueless Crier, Old Sharlayan X:11.9 Y:11.0</td><td>Fin de la 6.0</td></tr>
+    <tr><td><input type="checkbox" aria-label="Asphodelos"></td><td><b>Pandæmonium : Asphodelos</b></td><td><i>The Crystal from Beyond</i>, Nemjiji, Old Sharlayan X:9.6 Y:11.9</td><td>IL 565</td></tr>
+    <tr><td><input type="checkbox" aria-label="Abyssos"></td><td>Pandæmonium : Abyssos</td><td><i>An Unwelcome Visitor</i>, Claudien, Labyrinthos X:8.6 Y:27.5</td><td>IL 585</td></tr>
+    <tr><td><input type="checkbox" aria-label="Anabaseios"></td><td>Pandæmonium : Anabaseios</td><td><i>Eater of Souls</i>, Ruissenaud, Labyrinthos X:8.6 Y:27.5</td><td>IL 615</td></tr>
+    <tr><td><input type="checkbox" aria-label="Myths of the Realm"></td><td><b>Myths of the Realm</b> (alliance : Aglaia, Euphrosyne, Thaleia)</td><td><i>A Mission in Mor Dhona</i>, Fresh-faced Student, Old Sharlayan X:9.1 Y:11.5</td><td>Épopée 6.1 (<i>A Brother's Grief</i>), IL 565</td></tr>
+    <tr><td><input type="checkbox" aria-label="Hildibrand EW"></td><td>Hildibrand, suite Endwalker</td><td><i>The Sleeping Gentleman</i>, Radz-at-Han</td><td>Hildibrand ARR à SB</td></tr>
+    <tr><td><input type="checkbox" aria-label="Manderville"></td><td><b>Armes Manderville</b></td><td><i>Make It a Manderville</i>, Radz-at-Han X:11.8 Y:11.2, puis Gerolt X:12.0 Y:7.1</td><td>Hildibrand EW, niv. 90</td></tr>
+    <tr><td><input type="checkbox" aria-label="Eureka Orthos"></td><td>Eureka Orthos</td><td><i>Delve into Myth</i>, Mor Dhona (coordonnées divergentes selon les sources)</td><td>Niv. 81, étage 50 du Palais des morts</td></tr>
+    <tr><td><input type="checkbox" aria-label="Marques élites"></td><td>Marques élites</td><td><i>Perfect Specimens</i>, Northota, Old Sharlayan X:11.7 Y:13.2</td><td>Niv. 90</td></tr>
+    <tr><td><input type="checkbox" aria-label="Variantes"></td><td>Donjons à variantes et critères</td><td><i>A Key to the Past</i>, Old Sharlayan</td><td>Niv. 90</td></tr>
+    <tr><td><input type="checkbox" aria-label="Stone Sky Sea 90"></td><td>Stone, Sky, Sea niveau 90</td><td>Sharp-eyed Radiant, Palaka's Stand, Thavnair</td><td>Fin de la 6.0, <i>A Striking Opportunity</i></td></tr>
+    <tr><td><input type="checkbox" aria-label="Splendorous"></td><td>Outils Splendorous</td><td><i>An Original Improvement</i>, Cristarium</td><td>Artisan ou récolteur niv. 90</td></tr>
+    <tr><td><input type="checkbox" aria-label="Omicron"></td><td>Tribu Omicron</td><td>Ultima Thule</td><td>Fin de la 6.0</td></tr>
+    <tr><td><input type="checkbox" aria-label="Anden Margrat"></td><td>Livraisons Anden, Margrat, Studium</td><td>Cristarium, Old Sharlayan</td><td>Fin de la 6.0</td></tr>
+    <tr><td><input type="checkbox" aria-label="Tataru"></td><td>Tataru's Grand Endeavor</td><td>Au fil des patchs 6.x</td><td>Narratif, facultatif</td></tr>
+  </table></div>
+  <h3 class="t">Équipement par palier</h3>
+  <div class="two">
+    <div class="card"><h4>80 à 89</h4><p>L'épopée et les donjons suffisent. N'achetez rien.</p></div>
+    <div class="card"><h4>90</h4><p>Credendum IL 660 en poétique, d'abord pour le job principal. Dawntrail remplace tout dès le niveau 91.</p></div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} @media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.step>h4{margin:0;padding:10px 14px;background:var(--panel2);font:700 16px var(--display);color:var(--gold2)}
+.step .chk{font-size:15.5px}
+.traps{counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;list-style:none} @media (max-width:760px){.traps{grid-template-columns:1fr}}
+.traps li{counter-increment:t;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--dps);border-radius:6px;padding:10px 14px;font-size:15.5px}
+.traps li::before{content:counter(t) ". ";font-weight:700;color:var(--dps)}
+</style>
+<section id="route">
+  <div class="sh"><svg><use href="#i-flag"/></svg><h2>Feuille de route</h2></div>
+  <div class="steps">
+    <div class="step"><h4>Première session, 2 à 3 h</h4>
+      <label class="chk"><input type="checkbox"><span>Refaire les barres d'actions : retirer les icônes rouges, afficher les jauges de job et la barre d'incantation ennemie.</span></label>
+      <label class="chk"><input type="checkbox"><span>Astromancien : macros de soin au survol et ciblage au sol de l'Étoile terrestre.</span></label>
+      <label class="chk"><input type="checkbox"><span>Finir les quêtes de job en attente (70 et moins).</span></label>
+      <label class="chk"><input type="checkbox"><span>10 minutes de mannequin par job avec l'ouverture de The Balance.</span></label>
+      <label class="chk"><input type="checkbox"><span>Une roulette Leveling en Paladin ou Astromancien.</span></label>
+    </div>
+    <div class="step"><h4>Première semaine</h4>
+      <label class="chk"><input type="checkbox"><span>Wondrous Tails et Carnet de défis.</span></label>
+      <label class="chk"><input type="checkbox"><span>Roulettes quotidiennes sur 2 jobs.</span></label>
+      <label class="chk"><input type="checkbox"><span>Rang de Sous-lieutenant, puis un appartement.</span></label>
+      <label class="chk"><input type="checkbox"><span>Épopée jusqu'au niveau 85, puis quêtes de rôle.</span></label>
+      <label class="chk"><input type="checkbox"><span>Courants éthérés au fil des zones.</span></label>
+    </div>
+    <div class="step"><h4>En parallèle de l'épopée</h4>
+      <label class="chk"><input type="checkbox"><span>Eden, YoRHa, Werlyt pour l'histoire.</span></label>
+      <label class="chk"><input type="checkbox"><span>Hildibrand, en vue des armes Manderville.</span></label>
+      <label class="chk"><input type="checkbox"><span>Bozja pour monter le Machiniste.</span></label>
+      <label class="chk"><input type="checkbox"><span>Après la 6.0 : Pandæmonium, Myths of the Realm, île sanctuaire.</span></label>
+      <label class="chk"><input type="checkbox"><span>Dépenser les mémoquartz de poétique avant le 19 février 2027.</span></label>
+    </div>
+  </div>
+  <h3 class="t">Routine</h3>
+  <div class="tw"><table>
+    <tr><th>Rythme</th><th>Quoi</th></tr>
+    <tr><td>Quotidien <span class="en">reset 15 h UTC</span></td><td>Roulettes, contrats de chasse, tribus</td></tr>
+    <tr><td>Hebdomadaire <span class="en">mardi 8 h UTC</span></td><td>Wondrous Tails, Carnet de défis, Fashion Report</td></tr>
+    <tr><td>Mensuel</td><td>Passer la porte de votre logement</td></tr>
+  </table></div>
+  <h3 class="t">Sept pièges</h3>
+  <ol class="traps">
+    <li><b>Guides périmés.</b> Un guide Astromancien qui parle de Redraw, de sceaux ou d'Astrodyne date d'avant la 7.0. Un guide Paladin qui fait de Lame étripante un combo date d'avant la 6.3.</li>
+    <li><b>Dépenser des gils en équipement 80-89.</b> L'épopée le remplace.</li>
+    <li><b>Garder ses mémoquartz de poétique.</b> Supprimés en 8.0.</li>
+    <li><b>Négliger l'IL</b> pour les donjons 6.1 à 6.5.</li>
+    <li><b>Confondre fin de l'histoire et fin du contenu.</b> La plupart des déblocages viennent après la quête finale.</li>
+    <li><b>Croire qu'un soigneur ne fait que soigner.</b> Faites des dégâts.</li>
+    <li><b>Surinvestir avant la 8.0.</b> Les modes Evolved et la refonte de l'équipement vont rebattre les cartes.</li>
+  </ol>
+</section>
+
+<section id="reserves">
+  <div class="sh"><svg><use href="#i-scroll"/></svg><h2>Réserves et sources</h2></div>
+  <ul class="p">
+    <li><b>Noms français.</b> Les noms d'actions des trois jobs ont été relus sur le Guide des jobs officiel (fr.finalfantasyxiv.com/jobguide). Les noms de quêtes, de donjons et de PNJ sont laissés en anglais, tels que les guides et les bases de données les citent.</li>
+    <li><b>Chiffres de seconde main.</b> Les prix du logement viennent de Console Games Wiki, pas d'une page officielle. Le bonus Mentor est incertain (20 % ou 50 %).</li>
+    <li><b>Evercold.</b> Tout ce qui concerne la 8.0 est annoncé mais pas en jeu, et peut changer d'ici février 2027.</li>
+    <li><b>Non vérifié.</b> Coordonnées de <i>Delve into Myth</i>, nom de la première quête de rôle DPS physique à distance, quête exacte de la commode à glamours.</li>
+    <li><b>Illustrations.</b> Dessins originaux : les images du jeu appartiennent à Square Enix et ne sont pas reproduites ici.</li>
+  </ul>
+  <h3 class="t">Sources principales</h3>
+  <ul class="p">
+    <li><a href="https://fr.finalfantasyxiv.com/jobguide/paladin/">Guide des jobs officiel : Paladin</a>, <a href="https://fr.finalfantasyxiv.com/jobguide/astrologian/">Astromancien</a>, <a href="https://fr.finalfantasyxiv.com/jobguide/machinist/">Machiniste</a></li>
+    <li>The Balance : <a href="https://www.thebalanceffxiv.com/jobs/tanks/paladin/basic-guide/">Paladin</a>, <a href="https://www.thebalanceffxiv.com/jobs/healers/astrologian/leveling-guide/">Astromancien</a>, <a href="https://www.thebalanceffxiv.com/jobs/ranged/machinist/leveling-guide/">Machiniste</a></li>
+    <li>Icy Veins : <a href="https://www.icy-veins.com/ffxiv/paladin-guide">Paladin</a>, <a href="https://www.icy-veins.com/ffxiv/machinist-guide">Machiniste</a>, <a href="https://www.icy-veins.com/ffxiv/news/stop-hoarding-poetics-final-fantasy-xiv-is-removing-them-in-evercold/">suppression des poétiques</a></li>
+    <li>Console Games Wiki : <a href="https://ffxiv.consolegameswiki.com/wiki/Content_Unlock">Content Unlock</a>, <a href="https://ffxiv.consolegameswiki.com/wiki/Dungeons">Dungeons</a>, <a href="https://ffxiv.consolegameswiki.com/wiki/Allagan_Tomestones">Allagan Tomestones</a>, <a href="https://ffxiv.consolegameswiki.com/wiki/Experience">Experience</a>, <a href="https://ffxiv.consolegameswiki.com/wiki/Role_Quests">Role Quests</a>, <a href="https://ffxiv.consolegameswiki.com/wiki/Stone,_Sky,_Sea">Stone, Sky, Sea</a>, <a href="https://ffxiv.consolegameswiki.com/wiki/Evercold">Evercold</a></li>
+    <li>Lodestone : <a href="https://na.finalfantasyxiv.com/jobguide/adjustments/">ajustements des jobs</a>, <a href="https://na.finalfantasyxiv.com/lodestone/playguide/db/quest/8e914168c97">A Mission in Mor Dhona</a></li>
+    <li><a href="https://www.gematsu.com/2026/10/final-fantasy-xiv-evercold-expansion-delayed-to-february-23-2027">Gematsu : date d'Evercold</a>, <a href="https://ffxiv.gamerescape.com/wiki/Guide:Shadowbringers_Progression_and_Level_Locked_Content">Gamer Escape : progression Shadowbringers</a>, <a href="https://ffxiv.jeuxonline.info/article/15008/analyse-approfondie-jobs-final-fantasy-xiv-dawntrail">JeuxOnLine : jobs de Dawntrail</a></li>
+  </ul>
+  <p class="en">Guide établi le 6 décembre 2026 pour le patch 7.58.</p>
+</section>
+
+</main>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  // Compte à rebours Evercold
+  var d=Math.ceil((new Date(2027,1,23)-new Date())/864e5), cd=document.getElementById('cd');
+  if(cd&&d>0) cd.textContent='· J-'+d;
+  // Onglets de jobs
+  var tabs=[].slice.call(document.querySelectorAll('.tab')), panels=['pld','ast','mch'].map(function(i){return document.getElementById(i)});
+  function show(id){tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.t===id)});panels.forEach(function(p){p.hidden=p.id!==id})}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.dataset.t)});
+    t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(k){var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n.dataset.t)}})});
+  show('pld');
+  // Spoilers
+  document.querySelectorAll('.spoil').forEach(function(s){function r(){s.classList.add('on')}s.addEventListener('click',r);s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();r()}})});
+  // Cases à cocher mémorisées sur cet appareil
+  var KEY='ffxiv-reprise-v1', st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return 'c'+h}
+  var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox]'));
+  var anc=[].slice.call(document.querySelectorAll('#anciens input')), pg=document.getElementById('pg');
+  function prog(){if(pg) pg.textContent=anc.filter(function(b){return b.checked}).length+' / '+anc.length+' faits'}
+  boxes.forEach(function(b){
+    var label=b.getAttribute('aria-label')||(b.closest('label')||b.parentNode).textContent.trim().slice(0,60);
+    var id=hash((b.closest('section')||{}).id+label); b.id=id;
+    if(st[id]) b.checked=true;
+    b.addEventListener('change',function(){st[id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}prog()});
+  });
+  prog();
+})();
+</script>
+</body>
+</html>
