@@ -1,0 +1,74 @@
+---
+id: game.systemes.defis.liste-endwalker-et-dawntrail
+titre: "Défis d'Endwalker et de Dawntrail"
+type: reference
+resume: "Tous les défis d'Endwalker et de Dawntrail (niveau 90 et 100), extrêmes et irréel (Le domaine de Shinryu)."
+tags: ["defis", "trials", "liste"]
+publics: ["tous"]
+patch: "7.58"
+maj: 2026-12-06
+fiabilite: O
+perime_apres: 2027-02-19
+sources:
+  - sources/game/systemes-c.md#defis
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour"]
+---
+
+Liste des défis d'Endwalker (niveaux 83 à 90) et de Dawntrail (niveaux 93 à 100), patch 7.58. Les noms marqués `SPOILER` révèlent des éléments d'intrigue : ne pas les lire avant d'avoir fini l'épopée correspondante.
+
+Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un défi normal un peu plus long, sans difficulté supplémentaire notable `[R]`.
+
+## Endwalker
+### Défis normaux et brutaux
+| Défi (FR — EN) | Niv. | IL min | Joueurs |
+|---|---|---|---|
+| Le Cristal-mère — the Mothercrystal `SPOILER` | 89 | — | 8 |
+| Le Répons final — the Final Day `SPOILER` | 90 | 540 | 8 |
+| Le Cratère des Martyrs — the Dark Inside | 83 | — | 8 |
+| La Toison des tempêtes — Storm's Crown `SPOILER` | 90 | 585 | 8 |
+| Le Mont du Supplice — Mount Ordeals `SPOILER` | 90 | 595 | 8 |
+| La Chaire de l'Exilée — the Voidcast Dais `SPOILER` | 90 | 615 | 8 |
+| La Fracture abyssale — the Abyssal Fracture `SPOILER` | 90 | 625 | 8 |
+
+### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+| Défi (FR — EN) | Niv. | IL min | Joueurs |
+|---|---|---|---|
+| Le Cristal-mère (extrême) — the Minstrel's Ballad: Hydaelyn's Call `SPOILER` | 90 | 560 | 8 |
+| Le Cratère des Martyrs (extrême) — the Minstrel's Ballad: Zodiark's Fall `SPOILER` | 90 | 560 | 8 |
+| Le Répons final (extrême) — the Minstrel's Ballad: Endsinger's Aria `SPOILER` | 90 | 580 | 8 |
+| La Toison des tempêtes (extrême) — Storm's Crown (Extreme) `SPOILER` | 90 | 600 | 8 |
+| Le Mont du Supplice (extrême) — Mount Ordeals (Extreme) `SPOILER` | 90 | 610 | 8 |
+| La Chaire de l'Exilée (extrême) — the Voidcast Dais (Extreme) `SPOILER` | 90 | 630 | 8 |
+| La Fracture abyssale (extrême) — the Abyssal Fracture (Extreme) `SPOILER` | 90 | 640 | 8 |
+
+## Dawntrail
+### Défis normaux et brutaux
+| Défi (FR — EN) | Niv. | IL min | Joueurs |
+|---|---|---|---|
+| Worqor Lar Dor | 93 | — | 8 |
+| Interphos — the Interphos `SPOILER` | 100 | 670 | 8 |
+| Le Pinacle de l'Éternité — Everkeep `SPOILER` | 99 | — | 8 |
+| Le Sanctuaire du Serment — Recollection `SPOILER` | 100 | 715 | 8 |
+| Chasse à l'Arkveld Gardien — the Windward Wilds | 100 | 725 | 8 |
+| La Nécropole intemporelle — the Ageless Necropolis `SPOILER` | 100 | 725 | 8 |
+| Le Convoi maléfique — Hell on Rails | 100 | 745 | 8 |
+| L'Anticréation — the Unmaking `SPOILER` | 100 | 755 | 8 |
+
+### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+| Défi (FR — EN) | Niv. | IL min | Joueurs |
+|---|---|---|---|
+| Worqor Lar Dor (extrême) — Worqor Lar Dor (Extreme) | 100 | 690 | 8 |
+| Le Pinacle de l'Éternité (extrême) — Everkeep (Extreme) `SPOILER` | 100 | 690 | 8 |
+| Interphos (extrême) — the Minstrel's Ballad: Sphene's Burden `SPOILER` | 100 | 710 | 8 |
+| Le Sanctuaire du Serment (extrême) — Recollection (Extreme) `SPOILER` | 100 | 730 | 8 |
+| Chasse à l'Arkveld Gardien (extrême) — the Windward Wilds (Extreme) | 100 | 740 | 8 |
+| La Nécropole intemporelle (extrême) — the Minstrel's Ballad: Necron's Embrace `SPOILER` | 100 | 740 | 8 |
+| Le Convoi maléfique (extrême) — Hell on Rails (Extreme) | 100 | 760 | 8 |
+| L'Anticréation (extrême) — the Unmaking (Extreme) `SPOILER` | 100 | 770 | 8 |
+| Le domaine de Shinryu (irréel) — Shinryu's Domain (Unreal) | 100 | 690 | 8 |
+
+- Au niveau 100 la mission aléatoire « défis » prend les défis normaux de Dawntrail (voir [[game.systemes.roulettes.liste-des-roulettes]]).
+- Défi irréel : Le domaine de Shinryu (irréel), IL 690 : un seul irréel est disponible à la fois ; il s'ouvre via le mini-jeu des Faux Hollows `[R]`.
+- Evercold (8.0) ajoutera de nouveaux défis ; cette note sera à revoir `[R]`.
+
+Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.dawntrail.carrefour]], [[game.systemes.defis.carrefour]].

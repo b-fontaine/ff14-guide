@@ -1,0 +1,31 @@
+---
+id: game.systemes.raids.sadique-et-fatal
+titre: "Sadique et fatal : à quoi ça sert (et pourquoi les ignorer)"
+type: fiche
+resume: "Le sadique (Savage) est la version difficile d'un raid à 8 ; le fatal (Ultimate) est le défi le plus dur : hors périmètre d'un joueur occasionnel."
+tags: ["sadique", "savage", "fatal", "ultimate", "hors-perimetre"]
+publics: ["reprise", "niveau-max"]
+patch: "7.58"
+maj: 2026-12-06
+fiabilite: R
+sources:
+  - sources/game/systemes-c.md#raids
+liens: ["game.systemes.raids.liste-raids-alliance", "game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour"]
+---
+
+Deux niveaux de difficulté dépassent le « normal » des raids. Ils sont expliqués ici pour qu'on sache de quoi parlent les autres joueurs ; un occasionnel n'en a pas besoin.
+
+## Sadique (*Savage*)
+- Même boss que le raid normal, mécaniques plus dures, plus de PV, limite de temps ; version « (sadique) » dans l'Outil de mission `[O]` `[R]`.
+- Sort 1 à 2 semaines après le raid normal ; IL min de 15 à 25 plus élevé ; se joue en Recherche d'équipe ou en groupe fixe `[R]`.
+- Donne les meilleures armes et armures ; sans intérêt pour qui joue une heure par soir `[R]`.
+
+## Fatal (*Ultimate*)
+- Un seul combat à 8, sans recherche automatique, qui recommence au début à chaque échec ; débloqué en finissant le 4e combat sadique du palier précédent chez le ménestrel errant `[R]`.
+- Liste des fatals actuels (FR) `[O]` : L'Abîme infini de Bahamut, La Fantasmagorie d'Ultima, L'Odyssée d'Alexander, La Guerre du chant des dragons, Le Protocole Oméga, Avenirs réécrits, Danse démente.
+- Récompense : armes à effet spécial, titres, plaques d'aventurier `[R]`.
+
+## Et le « chaotique » ?
+Raid en alliance difficile (La Tour de Ténèbres) ; voir [[game.systemes.raids.liste-raids-alliance]].
+
+Voir aussi : [[game.systemes.raids.raids-normaux-fonctionnement]], [[game.systemes.raids.carrefour]], [[game.glossaire.lexique.carrefour]].

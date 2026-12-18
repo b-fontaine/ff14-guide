@@ -1,0 +1,26 @@
+---
+id: game.systemes.defis.carrefour
+titre: "Défis (trials) — sommaire"
+type: carrefour
+resume: "Point d'entrée sur les défis : types, listes par extension, déblocage des extrêmes, montures, recherche d'équipe."
+tags: ["defis", "trials", "sommaire"]
+publics: ["tous"]
+patch: "7.58"
+maj: 2026-12-06
+fiabilite: R
+sources:
+  - sources/game/systemes-c.md#defis
+liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour"]
+---
+
+Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
+
+- [[game.systemes.defis.types-de-defis]] : normal, brutal, extrême, irréel.
+- [[game.systemes.defis.liste-a-realm-reborn-et-heavensward]] : défis des deux premières extensions.
+- [[game.systemes.defis.liste-stormblood-et-shadowbringers]] : niveaux 70 et 80.
+- [[game.systemes.defis.liste-endwalker-et-dawntrail]] : niveaux 83 à 100, dont l'irréel.
+- [[game.systemes.defis.deblocage-extremes]] : quêtes de départ des extrêmes et de l'irréel.
+- [[game.systemes.defis.recompenses-montures]] : coffres, totems, montures.
+- [[game.systemes.defis.lancer-en-recherche-equipe]] : comment monter un extrême avec d'autres joueurs.
+
+Voir aussi : [[game.systemes.donjons.carrefour]], [[game.systemes.roulettes.carrefour]], [[game.systemes.raids.carrefour]].

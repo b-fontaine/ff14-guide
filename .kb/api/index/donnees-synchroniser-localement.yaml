@@ -1,0 +1,41 @@
+theme: donnees-synchroniser-localement
+titre: Synchroniser les données du jeu en local
+description: 'Les notes à lire pour garder une copie locale à jour : CSV, SQLite, versions, licences, limites de débit.'
+mots_cles:
+- synchronisation
+- copie locale
+- SQLite
+- patch
+- cache
+questions:
+- Comment garder une copie locale des données à jour ?
+- Quelle fréquence de mise à jour ?
+notes:
+- id: api.donnees.datamining.csv-ffxiv-datamining
+  chemin: .kb/api/donnees/datamining/csv-ffxiv-datamining.md
+  resume: 'Le dépôt xivapi/ffxiv-datamining publie toutes les feuilles du jeu en CSV, par langue, avec un commit par patch (dernier : 7.58h1, 2026-12-01) ; idéal pour une copie locale.'
+- id: api.donnees.datamining.export-sqlite
+  chemin: .kb/api/donnees/datamining/export-sqlite.md
+  resume: Un script Python de 15 lignes télécharge un CSV de ffxiv-datamining et le charge dans une table SQLite ; testé sur la feuille Mount en français.
+- id: api.donnees.general.choix-source
+  chemin: .kb/api/donnees/general/choix-source.md
+  resume: XIVAPI v2 pour lire les feuilles du jeu à la demande, les JSON de Teamcraft ou les CSV pour une copie locale, Universalis pour les prix, FFLogs pour les combats ; rien de fiable pour le personnage
+    côté API.
+- id: api.donnees.general.licences-conditions
+  chemin: .kb/api/donnees/general/licences-conditions.md
+  resume: Les données appartiennent à Square Enix ; les outils sont sous licences libres (MIT, WTFPL, AGPL) ; un usage non commercial avec la mention « © SQUARE ENIX » est le cadre le plus sûr, et rien
+    n'est garanti pour le reste.
+- id: api.donnees.general.versions-patch
+  chemin: .kb/api/donnees/general/versions-patch.md
+  resume: XIVAPI expose chaque version (7.0 … 7.58, latest) ; épingler une version rend les résultats reproductibles, et la 8.0 (2027-02-23) obligera à tout resynchroniser.
+- id: api.donnees.teamcraft.lire-les-json
+  chemin: .kb/api/donnees/teamcraft/lire-les-json.md
+  resume: Télécharger quests.json, l'ouvrir comme un dictionnaire indexé par identifiant et lire name.fr ; même schéma d'identifiants que XIVAPI.
+- id: api.donnees.universalis.limites-de-debit
+  chemin: .kb/api/donnees/universalis/limites-de-debit.md
+  resume: Une rafale de 80 requêtes simultanées a produit 2 réponses 429 ; les limites officielles chiffrées n'ont pas pu être lues, donc limiter le débit côté client et mettre en cache.
+- id: api.donnees.xivapi.pagination-et-limites
+  chemin: .kb/api/donnees/xivapi/pagination-et-limites.md
+  resume: Les feuilles se parcourent avec limit et after, les recherches avec le curseur next ; aucune limite de débit n'est documentée et 60 requêtes parallèles ont toutes réussi.
+voir_aussi:
+- donnees-general

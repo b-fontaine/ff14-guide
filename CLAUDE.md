@@ -1,0 +1,44 @@
+# FF14 pour les papas
+
+Guide de Final Fantasy XIV pour joueurs occasionnels. Le dépôt contient une base de connaissances, pas encore d'application.
+
+## Répondre à une question sur le jeu ou sur les API : chercher d'abord dans la base
+
+Avant de répondre de mémoire ou de chercher sur le web, consulter `.kb/` :
+
+1. `uv run tools/kb_search.py <mots>` (accents et casse ignorés ; `--base game|api`, `-n 20`).
+2. Ou partir de `.kb/index.yaml`, choisir une famille, ouvrir `.kb/<base>/familles/<famille>.yaml` pour choisir un index par `titre` ou `mots_cles`, ouvrir `.kb/<base>/index/<theme>.yaml`, puis lire les notes listées.
+3. Lire la note `carrefour.md` du sujet, puis suivre ses liens `[[id]]` (`game.jobs.paladin.rotation` → `.kb/game/jobs/paladin/rotation.md`).
+4. Pour le détail brut ou l'URL d'origine, suivre le champ `sources` de la note vers `sources/`.
+
+Ne chercher ailleurs que si la base ne répond pas, et le dire.
+
+## Répondre
+
+- Citer les notes utilisées (chemin) et reprendre leurs étiquettes de fiabilité : `[O]` officiel, `[R]` source tierce, `[V]` recoupé, `[M]` non revérifié, `[?]` incertain. Ne jamais présenter un `[M]` ou un `[?]` comme un fait.
+- La base décrit le **patch 7.58 au 2026-12-06**. Signaler toute note dont `perime_apres` est dépassé (Evercold 8.0 sort le 2027-02-23).
+- Public : un parent qui joue une heure le soir. Français, noms d'actions en français officiel suivis de l'anglais, pas de jargon de raid sans explication, pas de spoiler d'histoire.
+
+## Organisation
+
+| Chemin | Contenu |
+|---|---|
+| `.kb/game/` | guides par public, extensions, rôles, jobs, artisanat, récolte, systèmes, vol, reliques, glossaire |
+| `.kb/api/` | données du jeu, état du personnage, outils de l'éditeur, synchronisation |
+| `.kb/index.yaml` | index racine : liste les familles d'index |
+| `.kb/*/familles/*.yaml` | une famille = la liste de ses index (générés, ne pas éditer) |
+| `.kb/*/index/*.yaml` | petits index thématiques : la liste de leurs notes |
+| `.kb/registre-carrefours.yaml` | identifiants fixes des notes carrefour |
+| `sources/` | compilations des sources lues, par thème |
+| `tools/` | `kb_search.py`, `kb_check.py`, `kb_index.py` ; `progression.py` situe un joueur à partir de ses quêtes lues sur le Lodestone |
+| `data/` | données personnelles du joueur et caches du jeu : ignoré par git, ne jamais le commiter ni le citer dans la base |
+
+## Modifier la base
+
+Suivre `.kb/CONVENTIONS.md` (une note = une idée, en-tête YAML, liens, étiquettes, sources). Après toute modification :
+
+```bash
+uv run tools/kb_index.py && uv run tools/kb_check.py
+```
+
+`kb_check.py` doit finir sur `0 erreur(s)`. Ne jamais inventer une coordonnée, un PNJ, un nom de quête ou un nom français : sans source lue, étiqueter `[M]` ou `[?]`. Les noms français officiels se lisent dans XIVAPI v2 (`language=fr`), voir `.kb/api/donnees/xivapi/carrefour.md`.

@@ -1,0 +1,47 @@
+theme: synchronisation-general
+titre: Synchronisation avec une base locale
+description: Architecture, schéma SQLite, fréquences, détection de patch et RGPD.
+mots_cles:
+- synchronisation
+- sqlite
+- cache
+- etag
+- rgpd
+- patch
+questions:
+- Comment synchroniser les données du joueur ?
+- À quelle fréquence relire le Lodestone ?
+- Que faire pour le RGPD ?
+- Combien de requêtes par seconde puis-je envoyer, et que faire sur une erreur 429 ?
+notes:
+- id: api.synchronisation.general.carrefour
+  chemin: .kb/api/synchronisation/general/carrefour.md
+  resume: 'Architecture conseillée pour stocker personnage, actualités et fiches : base SQLite, clés stables, ETag quand il marche, débit bas, reprise sur erreur,
+    RGPD.'
+- id: api.synchronisation.general.architecture
+  chemin: .kb/api/synchronisation/general/architecture.md
+  resume: Un petit planificateur lit les sources une à une, via un client HTTP poli, normalise le résultat et l'écrit en transaction dans SQLite ; le reste du guide
+    ne lit que la base.
+- id: api.synchronisation.general.schema-et-identifiants
+  chemin: .kb/api/synchronisation/general/schema-et-identifiants.md
+  resume: 'Clés : ID Lodestone du personnage (petit entier), ID de compagnie libre en TEXTE (dépasse l''entier signé 64 bits), hachages de la base de données ; les
+    jalons non lisibles sont déclarés par le joueur.'
+- id: api.synchronisation.general.frequences-et-cache
+  chemin: .kb/api/synchronisation/general/frequences-et-cache.md
+  resume: Relire un personnage rarement (à la demande, au plus 1 fois par jour), les actualités toutes les 30 à 60 minutes ; ETag seulement là où il est honoré (FFXIV
+    Collect), pas au Lodestone.
+- id: api.synchronisation.general.detection-patch-et-reprise
+  chemin: .kb/api/synchronisation/general/detection-patch-et-reprise.md
+  resume: Surveiller le bandeau de version de la base de données d'Éorzéa et le flux d'actualités ; au changement, invalider les caches ; sur erreur, reprendre depuis
+    la file selon la règle unique de débit.
+- id: api.synchronisation.general.rgpd
+  chemin: .kb/api/synchronisation/general/rgpd.md
+  resume: Un nom de personnage lié à un joueur est une donnée personnelle ; stocker le minimum, avec consentement, durée limitée et suppression sur demande.
+- id: api.synchronisation.general.regle-de-debit
+  chemin: .kb/api/synchronisation/general/regle-de-debit.md
+  resume: 'Règle unique pour toutes les sources externes : 1 requête par seconde par hôte, une seule en vol, et sur 429 ou 5xx arrêt de l''hôte puis reprise espacée
+    (1, 2, 4... minutes, plafond 1 heure).'
+voir_aussi:
+- personnage-general
+- editeur-lodestone
+- editeur-conditions-utilisation
