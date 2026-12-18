@@ -1,0 +1,343 @@
+---
+import Base from '../layouts/Base.astro';
+import ProfilForm from '../components/ProfilForm.astro';
+import Cristal from '../components/Cristal.astro';
+import { parcours, guides, meta, u, PRIORITES, ORDRE_PRIORITES, NOM_SITE, dateFr, type Priorite } from '../lib/site';
+
+const carrefour = (chemin: string) => guides.find((g) => g.chemin === chemin)!;
+const ENTREES = [
+  {
+    titre: 'Je débute',
+    texte: "Premier personnage, ou essai gratuit : l'essentiel pour bien démarrer sans se perdre.",
+    note: carrefour('guides/debuter/carrefour'),
+    autre: carrefour('guides/essai-gratuit/carrefour'),
+  },
+  {
+    titre: 'Je reviens',
+    texte: 'Après des mois ou des années de pause : retrouver ses marques, et ce qui a changé.',
+    note: carrefour('guides/reprise/carrefour'),
+  },
+  {
+    titre: 'Je suis au niveau maximum',
+    texte: "L'épopée est finie ou presque : quoi faire de ses soirées au niveau 100.",
+    note: carrefour('guides/niveau-max/carrefour'),
+  },
+];
+const ordrePrio = Object.fromEntries(ORDRE_PRIORITES.map((p, i) => [p, i]));
+const apercu = [...parcours.items].sort((a, b) => ordrePrio[a.priorite] - ordrePrio[b.priorite] || a.niv - b.niv);
+---
+<Base titre={NOM_SITE} page="accueil">
+  <section class="accueil-haut">
+    <div class="intro apparait">
+      <p class="surtitre">Final Fantasy XIV · patch {meta.patch}</p>
+      <h1>Ce que vous pouvez faire <em>ce soir</em>, à votre niveau.</h1>
+      <p class="chapeau">
+        Ce site vous montre ce qui est à votre portée dans Final Fantasy XIV et que vous n'avez pas encore débloqué, avec la
+        quête, le PNJ et les coordonnées. Il est fait pour ceux qui jouent peu : nouveaux venus, ou joueurs qui reviennent
+        après une longue pause.
+      </p>
+      <p class="intro-actions">
+        <a class="bouton bouton-plein" href={u('parcours/')}>Voir mon parcours</a>
+        <a class="bouton" href={u('epopee/')}>La frise de l'épopée</a>
+      </p>
+    </div>
+    <div class="carte profil-carte apparait" style="--i: 2">
+      <ProfilForm prefixe="accueil" />
+    </div>
+  </section>
+
+  <section class="entrees" aria-labelledby="entrees-titre">
+    <h2 id="entrees-titre" class="visuellement-cache">Par où commencer</h2>
+    <ul role="list">
+      {ENTREES.map((e, i) => (
+        <li class="entree carte apparait" style={`--i: ${i + 3}`}>
+          <Cristal taille={34} variante={i === 2 ? 'or' : 'cristal'} />
+          <h3><a href={u(`notes/${e.note.chemin}/`)} class="entree-lien">{e.titre}</a></h3>
+          <p>{e.texte}</p>
+          {e.autre && (
+            <p class="entree-autre">
+              En essai gratuit ? <a href={u(`notes/${e.autre.chemin}/`)}>Ce qu'il permet</a>.
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="apercu" aria-labelledby="apercu-titre">
+    <div class="apercu-tete">
+      <div>
+        <p class="surtitre">À votre portée</p>
+        <h2 id="apercu-titre">Pour vos prochaines soirées</h2>
+        <p class="apercu-resume" data-apercu-resume>Les priorités du moment, d'après votre profil.</p>
+      </div>
+      <a class="bouton" href={u('parcours/')}>Tout le parcours</a>
+    </div>
+    <ul class="apercu-compteurs" role="list">
+      {ORDRE_PRIORITES.map((p) => (
+        <li data-apercu-compteur={p}>
+          <span class="apercu-n" data-n>–</span>
+          <span class="badge-prio" data-prio={p}>{PRIORITES[p].court}</span>
+        </li>
+      ))}
+    </ul>
+    <ol class="apercu-liste" role="list" data-apercu-liste>
+      {apercu.map((it) => (
+        <li
+          data-apercu
+          data-niv={it.niv}
+          data-ch={it.chapitre}
+          data-essai={it.essai ? '1' : '0'}
+          data-prio={it.priorite}
+          data-fait-id={`p:${it.id}`}
+          hidden
+        >
+          <a href={u(`parcours/#item-${it.id}`)}>
+            <span class="badge-prio" data-prio={it.priorite}>{PRIORITES[it.priorite as Priorite].court}</span>
+            <span class="apercu-titre">{it.titre}</span>
+            <span class="apercu-niv">niv. {it.niv}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="vide-apercu" data-apercu-vide hidden>Tout ce qui est à votre portée est coché. Bravo : regardez la section « Bientôt » du parcours.</p>
+  </section>
+
+  <p class="accueil-pied">
+    {meta.compte.items} contenus à débloquer, {meta.compte.quetes} quêtes, {meta.compte.jobs} classes et métiers,
+    {meta.compte.zones} zones de vol et {meta.compte.guides} fiches de guide. Patch {meta.patch}, données du {dateFr(meta.maj)}.
+  </p>
+</Base>
+
+<style>
+  .accueil-haut {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0.5rem 0 2.5rem;
+  }
+  @media (min-width: 58rem) {
+    .accueil-haut {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      margin: 2rem 0 3.5rem;
+    }
+  }
+  .intro h1 {
+    font-size: clamp(2.1rem, 7vw, 3.6rem);
+    line-height: 1.08;
+  }
+  .intro h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--cristal-vif), var(--cristal) 45%, var(--or));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+  .profil-carte {
+    padding: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--or) 35%, var(--ligne-douce));
+  }
+  .profil-carte::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cristal), var(--or));
+  }
+  .entrees ul {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0 0 3rem;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 46rem) {
+    .entrees ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .entree {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    transition: border-color var(--duree), transform var(--duree) var(--courbe);
+  }
+  .entree:hover {
+    border-color: var(--cristal);
+    transform: translateY(-2px);
+  }
+  .entree:focus-within {
+    border-color: var(--or);
+  }
+  .entree h3 {
+    margin: 0.3rem 0 0;
+    font-size: 1.45rem;
+  }
+  .entree-lien {
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .entree-lien::after {
+    /* toute la carte est cliquable */
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--rayon);
+  }
+  .entree-lien:focus-visible {
+    outline: none;
+  }
+  .entree-lien:focus-visible::after {
+    outline: 3px solid var(--or);
+    outline-offset: 3px;
+  }
+  .entree p {
+    margin: 0;
+    color: var(--texte-2);
+  }
+  .entree-autre {
+    position: relative;
+    z-index: 1;
+    font-size: 0.92rem;
+  }
+  .apercu {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border-radius: calc(var(--rayon) + 6px);
+    border: 1px solid var(--ligne-douce);
+    background:
+      radial-gradient(40rem 14rem at 0 0, var(--cristal-fond), transparent 70%),
+      var(--fond-2);
+  }
+  .apercu-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .apercu-tete h2 {
+    margin-bottom: 0.2rem;
+  }
+  .apercu-resume {
+    margin: 0;
+    color: var(--texte-2);
+  }
+  .apercu-compteurs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .apercu-compteurs li {
+    display: grid;
+    justify-items: start;
+    gap: 0.3rem;
+    padding: 0.65rem 0.7rem;
+    border-radius: var(--rayon-petit);
+    background: var(--surface);
+    border: 1px solid var(--ligne-douce);
+  }
+  .apercu-compteurs .badge-prio {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .apercu-n {
+    font-family: var(--police);
+    font-weight: 700;
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .apercu-liste {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 46rem) {
+    .apercu-liste {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .apercu-liste a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 3rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: var(--rayon-petit);
+    background: var(--surface);
+    border: 1px solid var(--ligne-douce);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .apercu-liste a:hover {
+    border-color: var(--cristal);
+  }
+  .apercu-titre {
+    flex: 1;
+    font-weight: 600;
+  }
+  .apercu-niv {
+    font-size: 0.85rem;
+    color: var(--discret);
+    white-space: nowrap;
+  }
+  .vide-apercu {
+    margin: 0;
+    color: var(--texte-2);
+  }
+  .accueil-pied {
+    margin-top: 2rem;
+    font-size: 0.92rem;
+    color: var(--discret);
+  }
+  @media (max-width: 26rem) {
+    .apercu-compteurs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<script>
+  import { lireProfil, estFait, exigence, aPortee, EVT_PROFIL, EVT_FAIT } from '../lib/profil';
+  import { libelleChapitre } from '../lib/chapitres';
+  const lignes = [...document.querySelectorAll<HTMLElement>('[data-apercu]')];
+  const resume = document.querySelector<HTMLElement>('[data-apercu-resume]')!;
+  const vide = document.querySelector<HTMLElement>('[data-apercu-vide]')!;
+  function rendre() {
+    const p = lireProfil();
+    const n: Record<string, number> = { epopee: 0, essentiel: 0, utile: 0, facultatif: 0 };
+    let montres = 0;
+    for (const li of lignes) {
+      const ok = aPortee(exigence(li), p) && !estFait(li.dataset.faitId!);
+      if (ok) n[li.dataset.prio!]++;
+      li.hidden = !(ok && montres < 8);
+      if (!li.hidden) montres++;
+    }
+    for (const c of document.querySelectorAll<HTMLElement>('[data-apercu-compteur]')) {
+      c.querySelector('[data-n]')!.textContent = String(n[c.dataset.apercuCompteur!]);
+    }
+    vide.hidden = montres > 0;
+    resume.textContent = p.regle
+      ? `D'après votre profil (niveau ${p.niveau}, ${p.chapitre ? libelleChapitre(p.chapitre) : 'épopée pas commencée'}${p.essai ? ', essai gratuit' : ''}).`
+      : 'Profil non réglé : voici les priorités de tout le catalogue. Réglez votre profil pour un résultat à votre mesure.';
+  }
+  window.addEventListener(EVT_PROFIL, rendre);
+  window.addEventListener(EVT_FAIT, rendre);
+  rendre();
+</script>

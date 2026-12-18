@@ -1,0 +1,156 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cristal from '../../components/Cristal.astro';
+import { guides, u, DOMAINES, titreSujet, LIBELLE_FIAB } from '../../lib/site';
+
+const ORDRE_SUJETS: Record<string, string[]> = {
+  guides: ['debuter', 'essai-gratuit', 'reprise', 'niveau-max', 'enfants'],
+  roles: ['notions-de-combat', 'entrainement', 'tank', 'soigneur', 'dps-melee', 'dps-distance-physique', 'dps-magique'],
+  glossaire: ['lexique'],
+};
+const domaines = Object.keys(DOMAINES).map((d) => {
+  const presents = [...new Set(guides.filter((g) => g.domaine === d).map((g) => g.sujet))];
+  const ordre = ORDRE_SUJETS[d] ?? [];
+  presents.sort((a, b) => (ordre.indexOf(a) + 1 || 99) - (ordre.indexOf(b) + 1 || 99));
+  return {
+    id: d,
+    titre: DOMAINES[d],
+    sujets: presents.map((s) => {
+      const notes = guides.filter((g) => g.domaine === d && g.sujet === s);
+      return { id: s, titre: titreSujet(s), entree: notes.find((n) => n.carrefour), autres: notes.filter((n) => !n.carrefour) };
+    }),
+  };
+});
+---
+<Base titre="Guides" page="notes" description="Fiches de guide pour joueurs occasionnels de Final Fantasy XIV : débuter, reprendre, niveau maximum, rôles et vocabulaire.">
+  <header class="tete-page">
+    <p class="surtitre">Guides</p>
+    <h1>Les fiches, sujet par sujet</h1>
+    <p class="chapeau">
+      Des fiches courtes, une idée par fiche. Commencez par la fiche d'entrée de chaque sujet : elle vous oriente vers les autres.
+    </p>
+    <p class="legende-fiab">
+      Chaque fait porte une étiquette de fiabilité :
+      {Object.entries(LIBELLE_FIAB).map(([k, v]) => (
+        <span class="legende-el"><span class="fiab" data-f={k}>{k}</span> {v}</span>
+      ))}
+      <a href={u('a-propos/#fiabilite')}>En savoir plus</a>.
+    </p>
+  </header>
+
+  {domaines.map((d) => (
+    <section class="domaine" aria-labelledby={`d-${d.id}`}>
+      <h2 id={`d-${d.id}`}>{d.titre}</h2>
+      <ul class="sujets" role="list">
+        {d.sujets.map((s) => (
+          <li class="sujet carte" id={`sujet-${s.id}`}>
+            {s.entree ? (
+              <a class="sujet-entree" href={u(`notes/${s.entree.chemin}/`)}>
+                <Cristal taille={26} />
+                <span>
+                  <span class="sujet-titre">{s.titre}</span>
+                  <span class="sujet-resume">{s.entree.resume}</span>
+                </span>
+              </a>
+            ) : (
+              <h3 class="sujet-titre">{s.titre}</h3>
+            )}
+            {s.autres.length > 0 && (
+              <details class="sujet-autres">
+                <summary>{s.autres.length} fiche(s) dans ce sujet</summary>
+                <ul role="list">
+                  {s.autres.map((n) => (
+                    <li>
+                      <a href={u(`notes/${n.chemin}/`)}>{n.titre}</a>
+                      {n.perime_apres && <span class="etiquette etiquette--or" title={`À revoir après le ${n.perime_apres}`}>datée</span>}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .legende-fiab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.9rem;
+    color: var(--texte-2);
+  }
+  .legende-el {
+    white-space: nowrap;
+  }
+  .domaine {
+    margin-bottom: 2.5rem;
+  }
+  .sujets {
+    display: grid;
+    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sujet {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 0.4rem;
+  }
+  .sujet-entree {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.8rem;
+    padding: 0.75rem;
+    border-radius: var(--rayon-petit);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .sujet-entree:hover {
+    background: var(--surface-2);
+    color: var(--texte);
+  }
+  .sujet-titre {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: 1.25rem;
+    margin-bottom: 0.2rem;
+  }
+  .sujet-resume {
+    display: block;
+    font-size: 0.93rem;
+    color: var(--texte-2);
+  }
+  .sujet-autres {
+    padding: 0 0.75rem 0.5rem;
+  }
+  .sujet-autres summary {
+    min-height: 2.5rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--cristal);
+  }
+  .sujet-autres ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.2rem 0 0.4rem;
+    padding: 0 0 0 1rem;
+  }
+  .sujet-autres li::marker {
+    color: var(--or);
+  }
+  .sujet-autres .etiquette {
+    margin-left: 0.4rem;
+    font-size: 0.7rem;
+  }
+</style>

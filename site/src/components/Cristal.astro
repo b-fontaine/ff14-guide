@@ -1,0 +1,22 @@
+---
+// Cristal facetté dessiné en SVG (motif maison, rien d'emprunté au jeu).
+interface Props {
+  taille?: number;
+  class?: string;
+  variante?: 'cristal' | 'or' | 'creux';
+}
+const { taille = 24, class: classe = '', variante = 'cristal' } = Astro.props;
+---
+<svg
+  class:list={['cristal', `cristal--${variante}`, classe]}
+  width={taille * 0.62}
+  height={taille}
+  viewBox="0 0 20 32"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path class="cristal-corps" d="M10 1 18.5 12 10 31 1.5 12Z" />
+  <path class="cristal-face" d="M10 1 18.5 12 10 14Z" />
+  <path class="cristal-ombre" d="M10 14 18.5 12 10 31Z" />
+  <path class="cristal-arete" d="M10 1 18.5 12 10 31 1.5 12Z M1.5 12 10 14 18.5 12 M10 1 10 14" />
+</svg>

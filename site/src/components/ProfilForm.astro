@@ -1,0 +1,164 @@
+---
+import { chapitres, meta } from '../lib/site';
+import { libelleChapitre, niveauxChapitre } from '../lib/chapitres';
+interface Props {
+  prefixe: string;
+  titre?: boolean;
+}
+const { prefixe, titre = true } = Astro.props;
+const parExt = meta.extensions
+  .map((nom, i) => ({ nom, chapitres: chapitres.filter((c) => c.ext === i) }))
+  .filter((g) => g.chapitres.length);
+---
+<form class="profil-form" data-profil-form aria-labelledby={titre ? `${prefixe}-titre` : undefined} aria-label={titre ? undefined : 'Votre profil'}>
+  {titre && (
+    <h2 id={`${prefixe}-titre`} class="profil-titre">Où en êtes-vous ?</h2>
+  )}
+  <p class="profil-aide">Trois réponses suffisent. Elles restent dans ce navigateur, sans compte.</p>
+
+  <div class="champ">
+    <label for={`${prefixe}-niveau`}>Votre niveau le plus haut</label>
+    <div class="niveau-ligne">
+      <input
+        type="range"
+        id={`${prefixe}-niveau-curseur`}
+        name="niveau-curseur"
+        min="1"
+        max="100"
+        step="1"
+        value="1"
+        aria-label="Niveau (curseur)"
+        data-niveau-curseur
+      />
+      <input
+        type="number"
+        id={`${prefixe}-niveau`}
+        name="niveau"
+        min="1"
+        max="100"
+        step="1"
+        value="1"
+        inputmode="numeric"
+        data-niveau
+      />
+    </div>
+  </div>
+
+  <div class="champ">
+    <label for={`${prefixe}-chapitre`}>Où en êtes-vous dans l'épopée ?</label>
+    <select id={`${prefixe}-chapitre`} name="chapitre" data-chapitre>
+      <option value="0">Je commence (pas encore d'épopée)</option>
+      {parExt.map((g) => (
+        <optgroup label={g.nom}>
+          {g.chapitres.map((c) => (
+            <option value={c.id} data-niv-min={c.niv_min} data-essai-ch={c.essai ? '1' : '0'}>
+              {libelleChapitre(c.id)} ({niveauxChapitre(c.id)})
+            </option>
+          ))}
+        </optgroup>
+      ))}
+    </select>
+    <p class="champ-aide">La partie de la quête principale que vous êtes en train de suivre.<span data-nom-chapitre></span></p>
+  </div>
+
+  <div class="champ champ-bascule">
+    <input type="checkbox" id={`${prefixe}-essai`} name="essai" class="bascule" data-essai-case />
+    <label for={`${prefixe}-essai`}>
+      Je joue avec l'essai gratuit
+      <span class="champ-aide">Jusqu'à {meta.extensions[meta.essai.ext_max]} inclus, niveau {meta.essai.niv_max} au plus.</span>
+    </label>
+  </div>
+
+  <p class="profil-message" role="status" aria-live="polite" data-message></p>
+
+  <div class="profil-actions">
+    <button type="button" class="bouton bouton-discret" data-reinitialiser>Revenir à « tout afficher »</button>
+  </div>
+</form>
+
+<script>
+  import { lireProfil, ecrireProfil, normaliser, EVT_PROFIL, ESSAI, type Profil } from '../lib/profil';
+  import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
+
+  const formulaires = [...document.querySelectorAll<HTMLFormElement>('[data-profil-form]')];
+
+  function remplir(f: HTMLFormElement, p: Profil) {
+    const niv = f.querySelector<HTMLInputElement>('[data-niveau]')!;
+    const cur = f.querySelector<HTMLInputElement>('[data-niveau-curseur]')!;
+    const ch = f.querySelector<HTMLSelectElement>('[data-chapitre]')!;
+    const essai = f.querySelector<HTMLInputElement>('[data-essai-case]')!;
+    const max = p.essai ? ESSAI.niv_max : 100;
+    niv.max = cur.max = String(max);
+    if (document.activeElement !== niv) niv.value = String(p.niveau);
+    cur.value = String(p.niveau);
+    ch.value = String(p.chapitre);
+    essai.checked = p.essai;
+    for (const o of ch.options) o.disabled = p.essai && o.dataset.essaiCh === '0';
+    f.classList.toggle('profil-non-regle', !p.regle);
+    f.querySelector<HTMLElement>('[data-nom-chapitre]')!.textContent = p.chapitre ? ` Nom du chapitre en jeu : « ${nomOfficiel(p.chapitre)} ».` : '';
+  }
+
+  function appliquer(f: HTMLFormElement, source: 'niveau' | 'chapitre' | 'essai') {
+    const niv = f.querySelector<HTMLInputElement>('[data-niveau]')!;
+    const ch = f.querySelector<HTMLSelectElement>('[data-chapitre]')!;
+    const essai = f.querySelector<HTMLInputElement>('[data-essai-case]')!;
+    const msg = f.querySelector<HTMLElement>('[data-message]')!;
+    const avant = lireProfil();
+    const messages: string[] = [];
+    if (avant.regle && essai.checked && (Number(niv.value) > ESSAI.niv_max || Number(ch.value) > ESSAI.ch_max)) {
+      messages.push(`L'essai gratuit s'arrête au niveau ${ESSAI.niv_max} et à « ${libelleChapitre(ESSAI.ch_max)} ».`);
+    }
+    const p = normaliser({ niveau: Number(niv.value) || 1, chapitre: Number(ch.value), essai: essai.checked, regle: true });
+    // Premier réglage : les champs non touchés partent d'un débutant, pas de « tout afficher ».
+    if (!avant.regle) {
+      if (source === 'niveau') p.chapitre = 0;
+      else if (source === 'chapitre') p.niveau = 1;
+      else {
+        p.niveau = 1;
+        p.chapitre = 0;
+      }
+    }
+    const opt = [...ch.options].find((o) => Number(o.value) === p.chapitre);
+    const nivMin = Number(opt?.dataset.nivMin ?? 1);
+    if (p.chapitre > 0 && p.niveau < nivMin) {
+      if (source === 'niveau') {
+        // Le niveau baisse sous le seuil du chapitre : on recule le chapitre.
+        const possibles = [...ch.options].filter((o) => Number(o.dataset.nivMin ?? 1) <= p.niveau && Number(o.value) <= p.chapitre);
+        p.chapitre = Number(possibles.at(-1)?.value ?? 0);
+        messages.push(
+          p.chapitre
+            ? `Au niveau ${p.niveau}, l'épopée ne peut pas aller au-delà de « ${libelleChapitre(p.chapitre)} ».`
+            : `Au niveau ${p.niveau}, l'épopée n'a pas encore commencé.`,
+        );
+      } else {
+        p.niveau = nivMin;
+        messages.push(`Cette partie de l'épopée se joue à partir du niveau ${nivMin} : niveau ajusté.`);
+      }
+    }
+    msg.textContent = messages.join(' ');
+    ecrireProfil(p);
+  }
+
+  for (const f of formulaires) {
+    const niv = f.querySelector<HTMLInputElement>('[data-niveau]')!;
+    const cur = f.querySelector<HTMLInputElement>('[data-niveau-curseur]')!;
+    f.addEventListener('submit', (e) => e.preventDefault());
+    cur.addEventListener('input', () => {
+      niv.value = cur.value;
+    });
+    cur.addEventListener('change', () => appliquer(f, 'niveau'));
+    niv.addEventListener('change', () => appliquer(f, 'niveau'));
+    f.querySelector('[data-chapitre]')!.addEventListener('change', () => appliquer(f, 'chapitre'));
+    f.querySelector('[data-essai-case]')!.addEventListener('change', () => appliquer(f, 'essai'));
+    f.querySelector('[data-reinitialiser]')!.addEventListener('click', () => {
+      f.querySelector<HTMLElement>('[data-message]')!.textContent = 'Profil effacé : tout le catalogue est affiché.';
+      ecrireProfil(null);
+    });
+    remplir(f, lireProfil());
+  }
+
+  window.addEventListener(EVT_PROFIL, () => {
+    const p = lireProfil();
+    for (const f of formulaires) remplir(f, p);
+  });
+</script>

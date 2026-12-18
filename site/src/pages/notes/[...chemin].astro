@@ -1,0 +1,160 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cristal from '../../components/Cristal.astro';
+import { guides, meta, u, htmlNote, titreSujet, dateFr, DOMAINES, LIBELLE_FIAB, type Guide } from '../../lib/site';
+
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { chemin: g.chemin }, props: { note: g } }));
+}
+
+const { note } = Astro.props as { note: Guide };
+const html = htmlNote(note.html);
+const aUnTitre = /^\s*<h1>/.test(note.html);
+const titre = note.titre.replace(/\s+—\s+(carrefour|sommaire)$/i, '');
+const freres = guides.filter((g) => g.domaine === note.domaine && g.sujet === note.sujet);
+const entree = freres.find((g) => g.carrefour);
+const sujet = titreSujet(note.sujet);
+---
+<Base titre={titre} page="notes" description={note.resume ?? undefined}>
+  <nav class="fil" aria-label="Fil d'Ariane">
+    <ol role="list">
+      <li><a href={u('notes/')}>Guides</a></li>
+      <li><a href={u(`notes/#sujet-${note.sujet}`)}>{DOMAINES[note.domaine]}</a></li>
+      {!note.carrefour && entree && <li><a href={u(`notes/${entree.chemin}/`)}>{sujet}</a></li>}
+      <li aria-current="page">{note.carrefour ? sujet : titre}</li>
+    </ol>
+  </nav>
+
+  <div class="note-mise">
+    <article class="note">
+      <div class="note-entete">
+        {note.carrefour && <span class="etiquette etiquette--cristal">Fiche d'entrée du sujet</span>}
+        <span class="note-fiab">
+          Fiabilité dominante : <span class="fiab" data-f={note.fiabilite}>{note.fiabilite}</span> {LIBELLE_FIAB[note.fiabilite] ?? ''}
+        </span>
+      </div>
+
+      {note.perime_apres && (
+        <div class="encadre encadre--alerte peremption" data-peremption={note.perime_apres} role="note">
+          <p class="encadre-titre">Fiche datée</p>
+          <p>
+            Elle décrit le patch {meta.patch} et sera à revérifier après le <strong>{dateFr(note.perime_apres)}</strong>.
+            <span data-perime hidden> Cette date est passée : certaines informations peuvent ne plus être exactes.</span>
+          </p>
+        </div>
+      )}
+
+      <div class="prose">
+        {!aUnTitre && <h1>{titre}</h1>}
+        <Fragment set:html={html} />
+      </div>
+    </article>
+
+    <aside class="note-cote" aria-labelledby="meme-sujet">
+      <div class="carte cote-sujet">
+        <h2 id="meme-sujet" class="cote-titre"><Cristal taille={18} /> {sujet}</h2>
+        <ul role="list">
+          {[...freres].sort((a, b) => Number(b.carrefour) - Number(a.carrefour)).map((g) => (
+            <li>
+              <a href={u(`notes/${g.chemin}/`)} aria-current={g.chemin === note.chemin ? 'page' : undefined}>
+                {g.carrefour ? 'Par où commencer' : g.titre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .fil ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+  .fil li + li::before {
+    content: '';
+    display: inline-block;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-right: 0.5rem;
+    transform: rotate(45deg) translateY(-2px);
+    background: var(--or);
+  }
+  .note-mise {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 62rem) {
+    .note-mise {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      gap: 3rem;
+      align-items: start;
+    }
+    .note-cote {
+      position: sticky;
+      top: calc(var(--entete-h) + 1rem);
+    }
+  }
+  .note-entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    color: var(--discret);
+  }
+  .peremption {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+  }
+  .cote-sujet {
+    padding: 1rem;
+  }
+  .cote-titre {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+  }
+  .cote-sujet ul {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.93rem;
+  }
+  .cote-sujet a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--rayon-petit);
+    text-decoration: none;
+    color: var(--texte-2);
+  }
+  .cote-sujet a:hover {
+    background: var(--surface-2);
+    color: var(--texte);
+  }
+  .cote-sujet a[aria-current='page'] {
+    background: var(--cristal-fond);
+    color: var(--cristal);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  const bloc = document.querySelector<HTMLElement>('[data-peremption]');
+  if (bloc) {
+    const limite = new Date(bloc.dataset.peremption + 'T23:59:59');
+    bloc.querySelector<HTMLElement>('[data-perime]')!.hidden = !(Date.now() > limite.getTime());
+  }
+</script>

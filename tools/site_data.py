@@ -1,0 +1,360 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["pyyaml", "markdown"]
+# ///
+"""Produit les données du site (site/src/data/*.json) à partir des données du jeu et de la base .kb.
+
+Usage : uv run tools/site_data.py     (après : python3 tools/cache_jeu.py)
+Entrées : data/cache/*.json (XIVAPI v2), tools/site_catalogue.yaml (choix éditoriaux), .kb/game (notes).
+Aucune donnée personnelle n'entre dans ces fichiers.
+"""
+import collections
+import json
+import re
+import sys
+from pathlib import Path
+
+import markdown
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from guide_perso import lire_lieux, norm, propre  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "data" / "cache"
+KB = ROOT / ".kb"
+SORTIE = ROOT / "site" / "src" / "data"
+PATCH, MAJ = "7.58", "2026-12-06"
+
+EXTENSIONS = ["A Realm Reborn", "Heavensward", "Stormblood", "Shadowbringers", "Endwalker", "Dawntrail"]
+EPOPEE = range(1, 16)          # JournalGenre des chapitres d'épopée
+SERIES_CHRONIQUES = range(16, 34)
+ESSAI_EXT_MAX, ESSAI_NIV_MAX = 3, 80   # essai gratuit : jusqu'à Shadowbringers, niveau 80
+ROLE = {"PLD": "tank", "GUE": "tank", "CHN": "tank", "PSB": "tank",
+        "MBL": "soigneur", "ÉRU": "soigneur", "AST": "soigneur", "SAG": "soigneur",
+        "MOI": "dps-melee", "DRG": "dps-melee", "NIN": "dps-melee", "SAM": "dps-melee", "FCH": "dps-melee",
+        "VPR": "dps-melee", "DRE": "dps-melee",
+        "BRD": "dps-distance-physique", "MCH": "dps-distance-physique", "DNS": "dps-distance-physique",
+        "MNO": "dps-magique", "INV": "dps-magique", "MRG": "dps-magique", "PIC": "dps-magique", "MBU": "dps-magique"}
+ARTISANS = {"MEN", "FRG", "ARM", "ORF", "TAN", "COU", "ALC", "CUI"}
+RECOLTEURS = {"MIN", "BTN", "PÊC"}
+SLUG_JOB = {"dresseur": "beastmaster"}
+PREMIER_CHAPITRE = [0, 3, 6, 8, 11, 13]  # premier chapitre d'épopée de chaque extension
+
+
+def charger(nom):
+    return json.loads((CACHE / nom).read_text(encoding="utf-8"))
+
+
+def slug(s):
+    import unicodedata
+    s = unicodedata.normalize("NFD", propre(s).lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def entete(chemin):
+    m = re.match(r"^---\n(.*?)\n---\n(.*)$", chemin.read_text(encoding="utf-8"), re.S)
+    return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, "")
+
+
+def main():
+    quetes = charger("quetes-jeu.json")
+    genres = charger("genres.json")
+    jobs_jeu = charger("jobs.json")
+    zones_jeu = charger("courants.json")
+    cat = yaml.safe_load((ROOT / "tools" / "site_catalogue.yaml").read_text(encoding="utf-8"))
+    par_id = {q["id"]: q for q in quetes}
+    par_en = collections.defaultdict(list)
+    for q in quetes:
+        par_en[norm(q["en"])].append(q)
+    est_epopee = lambda q: q["genre"] in EPOPEE
+    job_par_id = {j["id"]: j for j in jobs_jeu}
+    avert = []
+
+    # --- chapitre d'épopée requis : le plus avancé parmi tous les prérequis, directs ou non
+    memo = {}
+
+    def chapitre(qid):
+        if qid in memo:
+            return memo[qid]
+        memo[qid] = 0  # coupe les cycles
+        q = par_id.get(qid)
+        if not q:
+            return 0
+        c = q["genre"] if est_epopee(q) else 0
+        for p in q["prev"]:
+            c = max(c, chapitre(p))
+        memo[qid] = c
+        return c
+
+    sys.setrecursionlimit(20000)
+
+    # --- missions exigées par l'épopée mais ouvertes par une quête annexe
+    ouvre = collections.defaultdict(list)
+    for q in quetes:
+        if q.get("ouvre_mission"):
+            ouvre[q["ouvre_mission"]["id"]].append(q)
+    exige_par_epopee = {}
+    for m in quetes:
+        if est_epopee(m):
+            for d in m.get("missions") or []:
+                src = ouvre.get(d["id"], [])
+                if src and not any(est_epopee(s) for s in src):
+                    for s in src:
+                        exige_par_epopee[s["id"]] = {"mission": d["nom"], "quete": propre(m["fr"]), "chapitre": m["genre"]}
+
+    utilises = set()
+
+    def conditions(q):
+        out = []
+        c = q.get("cat") or ""
+        if c == "artisans":
+            out.append(f"un métier d'artisanat au niveau {q['niv']}")
+        elif c == "récolteurs":
+            out.append(f"un métier de récolte au niveau {q['niv']}")
+        elif c == "récolteurs et artisans":
+            out.append(f"un métier d'artisanat ou de récolte au niveau {q['niv']}")
+        if q.get("job_requis") and job_par_id.get(q["job_requis"], {}).get("nom"):
+            out.append(f"être {job_par_id[q['job_requis']]['nom']}")
+        if q.get("gc_grade"):
+            out.append("un grade suffisant dans sa grande compagnie")
+        for d in q.get("missions") or []:
+            if d.get("nom"):
+                out.append(f"avoir terminé la mission « {propre(d['nom'])} »")
+        return out
+
+    def fiche(q, variante=None, sans_plancher=False):
+        utilises.add(q["id"])
+        # plancher : un contenu d'une extension suppose d'avoir commencé l'épopée de cette extension
+        ch = max(chapitre(q["id"]), 0 if sans_plancher else PREMIER_CHAPITRE[q["ext"] or 0],
+                 1 if q.get("gc") or q.get("gc_grade") else 0)  # une quête de grande compagnie suppose d'y être entré
+        return {"id": q["id"], "fr": propre(q["fr"]), "en": propre(q["en"]), "niv": q["niv"], "chapitre": ch,
+                "ext": q["ext"], "conditions": conditions(q), "variante": variante,
+                "mission": propre((q.get("ouvre_mission") or {}).get("nom")) or None}
+
+    def note_resume(chemin):
+        p = KB / chemin
+        if not p.exists():
+            avert.append(f"note introuvable : {chemin}")
+            return None
+        return (entete(p)[0] or {}).get("resume")
+
+    items = []
+
+    def ajouter(**it):
+        qs = it["quetes"]
+        if not qs:
+            return
+        premieres = qs if it.get("mode") != "etapes" else qs[:1]
+        it["niv"] = min(q["niv"] for q in premieres)
+        it["chapitre"] = max(min(q["chapitre"] for q in premieres), it.pop("chapitre_min", 0) or 0)
+        it["ext"] = min(q["ext"] or 0 for q in premieres)
+        it.setdefault("essai", True)
+        it["essai"] = bool(it["essai"] and it["ext"] <= ESSAI_EXT_MAX and it["niv"] <= ESSAI_NIV_MAX
+                           and it["chapitre"] <= 10)
+        items.append(it)
+
+    # --- 1. catalogue éditorial
+    for e in cat["entrees"]:
+        noms = e["en"] if isinstance(e["en"], list) else [e["en"]]
+        qs = []
+        for n in noms:
+            trouves = par_en.get(norm(n), [])
+            if not trouves:
+                avert.append(f"catalogue {e['id']} : quête introuvable « {n} »")
+            for q in trouves:
+                var = (re.search(r"\(([^)]+)\)\s*$", propre(q["fr"])) or [None, None])[1] if len(trouves) > 1 or len(noms) > 1 else None
+                qs.append(fiche(q, var if e.get("mode", "variantes") == "variantes" else None))
+        ajouter(id=e["id"], type="systeme", cat=e["cat"], titre=e["titre"], texte=e.get("pourquoi"),
+                priorite=e.get("priorite", "utile"), mode=e.get("mode", "variantes" if len(qs) > 1 else "unique"),
+                chapitre_min=e.get("chapitre_min", 0), essai=e.get("essai", True), essai_note=e.get("essai_note"), quetes=qs,
+                savoir_plus=note_resume(e["note"]) if e.get("note") else None)
+
+    # --- 2. séries (raids, défis, alliances, rôle, peuples alliés)
+    def serie(gid, titre, type_, priorite, texte, cat_id):
+        qs = [q for q in quetes if q["genre"] == gid]
+        if not qs:
+            return
+        ids = {q["id"] for q in qs}
+        racines = sorted((q for q in qs if not any(p in ids for p in q["prev"])), key=lambda q: (q["niv"], q["id"]))
+        ajouter(id=f"serie-{gid}", type="serie", cat=cat_id, titre=titre, type_contenu=type_, texte=texte,
+                priorite=priorite, mode="liste" if len(racines) > 1 else "unique",
+                quetes=[fiche(q) for q in racines[:6]], total=len(qs),
+                niv_max=max(q["niv"] for q in qs), savoir_plus=None)
+
+    for gid in SERIES_CHRONIQUES:
+        s = cat["series"].get(gid)
+        if s and str(gid) in genres:
+            serie(gid, propre(genres[str(gid)]["nom"]), s["type"], s["priorite"], s["texte"], "raids")
+    for gid, g in genres.items():
+        if g.get("section") == "Quêtes de classe/job" and g.get("cat") == "Quêtes de rôle":
+            serie(int(gid), propre(g["nom"]), "Quêtes de rôle", "utile",
+                  "Une histoire par rôle, à suivre en parallèle de l'épopée de l'extension.", "role")
+        elif (g.get("section") or "").startswith("Quêtes des peuples alliés") and norm(g.get("nom")) == "histoire principale":
+            serie(int(gid), propre(g["cat"]).replace("Quêtes des ", "Les "), "Peuple allié", "facultatif",
+                  "Des quêtes quotidiennes auprès d'un peuple, avec une réputation à monter et des récompenses "
+                  "à échanger.", "allies")
+
+    # --- 3. missions hors épopée
+    # a) celles que l'épopée exige (calculé dans les données du jeu)
+    for qid, requis in exige_par_epopee.items():
+        q = par_id[qid]
+        ajouter(id=f"mission-{q['ouvre_mission']['id']}", type="mission", cat="missions",
+                titre=(lambda t: t[:1].upper() + t[1:])(propre(q["ouvre_mission"]["nom"])),
+                texte=f"L'épopée exige cette mission : la quête d'épopée « {requis['quete']} » ne peut pas être prise sans elle.",
+                priorite="epopee", mode="unique", quetes=[fiche(q)], savoir_plus=None)
+    # b) les donjons optionnels, d'après les listes vérifiées de la base (les données du jeu ne les décrivent qu'en partie)
+    for p in sorted((KB / "game" / "systemes" / "donjons").glob("liste-*.md")):
+        for ligne in entete(p)[1].split("\n"):
+            m = re.match(r"^\|\s*([^|]+?)\s*\|\s*(\d+)\s*\|.*optionnel\s*:\s*«\s*([^»]+?)\s*»\s*\(([^)]+)\)", ligne)
+            if not m:
+                continue
+            trouves = [q for q in par_en.get(norm(m.group(4)), []) if not est_epopee(q)]
+            if not trouves:
+                avert.append(f"donjon optionnel : quête introuvable « {m.group(4)} » ({p.name})")
+                continue
+            if trouves[0]["id"] in utilises:
+                continue
+            ajouter(id=f"donjon-{trouves[0]['id']}", type="mission", cat="missions",
+                    titre=propre(m.group(1).split(" — ")[0]), niv_mission=int(m.group(2)),
+                    texte="Donjon optionnel. Le débloquer l'ajoute à vos missions aléatoires.",
+                    priorite="utile", mode="unique", quetes=[fiche(trouves[0])], savoir_plus=None)
+
+    # --- lieux et PNJ
+    lieux = lire_lieux(sorted(utilises))
+    for it in items:
+        for q in it["quetes"]:
+            l = lieux.get(str(q["id"]), {})
+            q.update({"pnj": (l.get("pnj") or "")[:1].upper() + (l.get("pnj") or "")[1:] or None,
+                      "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y")})
+
+    # --- 4. chapitres d'épopée
+    chapitres = []
+    for gid in EPOPEE:
+        qs = [q for q in quetes if q["genre"] == gid]
+        if not qs:
+            continue
+        ext = collections.Counter(q["ext"] for q in qs).most_common(1)[0][0] or 0
+        suite = sum(1 for c in chapitres if c["ext"] == ext)
+        chapitres.append({"id": gid, "nom": propre(genres[str(gid)]["nom"]), "ext": ext, "extension": EXTENSIONS[ext],
+                          "partie": "histoire principale" if suite == 0 else f"suite {suite}",
+                          "niv_min": min(q["niv"] for q in qs), "niv_max": max(q["niv"] for q in qs),
+                          "quetes": len(qs), "essai": ext <= ESSAI_EXT_MAX})
+
+    # --- 5. jobs et métiers
+    jobs = []
+    for j in jobs_jeu:
+        if not j.get("nom") or not j.get("sigle"):
+            continue
+        sig = j["sigle"]
+        famille = "artisan" if sig in ARTISANS else "recolteur" if sig in RECOLTEURS else "combat"
+        ouvertures = sorted((q for q in quetes if q.get("job_ouvert") == j["id"]), key=lambda q: q["niv"])
+        if not ouvertures and famille != "combat":
+            # métiers : la quête d'entrée est la première de la catégorie « Quêtes de <métier> »
+            gids = [g for g, v in genres.items() if norm(v.get("nom")) in (f"quêtes de {norm(j['nom'])}", f"quêtes d'{norm(j['nom'])}")]
+            ouvertures = sorted((q for q in quetes if str(q["genre"]) in gids), key=lambda q: (q["niv"], q["id"]))[:2]
+        principale = par_id.get(j.get("quete")) or (ouvertures[0] if ouvertures else None)
+        if not principale:
+            continue
+        est_classe = famille == "combat" and sig not in ROLE
+        s = SLUG_JOB.get(norm(j["nom"]), slug(j["nom"]))
+        spec = KB / "game" / "jobs" / s / "specificites.md"
+        metier = KB / "game" / ("artisanat" if famille == "artisan" else "recolte") / s / "specificites.md"
+        resume = (entete(spec)[0].get("resume") if spec.exists() else entete(metier)[0].get("resume") if metier.exists() else None)
+        libre = (principale["ext"] or 0) != 1   # seuls les jobs de Heavensward supposent d'avoir atteint Ishgard
+        qs = [fiche(q, sans_plancher=libre) for q in ([principale] if not est_classe else ouvertures[:3])]
+        for q in qs:
+            l = lire_lieux([q["id"]]).get(str(q["id"]), {})
+            q.update({"pnj": (l.get("pnj") or "")[:1].upper() + (l.get("pnj") or "")[1:] or None,
+                      "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y")})
+        base = job_par_id.get(j.get("base"), {}) if j.get("base") and j.get("base") != j["id"] else {}
+        jobs.append({"id": s, "nom": j["nom"][:1].upper() + j["nom"][1:], "en": j.get("en"), "sigle": sig,
+                     "famille": famille, "type": "classe" if est_classe else "job" if famille == "combat" else "metier",
+                     "role": ROLE.get(sig), "restreint": sig in ("MBU", "DRE"),
+                     "depart": j.get("depart") or 1, "classe_de_base": (base.get("nom") or "").capitalize() or None,
+                     "niv": principale["niv"], "ext": principale["ext"] or 0,
+                     "chapitre": max(chapitre(principale["id"]), 0 if libre else PREMIER_CHAPITRE[1]),
+                     "essai": (principale["ext"] or 0) <= ESSAI_EXT_MAX, "resume": resume, "quetes": qs})
+
+    # --- 6. vol
+    terrain = {}
+    for p in sorted((KB / "game" / "vol").glob("*/*.md")):
+        meta, corps = entete(p)
+        m = re.match(r"\s*\*\*([^*]+)\*\*", corps) or re.match(r"\s*#\s+(.+?)\s*(?:\(\*|\n)", corps)
+        if not m:
+            continue
+        avant = re.split(r"\n##[^\n]*[Qq]uêtes", corps)[0]
+        pts = [{"n": int(a), "x": float(x), "y": float(y), "acces": propre(re.sub(r"`\[[^\]]\]`|\*", "", t)).strip() or None}
+               for a, x, y, t in re.findall(r"^\|\s*(\d+)\s*\|\s*X:([\d.]+)\s*Y:([\d.]+)\s*\|([^|\n]*)\|", avant, re.M)]
+        terrain[norm(m.group(1))] = pts
+    vol = []
+    for z in zones_jeu:
+        qs = [fiche(par_id[i]) for i in z["quetes"] if i in par_id]
+        for q in qs:
+            l = lire_lieux([q["id"]]).get(str(q["id"]), {})
+            q.update({"pnj": (l.get("pnj") or "")[:1].upper() + (l.get("pnj") or "")[1:] or None,
+                      "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y"), "epopee": est_epopee(par_id[q["id"]])})
+        if len(qs) < 5:
+            continue  # Mor Dhona : zone d'A Realm Reborn, où le vol ne dépend pas des courants
+        ext = min((q["ext"] or 0) for q in qs) if qs else 0
+        pts = terrain.get(norm(z["zone"]))
+        if pts is None and norm(z["zone"]) != "azys lla":
+            avert.append(f"vol : pas de courants de terrain lus pour « {z['zone']} »")
+        vol.append({"id": slug(z["zone"]), "zone": z["zone"], "ext": ext, "extension": EXTENSIONS[ext],
+                    "chapitre": min((q["chapitre"] for q in qs), default=0),
+                    "chapitre_fin": max((q["chapitre"] for q in qs), default=0), "terrain": pts or [], "quetes": qs})
+
+    # --- 7. guides : notes choisies de la base, rendues en HTML
+    exportees = {}
+    for dom in ("guides", "roles", "glossaire"):
+        for p in sorted((KB / "game" / dom).glob("*/*.md")):
+            meta, corps = entete(p)
+            if meta.get("id"):
+                exportees[meta["id"]] = (p, meta, corps)
+    guides = []
+    for nid, (p, meta, corps) in exportees.items():
+        def lien(m):
+            cible = m.group(1)
+            if cible in exportees:
+                return f'<a href="/notes/{cible.replace("game.", "").replace(".", "/")}/">{propre(exportees[cible][1].get("titre", cible))}</a>'
+            return "la base de connaissances"
+        texte = re.sub(r"\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]", lien, corps)
+        texte = re.sub(r"`\[([ORVM?])\]`|\[([ORVM?])\](?!\()", lambda m: f'<span class="fiab" data-f="{m.group(1) or m.group(2)}">{m.group(1) or m.group(2)}</span>', texte)
+        guides.append({"id": nid, "chemin": nid.replace("game.", "").replace(".", "/"), "domaine": p.parts[-3],
+                       "sujet": p.parts[-2], "carrefour": meta.get("type") == "carrefour",
+                       "titre": propre(meta.get("titre")), "resume": meta.get("resume"), "fiabilite": str(meta.get("fiabilite")),
+                       "perime_apres": str(meta["perime_apres"]) if meta.get("perime_apres") else None,
+                       "publics": meta.get("publics") or [],
+                       "html": markdown.markdown(texte, extensions=["tables", "sane_lists"])})
+
+    SORTIE.mkdir(parents=True, exist_ok=True)
+
+    def ecrire(nom, v):
+        (SORTIE / nom).write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    ordre = {"epopee": 0, "essentiel": 1, "utile": 2, "facultatif": 3}
+    items.sort(key=lambda it: (it["niv"], ordre.get(it["priorite"], 9), it["titre"]))
+    categories = cat["categories"] + [
+        {"id": "missions", "titre": "Donjons, défis et raids optionnels", "intro": "Des missions hors épopée, ouvertes par une quête annexe. Chacune s'ajoute ensuite à vos missions aléatoires."},
+        {"id": "raids", "titre": "Raids et histoires annexes", "intro": "Les grandes séries hors épopée : raids à 8, raids en alliance à 24 et séries de défis."},
+        {"id": "role", "titre": "Quêtes de rôle", "intro": "Depuis Shadowbringers, chaque rôle a sa propre histoire, à suivre en parallèle de l'épopée."},
+        {"id": "allies", "titre": "Peuples alliés", "intro": "Des quêtes quotidiennes auprès des peuples du monde, chacun avec sa réputation et ses récompenses."},
+    ]
+    ecrire("parcours.json", {"categories": categories, "items": items})
+    ecrire("chapitres.json", chapitres)
+    ecrire("jobs.json", jobs)
+    ecrire("vol.json", vol)
+    ecrire("guides.json", guides)
+    ecrire("meta.json", {"patch": PATCH, "maj": MAJ, "extensions": EXTENSIONS, "essai": {"ext_max": ESSAI_EXT_MAX, "niv_max": ESSAI_NIV_MAX},
+                         "compte": {"items": len(items), "quetes": sum(len(i["quetes"]) for i in items), "jobs": len(jobs),
+                                    "zones": len(vol), "guides": len(guides)}})
+    print(json.dumps({"items": collections.Counter(i["cat"] for i in items), "jobs": len(jobs), "zones": len(vol),
+                      "guides": len(guides), "chapitres": len(chapitres)}, ensure_ascii=False))
+    for a in avert:
+        print("AVERT", a)
+
+
+if __name__ == "__main__":
+    main()

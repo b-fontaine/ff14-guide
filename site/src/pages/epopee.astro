@@ -1,0 +1,307 @@
+---
+import Base from '../layouts/Base.astro';
+import Cristal from '../components/Cristal.astro';
+import { chapitres, parcours, jobs, vol, meta, u, PRIORITES, ORDRE_PRIORITES, type Priorite } from '../lib/site';
+import { libelleChapitre } from '../lib/chapitres';
+
+const ordrePrio = Object.fromEntries(ORDRE_PRIORITES.map((p, i) => [p, i]));
+const items = (ch: number) =>
+  parcours.items
+    .filter((i) => i.chapitre === ch)
+    .sort((a, b) => ordrePrio[a.priorite] - ordrePrio[b.priorite] || a.niv - b.niv);
+const jobsDe = (ch: number) => jobs.filter((j) => j.chapitre === ch && j.famille === 'combat' && j.type === 'job');
+const zonesDe = (ch: number) => vol.filter((z) => z.chapitre === ch);
+const groupes = meta.extensions
+  .map((nom, i) => ({ nom, i, chapitres: chapitres.filter((c) => c.ext === i) }))
+  .filter((g) => g.chapitres.length);
+const sansCondition = parcours.items.filter((i) => i.chapitre === 0).length;
+const totalQuetes = chapitres.reduce((s, c) => s + c.quetes, 0);
+---
+<Base titre="L'épopée, chapitre par chapitre" page="epopee" description="Les 15 chapitres de la quête principale de Final Fantasy XIV, leurs niveaux, et ce que chacun permet de débloquer. Sans spoiler.">
+  <header class="tete-page">
+    <p class="surtitre">Épopée</p>
+    <h1>La frise de l'épopée</h1>
+    <p class="chapeau">
+      L'épopée est la quête principale du jeu : {chapitres.length} chapitres, {totalQuetes} quêtes au total. La plupart des contenus de ce
+      guide en dépendent. Ici, seulement les niveaux et ce qui se débloque à chaque étape : <strong>aucun résumé d'histoire</strong>.
+    </p>
+    <p class="encadre epopee-depart">
+      {sansCondition} contenus du parcours ne demandent aucune avancée dans l'épopée : ils dépendent seulement du niveau.
+      <a href={u('parcours/')}>Voir le parcours</a>.
+    </p>
+  </header>
+
+  <ol class="frise" role="list">
+    {groupes.map((g) => (
+      <li class="frise-ext">
+        <h2 class="frise-ext-titre">
+          <span class="frise-ext-num">{g.i === 0 ? 'Jeu de base' : `Extension ${g.i}`}</span>
+          {g.nom}
+        </h2>
+        <ol class="frise-chapitres" role="list">
+          {g.chapitres.map((c) => {
+            const its = items(c.id);
+            const js = jobsDe(c.id);
+            const zs = zonesDe(c.id);
+            return (
+              <li class="chapitre" id={`chapitre-${c.id}`} data-chap-frise={c.id}>
+                <div class="chapitre-noeud" aria-hidden="true">
+                  <Cristal taille={30} variante={c.partie === 'histoire principale' ? 'cristal' : 'creux'} />
+                </div>
+                <article class="chapitre-carte carte" aria-labelledby={`chap-${c.id}`}>
+                  <p class="chapitre-ici" data-ici hidden>Vous êtes ici</p>
+                  <header>
+                    <h3 id={`chap-${c.id}`}>{libelleChapitre(c.id)}</h3>
+                    <p class="chapitre-num">Nom en jeu : « {c.nom} »</p>
+                    <ul class="chapitre-faits" role="list">
+                      <li>Niveau {c.niv_min === c.niv_max ? c.niv_min : `${c.niv_min} à ${c.niv_max}`}</li>
+                      <li>{c.quetes} quêtes</li>
+                      <li class:list={[{ 'non-essai': !c.essai }]}>{c.essai ? 'Inclus dans l’essai gratuit' : 'Jeu complet'}</li>
+                    </ul>
+                  </header>
+                  {its.length + js.length + zs.length > 0 ? (
+                    <details class="chapitre-ouvre">
+                      <summary>
+                        Ce qui s'ouvre à ce chapitre
+                        <span class="chapitre-compte">{its.length + js.length + zs.length}</span>
+                      </summary>
+                      {its.length > 0 && (
+                        <ul class="ouvre-liste" role="list">
+                          {its.map((it) => (
+                            <li>
+                              <span class="badge-prio" data-prio={it.priorite}>{PRIORITES[it.priorite as Priorite].court}</span>
+                              <span>
+                                <a href={u(`parcours/#item-${it.id}`)}>{it.titre}</a> <span class="ouvre-niv">niv. {it.niv}</span>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {js.length > 0 && (
+                        <p class="ouvre-autre">
+                          <strong>Jobs :</strong>{' '}
+                          {js.map((j, i) => (
+                            <>
+                              {i > 0 && ', '}
+                              <a href={u(`jobs/#job-${j.id}`)}>{j.nom}</a>
+                            </>
+                          ))}
+                        </p>
+                      )}
+                      {zs.length > 0 && (
+                        <p class="ouvre-autre">
+                          <strong>Vol :</strong> <a href={u(`vol/#zone-${zs[0].id}`)}>courants éthérés de {zs.length} zone(s)</a>
+                        </p>
+                      )}
+                    </details>
+                  ) : (
+                    <p class="chapitre-rien">Aucun déblocage de ce guide n'est rattaché à ce chapitre.</p>
+                  )}
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      </li>
+    ))}
+  </ol>
+</Base>
+
+<style>
+  .epopee-depart {
+    max-width: 42rem;
+  }
+  .frise {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2.5rem;
+  }
+  .frise-ext-titre {
+    display: grid;
+    gap: 0.1rem;
+    margin-bottom: 1rem;
+  }
+  .frise-ext-num {
+    font-family: var(--police);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--or);
+  }
+  .frise-chapitres {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .frise-chapitres::before {
+    /* le fil d'éther qui relie les chapitres */
+    content: '';
+    position: absolute;
+    left: 1.05rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(180deg, var(--cristal), color-mix(in srgb, var(--or) 70%, transparent));
+    opacity: 0.5;
+  }
+  .chapitre {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    gap: 0.75rem;
+  }
+  .chapitre-noeud {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+  .chapitre-noeud :global(.cristal) {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cristal) 50%, transparent));
+    background: var(--fond);
+  }
+  .chapitre-carte {
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .chapitre-carte header {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .chapitre-num {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+  .chapitre-carte h3 {
+    /* police du texte : les chiffres de Marcellus (« suite 1 ») se lisent comme des lettres */
+    font-family: var(--police);
+    font-weight: 700;
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .chapitre-faits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0.3rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .chapitre-faits li {
+    padding: 0.08rem 0.5rem;
+    border-radius: 4px;
+    background: var(--surface-3);
+    color: var(--texte-2);
+  }
+  .chapitre-faits .non-essai {
+    background: var(--or-fond);
+    color: var(--or);
+  }
+  .chapitre-ouvre summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--cristal);
+  }
+  .chapitre-compte {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--cristal-fond);
+    font-size: 0.82rem;
+  }
+  .ouvre-liste {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.4rem 0 0.8rem;
+    padding: 0;
+    list-style: none;
+  }
+  .ouvre-liste li {
+    display: grid;
+    grid-template-columns: 6.6rem 1fr;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .ouvre-liste .badge-prio {
+    justify-self: start;
+  }
+  .ouvre-niv {
+    font-size: 0.85rem;
+    color: var(--discret);
+  }
+  .ouvre-autre {
+    margin: 0 0 0.4rem;
+  }
+  .chapitre-rien {
+    margin: 0;
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .chapitre-ici {
+    justify-self: start;
+    margin: 0;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    background: var(--or);
+    color: var(--or-encre);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .chapitre[data-position='ici'] .chapitre-carte {
+    border-color: var(--or);
+    box-shadow: 0 0 0 1px var(--or) inset, 0 0 32px -12px var(--or);
+  }
+  .chapitre[data-position='passe'] .chapitre-carte {
+    border-style: dashed;
+    box-shadow: none;
+    background: transparent;
+  }
+  .chapitre[data-position='passe'] .chapitre-noeud :global(.cristal) {
+    filter: none;
+    opacity: 0.6;
+  }
+  @media (min-width: 52rem) {
+    .chapitre {
+      grid-template-columns: 3rem 1fr;
+    }
+    .frise-chapitres::before {
+      left: 1.45rem;
+    }
+  }
+</style>
+
+<script>
+  import { lireProfil, EVT_PROFIL } from '../lib/profil';
+  function rendre() {
+    const p = lireProfil();
+    for (const li of document.querySelectorAll<HTMLElement>('[data-chap-frise]')) {
+      const c = Number(li.dataset.chapFrise);
+      const pos = !p.regle ? '' : c === p.chapitre ? 'ici' : c < p.chapitre ? 'passe' : 'futur';
+      li.dataset.position = pos;
+      li.querySelector<HTMLElement>('[data-ici]')!.hidden = pos !== 'ici';
+    }
+  }
+  window.addEventListener(EVT_PROFIL, rendre);
+  rendre();
+</script>

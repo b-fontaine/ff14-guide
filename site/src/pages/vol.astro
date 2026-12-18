@@ -1,0 +1,359 @@
+---
+import Base from '../layouts/Base.astro';
+import Quete from '../components/Quete.astro';
+import { vol, meta, u, coords } from '../lib/site';
+import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
+
+const groupes = meta.extensions
+  .map((nom, i) => ({ nom, i, zones: vol.filter((z) => z.ext === i) }))
+  .filter((g) => g.zones.length);
+const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
+---
+<Base titre="Débloquer le vol" page="vol" description="Zone par zone, les courants éthérés et les quêtes qui débloquent le vol dans Final Fantasy XIV.">
+  <header class="tete-page">
+    <p class="surtitre">Vol</p>
+    <h1>Voler, zone par zone</h1>
+    <p class="chapeau">
+      Dans les zones des extensions, on vole après avoir réuni les <strong>courants éthérés</strong> de la zone : certains se
+      ramassent sur le terrain, d'autres s'obtiennent en terminant des quêtes. Cochez-les au fur et à mesure.
+    </p>
+  </header>
+
+  <aside class="encadre encadre--or vol-arr" aria-labelledby="arr-titre">
+    <p class="encadre-titre" id="arr-titre">Et dans A Realm Reborn ?</p>
+    <p>
+      Pas de courants éthérés : depuis le patch 5.3, terminer la quête d'épopée de niveau 50 <strong>« L'ultime passe d'armes »</strong>
+      <span lang="en" class="quete-en">The Ultimate Weapon</span> débloque le vol dans les 17 zones de terrain d'A Realm Reborn.
+      <span class="fiab" data-f="V" title="Recoupé par deux sources">V</span>
+    </p>
+    <p class="vol-arr-detail">
+      Elle est donnée par Raubahn dans le Thanalan septentrional
+      <button type="button" class="coords" data-copie="Thanalan septentrional X: 15.6 Y: 17.0" aria-label="Copier : Thanalan septentrional X: 15.6 Y: 17.0"><span class="coords-xy"><span class="coords-axe">X:</span> 15.6 <span class="coords-axe">Y:</span> 17.0</span></button>
+      <span class="fiab" data-f="V" title="Recoupé par deux sources">V</span>
+    </p>
+  </aside>
+
+  <div class="vol-outils">
+    <div class="champ champ-bascule">
+      <input type="checkbox" id="vol-portee" class="bascule" data-seulement-portee />
+      <label for="vol-portee">Seulement les zones à ma portée</label>
+    </div>
+    <p class="vol-statut" role="status" aria-live="polite" data-statut></p>
+  </div>
+
+  {groupes.map((g) => (
+    <section class="vol-ext" aria-labelledby={`ext-${g.i}`}>
+      <h2 id={`ext-${g.i}`}>{g.nom}</h2>
+      <ul class="zones" role="list">
+        {g.zones.map((z) => {
+          const nivMin = Math.min(...z.quetes.map((q) => q.niv));
+          const total = z.terrain.length + z.quetes.length;
+          return (
+            <li
+              class="zone"
+              id={`zone-${z.id}`}
+              data-zone
+              data-portee
+              data-niv={nivMin}
+              data-ch={z.chapitre}
+              data-essai={essaiOk(z.ext) ? '1' : '0'}
+            >
+              <details class="zone-details">
+                <summary>
+                  <span class="zone-titre">
+                    <span class="zone-nom">{z.zone}</span>
+                    <span class="zone-exige">
+                      Épopée : {libelleChapitre(z.chapitre)}
+                      {z.chapitre_fin && z.chapitre_fin !== z.chapitre && ` (certaines quêtes : ${libelleChapitre(z.chapitre_fin)})`}
+                      <span class="nom-officiel"> · {nomOfficiel(z.chapitre)}</span>
+                      {!essaiOk(z.ext) && ' · jeu complet'}
+                    </span>
+                  </span>
+                  <span class="zone-progression">
+                    <span class="zone-jauge" aria-hidden="true"><span data-jauge></span></span>
+                    <span class="zone-compte"><span data-coches>0</span>/{total}</span>
+                    <span class="visuellement-cache">courants cochés</span>
+                  </span>
+                  <span class="etat etat--loin">Plus tard</span>
+                  <span class="etat etat--bientot">Bientôt</span>
+                  <span class="etat etat--complet">Jeu complet</span>
+                </summary>
+                <div class="zone-corps">
+                  {z.terrain.length > 0 && (
+                    <div class="zone-bloc">
+                      <h3>Sur le terrain <span class="zone-bloc-n">{z.terrain.length}</span></h3>
+                      <ol class="courants" role="list">
+                        {z.terrain.map((t) => {
+                          const xy = coords(t.x, t.y)!;
+                          const acces = t.acces && t.acces !== 'Sans description lue.' ? t.acces : null;
+                          const id = `v:${z.id}:t${t.n}`;
+                          return (
+                            <li class="courant" data-fait-cible={id}>
+                              <input type="checkbox" class="coche-seule" data-fait={id} id={`c-${z.id}-${t.n}`} />
+                              <div class="courant-texte">
+                                <label for={`c-${z.id}-${t.n}`} class="courant-titre">Courant {t.n}</label>
+                                <button type="button" class="coords" data-copie={`${z.zone} ${xy}`} aria-label={`Copier : ${z.zone} ${xy}`}>
+                                  <span class="coords-xy"><span class="coords-axe">X:</span> {t.x.toFixed(1)} <span class="coords-axe">Y:</span> {t.y.toFixed(1)}</span>
+                                </button>
+                                {acces && <p class="courant-acces">{acces}</p>}
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ol>
+                    </div>
+                  )}
+                  <div class="zone-bloc">
+                    <h3>Par les quêtes <span class="zone-bloc-n">{z.quetes.length}</span></h3>
+                    <ul class="courants" role="list">
+                      {z.quetes.map((q) => {
+                        const id = `v:q${q.id}`;
+                        return (
+                          <li
+                            class="courant courant-quete"
+                            data-fait-cible={id}
+                            data-portee
+                            data-niv={q.niv}
+                            data-ch={q.chapitre}
+                            data-essai={essaiOk(z.ext) ? '1' : '0'}
+                          >
+                            <input type="checkbox" class="coche-seule" data-fait={id} aria-label={`Quête faite : ${q.fr}`} />
+                            <div class="courant-texte">
+                              {q.epopee && <span class="etiquette etiquette--or">Quête d'épopée</span>}
+                              <Quete q={q} compacte />
+                              <p class="courant-raison" data-raison hidden></p>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  <p class="vol-source">
+    Positions des courants : données du jeu et guides de joueurs repris dans la base du site ; certaines indications d'accès
+    manquent. <a href={u('a-propos/')}>D'où viennent les données</a>.
+  </p>
+</Base>
+
+<style>
+  .vol-arr {
+    max-width: 46rem;
+    margin-bottom: 1.5rem;
+  }
+  .vol-arr-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .vol-outils {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .vol-statut {
+    margin: 0;
+    color: var(--discret);
+    font-size: 0.92rem;
+  }
+  .vol-ext {
+    margin-bottom: 2.25rem;
+  }
+  .zones {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .zone-details {
+    border: 1px solid var(--ligne-douce);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    box-shadow: var(--ombre);
+  }
+  .zone[data-etat='loin'] .zone-details,
+  .zone[data-etat='complet'] .zone-details {
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .zone-details > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .zone-details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .zone-titre {
+    flex: 1 1 14rem;
+    display: grid;
+  }
+  .zone-nom {
+    font-family: var(--police-titre);
+    font-size: 1.2rem;
+  }
+  .zone-exige {
+    font-size: 0.85rem;
+    color: var(--discret);
+  }
+  .zone-progression {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .zone-jauge {
+    width: 6rem;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .zone-jauge span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--cristal), var(--or));
+    transition: width 300ms var(--courbe);
+  }
+  .zone-compte {
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-width: 3.2rem;
+  }
+  .zone[data-complete] .zone-compte {
+    color: var(--or);
+  }
+  .zone-corps {
+    display: grid;
+    gap: 1.25rem;
+    padding: 0.25rem 1rem 1.1rem;
+    border-top: 1px solid var(--ligne-douce);
+  }
+  @media (min-width: 56rem) {
+    .zone-corps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .zone-bloc h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.9rem 0 0.6rem;
+    font-size: 1.05rem;
+  }
+  .zone-bloc-n {
+    font-family: var(--police);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+    color: var(--texte-2);
+  }
+  .courants {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .courant {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.6rem;
+    align-items: start;
+    padding: 0.6rem 0.65rem 0.6rem 0.4rem;
+    border-radius: var(--rayon-petit);
+    background: color-mix(in srgb, var(--fond) 50%, var(--surface));
+    border: 1px solid var(--ligne-douce);
+  }
+  [data-theme='clair'] .courant {
+    background: var(--surface-2);
+  }
+  .courant[data-fait] {
+    border-style: dashed;
+    background: transparent;
+  }
+  .courant[data-fait] .courant-titre,
+  .courant[data-fait] .quete-fr {
+    text-decoration: line-through;
+    text-decoration-color: var(--cristal);
+  }
+  .courant-texte {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .courant-titre {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .courant-acces {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--texte-2);
+  }
+  .courant-quete .etiquette {
+    justify-self: start;
+  }
+  .courant-raison {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--or);
+  }
+  .vol-source {
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+</style>
+
+<script>
+  import { lireProfil, estFait, exigence, aPortee, EVT_PROFIL, EVT_FAIT } from '../lib/profil';
+  const zones = [...document.querySelectorAll<HTMLElement>('[data-zone]')];
+  const seulement = document.querySelector<HTMLInputElement>('[data-seulement-portee]')!;
+  const statut = document.querySelector<HTMLElement>('[data-statut]')!;
+  function rendre() {
+    const p = lireProfil();
+    let aPorteeN = 0;
+    let completes = 0;
+    for (const z of zones) {
+      const cases = [...z.querySelectorAll<HTMLInputElement>('input[data-fait]')];
+      const n = cases.filter((c) => estFait(c.dataset.fait!)).length;
+      z.querySelector('[data-coches]')!.textContent = String(n);
+      z.querySelector<HTMLElement>('[data-jauge]')!.style.width = `${(100 * n) / cases.length}%`;
+      z.toggleAttribute('data-complete', n === cases.length);
+      if (n === cases.length) completes++;
+      const ok = aPortee(exigence(z), p);
+      if (ok) aPorteeN++;
+      z.hidden = seulement.checked && !ok;
+    }
+    for (const s of document.querySelectorAll<HTMLElement>('.vol-ext')) {
+      s.hidden = ![...s.querySelectorAll<HTMLElement>('[data-zone]')].some((z) => !z.hidden);
+    }
+    statut.textContent = `${aPorteeN} zone(s) sur ${zones.length} à votre portée, ${completes} entièrement cochée(s).`;
+  }
+  seulement.addEventListener('change', rendre);
+  window.addEventListener(EVT_PROFIL, rendre);
+  window.addEventListener(EVT_FAIT, rendre);
+  // Lien direct vers une zone : l'ouvrir.
+  const cible = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (cible?.matches('[data-zone]')) cible.querySelector('details')!.open = true;
+  rendre();
+</script>

@@ -1,0 +1,601 @@
+---
+import Base from '../layouts/Base.astro';
+import Item from '../components/Item.astro';
+import Cristal from '../components/Cristal.astro';
+import { parcours, PRIORITES, ORDRE_PRIORITES, u, type Priorite } from '../lib/site';
+
+const cats = new Map(parcours.categories.map((c) => [c.id, c]));
+const parPrio = (p: Priorite) => parcours.items.filter((i) => i.priorite === p);
+const totalEssai = parcours.items.filter((i) => !i.essai).length;
+// Groupes repliés par défaut : longues listes que l'on consulte moins souvent.
+const REPLIES = new Set(['missions', 'allies', 'role']);
+const groupes = (p: Priorite) =>
+  parcours.categories
+    .map((c) => ({ c, items: parPrio(p).filter((i) => i.cat === c.id) }))
+    .filter((g) => g.items.length > 0);
+---
+<Base titre="Votre parcours" page="parcours" description="Tout ce qui est à votre portée dans Final Fantasy XIV et que vous n'avez pas encore débloqué, quelle que soit l'extension.">
+  <header class="tete-page">
+    <p class="surtitre">Parcours</p>
+    <h1>Ce qui vous attend</h1>
+    <p class="chapeau">
+      Tout ce qui est à votre portée et pas encore coché, <strong>quelle que soit l'extension</strong>. Beaucoup de joueurs
+      avancés n'ont jamais ouvert certaines fonctions des débuts : elles apparaissent ici aussi.
+    </p>
+  </header>
+
+  <div class="parcours">
+    <aside class="parcours-cote" aria-label="Votre profil et les filtres">
+      <div class="carte cote-bloc">
+        <p class="cote-profil">
+          <Cristal taille={22} variante="or" />
+          <span><span class="visuellement-cache">Votre profil : </span><strong data-resume-profil>Profil</strong></span>
+        </p>
+        <button type="button" class="bouton" data-ouvrir-profil aria-haspopup="dialog">Modifier mon profil</button>
+        <p class="cote-alerte" data-si-non-regle>
+          Profil non réglé : <strong>tout le catalogue</strong> est affiché. Indiquez votre niveau pour ne garder que ce qui est à votre portée.
+        </p>
+      </div>
+
+      <nav class="carte cote-bloc compteurs" aria-label="À faire, par priorité">
+        <p class="cote-titre">À faire maintenant</p>
+        <ul role="list">
+          {ORDRE_PRIORITES.map((p) => (
+            <li>
+              <a href={`#sec-${p}`} class="compteur" data-compteur={p}>
+                <span class="badge-prio" data-prio={p}>{PRIORITES[p].court}</span>
+                <span class="compteur-n" data-n>{parPrio(p).length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="compteur-faits"><span data-nb-faits>0</span> coché(s) sur <span data-nb-portee>{parcours.items.length}</span> à portée</p>
+      </nav>
+
+      <section class="carte cote-bloc filtres" aria-labelledby="filtres-titre">
+        <h2 id="filtres-titre" class="cote-titre">Filtrer</h2>
+        <div class="champ">
+          <label for="filtre-cat">Catégorie</label>
+          <select id="filtre-cat" data-filtre-cat>
+            <option value="">Toutes les catégories</option>
+            {parcours.categories.map((c) => <option value={c.id} data-titre={c.titre}>{c.titre}</option>)}
+          </select>
+        </div>
+        <fieldset class="filtre-prio">
+          <legend>Priorités affichées</legend>
+          <ul class="puces" role="list">
+            {ORDRE_PRIORITES.map((p) => (
+              <li><button type="button" class="puce" aria-pressed="true" data-filtre-prio={p}>{PRIORITES[p].court}</button></li>
+            ))}
+          </ul>
+        </fieldset>
+        <div class="champ champ-bascule">
+          <input type="checkbox" id="filtre-fait" class="bascule" data-filtre-fait />
+          <label for="filtre-fait">Masquer ce qui est fait</label>
+        </div>
+        <button type="button" class="bouton bouton-discret" data-filtres-reinit>Réinitialiser les filtres</button>
+      </section>
+    </aside>
+
+    <div class="parcours-principal">
+      <p class="parcours-statut" role="status" aria-live="polite" data-statut></p>
+
+      {ORDRE_PRIORITES.map((p) =>
+        p === 'facultatif' ? (
+          <section id={`sec-${p}`} class="section-prio" data-section={p} aria-labelledby={`h-${p}`}>
+            <details class="repli" data-repli-facultatif>
+              <summary>
+                <h2 id={`h-${p}`} class="section-titre">
+                  {PRIORITES[p].titre} <span class="section-compte" data-compte-section>{parPrio(p).length}</span>
+                </h2>
+                <span class="repli-aide">{PRIORITES[p].intro} Replié par défaut.</span>
+              </summary>
+<div class="groupes">
+              {groupes(p).map(({ c, items }) => (
+                <details class="groupe-cat" data-groupe-cat={c.id} open={!REPLIES.has(c.id)}>
+                  <summary>
+                    <h3 class="groupe-titre">{c.titre}</h3>
+                    <span class="groupe-compte" data-compte-groupe>{items.length}</span>
+                  </summary>
+                  <div class="liste-items" data-liste={`${p}:${c.id}`}>
+                    {items.map((it) => <Item item={it} categorie={c.titre} rang={parcours.items.indexOf(it)} niveau="h4" />)}
+                  </div>
+                </details>
+              ))}
+            </div>
+              <p class="vide" data-vide hidden>Rien de facultatif à portée avec ces filtres.</p>
+            </details>
+          </section>
+        ) : (
+          <section id={`sec-${p}`} class:list={['section-prio', `section-prio--${p}`]} data-section={p} aria-labelledby={`h-${p}`}>
+            <h2 id={`h-${p}`} class="section-titre">
+              {PRIORITES[p].titre} <span class="section-compte" data-compte-section>{parPrio(p).length}</span>
+            </h2>
+            <p class="section-intro">{PRIORITES[p].intro}</p>
+<div class="groupes">
+              {groupes(p).map(({ c, items }) => (
+                <details class="groupe-cat" data-groupe-cat={c.id} open={!REPLIES.has(c.id)}>
+                  <summary>
+                    <h3 class="groupe-titre">{c.titre}</h3>
+                    <span class="groupe-compte" data-compte-groupe>{items.length}</span>
+                  </summary>
+                  <div class="liste-items" data-liste={`${p}:${c.id}`}>
+                    {items.map((it) => <Item item={it} categorie={c.titre} rang={parcours.items.indexOf(it)} niveau="h4" />)}
+                  </div>
+                </details>
+              ))}
+            </div>
+            <p class="vide" data-vide hidden>
+              {p === 'epopee' ? "Rien d'exigé par l'épopée ne vous attend : vous êtes à jour." : 'Rien en attente ici avec ces filtres.'}
+            </p>
+          </section>
+        )
+      )}
+
+      <section id="bientot" class="section-prio section-bientot" data-section-bientot aria-labelledby="h-bientot" hidden>
+        <h2 id="h-bientot" class="section-titre">
+          Bientôt <span class="section-compte" data-compte-section>0</span>
+        </h2>
+        <p class="section-intro">Ce qui s'ouvre dans les cinq prochains niveaux ou au chapitre suivant de l'épopée.</p>
+        <div class="liste-items" data-liste="bientot"></div>
+        <p class="vide" data-vide hidden>Rien de nouveau dans les cinq prochains niveaux.</p>
+      </section>
+
+      <section id="plus-tard" class="section-prio" data-section-plus-tard aria-labelledby="h-plus-tard" hidden>
+        <details class="repli">
+          <summary>
+            <h2 id="h-plus-tard" class="section-titre">
+              Plus tard <span class="section-compte" data-compte-section>0</span>
+            </h2>
+            <span class="repli-aide">Hors de portée pour l'instant, avec ce qu'il faut pour y arriver.</span>
+          </summary>
+          <div class="liste-items" data-liste="plus-tard"></div>
+        </details>
+      </section>
+
+      <p class="encadre encadre--or note-essai" data-note-essai hidden>
+        En essai gratuit, {totalEssai} contenus de ce guide demandent le jeu complet : ils ne sont pas affichés.
+        <a href={u('notes/guides/essai-gratuit/carrefour/')}>Ce que permet l'essai gratuit</a>.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .parcours {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 60rem) {
+    .parcours {
+      grid-template-columns: 19rem 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .parcours-cote {
+      position: sticky;
+      top: calc(var(--entete-h) + 1rem);
+      max-height: calc(100vh - var(--entete-h) - 2rem);
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+  }
+  .parcours-cote {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+  .cote-bloc {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+  .cote-profil {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .cote-alerte {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--texte-2);
+    padding-left: 0.7rem;
+    border-left: 3px solid var(--or);
+  }
+  :global([data-profil-regle='oui']) [data-si-non-regle] {
+    display: none;
+  }
+  .cote-titre {
+    margin: 0;
+    font-family: var(--police);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--discret);
+  }
+  .compteurs ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compteur {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--ligne-douce);
+    background: var(--fond-2);
+    color: var(--texte);
+    text-decoration: none;
+  }
+  .compteur:hover {
+    border-color: var(--cristal);
+    color: var(--texte);
+  }
+  .compteur .badge-prio {
+    justify-self: start;
+    font-size: 0.64rem;
+  }
+  .compteur-n {
+    font-family: var(--police);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+  .compteur[data-compteur='epopee']:not([data-zero]) {
+    border-color: var(--or);
+    box-shadow: 0 0 0 1px var(--or) inset, 0 0 20px -6px var(--or);
+  }
+  .compteur[data-zero] .compteur-n {
+    color: var(--discret);
+  }
+  .compteur-faits {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--discret);
+  }
+  .filtre-prio {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .filtre-prio legend {
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .filtres .bouton-discret {
+    justify-self: start;
+    font-size: 0.88rem;
+    min-height: 2.2rem;
+  }
+  .parcours-principal {
+    display: grid;
+    gap: 2.25rem;
+    min-width: 0;
+  }
+  .parcours-statut {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--texte-2);
+  }
+  .parcours-statut:empty {
+    display: none;
+  }
+  .section-titre {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .section-compte {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+    font-family: var(--police);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--texte-2);
+  }
+  .section-intro {
+    margin: 0.3rem 0 1rem;
+    color: var(--discret);
+  }
+  .section-prio--epopee .section-titre {
+    color: var(--or);
+  }
+  .section-prio--epopee .section-compte {
+    background: var(--or);
+    color: var(--or-encre);
+  }
+  .section-bientot {
+    padding: 1.1rem;
+    border-radius: calc(var(--rayon) + 4px);
+    border: 1px dashed color-mix(in srgb, var(--or) 55%, transparent);
+    background: color-mix(in srgb, var(--or-fond) 60%, transparent);
+  }
+  .liste-items {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .groupes {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .groupe-cat > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.35rem 0.75rem 0.35rem 2.2rem;
+    border-radius: var(--rayon-petit);
+    border-bottom: 1px solid var(--ligne-douce);
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+  .groupe-cat > summary::-webkit-details-marker {
+    display: none;
+  }
+  .groupe-cat > summary::before {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    width: 0.45rem;
+    height: 0.45rem;
+    border: solid var(--or);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--duree) var(--courbe);
+  }
+  .groupe-cat:not([open]) > summary::before {
+    transform: translateY(-50%) rotate(-45deg);
+  }
+  .groupe-cat > summary:hover {
+    background: var(--surface);
+  }
+  .groupe-titre {
+    margin: 0;
+    font-size: 1.12rem;
+  }
+  .groupe-compte {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.45rem;
+    border-radius: 999px;
+    border: 1px solid var(--ligne);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--texte-2);
+  }
+  .groupe-cat[open] > .liste-items {
+    margin-top: 0.75rem;
+  }
+  .vide {
+    margin: 0;
+    padding: 1rem;
+    border-radius: var(--rayon);
+    border: 1px dashed var(--ligne);
+    color: var(--discret);
+    text-align: center;
+  }
+  .repli > summary {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem 0.9rem 2.6rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--ligne-douce);
+    background: var(--surface);
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+  .repli > summary::-webkit-details-marker {
+    display: none;
+  }
+  .repli > summary::before {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    top: 1.45rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border: solid var(--cristal);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform var(--duree) var(--courbe);
+  }
+  .repli[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  .repli[open] > summary {
+    margin-bottom: 1rem;
+  }
+  .repli-aide {
+    color: var(--discret);
+    font-size: 0.92rem;
+  }
+  .note-essai {
+    margin: 0;
+  }
+  :global(.item[data-cible]) {
+    outline: 3px solid var(--or);
+    outline-offset: 4px;
+  }
+</style>
+
+<script>
+  import { lireProfil, estFait, exigence, etat, EVT_PROFIL, EVT_FAIT } from '../lib/profil';
+
+  const CLE = 'ff14g:filtres-parcours';
+  const items = [...document.querySelectorAll<HTMLElement>('[data-item]')].sort(
+    (a, b) => Number(a.dataset.rang) - Number(b.dataset.rang),
+  );
+  const ordre = new Map(items.map((el, i) => [el, i]));
+  const listes = Object.fromEntries(
+    [...document.querySelectorAll<HTMLElement>('[data-liste]')].map((l) => [l.dataset.liste!, l]),
+  ) as Record<string, HTMLElement>;
+  const selCat = document.querySelector<HTMLSelectElement>('[data-filtre-cat]')!;
+  const boutonsPrio = [...document.querySelectorAll<HTMLButtonElement>('[data-filtre-prio]')];
+  const caseFait = document.querySelector<HTMLInputElement>('[data-filtre-fait]')!;
+  const secBientot = document.querySelector<HTMLElement>('[data-section-bientot]')!;
+  const secPlusTard = document.querySelector<HTMLElement>('[data-section-plus-tard]')!;
+  const noteEssai = document.querySelector<HTMLElement>('[data-note-essai]')!;
+  const statut = document.querySelector<HTMLElement>('[data-statut]')!;
+
+  type Filtres = { cat: string; prios: string[]; masquerFait: boolean };
+  function lireFiltres(): Filtres {
+    try {
+      const f = JSON.parse(localStorage.getItem(CLE) ?? 'null');
+      if (f) return f;
+    } catch {}
+    return { cat: '', prios: ['epopee', 'essentiel', 'utile', 'facultatif'], masquerFait: false };
+  }
+  function ecrireFiltres(f: Filtres) {
+    try {
+      localStorage.setItem(CLE, JSON.stringify(f));
+    } catch {}
+  }
+  let filtres = lireFiltres();
+
+  function majControles() {
+    selCat.value = filtres.cat;
+    for (const b of boutonsPrio) b.setAttribute('aria-pressed', String(filtres.prios.includes(b.dataset.filtrePrio!)));
+    caseFait.checked = filtres.masquerFait;
+  }
+
+  function rendre() {
+    const p = lireProfil();
+    const aFaire: Record<string, number> = { epopee: 0, essentiel: 0, utile: 0, facultatif: 0 };
+    const parCat: Record<string, number> = {};
+    let nbPortee = 0;
+    let nbFaits = 0;
+    let nbEssai = 0;
+
+    for (const el of items) {
+      const e = exigence(el);
+      const st = etat(e, p);
+      const prio = el.dataset.prio!;
+      const fait = estFait(el.dataset.faitCible!);
+      let dest: string;
+      if (st === 'portee') {
+        dest = `${prio}:${el.dataset.cat}`;
+        nbPortee++;
+        if (fait) nbFaits++;
+        else {
+          aFaire[prio]++;
+          parCat[el.dataset.cat!] = (parCat[el.dataset.cat!] ?? 0) + 1;
+        }
+      } else if (st === 'bientot') dest = 'bientot';
+      else if (st === 'complet') {
+        dest = '';
+        nbEssai++;
+      } else dest = 'plus-tard';
+
+      const visible =
+        dest !== '' &&
+        (!filtres.cat || el.dataset.cat === filtres.cat) &&
+        filtres.prios.includes(prio) &&
+        !(filtres.masquerFait && fait);
+      el.hidden = !visible;
+      // Ne déplacer que si la liste change (garde le focus), à sa place d'origine (niveau croissant).
+      if (dest && el.parentElement !== listes[dest]) {
+        const rang = ordre.get(el)!;
+        const suivant = [...listes[dest].children].find((c) => ordre.get(c as HTMLElement)! > rang);
+        listes[dest].insertBefore(el, suivant ?? null);
+      }
+    }
+
+    // Sections
+    for (const g of document.querySelectorAll<HTMLElement>('[data-groupe-cat]')) {
+      const n = [...g.querySelectorAll<HTMLElement>('[data-item]')].filter((c) => !c.hidden).length;
+      g.querySelector('[data-compte-groupe]')!.textContent = String(n);
+      g.hidden = n === 0;
+    }
+    for (const sec of document.querySelectorAll<HTMLElement>('[data-section], [data-section-bientot], [data-section-plus-tard]')) {
+      const enfants = [...sec.querySelectorAll<HTMLElement>('[data-item]')];
+      const visibles = enfants.filter((c) => !c.hidden).length;
+      const compte = sec.querySelector<HTMLElement>('[data-compte-section]');
+      // Le compteur de section indique ce qui reste à faire (cases non cochées).
+      if (compte) compte.textContent = String(enfants.filter((c) => !c.hidden && !estFait(c.dataset.faitCible!)).length);
+      const vide = sec.querySelector<HTMLElement>('[data-vide]');
+      if (vide) vide.hidden = visibles > 0;
+      if (sec.dataset.section) sec.hidden = !filtres.prios.includes(sec.dataset.section);
+    }
+    secBientot.hidden = !p.regle;
+    secPlusTard.hidden = !p.regle || !listes['plus-tard'].children.length;
+    noteEssai.hidden = !(p.essai && nbEssai > 0);
+
+    // Compteurs
+    for (const a of document.querySelectorAll<HTMLElement>('[data-compteur]')) {
+      const n = aFaire[a.dataset.compteur!];
+      a.querySelector('[data-n]')!.textContent = String(n);
+      a.toggleAttribute('data-zero', n === 0);
+    }
+    document.querySelector('[data-nb-faits]')!.textContent = String(nbFaits);
+    document.querySelector('[data-nb-portee]')!.textContent = String(nbPortee);
+    for (const o of selCat.options) {
+      if (!o.value) continue;
+      o.textContent = `${o.dataset.titre} (${parCat[o.value] ?? 0})`;
+    }
+    const total = Object.values(aFaire).reduce((a, b) => a + b, 0);
+    statut.textContent = p.regle
+      ? `${total} chose(s) à faire à votre portée.`
+      : '';
+  }
+
+  function majFiltres(f: Partial<Filtres>) {
+    filtres = { ...filtres, ...f };
+    ecrireFiltres(filtres);
+    majControles();
+    rendre();
+  }
+
+  selCat.addEventListener('change', () => majFiltres({ cat: selCat.value }));
+  for (const b of boutonsPrio) {
+    b.addEventListener('click', () => {
+      const id = b.dataset.filtrePrio!;
+      const prios = filtres.prios.includes(id) ? filtres.prios.filter((x) => x !== id) : [...filtres.prios, id];
+      majFiltres({ prios });
+    });
+  }
+  caseFait.addEventListener('change', () => majFiltres({ masquerFait: caseFait.checked }));
+  document.querySelector('[data-filtres-reinit]')!.addEventListener('click', () => {
+    localStorage.removeItem(CLE);
+    filtres = lireFiltres();
+    majControles();
+    rendre();
+  });
+
+  // Lien direct vers un item (#item-…) : l'afficher même s'il est replié ou filtré.
+  function montrerCible() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith('item-')) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.hidden) majFiltres({ cat: '', prios: ['epopee', 'essentiel', 'utile', 'facultatif'], masquerFait: false });
+    for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
+    for (const x of document.querySelectorAll('[data-cible]')) x.removeAttribute('data-cible');
+    el.setAttribute('data-cible', '');
+    el.scrollIntoView({ block: 'start' });
+  }
+
+  window.addEventListener(EVT_PROFIL, rendre);
+  window.addEventListener(EVT_FAIT, rendre);
+  window.addEventListener('hashchange', montrerCible);
+  majControles();
+  rendre();
+  montrerCible();
+</script>

@@ -1,0 +1,104 @@
+---
+import Quete from './Quete.astro';
+import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
+import { PRIORITES, meta, u, guideParResume, type Item, type Priorite } from '../lib/site';
+interface Props {
+  item: Item;
+  categorie: string;
+  rang?: number;
+  niveau?: 'h3' | 'h4';
+}
+const { item, categorie, rang = 0, niveau = 'h3' } = Astro.props;
+const Titre = niveau;
+const prio = item.priorite as Priorite;
+const lien = item.savoir_plus ? guideParResume.get(item.savoir_plus) : undefined;
+const nivMission = (item as { niv_mission?: number }).niv_mission;
+const total = (item as { total?: number }).total;
+const typeContenu = (item as { type_contenu?: string }).type_contenu;
+const essaiNote = (item as { essai_note?: string | null }).essai_note;
+const titreId = `titre-${item.id}`;
+const MODES: Record<string, string> = {
+  variantes: 'Une seule à faire, selon votre cité ou votre grande compagnie :',
+  etapes: 'Dans cet ordre :',
+  liste: 'Indépendantes, dans l’ordre que vous voulez :',
+};
+---
+<article
+  class:list={['item', `item--${prio}`]}
+  id={`item-${item.id}`}
+  aria-labelledby={titreId}
+  data-item
+  data-rang={rang}
+  data-portee
+  data-niv={item.niv}
+  data-ch={item.chapitre}
+  data-essai={item.essai ? '1' : '0'}
+  data-prio={prio}
+  data-cat={item.cat}
+  data-fait-cible={`p:${item.id}`}
+>
+  <header class="item-tete">
+    <div class="item-titres">
+      <p class="item-surtitre">
+        <span class="badge-prio" data-prio={prio}>{PRIORITES[prio].court}</span>
+        <span>{categorie}</span>
+      </p>
+      <Titre class="item-titre" id={titreId}>{item.titre}</Titre>
+    </div>
+    <label class="coche">
+      <input type="checkbox" data-fait={`p:${item.id}`} aria-describedby={titreId} />
+      <span class="coche-texte">Fait</span>
+    </label>
+  </header>
+
+  <ul class="item-exigences" role="list">
+    <li>Niveau {item.niv}</li>
+    {item.chapitre > 0 && (
+      <li>Épopée : {libelleChapitre(item.chapitre)} <span class="nom-officiel">· {nomOfficiel(item.chapitre)}</span></li>
+    )}
+    <li>{meta.extensions[item.ext]}</li>
+    {!item.essai && <li class="exigence-complet">Jeu complet</li>}
+    <li class="item-raison" data-raison hidden></li>
+  </ul>
+
+  {essaiNote && <p class="item-essai-note"><span class="meta-cle">Essai gratuit</span> {essaiNote}</p>}
+  {item.texte && <p class="item-texte">{item.texte}</p>}
+  {(typeContenu || total || nivMission) && (
+    <p class="item-precision">
+      {[typeContenu, total && total > 1 ? `série de ${total} quêtes` : null, nivMission ? `mission de niveau ${nivMission}` : null]
+        .filter(Boolean)
+        .join(' · ')}
+    </p>
+  )}
+
+  {item.mode === 'unique' || item.quetes.length === 1 ? (
+    <div class="quetes">
+      {item.quetes.map((q) => <Quete q={q} />)}
+    </div>
+  ) : item.mode === 'variantes' ? (
+    <div class="quetes">
+      <p class="quetes-mode">{MODES.variantes}</p>
+      <div class="variantes">
+        {item.quetes.map((q) => <Quete q={q} etiquette={q.variante} />)}
+      </div>
+    </div>
+  ) : item.mode === 'etapes' ? (
+    <div class="quetes">
+      <p class="quetes-mode">{MODES.etapes}</p>
+      <ol class="etapes">
+        {item.quetes.map((q) => <li><Quete q={q} /></li>)}
+      </ol>
+    </div>
+  ) : (
+    <div class="quetes">
+      <p class="quetes-mode">{MODES.liste}</p>
+      <ul class="liste-quetes" role="list">
+        {item.quetes.map((q) => <li><Quete q={q} /></li>)}
+      </ul>
+    </div>
+  )}
+
+  {lien && (
+    <p class="item-lien"><a href={u(`notes/${lien.chemin}/`)}>En savoir plus : {lien.titre}</a></p>
+  )}
+</article>

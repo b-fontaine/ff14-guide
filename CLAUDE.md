@@ -1,6 +1,6 @@
 # FF14 pour les papas
 
-Guide de Final Fantasy XIV pour joueurs occasionnels. Le dépôt contient une base de connaissances, pas encore d'application.
+Guide de Final Fantasy XIV pour joueurs occasionnels. Le dépôt contient une base de connaissances (`.kb/`) et un site statique qui en est tiré (`site/`).
 
 ## Répondre à une question sur le jeu ou sur les API : chercher d'abord dans la base
 
@@ -31,6 +31,8 @@ Ne chercher ailleurs que si la base ne répond pas, et le dire.
 | `.kb/registre-carrefours.yaml` | identifiants fixes des notes carrefour |
 | `sources/` | compilations des sources lues, par thème |
 | `tools/` | `kb_search.py`, `kb_check.py`, `kb_index.py` ; `progression.py` situe un joueur à partir de ses quêtes lues sur le Lodestone |
+| `site/` | site public Astro « Une heure en Éorzéa » : parcours par niveau, épopée, jobs, vol, notes de guide |
+| `tools/site_catalogue.yaml` | choix éditoriaux du site : quels déblocages, quelle priorité, quel conseil |
 | `data/` | données personnelles du joueur et caches du jeu : ignoré par git, ne jamais le commiter ni le citer dans la base |
 
 ## Modifier la base
@@ -42,3 +44,17 @@ uv run tools/kb_index.py && uv run tools/kb_check.py
 ```
 
 `kb_check.py` doit finir sur `0 erreur(s)`. Ne jamais inventer une coordonnée, un PNJ, un nom de quête ou un nom français : sans source lue, étiqueter `[M]` ou `[?]`. Les noms français officiels se lisent dans XIVAPI v2 (`language=fr`), voir `.kb/api/donnees/xivapi/carrefour.md`.
+
+## Le site
+
+`site/src/data/*.json` est généré : ne pas l'éditer à la main. Pour changer ce que le site affiche, modifier `tools/site_catalogue.yaml` ou la base, puis régénérer.
+
+```bash
+python3 tools/cache_jeu.py          # tables du jeu depuis XIVAPI v2, dans data/cache/ (une fois, ou --force après un patch)
+uv run tools/site_data.py           # données du site ; signale les quêtes du catalogue que le jeu ne connaît pas
+npm --prefix site run build         # construction ; npm --prefix site run dev pour travailler
+```
+
+- Les noms, niveaux, PNJ, lieux et coordonnées viennent des données du jeu. Les phrases de conseil du catalogue sont éditoriales : n'y écrire que ce que la base confirme, et faire relire tout ajout.
+- Le site est public : aucune donnée personnelle, aucun appel réseau à l'exécution, aucun logo, image ou police de Square Enix.
+- Seul ce que les données du jeu prouvent porte la priorité `epopee` (calculée, jamais saisie à la main).
