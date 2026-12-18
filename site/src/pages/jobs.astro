@@ -1,0 +1,279 @@
+---
+import Base from '../layouts/Base.astro';
+import Quete from '../components/Quete.astro';
+import { jobs, meta, u, ROLES, type Job } from '../lib/site';
+import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
+
+const FILTRES = [
+  { id: '', libelle: 'Tout' },
+  ...Object.entries(ROLES).map(([id, r]) => ({ id, libelle: r.titre })),
+  { id: 'classe', libelle: 'Classes de départ' },
+  { id: 'artisan', libelle: 'Artisans' },
+  { id: 'recolteur', libelle: 'Récolteurs' },
+];
+const groupe = (j: Job) => (j.famille !== 'combat' ? j.famille : j.type === 'classe' ? 'classe' : j.role ?? 'classe');
+const GROUPES = [
+  ...Object.entries(ROLES).map(([id, r]) => ({ id, titre: r.titre, note: r.note, intro: '' })),
+  { id: 'classe', titre: 'Classes de départ', note: null, intro: 'Les classes du début du jeu. La plupart ouvrent un job par une quête de niveau 30 (voir « Classe de base » sur chaque job).' },
+  { id: 'artisan', titre: 'Artisans', note: null, intro: '' },
+  { id: 'recolteur', titre: 'Récolteurs', note: null, intro: '' },
+];
+const TYPE: Record<string, string> = { classe: 'Classe', job: 'Job', metier: 'Métier' };
+---
+<Base titre="Classes, jobs et métiers" page="jobs" description="Les classes, jobs et métiers de Final Fantasy XIV, avec le niveau et la quête qui les débloquent.">
+  <header class="tete-page">
+    <p class="surtitre">Jobs</p>
+    <h1>Classes, jobs et métiers</h1>
+    <p class="chapeau">
+      Ce qui débloque chacun, et ce qui est à votre portée. Un seul personnage peut jouer tous les jobs : <a href={u('notes/guides/debuter/changer-de-job/')}>voir la fiche</a>.
+    </p>
+  </header>
+
+  <div class="jobs-outils">
+    <ul class="puces" role="list" aria-label="Filtrer par rôle">
+      {FILTRES.map((f) => (
+        <li><button type="button" class="puce" aria-pressed={f.id === '' ? 'true' : 'false'} data-filtre-role={f.id}>{f.libelle}</button></li>
+      ))}
+    </ul>
+    <div class="champ champ-bascule">
+      <input type="checkbox" id="jobs-portee" class="bascule" data-seulement-portee />
+      <label for="jobs-portee">Seulement ce qui est à ma portée</label>
+    </div>
+    <p class="jobs-statut" role="status" aria-live="polite" data-statut></p>
+  </div>
+
+  {GROUPES.map((g) => (
+    <section class="jobs-groupe" data-groupe={g.id} aria-labelledby={`g-${g.id}`}>
+      <div class="groupe-tete">
+        <h2 id={`g-${g.id}`}>{g.titre}</h2>
+        {g.note && <a href={u(`notes/${g.note}/`)}>Comprendre ce rôle</a>}
+      </div>
+      {g.intro && <p class="groupe-intro">{g.intro}</p>}
+      <ul class="jobs-grille" role="list">
+        {jobs.filter((j) => groupe(j) === g.id).map((j) => (
+          <li
+            class="job carte"
+            id={`job-${j.id}`}
+            data-job
+            data-groupe-job={g.id}
+            data-portee
+            data-niv={j.niv}
+            data-ch={j.chapitre}
+            data-essai={j.essai ? '1' : '0'}
+            data-fait-cible={`j:${j.id}`}
+          >
+            <div class="job-tete">
+              <span class="job-sigle" aria-hidden="true">{j.sigle}</span>
+              <div class="job-noms">
+                <h3>{j.nom}</h3>
+                <p class="job-sous">
+                  {TYPE[j.type]}{j.en && <> · <span lang="en">{j.en}</span></>}
+                </p>
+              </div>
+              <label class="coche">
+                <input type="checkbox" data-fait={`j:${j.id}`} aria-label={`${j.nom} débloqué`} />
+                <span class="coche-texte">Débloqué</span>
+              </label>
+            </div>
+            <p class="job-etats">
+              <span class="etat etat--portee">À votre portée</span>
+              <span class="etat etat--bientot">Bientôt</span>
+              <span class="etat etat--loin">Plus tard</span>
+              <span class="etat etat--complet">Jeu complet</span>
+              {j.restreint && <span class="etiquette etiquette--or">Job restreint</span>}
+            </p>
+            {j.resume && <p class="job-resume">{j.resume}</p>}
+            <ul class="job-deblocage" role="list">
+              <li><span class="meta-cle">Quête au niveau</span> {j.niv}</li>
+              {j.chapitre > 0 && (
+                <li><span class="meta-cle">Épopée</span> {libelleChapitre(j.chapitre)} <span class="nom-officiel">({nomOfficiel(j.chapitre)})</span></li>
+              )}
+              {j.depart > 1 && <li><span class="meta-cle">Commence au</span> niveau {j.depart}</li>}
+              {j.classe_de_base && <li><span class="meta-cle">Classe de base</span> {j.classe_de_base}</li>}
+              {!j.essai && <li><span class="meta-cle">Essai</span> non inclus ({meta.extensions[j.ext]})</li>}
+              <li class="job-raison" data-raison hidden></li>
+            </ul>
+            <details class="job-quetes">
+              <summary>{j.quetes.length > 1 ? `Les ${j.quetes.length} quêtes pour commencer` : 'La quête de déblocage'}</summary>
+              <ol class="etapes">
+                {j.quetes.map((q) => <li><Quete q={q} /></li>)}
+              </ol>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .jobs-outils {
+    display: grid;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border-radius: var(--rayon);
+    background: var(--fond-2);
+    border: 1px solid var(--ligne-douce);
+  }
+  @media (min-width: 60rem) {
+    .jobs-outils {
+      position: sticky;
+      top: calc(var(--entete-h) + 0.5rem);
+      z-index: 5;
+      background: color-mix(in srgb, var(--fond-2) 92%, transparent);
+      backdrop-filter: blur(8px);
+    }
+  }
+  .jobs-statut {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+  .jobs-groupe {
+    margin-bottom: 2.5rem;
+  }
+  .groupe-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+    border-bottom: 1px solid var(--ligne-douce);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .groupe-tete h2 {
+    margin: 0;
+  }
+  .groupe-intro {
+    color: var(--texte-2);
+  }
+  .jobs-grille {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .job {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1rem;
+  }
+  .job[data-etat='loin'],
+  .job[data-etat='complet'] {
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .job[data-fait] .job-sigle {
+    background: var(--cristal);
+    color: var(--cristal-encre);
+  }
+  .job-tete {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .job-sigle {
+    display: grid;
+    place-items: center;
+    width: 3.1rem;
+    height: 3.1rem;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: linear-gradient(160deg, var(--surface-3), var(--fond-2));
+    color: var(--cristal);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    transition: background var(--duree);
+  }
+  .job-noms h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .job-sous {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--discret);
+  }
+  .job-etats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .job-resume {
+    margin: 0;
+    color: var(--texte-2);
+    font-size: 0.97rem;
+  }
+  .job-deblocage {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.93rem;
+  }
+  .job-raison {
+    color: var(--or);
+    font-weight: 600;
+  }
+  .job-quetes summary {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--cristal);
+  }
+  .job-quetes .etapes {
+    margin-top: 0.4rem;
+  }
+  .job .coche-texte {
+    font-size: 0.8rem;
+  }
+  @media (max-width: 26rem) {
+    .job .coche-texte {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { lireProfil, exigence, aPortee, EVT_PROFIL } from '../lib/profil';
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-filtre-role]')];
+  const seulement = document.querySelector<HTMLInputElement>('[data-seulement-portee]')!;
+  const statut = document.querySelector<HTMLElement>('[data-statut]')!;
+  let role = '';
+  function rendre() {
+    const p = lireProfil();
+    let n = 0;
+    let portee = 0;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-job]')) {
+      const ok = aPortee(exigence(el), p);
+      if (ok) portee++;
+      const visible = (!role || el.dataset.groupeJob === role) && (!seulement.checked || ok);
+      el.hidden = !visible;
+      if (visible) n++;
+    }
+    for (const g of document.querySelectorAll<HTMLElement>('[data-groupe]')) {
+      g.hidden = ![...g.querySelectorAll<HTMLElement>('[data-job]')].some((el) => !el.hidden);
+    }
+    statut.textContent = `${n} affiché(s). ${portee} sur ${document.querySelectorAll('[data-job]').length} à votre portée${p.regle ? '' : ' (profil non réglé)'}.`;
+  }
+  for (const b of boutons) {
+    b.addEventListener('click', () => {
+      role = b.dataset.filtreRole!;
+      for (const x of boutons) x.setAttribute('aria-pressed', String(x === b));
+      rendre();
+    });
+  }
+  seulement.addEventListener('change', rendre);
+  window.addEventListener(EVT_PROFIL, rendre);
+  rendre();
+</script>

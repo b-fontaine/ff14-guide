@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import { meta, u, dateFr, LIBELLE_FIAB, NOM_SITE } from '../lib/site';
+
+const FIAB = [
+  { k: 'O', t: 'Source officielle de Square Enix lue : guide des jobs en français, Lodestone, notes de mise à jour.' },
+  { k: 'R', t: 'Source tierce de référence : sites de joueurs reconnus (The Balance, Icy Veins, Console Games Wiki, Gamer Escape) ou presse.' },
+  { k: 'V', t: 'Recoupé par au moins deux sources indépendantes.' },
+  { k: 'M', t: 'Non revérifié : à vérifier avant de le tenir pour acquis.' },
+  { k: '?', t: 'Incertain, ou sources en désaccord : à ne pas prendre pour un fait.' },
+];
+---
+<Base titre="À propos" page="a-propos" description={`D'où viennent les données de ${NOM_SITE}, ce que veulent dire les étiquettes de fiabilité, et les limites du site.`}>
+  <header class="tete-page">
+    <p class="surtitre">À propos</p>
+    <h1>Sources, fiabilité et limites</h1>
+    <p class="chapeau">
+      {NOM_SITE} décrit Final Fantasy XIV au <strong>patch {meta.patch}</strong>, avec des données arrêtées au
+      <strong>{dateFr(meta.maj)}</strong>.
+    </p>
+  </header>
+
+  <div class="prose apropos">
+    <div class="encadre encadre--alerte" role="note">
+      <p class="encadre-titre">À revoir à la sortie d'Evercold</p>
+      <p>
+        L'extension Evercold (8.0) est annoncée pour le 23 février 2027, avec un accès anticipé le 19 février ; l'annonce peut encore
+        changer.
+        <span class="fiab" data-f="R" title={LIBELLE_FIAB.R}>R</span> Elle changera une partie de ce qui est écrit ici : niveaux,
+        déblocages, conseils. Après cette date, considérez ce site comme périmé tant qu'il n'a pas été mis à jour. Les fiches concernées
+        portent la mention « Fiche datée ».
+      </p>
+    </div>
+
+    <h2>D'où viennent les informations</h2>
+    <ul>
+      <li>
+        <strong>Les faits du jeu</strong> (noms des quêtes en français et en anglais, niveaux, PNJ, lieux, coordonnées, chapitres de l'épopée,
+        jobs) sont tirés des données du jeu, lues par l'intermédiaire de XIVAPI, un service de joueurs qui les publie. Les coordonnées sont
+        calculées à partir de ces données : elles peuvent différer d'un dixième de ce qu'affiche la carte en jeu.
+      </li>
+      <li>
+        <strong>Les conseils</strong> (le texte qui accompagne chaque contenu, la priorité « essentiel », « utile » ou « facultatif ») sont des
+        choix de rédaction. Ce sont des avis, pas des règles du jeu. Seule la mention « exigé par l'épopée » vient des données : la quête
+        principale demande vraiment d'avoir fait ce contenu.
+      </li>
+      <li>
+        <strong>Les fiches de guide</strong> et les positions des courants éthérés viennent d'une base de connaissances rédigée pour ce
+        projet à partir de sources lues, officielles ou de joueurs. Chaque fait y porte une étiquette de fiabilité.
+      </li>
+      <li>
+        <strong>Le niveau et le chapitre requis</strong> d'un contenu sont déduits de la chaîne des quêtes qui y mènent. C'est un calcul :
+        il peut arriver qu'un contenu demande un peu plus que ce qui est indiqué.
+      </li>
+    </ul>
+
+    <h2 id="fiabilite">Les étiquettes de fiabilité</h2>
+    <div class="table-defile" tabindex="0" role="region" aria-label="Étiquettes de fiabilité">
+      <table>
+        <thead>
+          <tr><th scope="col">Étiquette</th><th scope="col">Ce qu'elle veut dire</th></tr>
+        </thead>
+        <tbody>
+          {FIAB.map((f) => (
+            <tr>
+              <td><span class="fiab" data-f={f.k}>{f.k}</span> {LIBELLE_FIAB[f.k]}</td>
+              <td>{f.t}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>Une information marquée <span class="fiab" data-f="M">M</span> ou <span class="fiab" data-f="?">?</span> n'est jamais présentée comme un fait.</p>
+
+    <h2>Vos données</h2>
+    <ul>
+      <li>Pas de compte, pas de publicité, pas de mesure d'audience.</li>
+      <li>
+        Votre profil (niveau, chapitre, essai gratuit) et vos cases cochées sont gardés <strong>dans votre navigateur seulement</strong>
+        (stockage local). Ils ne sont envoyés nulle part. Changer d'appareil ou effacer les données du navigateur les fait disparaître.
+      </li>
+      <li>Le site ne charge rien depuis un autre site : polices et scripts sont servis avec les pages.</li>
+    </ul>
+
+    <h2>Les limites du site</h2>
+    <ul>
+      <li>Il ne couvre pas tout le jeu : seulement ce qui se débloque par une quête et qui a été retenu pour des joueurs occasionnels.</li>
+      <li>Il ne lit pas votre personnage : c'est à vous de dire où vous en êtes et de cocher ce qui est fait.</li>
+      <li>Aucun résumé de l'histoire : les noms des chapitres et des quêtes sont les seuls éléments de l'épopée affichés.</li>
+      <li>
+        L'essai gratuit est traité de façon simple : jusqu'à {meta.extensions[meta.essai.ext_max]} inclus et au niveau {meta.essai.niv_max}.
+        Pour le détail, voir la fiche <a href={u('notes/guides/essai-gratuit/limites/')}>sur les limites de l'essai</a>.
+      </li>
+    </ul>
+
+    <h2>Droits</h2>
+    <p>
+      Ce site est un projet de fans, <strong>non officiel</strong>. Il n'a aucun lien avec Square Enix, qui ne l'a ni approuvé ni vérifié.
+      Il n'utilise aucun logo, aucune illustration, aucune capture d'écran, aucune icône ni aucune police du jeu : seulement des couleurs
+      et des motifs dessinés pour lui.
+    </p>
+    <p>FINAL FANTASY XIV © SQUARE ENIX CO., LTD.</p>
+    <p class="apropos-discret">Ces lignes ne sont pas un avis juridique.</p>
+  </div>
+</Base>
+
+<style>
+  .apropos .encadre {
+    margin-bottom: 2rem;
+  }
+  .apropos td:first-child {
+    white-space: nowrap;
+  }
+  .apropos-discret {
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+</style>

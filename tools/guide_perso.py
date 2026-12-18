@@ -77,13 +77,16 @@ JOBS_INFO = {
 }
 
 
+PRIVE = re.compile("[\ue000-\uf8ff]")  # pictogrammes propres au jeu, en tête de certains noms de quêtes
+
+
 def norm(s):
-    s = unicodedata.normalize("NFKC", s or "").replace("­", "").replace("’", "'")
+    s = unicodedata.normalize("NFKC", PRIVE.sub("", s or "")).replace("\u00ad", "").replace("\u2019", "'")
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
 def propre(s):
-    return re.sub(r"\s+", " ", (s or "").replace("­", "").replace(" ", " ")).strip()
+    return re.sub(r"\s+", " ", PRIVE.sub("", s or "").replace("\u00ad", "").replace("\u00a0", " ")).strip()
 
 
 def charger(nom):

@@ -1,0 +1,36 @@
+---
+import { coords, type Quete } from '../lib/site';
+interface Props {
+  q: Quete;
+  /** Libellé affiché au-dessus (variante, étape…). */
+  etiquette?: string | null;
+  compacte?: boolean;
+}
+const { q, etiquette = null, compacte = false } = Astro.props;
+const xy = coords(q.x, q.y);
+const copie = xy ? `${q.lieu ? q.lieu + ' ' : ''}${xy}` : null;
+---
+<div class:list={['quete', { 'quete--compacte': compacte }]}>
+  {etiquette && <p class="quete-etiquette">{etiquette}</p>}
+  <p class="quete-nom">
+    <span class="quete-fr">{q.fr}</span>
+    {q.en && q.en !== q.fr && <span class="quete-en" lang="en">{q.en}</span>}
+  </p>
+  <ul class="quete-meta" role="list">
+    <li><span class="meta-cle">Niv.</span> {q.niv}</li>
+    {q.pnj && <li><span class="meta-cle">PNJ</span> {q.pnj}</li>}
+    {q.lieu && <li class="quete-lieu"><span class="meta-cle">Lieu</span> {q.lieu}</li>}
+  </ul>
+  {xy && (
+    <button type="button" class="coords" data-copie={copie} aria-label={`Copier : ${copie}`}>
+      <span class="coords-xy"><span class="coords-axe">X:</span> {q.x!.toFixed(1)} <span class="coords-axe">Y:</span> {q.y!.toFixed(1)}</span>
+      <svg class="coords-icone" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+  )}
+  {(q.conditions?.length > 0 || q.mission) && (
+    <ul class="quete-conditions" role="list">
+      {q.conditions.map((c) => <li><span class="meta-cle">Condition</span> {c}</li>)}
+      {q.mission && <li><span class="meta-cle">Ouvre</span> {q.mission}</li>}
+    </ul>
+  )}
+</div>

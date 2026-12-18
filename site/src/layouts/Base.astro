@@ -1,0 +1,214 @@
+---
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource/marcellus';
+import '../styles/global.css';
+import Cristal from '../components/Cristal.astro';
+import ProfilForm from '../components/ProfilForm.astro';
+import { NOM_SITE, meta, u, dateFr } from '../lib/site';
+
+interface Props {
+  titre: string;
+  description?: string;
+  page?: string;
+}
+const { titre, description = 'Guide de Final Fantasy XIV pour joueurs occasionnels : ce qui est à votre portée, quête par quête.', page = '' } = Astro.props;
+const NAV = [
+  { id: 'parcours', href: 'parcours/', libelle: 'Parcours' },
+  { id: 'epopee', href: 'epopee/', libelle: 'Épopée' },
+  { id: 'jobs', href: 'jobs/', libelle: 'Jobs' },
+  { id: 'vol', href: 'vol/', libelle: 'Vol' },
+  { id: 'notes', href: 'notes/', libelle: 'Guides' },
+  { id: 'a-propos', href: 'a-propos/', libelle: 'À propos' },
+];
+const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantasy XIV pour joueurs occasionnels` : `${titre} — ${NOM_SITE}`;
+---
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#060b1a" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('ff14g:theme');
+        if (t === 'clair' || t === 'sombre') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <div class="entete-ligne">
+        <a class="marque" href={u()} aria-label={`${NOM_SITE}, accueil`}>
+          <Cristal taille={30} />
+          <span class="marque-texte">
+            <span class="marque-nom">{NOM_SITE}</span>
+            <span class="marque-sous">FF XIV, une heure le soir</span>
+          </span>
+        </a>
+        <div class="entete-outils">
+          <button type="button" class="puce-profil" data-ouvrir-profil aria-haspopup="dialog">
+            <Cristal taille={16} variante="or" />
+            <span data-resume-profil>Profil</span>
+          </button>
+          <button type="button" class="bouton-theme" data-theme-bascule aria-label="Passer au thème clair">
+            <svg class="icone-soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="icone-lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Sections du site">
+        <ul role="list">
+          {NAV.map((n) => (
+            <li>
+              <a href={u(n.href)} aria-current={page === n.id ? 'page' : undefined}>{n.libelle}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="pied-interieur">
+        <p class="pied-marque"><Cristal taille={18} variante="creux" /> {NOM_SITE}</p>
+        <p>
+          Site de fans <strong>non officiel</strong>, gratuit et sans publicité. Il n'a aucun lien avec Square Enix,
+          qui ne l'a ni approuvé ni vérifié.
+        </p>
+        <p>FINAL FANTASY XIV © SQUARE ENIX CO., LTD.</p>
+        <p>
+          Décrit le patch {meta.patch}, données du {dateFr(meta.maj)}. <a href={u('a-propos/')}>Sources, fiabilité et limites</a>.
+        </p>
+      </div>
+    </footer>
+
+    <dialog class="dialogue-profil" data-dialogue-profil aria-labelledby="dlg-titre">
+      <div class="dialogue-interieur">
+        <div class="dialogue-tete">
+          <h2 id="dlg-titre">Votre profil</h2>
+          <button type="button" class="bouton-fermer" data-fermer-profil aria-label="Fermer">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <ProfilForm prefixe="dlg" titre={false} />
+        <button type="button" class="bouton bouton-plein" data-fermer-profil>Voir le résultat</button>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script>
+      import {
+        lireProfil,
+        estFait,
+        marquerFait,
+        exigence,
+        etat,
+        raison,
+        resumeProfil,
+        EVT_PROFIL,
+        EVT_FAIT,
+      } from '../lib/profil';
+
+      // --- Portée : chaque élément [data-portee] reçoit data-etat selon le profil.
+      function appliquerPortee() {
+        const p = lireProfil();
+        document.documentElement.dataset.profilRegle = p.regle ? 'oui' : 'non';
+        for (const el of document.querySelectorAll<HTMLElement>('[data-portee]')) {
+          const e = exigence(el);
+          el.dataset.etat = etat(e, p);
+          const r = el.querySelector<HTMLElement>(':scope [data-raison]');
+          if (r) {
+            const t = el.dataset.etat === 'portee' ? '' : raison(e, p);
+            r.textContent = t;
+            r.hidden = !t;
+          }
+        }
+        for (const el of document.querySelectorAll<HTMLElement>('[data-resume-profil]')) el.textContent = resumeProfil(p);
+        document.dispatchEvent(new CustomEvent('ff14g:maj'));
+      }
+
+      // --- Cases « fait » : [data-fait="id"] ; l'ancêtre [data-fait-cible="id"] reçoit data-fait.
+      function appliquerFaits() {
+        for (const c of document.querySelectorAll<HTMLInputElement>('input[data-fait]')) c.checked = estFait(c.dataset.fait!);
+        for (const el of document.querySelectorAll<HTMLElement>('[data-fait-cible]')) {
+          el.toggleAttribute('data-fait', estFait(el.dataset.faitCible!));
+        }
+        document.dispatchEvent(new CustomEvent('ff14g:maj'));
+      }
+      document.addEventListener('change', (e) => {
+        const c = e.target as HTMLInputElement;
+        if (c.matches?.('input[data-fait]')) marquerFait(c.dataset.fait!, c.checked);
+      });
+
+      // --- Copie des coordonnées
+      const toast = document.querySelector<HTMLElement>('[data-toast]')!;
+      let minuteur: number | undefined;
+      function annoncer(t: string) {
+        toast.textContent = t;
+        toast.classList.add('visible');
+        clearTimeout(minuteur);
+        minuteur = window.setTimeout(() => toast.classList.remove('visible'), 2200);
+      }
+      document.addEventListener('click', async (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLElement>('[data-copie]');
+        if (!b) return;
+        const texte = b.dataset.copie!;
+        try {
+          await navigator.clipboard.writeText(texte);
+          annoncer(`Copié : ${texte}`);
+        } catch {
+          const sel = window.getSelection();
+          const r = document.createRange();
+          r.selectNodeContents(b);
+          sel?.removeAllRanges();
+          sel?.addRange(r);
+          annoncer('Sélectionné : copiez avec votre appareil.');
+        }
+      });
+
+      // --- Dialogue du profil
+      const dlg = document.querySelector<HTMLDialogElement>('[data-dialogue-profil]')!;
+      document.addEventListener('click', (e) => {
+        const t = e.target as HTMLElement;
+        if (t.closest('[data-ouvrir-profil]')) {
+          dlg.showModal();
+          dlg.querySelector<HTMLElement>('[data-niveau]')?.focus();
+        } else if (t.closest('[data-fermer-profil]') || t === dlg) {
+          dlg.close();
+        }
+      });
+
+      // --- Thème
+      const bascule = document.querySelector<HTMLButtonElement>('[data-theme-bascule]')!;
+      function majBoutonTheme() {
+        const clair = document.documentElement.dataset.theme === 'clair';
+        bascule.setAttribute('aria-label', clair ? 'Passer au thème sombre' : 'Passer au thème clair');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', clair ? '#eef2f9' : '#060b1a');
+      }
+      bascule.addEventListener('click', () => {
+        const t = document.documentElement.dataset.theme === 'clair' ? 'sombre' : 'clair';
+        document.documentElement.dataset.theme = t;
+        try {
+          localStorage.setItem('ff14g:theme', t);
+        } catch {}
+        majBoutonTheme();
+      });
+      majBoutonTheme();
+
+      window.addEventListener(EVT_PROFIL, appliquerPortee);
+      window.addEventListener(EVT_FAIT, appliquerFaits);
+      appliquerPortee();
+      appliquerFaits();
+    </script>
+  </body>
+</html>

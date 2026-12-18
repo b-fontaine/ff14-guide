@@ -1,0 +1,93 @@
+// Aides côté serveur (rendu statique) : chemins, libellés, données.
+import meta from '../data/meta.json';
+import chapitres from '../data/chapitres.json';
+import parcours from '../data/parcours.json';
+import jobs from '../data/jobs.json';
+import vol from '../data/vol.json';
+import guides from '../data/guides.json';
+
+export { meta, chapitres, parcours, jobs, vol, guides };
+
+export type Quete = (typeof parcours.items)[number]['quetes'][number] & { epopee?: boolean };
+export type Item = (typeof parcours.items)[number];
+export type Job = (typeof jobs)[number];
+export type Zone = (typeof vol)[number];
+export type Guide = (typeof guides)[number];
+
+export const NOM_SITE = 'Une heure en Éorzéa';
+
+/** Préfixe un chemin interne avec la base du site (racine ou sous-chemin). */
+export function u(chemin = ''): string {
+  const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
+  return base + chemin.replace(/^\/+/, '');
+}
+
+export const PRIORITES = {
+  epopee: { titre: "Exigé par l'épopée", court: 'Épopée', intro: "Rare, mais bloquant : l'histoire principale vous demandera de l'avoir fait." },
+  essentiel: { titre: 'Essentiel', court: 'Essentiel', intro: 'À ouvrir dès que possible.' },
+  utile: { titre: 'Utile', court: 'Utile', intro: 'Pratique ou plaisant, à faire quand vous avez un moment.' },
+  facultatif: { titre: 'Facultatif', court: 'Facultatif', intro: 'Pour plus tard, si le cœur vous en dit.' },
+} as const;
+export type Priorite = keyof typeof PRIORITES;
+export const ORDRE_PRIORITES = Object.keys(PRIORITES) as Priorite[];
+
+export const ROLES: Record<string, { titre: string; note: string }> = {
+  tank: { titre: 'Tank', note: 'roles/tank/carrefour' },
+  soigneur: { titre: 'Soigneur', note: 'roles/soigneur/carrefour' },
+  'dps-melee': { titre: 'DPS de mêlée', note: 'roles/dps-melee/carrefour' },
+  'dps-distance-physique': { titre: 'DPS à distance physique', note: 'roles/dps-distance-physique/carrefour' },
+  'dps-magique': { titre: 'DPS magique', note: 'roles/dps-magique/carrefour' },
+};
+
+export const chapitreParId = new Map(chapitres.map((c) => [c.id, c]));
+
+export function nomChapitre(id: number): string {
+  const c = chapitreParId.get(id);
+  return c ? `${c.id}. ${c.nom}` : '';
+}
+
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+export function dateFr(iso: string): string {
+  const [a, m, j] = iso.split('-').map(Number);
+  return `${j === 1 ? '1er' : j} ${MOIS[m - 1]} ${a}`;
+}
+
+export function coords(x: number | null | undefined, y: number | null | undefined): string | null {
+  if (x == null || y == null) return null;
+  return `X: ${x.toFixed(1)} Y: ${y.toFixed(1)}`;
+}
+
+/** Prépare le HTML d'une note : liens internes sous la base, retours à la ligne conservés. */
+export function htmlNote(html: string): string {
+  return html
+    .replace(/href="\/notes\//g, `href="${u('notes/')}`)
+    .replace(/<p>([\s\S]*?)<\/p>/g, (_m, corps: string) => `<p>${corps.trim().replace(/\n/g, '<br>\n')}</p>`)
+    .replace(
+      /<span class="fiab" data-f="([ORVM?])">[ORVM?]<\/span>/g,
+      (_m, f: string) =>
+        `<span class="fiab" data-f="${f}" title="${LIBELLE_FIAB[f]}"><span aria-hidden="true">${f}</span><span class="visuellement-cache">(fiabilité : ${LIBELLE_FIAB[f].toLowerCase()})</span></span>`,
+    )
+    .replace(/<table>/g, '<div class="table-defile" tabindex="0" role="region" aria-label="Tableau"><table>')
+    .replace(/<\/table>/g, '</table></div>');
+}
+
+export function titreSujet(sujet: string): string {
+  const c = guides.find((g) => g.sujet === sujet && g.carrefour);
+  return (c?.titre ?? sujet).replace(/\s+—\s+(carrefour|sommaire)$/i, '');
+}
+
+export const guideParResume = new Map(guides.map((g) => [g.resume, g]));
+
+export const DOMAINES: Record<string, string> = {
+  guides: 'Guides par situation',
+  roles: 'Rôles et combat',
+  glossaire: 'Vocabulaire',
+};
+
+export const LIBELLE_FIAB: Record<string, string> = {
+  O: 'Source officielle',
+  R: 'Source tierce de référence',
+  V: 'Recoupé par deux sources',
+  M: 'Non revérifié',
+  '?': 'Incertain',
+};
