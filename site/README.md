@@ -5,6 +5,8 @@ sans appel réseau à l'exécution. Le profil et les cases cochées restent dans
 
 ## Installer et lancer
 
+Depuis la racine du dépôt, avec [Task](https://taskfile.dev) : `task dev`, `task build`, `task preview`, `task verify` (`task` seul liste tout). Ou à la main :
+
 ```bash
 cd site
 npm install

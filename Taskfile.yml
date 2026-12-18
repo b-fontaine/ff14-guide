@@ -1,0 +1,130 @@
+# Gestion du site « Une heure en Éorzéa » et de ses données.
+# Outil : https://taskfile.dev (testé avec task 3.55). `task` sans argument liste les tâches.
+version: '3'
+
+vars:
+  SITE: site
+  PORT: '{{.PORT | default "4321"}}'
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+tasks:
+  default:
+    desc: Liste les tâches disponibles
+    silent: true
+    cmds:
+      - task --list
+
+  # --- Site ---------------------------------------------------------------
+
+  install:
+    desc: Installe les dépendances du site
+    dir: '{{.SITE}}'
+    sources: [package.json, package-lock.json]
+    generates: [node_modules/.package-lock.json]
+    cmds:
+      - npm ci
+
+  dev:
+    desc: 'Lance le site en développement (PORT=4321 ; arguments après -- transmis à Astro)'
+    deps: [install, data]
+    dir: '{{.SITE}}'
+    interactive: true
+    cmds:
+      - npm run dev -- --port {{.PORT}} {{.CLI_ARGS}}
+
+  build:
+    desc: 'Construit le site dans site/dist (BASE_PATH=/sous-dossier/ et SITE_URL facultatifs)'
+    deps: [install, data]
+    dir: '{{.SITE}}'
+    cmds:
+      - npm run build
+
+  preview:
+    desc: Construit le site puis sert site/dist en local
+    dir: '{{.SITE}}'
+    interactive: true
+    cmds:
+      - task: build
+      - npm run preview -- --port {{.PORT}} {{.CLI_ARGS}}
+
+  clean:
+    desc: Supprime la sortie de construction et le cache d'Astro
+    dir: '{{.SITE}}'
+    cmds:
+      - rm -rf dist .astro
+
+  # --- Données du site ------------------------------------------------------
+
+  cache:
+    desc: Télécharge les tables du jeu depuis XIVAPI v2 (une fois ; voir cache:refresh)
+    status:
+      - test -f data/cache/quetes-jeu.json
+    cmds:
+      - python3 tools/cache_jeu.py
+
+  cache:refresh:
+    desc: Retélécharge les tables du jeu, à faire après un patch
+    cmds:
+      - python3 tools/cache_jeu.py --force
+
+  data:
+    desc: Régénère site/src/data à partir du jeu, du catalogue et de la base
+    deps: [cache]
+    sources:
+      - tools/site_data.py
+      - tools/site_catalogue.yaml
+      - tools/guide_perso.py
+      - data/cache/quetes-jeu.json
+      - data/cache/genres.json
+      - data/cache/jobs.json
+      - data/cache/courants.json
+      - .kb/game/**/*.md
+    generates:
+      - '{{.SITE}}/src/data/*.json'
+    cmds:
+      - uv run tools/site_data.py
+
+  data:force:
+    desc: Régénère les données du site même si rien n'a changé
+    deps: [cache]
+    cmds:
+      - uv run tools/site_data.py
+
+  # --- Base de connaissances ------------------------------------------------
+
+  kb:check:
+    desc: Valide la base de connaissances (liens, sources, index, étiquettes)
+    cmds:
+      - uv run tools/kb_check.py --stats
+
+  kb:index:
+    desc: Régénère les index de la base
+    cmds:
+      - uv run tools/kb_index.py
+
+  kb:search:
+    desc: 'Cherche dans la base : task kb:search -- premier chocobo'
+    preconditions:
+      - sh: test -n "{{.CLI_ARGS}}"
+        msg: 'Donnez des mots à chercher après -- : task kb:search -- premier chocobo'
+    cmds:
+      - uv run tools/kb_search.py {{.CLI_ARGS}}
+
+  # --- Enchaînements ----------------------------------------------------------
+
+  verify:
+    desc: 'Contrôle complet : index et validation de la base, données, construction du site'
+    cmds:
+      - task: kb:index
+      - task: kb:check
+      - task: data:force
+      - task: build
+
+  patch:
+    desc: 'Après un patch du jeu : retélécharge les tables, régénère les données, reconstruit'
+    cmds:
+      - task: cache:refresh
+      - task: data:force
+      - task: build
