@@ -60,7 +60,7 @@ La branche `firebase-hebergement` porte des modifications non commitées de `Tas
 
 ---
 
-### Tâche 1 : géométrie et noms de fichier
+### Task 1: géométrie et noms de fichier
 
 **Fichiers :**
 - Créer : `tools/cartes.py`, `tools/tests/test_cartes.py`
@@ -113,7 +113,7 @@ En-tête de script `uv` comme `tools/site_data.py`, dépendance `pillow`. `posit
 
 ---
 
-### Tâche 2 : garder la carte de chaque quête et de chaque zone de vol
+### Task 2: garder la carte de chaque quête et de chaque zone de vol
 
 **Fichiers :**
 - Modifier : `tools/guide_perso.py:96-123`, `tools/cache_jeu.py:103-110`
@@ -172,7 +172,7 @@ Contrôle : dans `data/cache/courants.json`, « Hautes terres du Coerthas occide
 
 ---
 
-### Tâche 3 : écrire la carte et la position dans les données du site
+### Task 3: écrire la carte et la position dans les données du site
 
 **Fichiers :**
 - Modifier : `tools/site_data.py` (les trois `q.update(...)` des lignes 229, 269, 296 ; le bloc vol ; les `ecrire(...)` finaux)
@@ -226,7 +226,7 @@ Attendu : tests verts ; `site/src/data/cartes.json` existe ; dans `parcours.json
 
 ---
 
-### Tâche 4 : télécharger et réduire les cartes
+### Task 4: télécharger et réduire les cartes
 
 **Fichiers :**
 - Modifier : `tools/cartes.py`, `tools/tests/test_cartes.py`
@@ -275,7 +275,7 @@ Attendu : code 0 ; relever le nombre de cartes et le poids total affichés ; auc
 
 ---
 
-### Tâche 5 : tâches et fichiers ignorés
+### Task 5: tâches et fichiers ignorés
 
 **Fichiers :**
 - Modifier : `Taskfile.yml`, `.gitignore`
@@ -300,7 +300,7 @@ Lancer : `task --list` (les tâches `test`, `cartes`, `cartes:strict` y sont), `
 
 ---
 
-### Tâche 6 : le bouton et la fenêtre de carte
+### Task 6: le bouton et la fenêtre de carte
 
 **Fichiers :**
 - Modifier : `site/src/lib/site.ts`, `site/src/layouts/Base.astro`, `site/src/components/Quete.astro`, `site/src/pages/vol.astro`
@@ -355,7 +355,7 @@ Attendu : chaque adresse commence par `/essai/cartes/`.
 
 ---
 
-### Tâche 7 : règles et textes
+### Task 7: règles et textes
 
 **Fichiers :**
 - Modifier : `CLAUDE.md`, `site/src/pages/a-propos.astro:96-103`, `site/README.md`, `.kb/api/donnees/xivapi/icones-et-cartes.md`
@@ -386,7 +386,7 @@ Lancer : `uv run tools/kb_index.py && uv run tools/kb_check.py` — attendu : `0
 
 ---
 
-### Tâche 8 : contrôle final
+### Task 8: contrôle final
 
 - [ ] **Étape 1 :** `task verify` — attendu : tests verts, `0 erreur(s)`, site construit.
 
