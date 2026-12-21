@@ -4,6 +4,9 @@ import '@fontsource/marcellus';
 import '../styles/global.css';
 import Cristal from '../components/Cristal.astro';
 import ProfilForm from '../components/ProfilForm.astro';
+// Alias défini dans astro.config.mjs : composant vide quand le compte n'est pas activé.
+import CompteEntete from '@compte/entete';
+import { COMPTE_ACTIF } from '../lib/compte';
 import { NOM_SITE, meta, u, dateFr } from '../lib/site';
 
 interface Props {
@@ -56,6 +59,7 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
             <Cristal taille={16} variante="or" />
             <span data-resume-profil>Profil</span>
           </button>
+          {COMPTE_ACTIF && <CompteEntete actif={page === 'compte'} />}
           <button type="button" class="bouton-theme" data-theme-bascule aria-label="Passer au thème clair">
             <svg class="icone-soleil" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <svg class="icone-lune" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
@@ -87,6 +91,12 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
         <p>FINAL FANTASY XIV © SQUARE ENIX CO., LTD.</p>
         <p>
           Décrit le patch {meta.patch}, données du {dateFr(meta.maj)}. <a href={u('a-propos/')}>Sources, fiabilité et limites</a>.
+          {COMPTE_ACTIF && (
+            <>
+              {' '}
+              <a href={u('confidentialite/')}>Confidentialité et compte</a>.
+            </>
+          )}
         </p>
       </div>
     </footer>
