@@ -104,6 +104,23 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
       </div>
     </dialog>
 
+    <dialog class="dialogue-carte" data-dialogue-carte aria-labelledby="dlg-carte-titre">
+      <div class="dialogue-interieur">
+        <div class="dialogue-tete">
+          <h2 id="dlg-carte-titre" data-carte-titre-zone></h2>
+          <button type="button" class="bouton-fermer" data-fermer-carte aria-label="Fermer">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="carte-cadre">
+          <img class="carte-image" data-carte-image alt="" width="1024" height="1024" />
+          <div data-carte-reperes></div>
+        </div>
+        <p class="carte-legende" data-carte-legende></p>
+        <p class="carte-credit">Carte © SQUARE ENIX</p>
+      </div>
+    </dialog>
+
     <div class="toast" role="status" aria-live="polite" data-toast></div>
 
     <script>
@@ -186,6 +203,54 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
         } else if (t.closest('[data-fermer-profil]') || t === dlg) {
           dlg.close();
         }
+      });
+
+      // --- Carte de zone : l'image n'est demandée qu'à l'ouverture.
+      type PointCarte = { px: number; py: number; nom: string; n?: number; fait?: string };
+      const dlgCarte = document.querySelector<HTMLDialogElement>('[data-dialogue-carte]')!;
+      const carteTitre = dlgCarte.querySelector<HTMLElement>('[data-carte-titre-zone]')!;
+      const carteImage = dlgCarte.querySelector<HTMLImageElement>('[data-carte-image]')!;
+      const carteReperes = dlgCarte.querySelector<HTMLElement>('[data-carte-reperes]')!;
+      const carteLegende = dlgCarte.querySelector<HTMLElement>('[data-carte-legende]')!;
+      function ouvrirCarte(b: HTMLElement) {
+        const titre = b.dataset.carteTitre ?? '';
+        let points: PointCarte[] = [];
+        try {
+          points = JSON.parse(b.dataset.cartePoints ?? '[]');
+        } catch {}
+        if (!b.dataset.carte || points.length === 0) return;
+        carteTitre.textContent = titre;
+        carteImage.alt = `Carte de ${titre}, ${points.length === 1 ? `repère sur ${points[0].nom}` : `${points.length} repères`}`;
+        carteImage.src = b.dataset.carte;
+        carteLegende.textContent = points.length === 1 ? points[0].nom : '';
+        for (const p of points) {
+          const r = document.createElement('span');
+          r.className = 'repere';
+          r.setAttribute('aria-hidden', 'true');
+          r.style.left = `${p.px}%`;
+          r.style.top = `${p.py}%`;
+          if (p.n != null) {
+            r.textContent = String(p.n);
+            r.dataset.n = String(p.n);
+          }
+          if (p.fait && document.querySelector<HTMLInputElement>(`input[data-fait="${CSS.escape(p.fait)}"]`)?.checked) {
+            r.classList.add('fait');
+          }
+          carteReperes.append(r);
+        }
+        dlgCarte.showModal();
+      }
+      document.addEventListener('click', (e) => {
+        const t = e.target as HTMLElement;
+        const b = t.closest<HTMLElement>('[data-carte]');
+        if (b) ouvrirCarte(b);
+        else if (t.closest('[data-fermer-carte]') || t === dlgCarte) dlgCarte.close();
+      });
+      dlgCarte.addEventListener('close', () => {
+        carteImage.removeAttribute('src');
+        carteImage.alt = '';
+        carteReperes.replaceChildren();
+        carteLegende.textContent = '';
       });
 
       // --- Thème

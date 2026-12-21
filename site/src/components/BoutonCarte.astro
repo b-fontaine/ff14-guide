@@ -1,0 +1,17 @@
+---
+import { cartePrete, urlCarte, type PointCarte } from '../lib/site';
+interface Props {
+  carte: string;
+  titre: string;
+  points: PointCarte[];
+  libelle?: string;
+}
+const { carte, titre, points, libelle = 'Voir sur la carte' } = Astro.props;
+const visible = cartePrete(carte) && points.length > 0;
+---
+{visible && (
+  <button type="button" class="bouton-carte" data-carte={urlCarte(carte)} data-carte-titre={titre} data-carte-points={JSON.stringify(points)}>
+    <svg class="bouton-carte-icone" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14.5S3 10 3 6.2a5 5 0 0 1 10 0C13 10 8 14.5 8 14.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="6.2" r="1.7" fill="currentColor"/></svg>
+    {libelle}
+  </button>
+)}

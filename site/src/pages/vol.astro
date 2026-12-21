@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Quete from '../components/Quete.astro';
+import BoutonCarte from '../components/BoutonCarte.astro';
 import { vol, meta, u, coords } from '../lib/site';
 import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
 
@@ -81,7 +82,19 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
                 <div class="zone-corps">
                   {z.terrain.length > 0 && (
                     <div class="zone-bloc">
-                      <h3>Sur le terrain <span class="zone-bloc-n">{z.terrain.length}</span></h3>
+                      <h3>
+                        Sur le terrain <span class="zone-bloc-n">{z.terrain.length}</span>
+                        {z.carte && (
+                          <BoutonCarte
+                            carte={z.carte}
+                            titre={z.zone}
+                            libelle={`Voir les ${z.terrain.length} courants sur la carte`}
+                            points={z.terrain
+                              .filter((t) => typeof t.px === 'number' && typeof t.py === 'number')
+                              .map((t) => ({ px: t.px!, py: t.py!, n: t.n, nom: `Courant ${t.n}`, fait: `v:${z.id}:t${t.n}` }))}
+                          />
+                        )}
+                      </h3>
                       <ol class="courants" role="list">
                         {z.terrain.map((t) => {
                           const xy = coords(t.x, t.y)!;
