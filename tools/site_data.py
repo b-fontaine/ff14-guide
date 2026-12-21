@@ -19,6 +19,7 @@ import markdown
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cartes import nom_fichier, position  # noqa: E402
 from guide_perso import lire_lieux, norm, propre  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,6 +58,19 @@ def slug(s):
 def entete(chemin):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", chemin.read_text(encoding="utf-8"), re.S)
     return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, "")
+
+
+def champs_lieu(l):
+    """Champs d'une quête à afficher : PNJ, lieu, coordonnées, carte et position en pourcentage.
+
+    Sans carte, ou si le point tombe hors de l'image, carte et position sont None.
+    """
+    pnj = l.get("pnj") or ""
+    px, py = position(l.get("x"), l.get("facteur")), position(l.get("y"), l.get("facteur"))
+    sur_carte = bool(l.get("carte")) and px is not None and py is not None
+    return {"pnj": pnj[:1].upper() + pnj[1:] or None, "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y"),
+            "carte": l.get("carte") if sur_carte else None,
+            "px": px if sur_carte else None, "py": py if sur_carte else None}
 
 
 def main():
@@ -227,8 +241,7 @@ def main():
     for it in items:
         for q in it["quetes"]:
             l = lieux.get(str(q["id"]), {})
-            q.update({"pnj": (l.get("pnj") or "")[:1].upper() + (l.get("pnj") or "")[1:] or None,
-                      "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y")})
+            q.update(champs_lieu(l))
 
     # --- 4. chapitres d'épopée
     chapitres = []
@@ -267,8 +280,7 @@ def main():
         qs = [fiche(q, sans_plancher=libre) for q in ([principale] if not est_classe else ouvertures[:3])]
         for q in qs:
             l = lire_lieux([q["id"]]).get(str(q["id"]), {})
-            q.update({"pnj": (l.get("pnj") or "")[:1].upper() + (l.get("pnj") or "")[1:] or None,
-                      "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y")})
+            q.update(champs_lieu(l))
         base = job_par_id.get(j.get("base"), {}) if j.get("base") and j.get("base") != j["id"] else {}
         jobs.append({"id": s, "nom": j["nom"][:1].upper() + j["nom"][1:], "en": j.get("en"), "sigle": sig,
                      "famille": famille, "type": "classe" if est_classe else "job" if famille == "combat" else "metier",
@@ -294,15 +306,22 @@ def main():
         qs = [fiche(par_id[i]) for i in z["quetes"] if i in par_id]
         for q in qs:
             l = lire_lieux([q["id"]]).get(str(q["id"]), {})
-            q.update({"pnj": (l.get("pnj") or "")[:1].upper() + (l.get("pnj") or "")[1:] or None,
-                      "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y"), "epopee": est_epopee(par_id[q["id"]])})
+            q.update(champs_lieu(l), epopee=est_epopee(par_id[q["id"]]))
         if len(qs) < 5:
             continue  # Mor Dhona : zone d'A Realm Reborn, où le vol ne dépend pas des courants
         ext = min((q["ext"] or 0) for q in qs) if qs else 0
         pts = terrain.get(norm(z["zone"]))
         if pts is None and norm(z["zone"]) != "azys lla":
             avert.append(f"vol : pas de courants de terrain lus pour « {z['zone']} »")
-        vol.append({"id": slug(z["zone"]), "zone": z["zone"], "ext": ext, "extension": EXTENSIONS[ext],
+        if "carte" not in z:
+            sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
+        carte = z["carte"]
+        for c in pts or []:
+            c["px"], c["py"] = position(c["x"], z.get("facteur")), position(c["y"], z.get("facteur"))
+            if carte and (c["px"] is None or c["py"] is None):
+                avert.append(f"vol : repère hors carte pour « {z['zone']} »")
+                carte = None
+        vol.append({"id": slug(z["zone"]), "zone": z["zone"], "carte": carte, "ext": ext, "extension": EXTENSIONS[ext],
                     "chapitre": min((q["chapitre"] for q in qs), default=0),
                     "chapitre_fin": max((q["chapitre"] for q in qs), default=0), "terrain": pts or [], "quetes": qs})
 
@@ -329,6 +348,16 @@ def main():
                        "publics": meta.get("publics") or [],
                        "html": markdown.markdown(texte, extensions=["tables", "sane_lists"])})
 
+    # --- cartes : seules celles que citent une quête ou une zone
+    cartes = {}
+    for z in vol:
+        if z["carte"]:
+            cartes[z["carte"]] = {"fichier": nom_fichier(z["carte"]), "lieu": z["zone"]}
+    toutes = [q for it in items for q in it["quetes"]] + [q for j in jobs for q in j["quetes"]] + [q for z in vol for q in z["quetes"]]
+    for q in toutes:
+        if q["carte"]:
+            cartes.setdefault(q["carte"], {"fichier": nom_fichier(q["carte"]), "lieu": q["lieu"]})
+
     SORTIE.mkdir(parents=True, exist_ok=True)
 
     def ecrire(nom, v):
@@ -346,6 +375,7 @@ def main():
     ecrire("chapitres.json", chapitres)
     ecrire("jobs.json", jobs)
     ecrire("vol.json", vol)
+    ecrire("cartes.json", dict(sorted(cartes.items())))
     ecrire("guides.json", guides)
     ecrire("meta.json", {"patch": PATCH, "maj": MAJ, "extensions": EXTENSIONS, "essai": {"ext_max": ESSAI_EXT_MAX, "niv_max": ESSAI_NIV_MAX},
                          "compte": {"items": len(items), "quetes": sum(len(i["quetes"]) for i in items), "jobs": len(jobs),
