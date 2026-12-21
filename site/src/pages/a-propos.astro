@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { meta, u, dateFr, LIBELLE_FIAB, NOM_SITE } from '../lib/site';
+import { COMPTE_ACTIF } from '../lib/compte';
 
 const FIAB = [
   { k: 'O', t: 'Source officielle de Square Enix lue : guide des jobs en français, Lodestone, notes de mise à jour.' },
@@ -15,8 +16,7 @@ const FIAB = [
     <p class="surtitre">À propos</p>
     <h1>Sources, fiabilité et limites</h1>
     <p class="chapeau">
-      {NOM_SITE} décrit Final Fantasy XIV au <strong>patch {meta.patch}</strong>, avec des données arrêtées au
-      <strong>{dateFr(meta.maj)}</strong>.
+      {NOM_SITE} décrit Final Fantasy XIV au <strong>patch {meta.patch}</strong>, avec des données arrêtées au <strong>{dateFr(meta.maj)}</strong>.
     </p>
   </header>
 
@@ -74,12 +74,39 @@ const FIAB = [
 
     <h2>Vos données</h2>
     <ul>
-      <li>Pas de compte, pas de publicité, pas de mesure d'audience.</li>
+      {COMPTE_ACTIF ? (
+        <li>
+          Pas de publicité, pas de mesure d'audience. Le <a href={u('compte/')}>compte</a> est facultatif : le site marche entièrement
+          sans lui.
+        </li>
+      ) : (
+        <li>Pas de compte, pas de publicité, pas de mesure d'audience.</li>
+      )}
       <li>
         Votre profil (niveau, chapitre, essai gratuit) et vos cases cochées sont gardés <strong>dans votre navigateur seulement</strong>
-        (stockage local). Ils ne sont envoyés nulle part. Changer d'appareil ou effacer les données du navigateur les fait disparaître.
+        (stockage local). Ils ne sont envoyés nulle part{COMPTE_ACTIF && ', même avec un compte'}. Changer d'appareil ou effacer les
+        données du navigateur les fait disparaître.
       </li>
-      <li>Le site ne charge rien depuis un autre site : polices et scripts sont servis avec les pages.</li>
+      {COMPTE_ACTIF ? (
+        <>
+          <li>
+            Le site ne charge rien depuis un autre site : polices et scripts sont servis avec les pages. Seule exception, la page Compte :
+            elle seule charge Firebase, un service de Google, et seulement quand vous l'ouvrez.
+          </li>
+          <li>
+            Ce que le compte collecte, où et combien de temps : page <a href={u('confidentialite/')}>Confidentialité</a>.
+          </li>
+        </>
+      ) : (
+        <li>Le site ne charge rien depuis un autre site : polices et scripts sont servis avec les pages.</li>
+      )}
+      <li>
+        Comme tout hébergeur, celui du site reçoit l'adresse IP de chaque visiteur pour lui livrer les pages{COMPTE_ACTIF && (
+          <>
+            {' '}(détail sur la page <a href={u('confidentialite/')}>Confidentialité</a>)
+          </>
+        )}.
+      </li>
     </ul>
 
     <h2>Les limites du site</h2>

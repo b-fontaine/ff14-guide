@@ -1,0 +1,804 @@
+---
+// Page du compte facultatif. Injectée par astro.config.mjs seulement si la configuration Firebase est fournie.
+import Base from '../../layouts/Base.astro';
+import Cristal from '../../components/Cristal.astro';
+import { u, NOM_SITE } from '../../lib/site';
+---
+<Base titre="Votre compte" page="compte" description={`Le compte facultatif de ${NOM_SITE} : ce qu'il fait, comment se connecter, comment le supprimer.`}>
+  <header class="tete-page">
+    <p class="surtitre">Compte facultatif</p>
+    <h1>Votre compte</h1>
+    <p class="chapeau">Le site marche entièrement sans compte. Si vous en créez un, voici ce qu'il fait, et ce qu'il ne fait pas.</p>
+  </header>
+
+  <div class="compte" data-page-compte data-vue="chargement">
+    <p class="compte-erreur" role="alert" data-erreur hidden></p>
+
+    <!-- Chargement : le module Firebase se charge à l'ouverture de cette page. -->
+    <section class="compte-vue" data-pour="chargement" aria-labelledby="t-chargement">
+      <h2 id="t-chargement" class="visuellement-cache">Vérification</h2>
+      <p class="compte-attente" role="status"><span class="compte-sablier" aria-hidden="true"></span> Vérification de votre connexion…</p>
+    </section>
+
+    <!-- Déconnecté -->
+    <section class="compte-vue" data-pour="deconnecte" aria-labelledby="t-deconnecte" hidden>
+      <div class="compte-grille">
+        <div class="carte compte-carte">
+          <h2 id="t-deconnecte" tabindex="-1">Ce que fait le compte</h2>
+          <ul class="compte-liste" role="list">
+            <li data-oui><strong>Il vous connecte</strong> au site avec votre adresse e-mail, par Google ou par un lien reçu par e-mail.</li>
+            <li data-oui><strong>Pas de mot de passe</strong> à retenir : le site n'en gère aucun.</li>
+            <li data-non>
+              <strong>Il ne garde pas votre profil</strong> pour l'instant. Votre niveau, votre chapitre et vos cases cochées restent dans ce
+              navigateur, avec ou sans compte.
+            </li>
+            <li data-oui><strong>Vous pouvez le supprimer</strong> ici à tout moment, en deux clics.</li>
+          </ul>
+          <p class="compte-note">
+            Seule votre adresse e-mail est demandée. Le détail est dans la page <a href={u('confidentialite/')}>Confidentialité</a>.
+          </p>
+        </div>
+
+        <div class="carte compte-carte compte-connexion">
+          <h2>Se connecter ou créer un compte</h2>
+          <div class="compte-age">
+            <input type="checkbox" id="compte-age" data-age aria-describedby="compte-age-aide" />
+            <label for="compte-age">
+              J'ai 16 ans ou plus
+              <span id="compte-age-aide" class="champ-aide">
+                Obligatoire. Le compte est réservé aux personnes de 16 ans et plus. <a href={u('confidentialite/')}>Pourquoi ?</a>
+              </span>
+            </label>
+          </div>
+
+          <button type="button" class="bouton compte-google" data-google>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 12.2c0-.6 0-1.2-.2-1.7H12v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.5Z" fill="currentColor" opacity=".9"/><path d="M12 21c2.4 0 4.4-.8 5.9-2.2L15 16.5c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21Z" fill="currentColor" opacity=".7"/><path d="M7 13.7a5.4 5.4 0 0 1 0-3.4V8H4a9 9 0 0 0 0 8l3-2.3Z" fill="currentColor" opacity=".5"/><path d="M12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 8l3 2.3c.7-2.1 2.7-3.7 5-3.7Z" fill="currentColor" opacity=".8"/></svg>
+            Continuer avec Google
+          </button>
+
+          <p class="compte-ou" aria-hidden="true"><span>ou</span></p>
+
+          <form class="compte-form" data-form-lien novalidate>
+            <div class="champ">
+              <label for="compte-email">Votre adresse e-mail</label>
+              <input type="email" id="compte-email" name="email" autocomplete="email" inputmode="email" required data-email />
+            </div>
+            <button type="submit" class="bouton bouton-plein">Recevoir un lien de connexion</button>
+            <p class="champ-aide">Un e-mail vous arrive avec un lien. Il suffit de l'ouvrir pour être connecté.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lien envoyé -->
+    <section class="compte-vue" data-pour="envoye" aria-labelledby="t-envoye" hidden>
+      <div class="carte compte-carte compte-etroit">
+        <h2 id="t-envoye" tabindex="-1">Regardez vos e-mails</h2>
+        <p>Un lien de connexion vient de partir vers <strong data-email-envoye></strong>.</p>
+        <ol class="compte-etapes">
+          <li>Ouvrez l'e-mail. S'il n'est pas là dans quelques minutes, regardez dans les courriers indésirables.</li>
+          <li>Touchez le lien. Il vous ramène sur cette page, connecté.</li>
+          <li>Ouvert sur un autre appareil, le lien vous demandera de retaper votre adresse.</li>
+        </ol>
+        <p class="compte-note" data-emulateur hidden>
+          Mode émulateur : aucun e-mail ne part. Le lien s'affiche dans le terminal des émulateurs Firebase.
+        </p>
+        <button type="button" class="bouton" data-retour>Changer d'adresse ou de moyen</button>
+      </div>
+    </section>
+
+    <!-- Retour par un lien, adresse inconnue sur cet appareil -->
+    <section class="compte-vue" data-pour="confirmer" aria-labelledby="t-confirmer" hidden>
+      <div class="carte compte-carte compte-etroit">
+        <h2 id="t-confirmer" tabindex="-1">Confirmez votre adresse</h2>
+        <p>Ce lien a été demandé sur un autre appareil ou un autre navigateur. Par sécurité, retapez l'adresse e-mail qui l'a reçu.</p>
+        <p class="compte-note">
+          Un lien ne sert qu'une fois et finit par expirer. S'il a déjà servi ou s'il est trop ancien, il ne marchera pas : demandez-en un
+          nouveau.
+        </p>
+        <form class="compte-form" data-form-confirmer novalidate>
+          <div class="champ">
+            <label for="compte-email-confirmer">Votre adresse e-mail</label>
+            <input type="email" id="compte-email-confirmer" name="email" autocomplete="email" inputmode="email" required data-email-confirmer />
+          </div>
+          <button type="submit" class="bouton bouton-plein">Me connecter</button>
+        </form>
+        <button type="button" class="bouton bouton-discret compte-redemander" data-redemander>Demander un nouveau lien</button>
+      </div>
+    </section>
+
+    <!-- Connecté -->
+    <section class="compte-vue" data-pour="connecte" aria-labelledby="t-connecte" hidden>
+      <div class="carte compte-carte compte-etroit compte-fiche">
+        <div class="compte-fiche-tete">
+          <Cristal taille={28} variante="or" />
+          <h2 id="t-connecte" tabindex="-1">Vous êtes connecté</h2>
+        </div>
+        <dl class="compte-infos">
+          <div><dt>Adresse e-mail</dt><dd data-info-email></dd></div>
+          <div><dt>Moyen de connexion</dt><dd data-info-moyen></dd></div>
+          <div><dt>Compte créé le</dt><dd data-info-cree></dd></div>
+          <div><dt>Dernière connexion</dt><dd data-info-derniere></dd></div>
+        </dl>
+        <p class="compte-note">Votre profil et vos cases cochées restent dans ce navigateur : le compte ne les enregistre pas.</p>
+        <button type="button" class="bouton" data-deconnexion>Se déconnecter</button>
+      </div>
+
+      <div class="compte-danger compte-etroit">
+        <h2>Supprimer mon compte</h2>
+        <p>
+          La suppression est définitive. Firebase retire votre adresse e-mail et votre identifiant de ses systèmes, sauvegardes comprises,
+          sous 180 jours au plus. Votre profil, gardé dans ce navigateur, n'est pas touché.
+        </p>
+        <button type="button" class="bouton bouton-danger" data-ouvrir-suppression>Supprimer mon compte…</button>
+      </div>
+    </section>
+
+    <!-- Compte supprimé -->
+    <section class="compte-vue" data-pour="supprime" aria-labelledby="t-supprime" hidden>
+      <div class="carte compte-carte compte-etroit">
+        <h2 id="t-supprime" tabindex="-1">Votre compte est supprimé</h2>
+        <p>
+          Vous êtes déconnecté et le compte n'existe plus. Firebase retire votre adresse e-mail et votre identifiant de ses systèmes,
+          sauvegardes comprises, sous 180 jours au plus.
+        </p>
+        <p>Le site continue de marcher sans compte, comme avant.</p>
+        <a class="bouton" href={u()}>Retour à l'accueil</a>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="dialogue-profil compte-dialogue" data-dialogue-suppression aria-labelledby="t-suppression" aria-describedby="d-suppression">
+    <div class="dialogue-interieur">
+      <h2 id="t-suppression">Supprimer votre compte ?</h2>
+      <p id="d-suppression">
+        Le compte <strong data-supp-email></strong> sera supprimé. Vous ne pourrez pas revenir en arrière. Vous pourrez toujours créer un
+        nouveau compte plus tard.
+      </p>
+
+      <div class="compte-reconnexion" data-reconnexion hidden>
+        <p class="encadre encadre--alerte">
+          Par sécurité, Firebase demande une connexion récente avant de supprimer un compte. Reconnectez-vous, puis confirmez.
+        </p>
+        <button type="button" class="bouton" data-reco-google hidden>Me reconnecter avec Google</button>
+        <button type="button" class="bouton" data-reco-lien hidden>Recevoir un lien de reconnexion</button>
+      </div>
+
+      <p class="compte-erreur" role="alert" data-erreur-dialogue hidden></p>
+      <p class="compte-info" role="status" data-info-dialogue></p>
+
+      <div class="compte-dialogue-actions">
+        <button type="button" class="bouton" data-annuler autofocus>Annuler</button>
+        <button type="button" class="bouton bouton-danger-plein" data-confirmer-suppression>Supprimer définitivement</button>
+      </div>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import { CLE_MARQUEUR, CLE_SUITE_LIEN } from '../../lib/compte';
+
+  type Vue = 'chargement' | 'deconnecte' | 'envoye' | 'confirmer' | 'connecte' | 'supprime';
+  type Module = typeof import('../firebase');
+
+  const racine = document.querySelector<HTMLElement>('[data-page-compte]')!;
+  const erreur = racine.querySelector<HTMLElement>('[data-erreur]')!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+
+  let vueActuelle: Vue = 'chargement';
+  function montrer(v: Vue, focus = true) {
+    vueActuelle = v;
+    racine.dataset.vue = v;
+    for (const s of racine.querySelectorAll<HTMLElement>('[data-pour]')) s.hidden = s.dataset.pour !== v;
+    if (focus) racine.querySelector<HTMLElement>(`[data-pour="${v}"] h2[tabindex]`)?.focus();
+  }
+  function signaler(texte: string, cible = erreur) {
+    cible.textContent = texte;
+    cible.hidden = !texte;
+  }
+  function occupe(b: HTMLButtonElement, oui: boolean) {
+    b.disabled = oui;
+    b.setAttribute('aria-busy', String(oui));
+  }
+
+  const DATE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+  function date(t: string | null): string {
+    if (!t) return '—';
+    const d = new Date(t);
+    return Number.isNaN(d.getTime()) ? '—' : DATE.format(d);
+  }
+  const MOYENS = { google: 'Google', lien: 'Lien par e-mail' } as const;
+
+  // --- Arrivée par un lien de connexion : le lien est à usage unique. On le capture en mémoire, on lit la suite
+  // demandée, puis on nettoie aussitôt la barre d'adresse (historique, partage, captures d'écran).
+  const arrivee = new URL(location.href);
+  const lienCapture = arrivee.searchParams.has('oobCode') ? arrivee.href : null;
+  const suiteDemandee = arrivee.searchParams.get('suite');
+  if (arrivee.search) history.replaceState(null, '', arrivee.pathname);
+  // La suite n'est suivie que si CET appareil l'a demandée (mémorisée à l'envoi du lien), puis elle est effacée.
+  let suiteLocale: string | null = null;
+  try {
+    suiteLocale = localStorage.getItem(CLE_SUITE_LIEN);
+    localStorage.removeItem(CLE_SUITE_LIEN);
+  } catch {
+    /* stockage indisponible : aucune suite */
+  }
+  const suite = suiteDemandee && suiteDemandee === suiteLocale ? suiteDemandee : null;
+
+  // Sans marqueur de connexion ni lien, la vue déconnectée s'affiche tout de suite, sans attendre le module.
+  let marqueur = false;
+  try {
+    marqueur = localStorage.getItem(CLE_MARQUEUR) === '1';
+  } catch {
+    /* stockage indisponible */
+  }
+  if (!marqueur && !lienCapture) montrer('deconnecte', false);
+
+  let fb: Module;
+  try {
+    fb = await import('../firebase');
+  } catch {
+    signaler("Le compte n'a pas pu se charger. Vérifiez votre connexion à Internet, puis rechargez la page.");
+    throw new Error('module de compte indisponible');
+  }
+  if (fb.EMULATEUR) $('[data-emulateur]').hidden = false;
+
+  // --- Affichage de l'état connecté
+  function remplir() {
+    const c = fb.compteActuel();
+    if (!c) return;
+    $('[data-info-email]').textContent = c.email || '—';
+    $('[data-info-moyen]').textContent = c.moyens.map((m) => MOYENS[m]).join(' et ') || '—';
+    $('[data-info-cree]').textContent = date(c.cree);
+    $('[data-info-derniere]').textContent = date(c.derniere);
+    $('[data-supp-email]').textContent = c.email;
+  }
+
+  const lien = lienCapture && fb.estLienConnexion(lienCapture) ? lienCapture : null;
+  let enCours = !!lien; // un lien à terminer, ou une action en cours : l'état ne change pas la vue
+  fb.suivre((c) => {
+    if (enCours || vueActuelle === 'confirmer') return;
+    if (c) {
+      remplir();
+      if (vueActuelle !== 'connecte') montrer('connecte', vueActuelle !== 'chargement');
+    } else if (vueActuelle === 'chargement' || vueActuelle === 'connecte') {
+      montrer('deconnecte', vueActuelle === 'connecte');
+    }
+  });
+
+  // --- Retour par un lien de connexion
+  async function terminer(email: string) {
+    if (!lien) return;
+    enCours = true;
+    try {
+      await fb.terminerLien(email, lien);
+      signaler('');
+      remplir();
+      montrer('connecte');
+      if (suite === 'supprimer') ouvrirSuppression('Vous êtes reconnecté. Vous pouvez maintenant supprimer votre compte.');
+    } catch (e) {
+      if (fb.codeErreur(e) === 'auth/invalid-email') {
+        signaler('Cette adresse ne correspond pas à celle qui a reçu le lien. Vérifiez-la, puis réessayez.');
+        montrer('confirmer', false);
+        $<HTMLInputElement>('[data-email-confirmer]').focus();
+      } else {
+        signaler(fb.messageErreur(e));
+        fb.oublierMemo();
+        remplir();
+        montrer(fb.compteActuel() ? 'connecte' : 'deconnecte');
+      }
+    } finally {
+      enCours = false;
+    }
+  }
+  $('[data-redemander]').addEventListener('click', (e) => {
+    e.preventDefault();
+    signaler('');
+    fb.oublierMemo();
+    montrer('deconnecte');
+  });
+
+  $('[data-form-confirmer]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const champ = $<HTMLInputElement>('[data-email-confirmer]');
+    const email = champ.value.trim();
+    if (!champ.checkValidity() || !email) {
+      signaler('Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.');
+      champ.focus();
+      return;
+    }
+    terminer(email);
+  });
+
+  // --- Connexion
+  const age = $<HTMLInputElement>('[data-age]');
+  function ageOk(): boolean {
+    if (age.checked) return true;
+    signaler("Cochez d'abord « J'ai 16 ans ou plus » : le compte est réservé aux 16 ans et plus.");
+    age.focus();
+    return false;
+  }
+  age.addEventListener('change', () => {
+    if (age.checked) signaler('');
+  });
+
+  $<HTMLButtonElement>('[data-google]').addEventListener('click', async (e) => {
+    if (!ageOk()) return;
+    const b = e.currentTarget as HTMLButtonElement;
+    occupe(b, true);
+    signaler('');
+    try {
+      await fb.connexionGoogle();
+    } catch (err) {
+      signaler(fb.messageErreur(err));
+    } finally {
+      occupe(b, false);
+    }
+  });
+
+  let emailEnvoye = '';
+  $('[data-form-lien]').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!ageOk()) return;
+    const champ = $<HTMLInputElement>('[data-email]');
+    const email = champ.value.trim();
+    if (!champ.checkValidity() || !email) {
+      signaler('Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.');
+      champ.focus();
+      return;
+    }
+    const b = (e.currentTarget as HTMLFormElement).querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    occupe(b, true);
+    signaler('');
+    try {
+      await fb.envoyerLien(email);
+      emailEnvoye = email;
+      $('[data-email-envoye]').textContent = email;
+      montrer('envoye');
+    } catch (err) {
+      signaler(fb.messageErreur(err));
+    } finally {
+      occupe(b, false);
+    }
+  });
+  $('[data-retour]').addEventListener('click', () => {
+    signaler('');
+    fb.oublierMemo();
+    $<HTMLInputElement>('[data-email]').value = emailEnvoye;
+    montrer('deconnecte');
+  });
+
+  // --- Déconnexion
+  $<HTMLButtonElement>('[data-deconnexion]').addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    occupe(b, true);
+    try {
+      await fb.deconnexion();
+    } catch (err) {
+      signaler(fb.messageErreur(err));
+    } finally {
+      occupe(b, false);
+    }
+  });
+
+  // --- Suppression
+  const dlg = $<HTMLDialogElement>('[data-dialogue-suppression]');
+  const erreurDlg = $('[data-erreur-dialogue]');
+  const infoDlg = $('[data-info-dialogue]');
+  const reco = $('[data-reconnexion]');
+  const recoGoogle = $<HTMLButtonElement>('[data-reco-google]');
+  const recoLien = $<HTMLButtonElement>('[data-reco-lien]');
+  const confirmer = $<HTMLButtonElement>('[data-confirmer-suppression]');
+  const annuler = $<HTMLButtonElement>('[data-annuler]');
+
+  function ouvrirSuppression(info = '') {
+    signaler('', erreurDlg);
+    infoDlg.textContent = info;
+    reco.hidden = true;
+    dlg.showModal();
+    annuler.focus(); // jamais sur le bouton destructeur
+  }
+  $('[data-ouvrir-suppression]').addEventListener('click', () => ouvrirSuppression());
+  annuler.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+
+  confirmer.addEventListener('click', async () => {
+    occupe(confirmer, true);
+    signaler('', erreurDlg);
+    infoDlg.textContent = '';
+    enCours = true;
+    try {
+      await fb.supprimer();
+      dlg.close();
+      signaler('');
+      montrer('supprime');
+    } catch (err) {
+      if (fb.codeErreur(err) === 'auth/requires-recent-login') {
+        const moyens = fb.compteActuel()?.moyens ?? [];
+        reco.hidden = false;
+        recoGoogle.hidden = !moyens.includes('google');
+        recoLien.hidden = !moyens.includes('lien') && moyens.includes('google');
+        annuler.focus();
+      } else {
+        signaler(fb.messageErreur(err), erreurDlg);
+      }
+    } finally {
+      enCours = false;
+      occupe(confirmer, false);
+    }
+  });
+
+  recoGoogle.addEventListener('click', async () => {
+    occupe(recoGoogle, true);
+    signaler('', erreurDlg);
+    try {
+      await fb.reconnecterGoogle();
+      reco.hidden = true;
+      infoDlg.textContent = 'Vous êtes reconnecté. Vous pouvez maintenant supprimer votre compte.';
+      annuler.focus();
+    } catch (err) {
+      signaler(fb.messageErreur(err), erreurDlg);
+    } finally {
+      occupe(recoGoogle, false);
+    }
+  });
+
+  recoLien.addEventListener('click', async () => {
+    const email = fb.compteActuel()?.email;
+    if (!email) return signaler(fb.messageErreur({ code: 'ff14g/non-connecte' }), erreurDlg);
+    occupe(recoLien, true);
+    signaler('', erreurDlg);
+    try {
+      await fb.envoyerLien(email, 'supprimer');
+      reco.hidden = true;
+      infoDlg.textContent = `Un lien de reconnexion est parti vers ${email}. Ouvrez-le sur cet appareil : cette fenêtre se rouvrira pour confirmer.`;
+    } catch (err) {
+      signaler(fb.messageErreur(err), erreurDlg);
+    } finally {
+      occupe(recoLien, false);
+    }
+  });
+
+  // Lancé en dernier : toute la page (dont la fenêtre de suppression) est prête.
+  if (lien) {
+    const memo = fb.emailMemorise();
+    if (memo) await terminer(memo);
+    else {
+      enCours = false;
+      montrer('confirmer');
+    }
+  } else if (lienCapture) {
+    // Adresse de connexion abîmée ou incomplète.
+    enCours = false;
+    signaler(fb.messageErreur({ code: 'auth/invalid-action-code' }));
+    remplir();
+    montrer(fb.compteActuel() ? 'connecte' : 'deconnecte');
+  }
+</script>
+
+<style>
+  .compte {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .compte-vue {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .compte-grille {
+    display: grid;
+    gap: 1.25rem;
+    align-items: start;
+  }
+  @media (min-width: 52rem) {
+    .compte-grille {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .compte-carte {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.1rem, 3vw, 1.6rem);
+  }
+  .compte-carte > :is(h2, p, ol, ul) {
+    margin: 0;
+  }
+  .compte-carte h2,
+  .compte-danger h2 {
+    font-size: clamp(1.3rem, 3.6vw, 1.6rem);
+  }
+  .compte-carte h2:focus {
+    outline: none;
+  }
+  .compte-etroit {
+    max-width: 38rem;
+  }
+  .compte-attente {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--texte-2);
+  }
+  /* Attente (joueur déjà connecté, ou retour par un lien) : hauteur réservée pour la fiche, le pied de page ne saute pas. */
+  [data-pour='chargement'] {
+    min-height: 38rem;
+    align-content: start;
+  }
+  .compte-sablier {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 2px;
+    background: var(--cristal);
+    transform: rotate(45deg);
+    animation: compte-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes compte-pulse {
+    50% {
+      opacity: 0.35;
+      transform: rotate(45deg) scale(0.7);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .compte-sablier {
+      animation: none;
+    }
+  }
+
+  .compte-liste {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .compte-liste li {
+    position: relative;
+    padding-left: 1.75rem;
+    color: var(--texte-2);
+  }
+  .compte-liste strong {
+    color: var(--texte);
+  }
+  .compte-liste li::before {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.5em;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+  .compte-liste li[data-oui]::before {
+    background: var(--cristal);
+  }
+  .compte-liste li[data-non]::before {
+    border: 2px solid var(--or);
+  }
+  .compte-note {
+    color: var(--discret);
+    font-size: 0.92rem;
+  }
+
+  .compte-connexion {
+    border-color: color-mix(in srgb, var(--cristal) 35%, var(--ligne-douce));
+  }
+  .compte-age {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.85rem 0.95rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid color-mix(in srgb, var(--or) 45%, transparent);
+    background: var(--or-fond);
+  }
+  .compte-age label {
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .compte-age input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0.05rem 0 0;
+    border: 2px solid var(--or);
+    border-radius: 5px;
+    background: var(--fond-2);
+    cursor: pointer;
+  }
+  .compte-age input::after {
+    content: '';
+    width: 0.4rem;
+    height: 0.75rem;
+    margin-top: -0.15rem;
+    border: solid var(--or-encre);
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform var(--duree) var(--courbe);
+  }
+  .compte-age input:checked {
+    background: var(--or);
+  }
+  .compte-age input:checked::after {
+    transform: rotate(45deg) scale(1);
+  }
+
+  .compte-google {
+    width: 100%;
+    min-height: 3rem;
+  }
+  .compte-ou {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--discret);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .compte-ou::before,
+  .compte-ou::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ligne-douce);
+  }
+  .compte-form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .compte-form input[type='email'] {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-petit);
+    background: var(--fond-2);
+    color: var(--texte);
+    font: inherit;
+  }
+  .compte-form input[type='email']:focus-visible {
+    border-color: var(--or);
+  }
+  .compte-form .bouton-plein {
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .compte-etapes {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.3rem;
+    color: var(--texte-2);
+  }
+  .compte-etapes li::marker {
+    color: var(--or);
+    font-weight: 700;
+  }
+
+  .compte-fiche-tete {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .compte-fiche-tete h2 {
+    margin: 0;
+  }
+  .compte-infos {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--ligne-douce);
+  }
+  .compte-infos > div {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--ligne-douce);
+  }
+  @media (min-width: 36rem) {
+    .compte-infos > div {
+      grid-template-columns: 12rem 1fr;
+      gap: 1rem;
+    }
+  }
+  .compte-infos dt {
+    color: var(--discret);
+    font-size: 0.92rem;
+  }
+  .compte-infos dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+.compte-redemander {
+    justify-self: start;
+  }
+  .compte-fiche .bouton {
+    justify-self: start;
+  }
+
+  .compte-danger {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--rayon);
+    border: 1px dashed color-mix(in srgb, var(--alerte) 60%, transparent);
+  }
+  .compte-danger > * {
+    margin: 0;
+  }
+  .compte-danger p {
+    color: var(--texte-2);
+  }
+  .compte-danger .bouton {
+    justify-self: start;
+  }
+  .bouton-danger {
+    border-color: color-mix(in srgb, var(--alerte) 60%, transparent);
+    color: var(--alerte);
+    background: transparent;
+  }
+  .bouton-danger:hover {
+    border-color: var(--alerte);
+    background: var(--alerte-fond);
+    color: var(--alerte);
+  }
+  .bouton-danger-plein {
+    background: var(--alerte);
+    border-color: transparent;
+    color: var(--fond);
+  }
+  .bouton-danger-plein:hover {
+    color: var(--fond);
+    border-color: var(--texte);
+  }
+  [data-theme='clair'] .bouton-danger-plein {
+    color: #ffffff;
+  }
+
+  .compte-erreur {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid color-mix(in srgb, var(--alerte) 60%, transparent);
+    background: var(--alerte-fond);
+    color: var(--texte);
+    font-weight: 600;
+  }
+  .compte-info:empty {
+    display: none;
+  }
+  .compte-info {
+    margin: 0;
+    color: var(--cristal);
+    font-weight: 600;
+  }
+  .compte-dialogue h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .compte-dialogue p {
+    margin: 0;
+  }
+  .compte-reconnexion {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .compte-dialogue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
+  button[aria-busy='true'] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+</style>

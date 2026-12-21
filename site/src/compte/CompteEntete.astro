@@ -1,0 +1,100 @@
+---
+// Accès au compte facultatif dans l'en-tête. N'est rendu que si le compte est activé (COMPTE_ACTIF).
+// Taille fixe : l'état connecté s'affiche par une pastille, sans décaler la mise en page.
+// L'état vient du marqueur local (ff14g:compte), sans charger Firebase.
+import { u } from '../lib/site';
+import { CLE_MARQUEUR } from '../lib/compte';
+interface Props {
+  actif?: boolean;
+}
+const { actif = false } = Astro.props;
+---
+<script is:inline define:vars={{ cle: CLE_MARQUEUR }}>
+  try {
+    document.documentElement.dataset.compte = localStorage.getItem(cle) === '1' ? 'oui' : 'non';
+  } catch (e) {}
+</script>
+<a
+  class="acces-compte"
+  href={u('compte/')}
+  aria-current={actif ? 'page' : undefined}
+  data-acces-compte
+  aria-label="Compte : non connecté"
+  title="Compte facultatif"
+>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <circle cx="12" cy="8.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8" />
+    <path d="M4.8 20c.9-3.9 3.7-6 7.2-6s6.3 2.1 7.2 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+  </svg>
+  <span class="acces-compte-sceau" aria-hidden="true"></span>
+</a>
+
+<script>
+  import { CLE_MARQUEUR } from '../lib/compte';
+
+  // L'état affiché vient du seul marqueur local, tenu à jour par la page de compte.
+  // L'en-tête ne charge pas Firebase : hors de /compte/, aucune requête ne part vers Google, même connecté.
+  const puce = document.querySelector<HTMLAnchorElement>('[data-acces-compte]')!;
+  function majPuce() {
+    const oui = document.documentElement.dataset.compte === 'oui';
+    puce.setAttribute('aria-label', oui ? 'Compte : connecté sur cet appareil' : 'Compte : non connecté');
+  }
+  majPuce();
+  window.addEventListener('ff14g:compte', majPuce);
+  // Connexion ou déconnexion dans un autre onglet.
+  window.addEventListener('storage', (e) => {
+    if (e.key !== CLE_MARQUEUR && e.key !== null) return;
+    document.documentElement.dataset.compte = e.key && e.newValue === '1' ? 'oui' : 'non';
+    majPuce();
+  });
+</script>
+
+<style>
+  .acces-compte {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid var(--ligne);
+    background: var(--surface);
+    color: var(--texte-2);
+    transition: color var(--duree), border-color var(--duree), box-shadow var(--duree);
+  }
+  .acces-compte:hover {
+    color: var(--cristal);
+    border-color: var(--cristal);
+  }
+  .acces-compte[aria-current='page'] {
+    color: var(--texte);
+    border-color: var(--cristal);
+  }
+  /* Sceau : petit cristal d'or, visible seulement une fois connecté. */
+  .acces-compte-sceau {
+    position: absolute;
+    right: -0.1rem;
+    bottom: -0.1rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    transform: rotate(45deg) scale(0);
+    background: linear-gradient(135deg, var(--or-vif), var(--or));
+    border: 2px solid var(--fond);
+    transition: transform var(--duree) var(--courbe);
+  }
+  :global([data-compte='oui']) .acces-compte {
+    color: var(--cristal);
+    border-color: color-mix(in srgb, var(--cristal) 70%, transparent);
+    box-shadow: 0 0 0 3px var(--cristal-fond);
+  }
+  :global([data-compte='oui']) .acces-compte-sceau {
+    transform: rotate(45deg) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .acces-compte-sceau {
+      transition: none;
+    }
+  }
+</style>
