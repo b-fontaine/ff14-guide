@@ -206,7 +206,7 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
       });
 
       // --- Carte de zone : l'image n'est demandée qu'à l'ouverture.
-      type PointCarte = { px: number; py: number; nom: string; n?: number; fait?: string };
+      type PointCarte = { px: number; py: number; nom: string; n?: number; fait?: string; xy?: string };
       const dlgCarte = document.querySelector<HTMLDialogElement>('[data-dialogue-carte]')!;
       const carteTitre = dlgCarte.querySelector<HTMLElement>('[data-carte-titre-zone]')!;
       const carteImage = dlgCarte.querySelector<HTMLImageElement>('[data-carte-image]')!;
@@ -222,7 +222,7 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
         carteTitre.textContent = titre;
         carteImage.alt = `Carte de ${titre}, ${points.length === 1 ? `repère sur ${points[0].nom}` : `${points.length} repères`}`;
         carteImage.src = b.dataset.carte;
-        carteLegende.textContent = points.length === 1 ? points[0].nom : '';
+        carteLegende.textContent = points.length === 1 ? (points[0].xy ? `${points[0].nom} · ${points[0].xy}` : points[0].nom) : '';
         for (const p of points) {
           const r = document.createElement('span');
           r.className = 'repere';

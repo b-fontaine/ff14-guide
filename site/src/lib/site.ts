@@ -96,7 +96,7 @@ export const LIBELLE_FIAB: Record<string, string> = {
 };
 
 /** Un repère posé sur une carte, en pourcentage de l'image. `fait` : valeur `data-fait` de la case liée. */
-export type PointCarte = { px: number; py: number; nom: string; n?: number; fait?: string };
+export type PointCarte = { px: number; py: number; nom: string; n?: number; fait?: string; xy?: string };
 
 const CARTES = cartes as Record<string, { fichier: string; lieu: string }>;
 
