@@ -92,7 +92,7 @@ pages du compte, ni l'accès dans l'en-tête, ni aucun code Firebase (`grep -ri 
 
 ### Variables
 
-Copier `site/.env.example` en `site/.env` (ignoré par git) et remplir, ou passer les variables dans l'environnement :
+Copier `site/.env.template` en `site/.env` (ignoré par git) et remplir, ou passer les variables dans l'environnement :
 
 | Variable | Rôle |
 |---|---|
