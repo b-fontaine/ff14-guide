@@ -43,6 +43,17 @@ def ecrire(nom, valeur):
     print(f"{nom} : {len(valeur)} lignes")
 
 
+def entree_zone(champs):
+    """Zone de vol : nom, quêtes des courants, carte et facteur d'échelle. None sans nom de zone."""
+    nom = champ(champs, "Territory", "fields", "PlaceName", "fields", "Name@fr")
+    if not nom:
+        return None
+    return {"zone": nom,
+            "quetes": [q for a in champs.get("AetherCurrents") or [] if (q := champ(a, "fields", "Quest", "row_id"))],
+            "carte": champ(champs, "Territory", "fields", "Map", "fields", "Id"),
+            "facteur": champ(champs, "Territory", "fields", "Map", "fields", "SizeFactor")}
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     if (CACHE / "quetes-jeu.json").exists() and "--force" not in sys.argv:
@@ -101,13 +112,10 @@ def main():
                                          "ClassJobParent.row_id,JobIndex,DohDolJobIndex")]
     ecrire("jobs.json", jobs)
     time.sleep(1)
-    zones = []
-    for r in feuille("AetherCurrentCompFlgSet", "Territory.PlaceName.Name@fr,AetherCurrents[].Quest.row_id"):
-        f = r["fields"]
-        nom = champ(f, "Territory", "fields", "PlaceName", "fields", "Name@fr")
-        if nom:
-            zones.append({"zone": nom, "quetes": [q for a in f.get("AetherCurrents") or []
-                                                  if (q := champ(a, "fields", "Quest", "row_id"))]})
+    zones = [z for r in feuille("AetherCurrentCompFlgSet",
+                                "Territory.PlaceName.Name@fr,Territory.Map.Id,Territory.Map.SizeFactor,"
+                                "AetherCurrents[].Quest.row_id")
+             if (z := entree_zone(r["fields"]))]
     ecrire("courants.json", zones)
 
 

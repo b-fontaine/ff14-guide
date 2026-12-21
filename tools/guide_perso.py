@@ -93,31 +93,38 @@ def charger(nom):
     return json.loads((D / nom).read_text(encoding="utf-8"))
 
 
+def entree_lieu(champs):
+    """PNJ, lieu, coordonnées, carte et facteur d'échelle de départ d'une quête, depuis ses champs XIVAPI."""
+    pnj = ((champs.get("IssuerStart") or {}).get("fields") or {}).get("Singular@fr")
+    loc = (champs.get("IssuerLocation") or {}).get("fields") or {}
+    carte = (loc.get("Map") or {}).get("fields") or {}
+    e = {"pnj": propre(pnj) or None, "lieu": None, "x": None, "y": None, "carte": None, "facteur": None}
+    if carte.get("SizeFactor"):
+        c = carte["SizeFactor"] / 100
+        conv = lambda v, o: (41 / c) * (((v + o) * c + 1024) / 2048) + 1  # formule de sources/game/vol-1.md
+        e["x"] = round(conv(loc["X"], carte["OffsetX"]), 1)
+        e["y"] = round(conv(loc["Z"], carte["OffsetY"]), 1)
+        e["lieu"] = ((carte.get("PlaceName") or {}).get("fields") or {}).get("Name@fr")
+        e["carte"] = carte.get("Id")
+        e["facteur"] = carte["SizeFactor"]
+    return e
+
+
 def lire_lieux(ids):
-    """PNJ, lieu et coordonnées de départ de chaque quête, depuis XIVAPI v2 (mis en cache)."""
+    """PNJ, lieu, coordonnées et carte de départ de chaque quête, depuis XIVAPI v2 (mis en cache)."""
     chemin = D / "cache" / "quetes-lieux.json"
     cache = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
-    manque = [i for i in ids if str(i) not in cache]
-    champs = ("IssuerStart.Singular@fr,IssuerLocation.X,IssuerLocation.Z,IssuerLocation.Map.OffsetX,"
-              "IssuerLocation.Map.OffsetY,IssuerLocation.Map.SizeFactor,IssuerLocation.Map.PlaceName.Name@fr")
+    manque = [i for i in ids if "carte" not in cache.get(str(i), {})]
+    champs = ("IssuerStart.Singular@fr,IssuerLocation.X,IssuerLocation.Z,IssuerLocation.Map.Id,"
+              "IssuerLocation.Map.OffsetX,IssuerLocation.Map.OffsetY,IssuerLocation.Map.SizeFactor,"
+              "IssuerLocation.Map.PlaceName.Name@fr")
     for k in range(0, len(manque), 40):
         lot = manque[k:k + 40]
         url = "https://v2.xivapi.com/api/sheet/Quest?" + urllib.parse.urlencode(
             {"rows": ",".join(map(str, lot)), "fields": champs, "limit": "100"})
         req = urllib.request.Request(url, headers={"User-Agent": "kb-tools"})
         for r in json.load(urllib.request.urlopen(req, timeout=60))["rows"]:
-            f = r["fields"]
-            pnj = ((f.get("IssuerStart") or {}).get("fields") or {}).get("Singular@fr")
-            loc = (f.get("IssuerLocation") or {}).get("fields") or {}
-            carte = (loc.get("Map") or {}).get("fields") or {}
-            e = {"pnj": propre(pnj) or None, "lieu": None, "x": None, "y": None}
-            if carte.get("SizeFactor"):
-                c = carte["SizeFactor"] / 100
-                conv = lambda v, o: (41 / c) * (((v + o) * c + 1024) / 2048) + 1  # formule de sources/game/vol-1.md
-                e["x"] = round(conv(loc["X"], carte["OffsetX"]), 1)
-                e["y"] = round(conv(loc["Z"], carte["OffsetY"]), 1)
-                e["lieu"] = ((carte.get("PlaceName") or {}).get("fields") or {}).get("Name@fr")
-            cache[str(r["row_id"])] = e
+            cache[str(r["row_id"])] = entree_lieu(r["fields"])
         time.sleep(1)
     chemin.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     return cache

@@ -34,7 +34,7 @@ tasks:
 
   dev:
     desc: 'Lance le site en développement (PORT=4321 ; arguments après -- transmis à Astro)'
-    deps: [install, data]
+    deps: [install, cartes]
     dir: '{{.SITE}}'
     interactive: true
     cmds:
@@ -42,7 +42,7 @@ tasks:
 
   build:
     desc: 'Construit le site dans site/dist (BASE_PATH=/sous-dossier/ et SITE_URL facultatifs)'
-    deps: [install, data]
+    deps: [install, 'cartes:strict']
     dir: '{{.SITE}}'
     cmds:
       - npm run build
@@ -67,8 +67,9 @@ tasks:
     desc: Télécharge les tables du jeu depuis XIVAPI v2 (une fois ; voir cache:refresh)
     status:
       - test -f data/cache/quetes-jeu.json
+      - grep -q '"carte"' data/cache/courants.json
     cmds:
-      - python3 tools/cache_jeu.py
+      - python3 tools/cache_jeu.py --force
 
   cache:refresh:
     desc: Retélécharge les tables du jeu, à faire après un patch
@@ -82,10 +83,12 @@ tasks:
       - tools/site_data.py
       - tools/site_catalogue.yaml
       - tools/guide_perso.py
+      - tools/cartes.py
       - data/cache/quetes-jeu.json
       - data/cache/genres.json
       - data/cache/jobs.json
       - data/cache/courants.json
+      - data/cache/quetes-lieux.json
       - .kb/game/**/*.md
     generates:
       - '{{.SITE}}/src/data/*.json'
@@ -97,6 +100,18 @@ tasks:
     deps: [cache]
     cmds:
       - uv run tools/site_data.py
+
+  cartes:
+    desc: Copie dans le site les cartes des zones (téléchargées une fois, gardées dans data/cache/cartes)
+    deps: [data]
+    cmds:
+      - uv run tools/cartes.py
+
+  'cartes:strict':
+    desc: Comme cartes, mais échoue s'il manque une carte
+    deps: [data]
+    cmds:
+      - uv run tools/cartes.py --strict
 
   # --- Base de connaissances ------------------------------------------------
 
@@ -204,9 +219,15 @@ tasks:
 
   # --- Enchaînements ----------------------------------------------------------
 
-  verify:
-    desc: 'Contrôle complet : index et validation de la base, données, construction du site'
+  test:
+    desc: Lance les tests des outils Python
     cmds:
+      - uv run --no-project --with pytest --with pillow --with pyyaml --with markdown pytest tools/tests -q
+
+  verify:
+    desc: 'Contrôle complet : tests des outils, index et validation de la base, données, construction du site'
+    cmds:
+      - task: test
       - task: kb:index
       - task: kb:check
       - task: data:force

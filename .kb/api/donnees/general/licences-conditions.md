@@ -6,7 +6,7 @@ resume: "Les données appartiennent à Square Enix ; les outils sont sous licenc
 tags: [licence, conditions, square-enix, droits]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-21
 fiabilite: "?"
 sources:
   - sources/api/donnees.md#datamining
@@ -41,6 +41,6 @@ Une licence MIT sur du code ne donne aucun droit sur les images ou textes de Squ
 
 - Projet non commercial, gratuit et sans publicité, avec « © SQUARE ENIX » en pied de page.
 - Mettre en cache, citer la source des données (XIVAPI, Universalis…), identifier son application dans le `User-Agent` quand l'API l'accepte.
-- Ne pas recopier les images en masse : appeler `/asset` (cache fourni) ([[api.donnees.xivapi.icones-et-cartes]]).
+- Ne pas recopier les images en masse : appeler `/asset` (cache fourni) ([[api.donnees.xivapi.icones-et-cartes]]). Exception décidée par le propriétaire du site le 2026-12-21 : les cartes de zone du site (65 cartes copiées une fois, réduites, mises en cache, une seconde entre deux requêtes), voir [[api.donnees.xivapi.icones-et-cartes]].
 - Données de marché : `buyerName` apparaît dans l'historique d'Universalis ; ne pas afficher de noms de joueurs ([[api.donnees.universalis.endpoints]]).
 Retour : [[api.donnees.general.carrefour]].

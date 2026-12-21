@@ -5,6 +5,9 @@ import parcours from '../data/parcours.json';
 import jobs from '../data/jobs.json';
 import vol from '../data/vol.json';
 import guides from '../data/guides.json';
+import cartes from '../data/cartes.json';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export { meta, chapitres, parcours, jobs, vol, guides };
 
@@ -91,3 +94,18 @@ export const LIBELLE_FIAB: Record<string, string> = {
   M: 'Non revérifié',
   '?': 'Incertain',
 };
+
+/** Un repère posé sur une carte, en pourcentage de l'image. `fait` : valeur `data-fait` de la case liée. */
+export type PointCarte = { px: number; py: number; nom: string; n?: number; fait?: string; xy?: string };
+
+const CARTES = cartes as Record<string, { fichier: string; lieu: string }>;
+
+/** Vrai si la carte est connue et son image présente dans public/cartes/ à la construction. */
+export function cartePrete(id: string | null | undefined): boolean {
+  if (!id || !(id in CARTES)) return false;
+  return existsSync(join(process.cwd(), 'public', 'cartes', CARTES[id].fichier));
+}
+
+export function urlCarte(id: string): string {
+  return u('cartes/' + CARTES[id].fichier);
+}

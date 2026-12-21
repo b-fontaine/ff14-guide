@@ -30,7 +30,7 @@ Ne chercher ailleurs que si la base ne répond pas, et le dire.
 | `.kb/*/index/*.yaml` | petits index thématiques : la liste de leurs notes |
 | `.kb/registre-carrefours.yaml` | identifiants fixes des notes carrefour |
 | `sources/` | compilations des sources lues, par thème |
-| `tools/` | `kb_search.py`, `kb_check.py`, `kb_index.py` ; `progression.py` situe un joueur à partir de ses quêtes lues sur le Lodestone |
+| `tools/` | `kb_search.py`, `kb_check.py`, `kb_index.py`, `cartes.py` ; `progression.py` situe un joueur à partir de ses quêtes lues sur le Lodestone |
 | `site/` | site public Astro « Une heure en Éorzéa » : parcours par niveau, épopée, jobs, vol, notes de guide |
 | `tools/site_catalogue.yaml` | choix éditoriaux du site : quels déblocages, quelle priorité, quel conseil |
 | `data/` | données personnelles du joueur et caches du jeu : ignoré par git, ne jamais le commiter ni le citer dans la base |
@@ -55,6 +55,8 @@ Tout passe par le `Taskfile.yml` de la racine (`task` sans argument liste les t�
 task dev            # site en développement, données régénérées si besoin
 task build          # construction dans site/dist
 task verify         # index et validation de la base, données, construction
+task cartes         # copie les cartes des zones dans site/public/cartes/ (ignoré par git)
+task test           # tests des outils
 task patch          # après un patch du jeu : tables retéléchargées, données et site refaits
 task deploy:preview # publication sur une adresse provisoire Firebase
 task deploy         # contrôle complet puis publication en ligne (demande confirmation)
@@ -65,5 +67,5 @@ L'hébergement est décrit dans `firebase.json` ; la mise en place est dans `sit
 Les commandes sous-jacentes restent utilisables : `python3 tools/cache_jeu.py [--force]`, `uv run tools/site_data.py` (signale les quêtes du catalogue que le jeu ne connaît pas), `npm --prefix site run build`.
 
 - Les noms, niveaux, PNJ, lieux et coordonnées viennent des données du jeu. Les phrases de conseil du catalogue sont éditoriales : n'y écrire que ce que la base confirme, et faire relire tout ajout.
-- Le site est public : aucune donnée personnelle, aucun logo, image ou police de Square Enix. Aucun appel réseau à l'exécution, sauf le compte facultatif (Firebase Authentication, `site/src/compte/`) et seulement sur la page `/compte/` ouverte par le joueur (l'en-tête ne lit que le marqueur local, sans charger Firebase). Sans configuration Firebase, le site n'a ni compte ni code Firebase (voir `site/README.md`, « Compte facultatif »).
+- Le site est public : aucune donnée personnelle, aucun logo, icône, capture ou police de Square Enix. Seule exception : les cartes de zone, copiées par `tools/cartes.py` dans `site/public/cartes/` (ignoré par git), le site restant non commercial, sans publicité ni dons. Aucun appel réseau à l'exécution, sauf le compte facultatif (Firebase Authentication, `site/src/compte/`) et seulement sur la page `/compte/` ouverte par le joueur (l'en-tête ne lit que le marqueur local, sans charger Firebase). Sans configuration Firebase, le site n'a ni compte ni code Firebase (voir `site/README.md`, « Compte facultatif »).
 - Seul ce que les données du jeu prouvent porte la priorité `epopee` (calculée, jamais saisie à la main).

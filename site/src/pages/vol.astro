@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Quete from '../components/Quete.astro';
+import BoutonCarte from '../components/BoutonCarte.astro';
 import { vol, meta, u, coords } from '../lib/site';
 import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
 
@@ -81,7 +82,15 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
                 <div class="zone-corps">
                   {z.terrain.length > 0 && (
                     <div class="zone-bloc">
-                      <h3>Sur le terrain <span class="zone-bloc-n">{z.terrain.length}</span></h3>
+                      <div class="zone-bloc-tete">
+                        <h3>Sur le terrain <span class="zone-bloc-n">{z.terrain.length}</span></h3>
+                        {z.carte && (() => {
+                          const points = z.terrain
+                            .filter((t) => typeof t.px === 'number' && typeof t.py === 'number')
+                            .map((t) => ({ px: t.px!, py: t.py!, n: t.n, nom: `Courant ${t.n}`, fait: `v:${z.id}:t${t.n}` }));
+                          return <BoutonCarte carte={z.carte} titre={z.zone} libelle={`Voir les ${points.length} courants sur la carte`} points={points} />;
+                        })()}
+                      </div>
                       <ol class="courants" role="list">
                         {z.terrain.map((t) => {
                           const xy = coords(t.x, t.y)!;
@@ -256,6 +265,17 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
     gap: 0.5rem;
     margin: 0.9rem 0 0.6rem;
     font-size: 1.05rem;
+  }
+  .zone-bloc-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 0.75rem;
+    margin: 0.9rem 0 0.6rem;
+  }
+  .zone-bloc-tete h3 {
+    margin: 0;
   }
   .zone-bloc-n {
     font-family: var(--police);

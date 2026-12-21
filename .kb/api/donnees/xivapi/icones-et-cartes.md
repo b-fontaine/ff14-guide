@@ -6,10 +6,11 @@ resume: "/asset convertit un fichier .tex du jeu en png, jpg ou webp et /asset/m
 tags: [xivapi, asset, icones, cartes, images]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-21
 fiabilite: "V"
 sources:
   - sources/api/donnees.md#xivapi
+  - sources/game/vol-1.md
   - https://v2.xivapi.com/api/openapi.json
 liens: [api.donnees.datamining.carrefour, api.donnees.general.licences-conditions]
 ---
@@ -32,7 +33,7 @@ Le dossier d'une icône se déduit de son id : `ui/icon/` + id arrondi au millie
 curl -sG "$B/search" --data-urlencode 'sheets=Map' --data-urlencode 'query=Id="s1d1/00"' \
   --data-urlencode 'fields=Id,SizeFactor,PlaceName.Name'
 ```
-`SizeFactor` sert à convertir une coordonnée 2D du jeu (`X:7.3 Y:6.0`) en pixels ; la formule exacte n'a pas été vérifiée ici `[?]`.
+`SizeFactor` sert à placer une coordonnée 2D du jeu (`X:7.3 Y:6.0`) sur l'image. Avec `c = SizeFactor / 100`, la position en fraction de l'image est `(coordonnée − 1) × c / 41` sur chaque axe ; `[V]`, sur deux appuis : la formule de conversion monde vers carte lue dans `sources/game/vol-1.md` (que la note inverse), et un contrôle à l'œil du 2026-12-21. Les décalages `OffsetX/Y` sont déjà compris dans la coordonnée affichée : c'est une déduction de cette formule (le décalage y figure), pas un fait mesuré. Le contrôle a porté sur trois facteurs : 100 (Totonowa, `X: 23.2 Y: 16.6`, carte `w1f1/00`, repère dans Horizon), 95 (les 4 courants éthérés des Hautes terres du Coerthas occidental, carte `r2f1/00`, tous sur la terre ferme) et 200 (une quête de la Nouvelle Gridania, `X: 11.8 Y: 12.3`, repère dans la ville), plus 140 repères de courants éthérés sur 29 zones comparés à leurs descriptions d'accès, sans décalage d'ensemble.
 
 ## Droits
 

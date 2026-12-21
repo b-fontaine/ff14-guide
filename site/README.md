@@ -42,6 +42,8 @@ uv run tools/site_data.py      # écrit site/src/data/*.json
 
 (`npm run data` lance la seconde commande depuis `site/`.) Puis reconstruire le site.
 
+`task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
+
 ## Organisation
 
 - `src/pages/` : accueil, parcours, épopée, jobs, vol, guides (`notes/`), à propos.
