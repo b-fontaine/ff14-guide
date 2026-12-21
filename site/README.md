@@ -83,6 +83,38 @@ Non configuré ici : nom de domaine personnalisé, déploiement automatique depu
 du contenu (CSP, voir « Compte facultatif »). Le site contient un script en ligne (choix du thème avant affichage) : une CSP stricte
 devra l'autoriser.
 
+## Intégration continue
+
+Trois flux GitHub Actions, dans `.github/workflows/` :
+
+| Flux | Quand | Ce qu'il fait |
+|---|---|---|
+| `controles.yml` | chaque pull request, chaque mise à jour de `main` | `task verify`, index de la base à jour, site sans compte sans aucun code Firebase |
+| `apercu.yml` | chaque pull request | publie le site, sans compte, sur une adresse d'aperçu de 7 jours donnée en commentaire |
+| `publication.yml` | à la main ; à chaque mise à jour de `main` si elle est activée | contrôle complet, puis mise en ligne |
+
+Les tables et cartes du jeu ne sont pas dans le dépôt : elles sont téléchargées depuis XIVAPI au premier passage,
+puis gardées en cache. Après un patch du jeu, changer `CACHE_JEU` dans les trois flux force un nouveau téléchargement.
+Les actions sont épinglées par empreinte, avec leur version en commentaire.
+
+Réglages du dépôt (Settings > Secrets and variables > Actions) :
+
+| Nom | Type | Rôle |
+|---|---|---|
+| `FIREBASE_SERVICE_ACCOUNT` | secret | clé JSON d'un compte de service du projet ; sans lui, pas d'aperçu ni de publication |
+| `PUBLICATION_AUTO` | variable | `oui` pour publier à chaque mise à jour de `main` ; absente, seule la publication à la main existe |
+| `COMPTE_EN_LIGNE` | variable | `oui` pour publier avec le compte facultatif |
+| `PUBLIC_FIREBASE_*`, `PUBLIC_EDITEUR_*` | variables | mêmes valeurs que `site/.env`, lues seulement si le compte est demandé |
+| `SITE_URL` | variable | adresse publique du site, facultative |
+
+Compte de service : le créer dans la console Google Cloud du projet avec les rôles indiqués par la documentation de
+l'action (https://github.com/FirebaseExtended/action-hosting-deploy/blob/main/docs/service-account.md), dont
+« Firebase Hosting Admin ». Cette documentation recommande une authentification sans clé (Workload Identity
+Federation) plutôt qu'une clé JSON ; les flux d'ici utilisent la clé. Ne pas lancer `firebase init hosting:github` :
+la commande écrirait ses propres flux par-dessus.
+
+L'environnement `production` (Settings > Environments) permet d'exiger une approbation avant chaque mise en ligne.
+
 ## Compte facultatif
 
 Un compte Firebase Authentication, sans mot de passe : connexion par Google ou par lien reçu par e-mail, réservée aux
@@ -155,6 +187,11 @@ reconstruisent avec `site/.env`).
    envoyés par jour ; au-delà du quota, le site affiche « Le site a envoyé trop de liens aujourd'hui ».
 
 ### Avant la première mise en ligne du compte : tester Google sur une adresse d'aperçu
+
+Constat du 2026-12-21 sur une adresse d'aperçu du projet : les adresses réservées `/__/auth/iframe` et
+`/__/auth/handler` sont servies **sans** l'en-tête `X-Frame-Options` de `firebase.json`. Les en-têtes personnalisés ne
+s'y appliquent donc pas, et `DENY` ne bloque pas ce cadre. La connexion Google elle-même reste à essayer dans un
+navigateur.
 
 `firebase.json` envoie `X-Frame-Options: DENY` sur toutes les adresses. La connexion Google charge un cadre interne
 (`/__/auth/iframe`) servi par le domaine d'authentification. La documentation Firebase ne dit pas si les en-têtes

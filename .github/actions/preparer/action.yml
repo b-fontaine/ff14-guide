@@ -1,0 +1,27 @@
+name: Préparer l'environnement
+description: Installe Node, uv et Task, et restaure le cache des tables et cartes du jeu.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        cache: npm
+        cache-dependency-path: site/package-lock.json
+
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+    - uses: arduino/setup-task@c0bc642852239c2689f73f4ea6459c29405f3c52 # v3.0.0
+      with:
+        version: 3.x
+        repo-token: ${{ github.token }}
+
+    # Tables et cartes du jeu, téléchargées depuis XIVAPI. Elles ne sont pas dans le dépôt (data/ est ignoré).
+    # Après un patch du jeu, changer CACHE_JEU dans les flux pour forcer un nouveau téléchargement.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: data/cache
+        key: jeu-${{ env.CACHE_JEU }}-${{ hashFiles('tools/cache_jeu.py', 'tools/cartes.py') }}
+        restore-keys: |
+          jeu-${{ env.CACHE_JEU }}-

@@ -1,0 +1,51 @@
+# Contrôles lancés sur chaque pull request et sur main : tests, base de connaissances, données, construction.
+name: Contrôles
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: controles-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  CACHE_JEU: '7.58'
+
+jobs:
+  verifier:
+    name: Tests, base et construction
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/preparer
+
+      # Tests des outils, index et validation de la base, données du site, construction (sans compte).
+      - name: Contrôle complet
+        run: task verify
+
+      - name: Les index de la base sont à jour
+        run: |
+          if ! git diff --quiet -- .kb; then
+            echo "::error::Les index de la base ne sont pas à jour : lancez « task kb:index » et commitez le résultat."
+            git diff --stat -- .kb
+            exit 1
+          fi
+
+      - name: Sans configuration, le site ne contient aucun code de compte
+        run: |
+          if grep -rIlE 'firebase|googleapis|identitytoolkit' site/dist; then
+            echo "::error::Le site construit sans configuration contient du code Firebase."
+            exit 1
+          fi
+          test ! -e site/dist/compte
+
+      - name: La garde de publication accepte cette construction
+        run: sh tools/garde_publication.sh site/dist

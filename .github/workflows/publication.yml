@@ -1,0 +1,81 @@
+# Publie le site en ligne (https://ff14-418e4.web.app).
+#
+# Deux déclencheurs :
+#   - à la main : onglet Actions > Publication > Run workflow, depuis main ;
+#   - à chaque mise à jour de main, SEULEMENT si la variable du dépôt PUBLICATION_AUTO vaut « oui ».
+#     Tant qu'elle n'existe pas, fusionner dans main ne publie rien.
+#
+# Le compte facultatif n'est inclus que si la variable COMPTE_EN_LIGNE vaut « oui »
+# (ou si la case est cochée lors d'un lancement à la main).
+# Le flux passe par l'environnement « production » : on peut y exiger une approbation.
+name: Publication
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      avec_compte:
+        description: Activer le compte facultatif pour cette publication
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  CACHE_JEU: '7.58'
+
+jobs:
+  publier:
+    name: Mise en ligne
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || vars.PUBLICATION_AUTO == 'oui')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    env:
+      AVEC_COMPTE: ${{ (inputs.avec_compte == true || vars.COMPTE_EN_LIGNE == 'oui') && 'oui' || 'non' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/preparer
+
+      # Toujours sans compte : ce contrôle garantit que le site reste intact sans configuration.
+      - name: Contrôle complet
+        run: task verify
+
+      # Les valeurs PUBLIC_* finissent dans les pages : ce sont des variables du dépôt, pas des secrets.
+      - name: Construction à publier
+        env:
+          PUBLIC_FIREBASE_API_KEY: ${{ env.AVEC_COMPTE == 'oui' && vars.PUBLIC_FIREBASE_API_KEY || '' }}
+          PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ env.AVEC_COMPTE == 'oui' && vars.PUBLIC_FIREBASE_AUTH_DOMAIN || '' }}
+          PUBLIC_FIREBASE_PROJECT_ID: ${{ env.AVEC_COMPTE == 'oui' && vars.PUBLIC_FIREBASE_PROJECT_ID || '' }}
+          PUBLIC_FIREBASE_APP_ID: ${{ env.AVEC_COMPTE == 'oui' && vars.PUBLIC_FIREBASE_APP_ID || '' }}
+          PUBLIC_EDITEUR_NOM: ${{ env.AVEC_COMPTE == 'oui' && vars.PUBLIC_EDITEUR_NOM || '' }}
+          PUBLIC_EDITEUR_CONTACT: ${{ env.AVEC_COMPTE == 'oui' && vars.PUBLIC_EDITEUR_CONTACT || '' }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ "$AVEC_COMPTE" = "oui" ] && [ -z "$PUBLIC_FIREBASE_API_KEY" ]; then
+            echo "::error::Compte demandé, mais les variables PUBLIC_FIREBASE_* du dépôt ne sont pas renseignées."
+            exit 1
+          fi
+          task build
+          if [ "$AVEC_COMPTE" = "oui" ]; then
+            test -e site/dist/compte || { echo "::error::Compte demandé, mais la page Compte n'a pas été construite."; exit 1; }
+          else
+            test ! -e site/dist/compte || { echo "::error::La page Compte est présente alors que le compte n'est pas demandé."; exit 1; }
+          fi
+          echo "Compte facultatif : $AVEC_COMPTE" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          firebaseToolsVersion: '16'
