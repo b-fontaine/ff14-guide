@@ -5,6 +5,10 @@ version: '3'
 vars:
   SITE: site
   PORT: '{{.PORT | default "4321"}}'
+  # Outil Firebase, lancé sans installation globale. Version majeure figée.
+  FIREBASE: npx --yes firebase-tools@16
+  # Canal d'aperçu par défaut de deploy:preview
+  CHANNEL: '{{.CHANNEL | default "apercu"}}'
 
 env:
   ASTRO_TELEMETRY_DISABLED: '1'
@@ -111,6 +115,51 @@ tasks:
         msg: 'Donnez des mots à chercher après -- : task kb:search -- premier chocobo'
     cmds:
       - uv run tools/kb_search.py {{.CLI_ARGS}}
+
+  # --- Hébergement Firebase ---------------------------------------------------
+  # Le projet visé est lu dans .firebaserc (créé par firebase:project).
+
+  firebase:login:
+    desc: Connecte l'outil Firebase à votre compte Google (une fois par machine)
+    interactive: true
+    cmds:
+      - '{{.FIREBASE}} login'
+
+  firebase:project:
+    desc: 'Choisit le projet Firebase du dépôt : task firebase:project -- identifiant-du-projet'
+    preconditions:
+      - sh: echo "{{.CLI_ARGS}}" | grep -Eq '^[a-z][a-z0-9-]{4,28}[a-z0-9]$'
+        msg: "Donnez l'identifiant du projet après -- (lettres minuscules, chiffres et tirets) : task firebase:project -- mon-projet"
+    cmds:
+      - |
+        printf '{\n  "projects": {\n    "default": "%s"\n  }\n}\n' "{{.CLI_ARGS}}" > .firebaserc
+      - echo "Projet Firebase du dépôt → {{.CLI_ARGS}}"
+
+  firebase:serve:
+    desc: Sert le site construit avec la configuration Firebase, en local et sans compte
+    deps: [build]
+    interactive: true
+    cmds:
+      - '{{.FIREBASE}} emulators:start --only hosting --project demo-ff14-guide'
+
+  deploy:preview:
+    desc: 'Publie sur une adresse provisoire de 7 jours (CHANNEL=apercu), sans toucher au site en ligne'
+    deps: [build]
+    preconditions:
+      - sh: test -f .firebaserc
+        msg: "Aucun projet Firebase choisi : task firebase:project -- identifiant-du-projet"
+    cmds:
+      - '{{.FIREBASE}} hosting:channel:deploy {{.CHANNEL}} --expires 7d'
+
+  deploy:
+    desc: Contrôle tout, puis publie le site en ligne
+    prompt: Publier le site en ligne, à la place de la version actuelle ?
+    preconditions:
+      - sh: test -f .firebaserc
+        msg: "Aucun projet Firebase choisi : task firebase:project -- identifiant-du-projet"
+    cmds:
+      - task: verify
+      - '{{.FIREBASE}} deploy --only hosting'
 
   # --- Enchaînements ----------------------------------------------------------
 

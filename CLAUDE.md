@@ -56,7 +56,11 @@ task dev            # site en développement, données régénérées si besoin
 task build          # construction dans site/dist
 task verify         # index et validation de la base, données, construction
 task patch          # après un patch du jeu : tables retéléchargées, données et site refaits
+task deploy:preview # publication sur une adresse provisoire Firebase
+task deploy         # contrôle complet puis publication en ligne (demande confirmation)
 ```
+
+L'hébergement est décrit dans `firebase.json` ; la mise en place est dans `site/README.md`. Ne jamais lancer `task deploy` sans demande explicite : c'est une publication.
 
 Les commandes sous-jacentes restent utilisables : `python3 tools/cache_jeu.py [--force]`, `uv run tools/site_data.py` (signale les quêtes du catalogue que le jeu ne connaît pas), `npm --prefix site run build`.
 
