@@ -1,5 +1,8 @@
+import io
+
 import pytest
-from cartes import nom_fichier, position
+from PIL import Image
+from cartes import nom_fichier, position, preparer
 
 def test_position_zone_ouverte():          # Totonowa, Thanalan occidental
     assert position(23.2, 100) == 54.15
@@ -23,3 +26,74 @@ def test_nom_fichier():
 def test_nom_fichier_refuse(mauvais):
     with pytest.raises(ValueError):
         nom_fichier(mauvais)
+
+
+CARTES = {"w1f1/00": {"fichier": "w1f1-00.webp", "lieu": "Test"}}
+
+
+def _jpeg(taille=2048):
+    tampon = io.BytesIO()
+    Image.new("RGB", (taille, taille), (120, 90, 60)).save(tampon, "JPEG")
+    return tampon.getvalue()
+
+
+class _Telechargeur:
+    def __init__(self, reponse=None, erreur=None):
+        self.appels = []
+        self.reponse = reponse
+        self.erreur = erreur
+
+    def __call__(self, carte):
+        self.appels.append(carte)
+        if self.erreur:
+            raise self.erreur
+        return self.reponse
+
+
+def _fichiers(dossier):
+    return [p for p in dossier.rglob("*") if p.is_file()]
+
+
+def test_preparer_telecharge_reduit_et_ne_redemande_pas(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    telecharger = _Telechargeur(reponse=_jpeg())
+    assert preparer(CARTES, cache, sortie, telecharger) == []
+    assert telecharger.appels == ["w1f1/00"]
+    assert (cache / "w1f1-00.jpg").exists()
+    with Image.open(sortie / "w1f1-00.webp") as image:
+        assert image.format == "WEBP"
+        assert image.size == (1024, 1024)
+    assert preparer(CARTES, cache, sortie, telecharger) == []
+    assert len(telecharger.appels) == 1
+
+
+def test_preparer_signale_une_carte_en_echec(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    telecharger = _Telechargeur(erreur=OSError("réseau coupé"))
+    assert preparer(CARTES, cache, sortie, telecharger) == ["w1f1/00"]
+    assert _fichiers(tmp_path) == []
+
+
+def test_preparer_refuse_une_reponse_qui_n_est_pas_une_image(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    telecharger = _Telechargeur(reponse=b"<html>erreur</html>")
+    assert preparer(CARTES, cache, sortie, telecharger) == ["w1f1/00"]
+    assert _fichiers(cache) == [] if cache.exists() else True
+    assert _fichiers(sortie) == [] if sortie.exists() else True
+
+
+def test_preparer_ne_laisse_pas_de_fichier_temporaire(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    preparer(CARTES, cache, sortie, _Telechargeur(reponse=b"pas une image"))
+    preparer(CARTES, cache, sortie, _Telechargeur(erreur=OSError("boum")))
+    assert [p for d in (cache, sortie) if d.exists() for p in _fichiers(d)] == []
+
+
+def test_preparer_refait_une_sortie_absente_sans_reseau(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    telecharger = _Telechargeur(reponse=_jpeg())
+    preparer(CARTES, cache, sortie, telecharger)
+    (sortie / "w1f1-00.webp").unlink()
+    assert preparer(CARTES, cache, sortie, telecharger) == []
+    assert len(telecharger.appels) == 1
+    assert (sortie / "w1f1-00.webp").exists()
