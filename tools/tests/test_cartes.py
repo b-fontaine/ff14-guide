@@ -1,3 +1,4 @@
+import http.client
 import io
 
 import pytest
@@ -70,6 +71,13 @@ def test_preparer_telecharge_reduit_et_ne_redemande_pas(tmp_path):
 def test_preparer_signale_une_carte_en_echec(tmp_path):
     cache, sortie = tmp_path / "cache", tmp_path / "sortie"
     telecharger = _Telechargeur(erreur=OSError("réseau coupé"))
+    assert preparer(CARTES, cache, sortie, telecharger) == ["w1f1/00"]
+    assert _fichiers(tmp_path) == []
+
+
+def test_preparer_signale_une_lecture_incomplete(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    telecharger = _Telechargeur(erreur=http.client.IncompleteRead(b""))
     assert preparer(CARTES, cache, sortie, telecharger) == ["w1f1/00"]
     assert _fichiers(tmp_path) == []
 

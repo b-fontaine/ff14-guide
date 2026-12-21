@@ -10,6 +10,7 @@ reste importable sans Pillow (par exemple depuis site_data.py).
 
 Usage : uv run tools/cartes.py [--strict]
 """
+import http.client
 import json
 import os
 import re
@@ -104,7 +105,7 @@ def preparer(cartes, cache, sortie, telecharger):
                 with Image.open(original) as image:
                     reduite = image.convert("RGB").resize(TAILLE, Image.LANCZOS)
                 _ecrire(cible, lambda f: reduite.save(f, "WEBP", quality=QUALITE))
-        except (OSError, ValueError, Image.UnidentifiedImageError):
+        except (OSError, http.client.HTTPException, ValueError, Image.UnidentifiedImageError):
             manquantes.append(carte)
     return manquantes
 

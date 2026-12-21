@@ -39,9 +39,9 @@ python3 tools/cache_jeu.py     # met en cache les tables du jeu (XIVAPI v2), si 
 uv run tools/site_data.py      # écrit site/src/data/*.json
 ```
 
-`task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
-
 (`npm run data` lance la seconde commande depuis `site/`.) Puis reconstruire le site.
+
+`task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
 
 ## Organisation
 
