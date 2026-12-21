@@ -65,5 +65,5 @@ L'hébergement est décrit dans `firebase.json` ; la mise en place est dans `sit
 Les commandes sous-jacentes restent utilisables : `python3 tools/cache_jeu.py [--force]`, `uv run tools/site_data.py` (signale les quêtes du catalogue que le jeu ne connaît pas), `npm --prefix site run build`.
 
 - Les noms, niveaux, PNJ, lieux et coordonnées viennent des données du jeu. Les phrases de conseil du catalogue sont éditoriales : n'y écrire que ce que la base confirme, et faire relire tout ajout.
-- Le site est public : aucune donnée personnelle, aucun appel réseau à l'exécution, aucun logo, image ou police de Square Enix.
+- Le site est public : aucune donnée personnelle, aucun logo, image ou police de Square Enix. Aucun appel réseau à l'exécution, sauf le compte facultatif (Firebase Authentication, `site/src/compte/`) et seulement sur la page `/compte/` ouverte par le joueur (l'en-tête ne lit que le marqueur local, sans charger Firebase). Sans configuration Firebase, le site n'a ni compte ni code Firebase (voir `site/README.md`, « Compte facultatif »).
 - Seul ce que les données du jeu prouvent porte la priorité `epopee` (calculée, jamais saisie à la main).

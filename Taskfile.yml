@@ -9,6 +9,8 @@ vars:
   FIREBASE: npx --yes firebase-tools@16
   # Canal d'aperçu par défaut de deploy:preview
   CHANNEL: '{{.CHANNEL | default "apercu"}}'
+  # Projet fictif des émulateurs : « demo-… » ne demande aucun compte et ne touche aucun service réel.
+  PROJET_DEMO: demo-ff14-guide
 
 env:
   ASTRO_TELEMETRY_DISABLED: '1'
@@ -141,6 +143,45 @@ tasks:
     interactive: true
     cmds:
       - '{{.FIREBASE}} emulators:start --only hosting --project demo-ff14-guide'
+
+  # --- Compte facultatif : émulateurs (aucun compte Google requis) -------------
+  # Le site est construit avec une configuration fictive branchée sur l'émulateur d'authentification.
+  # Responsable du site et contact : ceux de site/.env s'ils y sont, sinon des valeurs marquées « démonstration »
+  # (ces constructions restent locales : task build et task deploy reconstruisent avec site/.env).
+
+  compte:emulateurs:
+    desc: "Construit le site branché sur l'émulateur, puis lance les émulateurs (authentification et hébergement)"
+    deps: [install, data]
+    interactive: true
+    dotenv: ['{{.SITE}}/.env']
+    env: &env_emulateur
+      PUBLIC_FIREBASE_API_KEY: demo-cle
+      PUBLIC_FIREBASE_AUTH_DOMAIN: '{{.PROJET_DEMO}}.firebaseapp.com'
+      PUBLIC_FIREBASE_PROJECT_ID: '{{.PROJET_DEMO}}'
+      PUBLIC_FIREBASE_APP_ID: demo-app
+      PUBLIC_FIREBASE_EMULATEUR: '1'
+      PUBLIC_EDITEUR_NOM: '{{.PUBLIC_EDITEUR_NOM | default "Démonstration locale (émulateur)"}}'
+      PUBLIC_EDITEUR_CONTACT: '{{.PUBLIC_EDITEUR_CONTACT | default "demo@example.com"}}'
+    cmds:
+      - npm --prefix {{.SITE}} run build
+      - echo "Site http://127.0.0.1:5000/ · émulateurs http://127.0.0.1:4000/ · Ctrl+C pour arrêter"
+      - '{{.FIREBASE}} emulators:start --only auth,hosting --project {{.PROJET_DEMO}}'
+
+  compte:auth:
+    desc: "Lance seulement l'émulateur d'authentification (à garder ouvert pendant task compte:dev)"
+    interactive: true
+    cmds:
+      - '{{.FIREBASE}} emulators:start --only auth --project {{.PROJET_DEMO}}'
+
+  compte:dev:
+    desc: "Site en développement branché sur l'émulateur d'authentification (task compte:auth à côté)"
+    deps: [install, data]
+    dir: '{{.SITE}}'
+    interactive: true
+    dotenv: ['.env']
+    env: *env_emulateur
+    cmds:
+      - npm run dev -- --port {{.PORT}} {{.CLI_ARGS}}
 
   deploy:preview:
     desc: 'Publie sur une adresse provisoire de 7 jours (CHANNEL=apercu), sans toucher au site en ligne'
