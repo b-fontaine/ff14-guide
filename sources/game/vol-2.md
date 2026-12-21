@@ -51,6 +51,7 @@ Zones : Lakeland, Kholusia, Amh Araeng, Il Mheg, The Rak'tika Greatwood, The Tem
 - Amh Araeng (*Amh Araeng*). Courants de terrain lus (CGW, page Aether Currents) : 24.6/34.9 ; 14.6/16.7 ; 28.3/32.2 ; 30.3/10.4.
 - XIVAPI : AetherCurrentCompFlgSet 14, quêtes 69157, 68911, 69039, 69047, 69061 ; 4 courants de terrain sans quête.
 - Écarts ou recoupements : 14.6/16.7 : Partie ouest de la zone.
+- Relu le 2026-12-21 (XIVAPI 7.58) : courant 24.6/34.9 = AetherCurrent 2818261, Level 7936878 : 24.68 / 35.01. MapMarker (plage 365 de la carte n4f3/00) : « The Pristine Palace of Amh Malik / Nouveau palais d'Amh Malik » 24.6 / 35.5 ; « Mord Souq » 26.4 / 17.0. CGW (page Amh Araeng) : « On the round platform in the center of The Pristine Palace of Amh Malik ».
 - Coordonnées de départ des quêtes lues sur CGW (page de la zone) : 69061 : 11.3/17.5, 69047 : 11.8/17.4, 69039 : 12.9/16.9, 68911 : 26.8/18.5, 69157 : 15.8/29.1.
 
 #### il-mheg
@@ -131,11 +132,15 @@ Zones : Urqopacha, Kozama'uka, Yak T'el, Shaaloani, Heritage Found, Living Memor
 - Yak T'el (*Yak T'el*). Courants de terrain lus (CGW, page Aether Currents) : 19.1/10.9 ; 29.7/10.5 ; 10.4/18.7 ; 17.5/6.7 ; 33.6/26.1 ; 19.1/33.9 ; 22.2/21.4 ; 7.9/26.2 ; 25.5/24.6 ; 36.4/35.7.
 - XIVAPI : AetherCurrentCompFlgSet 28, quêtes 70445, 70630, 70646, 70639, 70650 ; 10 courants de terrain sans quête.
 - Écarts ou recoupements : 36.4/35.7 : Mamook s'ouvre avec n°44.
+- Relu le 2026-12-21 (XIVAPI 7.58), courants 4 et 10 : Level 10509548 : 17.80 / 6.45 ; Level 10509555 : 36.46 / 35.77. MapMarker (plage 624, carte y6f3/00) : « Yak Awak Tsoly » 18.6 / 8.0 ; « Mamook » 35.9 / 32.0. Les textes CGW (« Just north of Yak Awak Tsoly », « Down the path southeast of the Mamook aetheryte ») ne contredisent pas ces positions.
 
 #### shaaloani
 
 - Shaaloani (*Shaaloani*). Courants de terrain lus (CGW, page Aether Currents) : 27.3/31.5 ; 7.2/19.8 ; 9.4/14.4 ; 17.6/20.4 ; 9.0/27.9 ; 20.2/17.9 ; 29.0/11.3 ; 34.4/13.1 ; 25.1/20.2 ; 34.6/23.1.
 - XIVAPI : AetherCurrentCompFlgSet 29, quêtes 70461, 70666, 70674, 70676, 70680 ; 10 courants de terrain sans quête.
+- Relu le 2026-12-21 (XIVAPI 7.58), positions carte et altitude monde : n°2 Level 10509567 : 7.30 / 19.89 (alt. 33) ; n°5 Level 10509570 : 9.08 / 27.97 (alt. -9) ; n°7 Level 10509573 : 29.11 / 11.33 (alt. -17) ; n°8 Level 10509574 : 34.42 / 13.14 (alt. -12) ; n°9 Level 10509575 : 25.18 / 20.31 (alt. 12).
+- MapMarker (plage 625, carte x6f1/00), EN / FR : Lake Toari / Lac Toari 31.5 / 15.3 ; Otsekarri Shore / Écore d'Otsekarri 34.0 / 13.1 ; Mehwahhetsoan 27.7 / 10.1 ; Sheshenewezi Springs / Sources de Sheshenewezi 15.7 / 19.2 ; Tonatenyawi 8.1 / 21.2 ; Yowekwa Canyon / Canyon de Yowekwa 9.8 / 29.0 ; Shaaloani Station / Gare de Shaaloani 19.6 / 15.2 ; Yoweya-hwitto Cemetery / Cimetière de Yoweya-hwitto 10.9 / 17.8.
+- Textes CGW (page Shaaloani) en désaccord avec ces positions : n°2 « Mountain on the East side of town » ; n°5 « East end of the canyon, behind a stone pillar » ; n°8 « On top of a plateau, in the middle of nowhere » ; n°9 « East side of the lake Toari, in a small set of mountains » (8 et 9 probablement intervertis [?]).
 
 #### heritage-found
 

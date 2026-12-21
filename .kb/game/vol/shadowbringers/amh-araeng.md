@@ -6,12 +6,13 @@ resume: "Amh Araeng : 4 courants éthérés sur le terrain et 5 quêtes, tous à
 tags: [vol, courants-etheres, aether-currents, shadowbringers, amh-araeng]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-21
 fiabilite: V
 sources:
   - sources/game/vol-2.md#amh-araeng
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/api/sheet/AetherCurrentCompFlgSet
+  - https://v2.xivapi.com/api/sheet/MapMarker
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
 liens: [game.vol.shadowbringers.carrefour, game.vol.general.carrefour, game.extensions.shadowbringers.carrefour]
 ---
@@ -23,12 +24,12 @@ Numérotation dans l'ordre de la source (Console Games Wiki), sans signification
 
 | N° | X / Y | Accès | Fiab. |
 |---|---|---|---|
-| 1 | X:24.7 Y:35.0 | Sur la plateforme ronde, au centre du Pristine Palace of Amh Malik. | `[V]` |
+| 1 | X:24.7 Y:35.0 | Sur la plateforme ronde, au centre du Nouveau palais d'Amh Malik (*The Pristine Palace of Amh Malik*). | `[V]` |
 | 2 | X:14.6 Y:16.8 | Sur la voie ferrée, à l'est de Twine. | `[V]` |
 | 3 | X:28.4 Y:32.3 | Le Derrick, juste au sud de l'auberge de Journey's Head (*The Inn at Journey's Head*). | `[V]` |
 | 4 | X:30.4 Y:11.0 | Au nord du pont, quand on arrive du Cristarium. | `[O]` |
 
-Autres sources (écarts ou recoupements) : 2 : Partie ouest de la zone ; 4 : Console Games Wiki donnait 30.3 / 10.4, le jeu 30.43 / 11.02 `[O]`.
+Autres sources (écarts ou recoupements) : 2 : Partie ouest de la zone ; 4 : Console Games Wiki donnait 30.3 / 10.4, le jeu 30.43 / 11.02 `[O]` ; 1 : vérifié le 2026-12-21, le nom « Nouveau palais d'Amh Malik » est posé en X:24.6 Y:35.5 sur la carte du jeu, juste sous le courant `[O]` ; la « plateforme ronde » ne vient que du wiki `[R]` et n'est pas dessinée sur la carte (le grand cercle plus au nord est Mord Souq).
 
 ## Quêtes qui donnent un courant
 

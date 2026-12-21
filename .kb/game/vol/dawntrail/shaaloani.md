@@ -6,13 +6,14 @@ resume: "Shaaloani : 10 courants éthérés sur le terrain et 5 quêtes, tous à
 tags: [vol, courants-etheres, aether-currents, dawntrail, shaaloani]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-21
 fiabilite: V
 perime_apres: 2027-02-19
 sources:
   - sources/game/vol-2.md#shaaloani
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/api/sheet/AetherCurrentCompFlgSet
+  - https://v2.xivapi.com/api/sheet/MapMarker
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
 liens: [game.vol.dawntrail.carrefour, game.vol.general.carrefour, game.extensions.dawntrail.carrefour]
 ---
@@ -25,15 +26,21 @@ Numérotation dans l'ordre de la source (Console Games Wiki), sans signification
 | N° | X / Y | Accès | Fiab. |
 |---|---|---|---|
 | 1 | X:27.4 Y:31.6 | Deuxième étage, au fond du premier bâtiment de la ville, côté est. | `[V]` |
-| 2 | X:7.3 Y:19.9 | Sur la montagne à l'est de la ville. | `[V]` |
+| 2 | X:7.3 Y:19.9 | Sur une montagne tout à l'ouest de la carte, près de Tonatenyawi. | `[V]` |
 | 3 | X:9.4 Y:14.5 | Petit plateau au nord-ouest du cimetière. | `[V]` |
 | 4 | X:17.7 Y:20.4 | Sur un rocher au nord de la vieille ville minière. | `[V]` |
-| 5 | X:9.1 Y:28.0 | Extrémité est du canyon, derrière un pilier de pierre. | `[V]` |
+| 5 | X:9.1 Y:28.0 | Au bout du canyon de Yowekwa (*Yowekwa Canyon*), au sud-ouest de la carte, derrière un pilier de pierre. | `[V]` |
 | 6 | X:20.2 Y:18.0 | Au sud de l'aiguillage de la gare de Shaaloani. | `[V]` |
 | 7 | X:29.1 Y:11.3 | Sur un petit ponton du lac Toari, au sud-est de l'aethérite. | `[V]` |
-| 8 | X:34.4 Y:13.1 | Sommet d'un plateau en terrain découvert. | `[V]` |
-| 9 | X:25.2 Y:20.3 | Côté est du lac Toari, dans un petit massif. | `[V]` |
+| 8 | X:34.4 Y:13.1 | Rive est du lac Toari (*Lake Toari*), à l'Écore d'Otsekarri (*Otsekarri Shore*). | `[V]` |
+| 9 | X:25.2 Y:20.3 | En terrain découvert, au sud-ouest du lac Toari (*Lake Toari*), sur une hauteur. | `[V]` |
 | 10 | X:34.7 Y:23.2 | Côté est de la carte. | `[V]` |
+
+Textes d'accès revus le 2026-12-21 : la colonne « Accès » traduit Console Games Wiki `[R]`, mais quatre de ses indications contredisent la position du jeu, lue dans XIVAPI (courant → feuille `Level`, noms de lieux de la carte → feuille `MapMarker`) `[O]`. Les coordonnées, elles, sont confirmées par les deux sources et restent `[V]`.
+
+- **2** : le wiki dit « montagne à l'est de la ville ». Le point est au bord ouest de la carte ; le lieu nommé le plus proche est Tonatenyawi (X:8.1 Y:21.2), et les Sources de Sheshenewezi (*Sheshenewezi Springs*, X:15.7 Y:19.2) sont 8 unités plus à l'est `[O]`. De quelle ville parle le wiki : `[?]`.
+- **5** : le wiki dit « extrémité est du canyon ». Le point est au nord-ouest du nom « Canyon de Yowekwa » (X:9.8 Y:29.0), près du bord ouest de la carte `[O]`. De quel côté on arrive au pilier : `[?]`, à voir en jeu.
+- **8 et 9** : le wiki dit « sommet d'un plateau au milieu de nulle part » pour le 8 et « côté est du lac Toari, dans un petit massif » pour le 9. Or le 8 est sur la rive est du lac (Écore d'Otsekarri, X:34.0 Y:13.1) et le 9 à 6 unités au sud-ouest du nom « Lac Toari » (X:31.5 Y:15.3), sans lieu nommé autour, 24 unités de hauteur au-dessus du 8 `[O]`. Les deux descriptions du wiki sont probablement interverties `[?]` ; le texte du tableau suit la position du jeu.
 
 ## Quêtes qui donnent un courant
 
