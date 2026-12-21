@@ -59,6 +59,7 @@ def _ecrire(destination, ecrire):
     try:
         with os.fdopen(descripteur, "wb") as fichier:
             ecrire(fichier)
+        os.chmod(temporaire, 0o644)  # mkstemp crée en 0600
         os.replace(temporaire, destination)
     except BaseException:
         Path(temporaire).unlink(missing_ok=True)

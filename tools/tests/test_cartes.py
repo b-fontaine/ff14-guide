@@ -82,11 +82,22 @@ def test_preparer_refuse_une_reponse_qui_n_est_pas_une_image(tmp_path):
     assert _fichiers(sortie) == [] if sortie.exists() else True
 
 
-def test_preparer_ne_laisse_pas_de_fichier_temporaire(tmp_path):
+def test_preparer_ne_laisse_pas_de_fichier_temporaire(tmp_path, monkeypatch):
     cache, sortie = tmp_path / "cache", tmp_path / "sortie"
-    preparer(CARTES, cache, sortie, _Telechargeur(reponse=b"pas une image"))
-    preparer(CARTES, cache, sortie, _Telechargeur(erreur=OSError("boum")))
+
+    def echec(source, destination):
+        raise OSError("remplacement impossible")
+
+    monkeypatch.setattr("cartes.os.replace", echec)
+    assert preparer(CARTES, cache, sortie, _Telechargeur(reponse=_jpeg())) == ["w1f1/00"]
     assert [p for d in (cache, sortie) if d.exists() for p in _fichiers(d)] == []
+
+
+def test_preparer_ecrit_des_fichiers_lisibles_par_tous(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    preparer(CARTES, cache, sortie, _Telechargeur(reponse=_jpeg()))
+    for fichier in (cache / "w1f1-00.jpg", sortie / "w1f1-00.webp"):
+        assert fichier.stat().st_mode & 0o777 == 0o644
 
 
 def test_preparer_refait_une_sortie_absente_sans_reseau(tmp_path):
