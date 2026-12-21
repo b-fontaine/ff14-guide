@@ -49,11 +49,16 @@ uv run tools/kb_index.py && uv run tools/kb_check.py
 
 `site/src/data/*.json` est généré : ne pas l'éditer à la main. Pour changer ce que le site affiche, modifier `tools/site_catalogue.yaml` ou la base, puis régénérer.
 
+Tout passe par le `Taskfile.yml` de la racine (`task` sans argument liste les tâches) :
+
 ```bash
-python3 tools/cache_jeu.py          # tables du jeu depuis XIVAPI v2, dans data/cache/ (une fois, ou --force après un patch)
-uv run tools/site_data.py           # données du site ; signale les quêtes du catalogue que le jeu ne connaît pas
-npm --prefix site run build         # construction ; npm --prefix site run dev pour travailler
+task dev            # site en développement, données régénérées si besoin
+task build          # construction dans site/dist
+task verify         # index et validation de la base, données, construction
+task patch          # après un patch du jeu : tables retéléchargées, données et site refaits
 ```
+
+Les commandes sous-jacentes restent utilisables : `python3 tools/cache_jeu.py [--force]`, `uv run tools/site_data.py` (signale les quêtes du catalogue que le jeu ne connaît pas), `npm --prefix site run build`.
 
 - Les noms, niveaux, PNJ, lieux et coordonnées viennent des données du jeu. Les phrases de conseil du catalogue sont éditoriales : n'y écrire que ce que la base confirme, et faire relire tout ajout.
 - Le site est public : aucune donnée personnelle, aucun appel réseau à l'exécution, aucun logo, image ou police de Square Enix.
