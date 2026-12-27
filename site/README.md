@@ -250,5 +250,5 @@ interdisent les attributs `style="…"` qu'emploie l'accueil (`style="--i: …"`
 puis vérifier la fenêtre Google en production : hors du périmètre de cette étape.
 
 Le texte de la page Confidentialité s'appuie sur https://firebase.google.com/support/privacy (lu le 27 décembre 2026) :
-Firebase Authentication traite les données aux États-Unis, Cloud Firestore permet de choisir le lieu de la base. Il n'est pas un avis juridique ; à faire relire.
+Firebase Authentication traite les données aux États-Unis, Cloud Firestore est un service « global » dont le lieu se choisit à la création de la base, dans la console (instruction au propriétaire, pas citation de la page). Il n'est pas un avis juridique ; à faire relire.
 
