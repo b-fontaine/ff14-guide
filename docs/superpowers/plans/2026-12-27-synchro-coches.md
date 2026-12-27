@@ -61,7 +61,7 @@ Cas que la conception implique sans les détailler ; chacun a son test dans la t
 
 ---
 
-### Tâche 1 : logique des coches
+### Task 1 : logique des coches
 
 **Fichiers :**
 - Créer : `site/src/lib/coches.ts`, `site/tests/coches.test.ts`
@@ -170,7 +170,7 @@ git commit -m "Ajoute la logique des coches du compte et ses tests"
 
 ---
 
-### Tâche 2 : règles de sécurité et émulateur Firestore
+### Task 2 : règles de sécurité et émulateur Firestore
 
 **Fichiers :**
 - Créer : `firestore.rules`, `site/tests-regles/regles.test.ts`
@@ -232,7 +232,7 @@ git commit -m "Ajoute les règles Firestore des coches et leurs tests"
 
 ---
 
-### Tâche 3 : accès à Firebase partagé et accès aux coches en base
+### Task 3 : accès à Firebase partagé et accès aux coches en base
 
 **Fichiers :**
 - Créer : `site/src/compte/app.ts`, `site/src/compte/coches-distant.ts`, `site/src/compte/CochesVide.ts`
@@ -302,7 +302,7 @@ git commit -m "Partage l'accès à Firebase et ajoute l'accès aux coches en bas
 
 ---
 
-### Tâche 4 : brancher les coches du compte sur les pages
+### Task 4 : brancher les coches du compte sur les pages
 
 **Fichiers :**
 - Modifier : `site/src/lib/profil.ts`, `site/src/layouts/Base.astro`, `site/src/styles/global.css`
@@ -368,7 +368,7 @@ git commit -m "Synchronise les coches avec le compte sur les pages"
 
 ---
 
-### Tâche 5 : page Compte — vos coches, reprise, suppression
+### Task 5 : page Compte — vos coches, reprise, suppression
 
 **Fichiers :**
 - Modifier : `site/src/compte/pages/compte.astro`
@@ -420,7 +420,7 @@ git commit -m "Affiche les coches du compte et propose de reprendre celles du na
 
 ---
 
-### Tâche 6 : textes, règles du dépôt et page Confidentialité
+### Task 6 : textes, règles du dépôt et page Confidentialité
 
 **Fichiers :**
 - Modifier : `site/src/compte/pages/confidentialite.astro`, `site/src/compte/CompteEntete.astro`, `site/src/compte/firebase.ts` (commentaire d'en-tête), `CLAUDE.md`, `site/README.md`
@@ -459,7 +459,7 @@ git commit -m "Met à jour la page Confidentialité et les règles pour les coch
 
 ---
 
-### Tâche 7 : contrôle d'ensemble
+### Task 7 : contrôle d'ensemble
 
 **Fichiers :** aucun, sauf correction.
 
