@@ -306,3 +306,14 @@ test('compte : deux synchronisations en même temps ne perdent pas une coche fai
   await s2;
   assert.ok(t.coches.faits().has('x'));
 });
+
+test('compte vide : les coches locales restent à reprendre après la lecture', async () => {
+  const t = monter({ [CLE_MARQUEUR]: '1', [CLE_FAIT_COMPTE]: compte([]), [CLE_FAIT]: JSON.stringify(['a']) });
+  const fin = t.coches.synchroniser();
+  await laisser();
+  t.d.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await fin;
+  assert.equal(t.coches.synchronise(), true);
+  assert.equal(t.coches.faits().size, 0);
+  assert.deepEqual(t.coches.aReprendre(), ['a']);
+});
