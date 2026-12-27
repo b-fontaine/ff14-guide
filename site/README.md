@@ -202,9 +202,11 @@ reconstruisent avec `site/.env`).
 
 ### Ordre de mise en ligne
 
-Base créée et règles publiées d'abord, site ensuite. `PUBLICATION_AUTO` à `oui` publie le site à chaque fusion dans `main` :
-la base et les règles doivent donc exister avant la fusion, sinon un joueur connecté voit un message d'échec de lecture
-(ses coches du navigateur ne sont pas touchées). Compléter aussi le lieu de la base dans la page Confidentialité
+Base créée et règles publiées d'abord, site ensuite. `PUBLICATION_AUTO` à `oui` publie le site à chaque fusion dans `main`.
+Si le site part avant la base et les règles, pour un joueur déjà connecté, toutes les cases apparaissent décochées sur le
+parcours, le vol, les jobs et l'accueil, avec un message d'échec, et la suppression du compte échoue (ses coches du
+navigateur, `ff14g:fait`, ne sont pas touchées). Donc, **avant** la fusion dans `main` : base créée (étape 6), règles
+publiées (étape 7), clé d'API contrôlée (étape 4) et phrase du lieu de la base complétée dans la page Confidentialité
 (`src/compte/pages/confidentialite.astro`).
 
 ### Avant la première mise en ligne du compte : tester Google sur une adresse d'aperçu
