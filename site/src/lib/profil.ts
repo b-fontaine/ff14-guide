@@ -4,7 +4,7 @@ import chapitres from '../data/chapitres.json';
 import meta from '../data/meta.json';
 import { libelleChapitre } from './chapitres';
 import { COMPTE_ACTIF } from './compte';
-import { CLE_FAIT, CLE_FAIT_COMPTE, CLE_MARQUEUR, creerCoches } from './coches';
+import { CLE_FAIT, CLE_FAIT_COMPTE, CLE_MARQUEUR, creerCoches, stockageTardif } from './coches';
 
 const NIV_MIN_CHAPITRE = new Map(chapitres.map((c) => [c.id, c.niv_min]));
 
@@ -66,7 +66,7 @@ export function ecrireProfil(p: Profil | null): Profil {
 }
 
 export const coches = creerCoches({
-  stockage: localStorage,
+  stockage: stockageTardif(() => localStorage),
   charger: COMPTE_ACTIF ? () => import('@compte/coches').then((m) => m.distant) : null,
   changement: () => window.dispatchEvent(new CustomEvent(EVT_FAIT, { detail: null })),
   message: (texte) => window.dispatchEvent(new CustomEvent(EVT_MESSAGE, { detail: texte })),

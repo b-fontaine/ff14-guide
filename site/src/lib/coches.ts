@@ -45,6 +45,15 @@ export function nettoyerIds(v: unknown): string[] {
   return [...new Set(v.filter((x): x is string => typeof x === 'string' && x !== ''))];
 }
 
+/** Stockage dont la source n'est lue qu'à l'appel : un accès bloqué lève dans les `try` de l'appelant, pas au chargement. */
+export function stockageTardif(source: () => Storage): Stockage {
+  return {
+    getItem: (cle) => source().getItem(cle),
+    setItem: (cle, valeur) => source().setItem(cle, valeur),
+    removeItem: (cle) => source().removeItem(cle),
+  };
+}
+
 export function creerCoches(o: Options): Coches {
   const { stockage, charger } = o;
 
