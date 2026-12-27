@@ -1,0 +1,592 @@
+# Fiche de l'Astromancien : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`.
+brouillon: true
+sources:
+  - game.jobs.astromancien.rotation
+  - game.jobs.astromancien.a-lancer-des-que-possible
+  - game.jobs.astromancien.a-garder
+  - game.jobs.astromancien.specificites
+  - game.jobs.astromancien.carrefour
+  - game.jobs.astromancien.competences-1-50
+  - game.roles.soigneur.actions-de-role
+  - game.roles.soigneur.bien-jouer
+  - game.roles.soigneur.erreurs-frequentes
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+mode_d_emploi:
+  - titre: "À quoi sert l'Astromancien"
+    texte: >-
+      C'est un soigneur qui soigne surtout par des soins sur la durée et par des actions
+      à recharge, et qui aide en plus le groupe à faire des dégâts grâce à ses cartes et à
+      Divination. Difficulté moyenne : il y a beaucoup de boutons, mais une version simple
+      suffit largement en donjon.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux sorts, deux au plus. Règle d'or : ne jamais
+      laisser le GCD inactif, et attaquer dès que personne n'a besoin de soin.
+  - titre: "Les cartes"
+    texte: >-
+      Tirage astral et Tirage ombral alternent : chacun donne quatre cartes et rend 20 % de vos PM,
+      à relancer à chaque recharge. Depuis la 7.0, il n'y a plus de hasard. On joue les cartes avec
+      Atout I, II et III (et Arcane mineur à partir du niveau 70) : La Balance sur un DPS de mêlée,
+      L'Épieu sur un DPS à distance, Le Tronc et L'Aiguière sur le tank. Gardez La Balance (et Roi
+      des couronnes) pour Divination. Les cartes sont perdues si vous mourez.
+  - titre: "Soins à recharge d'abord, sorts de soin ensuite"
+    texte: >-
+      Soignez d'abord avec les aptitudes, qui ne coûtent pas de GCD : Dignité essentielle sur un
+      tank bas, Étoile terrestre posée à l'avance, puis les soins de groupe à recharge. Les sorts
+      de soin (Bienfaisance aspectée sur le tank, Hélios aspecté pour le groupe) ne viennent
+      qu'ensuite. Le reste du temps, attaquez.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Tirez une carte à chaque recharge et jouez-la sur le tank ou un DPS, sans stresser sur le
+      choix. Conjonction supérieure sur la cible, puis Malfaisance. Bienfaisance aspectée sur le
+      tank, Hélios aspecté pour le groupe, Dignité essentielle si le tank passe sous 50 %.
+      Gravité dès 2 ou 3 monstres, Divination à chaque recharge. Pour relever : Magie prompte
+      puis Ascendant.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Ne faire que soigner alors que tout va bien. Lancer Dignité essentielle sur un tank presque
+      plein : elle soigne d'autant plus que la cible est basse. Faire exploser Étoile terrestre
+      trop tôt : elle est bien plus forte après 10 s. Bouger pendant une incantation : le sort est
+      annulé, utilisez Vitesse de la lumière ou Magie prompte. Relever sans Magie prompte en plein
+      combat.
+
+actions:
+  # --- Dégâts
+  Malfaisance:
+    lignee: [Malfaisance, Malfaisance II, Malfaisance III, Malfaisance IV, Malfaisance en chute]
+    famille: degats
+    priorite: toujours
+    fait: "Attaque magique sur la cible : votre sort d'attaque de base."
+    quand: "Le reste du temps, dès que personne n'a besoin de soin."
+  Conjonction supérieure:
+    lignee: [Conjonction supérieure, Conjonction supérieure II, Conjonction supérieure III]
+    famille: degats
+    priorite: toujours
+    fait: "Inflige des dégâts à la cible pendant 30 s."
+    quand: "À garder en place presque tout le temps ; la renouveler quand il reste moins de 3 s."
+  Gravité:
+    lignee: [Gravité, Extra Gravité]
+    famille: degats
+    priorite: toujours
+    fait: "Attaque magique sur la cible et les ennemis autour."
+    quand: "À la place du sort d'attaque de base dès 2 ou 3 ennemis."
+  Oracle:
+    famille: degats
+    priorite: pret
+    fait: "Forte attaque sur la cible et autour, possible seulement après Divination."
+    quand: "Pendant Divination, sans la laisser expirer."
+
+  # --- Soigner une cible
+  Dignité essentielle:
+    famille: soin-cible
+    priorite: urgence
+    fait: "Soigne la cible, d'autant plus fort qu'il lui reste peu de PV."
+    quand: "Tank entre 30 et 50 % de PV ; inutile sur une cible presque pleine."
+  Rencontre céleste:
+    famille: soin-cible
+    priorite: moment
+    fait: "Soigne la cible et lui pose une barrière."
+    quand: "Sur le tank quand il prend des coups, pas à vide."
+  Exaltation:
+    famille: soin-cible
+    priorite: moment
+    fait: "Réduit les dégâts subis par l'allié pendant 8 s, puis le soigne."
+    quand: "Sur le tank, juste avant un gros coup, pas après."
+  Synastrie:
+    famille: soin-cible
+    priorite: moment
+    fait: "L'allié lié reçoit une part de chacun de vos soins sur une seule cible."
+    quand: "Début de pull dangereux pour le tank ; ne sert que si vous lancez ensuite des soins sur une cible."
+  Bienfaisance aspectée:
+    famille: soin-cible
+    priorite: moment
+    fait: "Soigne la cible, puis encore pendant 15 s."
+    quand: "Sort de soin du tank, quand les soins à recharge ne suffisent pas."
+
+  # --- Soigner le groupe
+  Étoile terrestre:
+    famille: soin-groupe
+    priorite: pret
+    fait: "Pose une étoile qui, en explosant, soigne le groupe et blesse les ennemis ; plus forte après 10 s."
+    quand: "Tôt, dès que le tank s'arrête ; la faire exploser au moins 10 s plus tard."
+  Hélios aspecté:
+    lignee: [Hélios aspecté, Hélios combiné]
+    famille: soin-groupe
+    priorite: moment
+    fait: "Soigne vous et le groupe alentour, puis encore pendant 15 s."
+    quand: "Sort de soin du groupe, quand les soins à recharge ne suffisent pas."
+  Opposition céleste:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Soigne vous et le groupe alentour, puis encore pendant 15 s."
+    quand: "Pour les dégâts de groupe, avant de passer aux sorts de soin."
+  Inconscient collectif:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Dôme qui réduit les dégâts subis et soigne ; il disparaît si vous agissez ou bougez."
+    quand: "Quand des dégâts de groupe sont annoncés ; rester immobile dedans."
+  Horoscope:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Prépare un soin de groupe, déclenché en relançant l'action ; un Hélios pendant l'effet le renforce."
+    quand: "Avant un dégât de groupe ; ne pas le déclencher trop tôt."
+  Macrocosme:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Attaque de zone, puis soigne le groupe d'une part des dégâts encaissés pendant 15 s."
+    quand: "Pull dense ou gros dégâts de groupe ; ne pas lancer Microcosme trop tôt."
+  Adepte de la neutralité:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Soins plus forts pendant 20 s ; Bienfaisance aspectée et Hélios combiné posent aussi une barrière."
+    quand: "Pull difficile, en alternance avec Synastrie et Macrocosme ; enchaîner des soins aspectés, puis Signe solaire."
+    par_palier:
+      80:
+        fait: "Soins plus forts pendant 20 s ; vos soins aspectés posent aussi une barrière."
+        quand: "Pull difficile, en alternance avec Synastrie ; enchaîner des soins aspectés."
+      90:
+        fait: "Soins plus forts pendant 20 s ; vos soins aspectés posent aussi une barrière."
+        quand: "Pull difficile, en alternance avec Synastrie et Macrocosme ; enchaîner des soins aspectés."
+  Signe solaire:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Réduit les dégâts subis par vous et le groupe alentour ; possible seulement après Adepte de la neutralité."
+    quand: "Juste après Adepte de la neutralité ; ne pas l'oublier."
+
+  # --- Cartes et bonus
+  Divination:
+    famille: bonus
+    priorite: pret
+    fait: "Augmente vos dégâts et ceux du groupe alentour pendant 20 s, et prépare Oracle."
+    quand: "À chaque recharge, même sur un groupe de monstres, sauf s'ils vont mourir ; Oracle pendant l'effet."
+    par_palier:
+      50: &divination-avant-92
+        fait: "Augmente vos dégâts et ceux du groupe alentour pendant 20 s."
+        quand: "À chaque recharge, même sur un groupe de monstres, sauf s'ils vont mourir."
+      60: *divination-avant-92
+      70: *divination-avant-92
+      80: *divination-avant-92
+      90: *divination-avant-92
+  Tirage astral / ombral:
+    groupe: [Tirage astral, Tirage ombral]
+    famille: bonus
+    priorite: pret
+    fait: "Tire quatre cartes et rend 20 % de vos PM ; les deux tirages alternent."
+    quand: "À chaque recharge ; garder La Balance et Roi des couronnes pour Divination."
+    par_palier:
+      50: &tirage-avant-70 {quand: "À chaque recharge ; garder La Balance pour Divination."}
+      60: *tirage-avant-70
+  La Balance:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    fait: "Augmente les dégâts de l'allié, davantage pour un DPS de mêlée ou un tank."
+    quand: "Sur le meilleur DPS de mêlée (le tank à défaut), pendant Divination."
+  L'Épieu:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    fait: "Augmente les dégâts de l'allié, davantage pour un DPS à distance ou un soigneur."
+    quand: "Sur le meilleur DPS à distance, ou sur vous."
+  Roi des couronnes:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    fait: "Attaque magique sur les ennemis autour de vous."
+    quand: "À garder pour Divination ; utile aussi contre plusieurs ennemis."
+  Le Tronc:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    memo: false
+    fait: "Réduit les dégâts subis par l'allié pendant 15 s."
+    quand: "Sur le tank : l'une des deux cartes de défense les plus utiles."
+  L'Aiguière:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    memo: false
+    fait: "Soigne l'allié pendant 15 s."
+    quand: "Sur le tank : l'une des deux cartes de défense les plus utiles."
+  La Flèche:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    memo: false
+    fait: "Augmente les soins reçus par l'allié pendant 15 s."
+    quand: "Moins utile que Le Tronc et L'Aiguière."
+  La Tour:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    memo: false
+    fait: "Pose une barrière sur l'allié."
+    quand: "Moins utile que Le Tronc et L'Aiguière."
+  Reine des couronnes:
+    famille: bonus
+    priorite: moment
+    pastille: carte
+    memo: false
+    fait: "Soigne vous et le groupe alentour."
+    quand: "Après un tirage ombral, quand le groupe a besoin de soin."
+
+  # --- Utilitaire
+  Vitesse de la lumière:
+    famille: utilitaire
+    priorite: pret
+    fait: "Vos sorts se lancent beaucoup plus vite pendant 15 s."
+    quand: "Dès qu'il faut bouger ou soigner vite."
+  Rêve lucide:
+    famille: utilitaire
+    priorite: pret
+    fait: "Vous rend des PM pendant 21 s."
+    quand: "Vers 7 000 à 8 000 PM, pour ne pas en manquer."
+  Magie prompte:
+    famille: utilitaire
+    priorite: urgence
+    fait: "Votre prochain sort est instantané."
+    quand: "Pour relever avec Ascendant, ou soigner en bougeant."
+  Ascendant:
+    famille: utilitaire
+    priorite: urgence
+    fait: "Relève un allié KO, qui revient avec Affaiblissement."
+    quand: "En combat, toujours après Magie prompte."
+  Secours:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Attire l'allié ciblé près de vous."
+    quand: "Pour sortir un allié d'un piège, en le prévenant."
+  Guérison:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Retire une altération d'état de la cible."
+    quand: "Sur une altération dangereuse (comme Doom), pas à chaque fois."
+
+paliers:
+  100:
+    phases:
+      - id: ouverture
+        titre: "Ouverture"
+        note: >-
+          Ordre conseillé, composé d'après les indications en texte de The Balance : l'ouverture
+          du guide n'est publiée qu'en image. Étoile terrestre posée avant le combat, premier
+          Malfaisance en chute lancé environ 2 s avant, Divination après le troisième sort.
+        source: game.jobs.astromancien.rotation
+        nature: composee
+        memo: true
+        avant: [Étoile terrestre]
+        pas:
+          - {gcd: Malfaisance}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Oracle, Roi des couronnes]}
+          - {repete: "Malfaisance en continu"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Au tirage d'avant, gardez La Balance et Roi des couronnes. Divination à sa recharge,
+          puis les cartes et Oracle pendant son effet.
+        source: game.jobs.astromancien.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Oracle, Roi des couronnes]}
+          - {gcd: Malfaisance}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 2 ou 3 ennemis : Extra Gravité en continu, Étoile terrestre dès que le tank s'arrête,
+          Macrocosme sous Divination, Roi des couronnes en renfort.
+        source: game.jobs.astromancien.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Gravité, entre: [Étoile terrestre, Divination]}
+          - {gcd: Macrocosme, entre: [Oracle, Roi des couronnes]}
+          - {gcd: Gravité}
+          - {repete: "Extra Gravité en continu"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le reste du combat : Malfaisance en chute, Conjonction supérieure III renouvelée quand il
+          reste moins de 3 s, tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+        source: game.jobs.astromancien.rotation
+        nature: composee
+        memo: false
+        pas:
+          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Étoile terrestre]}
+          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {repete: "Malfaisance en chute jusqu'au prochain renouvellement"}
+
+  # Paliers 90 à 50 : dérivés du niveau 100 en retirant les actions pas encore apprises
+  # (Oracle 92, Macrocosme 90, Roi des couronnes 70, Étoile terrestre 62), d'après le tableau
+  # « Par palier » de la note de rotation.
+  90:
+    phases:
+      - id: ouverture
+        titre: "Ouverture"
+        note: >-
+          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle. Étoile terrestre posée
+          avant le combat, premier sort d'attaque lancé environ 2 s avant, Divination après le
+          troisième sort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        avant: [Étoile terrestre]
+        pas:
+          - {gcd: Malfaisance}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Roi des couronnes]}
+          - {repete: "Malfaisance en continu"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: "Au tirage d'avant, gardez La Balance et Roi des couronnes pour Divination."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Roi des couronnes]}
+          - {gcd: Malfaisance}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 2 ou 3 ennemis : Extra Gravité en continu, Étoile terrestre dès que le tank s'arrête,
+          Macrocosme sous Divination, Roi des couronnes en renfort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Gravité, entre: [Étoile terrestre, Divination]}
+          - {gcd: Macrocosme, entre: [Roi des couronnes]}
+          - {gcd: Gravité}
+          - {repete: "Extra Gravité en continu"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Malfaisance en chute, Conjonction supérieure III renouvelée quand il reste moins de 3 s,
+          tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Étoile terrestre]}
+          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {repete: "Malfaisance en chute jusqu'au prochain renouvellement"}
+
+  80:
+    phases:
+      - id: ouverture
+        titre: "Ouverture"
+        note: >-
+          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle. Étoile terrestre posée
+          avant le combat, premier sort d'attaque lancé environ 2 s avant, Divination après le
+          troisième sort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        avant: [Étoile terrestre]
+        pas:
+          - {gcd: Malfaisance}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Roi des couronnes]}
+          - {repete: "Malfaisance IV en continu"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: "Au tirage d'avant, gardez La Balance et Roi des couronnes pour Divination."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Roi des couronnes]}
+          - {gcd: Malfaisance}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 2 ou 3 ennemis : Gravité en continu, Étoile terrestre dès que le tank s'arrête,
+          Roi des couronnes en renfort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Gravité, entre: [Étoile terrestre, Divination]}
+          - {gcd: Gravité, entre: [Roi des couronnes]}
+          - {repete: "Gravité en continu"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Malfaisance IV, Conjonction supérieure III renouvelée quand il reste moins de 3 s,
+          tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Étoile terrestre]}
+          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {repete: "Malfaisance IV jusqu'au prochain renouvellement"}
+
+  70:
+    phases:
+      - id: ouverture
+        titre: "Ouverture"
+        note: >-
+          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle. Étoile terrestre posée
+          avant le combat, premier sort d'attaque lancé environ 2 s avant, Divination après le
+          troisième sort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        avant: [Étoile terrestre]
+        pas:
+          - {gcd: Malfaisance}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Roi des couronnes]}
+          - {repete: "Malfaisance III en continu"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: "Au tirage d'avant, gardez La Balance et Roi des couronnes pour Divination."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance, entre: [Roi des couronnes]}
+          - {gcd: Malfaisance}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 2 ou 3 ennemis : Gravité en continu, Étoile terrestre dès que le tank s'arrête,
+          Roi des couronnes en renfort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Gravité, entre: [Étoile terrestre, Divination]}
+          - {gcd: Gravité, entre: [Roi des couronnes]}
+          - {repete: "Gravité en continu"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Malfaisance III, Conjonction supérieure II renouvelée quand il reste moins de 3 s,
+          tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Étoile terrestre]}
+          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {repete: "Malfaisance III jusqu'au prochain renouvellement"}
+
+  60:
+    phases:
+      - id: ouverture
+        titre: "Ouverture"
+        note: >-
+          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle, Roi des couronnes ni
+          Étoile terrestre. Premier sort d'attaque lancé environ 2 s avant le combat, Divination
+          après le troisième sort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance}
+          - {repete: "Malfaisance II en continu"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: "Au tirage d'avant, gardez La Balance pour Divination."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: "Dès 2 ou 3 ennemis : Gravité en continu, Divination à sa recharge."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Gravité, entre: [Divination]}
+          - {gcd: Gravité}
+          - {repete: "Gravité en continu"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Malfaisance II, Conjonction supérieure II renouvelée quand il reste moins de 3 s,
+          tirage à chaque recharge, Rêve lucide vers 7 000 PM.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {repete: "Malfaisance II jusqu'au prochain renouvellement"}
+
+  50:
+    phases:
+      - id: ouverture
+        titre: "Ouverture"
+        note: >-
+          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle, Roi des couronnes ni
+          Étoile terrestre. Premier sort d'attaque lancé environ 2 s avant le combat, Divination
+          après le troisième sort.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance}
+          - {repete: "Malfaisance en continu"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: "Au tirage d'avant, gardez La Balance pour Divination."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Malfaisance, entre: [Divination, La Balance]}
+          - {gcd: Malfaisance}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: "Dès 2 ou 3 ennemis : Gravité en continu, Divination à sa recharge."
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Gravité, entre: [Divination]}
+          - {gcd: Gravité}
+          - {repete: "Gravité en continu"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Malfaisance, Conjonction supérieure II renouvelée quand il reste moins de 3 s,
+          tirage à chaque recharge, Rêve lucide vers 7 000 PM.
+        source: game.jobs.astromancien.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
+          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {repete: "Malfaisance jusqu'au prochain renouvellement"}

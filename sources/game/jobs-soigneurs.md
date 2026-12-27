@@ -58,6 +58,27 @@ Consultées le 2026-12-06, état du jeu patch 7.58. Faits reformulés ; étiquet
 - `[R]` The Balance 7.3 (leveling) : tableau des déblocages 15 à 100 ; Dignité essentielle à 30-50 % de PV du tank ; Synastrie et Divination dès 50 ; Divination sur toutes les pulls, y compris trash ; alterner Macrocosme/Divination et Adepte/Synastrie entre pulls dès 90 ; Étoile terrestre posée tôt.
 - `[R]` Stats : extraits Icy Veins 7.3 (ordre non lu dans l'extrait) `[?]`.
 
+## astromancien-ouverture
+
+Lu le 2026-12-28 (fetch et `curl`), pour la fiche de job `tools/jobs/astromancien.yaml`. Faits reformulés.
+
+| Source | URL | Patch du contenu | Remarque |
+|---|---|---|---|
+| The Balance, Astrologian Openers | https://www.thebalanceffxiv.com/jobs/healers/astrologian/openers/ | en-tête « 7.3 », date d'en-tête 2022 et journal « Updated for Dawntrail » (2024) : incohérent `[?]` | La séquence d'ouverture n'est publiée qu'en image (`Astrologian_Dawntrail_Opener_9.png`, sans texte alternatif) : **non lue**. La page renvoie au Discord des astromanciens pour la version à jour. |
+| The Balance, Astrologian Basic Guide | https://www.thebalanceffxiv.com/jobs/healers/astrologian/basic-guide/ | 7.3 (mis à jour 2025-08-07) | Même image d'ouverture ; quelques indications en texte. |
+
+Ce que le texte des deux pages dit de l'ouverture `[R]` :
+- Le premier Malfaisance en chute se lance avant le début du combat, environ 2 s avant, parce que le sort met du temps à toucher.
+- Étoile terrestre se pose avant le combat, entre environ 19 s et 4 s avant.
+- Divination se lance juste après le troisième GCD.
+- Vitesse de la lumière se place tôt : la page des ouvertures dit après la première Conjonction supérieure, le guide de base dit dès après le Malfaisance en chute d'avant le combat ; dans les deux cas avant le Malfaisance en chute qui précède Divination.
+- Les soigneurs ont intérêt à renouveler leur dégât sur la durée un peu en avance pendant les bonus de dégâts.
+
+Ce que le guide de base dit des deux minutes `[R]` :
+- Tirage astral à la minute ; garder La Balance et Roi des couronnes jusqu'au retour de Divination, à deux minutes, pour que la rafale ressemble à l'ouverture.
+- Oracle pendant Divination, sans le laisser expirer.
+- Aucune liste pas à pas de la rafale n'est donnée en texte ; aucun seuil de cibles pour Extra Gravité sur ces deux pages.
+
 ## sage
 
 - `[O]` Guide des jobs, niv. 100. 40 actions de job, 6 de rôle, 16 traits, jauges Addersgall (3, une toutes les 20 s) et Addersting (3). La page affiche la quête initiale mais ne nomme pas la classe de départ : le Sage n'en a pas.
