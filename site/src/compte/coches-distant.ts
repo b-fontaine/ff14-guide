@@ -29,8 +29,8 @@ export const distant: Distant & { supprimer(): Promise<void> } = {
     return { uid: u.uid, ids: nettoyerIds(instantane.data()?.ids) };
   },
   async ajouter(ids) {
-    const ref = reference();
     if (ids.length === 0) return;
+    const ref = reference();
     await setDoc(ref, { ids: arrayUnion(...ids), maj: serverTimestamp() }, { merge: true });
   },
   async retirer(id) {

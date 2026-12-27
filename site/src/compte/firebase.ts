@@ -18,6 +18,7 @@ import {
 import { CLE_EMAIL_LIEN, CLE_SUITE_LIEN } from '../lib/compte';
 import { app, auth, EMULATEUR, marquer } from './app';
 import { distant } from './coches-distant';
+import { supprimerCompteEtCoches } from '../lib/suppression';
 
 export { EMULATEUR };
 
@@ -120,19 +121,18 @@ export async function deconnexion(): Promise<void> {
   marquer(false);
 }
 
-/** Supprime le compte. Peut échouer avec auth/requires-recent-login : voir reconnecterGoogle. */
+// Firebase exige une connexion de moins de 5 minutes pour supprimer un compte ; 4 minutes laissent une marge.
+const CONNEXION_RECENTE_MS = 4 * 60 * 1000;
+
+/** Supprime le compte et ses coches. Peut échouer avec auth/requires-recent-login : voir reconnecterGoogle. */
 export async function supprimer(): Promise<void> {
   const u = auth.currentUser;
   if (!u) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
-  // Les coches en base sont effacées d'abord ; si la suppression du compte échoue, elles sont récrites.
-  const lues = await distant.lire();
-  await distant.supprimer();
-  try {
-    await deleteUser(u);
-  } catch (e) {
-    if (lues) await distant.ajouter(lues.ids);
-    throw e;
-  }
+  await supprimerCompteEtCoches({
+    distant,
+    connexionRecente: async () => Date.now() - Date.parse((await u.getIdTokenResult()).authTime) < CONNEXION_RECENTE_MS,
+    supprimerCompte: () => deleteUser(u),
+  });
   oublierMemo();
   marquer(false);
 }
