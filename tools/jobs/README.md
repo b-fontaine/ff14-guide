@@ -15,7 +15,7 @@ actions:                                         # clé = identifiant utilisé p
     priorite: moment
     fait: "…"
     quand: "…"
-    par_palier: {50: {quand: "…"}}               # facultatif : variante de fait ou quand
+    par_palier: {50: {quand: "…"}}               # facultatif : variante de fait, quand ou pastille (autre clé refusée)
     pastille: "carte"                            # facultatif : remplace la recharge affichée
     memo: true                                   # défaut true ; false = page du job seulement
   Malfaisance:
@@ -41,6 +41,10 @@ paliers:
 ```
 
 Une entrée d'`actions` est soit une action seule (clé = nom officiel), soit une `lignee` (à un palier, c'est la dernière action apprise de la liste qui s'affiche, avec son nom et son icône), soit un `groupe` (libellé = la clé, icône de la première action apprise). Les phases désignent des entrées par leur clé.
+
+La pastille se résout dans cet ordre : `par_palier[palier].pastille`, puis `pastille` de l'entrée, puis la valeur calculée (« GCD » ou la recharge du jeu). Les recharges du jeu ignorent les traits (ex. 60 s dans les données, 40 s à partir du niveau 94) : corriger au palier concerné.
+
+Dans une phase, chaque pas `{gcd, entre}` est vérifié au palier : `gcd` doit être une action de GCD (sort ou technique), chaque élément d'`entre` une aptitude, et `entre` ne compte pas plus de deux éléments. `avant` n'est pas contraint.
 
 Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans tenir compte de la casse, de l'apostrophe typographique ni des espaces insécables ; entre deux actions de même nom, on retient celle dont `joueur` est vrai, puis le plus petit identifiant ; l'homonyme écarté n'apparaît jamais. Le nom affiché d'une action seule ou d'une lignée est le nom officiel du jeu ; la clé de la fiche ne sert de libellé que pour un `groupe`, et reste l'identifiant des phases.
 

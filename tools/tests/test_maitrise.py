@@ -367,3 +367,64 @@ def test_charger_fiches(tmp_path):
     fiches = charger_fiches(tmp_path)
     assert list(fiches) == ["a"]
     assert fiches["a"] == {"sources": ["x"]}
+
+
+def test_pastille_par_palier_prioritaire():
+    fiche = _copie(FICHE)
+    fiche["actions"]["Horoscope"]["par_palier"] = {100: {"pastille": "40 s"}}
+    guide = _guide(fiche)
+    assert _sort(guide, 100, "Horoscope")["pastille"] == "40 s"
+    fiche["actions"]["B / C"]["pastille"] = "entrée"
+    fiche["actions"]["B / C"]["par_palier"] = {100: {"pastille": "palier"}}
+    guide = _guide(fiche)
+    assert _sort(guide, 100, "B / C")["pastille"] == "palier"
+    assert _sort(guide, 50, "B / C")["pastille"] == "entrée"
+
+
+def test_pastille_par_palier_laisse_la_valeur_calculee_ailleurs():
+    fiche = _copie(FICHE)
+    fiche["actions"]["B / C"]["par_palier"] = {100: {"pastille": "40 s"}}
+    guide = _guide(fiche)
+    assert _sort(guide, 100, "B / C")["pastille"] == "40 s"
+    assert _sort(guide, 50, "B / C")["pastille"] == "40 s"  # calculée : recharge de B
+    fiche["actions"]["B / C"]["par_palier"] = {100: {"pastille": "30 s"}}
+    guide = _guide(fiche)
+    assert _sort(guide, 100, "B / C")["pastille"] == "30 s"
+    assert _sort(guide, 90, "B / C")["pastille"] == "40 s"
+
+
+def test_par_palier_refuse_une_cle_inconnue():
+    fiche = _copie(FICHE)
+    fiche["actions"]["A"]["par_palier"] = {50: {"famille": "bonus"}}
+    with pytest.raises(ErreurFiche, match="A.*famille"):
+        construire("astromancien", fiche, ACTIONS, FAMILLES)
+
+
+def _avec_pas(*pas):
+    fiche = _copie(FICHE)
+    fiche["paliers"][100]["phases"][0]["pas"] = list(pas)
+    return fiche
+
+
+def test_pas_valide_passe():
+    guide = _guide(_avec_pas({"gcd": "A", "entre": ["Horoscope", "B / C"]}))
+    assert guide["paliers"]["100"]["phases"][0]["pas"][0]["entre"] == ["Horoscope", "B / C"]
+
+
+def test_gcd_doit_etre_une_action_de_gcd():
+    with pytest.raises(ErreurFiche, match=r"astromancien.*palier 100.*rafale.*Horoscope"):
+        construire("astromancien", _avec_pas({"gcd": "Horoscope"}), ACTIONS, FAMILLES)
+
+
+def test_entre_doit_etre_une_action_entre_gcd():
+    with pytest.raises(ErreurFiche, match=r"astromancien.*palier 100.*rafale.*« A »"):
+        construire("astromancien", _avec_pas({"gcd": "A", "entre": ["A"]}), ACTIONS, FAMILLES)
+
+
+def test_entre_de_plus_de_deux_elements_refuse():
+    fiche = _avec_pas({"gcd": "A", "entre": ["Horoscope", "B / C", "Rôle X"]})
+    fiche["actions"]["Rôle X"] = {
+        "famille": "utilitaire", "priorite": "urgence", "fait": "x", "quand": "y",
+    }
+    with pytest.raises(ErreurFiche, match=r"astromancien.*palier 100.*rafale.*3 actions"):
+        construire("astromancien", fiche, ACTIONS, FAMILLES)

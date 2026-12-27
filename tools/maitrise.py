@@ -11,6 +11,8 @@ PRIORITES = ["toujours", "pret", "moment", "urgence"]
 NATURES = ["publiee", "composee", "derivee"]
 PHASES_MEMO_MAX = 4
 SEUIL_GCD = 2.5
+CHAMPS_PAR_PALIER = ["fait", "quand", "pastille"]
+ENTRE_MAX = 2
 
 
 class ErreurFiche(Exception):
@@ -99,6 +101,14 @@ def _lire_entrees(job, fiche, index, familles):
         for palier in entree.get("par_palier", {}):
             if int(palier) not in PALIERS:
                 _refuser(job, lieu, f"par_palier : palier inconnu {palier}")
+        for palier, variante in entree.get("par_palier", {}).items():
+            for champ in variante:
+                if champ not in CHAMPS_PAR_PALIER:
+                    _refuser(
+                        job, lieu,
+                        f"par_palier {palier} : clé inconnue « {champ} » "
+                        f"(attendu : {', '.join(CHAMPS_PAR_PALIER)})",
+                    )
         entrees[cle] = (entree, actions, "lignee" in entree)
     return entrees
 
@@ -135,12 +145,13 @@ def _sort(cle, entree, action, palier):
     texte = {"fait": entree["fait"], "quand": entree["quand"]}
     variante = {int(p): v for p, v in entree.get("par_palier", {}).items()}.get(palier, {})
     texte.update({k: v for k, v in variante.items() if k in texte})
+    pastille = variante.get("pastille") or entree.get("pastille")
     return {
         "cle": cle,
         "nom": cle if "groupe" in entree else action["fr"],
         "icone": action["icone"],
         "tempo": tempo,
-        "pastille": _pastille(action, tempo, entree.get("pastille")),
+        "pastille": _pastille(action, tempo, pastille),
         "famille": entree["famille"],
         "priorite": entree["priorite"],
         "fait": texte["fait"],
@@ -161,7 +172,8 @@ def _autre(action, palier):
     }
 
 
-def _phases(job, palier, fiche, entrees, apprises_cles):
+def _phases(job, palier, fiche, entrees, tempos):
+    """`tempos` : clé de chaque entrée apprise au palier -> son tempo."""
     brutes = (fiche.get("paliers", {}).get(palier) or {}).get("phases", [])
     memos = [p for p in brutes if p.get("memo")]
     if len(memos) > PHASES_MEMO_MAX:
@@ -173,7 +185,7 @@ def _phases(job, palier, fiche, entrees, apprises_cles):
     def verifier(lieu, cle):
         if cle not in entrees:
             _refuser(job, lieu, f"action « {cle} » pas décrite dans actions")
-        if cle not in apprises_cles:
+        if cle not in tempos:
             _refuser(job, lieu, f"« {cle} » n'est pas apprise au palier {palier}")
 
     phases = []
@@ -197,6 +209,16 @@ def _phases(job, palier, fiche, entrees, apprises_cles):
             entre = list(etape.get("entre", []))
             for cle in [etape["gcd"], *entre]:
                 verifier(lieu, cle)
+            if tempos[etape["gcd"]] != "gcd":
+                _refuser(job, lieu, f"« {etape['gcd']} » est en gcd mais n'est pas une action de GCD")
+            for cle in entre:
+                if tempos[cle] != "entre":
+                    _refuser(job, lieu, f"« {cle} » est en entre mais est une action de GCD")
+            if len(entre) > ENTRE_MAX:
+                _refuser(
+                    job, lieu,
+                    f"{len(entre)} actions entre deux GCD après « {etape['gcd']} », {ENTRE_MAX} au plus",
+                )
             pas.append({"gcd": etape["gcd"], "entre": entre})
         phases.append({
             "id": phase["id"], "titre": phase["titre"], "note": phase.get("note", ""),
@@ -237,7 +259,7 @@ def construire(job, fiche, actions_job, familles):
             _autre(a, palier) for a in joueur
             if a["niv"] <= palier and a["id"] not in couvertes
         ]
-        phases = _phases(job, palier, fiche, entrees, {s["cle"] for s in sorts})
+        phases = _phases(job, palier, fiche, entrees, {s["cle"]: s["tempo"] for s in sorts})
         guide["paliers"][str(palier)] = {"sorts": sorts, "autres": autres, "phases": phases}
         oublies = [a["nom"] for a in autres] + [s["cle"] for s in sorts if not s["memo"]]
         if oublies:
