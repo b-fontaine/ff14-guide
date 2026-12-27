@@ -128,6 +128,14 @@ export function creerCoches(o: Options): Coches {
   // Coches non encore confirmées par la base, et coches faites pendant une lecture : réappliquées par-dessus elle.
   const enCours = new Map<string, boolean>();
   let pendantLecture: Map<string, boolean> | null = null;
+  // Change à chaque changement de source : ce qui attend la base d'une source révolue ne touche plus à rien.
+  let epoque = 0;
+  const changerEpoque = (): void => {
+    epoque++;
+    enCours.clear();
+    derniere.clear();
+    pendantLecture = null;
+  };
 
   // Les écritures partent une par une, dans l'ordre des demandes.
   let file: Promise<unknown> = Promise.resolve();
@@ -154,17 +162,21 @@ export function creerCoches(o: Options): Coches {
   };
 
   let lectureCourante: Promise<void> | null = null;
+  let epoqueLecture = -1;
   const lireBase = async (): Promise<void> => {
     charge();
+    const ep = epoque;
     const demandes = new Map<string, boolean>();
     pendantLecture = demandes;
     try {
       const d = await distant();
       const r = await d.lire();
+      if (ep !== epoque) return;
       if (!r) {
         retirerCle(CLE_MARQUEUR);
         retirerCle(CLE_FAIT_COMPTE);
         mode = 'local';
+        changerEpoque();
         chargee = false;
         lu = false;
         charge();
@@ -179,11 +191,10 @@ export function creerCoches(o: Options): Coches {
       }
       o.changement();
     } catch {
-      o.message(MSG_LECTURE);
+      if (ep === epoque) o.message(MSG_LECTURE);
     } finally {
-      pendantLecture = null;
+      if (pendantLecture === demandes) pendantLecture = null;
     }
-  
   };
 
   return {
@@ -198,6 +209,7 @@ export function creerCoches(o: Options): Coches {
       o.changement();
       if (mode !== 'compte') return;
 
+      const ep = epoque;
       const mon = ++numero;
       derniere.set(id, mon);
       enCours.set(id, fait);
@@ -207,10 +219,12 @@ export function creerCoches(o: Options): Coches {
           const d = await distant();
           if (fait) await d.ajouter([id]);
           else await d.retirer(id);
+          if (ep !== epoque) return;
           if (fait) connu.add(id);
           else connu.delete(id);
         });
       } catch {
+        if (ep !== epoque) return;
         if (derniere.get(id) === mon) {
           appliquer(id, connu.has(id));
           enregistrer();
@@ -218,13 +232,19 @@ export function creerCoches(o: Options): Coches {
         o.message(MSG_ECRITURE);
         o.changement();
       } finally {
-        if (derniere.get(id) === mon) enCours.delete(id);
+        if (ep === epoque && derniere.get(id) === mon) enCours.delete(id);
       }
     },
 
     synchroniser() {
       if (mode !== 'compte') return Promise.resolve();
-      lectureCourante ??= lireBase().finally(() => (lectureCourante = null));
+      if (!lectureCourante || epoqueLecture !== epoque) {
+        epoqueLecture = epoque;
+        const p: Promise<void> = lireBase().finally(() => {
+          if (lectureCourante === p) lectureCourante = null;
+        });
+        lectureCourante = p;
+      }
       return lectureCourante;
     },
 
@@ -234,7 +254,9 @@ export function creerCoches(o: Options): Coches {
       const ids = aReprendre();
       if (ids.length === 0) return;
       const debut = numero;
+      const ep = epoque;
       await enfiler(async () => (await distant()).ajouter(ids));
+      if (ep !== epoque) return;
       for (const id of ids) {
         connu.add(id);
         // Un identifiant demandé depuis le début de l'ajout garde le dernier mot du joueur.
@@ -253,7 +275,10 @@ export function creerCoches(o: Options): Coches {
         (mode === 'local' && cle === CLE_FAIT) ||
         (mode === 'compte' && cle === CLE_FAIT_COMPTE);
       if (!concerne) return;
-      if (mode !== ancien) lu = false;
+      if (mode !== ancien) {
+        changerEpoque();
+        lu = false;
+      }
       chargee = false;
       charge();
       o.changement();
