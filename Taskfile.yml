@@ -5,8 +5,8 @@ version: '3'
 vars:
   SITE: site
   PORT: '{{.PORT | default "4321"}}'
-  # Outil Firebase, lancé sans installation globale. Version majeure figée.
-  FIREBASE: npx --yes firebase-tools@16
+  # Outil Firebase, lancé sans installation globale. Version exacte figée : ses émulateurs demandent Java 25 ou plus.
+  FIREBASE: npx --yes firebase-tools@16.0.1
   # Canal d'aperçu par défaut de deploy:preview
   CHANNEL: '{{.CHANNEL | default "apercu"}}'
   # Projet fictif des émulateurs : « demo-… » ne demande aucun compte et ne touche aucun service réel.
@@ -218,7 +218,7 @@ tasks:
       - '{{.FIREBASE}} deploy --only hosting'
 
   regles:test:
-    desc: "Teste les règles Firestore contre l'émulateur (demande Java 11 ou plus)"
+    desc: "Teste les règles Firestore contre l'émulateur (demande Java 25 ou plus)"
     deps: [install]
     cmds:
       - '{{.FIREBASE}} emulators:exec --only firestore --project {{.PROJET_DEMO}} ''node --test "site/tests-regles/*.test.ts"'''

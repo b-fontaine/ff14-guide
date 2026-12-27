@@ -45,7 +45,7 @@ uv run tools/site_data.py      # écrit site/src/data/*.json
 
 `task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
 
-Tests : `task test:site` (JavaScript du site, `node --test`), `task test` (outils Python), `task regles:test` (règles Firestore contre l'émulateur, demande Java 11 ou plus).
+Tests : `task test:site` (JavaScript du site, `node --test`), `task test` (outils Python), `task regles:test` (règles Firestore contre l'émulateur, demande Java 25 ou plus).
 
 ## Organisation
 
@@ -80,7 +80,7 @@ task deploy:preview        # adresse provisoire de 7 jours, sans toucher au site
 task deploy                # contrôle complet (task verify), demande confirmation, puis publie
 ```
 
-L'outil Firebase est lancé par `npx firebase-tools@16`, sans installation globale ; il demande Node 22 ou plus.
+L'outil Firebase est lancé par `npx firebase-tools@16.0.1` (version figée), sans installation globale ; il demande Node 22 ou plus.
 
 Non configuré ici : nom de domaine personnalisé, déploiement automatique depuis GitHub, politique de sécurité
 du contenu (CSP, voir « Compte facultatif »). Le site contient un script en ligne (choix du thème avant affichage) : une CSP stricte
@@ -158,7 +158,7 @@ et la fenêtre de suppression garde toujours le focus sur « Annuler ».
 
 ### Essayer avec les émulateurs, sans compte Google
 
-Les émulateurs demandent Java 11 ou plus. Projet fictif `demo-ff14-guide` : aucun service réel n'est touché.
+Les émulateurs demandent Java 25 ou plus. Projet fictif `demo-ff14-guide` : aucun service réel n'est touché.
 
 ```bash
 task compte:emulateurs     # construit avec l'émulateur, sert http://127.0.0.1:5000/, interface http://127.0.0.1:4000/
