@@ -159,3 +159,37 @@ test('autre onglet : une coche en attente reste affichée quand la copie est rel
   await m;
   assert.ok(t.coches.faits().has('x'));
 });
+
+test("autre onglet : un autre compte dans la copie change l'époque", async () => {
+  const t = monter(depart([], []));
+  const fin = t.coches.synchroniser();
+  await laisser();
+  t.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await fin;
+  const m1 = t.coches.marquer('a', true);
+  const m2 = t.coches.marquer('b', true);
+  await laisser();
+  t.m.set(CLE_FAIT_COMPTE, JSON.stringify({ uid: 'v', ids: ['c'] }));
+  t.coches.relire(CLE_FAIT_COMPTE);
+  assert.equal(t.coches.synchronise(), false);
+  assert.deepEqual([...t.coches.faits()], ['c']);
+  t.attentes[1].resoudre(undefined);
+  await m1;
+  await m2;
+  await laisser();
+  assert.deepEqual(t.appels, ['lire', 'ajouter']);
+  assert.deepEqual(t.messages, []);
+});
+
+test("reprise : une erreur d'une session révolue ne remonte pas", async () => {
+  const t = monter(depart([], ['l']));
+  const fin = t.coches.synchroniser();
+  await laisser();
+  t.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await fin;
+  const r = t.coches.reprendre();
+  await laisser();
+  t.deconnecter();
+  t.attentes[1].rejeter(new Error('refusé'));
+  await assert.doesNotReject(r);
+});

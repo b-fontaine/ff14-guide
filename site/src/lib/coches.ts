@@ -260,12 +260,18 @@ export function creerCoches(o: Options): Coches {
       if (ids.length === 0) return;
       const debut = numero;
       const ep = epoque;
-      await enfiler(async () => {
+      try {
+        await enfiler(async () => {
+          if (ep !== epoque) return;
+          const d = await distant();
+          if (ep !== epoque) return;
+          await d.ajouter(ids);
+        });
+      } catch (erreur) {
+        // L'échec d'une session révolue ne concerne plus la page.
         if (ep !== epoque) return;
-        const d = await distant();
-        if (ep !== epoque) return;
-        await d.ajouter(ids);
-      });
+        throw erreur;
+      }
       if (ep !== epoque) return;
       for (const id of ids) {
         connu.add(id);
@@ -285,12 +291,18 @@ export function creerCoches(o: Options): Coches {
         (mode === 'local' && cle === CLE_FAIT) ||
         (mode === 'compte' && cle === CLE_FAIT_COMPTE);
       if (!concerne) return;
+      const ancienUid = chargee ? uid : '';
       if (mode !== ancien) {
         changerEpoque();
         lu = false;
       }
       chargee = false;
       charge();
+      // Un autre compte s'est connecté dans un autre onglet : ce qui attend la base de l'ancien ne touche plus à rien.
+      if (mode === 'compte' && mode === ancien && ancienUid !== '' && uid !== '' && uid !== ancienUid) {
+        changerEpoque();
+        lu = false;
+      }
       // Les coches en attente d'une confirmation de la base restent affichées.
       if (mode === 'compte' && enCours.size > 0) {
         for (const [id, fait] of enCours) appliquer(id, fait);
