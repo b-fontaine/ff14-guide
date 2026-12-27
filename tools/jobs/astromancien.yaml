@@ -79,7 +79,7 @@ actions:
     famille: degats
     priorite: pret
     fait: "Forte attaque sur la cible et autour, possible seulement après Divination."
-    quand: "Pendant Divination, sans la laisser expirer."
+    quand: "Pendant Divination ; ne pas laisser expirer la possibilité de lancer Oracle."
 
   # --- Soigner une cible
   Dignité essentielle:
@@ -179,7 +179,9 @@ actions:
     fait: "Tire quatre cartes et rend 20 % de vos PM ; les deux tirages alternent."
     quand: "À chaque recharge ; garder La Balance et Roi des couronnes pour Divination."
     par_palier:
-      50: &tirage-avant-70 {quand: "À chaque recharge ; garder La Balance pour Divination."}
+      50: &tirage-avant-70
+        fait: "Tire les cartes à jouer avec Atout I, II et III, et rend 20 % de vos PM ; les deux tirages alternent."
+        quand: "À chaque recharge ; garder La Balance pour Divination."
       60: *tirage-avant-70
   La Balance:
     famille: bonus
@@ -219,14 +221,14 @@ actions:
     pastille: carte
     memo: false
     fait: "Augmente les soins reçus par l'allié pendant 15 s."
-    quand: "Moins utile que Le Tronc et L'Aiguière."
+    quand: "Sur le tank ou un DPS, sans stresser sur le choix."
   La Tour:
     famille: bonus
     priorite: moment
     pastille: carte
     memo: false
     fait: "Pose une barrière sur l'allié."
-    quand: "Moins utile que Le Tronc et L'Aiguière."
+    quand: "Sur le tank ou un DPS, sans stresser sur le choix."
   Reine des couronnes:
     famille: bonus
     priorite: moment
@@ -241,6 +243,11 @@ actions:
     priorite: pret
     fait: "Vos sorts se lancent beaucoup plus vite pendant 15 s."
     quand: "Dès qu'il faut bouger ou soigner vite."
+    par_palier:
+      70: &vitesse-apres-68 {pastille: "60 s"}
+      80: *vitesse-apres-68
+      90: *vitesse-apres-68
+      100: *vitesse-apres-68
   Rêve lucide:
     famille: utilitaire
     priorite: pret
@@ -251,6 +258,8 @@ actions:
     priorite: urgence
     fait: "Votre prochain sort est instantané."
     quand: "Pour relever avec Ascendant, ou soigner en bougeant."
+    par_palier:
+      100: {pastille: "40 s"}
   Ascendant:
     famille: utilitaire
     priorite: urgence
@@ -267,7 +276,7 @@ actions:
     priorite: urgence
     memo: false
     fait: "Retire une altération d'état de la cible."
-    quand: "Sur une altération dangereuse (comme Doom), pas à chaque fois."
+    quand: "Sur une altération dangereuse, pas à chaque fois."
 
 paliers:
   100:
@@ -275,23 +284,22 @@ paliers:
       - id: ouverture
         titre: "Ouverture"
         note: >-
-          Ordre conseillé, composé d'après les indications en texte de The Balance : l'ouverture
-          du guide n'est publiée qu'en image. Étoile terrestre posée avant le combat, premier
-          Malfaisance en chute lancé environ 2 s avant, Divination après le troisième sort.
+          Ordre conseillé, composé d'après les indications en texte de The Balance : l'ouverture du guide n'est publiée qu'en image. Étoile terrestre posée avant le combat, premier Malfaisance en chute lancé environ 2 s avant, Divination après le troisième sort.
+          Le premier tirage n'est pas placé dans la frise : son moment n'est donné qu'en image ; ayez La Balance et Roi des couronnes en main.
         source: game.jobs.astromancien.rotation
         nature: composee
         memo: true
         avant: [Étoile terrestre]
         pas:
           - {gcd: Malfaisance}
-          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière]}
           - {gcd: Malfaisance, entre: [Divination, La Balance]}
           - {gcd: Malfaisance, entre: [Oracle, Roi des couronnes]}
-          - {repete: "Malfaisance en continu"}
+          - {repete: "Malfaisance en chute en continu"}
       - id: rafale
         titre: "Toutes les 2 minutes"
         note: >-
-          Au tirage d'avant, gardez La Balance et Roi des couronnes. Divination à sa recharge,
+          Au tirage de la minute d'avant (Tirage astral), gardez La Balance et Roi des couronnes ; Divination à sa recharge,
           puis les cartes et Oracle pendant son effet.
         source: game.jobs.astromancien.rotation
         nature: composee
@@ -303,8 +311,7 @@ paliers:
       - id: zone
         titre: "Plusieurs ennemis"
         note: >-
-          Dès 2 ou 3 ennemis : Extra Gravité en continu, Étoile terrestre dès que le tank s'arrête,
-          Macrocosme sous Divination, Roi des couronnes en renfort.
+          Dès 2 ou 3 ennemis : Extra Gravité en continu, Étoile terrestre dès que le tank s'arrête, Macrocosme sous Divination, Roi des couronnes en renfort.
         source: game.jobs.astromancien.rotation
         nature: composee
         memo: true
@@ -316,15 +323,14 @@ paliers:
       - id: boucle
         titre: "Boucle"
         note: >-
-          Le reste du combat : Malfaisance en chute, Conjonction supérieure III renouvelée quand il
-          reste moins de 3 s, tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+          Le reste du combat : Malfaisance en chute en continu, Conjonction supérieure III renouvelée quand il reste moins de 3 s.
+          À leur propre rythme, pas à chaque boucle : tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
         source: game.jobs.astromancien.rotation
         nature: composee
         memo: false
         pas:
-          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
-          - {gcd: Malfaisance, entre: [Étoile terrestre]}
-          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {gcd: Conjonction supérieure}
+          - {gcd: Malfaisance}
           - {repete: "Malfaisance en chute jusqu'au prochain renouvellement"}
 
   # Paliers 90 à 50 : dérivés du niveau 100 en retirant les actions pas encore apprises
@@ -335,22 +341,23 @@ paliers:
       - id: ouverture
         titre: "Ouverture"
         note: >-
-          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle. Étoile terrestre posée
-          avant le combat, premier sort d'attaque lancé environ 2 s avant, Divination après le
-          troisième sort.
+          Dérivée de l'ordre composé du niveau 100, sans Oracle. Étoile terrestre posée avant le combat, premier Malfaisance en chute lancé environ 2 s avant, Divination après le troisième sort.
+          Le premier tirage n'est pas placé dans la frise : son moment n'est donné qu'en image ; ayez La Balance et Roi des couronnes en main.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
         avant: [Étoile terrestre]
         pas:
           - {gcd: Malfaisance}
-          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière]}
           - {gcd: Malfaisance, entre: [Divination, La Balance]}
           - {gcd: Malfaisance, entre: [Roi des couronnes]}
-          - {repete: "Malfaisance en continu"}
+          - {repete: "Malfaisance en chute en continu"}
       - id: rafale
         titre: "Toutes les 2 minutes"
-        note: "Au tirage d'avant, gardez La Balance et Roi des couronnes pour Divination."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Au tirage de la minute d'avant (Tirage astral), gardez La Balance et Roi des couronnes ; Divination à sa recharge,
+          puis les cartes pendant son effet.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -361,8 +368,7 @@ paliers:
       - id: zone
         titre: "Plusieurs ennemis"
         note: >-
-          Dès 2 ou 3 ennemis : Extra Gravité en continu, Étoile terrestre dès que le tank s'arrête,
-          Macrocosme sous Divination, Roi des couronnes en renfort.
+          Dérivée de l'ordre composé du niveau 100. Dès 2 ou 3 ennemis : Extra Gravité en continu, Étoile terrestre dès que le tank s'arrête, Macrocosme sous Divination, Roi des couronnes en renfort.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -374,15 +380,14 @@ paliers:
       - id: boucle
         titre: "Boucle"
         note: >-
-          Malfaisance en chute, Conjonction supérieure III renouvelée quand il reste moins de 3 s,
-          tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+          Dérivée de l'ordre composé du niveau 100. Le reste du combat : Malfaisance en chute en continu, Conjonction supérieure III renouvelée quand il reste moins de 3 s.
+          À leur propre rythme, pas à chaque boucle : tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: false
         pas:
-          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
-          - {gcd: Malfaisance, entre: [Étoile terrestre]}
-          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {gcd: Conjonction supérieure}
+          - {gcd: Malfaisance}
           - {repete: "Malfaisance en chute jusqu'au prochain renouvellement"}
 
   80:
@@ -390,22 +395,23 @@ paliers:
       - id: ouverture
         titre: "Ouverture"
         note: >-
-          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle. Étoile terrestre posée
-          avant le combat, premier sort d'attaque lancé environ 2 s avant, Divination après le
-          troisième sort.
+          Dérivée de l'ordre composé du niveau 100, sans Oracle. Étoile terrestre posée avant le combat, premier Malfaisance IV lancé environ 2 s avant, Divination après le troisième sort.
+          Le premier tirage n'est pas placé dans la frise : son moment n'est donné qu'en image ; ayez La Balance et Roi des couronnes en main.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
         avant: [Étoile terrestre]
         pas:
           - {gcd: Malfaisance}
-          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière]}
           - {gcd: Malfaisance, entre: [Divination, La Balance]}
           - {gcd: Malfaisance, entre: [Roi des couronnes]}
           - {repete: "Malfaisance IV en continu"}
       - id: rafale
         titre: "Toutes les 2 minutes"
-        note: "Au tirage d'avant, gardez La Balance et Roi des couronnes pour Divination."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Au tirage de la minute d'avant (Tirage astral), gardez La Balance et Roi des couronnes ; Divination à sa recharge,
+          puis les cartes pendant son effet.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -416,8 +422,7 @@ paliers:
       - id: zone
         titre: "Plusieurs ennemis"
         note: >-
-          Dès 2 ou 3 ennemis : Gravité en continu, Étoile terrestre dès que le tank s'arrête,
-          Roi des couronnes en renfort.
+          Dérivée de l'ordre composé du niveau 100. Dès 2 ou 3 ennemis : Gravité en continu, Étoile terrestre dès que le tank s'arrête, Divination à sa recharge, Roi des couronnes en renfort.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -428,15 +433,14 @@ paliers:
       - id: boucle
         titre: "Boucle"
         note: >-
-          Malfaisance IV, Conjonction supérieure III renouvelée quand il reste moins de 3 s,
-          tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+          Dérivée de l'ordre composé du niveau 100. Le reste du combat : Malfaisance IV en continu, Conjonction supérieure III renouvelée quand il reste moins de 3 s.
+          À leur propre rythme, pas à chaque boucle : tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: false
         pas:
-          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
-          - {gcd: Malfaisance, entre: [Étoile terrestre]}
-          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {gcd: Conjonction supérieure}
+          - {gcd: Malfaisance}
           - {repete: "Malfaisance IV jusqu'au prochain renouvellement"}
 
   70:
@@ -444,22 +448,23 @@ paliers:
       - id: ouverture
         titre: "Ouverture"
         note: >-
-          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle. Étoile terrestre posée
-          avant le combat, premier sort d'attaque lancé environ 2 s avant, Divination après le
-          troisième sort.
+          Dérivée de l'ordre composé du niveau 100, sans Oracle. Étoile terrestre posée avant le combat, premier Malfaisance III lancé environ 2 s avant, Divination après le troisième sort.
+          Le premier tirage n'est pas placé dans la frise : son moment n'est donné qu'en image ; ayez La Balance et Roi des couronnes en main.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
         avant: [Étoile terrestre]
         pas:
           - {gcd: Malfaisance}
-          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière]}
           - {gcd: Malfaisance, entre: [Divination, La Balance]}
           - {gcd: Malfaisance, entre: [Roi des couronnes]}
           - {repete: "Malfaisance III en continu"}
       - id: rafale
         titre: "Toutes les 2 minutes"
-        note: "Au tirage d'avant, gardez La Balance et Roi des couronnes pour Divination."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Au tirage de la minute d'avant (Tirage astral), gardez La Balance et Roi des couronnes ; Divination à sa recharge,
+          puis les cartes pendant son effet.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -470,8 +475,7 @@ paliers:
       - id: zone
         titre: "Plusieurs ennemis"
         note: >-
-          Dès 2 ou 3 ennemis : Gravité en continu, Étoile terrestre dès que le tank s'arrête,
-          Roi des couronnes en renfort.
+          Dérivée de l'ordre composé du niveau 100. Dès 2 ou 3 ennemis : Gravité en continu, Étoile terrestre dès que le tank s'arrête, Divination à sa recharge, Roi des couronnes en renfort.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -482,15 +486,14 @@ paliers:
       - id: boucle
         titre: "Boucle"
         note: >-
-          Malfaisance III, Conjonction supérieure II renouvelée quand il reste moins de 3 s,
-          tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
+          Dérivée de l'ordre composé du niveau 100. Le reste du combat : Malfaisance III en continu, Conjonction supérieure II renouvelée quand il reste moins de 3 s.
+          À leur propre rythme, pas à chaque boucle : tirage et Étoile terrestre à chaque recharge, Rêve lucide vers 7 000 PM.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: false
         pas:
-          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
-          - {gcd: Malfaisance, entre: [Étoile terrestre]}
-          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {gcd: Conjonction supérieure}
+          - {gcd: Malfaisance}
           - {repete: "Malfaisance III jusqu'au prochain renouvellement"}
 
   60:
@@ -498,21 +501,22 @@ paliers:
       - id: ouverture
         titre: "Ouverture"
         note: >-
-          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle, Roi des couronnes ni
-          Étoile terrestre. Premier sort d'attaque lancé environ 2 s avant le combat, Divination
-          après le troisième sort.
+          Dérivée de l'ordre composé du niveau 100, sans Oracle, Roi des couronnes ni Étoile terrestre. Premier Malfaisance II lancé environ 2 s avant le combat, Divination après le troisième sort.
+          Le premier tirage n'est pas placé dans la frise : son moment n'est donné qu'en image ; ayez La Balance en main.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
         pas:
           - {gcd: Malfaisance}
-          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière]}
           - {gcd: Malfaisance, entre: [Divination, La Balance]}
           - {gcd: Malfaisance}
           - {repete: "Malfaisance II en continu"}
       - id: rafale
         titre: "Toutes les 2 minutes"
-        note: "Au tirage d'avant, gardez La Balance pour Divination."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Au tirage de la minute d'avant (Tirage astral), gardez La Balance ; Divination à sa recharge,
+          puis les cartes pendant son effet.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -521,7 +525,8 @@ paliers:
           - {gcd: Malfaisance}
       - id: zone
         titre: "Plusieurs ennemis"
-        note: "Dès 2 ou 3 ennemis : Gravité en continu, Divination à sa recharge."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Dès 2 ou 3 ennemis : Gravité en continu, Divination à sa recharge.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -532,14 +537,14 @@ paliers:
       - id: boucle
         titre: "Boucle"
         note: >-
-          Malfaisance II, Conjonction supérieure II renouvelée quand il reste moins de 3 s,
-          tirage à chaque recharge, Rêve lucide vers 7 000 PM.
+          Dérivée de l'ordre composé du niveau 100. Le reste du combat : Malfaisance II en continu, Conjonction supérieure II renouvelée quand il reste moins de 3 s.
+          À leur propre rythme, pas à chaque boucle : tirage à chaque recharge, Rêve lucide vers 7 000 PM.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: false
         pas:
-          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
-          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {gcd: Conjonction supérieure}
+          - {gcd: Malfaisance}
           - {repete: "Malfaisance II jusqu'au prochain renouvellement"}
 
   50:
@@ -547,21 +552,22 @@ paliers:
       - id: ouverture
         titre: "Ouverture"
         note: >-
-          Dérivée de l'ouverture conseillée du niveau 100, sans Oracle, Roi des couronnes ni
-          Étoile terrestre. Premier sort d'attaque lancé environ 2 s avant le combat, Divination
-          après le troisième sort.
+          Dérivée de l'ordre composé du niveau 100, sans Oracle, Roi des couronnes ni Étoile terrestre. Premier Malfaisance lancé environ 2 s avant le combat, Divination après le troisième sort.
+          Le premier tirage n'est pas placé dans la frise : son moment n'est donné qu'en image ; ayez La Balance en main.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
         pas:
           - {gcd: Malfaisance}
-          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière, Tirage astral / ombral]}
+          - {gcd: Conjonction supérieure, entre: [Vitesse de la lumière]}
           - {gcd: Malfaisance, entre: [Divination, La Balance]}
           - {gcd: Malfaisance}
           - {repete: "Malfaisance en continu"}
       - id: rafale
         titre: "Toutes les 2 minutes"
-        note: "Au tirage d'avant, gardez La Balance pour Divination."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Au tirage de la minute d'avant (Tirage astral), gardez La Balance ; Divination à sa recharge,
+          puis les cartes pendant son effet.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -570,7 +576,8 @@ paliers:
           - {gcd: Malfaisance}
       - id: zone
         titre: "Plusieurs ennemis"
-        note: "Dès 2 ou 3 ennemis : Gravité en continu, Divination à sa recharge."
+        note: >-
+          Dérivée de l'ordre composé du niveau 100. Dès 2 ou 3 ennemis : Gravité en continu, Divination à sa recharge.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: true
@@ -581,12 +588,12 @@ paliers:
       - id: boucle
         titre: "Boucle"
         note: >-
-          Malfaisance, Conjonction supérieure II renouvelée quand il reste moins de 3 s,
-          tirage à chaque recharge, Rêve lucide vers 7 000 PM.
+          Dérivée de l'ordre composé du niveau 100. Le reste du combat : Malfaisance en continu, Conjonction supérieure II renouvelée quand il reste moins de 3 s.
+          À leur propre rythme, pas à chaque boucle : tirage à chaque recharge, Rêve lucide vers 7 000 PM.
         source: game.jobs.astromancien.rotation
         nature: derivee
         memo: false
         pas:
-          - {gcd: Conjonction supérieure, entre: [Tirage astral / ombral]}
-          - {gcd: Malfaisance, entre: [Rêve lucide]}
+          - {gcd: Conjonction supérieure}
+          - {gcd: Malfaisance}
           - {repete: "Malfaisance jusqu'au prochain renouvellement"}

@@ -19,7 +19,7 @@ sources:
 liens: [game.jobs.astromancien.a-garder, game.jobs.astromancien.a-lancer-des-que-possible, game.roles.notions-de-combat.carrefour]
 ---
 
-Contexte : rotation de l'Astromancien au niveau 100 puis par palier. Guides : The Balance (Basic 7.3 ; Leveling 7.3) `[R]`. Patch du guide : 7.3, état 7.58.
+Contexte : rotation de l'Astromancien au niveau 100 puis par palier. Guides : The Balance (Basic 7.3 ; Leveling 7.3 ; Openers, lue le 2026-12-28, ouverture en image seulement) `[R]`. Patch du guide : 7.3, état 7.58.
 
 ## Priorité de soins `[R]`
 1. **Hors GCD** : Dignité essentielle (tank bas), Rencontre céleste, Exaltation, Inconscient collectif, Opposition céleste, Horoscope, Étoile terrestre (poser 10 s avant), Synastrie.
