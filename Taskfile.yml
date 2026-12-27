@@ -34,7 +34,7 @@ tasks:
 
   dev:
     desc: 'Lance le site en développement (PORT=4321 ; arguments après -- transmis à Astro)'
-    deps: [install, cartes]
+    deps: [install, cartes, 'icones:dev']
     dir: '{{.SITE}}'
     interactive: true
     cmds:
@@ -42,7 +42,7 @@ tasks:
 
   build:
     desc: 'Construit le site dans site/dist (BASE_PATH=/sous-dossier/ et SITE_URL facultatifs)'
-    deps: [install, 'cartes:strict']
+    deps: [install, 'cartes:strict', 'icones:strict']
     dir: '{{.SITE}}'
     cmds:
       - npm run build
@@ -116,6 +116,27 @@ tasks:
     deps: [data]
     cmds:
       - uv run tools/cartes.py --strict
+
+  icones:
+    desc: Copie dans le site les icônes des actions (téléchargées une fois, gardées dans data/cache/icones)
+    deps: [data]
+    cmds:
+      - uv run tools/icones.py
+
+  'icones:strict':
+    desc: Comme icones, mais échoue s'il manque une icône
+    deps: [data]
+    cmds:
+      - uv run tools/icones.py --strict
+
+  # Un env: posé sur dev n'atteint pas ses deps : la variable est donc posée ici, sur la tâche qui lance l'outil.
+  'icones:dev':
+    desc: Comme icones, y compris pour les jobs en brouillon (utilisé par dev)
+    deps: [data]
+    env:
+      JOBS_BROUILLONS: '1'
+    cmds:
+      - uv run tools/icones.py
 
   # --- Base de connaissances ------------------------------------------------
 
