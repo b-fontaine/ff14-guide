@@ -1,9 +1,10 @@
 """Fiche de job + actions du jeu -> guide du job, palier par palier.
 
-Module pur : aucune lecture de fichier, aucun appel réseau. Le format des
+Aucun appel réseau ; seule `charger_fiches` lit des fichiers. Le format des
 fiches est décrit dans tools/jobs/README.md.
 """
 import difflib
+from pathlib import Path
 
 PALIERS = [50, 60, 70, 80, 90, 100]
 PRIORITES = ["toujours", "pret", "moment", "urgence"]
@@ -14,6 +15,17 @@ SEUIL_GCD = 2.5
 
 class ErreurFiche(Exception):
     """Fiche incohérente ; le message nomme le job, l'endroit et la cause."""
+
+
+def charger_fiches(dossier: Path) -> dict:
+    """Une entrée par fiche `*.yaml` du dossier (sauf familles.yaml) ; clé = nom sans extension."""
+    import yaml
+
+    return {
+        chemin.stem: yaml.safe_load(chemin.read_text(encoding="utf-8")) or {}
+        for chemin in sorted(dossier.glob("*.yaml"))
+        if chemin.name != "familles.yaml"
+    }
 
 
 def actions_du_job(actions, sigle):

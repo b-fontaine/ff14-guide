@@ -8,6 +8,7 @@ from maitrise import (
     PRIORITES,
     ErreurFiche,
     actions_du_job,
+    charger_fiches,
     construire,
     index_des_actions,
     trouver,
@@ -357,3 +358,12 @@ def test_deux_homonymes_joueur_ne_doublent_pas_dans_autres():
     guide = _guide(fiche, actions)
     assert _sort(guide, 50, "Jumeau")["icone"] == 30
     assert guide["paliers"]["50"]["autres"] == []
+
+
+def test_charger_fiches(tmp_path):
+    (tmp_path / "a.yaml").write_text("sources: [x]\n", encoding="utf-8")
+    (tmp_path / "familles.yaml").write_text("soigneur: []\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("pas une fiche\n", encoding="utf-8")
+    fiches = charger_fiches(tmp_path)
+    assert list(fiches) == ["a"]
+    assert fiches["a"] == {"sources": ["x"]}
