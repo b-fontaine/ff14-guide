@@ -1,6 +1,6 @@
-// Compte facultatif : tout ce qui parle à Firebase Authentication.
-// Ce module n'est chargé que par import dynamique, depuis la page /compte/ et les pages de coches : un visiteur non connecté
-// ne contacte jamais Google, et l'en-tête ne lit que le marqueur local.
+// Compte facultatif : connexion, déconnexion et suppression du compte (Firebase Authentication).
+// Ce module n'est chargé que par import dynamique, depuis la page /compte/. Les pages de coches ne chargent que
+// app.ts et coches-distant.ts ; l'en-tête ne lit que le marqueur local.
 
 import {
   browserPopupRedirectResolver,

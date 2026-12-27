@@ -5,8 +5,8 @@ export const CLE_FAIT = 'ff14g:fait';
 export const CLE_FAIT_COMPTE = 'ff14g:fait-compte';
 export const CLE_MARQUEUR = 'ff14g:compte';
 
-export const MSG_LECTURE = "Vos coches n'ont pas pu être mises à jour. Vérifiez votre connexion.";
-export const MSG_ECRITURE = "La coche n'a pas pu être enregistrée. Vérifiez votre connexion.";
+export const MSG_LECTURE = "Vos coches n'ont pas pu être mises à jour. Vérifiez votre connexion, ou rechargez la page.";
+export const MSG_ECRITURE = "La coche n'a pas pu être enregistrée. Vérifiez votre connexion, ou rechargez la page.";
 
 export type Stockage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 /** Accès à la base. `lire` rend null s'il n'y a plus de session. */

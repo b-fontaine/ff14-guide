@@ -1,4 +1,5 @@
-// Profil du joueur et cases cochées, gardés dans le navigateur (localStorage). Aucun envoi réseau.
+// Profil du joueur et cases cochées, gardés dans le navigateur (localStorage). Pour un joueur connecté, les coches
+// sont aussi lues et écrites dans la base du compte (Cloud Firestore), par import dynamique de @compte/coches.
 
 import chapitres from '../data/chapitres.json';
 import meta from '../data/meta.json';
