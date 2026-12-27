@@ -1,0 +1,256 @@
+---
+import Base from '../../layouts/Base.astro';
+import Frise from '../../components/Frise.astro';
+import Sort from '../../components/Sort.astro';
+import Paliers from '../../components/Paliers.astro';
+import Icone from '../../components/Icone.astro';
+import { jobs, meta, u, ROLES } from '../../lib/site';
+import { guidesJobs, libelleSource, PALIERS, PRIORITES, type Phase } from '../../lib/maitrise';
+
+export function getStaticPaths() {
+  return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
+}
+
+const { job: id } = Astro.params as { job: string };
+const guide = guidesJobs[id];
+const fiche = jobs.find((j) => j.id === id);
+if (!fiche) throw new Error(`Fiche de job sans job du site : ${id}`);
+const role = fiche.role ? ROLES[fiche.role]?.titre : null;
+
+const sources = guide.sources.map(libelleSource);
+const mention = (p: Phase) => {
+  const s = libelleSource(p.source);
+  return { debut: p.nature === 'publiee' ? "D'après" : 'Ordre conseillé, d\'après', ...s };
+};
+const parFamille = (palier: string) =>
+  guide.familles
+    .map((f) => ({
+      ...f,
+      priorites: Object.entries(PRIORITES)
+        .map(([pid, libelle]) => ({ id: pid, libelle, sorts: guide.paliers[palier].sorts.filter((s) => s.famille === f.id && s.priorite === pid) }))
+        .filter((g) => g.sorts.length > 0),
+    }))
+    .filter((f) => f.priorites.length > 0);
+---
+<Base titre={`Jouer ${fiche.nom}`} page="jobs" description={`Apprendre à jouer ${fiche.nom} : les sorts, la rotation et les conseils, par palier de niveau.`}>
+  <nav class="fil" aria-label="Fil d'Ariane">
+    <ol role="list">
+      <li><a href={u('jobs/')}>Jobs</a></li>
+      <li aria-current="page">{fiche.nom}</li>
+    </ol>
+  </nav>
+
+  <div data-page-job data-job={id} data-palier-actif="100">
+    <header class="tete-page">
+      <p class="surtitre">Apprendre à jouer</p>
+      <h1>{fiche.nom}</h1>
+      {role && <p class="chapeau">{role}</p>}
+      {guide.brouillon && <p class="bandeau-brouillon" role="note"><strong>Brouillon, non relu.</strong> Les textes et les rotations de cette page n'ont pas encore été relus.</p>}
+      <p>
+        <a class="bouton bouton-plein" href={u(`jobs/${id}/aide-memoire/`)} target="_blank" rel="noopener">Aide-mémoire plein écran<span class="visuellement-cache"> (s'ouvre dans un nouvel onglet)</span></a>
+      </p>
+    </header>
+
+    <section class="job-section" aria-labelledby="mode-emploi">
+      <h2 id="mode-emploi">Mode d'emploi</h2>
+      <div class="mode-emploi">
+        {guide.mode_d_emploi.map((m) => (
+          <div class="mode-bloc">
+            <h3>{m.titre}</h3>
+            <p>{m.texte}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div class="job-paliers">
+      <Paliers />
+      <p class="job-paliers-aide">Les sorts et la rotation changent avec votre niveau (ou celui d'un donjon synchronisé).</p>
+    </div>
+
+    {PALIERS.map((p) => {
+      const palier = guide.paliers[String(p)];
+      if (!palier) return null;
+      const famille = parFamille(String(p));
+      return (
+        <section class="job-palier" data-palier={p} hidden={p !== 100} aria-label={`Niveau ${p}`}>
+          {palier.phases.length > 0 && (
+            <div class="job-section">
+              <h2>Rotation</h2>
+              {palier.phases.map((ph) => {
+                const m = mention(ph);
+                return (
+                  <article class="phase">
+                    <h3>{ph.titre}</h3>
+                    {ph.note && <p class="phase-note">{ph.note}</p>}
+                    <Frise phase={ph} sorts={palier.sorts} taille="3em" />
+                    <p class="phase-source">
+                      {m.debut} {m.href ? <a href={m.href}>{m.texte}</a> : m.texte}
+                    </p>
+                  </article>
+                );
+              })}
+              <p class="legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
+            </div>
+          )}
+
+          <div class="job-section">
+            <h2>Les sorts</h2>
+            {famille.map((f) => (
+              <section class="sorts-famille" aria-labelledby={`f-${p}-${f.id}`}>
+                <h3 id={`f-${p}-${f.id}`}>{f.titre}</h3>
+                {f.priorites.map((g) => (
+                  <div class="sorts-priorite">
+                    <h4>{g.libelle}</h4>
+                    <ul class="sorts-liste" role="list">
+                      {g.sorts.map((s) => <li><Sort sort={s} officiel={p === 100} /></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </section>
+            ))}
+            {palier.autres.length > 0 && (
+              <section class="sorts-famille" aria-labelledby={`f-${p}-autres`}>
+                <h3 id={`f-${p}-autres`}>Autres actions</h3>
+                <ul class="autres-liste" role="list">
+                  {palier.autres.map((a) => (
+                    <li class="autre">
+                      <Icone nom={a.nom} icone={a.icone} taille="1.8em" />
+                      <span>{a.nom}</span>
+                      <span class:list={['pastille', { 'pastille--gcd': a.tempo === 'gcd' }]}>{a.pastille}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+        </section>
+      );
+    })}
+
+    <footer class="job-pied">
+      <p>
+        Patch {meta.patch} · sources :
+        {sources.map((s, i) => <>{i > 0 ? ', ' : ' '}{s.href ? <a href={s.href}>{s.texte}</a> : s.texte}</>)}.
+      </p>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  .fil ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+  .fil li + li::before {
+    content: '';
+    display: inline-block;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-right: 0.5rem;
+    transform: rotate(45deg) translateY(-2px);
+    background: var(--or);
+  }
+  .bandeau-brouillon {
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--alerte);
+    background: var(--alerte-fond);
+    color: var(--alerte);
+  }
+  .job-section {
+    margin-bottom: 2.5rem;
+  }
+  .mode-emploi {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+  .mode-bloc {
+    padding: 1rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--ligne-douce);
+    background: var(--surface);
+  }
+  .mode-bloc h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .mode-bloc p {
+    margin: 0;
+    color: var(--texte-2);
+  }
+  .job-paliers {
+    margin-bottom: 1.5rem;
+  }
+  .job-paliers-aide {
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+  .phase {
+    margin-bottom: 1.5rem;
+  }
+  .phase h3 {
+    margin: 0 0 0.2rem;
+  }
+  .phase-note {
+    margin: 0 0 0.4rem;
+    color: var(--texte-2);
+  }
+  .phase-source {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: var(--discret);
+  }
+  .sorts-famille {
+    margin-bottom: 1.5rem;
+  }
+  .sorts-famille > h3 {
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--ligne-douce);
+  }
+  .sorts-priorite h4 {
+    margin: 0.9rem 0 0.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cristal);
+  }
+  .sorts-liste,
+  .autres-liste {
+    display: grid;
+    gap: 0.2rem 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .autres-liste {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .autre {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.2em 0;
+  }
+  .job-pied {
+    padding-top: 1rem;
+    border-top: 1px solid var(--ligne-douce);
+    font-size: 0.88rem;
+    color: var(--discret);
+  }
+</style>
+
+<script>
+  import { brancherPaliers } from '../../lib/palier';
+  const racine = document.querySelector<HTMLElement>('[data-page-job]');
+  if (racine) brancherPaliers(racine, racine.dataset.job!);
+</script>
