@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { supprimerCompteEtCoches, type Etapes } from '../src/lib/suppression.ts';
+import { estConnexionRecente, supprimerCompteEtCoches, type Etapes } from '../src/lib/suppression.ts';
 
 function montage(opts: { recente?: boolean; lire?: Awaited<ReturnType<Etapes['distant']['lire']>>; echecCompte?: unknown; echecRemise?: boolean; echecDoc?: boolean } = {}) {
   const journal: string[] = [];
@@ -63,4 +63,23 @@ test('plus de session : erreur ff14g/non-connecte, rien n\'est supprimé', async
   const { journal, etapes } = montage({ lire: null });
   await assert.rejects(supprimerCompteEtCoches(etapes), { code: 'ff14g/non-connecte' });
   assert.deepEqual(journal, ['lire']);
+});
+
+const SEUIL = 4 * 60 * 1000;
+const auth = 'Sat, 28 Dec 2026 10:00:00 GMT';
+
+test('estConnexionRecente : écart de 1 minute entre les deux dates du serveur, récente', () => {
+  assert.equal(estConnexionRecente(auth, 'Sat, 28 Dec 2026 10:01:00 GMT', SEUIL), true);
+});
+
+test('estConnexionRecente : écart de 10 minutes, ancienne', () => {
+  assert.equal(estConnexionRecente(auth, 'Sat, 28 Dec 2026 10:10:00 GMT', SEUIL), false);
+});
+
+test('estConnexionRecente : authTime illisible, on laisse Firebase trancher', () => {
+  assert.equal(estConnexionRecente('pas une date', 'Sat, 28 Dec 2026 10:10:00 GMT', SEUIL), true);
+});
+
+test('estConnexionRecente : issuedAtTime absent, on laisse Firebase trancher', () => {
+  assert.equal(estConnexionRecente(auth, undefined, SEUIL), true);
 });

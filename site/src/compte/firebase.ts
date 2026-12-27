@@ -18,7 +18,7 @@ import {
 import { CLE_EMAIL_LIEN, CLE_SUITE_LIEN } from '../lib/compte';
 import { app, auth, EMULATEUR, marquer } from './app';
 import { distant } from './coches-distant';
-import { supprimerCompteEtCoches } from '../lib/suppression';
+import { estConnexionRecente, supprimerCompteEtCoches } from '../lib/suppression';
 
 export { EMULATEUR };
 
@@ -130,7 +130,11 @@ export async function supprimer(): Promise<void> {
   if (!u) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
   await supprimerCompteEtCoches({
     distant,
-    connexionRecente: async () => Date.now() - Date.parse((await u.getIdTokenResult()).authTime) < CONNEXION_RECENTE_MS,
+    // Jeton rafraîchi : issuedAtTime est l'heure du serveur au moment présent.
+    connexionRecente: async () => {
+      const r = await u.getIdTokenResult(true);
+      return estConnexionRecente(r.authTime, r.issuedAtTime, CONNEXION_RECENTE_MS);
+    },
     supprimerCompte: () => deleteUser(u),
   });
   oublierMemo();

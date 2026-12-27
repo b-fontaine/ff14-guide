@@ -11,6 +11,18 @@ export type Etapes = {
   supprimerCompte: () => Promise<void>;
 };
 
+/**
+ * Vrai si la connexion (`authTime`) date de moins de `seuilMs` au moment où le jeton a été émis (`issuedAtTime`).
+ * Les deux dates viennent du serveur : l'horloge de l'appareil n'entre pas en compte. Une date absente ou illisible
+ * rend vrai : `deleteUser` tranche alors, et les coches sont remises s'il refuse.
+ */
+export function estConnexionRecente(authTime: string | undefined, issuedAtTime: string | undefined, seuilMs: number): boolean {
+  const connexion = Date.parse(authTime ?? '');
+  const emission = Date.parse(issuedAtTime ?? '');
+  if (Number.isNaN(connexion) || Number.isNaN(emission)) return true;
+  return emission - connexion < seuilMs;
+}
+
 /** Erreur de code `auth/requires-recent-login`, levée avant de toucher aux coches. */
 export function erreurReconnexion(): Error & { code: string } {
   return Object.assign(new Error('connexion trop ancienne'), { code: 'auth/requires-recent-login' });
