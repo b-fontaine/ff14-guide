@@ -224,10 +224,16 @@ tasks:
     cmds:
       - uv run --no-project --with pytest --with pillow --with pyyaml --with markdown pytest tools/tests -q
 
+  test:site:
+    desc: Lance les tests JavaScript du site
+    cmds:
+      - 'node --test "site/tests/*.test.ts"'
+
   verify:
     desc: 'Contrôle complet : tests des outils, index et validation de la base, données, construction du site'
     cmds:
       - task: test
+      - task: test:site
       - task: kb:index
       - task: kb:check
       - task: data:force
