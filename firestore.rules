@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Un seul document par joueur : coches/{uid}, lisible et modifiable par lui seul.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /coches/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ids', 'maj'])
+        && request.resource.data.ids is list
+        && request.resource.data.ids.size() <= 5000
+        && request.resource.data.maj == request.time;
+    }
+  }
+}

@@ -165,7 +165,7 @@ tasks:
   # (ces constructions restent locales : task build et task deploy reconstruisent avec site/.env).
 
   compte:emulateurs:
-    desc: "Construit le site branché sur l'émulateur, puis lance les émulateurs (authentification et hébergement)"
+    desc: "Construit le site branché sur l'émulateur, puis lance les émulateurs (authentification, base et hébergement)"
     deps: [install, data]
     interactive: true
     dotenv: ['{{.SITE}}/.env']
@@ -180,16 +180,16 @@ tasks:
     cmds:
       - npm --prefix {{.SITE}} run build
       - echo "Site http://127.0.0.1:5000/ · émulateurs http://127.0.0.1:4000/ · Ctrl+C pour arrêter"
-      - '{{.FIREBASE}} emulators:start --only auth,hosting --project {{.PROJET_DEMO}}'
+      - '{{.FIREBASE}} emulators:start --only auth,firestore,hosting --project {{.PROJET_DEMO}}'
 
   compte:auth:
-    desc: "Lance seulement l'émulateur d'authentification (à garder ouvert pendant task compte:dev)"
+    desc: "Lance seulement les émulateurs d'authentification et de base (à garder ouverts pendant task compte:dev)"
     interactive: true
     cmds:
-      - '{{.FIREBASE}} emulators:start --only auth --project {{.PROJET_DEMO}}'
+      - '{{.FIREBASE}} emulators:start --only auth,firestore --project {{.PROJET_DEMO}}'
 
   compte:dev:
-    desc: "Site en développement branché sur l'émulateur d'authentification (task compte:auth à côté)"
+    desc: "Site en développement branché sur les émulateurs d'authentification et de base (task compte:auth à côté)"
     deps: [install, data]
     dir: '{{.SITE}}'
     interactive: true
@@ -216,6 +216,21 @@ tasks:
     cmds:
       - task: verify
       - '{{.FIREBASE}} deploy --only hosting'
+
+  regles:test:
+    desc: "Teste les règles Firestore contre l'émulateur (demande Java 11 ou plus)"
+    deps: [install]
+    cmds:
+      - '{{.FIREBASE}} emulators:exec --only firestore --project {{.PROJET_DEMO}} ''node --test "site/tests-regles/*.test.ts"'''
+
+  regles:deploy:
+    desc: Publie les règles Firestore du projet
+    prompt: Publier les règles de sécurité Firestore ?
+    preconditions:
+      - sh: test -f .firebaserc
+        msg: "Aucun projet Firebase choisi : task firebase:project -- identifiant-du-projet"
+    cmds:
+      - '{{.FIREBASE}} deploy --only firestore:rules'
 
   # --- Enchaînements ----------------------------------------------------------
 
