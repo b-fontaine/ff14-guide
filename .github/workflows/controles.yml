@@ -31,6 +31,15 @@ jobs:
       - name: Contrôle complet
         run: task verify
 
+      # Les émulateurs de firebase-tools 16 demandent Java 25 ou plus.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Règles Firestore
+        run: task regles:test
+
       - name: Les index de la base sont à jour
         run: |
           if ! git diff --quiet -- .kb; then

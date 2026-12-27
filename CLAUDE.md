@@ -57,17 +57,19 @@ task build          # construction dans site/dist
 task verify         # index et validation de la base, données, construction
 task cartes         # copie les cartes des zones dans site/public/cartes/ (ignoré par git)
 task test           # tests des outils
+task test:site      # tests JavaScript du site
+task regles:test    # règles Firestore, contre l'émulateur (demande Java)
 task patch          # après un patch du jeu : tables retéléchargées, données et site refaits
 task deploy:preview # publication sur une adresse provisoire Firebase
 task deploy         # contrôle complet puis publication en ligne (demande confirmation)
 ```
 
-L'hébergement est décrit dans `firebase.json` ; la mise en place est dans `site/README.md`. Ne jamais lancer `task deploy` sans demande explicite : c'est une publication.
+L'hébergement est décrit dans `firebase.json` ; la mise en place est dans `site/README.md`. Ne jamais lancer `task deploy` ni `task regles:deploy` sans demande explicite : c'est une publication.
 
 L'intégration continue est dans `.github/workflows/` (contrôles, aperçu par pull request, publication) et décrite dans `site/README.md`. La publication automatique à chaque mise à jour de `main` ne s'active que par la variable de dépôt `PUBLICATION_AUTO` : ne jamais la créer ni la modifier sans demande explicite.
 
 Les commandes sous-jacentes restent utilisables : `python3 tools/cache_jeu.py [--force]`, `uv run tools/site_data.py` (signale les quêtes du catalogue que le jeu ne connaît pas), `npm --prefix site run build`.
 
 - Les noms, niveaux, PNJ, lieux et coordonnées viennent des données du jeu. Les phrases de conseil du catalogue sont éditoriales : n'y écrire que ce que la base confirme, et faire relire tout ajout.
-- Le site est public : aucune donnée personnelle, aucun logo, icône, capture ou police de Square Enix. Seule exception : les cartes de zone, copiées par `tools/cartes.py` dans `site/public/cartes/` (ignoré par git), le site restant non commercial, sans publicité ni dons. Aucun appel réseau à l'exécution, sauf le compte facultatif (Firebase Authentication, `site/src/compte/`) et seulement sur la page `/compte/` ouverte par le joueur (l'en-tête ne lit que le marqueur local, sans charger Firebase). Sans configuration Firebase, le site n'a ni compte ni code Firebase (voir `site/README.md`, « Compte facultatif »).
+- Le site est public : aucune donnée personnelle, aucun logo, icône, capture ou police de Square Enix. Seule exception : les cartes de zone, copiées par `tools/cartes.py` dans `site/public/cartes/` (ignoré par git), le site restant non commercial, sans publicité ni dons. Aucun appel réseau à l'exécution, sauf le compte facultatif (Firebase, `site/src/compte/`) : un visiteur non connecté ne contacte Firebase que s'il ouvre `/compte/` ; un joueur connecté le contacte (Authentication et Firestore) sur `/compte/` et sur les pages qui se servent des coches (accueil, parcours, vol, jobs). Jamais depuis l'en-tête, qui ne lit que le marqueur local. Sans configuration Firebase, le site n'a ni compte ni code Firebase (voir `site/README.md`, « Compte facultatif »).
 - Seul ce que les données du jeu prouvent porte la priorité `epopee` (calculée, jamais saisie à la main).

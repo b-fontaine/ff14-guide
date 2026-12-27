@@ -78,6 +78,12 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
     </header>
 
     <main id="contenu" tabindex="-1">
+      {COMPTE_ACTIF && (
+        <p class="reprise-coches" data-reprise-coches hidden>
+          <span data-reprise-texte />
+          <a href={u('compte/')}>Les ajouter à votre compte</a>
+        </p>
+      )}
       <slot />
     </main>
 
@@ -144,6 +150,8 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
         resumeProfil,
         EVT_PROFIL,
         EVT_FAIT,
+        EVT_MESSAGE,
+        coches,
       } from '../lib/profil';
 
       // --- Portée : chaque élément [data-portee] reçoit data-etat selon le profil.
@@ -170,7 +178,26 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
         for (const el of document.querySelectorAll<HTMLElement>('[data-fait-cible]')) {
           el.toggleAttribute('data-fait', estFait(el.dataset.faitCible!));
         }
+        majReprise();
         document.dispatchEvent(new CustomEvent('ff14g:maj'));
+      }
+
+      // --- Ligne « compte vide » : des coches locales que le compte n'a pas encore.
+      const reprise = document.querySelector<HTMLElement>('[data-reprise-coches]');
+      function majReprise() {
+        if (!reprise) return;
+        const n = coches.aReprendre().length;
+        const montrer =
+          coches.source() === 'compte' &&
+          coches.synchronise() &&
+          coches.faits().size === 0 &&
+          n > 0 &&
+          document.querySelector('input[data-fait]') !== null;
+        reprise.hidden = !montrer;
+        if (montrer) {
+          reprise.querySelector('[data-reprise-texte]')!.textContent =
+            n === 1 ? 'Ce navigateur contient 1 case cochée sans compte.' : `Ce navigateur contient ${n} cases cochées sans compte.`;
+        }
       }
       document.addEventListener('change', (e) => {
         const c = e.target as HTMLInputElement;
@@ -180,11 +207,11 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
       // --- Copie des coordonnées
       const toast = document.querySelector<HTMLElement>('[data-toast]')!;
       let minuteur: number | undefined;
-      function annoncer(t: string) {
+      function annoncer(t: string, duree = 2200) {
         toast.textContent = t;
         toast.classList.add('visible');
         clearTimeout(minuteur);
-        minuteur = window.setTimeout(() => toast.classList.remove('visible'), 2200);
+        minuteur = window.setTimeout(() => toast.classList.remove('visible'), duree);
       }
       document.addEventListener('click', async (e) => {
         const b = (e.target as HTMLElement).closest<HTMLElement>('[data-copie]');
@@ -282,8 +309,10 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
 
       window.addEventListener(EVT_PROFIL, appliquerPortee);
       window.addEventListener(EVT_FAIT, appliquerFaits);
+      window.addEventListener(EVT_MESSAGE, (e) => annoncer((e as CustomEvent<string>).detail, 6000));
       appliquerPortee();
       appliquerFaits();
+      if (document.querySelector('[data-fait], [data-fait-cible], [data-fait-id]')) void coches.synchroniser();
     </script>
   </body>
 </html>
