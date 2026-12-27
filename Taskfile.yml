@@ -68,6 +68,7 @@ tasks:
     status:
       - test -f data/cache/quetes-jeu.json
       - grep -q '"carte"' data/cache/courants.json
+      - test -f data/cache/actions.json
     cmds:
       - python3 tools/cache_jeu.py --force
 
@@ -89,6 +90,9 @@ tasks:
       - data/cache/jobs.json
       - data/cache/courants.json
       - data/cache/quetes-lieux.json
+      - data/cache/actions.json
+      - tools/maitrise.py
+      - tools/jobs/*.yaml
       - .kb/game/**/*.md
     generates:
       - '{{.SITE}}/src/data/*.json'
