@@ -251,3 +251,58 @@ test('relire : le marqueur change dans un autre onglet', () => {
   assert.deepEqual([...t.coches.faits()], ['l']);
   assert.ok(t.changements() > avant);
 });
+
+test("compte : deux écritures en échec de suite, l'écran revient à l'état de la base", async () => {
+  const t = enCompte([]);
+  const m1 = t.coches.marquer('x', true);
+  const m2 = t.coches.marquer('x', false);
+  await laisser();
+  t.d.attentes[0].rejeter(new Error('refusé'));
+  await m1;
+  await laisser();
+  t.d.attentes[1].rejeter(new Error('refusé'));
+  await m2;
+  assert.equal(t.coches.faits().has('x'), false);
+  assert.equal(t.stockage.m.get(CLE_FAIT_COMPTE), compte([]));
+});
+
+test('reprendre : un identifiant décoché pendant l\'ajout ne revient pas', async () => {
+  const t = enCompte([], ['a']);
+  const fin = t.coches.synchroniser();
+  await laisser();
+  t.d.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await fin;
+  const r = t.coches.reprendre();
+  const m = t.coches.marquer('a', false);
+  await laisser();
+  t.d.attentes[1].resoudre(undefined);
+  await r;
+  await laisser();
+  t.d.attentes[2].resoudre(undefined);
+  await m;
+  assert.deepEqual(t.d.appels.slice(1), [
+    { type: 'ajouter', ids: ['a'] },
+    { type: 'retirer', id: 'a' },
+  ]);
+  assert.equal(t.coches.faits().has('a'), false);
+});
+
+test('compte : deux synchronisations en même temps ne perdent pas une coche faite pendant la lecture', async () => {
+  const t = enCompte([]);
+  const s1 = t.coches.synchroniser();
+  const s2 = t.coches.synchroniser();
+  await laisser();
+  const m = t.coches.marquer('x', true);
+  await laisser();
+  const ecriture = t.d.appels.findIndex((a) => a.type === 'ajouter');
+  t.d.attentes[ecriture].resoudre(undefined);
+  await m;
+  t.d.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await s1;
+  assert.ok(t.coches.faits().has('x'));
+  t.d.appels.forEach((a, i) => {
+    if (a.type === 'lire' && i !== 0) t.d.attentes[i].resoudre({ uid: 'u', ids: [] });
+  });
+  await s2;
+  assert.ok(t.coches.faits().has('x'));
+});

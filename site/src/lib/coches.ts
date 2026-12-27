@@ -88,6 +88,8 @@ export function creerCoches(o: Options): Coches {
   let mode = lireMode();
   let uid = '';
   let liste = new Set<string>();
+  // Ce que la base contient d'après la dernière lecture ou la dernière écriture réussie (copie au départ).
+  let connu = new Set<string>();
   let chargee = false;
   let lu = false;
 
@@ -97,6 +99,7 @@ export function creerCoches(o: Options): Coches {
         const c = lireCopie();
         uid = c.uid;
         liste = new Set(c.ids);
+        connu = new Set(c.ids);
       } else {
         liste = new Set(lireLocale());
       }
@@ -141,6 +144,39 @@ export function creerCoches(o: Options): Coches {
     return lireLocale().filter((id) => !compte.has(id));
   };
 
+  let lectureCourante: Promise<void> | null = null;
+  const lireBase = async (): Promise<void> => {
+    charge();
+    const demandes = new Map<string, boolean>();
+    pendantLecture = demandes;
+    try {
+      const d = await distant();
+      const r = await d.lire();
+      if (!r) {
+        retirerCle(CLE_MARQUEUR);
+        retirerCle(CLE_FAIT_COMPTE);
+        mode = 'local';
+        chargee = false;
+        lu = false;
+        charge();
+      } else {
+        uid = r.uid;
+        liste = new Set(nettoyerIds(r.ids));
+        connu = new Set(liste);
+        for (const [id, fait] of enCours) appliquer(id, fait);
+        for (const [id, fait] of demandes) appliquer(id, fait);
+        enregistrer();
+        lu = true;
+      }
+      o.changement();
+    } catch {
+      o.message(MSG_LECTURE);
+    } finally {
+      pendantLecture = null;
+    }
+  
+  };
+
   return {
     source: () => mode,
     faits: charge,
@@ -162,10 +198,12 @@ export function creerCoches(o: Options): Coches {
           const d = await distant();
           if (fait) await d.ajouter([id]);
           else await d.retirer(id);
+          if (fait) connu.add(id);
+          else connu.delete(id);
         });
       } catch {
         if (derniere.get(id) === mon) {
-          appliquer(id, !fait);
+          appliquer(id, connu.has(id));
           enregistrer();
         }
         o.message(MSG_ECRITURE);
@@ -175,35 +213,10 @@ export function creerCoches(o: Options): Coches {
       }
     },
 
-    async synchroniser() {
-      if (mode !== 'compte') return;
-      charge();
-      const demandes = new Map<string, boolean>();
-      pendantLecture = demandes;
-      try {
-        const d = await distant();
-        const r = await d.lire();
-        if (!r) {
-          retirerCle(CLE_MARQUEUR);
-          retirerCle(CLE_FAIT_COMPTE);
-          mode = 'local';
-          chargee = false;
-          lu = false;
-          charge();
-        } else {
-          uid = r.uid;
-          liste = new Set(nettoyerIds(r.ids));
-          for (const [id, fait] of enCours) appliquer(id, fait);
-          for (const [id, fait] of demandes) appliquer(id, fait);
-          enregistrer();
-          lu = true;
-        }
-        o.changement();
-      } catch {
-        o.message(MSG_LECTURE);
-      } finally {
-        pendantLecture = null;
-      }
+    synchroniser() {
+      if (mode !== 'compte') return Promise.resolve();
+      lectureCourante ??= lireBase().finally(() => (lectureCourante = null));
+      return lectureCourante;
     },
 
     aReprendre,
@@ -211,8 +224,13 @@ export function creerCoches(o: Options): Coches {
     async reprendre() {
       const ids = aReprendre();
       if (ids.length === 0) return;
+      const debut = numero;
       await enfiler(async () => (await distant()).ajouter(ids));
-      for (const id of ids) liste.add(id);
+      for (const id of ids) {
+        connu.add(id);
+        // Un identifiant demandé depuis le début de l'ajout garde le dernier mot du joueur.
+        if ((derniere.get(id) ?? 0) <= debut) liste.add(id);
+      }
       enregistrer();
       o.changement();
     },
