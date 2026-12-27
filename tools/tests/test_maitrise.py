@@ -224,7 +224,7 @@ def test_nom_normalise():
     }}
     fiche["paliers"] = {}
     guide = _guide(fiche, actions)
-    assert _sort(guide, 50, "l’action")["nom"] == "l’action"
+    assert _sort(guide, 50, "l’action")["nom"] == "L'action"
     assert _sort(guide, 50, "l’action")["icone"] == 7
     index = index_des_actions(actions)
     assert trouver(index, "l’action") is actions[0]
@@ -335,3 +335,25 @@ def palier_inconnu(fiche):
 def test_refus(casse, attendu):
     with pytest.raises(ErreurFiche, match=attendu):
         construire("astromancien", casse(_copie(FICHE)), ACTIONS, FAMILLES)
+
+
+def test_homonymes_de_meme_joueur_le_plus_petit_id_quel_que_soit_l_ordre():
+    haut_puis_bas = [
+        _action(5, "Jumeau", 10, "sort", 2.5, 50), _action(3, "Jumeau", 10, "sort", 2.5, 30),
+    ]
+    for ordre in (haut_puis_bas, haut_puis_bas[::-1]):
+        assert trouver(index_des_actions(ordre), "Jumeau")["id"] == 3
+
+
+def test_deux_homonymes_joueur_ne_doublent_pas_dans_autres():
+    actions = [
+        _action(5, "Jumeau", 10, "sort", 2.5, 50), _action(3, "Jumeau", 10, "sort", 2.5, 30),
+    ]
+    fiche = _copie(FICHE)
+    fiche["actions"] = {"Jumeau": {
+        "famille": "degats", "priorite": "toujours", "fait": "x", "quand": "y",
+    }}
+    fiche["paliers"] = {}
+    guide = _guide(fiche, actions)
+    assert _sort(guide, 50, "Jumeau")["icone"] == 30
+    assert guide["paliers"]["50"]["autres"] == []

@@ -26,13 +26,17 @@ def _normaliser(nom):
 
 
 def index_des_actions(actions_job):
-    """Nom normalisé -> action ; entre homonymes, celle du joueur l'emporte."""
+    """Nom normalisé -> action ; entre homonymes, `joueur` vrai d'abord, puis le plus petit id."""
     index = {}
     for action in actions_job:
         cle = _normaliser(action["fr"])
-        if cle not in index or (action.get("joueur") and not index[cle].get("joueur")):
+        if cle not in index or _rang(action) < _rang(index[cle]):
             index[cle] = action
     return index
+
+
+def _rang(action):
+    return (not action.get("joueur"), action["id"])
 
 
 def trouver(index, nom):
@@ -121,7 +125,7 @@ def _sort(cle, entree, action, palier):
     texte.update({k: v for k, v in variante.items() if k in texte})
     return {
         "cle": cle,
-        "nom": action["fr"] if "lignee" in entree else cle,
+        "nom": cle if "groupe" in entree else action["fr"],
         "icone": action["icone"],
         "tempo": tempo,
         "pastille": _pastille(action, tempo, entree.get("pastille")),
@@ -201,7 +205,8 @@ def construire(job, fiche, actions_job, familles):
             _refuser(job, f"palier {palier}", f"palier inconnu (attendu : {PALIERS})")
 
     couvertes = {a["id"] for _, actions, _ in entrees.values() for a in actions}
-    joueur = sorted((a for a in actions_job if a.get("joueur")), key=lambda a: a["niv"])
+    # un seul représentant par nom : l'homonyme écarté n'est jamais une « autre » action
+    joueur = sorted((a for a in index.values() if a.get("joueur")), key=lambda a: a["niv"])
     guide = {
         "brouillon": bool(fiche.get("brouillon", False)),
         "sources": list(fiche["sources"]),

@@ -9,7 +9,7 @@ brouillon: true
 sources: [game.jobs.astromancien.rotation]      # identifiants de notes de la base, au moins un
 mode_d_emploi:
   - {titre: "À quoi sert l'Astromancien", texte: "…"}
-actions:                                         # clé = libellé affiché
+actions:                                         # clé = identifiant utilisé par les phases
   Dignité essentielle:                           # une action du jeu : la clé est son nom officiel
     famille: soin-cible
     priorite: moment
@@ -42,7 +42,7 @@ paliers:
 
 Une entrée d'`actions` est soit une action seule (clé = nom officiel), soit une `lignee` (à un palier, c'est la dernière action apprise de la liste qui s'affiche, avec son nom et son icône), soit un `groupe` (libellé = la clé, icône de la première action apprise). Les phases désignent des entrées par leur clé.
 
-Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans tenir compte de la casse, de l'apostrophe typographique ni des espaces insécables ; entre deux actions de même nom, celle du joueur est retenue.
+Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans tenir compte de la casse, de l'apostrophe typographique ni des espaces insécables ; entre deux actions de même nom, on retient celle dont `joueur` est vrai, puis le plus petit identifiant ; l'homonyme écarté n'apparaît jamais. Le nom affiché d'une action seule ou d'une lignée est le nom officiel du jeu ; la clé de la fiche ne sert de libellé que pour un `groupe`, et reste l'identifiant des phases.
 
 ## Ce que le format ne décrit pas encore
 
