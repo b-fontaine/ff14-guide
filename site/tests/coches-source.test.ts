@@ -114,3 +114,48 @@ test("reconnexion pendant une lecture : le résultat de l'ancienne lecture est i
   await s2;
   assert.deepEqual([...t.coches.faits()], ['y']);
 });
+
+test("changement de compte : une écriture en file n'est pas envoyée au nouveau compte", async () => {
+  const t = monter(depart([], []));
+  const m1 = t.coches.marquer('a', true);
+  const m2 = t.coches.marquer('b', true);
+  await laisser();
+  t.deconnecter();
+  t.reconnecter();
+  t.attentes[0].resoudre(undefined);
+  await m1;
+  await m2;
+  await laisser();
+  assert.deepEqual(t.appels, ['ajouter']);
+  assert.deepEqual(t.messages, []);
+});
+
+test("changement de compte : une reprise en file n'est pas envoyée au nouveau compte", async () => {
+  const t = monter(depart([], ['l']));
+  const fin = t.coches.synchroniser();
+  await laisser();
+  t.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await fin;
+  const m = t.coches.marquer('a', true);
+  const r = t.coches.reprendre();
+  await laisser();
+  t.deconnecter();
+  t.reconnecter();
+  t.attentes[1].resoudre(undefined);
+  await m;
+  await r;
+  await laisser();
+  assert.deepEqual(t.appels, ['lire', 'ajouter']);
+});
+
+test('autre onglet : une coche en attente reste affichée quand la copie est relue', async () => {
+  const t = monter(depart([], []));
+  const m = t.coches.marquer('x', true);
+  await laisser();
+  t.m.set(CLE_FAIT_COMPTE, copie([]));
+  t.coches.relire(CLE_FAIT_COMPTE);
+  assert.ok(t.coches.faits().has('x'));
+  t.attentes[0].resoudre(undefined);
+  await m;
+  assert.ok(t.coches.faits().has('x'));
+});

@@ -170,6 +170,7 @@ export function creerCoches(o: Options): Coches {
     pendantLecture = demandes;
     try {
       const d = await distant();
+      if (ep !== epoque) return;
       const r = await d.lire();
       if (ep !== epoque) return;
       if (!r) {
@@ -216,7 +217,9 @@ export function creerCoches(o: Options): Coches {
       pendantLecture?.set(id, fait);
       try {
         await enfiler(async () => {
+          if (ep !== epoque) return;
           const d = await distant();
+          if (ep !== epoque) return;
           if (fait) await d.ajouter([id]);
           else await d.retirer(id);
           if (ep !== epoque) return;
@@ -255,7 +258,12 @@ export function creerCoches(o: Options): Coches {
       if (ids.length === 0) return;
       const debut = numero;
       const ep = epoque;
-      await enfiler(async () => (await distant()).ajouter(ids));
+      await enfiler(async () => {
+        if (ep !== epoque) return;
+        const d = await distant();
+        if (ep !== epoque) return;
+        await d.ajouter(ids);
+      });
       if (ep !== epoque) return;
       for (const id of ids) {
         connu.add(id);
@@ -281,6 +289,11 @@ export function creerCoches(o: Options): Coches {
       }
       chargee = false;
       charge();
+      // Les coches en attente d'une confirmation de la base restent affichées.
+      if (mode === 'compte' && enCours.size > 0) {
+        for (const [id, fait] of enCours) appliquer(id, fait);
+        enregistrer();
+      }
       o.changement();
     },
   };
