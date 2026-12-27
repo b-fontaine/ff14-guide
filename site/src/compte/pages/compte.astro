@@ -124,14 +124,14 @@ import { u, NOM_SITE } from '../../lib/site';
         <button type="button" class="bouton" data-deconnexion>Se déconnecter</button>
       </div>
 
-      <div class="carte compte-carte compte-etroit compte-coches" aria-labelledby="t-coches">
+      <section class="carte compte-carte compte-etroit compte-coches" aria-labelledby="t-coches">
         <h2 id="t-coches">Vos coches</h2>
         <div aria-live="polite">
           <p data-coches-compte>Lecture de vos coches…</p>
           <p data-coches-locales hidden></p>
         </div>
         <button type="button" class="bouton" data-reprendre hidden>Les ajouter à mon compte</button>
-      </div>
+      </section>
 
       <div class="compte-danger compte-etroit">
         <h2>Supprimer mon compte</h2>
@@ -187,7 +187,7 @@ import { u, NOM_SITE } from '../../lib/site';
 
 <script>
   import { CLE_MARQUEUR, CLE_SUITE_LIEN } from '../../lib/compte';
-  import { MSG_ECRITURE } from '../../lib/coches';
+  import { MSG_ECRITURE, MSG_LECTURE } from '../../lib/coches';
   import { coches, EVT_FAIT, EVT_MESSAGE } from '../../lib/profil';
 
   type Vue = 'chargement' | 'deconnecte' | 'envoye' | 'confirmer' | 'connecte' | 'supprime';
@@ -237,17 +237,22 @@ import { u, NOM_SITE } from '../../lib/site';
     coches.synchroniser().then(dessinerCoches, dessinerCoches);
   }
   addEventListener(EVT_FAIT, dessinerCoches);
-  addEventListener(EVT_MESSAGE, () => {
-    if (!coches.synchronise()) {
+  // Connexion ou déconnexion dans cette page. Cet écouteur est posé après celui de profil.ts (importé plus haut) : la source est
+  // déjà passée au compte. Si la vue « connecté » est déjà là, la lecture est relancée ; sinon `montrer` s'en charge à son affichage.
+  addEventListener('ff14g:compte', (e) => {
+    if ((e as CustomEvent).detail === true && vueActuelle === 'connecte') synchroniserCoches();
+  });
+  addEventListener(EVT_MESSAGE, (e) => {
+    if ((e as CustomEvent).detail === MSG_LECTURE && !coches.synchronise()) {
       lectureEchouee = true;
       dessinerCoches();
     }
   });
   reprendre.addEventListener('click', async () => {
     occupe(reprendre, true);
-    signaler('');
     try {
       await coches.reprendre();
+      signaler('');
     } catch {
       signaler(MSG_ECRITURE);
     } finally {
