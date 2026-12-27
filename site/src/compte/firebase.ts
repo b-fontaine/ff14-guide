@@ -1,6 +1,6 @@
 // Compte facultatif : tout ce qui parle à Firebase Authentication.
-// Ce module n'est chargé que par import dynamique, depuis la page /compte/ : ailleurs, le site ne fait
-// aucune requête vers Google, même pour un joueur connecté (l'en-tête ne lit que le marqueur local).
+// Ce module n'est chargé que par import dynamique, depuis la page /compte/ et les pages de coches : un visiteur non connecté
+// ne contacte jamais Google, et l'en-tête ne lit que le marqueur local.
 
 import {
   browserPopupRedirectResolver,

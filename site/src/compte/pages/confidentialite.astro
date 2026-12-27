@@ -6,14 +6,14 @@ import { u, NOM_SITE } from '../../lib/site';
 import { EDITEUR, lienContact, texteContact } from '../../lib/compte';
 
 const SOURCE = 'https://firebase.google.com/support/privacy';
-const LU_LE = '21 décembre 2026';
+const LU_LE = '27 décembre 2026';
 ---
 <Base titre="Confidentialité" page="confidentialite" description={`Ce que le compte facultatif de ${NOM_SITE} collecte, pourquoi, où, combien de temps, et comment le supprimer.`}>
   <header class="tete-page">
     <p class="surtitre">Confidentialité</p>
     <h1>Votre compte et vos données</h1>
     <p class="chapeau">
-      Sans compte, votre profil et vos cases cochées ne quittent pas votre navigateur. Cette page dit ce que reçoit l'hébergeur du site, et ce qui se passe si vous créez le compte facultatif.
+      Sans compte, votre profil et vos cases cochées ne quittent pas votre navigateur. Avec un compte, seules vos cases cochées sont gardées en ligne. Cette page dit ce que reçoit l'hébergeur du site, et ce qui se passe si vous créez le compte facultatif.
     </p>
   </header>
 
@@ -26,6 +26,7 @@ const LU_LE = '21 décembre 2026';
     <h2 id="collecte">Ce qui est collecté, seulement si vous créez un compte</h2>
     <ul>
       <li><strong>Votre adresse e-mail.</strong> C'est la seule information que le site vous demande.</li>
+      <li><strong>Vos cases cochées</strong>, sous la forme d'une liste d'identifiants, et la date de la dernière modification de cette liste. Il n'y a pas de date pour chaque case.</li>
       <li><strong>Un identifiant technique</strong>, une suite de lettres et de chiffres créée par Firebase pour reconnaître le compte.</li>
       <li><strong>Le moyen de connexion</strong> : Google, ou lien reçu par e-mail.</li>
       <li><strong>La date de création du compte et celle de la dernière connexion.</strong></li>
@@ -35,19 +36,24 @@ const LU_LE = '21 décembre 2026';
       affiche pas et ne s'en sert pas, mais Firebase les garde avec le compte. Pour éviter cela, utilisez le lien par e-mail.
     </p>
     <p>
-      Firebase n'est contacté que depuis la page <a href={u('compte/')}>Compte</a> : à l'inscription, à chaque connexion, à la
-      vérification de votre session quand vous ouvrez cette page, et à la suppression. À chacun de ces échanges, Google reçoit votre
-      <strong>adresse IP</strong> et le <strong>type de navigateur</strong>, comme pour toute requête sur Internet. Firebase Authentication
-      s'en sert pour la sécurité et contre les abus. Ailleurs sur le site, même connecté, rien n'est envoyé à Firebase Authentication.
+      Firebase est contacté depuis la page <a href={u('compte/')}>Compte</a> : à l'inscription, à chaque connexion, à la
+      vérification de votre session quand vous ouvrez cette page, et à la suppression. Il l'est aussi, <strong>si vous êtes connecté
+      seulement</strong>, sur les pages qui se servent des cases cochées : l'accueil, le parcours, le vol et les jobs. Le site lit alors vos
+      cases cochées à votre arrivée sur la page, et les met à jour chaque fois que vous cochez ou décochez une case. Les pages de guide
+      ne contactent pas Firebase. <strong>Un visiteur sans compte ne contacte jamais Firebase.</strong>
     </p>
     <p>
-      <strong>Ce que le compte ne contient pas :</strong> votre profil (niveau, chapitre, essai gratuit) et vos cases cochées. Ils restent
-      dans votre navigateur, avec ou sans compte.
+      À chacun de ces échanges, Google reçoit votre <strong>adresse IP</strong> et le <strong>type de navigateur</strong>, comme pour
+      toute requête sur Internet. Firebase Authentication s'en sert pour la sécurité et contre les abus.
+    </p>
+    <p>
+      <strong>Ce que le compte ne contient pas :</strong> votre profil (niveau, chapitre, essai gratuit). Il reste dans votre navigateur,
+      avec ou sans compte. Les cases cochées sans compte y restent aussi, tant que vous ne demandez pas à les ajouter au compte.
     </p>
 
     <h2 id="pourquoi">Pourquoi</h2>
     <p>
-      Uniquement pour vous connecter au site et gérer votre compte. Pas de publicité, pas de mesure d'audience, pas de lettre
+      Uniquement pour vous connecter au site, gérer votre compte et retrouver vos cases cochées d'un appareil à l'autre. Pas de publicité, pas de mesure d'audience, pas de lettre
       d'information. Vos données ne sont ni vendues ni prêtées.
     </p>
     <p>
@@ -56,13 +62,19 @@ const LU_LE = '21 décembre 2026';
 
     <h2 id="hebergement">Qui héberge, et où</h2>
     <p>
-      Le compte repose sur <strong>Firebase Authentication</strong>, un service de Google. D'après la page de Firebase sur la confidentialité,
+      Le compte repose sur <strong>Firebase Authentication</strong>, un service de Google, et vos cases cochées sont gardées dans
+      <strong>Cloud Firestore</strong>, un autre service de Google. D'après la page de Firebase sur la confidentialité,
       Google y agit en général comme <strong>sous-traitant</strong> : il traite les données pour le compte du site, qui reste responsable.
     </p>
     <p>
       La même page indique que <strong>Firebase Authentication fonctionne uniquement depuis des centres de données situés aux
       États-Unis</strong>. Vos données de compte sont donc traitées aux États-Unis. Google déclare adhérer au cadre de protection des
       données UE–États-Unis (« Data Privacy Framework »), qui encadre ce transfert.
+    </p>
+    {/* À COMPLÉTER AVANT LA MISE EN LIGNE : lieu de la base Firestore, une fois créée et constaté dans la console (prévu : Paris, europe-west9). */}
+    <p>
+      Pour Cloud Firestore, la même page dit que le lieu de traitement peut se choisir à la création de la base. Elle indique aussi
+      que Cloud Firestore chiffre les données qu'il garde.
     </p>
     <p>
       Les pages du site sont servies par <strong>Firebase Hosting</strong>, un autre service de Google, pour tous les visiteurs, avec ou
@@ -75,7 +87,11 @@ const LU_LE = '21 décembre 2026';
     <ul>
       <li>Les informations du compte sont gardées <strong>tant que le compte existe</strong>.</li>
       <li>
-        Après la suppression du compte, Firebase les retire de ses systèmes actifs et de ses sauvegardes <strong>sous 180 jours</strong>.
+        Vos cases cochées en ligne sont gardées <strong>tant que le compte existe</strong>. La suppression du compte les efface
+        <strong>tout de suite</strong>. La page de Firebase ne donne pas de délai pour Cloud Firestore : le site n'en annonce pas.
+      </li>
+      <li>
+        Après la suppression du compte, Firebase retire les informations de connexion de ses systèmes actifs et de ses sauvegardes <strong>sous 180 jours</strong>.
       </li>
       <li>Les adresses IP enregistrées par Firebase Authentication sont gardées <strong>quelques semaines</strong>.</li>
       <li>Celles reçues par Firebase Hosting, <strong>quelques mois</strong>.</li>
@@ -87,6 +103,10 @@ const LU_LE = '21 décembre 2026';
         <strong>Votre session</strong>, une fois connecté : Firebase la garde dans le stockage local du navigateur pour que vous restiez
         connecté. Elle contient votre adresse e-mail, l'identifiant du compte et des jetons de connexion ; avec Google, aussi le nom et la
         photo du compte Google. La déconnexion et la suppression l'effacent.
+      </li>
+      <li>
+        <strong>Une copie de vos cases cochées du compte</strong>, gardée par le site pour les afficher sans attendre. La déconnexion et
+        la suppression du compte l'effacent. Vos cases cochées sans compte, elles, ne sont pas touchées.
       </li>
       <li>
         <strong>Une note « connecté sur cet appareil »</strong>, posée par le site pour afficher l'état du compte dans l'en-tête sans
@@ -107,8 +127,8 @@ const LU_LE = '21 décembre 2026';
       Le site n'utilise aucun cookie. La fenêtre de connexion Google, elle, utilise les cookies de Google, selon les règles de Google.
     </p>
     <p>
-      Le code de connexion de Firebase n'est chargé que sur la page <a href={u('compte/')}>Compte</a>. Si vous ne l'ouvrez jamais, aucune
-      requête ne part vers Firebase Authentication.
+      Le code de Firebase n'est chargé que sur la page <a href={u('compte/')}>Compte</a> et, si vous êtes connecté, sur les pages qui se
+      servent des cases cochées. Sans compte, aucune requête ne part vers Firebase.
     </p>
 
     <h2 id="age">À partir de quel âge</h2>
@@ -121,10 +141,10 @@ const LU_LE = '21 décembre 2026';
     <ul>
       <li>
         <strong>Supprimer le compte :</strong> page <a href={u('compte/')}>Compte</a>, bouton « Supprimer mon compte ». Firebase peut vous
-        demander de vous reconnecter juste avant, par sécurité.
+        demander de vous reconnecter juste avant, par sécurité. La suppression efface aussi vos cases cochées en ligne.
       </li>
       <li>
-        <strong>Voir ce qui est gardé :</strong> la page Compte affiche votre adresse, le moyen de connexion et les dates.
+        <strong>Voir ce qui est gardé :</strong> la page Compte affiche votre adresse, le moyen de connexion, les dates et le nombre de cases cochées gardées.
       </li>
       <li>
         <strong>Vos autres droits</strong> (accès, rectification, effacement, limitation, opposition, portabilité) : écrivez à <a href={lienContact(EDITEUR.contact)}>{texteContact(EDITEUR.contact)}</a>.
@@ -137,7 +157,7 @@ const LU_LE = '21 décembre 2026';
 
     <h2 id="sources">Source</h2>
     <p>
-      Ce qui concerne Firebase (rôle de Google, lieu de traitement, durées, hébergement) vient de la page <a href={SOURCE} rel="noopener">Firebase : confidentialité et sécurité</a>, lue le {LU_LE}. Google peut la modifier.
+      Ce qui concerne Firebase (rôle de Google, lieu de traitement, durées, hébergement, chiffrement) vient de la page <a href={SOURCE} rel="noopener">Firebase : confidentialité et sécurité</a>, lue le {LU_LE}. Google peut la modifier.
     </p>
     <p class="confid-discret">Ces lignes ne sont pas un avis juridique.</p>
   </div>

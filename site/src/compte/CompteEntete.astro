@@ -33,7 +33,8 @@ const { actif = false } = Astro.props;
   import { CLE_MARQUEUR } from '../lib/compte';
 
   // L'état affiché vient du seul marqueur local, tenu à jour par la page de compte.
-  // L'en-tête ne charge pas Firebase : hors de /compte/, aucune requête ne part vers Google, même connecté.
+  // L'en-tête ne charge pas Firebase. Un visiteur non connecté ne contacte jamais Firebase ; un joueur connecté le contacte sur /compte/
+  // et sur les pages qui se servent des coches, pas depuis l'en-tête.
   const puce = document.querySelector<HTMLAnchorElement>('[data-acces-compte]')!;
   function majPuce() {
     const oui = document.documentElement.dataset.compte === 'oui';
