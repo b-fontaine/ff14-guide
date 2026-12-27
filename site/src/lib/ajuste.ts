@@ -1,13 +1,13 @@
 // Ajustement du texte à la place disponible (aide-mémoire plein écran).
 
 /**
- * Pose sur `zone` la variable CSS `--z` la plus grande, entre `min` et `max`, pour laquelle ni `scene` ni aucune
- * `.boite` de `zone` ne déborde. Recherche par dichotomie en 12 pas ; rend la valeur posée.
+ * Pose sur `zone` la variable CSS `--z` la plus grande, entre `min` et `max`, pour laquelle ni la zone ni aucune de ses
+ * `.boite` ne déborde (seul ce que `--z` fait varier est testé). Recherche par dichotomie en 12 pas ; rend la valeur posée.
  */
-export function ajuster(zone: HTMLElement, scene: HTMLElement, min = 0.5, max = 2.5): number {
+export function ajuster(zone: HTMLElement, min = 0.5, max = 2.5): number {
   const deborde = () =>
-    scene.scrollHeight > scene.clientHeight + 1 ||
-    scene.scrollWidth > scene.clientWidth + 1 ||
+    zone.scrollHeight > zone.clientHeight + 1 ||
+    zone.scrollWidth > zone.clientWidth + 1 ||
     [...zone.querySelectorAll<HTMLElement>('.boite')].some((b) => b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1);
   let bas = min;
   let haut = max;
@@ -19,4 +19,16 @@ export function ajuster(zone: HTMLElement, scene: HTMLElement, min = 0.5, max = 
   }
   zone.style.setProperty('--z', String(bas));
   return bas;
+}
+
+/** Plus petite taille de police (px) d'un texte visible sous `racine`. */
+export function plusPetiteTaille(racine: HTMLElement): number {
+  let min = Infinity;
+  const marcheur = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
+  for (let n = marcheur.nextNode(); n; n = marcheur.nextNode()) {
+    const el = n.parentElement;
+    if (!el || !n.textContent?.trim() || !el.getClientRects().length) continue;
+    min = Math.min(min, parseFloat(getComputedStyle(el).fontSize));
+  }
+  return min;
 }

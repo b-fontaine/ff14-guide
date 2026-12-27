@@ -5,7 +5,7 @@ import Sort from '../../components/Sort.astro';
 import Paliers from '../../components/Paliers.astro';
 import Icone from '../../components/Icone.astro';
 import { jobs, meta, u, ROLES } from '../../lib/site';
-import { guidesJobs, libelleSource, PALIERS, PRIORITES, type Phase } from '../../lib/maitrise';
+import { guidesJobs, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../lib/maitrise';
 
 export function getStaticPaths() {
   return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
@@ -22,15 +22,6 @@ const mention = (p: Phase) => {
   const s = libelleSource(p.source);
   return { debut: p.nature === 'publiee' ? "D'après" : 'Ordre conseillé, d\'après', ...s };
 };
-const parFamille = (palier: string) =>
-  guide.familles
-    .map((f) => ({
-      ...f,
-      priorites: Object.entries(PRIORITES)
-        .map(([pid, libelle]) => ({ id: pid, libelle, sorts: guide.paliers[palier].sorts.filter((s) => s.famille === f.id && s.priorite === pid) }))
-        .filter((g) => g.sorts.length > 0),
-    }))
-    .filter((f) => f.priorites.length > 0);
 ---
 <Base titre={`Jouer ${fiche.nom}`} page="jobs" description={`Apprendre à jouer ${fiche.nom} : les sorts, la rotation et les conseils, par palier de niveau.`}>
   <nav class="fil" aria-label="Fil d'Ariane">
@@ -71,7 +62,7 @@ const parFamille = (palier: string) =>
     {PALIERS.map((p) => {
       const palier = guide.paliers[String(p)];
       if (!palier) return null;
-      const famille = parFamille(String(p));
+      const famille = sortsParFamille(guide, String(p));
       return (
         <section class="job-palier" data-palier={p} hidden={p !== 100} aria-label={`Niveau ${p}`}>
           {palier.phases.length > 0 && (

@@ -7,7 +7,7 @@ import Frise from '../../../components/Frise.astro';
 import Sort from '../../../components/Sort.astro';
 import Paliers from '../../../components/Paliers.astro';
 import { jobs, meta, u, ROLES } from '../../../lib/site';
-import { guidesJobs, libelleSource, PALIERS, PRIORITES } from '../../../lib/maitrise';
+import { guidesJobs, libelleSource, PALIERS, sortsParFamille } from '../../../lib/maitrise';
 
 export function getStaticPaths() {
   return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
@@ -18,16 +18,15 @@ const guide = guidesJobs[id];
 const fiche = jobs.find((j) => j.id === id);
 if (!fiche) throw new Error(`Fiche de job sans job du site : ${id}`);
 const role = fiche.role ? ROLES[fiche.role]?.titre : null;
-const sources = guide.sources.map((s) => libelleSource(s).texte).join(', ');
+// Une seule mention : la base du guide, puis les sites externes distincts (par nom de domaine).
+const externes = [...new Set([...guide.sources, ...Object.values(guide.paliers).flatMap((p) => p.phases.map((ph) => ph.source))]
+  .filter((s) => /^https?:\/\//.test(s))
+  .map((s) => libelleSource(s).texte))];
+const sources = ['la base du guide', ...externes].join(' et ');
 
 const phases = (palier: string) => guide.paliers[palier].phases.filter((p) => p.memo).slice(0, 4);
-const colonnes = (palier: string) =>
-  guide.familles.map((f) => ({
-    ...f,
-    priorites: Object.entries(PRIORITES)
-      .map(([pid, libelle]) => ({ id: pid, libelle, sorts: guide.paliers[palier].sorts.filter((s) => s.memo && s.famille === f.id && s.priorite === pid) }))
-      .filter((g) => g.sorts.length > 0),
-  }));
+const colonnes = (palier: string) => sortsParFamille(guide, palier, { memo: true });
+---
 ---
 <!doctype html>
 <html lang="fr" data-theme="sombre">
@@ -36,12 +35,13 @@ const colonnes = (palier: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="dark" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="referrer" content="no-referrer" />
     <title>{`Aide-mémoire ${fiche.nom}`}</title>
     <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
   </head>
   <body class="memo">
-    <div class="scene" data-scene data-page-job data-job={id} data-palier-actif="100">
+    <main class="scene" data-scene data-page-job data-job={id} data-palier-actif="100">
       <header class="memo-tete">
         <h1>{fiche.nom}</h1>
         {role && <span class="memo-role">{role}</span>}
@@ -61,7 +61,7 @@ const colonnes = (palier: string) =>
                 {bande.map((ph, i) => (
                   <div class="memo-phase">
                     <h2>{ph.titre}</h2>
-                    <Frise phase={ph} sorts={palier.sorts} taille="2.4em" />
+                    <Frise phase={ph} sorts={palier.sorts} taille="2.2em" />
                     {i === 0 ? (
                       <p class="legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
                     ) : (
@@ -71,7 +71,7 @@ const colonnes = (palier: string) =>
                 ))}
               </div>
             )}
-            <div class="memo-grille" data-grille style={`grid-template-columns:${colonnes(String(p)).map((c) => `minmax(0,${1 + c.priorites.reduce((n, g) => n + g.sorts.length, 0)}fr)`).join(' ')}`}>
+            <div class="memo-grille" data-grille style={`grid-template-columns:${colonnes(String(p)).map((c) => `minmax(0,${(1 + c.priorites.reduce((n, g) => n + g.sorts.length, 0)) ** 1.3}fr)`).join(' ')}`}>
               {colonnes(String(p)).map((c) => (
                 <div class="boite memo-colonne">
                   <h2>{c.titre}</h2>
@@ -91,7 +91,7 @@ const colonnes = (palier: string) =>
       <footer class="memo-pied" title={`D'après ${sources}, patch ${meta.patch}`}>
         D'après {sources}, patch {meta.patch}{guide.brouillon && <> · <strong>Brouillon, non relu</strong></>}
       </footer>
-    </div>
+    </main>
   </body>
 </html>
 
@@ -109,9 +109,12 @@ const colonnes = (palier: string) =>
     height: auto;
     overflow: auto;
   }
-  .memo .scene {
+  .memo main.scene {
+    max-width: none;
+    margin: 0;
+    width: 100%;
     height: 100vh;
-    font-size: calc(100vw / 120);
+    font-size: calc(100vw / 120 * var(--k, 1));
     line-height: 1.3;
     padding: 1.1em 1.4em;
     display: flex;
@@ -120,8 +123,7 @@ const colonnes = (palier: string) =>
     overflow: hidden;
     box-sizing: border-box;
   }
-  .memo.defile .scene,
-  html.defile .memo .scene {
+  html.defile .memo main.scene {
     height: auto;
     min-height: 100vh;
     overflow: visible;
@@ -217,6 +219,20 @@ const colonnes = (palier: string) =>
     font-size: 0.8em;
     color: #98a1b6;
   }
+  /* Le bandeau ne dépend pas de --z : sa hauteur est bornée par ses notes (3 lignes au plus). */
+  .memo-phase .legende {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .memo .pastille {
+    font-size: 0.85em;
+  }
+  html.js:not(.pret) .memo .scene {
+    visibility: hidden;
+  }
   .memo .frise::after {
     background: #2b3246;
   }
@@ -242,7 +258,7 @@ const colonnes = (palier: string) =>
     gap: 0.6em;
     margin: 0.55em 0 0.1em;
     font-family: var(--police);
-    font-size: 0.72em;
+    font-size: 0.8em;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #8fd19e;
@@ -258,7 +274,7 @@ const colonnes = (palier: string) =>
     margin-top: 0;
   }
   .memo .sort {
-    padding: 0.3em 0;
+    padding: 0.25em 0;
   }
   .memo .sort-fait {
     font-size: 0.88em;
@@ -282,7 +298,7 @@ const colonnes = (palier: string) =>
   }
   .memo-pied {
     flex: none;
-    font-size: 0.7em;
+    font-size: 0.75em;
     color: #7c859a;
     white-space: nowrap;
     overflow: hidden;
@@ -302,7 +318,7 @@ const colonnes = (palier: string) =>
 
 <script>
   import { brancherPaliers } from '../../../lib/palier';
-  import { ajuster } from '../../../lib/ajuste';
+  import { ajuster, plusPetiteTaille } from '../../../lib/ajuste';
 
   const MIN_PX = 11;
   const scene = document.querySelector<HTMLElement>('[data-scene]')!;
@@ -313,31 +329,42 @@ const colonnes = (palier: string) =>
     const grille = palier?.querySelector<HTMLElement>('[data-grille]');
     if (!grille) return;
     racine.classList.remove('defile');
-    const z = ajuster(grille, scene);
-    // Trop petite pour lire : on garde une taille lisible et la page défile.
-    const exemple = grille.querySelector<HTMLElement>('.sort-fait');
-    if (!exemple) return;
-    const px = parseFloat(getComputedStyle(exemple).fontSize);
-    if (px < MIN_PX - 0.01) {
-      grille.style.setProperty('--z', String((z * MIN_PX) / px));
+    scene.style.removeProperty('--k');
+    ajuster(grille);
+    // Un texte sous 11 px : la page défile, avec tout le texte à 11 px au moins.
+    if (plusPetiteTaille(scene) < MIN_PX - 0.01) {
       racine.classList.add('defile');
+      grille.style.setProperty('--z', '1');
+      scene.style.setProperty('--k', String(Math.max(1, MIN_PX / plusPetiteTaille(scene))));
     }
   }
 
-  brancherPaliers(scene, scene.dataset.job!, ajusterTout);
-  addEventListener('resize', ajusterTout);
-  document.fonts?.ready.then(ajusterTout);
+  let image = 0;
+  const planifier = () => {
+    cancelAnimationFrame(image);
+    image = requestAnimationFrame(ajusterTout);
+  };
+
+  try {
+    brancherPaliers(scene, scene.dataset.job!, ajusterTout);
+    addEventListener('resize', planifier);
+    document.fonts?.ready.then(ajusterTout);
+  } finally {
+    racine.classList.add('pret');
+  }
 
   const bouton = document.querySelector<HTMLButtonElement>('[data-plein-ecran]')!;
   function basculerPleinEcran() {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void document.documentElement.requestFullscreen();
+    const promesse = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    promesse.catch(() => {
+      /* refusé par le navigateur : rien à faire */
+    });
   }
   if (document.fullscreenEnabled) {
     bouton.hidden = false;
     bouton.addEventListener('click', basculerPleinEcran);
     addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.repeat || e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return;
       if ((e.target as HTMLElement).closest('input, textarea, select')) return;
       basculerPleinEcran();
     });

@@ -102,3 +102,25 @@ export function libelleSource(source: string): { texte: string; href: string } {
   const fin = source.split('.').pop() ?? source;
   return { texte: `la base du guide (${fin.replace(/-/g, ' ')})`, href: '' };
 }
+
+export type ColonneSorts = {
+  id: string;
+  titre: string;
+  priorites: { id: string; libelle: string; sorts: Sort[] }[];
+};
+
+/**
+ * Sorts d'un palier rangés par famille (dans l'ordre de la fiche) puis par priorité (dans l'ordre de PRIORITES).
+ * `memo` ne garde que les sorts de l'aide-mémoire. Une famille sans sort à afficher n'est pas rendue.
+ */
+export function sortsParFamille(guide: Guide, palier: string, { memo = false } = {}): ColonneSorts[] {
+  const sorts = guide.paliers[palier].sorts.filter((s) => !memo || s.memo);
+  return guide.familles
+    .map((f) => ({
+      ...f,
+      priorites: Object.entries(PRIORITES)
+        .map(([pid, libelle]) => ({ id: pid, libelle, sorts: sorts.filter((s) => s.famille === f.id && s.priorite === pid) }))
+        .filter((g) => g.sorts.length > 0),
+    }))
+    .filter((f) => f.priorites.length > 0);
+}
