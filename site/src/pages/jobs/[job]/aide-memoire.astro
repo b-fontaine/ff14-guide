@@ -1,0 +1,345 @@
+---
+// Aide-mémoire plein écran d'un job : une page sans en-tête ni pied de site, à laisser sur un second écran.
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '@fontsource/marcellus';
+import '../../../styles/global.css';
+import Frise from '../../../components/Frise.astro';
+import Sort from '../../../components/Sort.astro';
+import Paliers from '../../../components/Paliers.astro';
+import { jobs, meta, u, ROLES } from '../../../lib/site';
+import { guidesJobs, libelleSource, PALIERS, PRIORITES } from '../../../lib/maitrise';
+
+export function getStaticPaths() {
+  return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
+}
+
+const { job: id } = Astro.params as { job: string };
+const guide = guidesJobs[id];
+const fiche = jobs.find((j) => j.id === id);
+if (!fiche) throw new Error(`Fiche de job sans job du site : ${id}`);
+const role = fiche.role ? ROLES[fiche.role]?.titre : null;
+const sources = guide.sources.map((s) => libelleSource(s).texte).join(', ');
+
+const phases = (palier: string) => guide.paliers[palier].phases.filter((p) => p.memo).slice(0, 4);
+const colonnes = (palier: string) =>
+  guide.familles.map((f) => ({
+    ...f,
+    priorites: Object.entries(PRIORITES)
+      .map(([pid, libelle]) => ({ id: pid, libelle, sorts: guide.paliers[palier].sorts.filter((s) => s.memo && s.famille === f.id && s.priorite === pid) }))
+      .filter((g) => g.sorts.length > 0),
+  }));
+---
+<!doctype html>
+<html lang="fr" data-theme="sombre">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{`Aide-mémoire ${fiche.nom}`}</title>
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body class="memo">
+    <div class="scene" data-scene data-page-job data-job={id} data-palier-actif="100">
+      <header class="memo-tete">
+        <h1>{fiche.nom}</h1>
+        {role && <span class="memo-role">{role}</span>}
+        <a class="memo-retour" href={u(`jobs/${id}/`)}>← Page du job</a>
+        <button type="button" class="memo-plein" data-plein-ecran hidden>Plein écran <kbd>F</kbd></button>
+        <Paliers />
+      </header>
+
+      {PALIERS.map((p) => {
+        const palier = guide.paliers[String(p)];
+        if (!palier) return null;
+        const bande = phases(String(p));
+        return (
+          <section class="memo-palier" data-palier={p} hidden={p !== 100} aria-label={`Niveau ${p}`}>
+            {bande.length > 0 && (
+              <div class="boite memo-bande" style={`grid-template-columns:${bande.map((ph) => `${Math.max(3, ph.pas.length + (ph.avant.length > 0 ? 1 : 0))}fr`).join(' ')}`}>
+                {bande.map((ph, i) => (
+                  <div class="memo-phase">
+                    <h2>{ph.titre}</h2>
+                    <Frise phase={ph} sorts={palier.sorts} taille="2.4em" />
+                    {i === 0 ? (
+                      <p class="legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
+                    ) : (
+                      ph.note && <p class="legende">{ph.note}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+            <div class="memo-grille" data-grille style={`grid-template-columns:${colonnes(String(p)).map((c) => `minmax(0,${1 + c.priorites.reduce((n, g) => n + g.sorts.length, 0)}fr)`).join(' ')}`}>
+              {colonnes(String(p)).map((c) => (
+                <div class="boite memo-colonne">
+                  <h2>{c.titre}</h2>
+                  {c.priorites.map((g) => (
+                    <>
+                      <h3>{g.libelle}</h3>
+                      {g.sorts.map((s) => <Sort sort={s} taille="2.4em" />)}
+                    </>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      <footer class="memo-pied" title={`D'après ${sources}, patch ${meta.patch}`}>
+        D'après {sources}, patch {meta.patch}{guide.brouillon && <> · <strong>Brouillon, non relu</strong></>}
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  html,
+  body.memo {
+    margin: 0;
+    height: 100%;
+    background: #0d1017;
+    color: #e8ebf2;
+    overflow: hidden;
+  }
+  html.defile,
+  html.defile body.memo {
+    height: auto;
+    overflow: auto;
+  }
+  .memo .scene {
+    height: 100vh;
+    font-size: calc(100vw / 120);
+    line-height: 1.3;
+    padding: 1.1em 1.4em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+  .memo.defile .scene,
+  html.defile .memo .scene {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+  .memo-tete {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4em 1em;
+    flex: none;
+  }
+  .memo-tete h1 {
+    margin: 0;
+    font-size: 1.7em;
+  }
+  .memo-role {
+    color: #8fd19e;
+  }
+  .memo-retour {
+    color: #98a1b6;
+    font-size: 0.85em;
+  }
+  .memo-plein {
+    font: inherit;
+    font-size: 0.85em;
+    color: #c9d0e0;
+    background: #1a2030;
+    border: 1px solid #2c3447;
+    border-radius: 0.4em;
+    padding: 0.15em 0.7em;
+    cursor: pointer;
+  }
+  .memo-plein kbd {
+    font: inherit;
+    opacity: 0.7;
+    margin-left: 0.3em;
+  }
+  .memo-tete .paliers {
+    margin-left: auto;
+    gap: 0.4em;
+  }
+  .memo-tete .paliers-titre {
+    display: none;
+  }
+  .memo .puce {
+    min-height: 0;
+    padding: 0.15em 0.7em;
+    font-size: 0.85em;
+    background: #1c2231;
+    border-color: transparent;
+    color: #9aa3b8;
+  }
+  .memo .puce[aria-pressed='true'] {
+    background: #e8c66a;
+    color: #0d1017;
+    font-weight: 700;
+  }
+  .memo-palier {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+    flex: 1;
+    min-height: 0;
+  }
+  .memo-palier[hidden] {
+    display: none;
+  }
+  .memo .boite {
+    background: #161b27;
+    border-radius: 0.6em;
+    padding: 0.8em 1em;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .memo-bande {
+    flex: none;
+    display: grid;
+    gap: 2em;
+  }
+  .memo-phase {
+    min-width: 0;
+  }
+  .memo h2 {
+    margin: 0 0 0.5em;
+    font-family: var(--police);
+    font-size: 0.8em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e8c66a;
+    font-weight: 700;
+  }
+  .memo .legende {
+    font-size: 0.8em;
+    color: #98a1b6;
+  }
+  .memo .frise::after {
+    background: #2b3246;
+  }
+  .memo .frise .sep {
+    background: #e8c66a;
+  }
+  .memo .frise .fois {
+    background: #161b27;
+    color: #98a1b6;
+  }
+  .memo-grille {
+    --z: 1;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    gap: 0.8em;
+    grid-template-rows: minmax(0, 1fr);
+    font-size: calc(var(--z) * 1em);
+  }
+  .memo-colonne h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin: 0.55em 0 0.1em;
+    font-family: var(--police);
+    font-size: 0.72em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8fd19e;
+    font-weight: 700;
+  }
+  .memo-colonne h3::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #2b3246;
+  }
+  .memo-colonne h2 + h3 {
+    margin-top: 0;
+  }
+  .memo .sort {
+    padding: 0.3em 0;
+  }
+  .memo .sort-fait {
+    font-size: 0.88em;
+    color: #c3c9d8;
+  }
+  .memo .sort-quand {
+    font-size: 0.88em;
+    color: #f0d68a;
+  }
+  .memo .pastille {
+    background: #8fa4d6;
+    border-color: transparent;
+    color: #0d1017;
+  }
+  .memo .pastille--gcd {
+    background: #b7a3e6;
+  }
+  .memo .ic {
+    background: #2a3145;
+    box-shadow: 0 0 0 1px #ffffff26, 0 0.15em 0.4em #000a;
+  }
+  .memo-pied {
+    flex: none;
+    font-size: 0.7em;
+    color: #7c859a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html.defile .memo-palier,
+  html.defile .memo-grille {
+    flex: none;
+  }
+  html.defile .memo .boite {
+    overflow: visible;
+  }
+  html.defile .memo-grille {
+    grid-template-rows: none;
+  }
+</style>
+
+<script>
+  import { brancherPaliers } from '../../../lib/palier';
+  import { ajuster } from '../../../lib/ajuste';
+
+  const MIN_PX = 11;
+  const scene = document.querySelector<HTMLElement>('[data-scene]')!;
+  const racine = document.documentElement;
+
+  function ajusterTout() {
+    const palier = scene.querySelector<HTMLElement>('[data-palier]:not([hidden])');
+    const grille = palier?.querySelector<HTMLElement>('[data-grille]');
+    if (!grille) return;
+    racine.classList.remove('defile');
+    const z = ajuster(grille, scene);
+    // Trop petite pour lire : on garde une taille lisible et la page défile.
+    const exemple = grille.querySelector<HTMLElement>('.sort-fait');
+    if (!exemple) return;
+    const px = parseFloat(getComputedStyle(exemple).fontSize);
+    if (px < MIN_PX - 0.01) {
+      grille.style.setProperty('--z', String((z * MIN_PX) / px));
+      racine.classList.add('defile');
+    }
+  }
+
+  brancherPaliers(scene, scene.dataset.job!, ajusterTout);
+  addEventListener('resize', ajusterTout);
+  document.fonts?.ready.then(ajusterTout);
+
+  const bouton = document.querySelector<HTMLButtonElement>('[data-plein-ecran]')!;
+  function basculerPleinEcran() {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void document.documentElement.requestFullscreen();
+  }
+  if (document.fullscreenEnabled) {
+    bouton.hidden = false;
+    bouton.addEventListener('click', basculerPleinEcran);
+    addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey) return;
+      if ((e.target as HTMLElement).closest('input, textarea, select')) return;
+      basculerPleinEcran();
+    });
+  }
+</script>

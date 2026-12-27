@@ -5,9 +5,11 @@ interface Props {
   nom: string;
   icone: number;
   taille: string;
+  /** Le nom est déjà écrit à côté : l'icône est alors ignorée des lecteurs d'écran. */
+  decoratif?: boolean;
 }
-const { nom, icone, taille } = Astro.props;
+const { nom, icone, taille, decoratif = false } = Astro.props;
 ---
 {iconePrete(icone)
-  ? <img class="ic" style={`--t:${taille}`} src={urlIcone(icone)} alt={nom} title={nom} width="48" height="48" loading="lazy" decoding="async" />
-  : <span class="ic ic--vide" style={`--t:${taille}`} role="img" aria-label={nom} title={nom}><span aria-hidden="true">{initiales(nom)}</span></span>}
+  ? <img class="ic" style={`--t:${taille}`} src={urlIcone(icone)} alt={decoratif ? '' : nom} title={decoratif ? undefined : nom} width="48" height="48" loading="lazy" decoding="async" />
+  : <span class="ic ic--vide" style={`--t:${taille}`} role={decoratif ? undefined : 'img'} aria-label={decoratif ? undefined : nom} aria-hidden={decoratif ? 'true' : undefined} title={decoratif ? undefined : nom}><span aria-hidden="true">{initiales(nom)}</span></span>}
