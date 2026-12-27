@@ -25,7 +25,7 @@ export function texteContact(contact: string): string {
 }
 
 /** Clés du stockage local liées au compte (communes à l'en-tête et à la page de compte). */
-export const CLE_MARQUEUR = 'ff14g:compte';
+export { CLE_MARQUEUR, CLE_FAIT_COMPTE } from './coches';
 export const CLE_EMAIL_LIEN = 'ff14g:compte-email';
 /** Action demandée sur cet appareil au retour d'un lien (« supprimer »). */
 export const CLE_SUITE_LIEN = 'ff14g:compte-suite';
