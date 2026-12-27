@@ -11,7 +11,9 @@ if (import.meta.env.PUBLIC_FIREBASE_EMULATEUR === '1') {
   connectFirestoreEmulator(db, '127.0.0.1', 8080);
 }
 
-function reference() {
+// Attend que Firebase ait relu la session : un clic juste après l'arrivée sur la page ne doit pas passer pour « non connecté ».
+async function reference() {
+  await auth.authStateReady();
   const u = auth.currentUser;
   if (!u) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
   return doc(db, 'coches', u.uid);
@@ -30,13 +32,13 @@ export const distant: Distant & { supprimer(): Promise<void> } = {
   },
   async ajouter(ids) {
     if (ids.length === 0) return;
-    const ref = reference();
+    const ref = await reference();
     await setDoc(ref, { ids: arrayUnion(...ids), maj: serverTimestamp() }, { merge: true });
   },
   async retirer(id) {
-    await setDoc(reference(), { ids: arrayRemove(id), maj: serverTimestamp() }, { merge: true });
+    await setDoc(await reference(), { ids: arrayRemove(id), maj: serverTimestamp() }, { merge: true });
   },
   async supprimer() {
-    await deleteDoc(reference());
+    await deleteDoc(await reference());
   },
 };

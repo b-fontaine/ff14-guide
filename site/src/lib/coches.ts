@@ -231,6 +231,8 @@ export function creerCoches(o: Options): Coches {
         if (derniere.get(id) === mon) {
           appliquer(id, connu.has(id));
           enregistrer();
+          // Sinon la lecture en vol réappliquerait la coche refusée.
+          pendantLecture?.delete(id);
         }
         o.message(MSG_ECRITURE);
         o.changement();

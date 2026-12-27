@@ -136,6 +136,20 @@ test('compte : une coche faite pendant la lecture survit', async () => {
   await m;
 });
 
+test('compte : une coche refusée pendant la lecture ne revient pas cochée', async () => {
+  const t = enCompte([]);
+  const fin = t.coches.synchroniser();
+  await laisser();
+  const m = t.coches.marquer('p:1', true);
+  await laisser();
+  t.d.attentes[1].rejeter(new Error('non connecté'));
+  await m;
+  t.d.attentes[0].resoudre({ uid: 'u', ids: [] });
+  await fin;
+  assert.equal(t.coches.faits().has('p:1'), false);
+  assert.equal(t.stockage.m.get(CLE_FAIT_COMPTE), compte([]));
+});
+
 test('compte : session perdue, retour au local', async () => {
   const t = enCompte(['a'], ['l']);
   const fin = t.coches.synchroniser();
