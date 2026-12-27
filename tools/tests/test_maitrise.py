@@ -1,0 +1,337 @@
+"""Tests de la lecture et de la validation des fiches de job."""
+import copy
+
+import pytest
+
+from maitrise import (
+    PALIERS,
+    PRIORITES,
+    ErreurFiche,
+    actions_du_job,
+    construire,
+    index_des_actions,
+    trouver,
+)
+
+
+def _action(id_, fr, niv, type_, recharge, icone, joueur=True, role=False, jobs=("AST",)):
+    return {
+        "id": id_, "fr": fr, "en": fr, "niv": niv, "jobs": list(jobs), "type": type_,
+        "recharge": recharge, "incantation": 0.0, "charges": 1, "icone": icone,
+        "joueur": joueur, "role": role, "desc": f"Texte officiel de {fr}.",
+    }
+
+
+ACTIONS = [
+    _action(10, "A", 1, "sort", 2.5, 1),
+    _action(11, "A II", 54, "sort", 2.5, 2),
+    _action(12, "B", 15, "aptitude", 40.0, 3),
+    _action(13, "C", 92, "aptitude", 1.0, 4),
+    _action(2, "Horoscope", 76, "aptitude", 60.0, 22, joueur=True),
+    _action(1, "Horoscope", 76, "aptitude", 60.0, 11, joueur=False),
+    _action(14, "Rôle X", 18, "aptitude", 90.0, 5, role=True),
+]
+
+FAMILLES = [
+    {"id": "degats", "titre": "Dégâts"},
+    {"id": "soin-cible", "titre": "Soigner une cible"},
+    {"id": "soin-groupe", "titre": "Soigner le groupe"},
+    {"id": "bonus", "titre": "Cartes et bonus"},
+    {"id": "utilitaire", "titre": "Utilitaire"},
+]
+
+SOURCE = "game.jobs.astromancien.rotation"
+
+FICHE = {
+    "brouillon": True,
+    "sources": [SOURCE],
+    "mode_d_emploi": [{"titre": "À quoi sert le job", "texte": "Soigner."}],
+    "actions": {
+        "A": {
+            "lignee": ["A", "A II"], "famille": "degats", "priorite": "toujours",
+            "fait": "Inflige des dégâts.", "quand": "En boucle.",
+            "par_palier": {50: {"quand": "Seulement ceci à 50."}},
+        },
+        "B / C": {
+            "groupe": ["B", "C"], "famille": "bonus", "priorite": "pret",
+            "fait": "Donne un bonus.", "quand": "Dès que prêt.",
+        },
+        "Horoscope": {
+            "famille": "soin-groupe", "priorite": "moment", "pastille": "carte",
+            "fait": "Soigne le groupe.", "quand": "Avant les dégâts.",
+        },
+    },
+    "paliers": {
+        50: {"phases": [{
+            "id": "ouverture", "titre": "Ouverture", "note": "Un début.", "source": SOURCE,
+            "nature": "composee", "memo": True, "avant": ["B / C"],
+            "pas": [{"gcd": "A", "entre": ["B / C"]}, {"repete": "× 8"}],
+        }]},
+        100: {"phases": [{
+            "id": "rafale", "titre": "Rafale", "note": "Une fenêtre.",
+            "source": "https://exemple.test/guide", "nature": "publiee", "memo": False,
+            "avant": [], "pas": [{"gcd": "A", "entre": ["Horoscope"]}],
+        }]},
+    },
+}
+
+
+def _copie(fiche):
+    return copy.deepcopy(fiche)
+
+
+def _guide(fiche=FICHE, actions=ACTIONS):
+    return construire("astromancien", fiche, actions, FAMILLES)[0]
+
+
+def _sort(guide, palier, cle):
+    return next(s for s in guide["paliers"][str(palier)]["sorts"] if s["cle"] == cle)
+
+
+def test_constantes():
+    assert PALIERS == [50, 60, 70, 80, 90, 100]
+    assert PRIORITES == ["toujours", "pret", "moment", "urgence"]
+
+
+def test_actions_du_job_teste_l_appartenance_au_sigle():
+    lignes = [
+        _action(1, "Pour AST", 1, "sort", 2.5, 1, jobs=("AST",)),
+        _action(2, "Pour PLD", 1, "sort", 2.5, 1, jobs=("PLD",)),
+        _action(3, "Pour tous", 1, "aptitude", 5.0, 1, jobs=("Toutes", "les", "classes", "AST")),
+        _action(4, "Pour personne", 1, "aptitude", 5.0, 1, jobs=("Toutes", "les", "classes")),
+    ]
+    assert [a["id"] for a in actions_du_job(lignes, "AST")] == [1, 3]
+
+
+def test_forme_du_guide():
+    guide = _guide()
+    assert guide["brouillon"] is True
+    assert guide["sources"] == [SOURCE]
+    assert guide["mode_d_emploi"] == FICHE["mode_d_emploi"]
+    assert guide["familles"] == FAMILLES
+    assert list(guide["paliers"]) == ["50", "60", "70", "80", "90", "100"]
+    sort = _sort(guide, 100, "Horoscope")
+    assert set(sort) == {
+        "cle", "nom", "icone", "tempo", "pastille", "famille", "priorite",
+        "fait", "quand", "memo", "officiel", "role", "niv",
+    }
+    assert sort["niv"] == 76 and sort["role"] is False and sort["memo"] is True
+    assert sort["famille"] == "soin-groupe" and sort["priorite"] == "moment"
+    assert sort["fait"] == "Soigne le groupe."
+
+
+def test_sorts_selon_le_palier():
+    guide = _guide()
+    cles_50 = [s["cle"] for s in guide["paliers"]["50"]["sorts"]]
+    cles_100 = [s["cle"] for s in guide["paliers"]["100"]["sorts"]]
+    assert cles_50 == ["A", "B / C"]
+    assert cles_100 == ["A", "B / C", "Horoscope"]
+    # C (niv 92) n'est pas apprise à 90, et B / C reste au palier 100 sous un seul libellé
+    assert _sort(guide, 90, "B / C")["niv"] == 15
+    assert _sort(guide, 100, "B / C")["niv"] == 15
+
+
+def test_lignee_affiche_la_derniere_apprise():
+    guide = _guide()
+    assert _sort(guide, 50, "A")["nom"] == "A"
+    assert _sort(guide, 60, "A")["nom"] == "A II"
+    assert _sort(guide, 100, "A")["nom"] == "A II"
+    assert _sort(guide, 60, "A")["icone"] == 2
+    for palier in PALIERS:
+        noms = [a["nom"] for a in guide["paliers"][str(palier)]["autres"]]
+        assert "A" not in noms and "A II" not in noms
+
+
+def test_groupe_garde_son_libelle():
+    sort = _sort(_guide(), 100, "B / C")
+    assert sort["cle"] == "B / C"
+    assert sort["nom"] == "B / C"
+    assert sort["icone"] == 3  # celle de B, première action apprise
+
+
+def test_autres_liste_les_actions_non_couvertes():
+    autres = _guide()["paliers"]["50"]["autres"]
+    assert [a["nom"] for a in autres] == ["Rôle X"]
+    assert autres[0]["role"] is True
+    assert autres[0]["niv"] == 18
+    assert set(autres[0]) == {"nom", "icone", "tempo", "pastille", "officiel", "role", "niv"}
+    # le doublon non joueur d'Horoscope n'y figure jamais
+    for palier in PALIERS:
+        assert "Horoscope" not in [a["nom"] for a in _guide()["paliers"][str(palier)]["autres"]]
+
+
+def test_autres_triees_par_niveau():
+    actions = ACTIONS + [_action(20, "Tôt", 5, "aptitude", 30.0, 9)]
+    autres = _guide(actions=actions)["paliers"]["50"]["autres"]
+    assert [a["nom"] for a in autres] == ["Tôt", "Rôle X"]
+
+
+def test_tempo():
+    guide = _guide()
+    assert _sort(guide, 100, "A")["tempo"] == "gcd"
+    assert _sort(guide, 100, "B / C")["tempo"] == "entre"
+
+
+def test_pastille():
+    guide = _guide()
+    assert _sort(guide, 50, "A")["pastille"] == "GCD"
+    assert _sort(guide, 50, "B / C")["pastille"] == "40 s"
+    assert _sort(guide, 100, "Horoscope")["pastille"] == "carte"
+    assert guide["paliers"]["50"]["autres"][0]["pastille"] == "90 s"
+
+
+def test_officiel_seulement_au_palier_100():
+    guide = _guide()
+    assert _sort(guide, 100, "A")["officiel"] == "Texte officiel de A II."
+    assert _sort(guide, 90, "A")["officiel"] is None
+    assert guide["paliers"]["100"]["autres"][0]["officiel"] == "Texte officiel de Rôle X."
+    assert guide["paliers"]["90"]["autres"][0]["officiel"] is None
+
+
+def test_variante_par_palier():
+    guide = _guide()
+    assert _sort(guide, 50, "A")["quand"] == "Seulement ceci à 50."
+    assert _sort(guide, 50, "A")["fait"] == "Inflige des dégâts."
+    assert _sort(guide, 60, "A")["quand"] == "En boucle."
+
+
+def test_palier_absent_de_la_fiche_sans_phase():
+    guide = _guide()
+    for palier in (60, 70, 80, 90):
+        bloc = guide["paliers"][str(palier)]
+        assert bloc["phases"] == []
+        assert bloc["sorts"]
+    phase = guide["paliers"]["50"]["phases"][0]
+    assert phase == {
+        "id": "ouverture", "titre": "Ouverture", "note": "Un début.", "source": SOURCE,
+        "nature": "composee", "memo": True, "avant": ["B / C"],
+        "pas": [{"gcd": "A", "entre": ["B / C"]}, {"repete": "× 8"}],
+    }
+
+
+def test_memo_faux_se_lit_dans_la_fiche():
+    fiche = _copie(FICHE)
+    fiche["actions"]["B / C"]["memo"] = False
+    assert _sort(_guide(fiche), 100, "B / C")["memo"] is False
+    assert _sort(_guide(), 100, "B / C")["memo"] is True
+
+
+def test_nom_normalise():
+    actions = [_action(1, "L'action", 1, "sort", 2.5, 7)]
+    fiche = _copie(FICHE)
+    fiche["actions"] = {"l’action": {
+        "famille": "degats", "priorite": "toujours", "fait": "x", "quand": "y",
+    }}
+    fiche["paliers"] = {}
+    guide = _guide(fiche, actions)
+    assert _sort(guide, 50, "l’action")["nom"] == "l’action"
+    assert _sort(guide, 50, "l’action")["icone"] == 7
+    index = index_des_actions(actions)
+    assert trouver(index, "l’action") is actions[0]
+    assert trouver(index, "L'action") is actions[0]
+
+
+def test_homonymes_prend_l_action_du_joueur():
+    index = index_des_actions(ACTIONS)
+    assert trouver(index, "Horoscope")["id"] == 2
+    assert _sort(_guide(), 100, "Horoscope")["icone"] == 22
+
+
+def test_avertit_des_actions_hors_aide_memoire():
+    fiche = _copie(FICHE)
+    fiche["actions"]["B / C"]["memo"] = False
+    avertissements = construire("astromancien", fiche, ACTIONS, FAMILLES)[1]
+    assert len(avertissements) == len(PALIERS)
+    a100 = next(a for a in avertissements if "100" in a)
+    assert "Rôle X" in a100 and "B / C" in a100 and "astromancien" in a100
+    a50 = next(a for a in avertissements if "palier 50" in a)
+    assert "Rôle X" in a50 and "B / C" in a50
+
+
+def test_sans_avertissement_quand_tout_est_couvert():
+    actions = [a for a in ACTIONS if not a["role"]]
+    assert construire("astromancien", FICHE, actions, FAMILLES)[1] == []
+
+
+def test_nom_inconnu_propose_le_plus_proche():
+    fiche = _copie(FICHE)
+    fiche["actions"]["Horoscop"] = fiche["actions"].pop("Horoscope")
+    with pytest.raises(ErreurFiche, match="Horoscop.*Horoscope"):
+        construire("astromancien", fiche, ACTIONS, FAMILLES)
+
+
+def test_le_message_nomme_le_job_et_l_endroit():
+    fiche = _copie(FICHE)
+    fiche["actions"]["A"]["famille"] = "nulle-part"
+    with pytest.raises(ErreurFiche, match=r"astromancien.*A.*famille"):
+        construire("astromancien", fiche, ACTIONS, FAMILLES)
+
+
+def action_inconnue(fiche):
+    fiche["actions"]["Dignite esentielle"] = fiche["actions"].pop("Horoscope")
+    return fiche
+
+
+def action_pas_apprise_en_phase(fiche):
+    fiche["paliers"][50]["phases"][0]["avant"] = ["Horoscope"]
+    return fiche
+
+
+def action_de_phase_sans_entree(fiche):
+    fiche["paliers"][50]["phases"][0]["pas"] = [{"gcd": "Z", "entre": []}]
+    return fiche
+
+
+def phase_sans_source(fiche):
+    del fiche["paliers"][50]["phases"][0]["source"]
+    return fiche
+
+
+def phase_sans_nature(fiche):
+    del fiche["paliers"][50]["phases"][0]["nature"]
+    return fiche
+
+
+def fiche_sans_sources(fiche):
+    fiche["sources"] = []
+    return fiche
+
+
+def famille_inconnue(fiche):
+    fiche["actions"]["A"]["famille"] = "nulle-part"
+    return fiche
+
+
+def priorite_inconnue(fiche):
+    fiche["actions"]["A"]["priorite"] = "jamais"
+    return fiche
+
+
+def cinq_phases_memo(fiche):
+    modele = fiche["paliers"][50]["phases"][0]
+    fiche["paliers"][50]["phases"] = [
+        {**modele, "id": f"p{i}", "memo": True} for i in range(5)
+    ]
+    return fiche
+
+
+def palier_inconnu(fiche):
+    fiche["paliers"][55] = {"phases": []}
+    return fiche
+
+
+@pytest.mark.parametrize("casse, attendu", [
+    (action_inconnue, "Dignite esentielle"),
+    (action_pas_apprise_en_phase, "palier 50"),
+    (action_de_phase_sans_entree, "pas décrite"),
+    (phase_sans_source, "source"),
+    (phase_sans_nature, "nature"),
+    (fiche_sans_sources, "sources"),
+    (famille_inconnue, "famille"),
+    (priorite_inconnue, "priorite"),
+    (cinq_phases_memo, "4"),
+    (palier_inconnu, "55"),
+])
+def test_refus(casse, attendu):
+    with pytest.raises(ErreurFiche, match=attendu):
+        construire("astromancien", casse(_copie(FICHE)), ACTIONS, FAMILLES)
