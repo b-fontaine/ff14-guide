@@ -44,6 +44,12 @@ uv run tools/site_data.py      # écrit site/src/data/*.json
 
 `task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
 
+`task icones` (ou `uv run tools/icones.py`) copie de la même façon les icônes des actions dans `public/icones/`, dossier ignoré par git, depuis le cache `data/cache/icones` ; `task build` le fait aussi, via `icones:strict` qui échoue s'il en manque une. `icones:dev`, utilisé par `task dev`, y ajoute les icônes des jobs en brouillon.
+
+`maitrise.json` (dans `src/data/`, généré par `tools/site_data.py` comme les autres) porte les fiches des jobs, tirées de `tools/jobs/*.yaml` et des actions du jeu ; il alimente la page `/jobs/<job>/` et l'aide-mémoire plein écran `/jobs/<job>/aide-memoire/`. Pour écrire une fiche, voir `tools/jobs/README.md`.
+
+Une fiche marquée `brouillon: true` n'est construite (page, aide-mémoire, icônes) que si la variable `JOBS_BROUILLONS=1` est posée : `task dev`, les contrôles et les aperçus la posent, la publication ne la pose jamais.
+
 ## Organisation
 
 - `src/pages/` : accueil, parcours, épopée, jobs, vol, guides (`notes/`), à propos.

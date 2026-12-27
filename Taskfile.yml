@@ -63,8 +63,11 @@ tasks:
 
   # --- Données du site ------------------------------------------------------
 
+  # run: once — plusieurs tâches en dépendent en parallèle : sans cela, site_data.py tournerait deux fois à la fois
+  # et l'une lirait un fichier à moitié écrit.
   cache:
     desc: Télécharge les tables du jeu depuis XIVAPI v2 (une fois ; voir cache:refresh)
+    run: once
     status:
       - test -f data/cache/quetes-jeu.json
       - grep -q '"carte"' data/cache/courants.json
@@ -79,6 +82,7 @@ tasks:
 
   data:
     desc: Régénère site/src/data à partir du jeu, du catalogue et de la base
+    run: once
     deps: [cache]
     sources:
       - tools/site_data.py
