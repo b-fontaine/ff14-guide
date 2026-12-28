@@ -1,0 +1,806 @@
+# Fiche du Pictomancien : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action ou du trait (XIVAPI v2, feuilles Action et TraitTransient, patch 7.58).
+# Les boutons « Picto Arme », « Imagi Arme », « Picto Paysage » et « Imagi Paysage » s'affichent en jeu sous le nom
+# de leur seule esquisse (Marteau, Ciel) : la fiche les nomme ainsi, par un `groupe`.
+# La pastille des sorts dit s'il faut s'arrêter pour les lancer : « incant. 1,5 s » ou « instantané ».
+brouillon: true
+sources:
+  - game.jobs.pictomancien.rotation
+  - game.jobs.pictomancien.a-lancer-des-que-possible
+  - game.jobs.pictomancien.a-garder
+  - game.jobs.pictomancien.competences-1-50
+  - game.jobs.pictomancien.competences-51-100
+  - game.jobs.pictomancien.traits-et-jauge
+  - game.jobs.pictomancien.specificites
+  - game.jobs.pictomancien.carrefour
+  - game.roles.dps-magique.bien-jouer
+  - game.roles.dps-magique.erreurs-frequentes
+  - game.roles.dps-magique.attentes
+  - game.roles.dps-magique.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+mode_d_emploi:
+  - titre: "À quoi sert le Pictomancien"
+    texte: >-
+      C'est un mage qui attaque de loin en peignant : des sorts de couleur qui s'enchaînent, et des
+      esquisses (une créature, un marteau, un ciel) qu'il prépare puis déclenche en grosses attaques.
+      Difficulté faible à moyenne : la base tient en trois sorts, les esquisses demandent un peu d'avance.
+      Le job commence au niveau 80 et n'a pas de résurrection.
+  - titre: "Le rythme : incantations et instantanés"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Un sort à incantation demande de
+      rester immobile le temps de la barre : bouger l'annule, et le temps est perdu. Un sort instantané
+      se lance en courant. Les aptitudes, qui ont leur propre recharge, se glissent entre deux sorts,
+      deux au plus.
+  - titre: "Le combo de couleurs"
+    texte: >-
+      Feu en rouge, Vent en vert, Eau en bleu, toujours dans cet ordre : c'est un seul bouton qui change
+      de nom. À partir du niveau 60, chaque Eau en bleu remplit la jauge de palette de 25. À partir du
+      niveau 80, elle donne aussi une Peinture blanche (5 au plus).
+  - titre: "La palette, le blanc et le noir"
+    texte: >-
+      À 50 de jauge, Palette soustractive remplace le combo par trois sorts plus forts et plus longs à
+      lancer : Glace en cyan, Terre en jaune, Foudre en magenta. La jauge plafonne à 100 : dépensez avant.
+      Une Peinture blanche paie un Miracle en blanc, instantané. À partir du niveau 90, Palette soustractive
+      change une Peinture blanche en noire : elle paie une Comète en noir, plus forte. Tant qu'elle attend,
+      Miracle en blanc est indisponible.
+  - titre: "Les esquisses : peindre, puis déclencher"
+    texte: >-
+      Trois toiles : Animal, Arme, Paysage. Un sort Picto peint l'esquisse (3 s d'incantation, instantané
+      hors combat), une aptitude Imagi la déclenche. Imagi Animal frappe ; deux animaux donnent Mognum opus
+      et, au niveau 96, quatre donnent Rétribution de Marthym. Imagi Marteau donne le combo Marteau.
+      Imagi Ciel ouvre la rafale. Repeignez pendant les temps morts, jamais quand il faut courir.
+  - titre: "La rafale, toutes les 2 minutes"
+    texte: >-
+      Imagi Ciel (niveau 70) augmente de 5 % vos dégâts et ceux du groupe pendant 20 s, et offre une
+      Palette soustractive. Arrivez avec le Ciel, le Marteau et un Animal déjà peints, puis déclenchez
+      tout pendant l'effet. Au niveau 100 s'y ajoutent Prisme d'étoiles et, après cinq sorts lancés sous
+      le ciel peint, un Gouttes arc-en-ciel instantané.
+  - titre: "Bouger sans perdre de sorts"
+    texte: >-
+      Gardez pour les déplacements ce qui est instantané : le combo Marteau, Miracle en blanc, Comète en
+      noir. Barbouillage vous fait bondir de 15 yalms. Finissez votre incantation avant de bouger, et ne
+      lancez ni esquisse ni sort de la Palette soustractive quand une zone va tomber.
+  - titre: "Protéger"
+    texte: >-
+      Enduit a tempera vous pose une barrière de 20 % de vos PV. À partir du niveau 88, Tempera grassa la
+      change en barrière de 10 % pour vous et les équipiers proches : à lancer avant un gros dégât de groupe.
+      Embrouillement réduit les dégâts infligés par un ennemi.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Le combo de couleurs en boucle. À 50 de jauge, Palette soustractive puis ses trois sorts. Les trois
+      esquisses peintes avant chaque combat, déclenchées dès qu'elles sont prêtes, repeintes en temps mort.
+      Imagi Ciel à chaque recharge. Face à plusieurs ennemis, les mêmes combos en version Extra.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Laisser la jauge de palette déborder. Laisser une Imagi prête sans la lancer. Arriver à la rafale
+      sans esquisse peinte. Peindre ou lancer un sort long quand il faut bouger : l'incantation est perdue.
+      Attaquer avant le tank. Garder les Peintures blanches au lieu de s'en servir pour bouger.
+
+actions:
+  # --- Sorts à incantation
+  Feu en rouge:
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 1,5 s"
+    fait: "Premier sort du combo de couleurs ; le bouton devient Vent en vert, puis Eau en bleu."
+    quand: "En boucle : Feu en rouge, Vent en vert, Eau en bleu."
+  Vent en vert:
+    famille: incantation
+    priorite: toujours
+    memo: false
+    pastille: "incant. 1,5 s"
+    fait: "Deuxième sort du combo de couleurs."
+    quand: "Juste après Feu en rouge, sur le même bouton."
+  Eau en bleu:
+    famille: incantation
+    priorite: toujours
+    memo: false
+    pastille: "incant. 1,5 s"
+    fait: "Troisième sort du combo ; remplit la jauge de palette de 25 et donne une Peinture blanche."
+    quand: "Juste après Vent en vert, sur le même bouton."
+    par_palier:
+      50: {fait: "Troisième sort du combo de couleurs."}
+      60: &eau-sans-peinture {fait: "Troisième sort du combo ; remplit la jauge de palette de 25."}
+      70: *eau-sans-peinture
+  Glace en cyan:
+    famille: incantation
+    priorite: pret
+    pastille: "incant. 2,3 s"
+    fait: "Premier des trois sorts forts de la Palette soustractive ; le bouton devient Terre en jaune, puis Foudre en magenta."
+    quand: "Juste après Palette soustractive : les trois à la suite, à l'arrêt."
+  Terre en jaune:
+    famille: incantation
+    priorite: pret
+    memo: false
+    pastille: "incant. 2,3 s"
+    fait: "Deuxième sort de la Palette soustractive."
+    quand: "Juste après Glace en cyan, sur le même bouton."
+  Foudre en magenta:
+    famille: incantation
+    priorite: pret
+    memo: false
+    pastille: "incant. 2,3 s"
+    fait: "Troisième sort de la Palette soustractive ; donne une Peinture blanche."
+    quand: "Juste après Terre en jaune, sur le même bouton."
+    par_palier:
+      60: &foudre-sans-peinture {fait: "Troisième sort de la Palette soustractive."}
+      70: *foudre-sans-peinture
+  Extra Feu en rouge:
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 1,5 s"
+    fait: "Le combo de couleurs en version de zone : Extra Feu en rouge, Extra Vent en vert, Extra Eau en bleu."
+    quand: "À partir de 3 ennemis, à la place du combo de couleurs."
+  Extra Vent en vert:
+    famille: incantation
+    priorite: toujours
+    memo: false
+    pastille: "incant. 1,5 s"
+    fait: "Deuxième sort du combo de zone."
+    quand: "Juste après Extra Feu en rouge, sur le même bouton."
+  Extra Eau en bleu:
+    famille: incantation
+    priorite: toujours
+    memo: false
+    pastille: "incant. 1,5 s"
+    fait: "Troisième sort du combo de zone ; remplit la jauge de palette de 25 et donne une Peinture blanche."
+    quand: "Juste après Extra Vent en vert, sur le même bouton."
+    par_palier:
+      50: {fait: "Troisième sort du combo de zone."}
+      60: &extra-eau-sans-peinture {fait: "Troisième sort du combo de zone ; remplit la jauge de palette de 25."}
+      70: *extra-eau-sans-peinture
+  Extra Glace en cyan:
+    famille: incantation
+    priorite: pret
+    pastille: "incant. 2,3 s"
+    fait: "La Palette soustractive en version de zone : Extra Glace en cyan, Extra Terre en jaune, Extra Foudre en magenta."
+    quand: "À partir de 3 ennemis, juste après Palette soustractive."
+  Extra Terre en jaune:
+    famille: incantation
+    priorite: pret
+    memo: false
+    pastille: "incant. 2,3 s"
+    fait: "Deuxième sort de zone de la Palette soustractive."
+    quand: "Juste après Extra Glace en cyan, sur le même bouton."
+  Extra Foudre en magenta:
+    famille: incantation
+    priorite: pret
+    memo: false
+    pastille: "incant. 2,3 s"
+    fait: "Troisième sort de zone de la Palette soustractive ; donne une Peinture blanche."
+    quand: "Juste après Extra Terre en jaune, sur le même bouton."
+    par_palier:
+      60: &extra-foudre-sans-peinture {fait: "Troisième sort de zone de la Palette soustractive."}
+      70: *extra-foudre-sans-peinture
+
+  # --- Instantanés, pour bouger
+  Tamponnage Marteau:
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Premier coup du combo Marteau, toujours critique ; le bouton devient Brossage Marteau, puis Finition Marteau."
+    quand: "Après Imagi Marteau, dans les 30 s ; idéal pour un déplacement."
+    par_palier:
+      50: &marteau-seul {fait: "Coup de marteau instantané, toujours critique ; possible seulement après Imagi Marteau."}
+      60: *marteau-seul
+      70: *marteau-seul
+      80: *marteau-seul
+  Brossage Marteau:
+    famille: mouvement
+    priorite: pret
+    memo: false
+    pastille: "instantané"
+    fait: "Deuxième coup du combo Marteau, toujours critique."
+    quand: "Juste après Tamponnage Marteau, sur le même bouton."
+  Finition Marteau:
+    famille: mouvement
+    priorite: pret
+    memo: false
+    pastille: "instantané"
+    fait: "Troisième coup du combo Marteau, toujours critique."
+    quand: "Juste après Brossage Marteau, sur le même bouton."
+  Miracle en blanc:
+    famille: mouvement
+    priorite: moment
+    pastille: "1 Peinture blanche"
+    fait: "Sort instantané sur la cible et autour ; consomme une Peinture blanche. Indisponible tant que la Comète en noir attend."
+    quand: "Pour bouger sans perdre de sort ; aussi avant d'atteindre 5 Peintures blanches."
+    par_palier:
+      80: {fait: "Sort instantané sur la cible et autour ; consomme une Peinture blanche."}
+  Comète en noir:
+    famille: mouvement
+    priorite: pret
+    pastille: "Peinture noire"
+    fait: "Fort sort instantané sur la cible et autour ; consomme la Peinture noire que donne Palette soustractive."
+    quand: "Après chaque Palette soustractive ; à garder quelques secondes si un déplacement arrive."
+  Barbouillage:
+    famille: mouvement
+    priorite: moment
+    fait: "Bond de 15 yalms vers l'avant, puis course plus rapide pendant 5 s."
+    quand: "Pour sortir d'une zone ou rejoindre le groupe."
+    par_palier:
+      50: &barbouillage-simple {fait: "Bond de 15 yalms vers l'avant."}
+      60: *barbouillage-simple
+      70: *barbouillage-simple
+      80: *barbouillage-simple
+  Magie prompte:
+    famille: mouvement
+    priorite: moment
+    fait: "Rend votre prochain sort instantané."
+    quand: "Pour lancer un sort long en courant, ou repeindre une esquisse sans s'arrêter."
+    par_palier:
+      100: {pastille: "40 s", quand: "Pour lancer en courant un sort long, comme Gouttes arc-en-ciel ou une esquisse."}
+
+  # --- Préparer, puis déclencher
+  Palette soustractive:
+    famille: preparation
+    priorite: pret
+    pastille: "50 de jauge"
+    fait: "Remplace le combo de couleurs par Glace en cyan, Terre en jaune et Foudre en magenta ; change une Peinture blanche en noire."
+    quand: "Dès que la jauge de palette atteint 50 ; ne jamais la laisser arriver à 100."
+    par_palier:
+      60: &palette-sans-noir {fait: "Remplace le combo de couleurs par Glace en cyan, Terre en jaune et Foudre en magenta ; coûte 50 de jauge."}
+      70: *palette-sans-noir
+      80: *palette-sans-noir
+  Picto Animal:
+    famille: preparation
+    priorite: toujours
+    pastille: "incant. 3 s"
+    fait: "Peint un animal, chacun son tour : Pompon, Ailes, Griffes, Crocs. Instantané hors combat."
+    quand: "Avant le combat, puis à chaque temps mort dès que la toile est vide."
+    par_palier:
+      50: &animal-deux {fait: "Peint un animal, chacun son tour : Pompon, puis Ailes. Instantané hors combat."}
+      60: *animal-deux
+      70: *animal-deux
+      80: *animal-deux
+      90: *animal-deux
+  Imagi Animal:
+    famille: preparation
+    priorite: pret
+    pastille: "40 s ×3"
+    fait: "Déclenche l'animal peint : attaque sur la cible et autour, et donne un symbole. Trois charges."
+    quand: "Dès qu'un animal est peint ; ne pas laisser les charges pleines."
+    par_palier:
+      50: &imagi-animal-deux {pastille: "40 s ×2", fait: "Déclenche l'animal peint : attaque sur la cible et autour, et donne un symbole. Deux charges."}
+      60: *imagi-animal-deux
+      70: *imagi-animal-deux
+      80: *imagi-animal-deux
+      90: *imagi-animal-deux
+  Mognum opus:
+    famille: preparation
+    priorite: pret
+    fait: "Forte attaque en ligne droite ; demande le Symbole Mog, obtenu après Imagi Pompon puis Imagi Ailes."
+    quand: "Dès que le symbole est là, de préférence pendant Imagi Ciel."
+    par_palier:
+      50: &mog-sans-ciel {quand: "Dès que le symbole est là."}
+      60: *mog-sans-ciel
+  Rétribution de Marthym:
+    famille: preparation
+    priorite: pret
+    fait: "Forte attaque en ligne droite, sur le bouton de Mognum opus ; demande le Symbole Marthym, obtenu après les quatre animaux."
+    quand: "Dès que le symbole est là, de préférence pendant Imagi Ciel."
+  Picto Marteau:
+    groupe: [Picto Marteau, Picto Arme]
+    famille: preparation
+    priorite: toujours
+    pastille: "incant. 3 s"
+    fait: "Peint le marteau (bouton Picto Arme). Instantané hors combat."
+    quand: "Avant le combat, puis à chaque temps mort dès que la toile est vide."
+  Imagi Marteau:
+    groupe: [Imagi Marteau, Imagi Arme]
+    famille: preparation
+    priorite: pret
+    pastille: "60 s ×2"
+    fait: "Déclenche le marteau peint (bouton Imagi Arme) : prépare les trois coups du combo Marteau pour 30 s. Deux charges."
+    quand: "Dès que le marteau est peint ; une charge gardée pour Imagi Ciel."
+    par_palier:
+      50: &imagi-marteau-seul {pastille: "60 s", fait: "Déclenche le marteau peint (bouton Imagi Arme) : prépare Tamponnage Marteau pour 30 s.", quand: "Dès que le marteau est peint."}
+      60: *imagi-marteau-seul
+      70: &imagi-marteau-ciel {pastille: "60 s", fait: "Déclenche le marteau peint (bouton Imagi Arme) : prépare Tamponnage Marteau pour 30 s.", quand: "Dès que le marteau est peint ; une fois sur deux pendant Imagi Ciel."}
+      80: *imagi-marteau-ciel
+  Picto Ciel:
+    groupe: [Picto Ciel, Picto Paysage]
+    famille: preparation
+    priorite: toujours
+    pastille: "incant. 3 s"
+    fait: "Peint le ciel étoilé (bouton Picto Paysage). Instantané hors combat."
+    quand: "Avant le combat, puis en temps mort, bien avant la prochaine rafale."
+
+  # --- Rafale
+  Imagi Ciel:
+    groupe: [Imagi Ciel, Imagi Paysage]
+    famille: rafale
+    priorite: pret
+    fait: "+5 % de dégâts pour vous et les équipiers proches pendant 20 s ; offre une Palette soustractive, accélère vos sorts sous le ciel peint et prépare Prisme d'étoiles."
+    quand: "À chaque recharge, avec le Marteau et un Animal déjà peints. Restez sous le ciel peint."
+    par_palier:
+      70: &ciel-simple {fait: "+5 % de dégâts pour vous et les équipiers proches pendant 20 s ; offre une Palette soustractive.", quand: "À chaque recharge, avec le Marteau et un Animal déjà peints."}
+      80: *ciel-simple
+      90: {fait: "+5 % de dégâts pour vous et les équipiers proches pendant 20 s ; offre une Palette soustractive et accélère vos sorts sous le ciel peint."}
+  Prisme d'étoiles:
+    famille: rafale
+    priorite: pret
+    pastille: "instantané"
+    fait: "Fort sort instantané sur la cible et autour, qui soigne un peu le groupe ; possible seulement après Imagi Ciel."
+    quand: "Pendant Imagi Ciel, dans les 20 s."
+  Gouttes arc-en-ciel:
+    famille: rafale
+    priorite: moment
+    pastille: "incant. 4 s"
+    fait: "Fort sort en ligne droite, qui donne une Peinture blanche. Instantané après cinq sorts lancés sous le ciel d'Imagi Ciel."
+    quand: "Dans la rafale, quand il devient instantané. Sinon son incantation de 4 s est trop longue."
+
+  # --- Protection et utilitaire
+  Enduit a tempera:
+    famille: utilitaire
+    priorite: moment
+    fait: "Barrière sur vous, de 20 % de vos PV, pendant 10 s."
+    quand: "Juste avant un coup annoncé."
+  Tempera grassa:
+    famille: utilitaire
+    priorite: moment
+    pastille: "suite"
+    fait: "Change votre Enduit a tempera en barrière de 10 % des PV pour vous et les équipiers proches, pendant 10 s."
+    quand: "Juste après Enduit a tempera, avant un gros dégât de groupe."
+  Embrouillement:
+    famille: utilitaire
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant 15 s."
+    quand: "Juste avant un gros coup du boss."
+    par_palier:
+      50: &embrouillement-court {fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant quelques secondes."}
+      60: *embrouillement-court
+      70: *embrouillement-court
+      80: *embrouillement-court
+      90: *embrouillement-court
+  Stoïcisme:
+    famille: utilitaire
+    priorite: moment
+    fait: "Pendant 6 s, vos sorts ne peuvent pas être interrompus ; annule la plupart des projections et attractions."
+    quand: "Juste avant une projection annoncée."
+  Rêve lucide:
+    famille: utilitaire
+    priorite: moment
+    fait: "Rend des PM peu à peu pendant 21 s."
+    quand: "Dès que vos PM baissent."
+  Sommeil:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    pastille: "incant. 2,5 s"
+    fait: "Endort la cible et les ennemis autour pendant 30 s."
+    quand: "Rarement utile en donjon."
+
+paliers:
+  100:
+    phases:
+      - id: avant
+        titre: "Avant le combat"
+        note: >-
+          Hors combat, les trois esquisses se peignent instantanément : arrivez toujours avec les trois toiles pleines.
+          En combat, chacune demande 3 s d'incantation : repeignez pendant les temps morts.
+        source: game.jobs.pictomancien.a-lancer-des-que-possible
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Picto Animal}
+          - {gcd: Picto Marteau}
+          - {gcd: Picto Ciel}
+          - {repete: "hors combat"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Deux combos de couleurs amènent la jauge à 50 : Palette soustractive, puis Comète en noir et les trois sorts forts.
+          Imagi Animal, Imagi Marteau, Mognum opus et Rétribution de Marthym dès qu'ils sont prêts. Miracle en blanc pour bouger.
+        source: game.jobs.pictomancien.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Feu en rouge}
+          - {gcd: Vent en vert}
+          - {gcd: Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Comète en noir}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Esquisses peintes d'avance. Entre deux sorts : Imagi Animal, Mognum opus ou Rétribution de Marthym. Pour finir, Imagi Marteau et son combo.
+          Un ordre valable, composé d'après les infobulles : la base ne donne pas l'ordre exact du guide.
+          La Palette soustractive est offerte ; cinq sorts sous le ciel peint rendent Gouttes arc-en-ciel instantané.
+        source: game.jobs.pictomancien.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Imagi Ciel, Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {gcd: Comète en noir}
+          - {gcd: Prisme d'étoiles}
+          - {gcd: Gouttes arc-en-ciel}
+          - {repete: "+ Marteau"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : les mêmes combos en version Extra. Le reste ne change pas : esquisses, Comète en noir et Miracle en blanc touchent déjà autour de la cible.
+        source: game.jobs.pictomancien.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Extra Feu en rouge}
+          - {gcd: Extra Vent en vert}
+          - {gcd: Extra Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Extra Glace en cyan}
+          - {gcd: Extra Terre en jaune}
+          - {gcd: Extra Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: marteau
+        titre: "Le marteau, en bougeant"
+        note: >-
+          Trois coups instantanés, toujours critiques : le moment idéal pour se déplacer. Le marteau se repeint ensuite, à l'arrêt.
+        source: game.jobs.pictomancien.specificites
+        nature: composee
+        pas:
+          - {entre: [Imagi Marteau]}
+          - {gcd: Tamponnage Marteau}
+          - {gcd: Brossage Marteau}
+          - {gcd: Finition Marteau}
+          - {gcd: Picto Marteau}
+          - {repete: "à l'arrêt"}
+  90:
+    phases:
+      - id: avant
+        titre: "Avant le combat"
+        note: >-
+          Hors combat, les trois esquisses se peignent instantanément : arrivez toujours avec les trois toiles pleines.
+          En combat, chacune demande 3 s d'incantation : repeignez pendant les temps morts.
+        source: game.jobs.pictomancien.a-lancer-des-que-possible
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Picto Animal}
+          - {gcd: Picto Marteau}
+          - {gcd: Picto Ciel}
+          - {repete: "hors combat"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Deux combos de couleurs amènent la jauge à 50 : Palette soustractive, puis Comète en noir et les trois sorts forts.
+          Imagi Animal, Imagi Marteau et Mognum opus dès qu'ils sont prêts. Miracle en blanc pour bouger.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Feu en rouge}
+          - {gcd: Vent en vert}
+          - {gcd: Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Comète en noir}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Esquisses peintes d'avance. Entre deux sorts : Imagi Animal et Mognum opus. Pour finir, Imagi Marteau et son combo.
+          Un ordre valable, déduit de la rafale du niveau 100 : ni Prisme d'étoiles ni Gouttes arc-en-ciel à ce niveau.
+          La Palette soustractive est offerte par Imagi Ciel.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Imagi Ciel, Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {gcd: Comète en noir}
+          - {repete: "+ Marteau"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : les mêmes combos en version Extra. Le reste ne change pas : esquisses, Comète en noir et Miracle en blanc touchent déjà autour de la cible.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Feu en rouge}
+          - {gcd: Extra Vent en vert}
+          - {gcd: Extra Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Extra Glace en cyan}
+          - {gcd: Extra Terre en jaune}
+          - {gcd: Extra Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: marteau
+        titre: "Le marteau, en bougeant"
+        note: >-
+          Trois coups instantanés, toujours critiques : le moment idéal pour se déplacer. Le marteau se repeint ensuite, à l'arrêt.
+        source: game.jobs.pictomancien.specificites
+        nature: derivee
+        pas:
+          - {entre: [Imagi Marteau]}
+          - {gcd: Tamponnage Marteau}
+          - {gcd: Brossage Marteau}
+          - {gcd: Finition Marteau}
+          - {gcd: Picto Marteau}
+          - {repete: "à l'arrêt"}
+  80:
+    phases:
+      - id: avant
+        titre: "Avant le combat"
+        note: >-
+          Hors combat, les trois esquisses se peignent instantanément : arrivez toujours avec les trois toiles pleines.
+          En combat, chacune demande 3 s d'incantation : repeignez pendant les temps morts.
+        source: game.jobs.pictomancien.a-lancer-des-que-possible
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Picto Animal}
+          - {gcd: Picto Marteau}
+          - {gcd: Picto Ciel}
+          - {repete: "hors combat"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Deux combos de couleurs amènent la jauge à 50 : Palette soustractive, puis les trois sorts forts.
+          Imagi Animal, Imagi Marteau et Mognum opus dès qu'ils sont prêts. Miracle en blanc pour bouger.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Feu en rouge}
+          - {gcd: Vent en vert}
+          - {gcd: Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Esquisses peintes d'avance. Entre deux sorts : Imagi Animal et Mognum opus. Pour finir, Imagi Marteau puis Tamponnage Marteau tant que l'effet dure.
+          Un ordre valable, déduit de la rafale du niveau 100. La Palette soustractive est offerte par Imagi Ciel.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Imagi Ciel, Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "+ Marteau"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : les mêmes combos en version Extra. Le reste ne change pas : esquisses et Miracle en blanc touchent déjà autour de la cible.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Feu en rouge}
+          - {gcd: Extra Vent en vert}
+          - {gcd: Extra Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Extra Glace en cyan}
+          - {gcd: Extra Terre en jaune}
+          - {gcd: Extra Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: marteau
+        titre: "Le marteau, en bougeant"
+        note: >-
+          Tamponnage Marteau est instantané et toujours critique : le moment idéal pour se déplacer. Le marteau se repeint ensuite, à l'arrêt.
+        source: game.jobs.pictomancien.specificites
+        nature: derivee
+        pas:
+          - {entre: [Imagi Marteau]}
+          - {gcd: Tamponnage Marteau}
+          - {repete: "tant qu'il dure"}
+          - {gcd: Picto Marteau}
+          - {repete: "à l'arrêt"}
+  70:
+    phases:
+      - id: avant
+        titre: "Avant le combat"
+        note: >-
+          Hors combat, les trois esquisses se peignent instantanément : arrivez toujours avec les trois toiles pleines.
+          En combat, chacune demande 3 s d'incantation : repeignez pendant les temps morts.
+        source: game.jobs.pictomancien.a-lancer-des-que-possible
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Picto Animal}
+          - {gcd: Picto Marteau}
+          - {gcd: Picto Ciel}
+          - {repete: "hors combat"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Deux combos de couleurs amènent la jauge à 50 : Palette soustractive, puis les trois sorts forts.
+          Imagi Animal, Imagi Marteau et Mognum opus dès qu'ils sont prêts. Pas encore de peinture à ce niveau.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Feu en rouge}
+          - {gcd: Vent en vert}
+          - {gcd: Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Esquisses peintes d'avance. Entre deux sorts : Imagi Animal et Mognum opus. Pour finir, Imagi Marteau puis Tamponnage Marteau tant que l'effet dure.
+          Un ordre valable, déduit de la rafale du niveau 100. La Palette soustractive est offerte par Imagi Ciel.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Imagi Ciel, Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "+ Marteau"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : les mêmes combos en version Extra. Les esquisses ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Feu en rouge}
+          - {gcd: Extra Vent en vert}
+          - {gcd: Extra Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Extra Glace en cyan}
+          - {gcd: Extra Terre en jaune}
+          - {gcd: Extra Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: marteau
+        titre: "Le marteau, en bougeant"
+        note: >-
+          Tamponnage Marteau est instantané et toujours critique : le moment idéal pour se déplacer. Le marteau se repeint ensuite, à l'arrêt.
+        source: game.jobs.pictomancien.specificites
+        nature: derivee
+        pas:
+          - {entre: [Imagi Marteau]}
+          - {gcd: Tamponnage Marteau}
+          - {repete: "tant qu'il dure"}
+          - {gcd: Picto Marteau}
+          - {repete: "à l'arrêt"}
+  60:
+    phases:
+      - id: avant
+        titre: "Avant le combat"
+        note: >-
+          Hors combat, les deux esquisses se peignent instantanément : arrivez toujours avec les deux toiles pleines.
+          En combat, chacune demande 3 s d'incantation : repeignez pendant les temps morts.
+        source: game.jobs.pictomancien.a-lancer-des-que-possible
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Picto Animal}
+          - {gcd: Picto Marteau}
+          - {repete: "hors combat"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Deux combos de couleurs amènent la jauge à 50 : Palette soustractive, puis les trois sorts forts.
+          Imagi Animal, Imagi Marteau et Mognum opus dès qu'ils sont prêts.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Feu en rouge}
+          - {gcd: Vent en vert}
+          - {gcd: Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Glace en cyan}
+          - {gcd: Terre en jaune}
+          - {gcd: Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : les mêmes combos en version Extra. Les esquisses ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Feu en rouge}
+          - {gcd: Extra Vent en vert}
+          - {gcd: Extra Eau en bleu}
+          - {repete: "× 2"}
+          - {entre: [Palette soustractive]}
+          - {gcd: Extra Glace en cyan}
+          - {gcd: Extra Terre en jaune}
+          - {gcd: Extra Foudre en magenta}
+          - {repete: "en boucle"}
+      - id: marteau
+        titre: "Le marteau, en bougeant"
+        note: >-
+          Tamponnage Marteau est instantané et toujours critique : le moment idéal pour se déplacer. Le marteau se repeint ensuite, à l'arrêt.
+        source: game.jobs.pictomancien.specificites
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Imagi Marteau]}
+          - {gcd: Tamponnage Marteau}
+          - {repete: "tant qu'il dure"}
+          - {gcd: Picto Marteau}
+          - {repete: "à l'arrêt"}
+  50:
+    phases:
+      - id: avant
+        titre: "Avant le combat"
+        note: >-
+          Hors combat, les deux esquisses se peignent instantanément : arrivez toujours avec les deux toiles pleines.
+          En combat, chacune demande 3 s d'incantation : repeignez pendant les temps morts.
+        source: game.jobs.pictomancien.a-lancer-des-que-possible
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Picto Animal}
+          - {gcd: Picto Marteau}
+          - {repete: "hors combat"}
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo de couleurs, en boucle : ni jauge ni Palette soustractive à ce niveau.
+          Imagi Animal, Imagi Marteau et Mognum opus dès qu'ils sont prêts.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Feu en rouge}
+          - {gcd: Vent en vert}
+          - {gcd: Eau en bleu}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : le combo de couleurs en version Extra. Les esquisses ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.pictomancien.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Feu en rouge}
+          - {gcd: Extra Vent en vert}
+          - {gcd: Extra Eau en bleu}
+          - {repete: "en boucle"}
+      - id: marteau
+        titre: "Le marteau, en bougeant"
+        note: >-
+          Tamponnage Marteau est instantané et toujours critique : le moment idéal pour se déplacer. Le marteau se repeint ensuite, à l'arrêt.
+        source: game.jobs.pictomancien.specificites
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Imagi Marteau]}
+          - {gcd: Tamponnage Marteau}
+          - {repete: "tant qu'il dure"}
+          - {gcd: Picto Marteau}
+          - {repete: "à l'arrêt"}
