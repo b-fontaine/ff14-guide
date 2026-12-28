@@ -6,7 +6,7 @@ resume: "Soins d'Addersgall et hors GCD d'abord, Dosis eucrasique en continu, Ph
 tags: [sage, rotation, priorité, donjon, PM]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -31,7 +31,7 @@ Contexte : rotation du Sage au niveau 100 puis par palier. Guides : The Balance 
 ## Par palier (The Balance 7.3) `[R]`
 | Palier | À retenir |
 |---|---|
-| 70 | Haima, Rizomata, Holos, Kerachole régénérant ; Toxikon sur trash sans lancer Diagnosis eucrasique exprès |
+| 70 | Haima, Rizomata, Holos ; Kerachole régénérant à partir du niveau 78 seulement (trait Kerachole amélioré `[O]`) ; Toxikon sur trash sans lancer Diagnosis eucrasique exprès |
 | 80 | Panhaima alterné avec Haima ; Dyskrasia eucrasique (82) ; Krasis (86) avant les soins |
 | 90 | Pneuma (soin sans coût de dégâts) ; Soteria 60 s et Dosis III / Toxikon II à 360 (94) ; Psyché ; Prognosis eucrasique II (96) |
 | 100 | Philosophia avec Physis (15 s) et Prognosis eucrasique II |

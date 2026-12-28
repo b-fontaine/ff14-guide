@@ -6,7 +6,7 @@ resume: "Table des 38 actions du Pistosabreur avec niveau, nom français et angl
 tags: [pistosabreur, tank, competences]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -34,7 +34,7 @@ Actions du Pistosabreur au patch 7.58, d'après le Guide des jobs officiel FR (7
 | 30 | Frappe explosive | Burst Strike | Technique d'arme | 2,5 s | Puissance 420 ; consomme une cartouche |
 | 38 | Nébuleuse | Nebula | Aptitude | 120 s | −30 % de dégâts subis, 15 s (remplacée par Grande nébuleuse au niv. 92) |
 | 40 | Massacre démoniaque | Demon Slaughter | Technique d'arme | 2,5 s | Zone ; suite de Tranchage démoniaque ; une cartouche |
-| 45 | Aurore | Aurora | Aptitude | 60 s | Soin sur la durée sur la cible, 2 charges |
+| 45 | Aurore | Aurora | Aptitude | 60 s | Soin sur la durée sur la cible (puissance 300, 18 s) ; 1 charge, 2 à partir du niveau 84 (trait Aurore améliorée) |
 | 50 | Bolide | Superbolide | Aptitude | 360 s | Réduit les PV à 50 % ; quasi invulnérable 10 s |
 | 54 | Rupture sonique | Sonic Break | Technique d'arme | 2,5 s | Attaque et dégâts sur la durée ; demande Rupture sonique préparée |
 | 56 | Trajectoire optimale | Trajectory | Aptitude | 30 s | Saut vers la cible (2 charges) |
@@ -42,7 +42,7 @@ Actions du Pistosabreur au patch 7.58, d'après le Guide des jobs officiel FR (7
 | 60 | Griffe sauvage | Savage Claw | Technique d'arme | 2,5 s | Suite de Croc pugnace (500) |
 | 60 | Serre vicieuse | Wicked Talon | Technique d'arme | 2,5 s | Suite de Griffe sauvage (560) |
 | 62 | Arc de choc | Bow Shock | Aptitude | 60 s | Zone avec dégâts sur la durée |
-| 64 | Cœur de Lumière | Heart of Light | Aptitude | 90 s | Réduit les dégâts subis par vous et les alliés proches, 15 s |
+| 64 | Cœur de Lumière | Heart of Light | Aptitude | 90 s | Réduit de 5 % les dégâts physiques et de 10 % les dégâts magiques subis par vous et les alliés proches, 15 s |
 | 68 | Cœur de pierre | Heart of Stone | Aptitude | 25 s | −15 % de dégâts subis, sur vous ou un allié ciblé |
 | 70 | Consécution | Continuation | Aptitude | 1 s | Se transforme selon l'action précédente |
 | 70 | Arrachage de la jugulaire | Jugular Rip | Aptitude | 1 s | Suite de Croc pugnace (220) |

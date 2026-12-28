@@ -6,7 +6,7 @@ resume: "Le Pistosabreur est le tank le plus nerveux : cartouches, rafale dense 
 tags: [pistosabreur, tank, specificites]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 sources:
   - sources/game/jobs-tanks.md#pistosabreur
@@ -19,7 +19,7 @@ Comparaison avec les autres tanks (rôle : [[game.roles.tank.carrefour]]).
 
 **Forces**
 - Cœur de pierre / Cœur de corindon (25 s) : −15 % de dégâts sur soi ou un allié, souvent disponible `[O]`.
-- Cœur de Lumière : protection de groupe ; Aurore : soin sur la durée sur un allié (2 charges) `[O]`.
+- Cœur de Lumière : protection de groupe ; Aurore : soin sur la durée sur un allié (2 charges à partir du niveau 84) `[O]`.
 - Grande nébuleuse : −40 % de dégâts et +20 % de PV max `[O]`.
 - Bolide (360 s) : quasi invulnérable 10 s `[O]`.
 - Rafale riche : beaucoup d'actions à placer, ce qui plaît aux joueurs actifs `[R]`.

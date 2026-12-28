@@ -6,7 +6,7 @@ resume: "Foudre majeure, Amplificateur, Manalignements et Polyglotte sont à uti
 tags: [mage-noir, aptitudes, a-utiliser]
 publics: [reprise, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -25,4 +25,6 @@ Contexte : actions du Mage noir qui se rechargent et qu'il faut relancer dès qu
 | Xénoglossie (niv 80) / Infect (niv 70) | ne pas laisser le Polyglotte à son maximum | max 2 au niveau 80, 3 au niveau 98 |
 | Paradoxe (niv 90) | à chaque phase (feu comme glace) | donne Pyromane en phase de feu |
 
-**Erreurs à éviter** : finir un combat avec des points de Polyglotte inutilisés ; lancer Méga Glace en Feu astral sans l'aide de Transposition ou de Triple sort (pénalité de 30 % de temps de lancement) `[R]`.
+**Erreurs à éviter** : finir un combat avec des points de Polyglotte inutilisés `[R]`.
+
+**Méga Glace en Feu astral** : pas de pénalité. Au degré maximal de Feu astral, le temps de lancement des sorts de glace est divisé par deux (trait Maîtrise des polarités III, niveau 35) `[O]`.
