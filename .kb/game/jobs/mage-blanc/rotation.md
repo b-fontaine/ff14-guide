@@ -26,7 +26,7 @@ Contexte : rotation du Mage blanc au niveau 100, puis par palier. Guides : The B
 
 ## Dégâts, niveau 100 `[R]`
 - **Mono-cible** : Lumen toujours actif ; Méga Chatoiement entre deux ; une aptitude à chaque GCD ; Assises et Présence d'esprit à chaque recharge ; Giga Chatoiement (3 charges) pendant Présence d'esprit.
-- **Multi-cibles** : Méga Miracle surtout en donjon, quand plusieurs monstres sont groupés (il les étourdit 4 s `[O]`) ; Offrande de misère est un gain avec plusieurs cibles ; Assises rentable dès ~2 cibles. Le nombre de cibles à partir duquel Miracle vaut mieux que Chatoiement, en donjon comme en raid, n'est pas confirmé `[?]`.
+- **Multi-cibles** : Méga Miracle surtout en donjon, quand plusieurs monstres sont groupés (il les étourdit 4 s `[O]`) ; Offrande de misère est un gain avec plusieurs cibles ; Assises touche tous les ennemis alentour et se lance à chaque recharge, quel que soit leur nombre (pas de seuil dans le jeu `[O]`). Le nombre de cibles à partir duquel Miracle vaut mieux que Chatoiement, en donjon comme en raid, n'est pas confirmé `[?]`.
 - **PM** : Rêve lucide vers 80 % ; soins à Lys gratuits ; Sponte pour les soins coûteux et Vie ; la Piété règle la régénération de PM.
 
 ## Par palier de niveau `[R]` (The Balance, 7.3)
