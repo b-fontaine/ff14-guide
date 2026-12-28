@@ -117,7 +117,7 @@ Reste mal exprimé : le cycle des quatre animaux et de leurs symboles (texte seu
 
 ### Rôdeur vipère
 
-Fiche écrite en brouillon (`rodeur-vipere.yaml`, premier DPS de mêlée ; clé de rôle `dps-melee`). Ce que l'essai a donné :
+Fiche écrite, relue par le propriétaire et publiée (`rodeur-vipere.yaml`, premier DPS de mêlée ; clé de rôle `dps-melee`). Ce que l'essai a donné :
 
 - **Colonnes.** Cinq familles pour la mêlée : combos, jauge et charges, rafale, plusieurs ennemis, bouger et se protéger. Les titres sont ceux du rôle, pas du job : les Anneaux se rangent sous « Jauge et charges ».
 - **Positionnels.** Le champ `position`, ajouté pour ce job.
