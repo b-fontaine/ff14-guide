@@ -74,7 +74,7 @@ Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans
 
 ## Ce que le format ne décrit pas encore
 
-Les vingt et un jobs de combat ont une fiche. Ce qui suit garde, job par job, ce que l'écriture a appris du format. Trois manques relevés par les fiches en brouillon ont été comblés depuis : l'aptitude qui prend la place d'un coup (`occupe_gcd`), le pas sous condition, au choix ou d'ordre libre (`libre`), la position qui change selon le palier (`par_palier`). Les fiches publiées avant ces ajouts ne s'en servent pas : y recourir demande une relecture du propriétaire.
+Les vingt et un jobs de combat ont une fiche, relue par le propriétaire et publiée. Ce qui suit garde, job par job, ce que l'écriture a appris du format. Trois manques relevés en écrivant les quatorze dernières fiches ont été comblés depuis : l'aptitude qui prend la place d'un coup (`occupe_gcd`), le pas sous condition, au choix ou d'ordre libre (`libre`), la position qui change selon le palier (`par_palier`). Les sept premières fiches publiées (Astromancien, Paladin, Pictomancien, Rôdeur vipère, Machiniste, Sage, Chevalier noir) ne s'en servent pas : y recourir demande une relecture du propriétaire.
 
 Restent du texte, par décision : les jauges et leurs seuils, les effets à entretenir (dégâts sur la durée, bonus de combo), les boutons qui se transforment (pastilles, `lignee`, `groupe`).
 
@@ -109,7 +109,7 @@ Fiche écrite, relue par le propriétaire et publiée (`machiniste.yaml`, premie
 
 ### Samouraï
 
-Fiche écrite, en brouillon (`samourai.yaml`).
+Fiche écrite, relue par le propriétaire et publiée (`samourai.yaml`).
 
 - **Combos à embranchements.** Trois combos (Gekkô, Kasha, Yukikaze) partent du même premier coup et leur ordre est libre : la frise les aligne dans un cadre `libre: "ordre libre"`, le gros coup à trois sceaux reste hors du cadre.
 - **Sceaux et Kenki.** Par la `pastille` (« 1 sceau », « 25 Kenki · 60 s ») et le mode d'emploi : un décompte ou un seuil de jauge n'a pas de champ.
@@ -166,7 +166,7 @@ Reste mal exprimé : sur l'aide-mémoire, un sort représente parfois sa paire (
 
 ### Ninja
 
-Fiche écrite, en brouillon (`ninja.yaml`). C'est elle qui a demandé `occupe_gcd` et la position par palier.
+Fiche écrite, relue par le propriétaire et publiée (`ninja.yaml`). C'est elle qui a demandé `occupe_gcd` et la position par palier.
 
 - **Signes et ninjutsu.** Tous portent `occupe_gcd: true` et se dessinent sur la rangée du bas : Ten, Chi, Jin, puis Suiton, avant les aptitudes de la rafale. Ten, Chi et Jin ont chacun une entrée hors aide-mémoire (`memo: false`) pour que la frise montre leur icône ; l'aide-mémoire garde le `groupe` « Ten, Chi, Jin ». La combinaison reste aussi dans la `pastille` du ninjutsu (« Ten → Chi »).
 - **Sous Ten Chi Jin.** Chaque signe lance aussitôt un ninjutsu : la frise dessine les trois ninjutsu obtenus, la note dit quels signes presser.
@@ -175,9 +175,9 @@ Fiche écrite, en brouillon (`ninja.yaml`). C'est elle qui a demandé `occupe_gc
 
 Reste mal exprimé : les variantes d'une même combinaison de signes (Jin puis Chi donne aussi Raiton), dites dans le `quand` ; la frise ne dessine une position que sous un coup de la rangée du bas, pas sous une aptitude (Attaque sournoise n'a sa marque que dans la liste des sorts).
 
-### Les autres brouillons
+### Les autres fiches à cadre
 
-Les cadres `libre` posés dans les fiches en brouillon, tous tirés d'une phrase que la note de la frise disait déjà :
+Les cadres `libre` posés dans les fiches publiées avec le Ninja, tous tirés d'une phrase que la note de la frise disait déjà :
 
 - **Sous condition.** Barde (Flèche rayonnante, Morsure de l'ombre : « si allumée »), Danseur (Cascade inversée, Fontaine en cascade et leurs équivalents de zone ; les pas de danse « selon la jauge »), Mage rouge (VerFeu, VerTerre : « sinon À-coup », puisque le sort court part de toute façon), Pistosabreur (Frappe explosive : « si barillet plein »).
 - **Au choix.** Guerrier (troisième coup du combo), Mage rouge (VerBrasier ou VerMiracle : « selon le mana »), Mage blanc (les trois lys), Érudit (les trois charges de Flux d'éther : « selon le besoin »), Mage noir (Paradoxe en phase de feu : « où vous voulez »).
