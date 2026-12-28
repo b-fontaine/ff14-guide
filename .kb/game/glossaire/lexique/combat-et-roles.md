@@ -26,8 +26,8 @@ liens: [game.roles.notions-de-combat.inimitie, game.roles.tank.carrefour, game.g
 | Mitigation | *Mitigation* | Réduction de dégâts |
 | Transcendance | *Limit Break* (LB) | Jauge de groupe `[R]` |
 | Dérobade | *Shirk* | Cède de l'inimitié `[O]` |
-| Affaiblissement | *Weakness* | Malus temporaire après avoir été relevé (on dit aussi « faiblesse ») `[O]` |
-| Job restreint | *Limited Job* | Mage bleu, Dresseur : hors missions aléatoires ordinaires (on lit aussi « job limité ») `[O]` |
+| Affaiblissement | *Weakness* | Nom `[O]` ; malus temporaire après avoir été relevé `[M]` (on dit aussi « faiblesse ») |
+| Job restreint | *Limited Job* | Nom `[O]` ; Mage bleu et Dresseur `[O]`, hors missions aléatoires ordinaires `[R]` (on lit aussi « job limité ») |
 
 `[O]` : nom français lu dans les données du jeu (XIVAPI v2, `language=fr`, 2026-12-29) : « Inimitié » (`Addon` 721), « Transcendance » (`Action` 209, `Addon` 1190), rôles (`Addon` 1082 à 1086), « Affaiblissement » (`Status` 43), « Job restreint » (`Addon` 10570).
 

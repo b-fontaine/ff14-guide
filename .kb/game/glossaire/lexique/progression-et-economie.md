@@ -20,9 +20,9 @@ liens: [game.guides.debuter.carrefour, game.guides.niveau-max.carrefour, game.gl
 | Poétique | *Poetics* | Monnaie | [V] |
 | Mémoquartz allagois poétique, mathématique, mnémonique | *Allagan Tomestone of Poetics*, *of Mathematics*, *of Mnemonics* | Les trois mémoquartz de la 7.58 | [O] |
 | Vent éthéré (dit aussi « courant éthéré ») | *Aether Current* | Vol | [O] |
-| Sous-lieutenant | *Second Lieutenant* | Rang de grande compagnie | [O] |
+| Sous-lieutenant | *Second Lieutenant* (*Second Storm Lieutenant* au Maelstrom) | Rang de grande compagnie | [O] |
 | Bonus d'arsenal | *Armoury Bonus* | XP | [O] |
-| Bonus de repos | *rested bonus* | XP gagnée en se déconnectant dans un lieu de repos | [O] |
+| Bonus de repos | *rested bonus* | XP | [O] |
 | Coiffeuse mirage (la base disait « commode à mirages ») | *Glamour Dresser* | Apparence | [O] |
 | Prisme mirage | *Glamour Prism* | Apparence | [O] |
 | Avoir d'artisan (bleu), assignat mauve d'artisan | *Blue Crafters' Scrip Token*, *Purple Crafters' Scrip* | Monnaies d'artisanat | [O] |

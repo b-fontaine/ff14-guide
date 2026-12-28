@@ -67,9 +67,9 @@ Le **bonus d'arsenal** (*Armoury Bonus*) s'ajoute à l'expérience d'un job de c
 La mission aléatoire de gain de niveaux accepte les groupes de 1 à 4 joueurs et donne chaque jour un supplément quand votre rôle (tank, soigneur ou DPS) est « en demande » `[R]` : [[game.systemes.roulettes.bonus-de-role-en-demande]]. Le reste du tableau des missions aléatoires : [[game.systemes.roulettes.carrefour]].
 
 ### Donjons sans fond
-- Le Palais des morts (niveaux 1 à 60, 200 étages, que le jeu appelle « sous-sols ») : on peut repartir du 51e sous-sol une fois le 50e passé `[R]`, avec la quête de suite du donjon `[O]` ; finir le 50e sous-sol est exigé pour ouvrir les trois autres donjons `[O]`.
-- Le Pilier des Cieux (de 61 à 70 `[O]`) et Eurêka Orthos (de 81 à 90 `[O]`) : à partir du 31e étage, seules les équipes fixes entrent, pas les équipes formées par le jeu (« groupage ») `[O]`.
-- Le Sanctuaire des pèlerins (91 à 100 `[O]`) est le seul où le groupage reste possible au-delà de la zone 30 (ses étages s'appellent « zones »), à condition d'avoir assez amélioré ses substrats `[O]`.
+- Le Palais des morts (niveaux 1 à 60, 200 étages, que le jeu appelle « sous-sols ») : on peut repartir du 51e sous-sol une fois le 50e passé `[R]`, avec la quête de suite du donjon ; finir le 50e sous-sol est exigé pour ouvrir les trois autres donjons. Ces deux points sont `[O]` dans les notes des donjons sans fond (notes de mise à jour du Lodestone), non relus ici.
+- Le Pilier des Cieux (de 61 à 70 `[O]`) et Eurêka Orthos (de 81 à 90 `[O]`) : à partir du 31e étage, seules les équipes fixes entrent, pas les équipes formées par le jeu (« groupage ») ; `[O]` d'après les mêmes notes.
+- Le Sanctuaire des pèlerins (91 à 100 `[O]`) est le seul où le groupage reste possible au-delà de la zone 30 (ses étages s'appellent « zones »), à condition d'avoir assez amélioré ses substrats magiques (l'arme et l'armure propres au donjon) ; `[O]` d'après les mêmes notes.
 - Dans le Palais des morts, aucun rôle n'est imposé : un soigneur n'est pas toujours là, d'où l'intérêt des potions `[R]`.
 
 ## Les bonus d'expérience à empiler

@@ -92,7 +92,7 @@ Lus pour la note nouvelle : Bestiaire (MainCommand#8), Contrats de chasse (Addon
 | `niveau-max/contenus-niveau-100.md` | Experts, Défis, Raids normaux, Raids en alliance | expert, défis, raids normaux, raids en alliance | ContentRoulette#5, 6, 17, 15 |
 | `niveau-max/monter-ses-autres-jobs.md` | Bozja et Zadnor | Front sud de Bozja ; Hauts plateaux de Zadnor | ContentFinderCondition#735 ; PlaceName#3662 |
 | `niveau-max/monter-ses-autres-jobs.md` | Repos (*rested EXP*) | Bonus de repos (*rested bonus*) | Completion#1315 |
-| `niveau-max/monter-ses-autres-jobs.md` | Pilier des Cieux 60-70 ; « étage 50 », « groupes constitués par le jeu » | 61-70 ; 50e sous-sol, équipes fixes et groupage, zones | `quand-les-debloquer.md`, `fonctionnement.md`, `pilier-des-cieux.md`, `sanctuaire-des-pelerins.md` de `main` |
+| `niveau-max/monter-ses-autres-jobs.md` | chiffre corrigé : Pilier des Cieux 60-70 ; « étage 50 », « groupes constitués par le jeu » | 61-70 ; 50e sous-sol, équipes fixes et groupage, zones | `quand-les-debloquer.md`, `fonctionnement.md`, `pilier-des-cieux.md`, `sanctuaire-des-pelerins.md` de `main` |
 | `reprise/guides-perimes.md` | *Redraw* ; Astrodyne ; Lame étripante | Retirage ; Astrodynamie ; Lame étripante (*Goring Blade*) | Action#3593, 25870, 3538 |
 | `reprise/campagne-de-retour.md` | plumes de chocobo doré | pennes de chocobo doré | Item#12994 |
 
@@ -124,7 +124,7 @@ Toutes de la feuille `Action`, catégorie « Transcendance », lues ligne par li
 
 Les 24 actions de rôle des cinq tableaux ont été relues (`Action`, lignes 7531, 7540, 7533, 7538, 7535, 7548, 7537, 7541, 7863, 7542, 7549, 7546, 7554, 7553, 7557, 7551, 7560, 25880, 7562, 7561, 7559, 16560, 7568, 7571) : nom français, nom anglais, niveau, recharge, incantation, charges et type concordent tous avec les notes. Magie prompte a 60 s de recharge dans la feuille ; les 40 s viennent du trait de niveau 94.
 
-Traits de rôle (`Trait` 639 à 644, effets repris des notes `traits-par-niveau.md` de `main`) : Rempart amélioré (94), Rétorsion améliorée (98, 15 s), Restreinte améliorée (98, 15 s), Second souffle amélioré (94, puissance 800), Embrouillement amélioré (98, 15 s), Magie prompte améliorée (94, 40 s). Trois tableaux donnaient « 15 s » ou « puissance 800 » sans dire que c'est à partir du niveau 98 ou 94 : précisé.
+Traits de rôle (`Trait` 639 à 644, effets repris des notes `traits-par-niveau.md` de `main`) : Rempart amélioré (94), Rétorsion améliorée (98, 15 s), Restreinte améliorée (98, 15 s), Second souffle amélioré (94, puissance 800), Embrouillement amélioré (98, 15 s), Magie prompte améliorée (94, 40 s). Trois tableaux donnaient « 15 s » ou « puissance 800 » sans dire que c'est à partir du niveau 98 ou 94 : précisé. Le tableau du DPS de mêlée gagne le chiffre « puissance 800 » pour Second souffle, et celui du tank « +15 % de soins reçus » et « 15 s » : chiffres repris des notes `traits-par-niveau.md`, pas de la feuille `Trait` (qui n'a été lue que pour les noms). « Durée d'avant non donnée par le jeu » reprend aussi ces notes.
 
 Écart relevé : `dps-magique/jobs-pour-debuter.md` dit, d'après le wiki, que le Mage bleu n'a pas d'actions de rôle ; la colonne `ClassJobCategory` des cinq actions de rôle magiques contient le Mage bleu (MBU). Affirmation gardée, étiquetée `[?]`, avec ce constat.
 
@@ -173,7 +173,7 @@ Listes de jobs par rôle (quatre tanks, quatre soigneurs, six DPS de mêlée, tr
 | `roles/notions-de-combat/positionnels.md` | Vrai Nord : niveau, recharge, charges | la définition du positionnel |
 | `roles/notions-de-combat/statistiques.md` | les sept noms de statistiques | ce que fait chaque statistique |
 
-Aucun conseil de jeu ni aucun chiffre n'a été changé dans ces notes.
+Aucun conseil ni aucun chiffre existant n'a été changé dans ces notes. Quatre ajouts de fait, tous lus : le niveau de départ 80 du Rôdeur vipère (`dps-melee/jobs-pour-debuter.md`), le constat sur le Mage bleu et les actions de rôle (`dps-magique/jobs-pour-debuter.md`), la séparation Vivacité / Célérité (`statistiques.md`, noms seuls ; « techniques d'arme » et « sorts » restent `[M]`), la répartition des classes par cité passée de `[M]` à `[O]`.
 
 <a id="perime"></a>
 
@@ -205,6 +205,9 @@ Contenu non modifié sur ce point, à reprendre après la lettre du producteur d
 
 ## Limites
 
+- Dans `monter-ses-autres-jobs.md`, trois puces sur les donjons sans fond sont réécrites d'après les notes de `main` ; leur `[O]` est celui de ces notes (Lodestone), pas une lecture de feuille.
+- « Matière sombre » : la feuille n'a que des lignes par grade (`Item` 33916, « Matière sombre grade VIII ») ; « Sous-lieutenant » : la feuille donne l'anglais *Second Storm Lieutenant*. « Jauge de chaleur » a un homonyme anglais (`Completion` 2940, « Thermovoltmètre ») : la ligne 2926 est retenue pour le Machiniste sans preuve de feuille.
+- Une relecture indépendante du diff (sous-agent, lecture seule) a recoupé environ 110 paires de noms avec les feuilles, sans écart de nom ; ses remarques sur les étiquettes sont intégrées ci-dessus.
 - Rien n'a été contrôlé en jeu : ordre des menus, chemins, affichage à la manette.
 - Les coordonnées, prix, pourcentages, durées et plafonds des notes n'ont pas été relus, hors actions de rôle et Vrai Nord.
 - Les effets des transcendances et des statistiques ne sont pas dans les feuilles lues.
