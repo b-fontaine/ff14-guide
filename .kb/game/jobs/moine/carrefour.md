@@ -27,6 +27,7 @@ liens:
 - game.jobs.moine.rotation
 - game.jobs.moine.specificites
 - game.jobs.moine.statistiques-materias
+- game.jobs.moine.traits-par-niveau
 - game.roles.dps-melee.carrefour
 ---
 Le Moine (*Monk*, MNK) est le DPS de mêlée qui se bat à mains nues. Il enchaîne trois postures (opo-opo, raptor, coeurl) et gagne des chakras. Il se débloque au niveau 30 depuis pugiliste. Rôle : [[game.roles.dps-melee.carrefour]].
@@ -37,6 +38,7 @@ Notes de ce sujet :
 - [[game.jobs.moine.deblocage]] : classe de base, quêtes, PNJ.
 - [[game.jobs.moine.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.moine.competences-1-50]] et [[game.jobs.moine.competences-51-100]] : toutes les actions, traits et jauges.
+- [[game.jobs.moine.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.moine.specificites]] : ce qui le distingue des autres mêlées.
 - [[game.jobs.moine.a-lancer-des-que-possible]] : buffs et aptitudes à utiliser à chaque recharge.
 - [[game.jobs.moine.a-garder]] : à réserver (Fraternité, Vrai Nord, défensifs, déplacements).

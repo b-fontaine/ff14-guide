@@ -23,6 +23,7 @@ liens:
 - game.jobs.paladin.rotation
 - game.jobs.paladin.specificites
 - game.jobs.paladin.statistiques-materias
+- game.jobs.paladin.traits-par-niveau
 - game.roles.tank.carrefour
 ---
 
@@ -35,6 +36,7 @@ Rôle : voir [[game.roles.tank.carrefour]] ; vocabulaire : [[game.glossaire.lexi
 - [[game.jobs.paladin.deblocage]] : où et comment le débloquer.
 - [[game.jobs.paladin.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.paladin.competences]] : toutes les actions avec niveau et recharge.
+- [[game.jobs.paladin.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.paladin.specificites]] : ce qui le distingue des autres tanks.
 - [[game.jobs.paladin.a-lancer-des-que-possible]] : les actions à enchaîner dès qu'elles sont prêtes.
 - [[game.jobs.paladin.a-garder]] : invulnérabilité, grosses mitigations, protections.

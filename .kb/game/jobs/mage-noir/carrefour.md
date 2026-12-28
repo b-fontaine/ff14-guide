@@ -29,6 +29,7 @@ liens:
 - game.jobs.mage-noir.specificites
 - game.jobs.mage-noir.statistiques-materias
 - game.jobs.mage-noir.traits-et-jauge
+- game.jobs.mage-noir.traits-par-niveau
 - game.jobs.pictomancien.carrefour
 - game.roles.dps-magique.carrefour
 ---
@@ -40,6 +41,7 @@ Notes du sujet :
 - [[game.jobs.mage-noir.deblocage]] : où et quand l'obtenir.
 - [[game.jobs.mage-noir.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.mage-noir.competences-1-50]] et [[game.jobs.mage-noir.competences-51-100]] : toutes les actions ; [[game.jobs.mage-noir.traits-et-jauge]] : traits et jauges.
+- [[game.jobs.mage-noir.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.mage-noir.specificites]] : ce qui distingue ce job, forces et faiblesses.
 - [[game.jobs.mage-noir.a-lancer-des-que-possible]] et [[game.jobs.mage-noir.a-garder]] : actions à utiliser tout de suite, ou à réserver.
 - [[game.jobs.mage-noir.rotation]] : la boucle de sorts, avec une version minimale.

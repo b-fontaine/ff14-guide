@@ -27,6 +27,7 @@ liens:
 - game.jobs.ninja.rotation
 - game.jobs.ninja.specificites
 - game.jobs.ninja.statistiques-materias
+- game.jobs.ninja.traits-par-niveau
 - game.roles.dps-melee.carrefour
 ---
 Le Ninja (*Ninja*, NIN) se bat aux dagues, enchaîne des mudrâs (Ten, Chi, Jin) pour lancer des ninjutsu (feu, foudre, eau…) et dépense une jauge de Ninki. Il se débloque au niveau 30 depuis surineur (*Rogue*). Rôle : [[game.roles.dps-melee.carrefour]].
@@ -37,6 +38,7 @@ Notes de ce sujet :
 - [[game.jobs.ninja.deblocage]] : classe de base, quêtes, PNJ.
 - [[game.jobs.ninja.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.ninja.competences-1-50]] et [[game.jobs.ninja.competences-51-100]] : actions, traits, jauges.
+- [[game.jobs.ninja.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.ninja.mudras-ninjutsu]] : les ninjutsu et leurs combinaisons de mudrâs.
 - [[game.jobs.ninja.specificites]] : ce qui le distingue des autres mêlées.
 - [[game.jobs.ninja.a-lancer-des-que-possible]] : à utiliser à chaque recharge.

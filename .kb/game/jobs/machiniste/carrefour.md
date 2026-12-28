@@ -27,6 +27,7 @@ liens:
 - game.jobs.machiniste.rotation
 - game.jobs.machiniste.specificites
 - game.jobs.machiniste.statistiques-materias
+- game.jobs.machiniste.traits-par-niveau
 - game.roles.dps-distance-physique.carrefour
 ---
 Le Machiniste est un tireur à armes à feu, dernier arrivé des archers de Heavensward ; il fait partie des DPS physiques à distance ([[game.roles.dps-distance-physique.carrefour]]).
@@ -43,6 +44,7 @@ Le Machiniste est un tireur à armes à feu, dernier arrivé des archers de Heav
 - [[game.jobs.machiniste.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.machiniste.competences-1-50]] : actions des niveaux 1 à 50 et actions de rôle.
 - [[game.jobs.machiniste.competences-51-100]] : actions de 52 à 100, traits, jauges.
+- [[game.jobs.machiniste.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.machiniste.specificites]] : ce qui le distingue, forces, faiblesses.
 - [[game.jobs.machiniste.a-lancer-des-que-possible]] : outils à lancer dès qu'ils sont prêts.
 - [[game.jobs.machiniste.a-garder]] : Tacticien, Brise-arme, interruption, Flambée.

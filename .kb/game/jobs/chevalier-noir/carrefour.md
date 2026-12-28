@@ -23,6 +23,7 @@ liens:
 - game.jobs.chevalier-noir.rotation
 - game.jobs.chevalier-noir.specificites
 - game.jobs.chevalier-noir.statistiques-materias
+- game.jobs.chevalier-noir.traits-par-niveau
 - game.roles.tank.carrefour
 ---
 
@@ -35,6 +36,7 @@ Rôle : voir [[game.roles.tank.carrefour]] ; vocabulaire : [[game.glossaire.lexi
 - [[game.jobs.chevalier-noir.deblocage]] : où et comment le débloquer.
 - [[game.jobs.chevalier-noir.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.chevalier-noir.competences]] : toutes les actions avec niveau et recharge.
+- [[game.jobs.chevalier-noir.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.chevalier-noir.specificites]] : ce qui le distingue des autres tanks.
 - [[game.jobs.chevalier-noir.a-lancer-des-que-possible]] : les actions à enchaîner dès qu'elles sont prêtes.
 - [[game.jobs.chevalier-noir.a-garder]] : Mort-vivant, Vigile ténébreux, Nuit noirissime, protections.
