@@ -1,0 +1,610 @@
+# Fiche du Machiniste : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Relue par le propriétaire le 2026-12-28 : publiée.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. Les infobulles décrivent le niveau 100 : le nombre de
+# charges et les recharges qui changent avec un trait sont corrigés par palier (`par_palier`).
+# La frise « Toutes les 2 min » est composée d'après les règles de la note de rotation : la page des
+# ouvertures de The Balance n'a pas été lue. Le seuil d'Arbalète automatique diverge selon la source
+# (4 ou 6 ennemis) : aucun chiffre n'est écrit.
+sources:
+  - game.jobs.machiniste.rotation
+  - game.jobs.machiniste.a-lancer-des-que-possible
+  - game.jobs.machiniste.a-garder
+  - game.jobs.machiniste.competences-1-50
+  - game.jobs.machiniste.competences-51-100
+  - game.jobs.machiniste.specificites
+  - game.jobs.machiniste.carrefour
+  - game.roles.dps-distance-physique.bien-jouer
+  - game.roles.dps-distance-physique.erreurs-frequentes
+  - game.roles.dps-distance-physique.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+mode_d_emploi:
+  - titre: "À quoi sert le Machiniste"
+    texte: >-
+      C'est un tireur : il attaque de loin, sans jamais s'arrêter de bouger, et ses dégâts ne dépendent
+      que de lui. Pour le groupe, il apporte Tacticien, qui réduit les dégâts reçus par tout le monde.
+      Difficulté moyenne : il faut suivre deux jauges et les recharges de quelques outils.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un tir, puis le suivant. Les aptitudes, qui ont leur propre
+      recharge, se glissent entre deux tirs, deux au plus. Tout se lance en mouvement : vous pouvez
+      esquiver sans perdre un seul tir.
+  - titre: "Le combo et les deux jauges"
+    texte: >-
+      Tir scindé, Tir de balle, Tir net, toujours dans cet ordre (ils deviennent « chauffés » aux
+      niveaux 54, 60 et 64). Chaque tir remplit la jauge de chaleur ; le troisième et certains outils
+      remplissent la jauge de batterie. La chaleur paie Hypercharge, la batterie paie l'automate.
+      Ne laissez aucune des deux atteindre 100 : le surplus est perdu.
+  - titre: "Les outils : dès qu'ils sont prêts"
+    texte: >-
+      Foreuse (niveau 58), Ancre aérienne (76, Tir déchaîné avant) et Tronçonneuses rotatives (90) sont
+      vos tirs les plus forts. Chacun a sa propre recharge : lancez-le dès qu'il est prêt, puis reprenez
+      le combo. Au niveau 96, les Tronçonneuses sont suivies d'Excavation. Réassemblage rend le prochain
+      tir critique : gardez-le pour un outil.
+  - titre: "La surchauffe : Hypercharge"
+    texte: >-
+      À 50 de chaleur, Hypercharge ouvre cinq tirs rapides : Tir ardent (Pyro-explosion avant le
+      niveau 68), toutes les 1,5 s. Entre deux de ces tirs, il n'y a la place que pour une seule aptitude :
+      Double échec ou Échec et mat (Décharge Gauss et Ricochet avant le niveau 92), dont chaque tir
+      rapide raccourcit la recharge. N'ouvrez pas Hypercharge si un outil revient dans les 8 secondes.
+  - titre: "L'automate : la Reine"
+    texte: >-
+      À partir de 50 de batterie, Automate Reine (niveau 80 ; Auto-tourelle Tour avant) fait venir une
+      machine qui attaque toute seule. Plus vous dépensez de batterie, plus elle frappe fort. Vous
+      n'avez rien d'autre à faire : elle repart d'elle-même.
+  - titre: "La rafale, toutes les 2 minutes"
+    texte: >-
+      Stabilisateur de canon (niveau 66) offre une Hypercharge gratuite. Posez Flambée sur la cible au
+      même moment : elle compte vos tirs pendant 10 s, six au plus, puis explose. Une Hypercharge
+      pendant Flambée, c'est cinq tirs comptés d'un coup. Ne lancez jamais Flambée sans Hypercharge.
+      Au niveau 100, Stabilisateur de canon prépare aussi Rafale de métal.
+  - titre: "Aider le groupe"
+    texte: >-
+      Tacticien (niveau 56) réduit les dégâts reçus par vous et les équipiers proches : lancez-le
+      souvent, devant un gros coup de zone ou un gros groupe d'ennemis en donjon. Brise-arme (62)
+      affaiblit les coups d'un ennemi. Écorche-tête interrompt une incantation dangereuse. Peloton
+      fait courir tout le groupe plus vite entre deux combats.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Le combo en boucle. Les outils dès qu'ils sont prêts. Hypercharge dès 50 de chaleur. Flambée
+      toutes les 2 minutes, avec une Hypercharge. L'automate dès que la batterie atteint 50 ou plus.
+      Tacticien sur les gros dégâts. Face à trois ennemis ou plus, Fusil à pompe (Tir dispersé avant
+      le niveau 82) à la place du combo.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Glisser deux aptitudes entre deux Tir ardent : le tir suivant prend du retard. Ouvrir Hypercharge
+      alors qu'un outil revient dans les secondes qui suivent. Laisser la chaleur ou la batterie
+      atteindre 100. Lancer Flambée sans Hypercharge. Oublier Tacticien.
+
+actions:
+  # --- Dégâts en continu
+  Tir scindé chauffé:
+    lignee: [Tir scindé, Tir scindé chauffé]
+    famille: degats
+    priorite: toujours
+    fait: "Premier tir du combo ; +5 de chaleur."
+    quand: "En boucle : les trois tirs du combo, dans l'ordre."
+  Tir de balle chauffé:
+    lignee: [Tir de balle, Tir de balle chauffé]
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Deuxième tir du combo ; +5 de chaleur."
+    quand: "Juste après le premier tir du combo."
+  Tir net chauffé:
+    lignee: [Tir net, Tir net chauffé]
+    famille: degats
+    priorite: toujours
+    fait: "Troisième tir du combo ; +5 de chaleur et +10 de batterie."
+    quand: "Juste après le deuxième tir du combo."
+  Fusil à pompe:
+    lignee: [Tir dispersé, Fusil à pompe]
+    famille: degats
+    priorite: toujours
+    fait: "Tir en éventail sur les ennemis devant vous ; +10 de chaleur."
+    quand: "À partir de 3 ennemis, à la place du combo."
+    par_palier:
+      50: &tir-disperse {fait: "Tir en éventail sur les ennemis devant vous ; +5 de chaleur."}
+      60: *tir-disperse
+      70: *tir-disperse
+      80: *tir-disperse
+  Double échec:
+    lignee: [Décharge Gauss, Double échec]
+    famille: degats
+    priorite: pret
+    pastille: "30 s ×3"
+    fait: "Attaque sur la cible et les ennemis autour ; trois charges."
+    quand: "Entre deux tirs ; ne laissez pas les charges pleines."
+    par_palier:
+      50: &gauss-avant-74 {pastille: "30 s · charges", fait: "Attaque à glisser entre deux tirs ; plusieurs charges."}
+      60: *gauss-avant-74
+      70: *gauss-avant-74
+      80: &gauss {fait: "Attaque à glisser entre deux tirs ; trois charges."}
+      90: *gauss
+  Échec et mat:
+    lignee: [Ricochet, Échec et mat]
+    famille: degats
+    priorite: pret
+    pastille: "30 s ×3"
+    fait: "Attaque sur la cible et les ennemis autour ; trois charges."
+    quand: "Entre deux tirs, en alternance avec Double échec."
+    par_palier:
+      50: &ricochet-avant-74 {pastille: "30 s · charges", fait: "Attaque sur la cible et les ennemis autour ; plusieurs charges.", quand: "Entre deux tirs, en alternance avec Décharge Gauss."}
+      60: *ricochet-avant-74
+      70: *ricochet-avant-74
+      80: &ricochet {quand: "Entre deux tirs, en alternance avec Décharge Gauss."}
+      90: *ricochet
+
+  # --- Gros coups à recharge : les outils
+  Foreuse:
+    famille: gros-coups
+    priorite: pret
+    pastille: "20 s ×2"
+    fait: "Tir très puissant, à recharge propre ; deux charges."
+    quand: "Dès qu'elle est prête ; ne restez pas avec deux charges."
+    par_palier:
+      60: &foreuse-une-charge {pastille: "20 s", fait: "Tir très puissant, à recharge propre.", quand: "Dès qu'elle est prête, avec Réassemblage si possible."}
+      70: *foreuse-une-charge
+      80: *foreuse-une-charge
+      90: *foreuse-une-charge
+  Ancre aérienne:
+    lignee: [Tir déchaîné, Ancre aérienne]
+    famille: gros-coups
+    priorite: pret
+    fait: "Tir très puissant, à recharge propre ; +20 de batterie."
+    quand: "Dès qu'elle est prête."
+    par_palier:
+      50: &tir-dechaine {fait: "Tir à recharge propre ; +20 de batterie.", quand: "Dès qu'il est prêt."}
+      60: *tir-dechaine
+      70: *tir-dechaine
+  Tronçonneuses rotatives:
+    famille: gros-coups
+    priorite: pret
+    fait: "Tir très puissant en ligne droite ; +20 de batterie ; prépare Excavation."
+    quand: "Dès qu'elles sont prêtes."
+    par_palier:
+      90: {fait: "Tir très puissant en ligne droite ; +20 de batterie."}
+  Excavation:
+    famille: gros-coups
+    priorite: pret
+    pastille: "suite"
+    fait: "Tir très puissant sur la cible et autour, préparé par les Tronçonneuses ; +20 de batterie."
+    quand: "Juste après Tronçonneuses rotatives : le bouton change tout seul."
+  Réassemblage:
+    famille: gros-coups
+    priorite: pret
+    pastille: "55 s ×2"
+    fait: "Votre prochain tir est un coup net et critique ; deux charges."
+    quand: "Juste avant un outil ; une charge avant le début du combat. Sans effet sur Rafale de métal."
+    par_palier:
+      50: {pastille: "55 s", fait: "Votre prochain tir est un coup net et critique.", quand: "Juste avant votre tir le plus fort."}
+      60: &reassemblage-foreuse {pastille: "55 s", fait: "Votre prochain tir est un coup net et critique.", quand: "Juste avant Foreuse."}
+      70: *reassemblage-foreuse
+      80: *reassemblage-foreuse
+      90: {quand: "Juste avant Foreuse ; une charge avant le début du combat."}
+  Lance-toxine:
+    famille: gros-coups
+    priorite: pret
+    pastille: "20 s ×2"
+    fait: "Tir en éventail, puis dégâts pendant 15 s ; partage la recharge et les charges de Foreuse."
+    quand: "À partir de 3 ennemis, à la place de Foreuse."
+    par_palier:
+      80: &toxine-une-charge {pastille: "20 s", fait: "Tir en éventail, puis dégâts pendant 15 s ; partage la recharge de Foreuse."}
+      90: *toxine-une-charge
+  Lance-flammes:
+    famille: gros-coups
+    priorite: moment
+    fait: "Flammes en éventail devant vous pendant 10 s ; s'arrête si vous bougez ou agissez."
+    quand: "À partir de 2 ennemis, à la place du combo, si vous pouvez rester immobile."
+
+  # --- Jauges : chaleur et batterie
+  Hypercharge:
+    famille: jauge
+    priorite: pret
+    pastille: "50 de chaleur"
+    fait: "Surchauffe : ouvre cinq tirs rapides ; coûte 50 de chaleur."
+    quand: "Dès 50 de chaleur, sauf si un outil revient dans les 8 secondes."
+  Tir ardent:
+    lignee: [Pyro-explosion, Tir ardent]
+    famille: jauge
+    priorite: pret
+    pastille: "1,5 s"
+    fait: "Tir rapide, possible seulement en surchauffe ; raccourcit de 15 s la recharge de Double échec et Échec et mat."
+    quand: "Cinq fois de suite après Hypercharge, une seule aptitude entre deux."
+    par_palier:
+      50: &tir-rapide-gauss {fait: "Tir rapide, possible seulement en surchauffe ; raccourcit de 15 s la recharge de Décharge Gauss et Ricochet."}
+      60: *tir-rapide-gauss
+      70: *tir-rapide-gauss
+      80: *tir-rapide-gauss
+      90: *tir-rapide-gauss
+  Arbalète automatique:
+    famille: jauge
+    priorite: moment
+    pastille: "1,5 s"
+    fait: "Tir rapide en éventail, possible seulement en surchauffe."
+    quand: "En surchauffe, à la place de Tir ardent, face à un gros groupe d'ennemis."
+    par_palier:
+      60: {quand: "En surchauffe, à la place de Pyro-explosion, face à un gros groupe d'ennemis."}
+  Automate Reine:
+    lignee: [Auto-tourelle Tour, Automate Reine]
+    famille: jauge
+    priorite: pret
+    pastille: "50+ de batterie"
+    fait: "Fait venir un automate qui attaque seul ; plus il consomme de batterie, plus il frappe fort."
+    quand: "Dès 50 de batterie hors rafale ; près de 100, juste après Ancre aérienne, dans la rafale de 2 minutes."
+    par_palier:
+      50: &tour {fait: "Pose une tourelle qui tire seule ; plus elle consomme de batterie, plus elle frappe fort.", quand: "Dès 50 de batterie, avant que la jauge atteigne 100."}
+      60: *tour
+      70: *tour
+  Surmultiplication de Reine:
+    lignee: [Surmultiplication de Tour, Surmultiplication de Reine]
+    famille: jauge
+    priorite: moment
+    memo: false
+    fait: "Fait porter tout de suite son dernier coup à l'automate, qui repart ensuite."
+    quand: "Rarement : l'automate porte ce coup de lui-même à la fin de sa durée."
+    par_palier:
+      50: &surmultiplication-tour {fait: "Fait porter tout de suite son dernier coup à la tourelle, qui disparaît ensuite.", quand: "Rarement : la tourelle porte ce coup d'elle-même à la fin de sa durée."}
+      60: *surmultiplication-tour
+      70: *surmultiplication-tour
+
+  # --- Rafale de 2 minutes
+  Stabilisateur de canon:
+    famille: rafale
+    priorite: pret
+    fait: "Offre une Hypercharge gratuite et prépare Rafale de métal."
+    quand: "À chaque recharge, avec Flambée."
+    par_palier:
+      70: &stabilisateur {fait: "Offre une Hypercharge gratuite."}
+      80: *stabilisateur
+      90: *stabilisateur
+  Rafale de métal:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Tir très puissant sur la cible et autour, toujours critique ; préparé par Stabilisateur de canon."
+    quand: "Juste après Stabilisateur de canon."
+  Flambée:
+    famille: rafale
+    priorite: pret
+    fait: "Marque la cible pendant 10 s, puis explose : plus fort à chaque tir qui l'a touchée, 6 au plus."
+    quand: "Toutes les 2 minutes, toujours avec une Hypercharge."
+
+  # --- Groupe et survie
+  Tacticien:
+    famille: groupe
+    priorite: moment
+    pastille: "90 s"
+    fait: "Réduit de 15 % les dégâts reçus par vous et les équipiers alentour pendant 15 s."
+    quand: "Souvent : gros coup de zone ou gros groupe d'ennemis. Ne se cumule pas avec celui d'un Barde ou d'un Danseur."
+    par_palier:
+      60: &tacticien-120 {pastille: "120 s", fait: "Réduit les dégâts reçus par vous et les équipiers alentour pendant 15 s."}
+      70: *tacticien-120
+      80: *tacticien-120
+      90: {fait: "Réduit les dégâts reçus par vous et les équipiers alentour pendant 15 s."}
+  Brise-arme:
+    famille: groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts infligés par la cible pendant 10 s."
+    quand: "Juste avant un gros coup d'un boss."
+  Écorche-tête:
+    famille: groupe
+    priorite: moment
+    fait: "Interrompt l'incantation de la cible."
+    quand: "Sur une incantation dangereuse, si le tank ne l'interrompt pas."
+  Portée de bras:
+    famille: groupe
+    priorite: moment
+    fait: "Annule la plupart des projections et attractions pendant 6 s."
+    quand: "Juste avant une projection annoncée."
+  Second souffle:
+    famille: groupe
+    priorite: urgence
+    fait: "Vous rend des PV."
+    quand: "Quand vos PV sont bas et que le soigneur est occupé."
+  Peloton:
+    famille: groupe
+    priorite: moment
+    pastille: "hors combat"
+    fait: "Vous et les équipiers proches courez plus vite pendant 30 s ; impossible en combat."
+    quand: "Entre deux combats, dans les longs couloirs."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Entre les rafales. Coupez la boucle pour chaque outil prêt : Foreuse, Ancre aérienne, Tronçonneuses rotatives puis Excavation.
+          Double échec et Échec et mat entre deux tirs.
+        source: game.jobs.machiniste.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Tir scindé chauffé}
+          - {gcd: Tir de balle chauffé}
+          - {gcd: Tir net chauffé}
+          - {repete: "en boucle"}
+      - id: surchauffe
+        titre: "Surchauffe (50 de chaleur)"
+        note: >-
+          Cinq tirs rapides de 1,5 s : une seule aptitude entre deux. L'alternance dessinée est un ordre conseillé.
+          Pas d'Hypercharge si un outil revient dans les 8 secondes.
+        source: game.jobs.machiniste.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Hypercharge]}
+          - {gcd: Tir ardent, entre: [Double échec]}
+          - {gcd: Tir ardent, entre: [Échec et mat]}
+          - {gcd: Tir ardent, entre: [Double échec]}
+          - {gcd: Tir ardent, entre: [Échec et mat]}
+          - {gcd: Tir ardent, entre: [Double échec]}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Ordre conseillé. Reine près de 100 de batterie après Ancre aérienne ; Flambée, un tir, puis l'Hypercharge gratuite.
+          En début de combat : Réassemblage juste avant.
+        source: game.jobs.machiniste.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Stabilisateur de canon]}
+          - {gcd: Ancre aérienne, entre: [Automate Reine]}
+          - {gcd: Rafale de métal, entre: [Flambée]}
+          - {gcd: Foreuse, entre: [Hypercharge]}
+          - {repete: "5 Tir ardent"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis : Fusil à pompe remplace le combo, Lance-toxine remplace Foreuse.
+          Lance-flammes dès 2, sans bouger. Arbalète automatique : gros groupes seulement.
+        source: game.jobs.machiniste.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Lance-toxine}
+          - {gcd: Fusil à pompe, entre: [Double échec]}
+          - {gcd: Fusil à pompe, entre: [Échec et mat]}
+          - {repete: "en boucle"}
+  90:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Entre les rafales. Coupez la boucle pour chaque outil prêt : Foreuse, Ancre aérienne, Tronçonneuses rotatives.
+          Décharge Gauss et Ricochet entre deux tirs.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tir scindé chauffé}
+          - {gcd: Tir de balle chauffé}
+          - {gcd: Tir net chauffé}
+          - {repete: "en boucle"}
+      - id: surchauffe
+        titre: "Surchauffe (50 de chaleur)"
+        note: >-
+          Cinq tirs rapides de 1,5 s : une seule aptitude entre deux. L'alternance dessinée est un ordre conseillé.
+          Pas d'Hypercharge si un outil revient dans les 8 secondes.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: &surchauffe
+          - {entre: [Hypercharge]}
+          - {gcd: Tir ardent, entre: [Double échec]}
+          - {gcd: Tir ardent, entre: [Échec et mat]}
+          - {gcd: Tir ardent, entre: [Double échec]}
+          - {gcd: Tir ardent, entre: [Échec et mat]}
+          - {gcd: Tir ardent, entre: [Double échec]}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Ordre conseillé, déduit du niveau 100. Reine près de 100 de batterie après Ancre aérienne ;
+          Flambée, un tir, puis l'Hypercharge gratuite.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Stabilisateur de canon]}
+          - {gcd: Ancre aérienne, entre: [Automate Reine]}
+          - {gcd: Tronçonneuses rotatives, entre: [Flambée]}
+          - {gcd: Foreuse, entre: [Hypercharge]}
+          - {repete: "5 Tir ardent"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis : Fusil à pompe remplace le combo, Lance-toxine remplace Foreuse.
+          Lance-flammes dès 2, sans bouger. Arbalète automatique : gros groupes seulement.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: &zone-toxine
+          - {gcd: Lance-toxine}
+          - {gcd: Fusil à pompe, entre: [Double échec]}
+          - {gcd: Fusil à pompe, entre: [Échec et mat]}
+          - {repete: "en boucle"}
+  80:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Entre les rafales. Coupez la boucle pour chaque outil prêt : Foreuse et Ancre aérienne.
+          Décharge Gauss et Ricochet entre deux tirs.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tir scindé chauffé}
+          - {gcd: Tir de balle chauffé}
+          - {gcd: Tir net chauffé}
+          - {repete: "en boucle"}
+      - id: surchauffe
+        titre: "Surchauffe (50 de chaleur)"
+        note: >-
+          Cinq tirs rapides de 1,5 s : une seule aptitude entre deux. L'alternance dessinée est un ordre conseillé.
+          Pas d'Hypercharge si un outil revient dans les 8 secondes.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *surchauffe
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Ordre conseillé, déduit du niveau 100. Reine près de 100 de batterie après Ancre aérienne ;
+          Flambée, un tir, puis l'Hypercharge gratuite.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Stabilisateur de canon]}
+          - {gcd: Ancre aérienne, entre: [Automate Reine, Flambée]}
+          - {gcd: Foreuse, entre: [Hypercharge]}
+          - {repete: "5 Tir ardent"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis : Tir dispersé remplace le combo, Lance-toxine remplace Foreuse.
+          Lance-flammes dès 2, sans bouger. Arbalète automatique : gros groupes seulement.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *zone-toxine
+  70:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Entre les rafales. Coupez la boucle pour Foreuse et Tir déchaîné dès qu'ils sont prêts.
+          Décharge Gauss et Ricochet entre deux tirs ; la tourelle dès 50 de batterie.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tir scindé chauffé}
+          - {gcd: Tir de balle chauffé}
+          - {gcd: Tir net chauffé}
+          - {repete: "en boucle"}
+      - id: surchauffe
+        titre: "Surchauffe (50 de chaleur)"
+        note: >-
+          Cinq tirs rapides de 1,5 s : une seule aptitude entre deux. L'alternance dessinée est un ordre conseillé.
+          Pas d'Hypercharge si un outil revient dans les 8 secondes.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *surchauffe
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Ordre conseillé, déduit du niveau 100 : Stabilisateur de canon, Flambée, un tir, puis l'Hypercharge gratuite.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Stabilisateur de canon]}
+          - {gcd: Ancre aérienne, entre: [Flambée]}
+          - {gcd: Foreuse, entre: [Hypercharge]}
+          - {repete: "5 Tir ardent"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis : Tir dispersé remplace le combo.
+          Lance-flammes dès 2, sans bouger. Arbalète automatique : gros groupes seulement.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: &zone-simple
+          - {gcd: Fusil à pompe, entre: [Double échec]}
+          - {gcd: Fusil à pompe, entre: [Échec et mat]}
+          - {repete: "en boucle"}
+  60:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Entre les rafales. Coupez la boucle pour Foreuse et Tir déchaîné dès qu'ils sont prêts.
+          Décharge Gauss et Ricochet entre deux tirs ; la tourelle dès 50 de batterie.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tir scindé chauffé}
+          - {gcd: Tir de balle chauffé}
+          - {gcd: Tir net chauffé}
+          - {repete: "en boucle"}
+      - id: surchauffe
+        titre: "Surchauffe (50 de chaleur)"
+        note: >-
+          Cinq tirs rapides de 1,5 s : une seule aptitude entre deux. L'alternance dessinée est un ordre conseillé.
+          Pas d'Hypercharge si un outil revient dans les 8 secondes.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *surchauffe
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100. Pas encore d'Hypercharge gratuite :
+          gardez 50 de chaleur pour l'ouvrir pendant Flambée.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Ancre aérienne, entre: [Flambée]}
+          - {gcd: Foreuse, entre: [Hypercharge]}
+          - {repete: "5 Pyro-explosion"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Tir dispersé à la place du combo.
+          En surchauffe, Arbalète automatique seulement face à un gros groupe.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *zone-simple
+  50:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Entre les rafales. Coupez la boucle pour Tir déchaîné dès qu'il est prêt.
+          Décharge Gauss et Ricochet entre deux tirs ; la tourelle dès 50 de batterie.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tir scindé chauffé}
+          - {gcd: Tir de balle chauffé}
+          - {gcd: Tir net chauffé}
+          - {repete: "en boucle"}
+      - id: surchauffe
+        titre: "Surchauffe (50 de chaleur)"
+        note: >-
+          Cinq tirs rapides de 1,5 s : une seule aptitude entre deux. L'alternance dessinée est un ordre conseillé.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *surchauffe
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100. Gardez 50 de chaleur pour ouvrir
+          Hypercharge pendant Flambée.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Ancre aérienne, entre: [Flambée]}
+          - {gcd: Tir scindé chauffé, entre: [Hypercharge]}
+          - {repete: "5 Pyro-explosion"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Tir dispersé à la place du combo.
+        source: game.jobs.machiniste.rotation
+        nature: derivee
+        memo: true
+        pas: *zone-simple
