@@ -1,0 +1,653 @@
+# Fiche du Faucheur : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. Les infobulles décrivent le niveau 100 : ce qu'un trait
+# ajoute plus tard (Moissonneur d'âmes au 70, charges au 78, jauge du linceul au 80, Blason au 84,
+# Cercle sacrificiel au 88, Bourreau au 96) est retiré aux paliers bas par `par_palier`, d'après les
+# infobulles des traits (XIVAPI v2, TraitTransient, lues le 2026-12-28).
+# Deux écarts avec la base, tranchés par l'infobulle : Fétu ensanglanté n'ouvre qu'UN coup de faux
+# (la note de rotation en annonce deux) ; l'effet donné par Moisson abondante s'appelle « Linceul du
+# lémure préparé » (la base dit « Hôte idéal »).
+# Gloutonnerie avant le niveau 96 (deux Moissonneurs d'âmes au lieu de deux Bourreaux) : Console Games
+# Wiki, page Gluttony, lue le 2026-12-28 (source tierce).
+# Aucune frise n'est la séquence publiée d'un guide : elles sont composées d'après les priorités et
+# l'ouverture simplifiée de la note de rotation, et d'après les infobulles.
+brouillon: true
+sources:
+  - game.jobs.faucheur.rotation
+  - game.jobs.faucheur.a-lancer-des-que-possible
+  - game.jobs.faucheur.a-garder
+  - game.jobs.faucheur.specificites
+  - game.jobs.faucheur.competences-1-50
+  - game.jobs.faucheur.competences-51-100
+  - game.jobs.faucheur.carrefour
+  - game.roles.dps-melee.bien-jouer
+  - game.roles.dps-melee.actions-de-role
+  - game.roles.notions-de-combat.positionnels
+  - game.roles.notions-de-combat.gcd-et-ogcd
+  - game.systemes.donjons.fonctionnement
+
+titres_familles:
+  combo: "Combo et marque"
+  ressource: "Âmes : les coups de faux"
+  rafale: "Linceul et rafale (2 min)"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Faucheur"
+    texte: >-
+      C'est un DPS de mêlée à la faux, arrivé avec Endwalker : il commence au niveau 70. Il fait des
+      dégâts, et offre au groupe un petit bonus toutes les 2 minutes. Difficulté moyenne à élevée :
+      deux jauges et deux coups à bien placer, mais une rotation très lisible une fois comprise.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un coup, puis le suivant. Les aptitudes se glissent
+      entre deux coups, deux au plus. Règle d'or : ne jamais laisser le GCD inactif.
+  - titre: "La marque à garder sur la cible"
+    texte: >-
+      Ombre de la mort pose Dessein de la Camarde : +10 % de vos dégâts sur cette cible pendant 30 s.
+      Relancée sur une cible déjà marquée, elle ajoute 30 s, jusqu'à 60 s au plus. Gardez toujours la
+      marque active, sans la relancer au-delà de 60 s.
+  - titre: "La jauge d'âmes"
+    texte: >-
+      Chaque coup du combo (Tranchage, Tranchage blafard, Tranchage infernal) donne 10 d'âmes.
+      Tranchage animique (niveau 60) en donne 50 d'un coup. La jauge s'arrête à 100 : le surplus est
+      perdu. Dépensez-la par 50, avec Fétu ensanglanté.
+  - titre: "Les coups de faux : Gibet et Potence (niveau 70)"
+    texte: >-
+      Fétu ensanglanté coûte 50 d'âmes et ouvre un coup de faux : Gibet, plus fort de côté, ou
+      Potence, plus forte par derrière. Chacun renforce l'autre : alternez-les. Le bouton de Fétu
+      change de nom pour vous dire lequel vient (Gibet suppliciant, Potence suppliciante). Aucun autre
+      coup entre Fétu et la faux : il annulerait le coup de faux. Impossible de vous placer ? Vrai Nord.
+  - titre: "La jauge du linceul et le lémure (niveau 80)"
+    texte: >-
+      Chaque Gibet ou Potence remplit le linceul de 10. À 50, Linceul du lémure vous transforme pour
+      30 s : vos coups de faux deviennent les Fauchages, rapides (1,5 s) et sans position à tenir.
+      Alternez Fauchage du néant et Fauchage croisé. Tous les deux Fauchages, Tranchage du lémure
+      (niveau 86). Au dernier coup, Communio (niveau 90) : il met fin à la transformation.
+  - titre: "Toutes les 2 minutes : Cercle arcanique (niveau 72)"
+    texte: >-
+      Cercle arcanique donne +3 % de dégâts à vous et aux équipiers proches pendant 20 s : restez
+      près du groupe. À partir du niveau 88, leurs attaques préparent Moisson abondante : elle permet
+      de lancer un Linceul du lémure sans jauge. Au niveau 100, Perfectio suit le Communio de ce Linceul.
+  - titre: "Gloutonnerie (niveau 76)"
+    texte: >-
+      Toutes les 60 s, pour 50 d'âmes, elle ouvre deux coups de faux d'un coup : Gibet puis Potence.
+      Au niveau 96, ils deviennent Gibet et Potence tortionnaires, plus forts. Gardez 50 d'âmes quand
+      sa recharge approche.
+  - titre: "Plusieurs ennemis"
+    texte: >-
+      À partir de 3 ennemis : Tourbillon de la mort pose la marque sur tous, Faux tournoyante et Faux
+      cauchemardesque remplacent le combo, Guillotine remplace Gibet et Potence. Andain sinistre
+      remplace Fétu à partir de 4 ennemis. Aucun de ces coups n'a de position à tenir.
+  - titre: "Avant le niveau 70"
+    texte: >-
+      Le job commence au niveau 70, mais un donjon plus ancien ramène votre niveau vers le bas et
+      retire les actions apprises plus tard. Aux paliers 50 et 60, il reste le combo, la marque et
+      Fétu ensanglanté, qui n'ouvre alors aucun coup de faux.
+  - titre: "La version simple qui suffit"
+    texte: >-
+      Le combo en boucle, la marque toujours sur la cible. À 50 d'âmes : Fétu, puis Gibet ou Potence,
+      en alternance. À 50 de linceul : Linceul du lémure, puis les Fauchages jusqu'à Communio.
+      Cercle arcanique dès que le groupe attaque. Tranchage animique et Gloutonnerie dès qu'ils sont prêts.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Laisser tomber la marque. Laisser la jauge d'âmes atteindre 100. Presser un coup du combo entre
+      Fétu et le coup de faux. Oublier Linceul du lémure à 50 de linceul. Lancer Cercle arcanique
+      loin du groupe. Rester dans une zone dangereuse pour un coup bien placé.
+
+actions:
+  # --- Combo et marque
+  Tranchage:
+    famille: combo
+    priorite: toujours
+    fait: "Premier coup du combo ; +10 d'âmes."
+    quand: "En boucle : Tranchage, Tranchage blafard, Tranchage infernal."
+  Tranchage blafard:
+    famille: combo
+    priorite: toujours
+    fait: "Deuxième coup du combo ; +10 d'âmes."
+    quand: "Après Tranchage."
+  Tranchage infernal:
+    famille: combo
+    priorite: toujours
+    fait: "Troisième coup du combo ; +10 d'âmes."
+    quand: "Après Tranchage blafard."
+  Ombre de la mort:
+    famille: combo
+    priorite: toujours
+    fait: "Pose Dessein de la Camarde : +10 % de vos dégâts sur la cible pendant 30 s, cumulable jusqu'à 60 s."
+    quand: "Dès que la marque va tomber ; jamais au-delà de 60 s."
+  Tranchage animique:
+    famille: combo
+    priorite: pret
+    pastille: "30 s ×2"
+    fait: "Forte attaque à deux charges ; +50 d'âmes d'un coup."
+    quand: "Avant d'avoir deux charges, si la jauge d'âmes est à 50 ou moins."
+    par_palier:
+      60: &animique-une-charge
+        pastille: "30 s"
+        fait: "Forte attaque ; +50 d'âmes d'un coup."
+        quand: "Dès qu'il est prêt, si la jauge d'âmes est à 50 ou moins."
+      70: *animique-une-charge
+  Harpé:
+    famille: combo
+    priorite: moment
+    pastille: "incant. 1,3 s"
+    fait: "Attaque à distance ; +10 d'âmes. Instantanée après Intrusion ou Retraite de l'enfer."
+    quand: "Quand la cible est hors de portée de votre faux."
+  Semence d'âmes:
+    famille: combo
+    priorite: moment
+    pastille: "incant. 5 s"
+    fait: "Prépare Lune des moissons : le bouton se transforme. Instantanée hors combat."
+    quand: "Avant le combat, ou pendant une pause où la cible est hors d'atteinte."
+  Lune des moissons:
+    famille: combo
+    priorite: moment
+    memo: false
+    fait: "Forte attaque à distance, sur la cible et autour ; +10 d'âmes. Demande Semence d'âmes."
+    quand: "Quand la cible est hors de portée, ou sur un groupe d'ennemis."
+
+  # --- Âmes : les coups de faux
+  Fétu ensanglanté:
+    famille: ressource
+    priorite: pret
+    pastille: "50 d'âmes"
+    fait: "L'avatar frappe la cible et ouvre un coup de faux : Gibet ou Potence."
+    quand: "Dès 50 d'âmes, puis le coup de faux tout de suite. Le bouton devient Gibet ou Potence suppliciants."
+    par_palier:
+      50: &fetu-sans-faux
+        fait: "L'avatar frappe la cible."
+        quand: "Dès 50 d'âmes."
+      60: *fetu-sans-faux
+  Gibet suppliciant:
+    famille: ressource
+    priorite: pret
+    pastille: "50 d'âmes"
+    memo: false
+    fait: "Fétu ensanglanté, plus fort, quand le prochain Gibet est renforcé ; ouvre un coup de faux."
+    quand: "À la place de Fétu, puis Gibet tout de suite."
+  Potence suppliciante:
+    famille: ressource
+    priorite: pret
+    pastille: "50 d'âmes"
+    memo: false
+    fait: "Fétu ensanglanté, plus fort, quand la prochaine Potence est renforcée ; ouvre un coup de faux."
+    quand: "À la place de Fétu, puis Potence tout de suite."
+  Gibet:
+    famille: ressource
+    priorite: pret
+    position: cote
+    pastille: "après Fétu"
+    fait: "Coup de faux, plus fort de côté ; renforce la prochaine Potence et remplit le linceul de 10."
+    quand: "Juste après Fétu ; en alternance avec Potence."
+    par_palier:
+      70: {fait: "Coup de faux, plus fort de côté ; renforce la prochaine Potence."}
+  Potence:
+    famille: ressource
+    priorite: pret
+    position: derriere
+    pastille: "après Fétu"
+    fait: "Coup de faux, plus fort par derrière ; renforce le prochain Gibet et remplit le linceul de 10."
+    quand: "Juste après Fétu ; en alternance avec Gibet."
+    par_palier:
+      70: {fait: "Coup de faux, plus fort par derrière ; renforce le prochain Gibet."}
+  Gloutonnerie:
+    famille: ressource
+    priorite: pret
+    pastille: "50 d'âmes · 60 s"
+    fait: "L'avatar frappe la cible et autour ; ouvre deux coups de faux plus forts : Gibet et Potence tortionnaires."
+    quand: "Dès qu'elle est prête, avec 50 d'âmes ; puis les deux coups de faux, sans rien entre."
+    par_palier:
+      80: &gloutonnerie-avant-96
+        fait: "L'avatar frappe la cible et autour ; ouvre deux coups de faux : Gibet et Potence."
+      90: *gloutonnerie-avant-96
+  Gibet tortionnaire:
+    famille: ressource
+    priorite: pret
+    position: cote
+    pastille: "après Gloutonnerie"
+    fait: "Gibet plus fort, de côté, après Gloutonnerie ; renforce la prochaine Potence, +10 de linceul."
+    quand: "Juste après Gloutonnerie : un Gibet et une Potence tortionnaires."
+  Potence tortionnaire:
+    famille: ressource
+    priorite: pret
+    position: derriere
+    pastille: "après Gloutonnerie"
+    memo: false
+    fait: "Potence plus forte, par derrière, après Gloutonnerie ; renforce le prochain Gibet, +10 de linceul."
+    quand: "Juste après Gloutonnerie : un Gibet et une Potence tortionnaires."
+
+  # --- Linceul et rafale
+  Cercle arcanique:
+    famille: rafale
+    priorite: pret
+    fait: "+3 % de dégâts pour vous et les équipiers proches pendant 20 s ; leurs attaques préparent Moisson abondante."
+    quand: "Dès qu'il est prêt et que le groupe attaque, près des équipiers."
+    par_palier:
+      80: {fait: "+3 % de dégâts pour vous et les équipiers proches pendant 20 s."}
+  Moisson abondante:
+    famille: rafale
+    priorite: pret
+    pastille: "après Cercle"
+    fait: "Forte attaque en ligne ; permet un Linceul du lémure sans jauge et prépare Perfectio."
+    quand: "Quelques secondes après Cercle arcanique, dès qu'elle s'allume ; puis Linceul du lémure."
+    par_palier:
+      90: {fait: "Forte attaque en ligne ; permet un Linceul du lémure sans jauge."}
+  Linceul du lémure:
+    famille: rafale
+    priorite: pret
+    pastille: "50 de linceul"
+    fait: "Transformation en lémure, 30 s : Gibet et Potence deviennent les Fauchages ; le combo et l'avatar sont bloqués."
+    quand: "Dès 50 de linceul, et juste après Moisson abondante. Pas si le boss va disparaître."
+    par_palier:
+      80: {quand: "Dès 50 de linceul. Pas si le boss va disparaître."}
+  Fauchage du néant:
+    famille: rafale
+    priorite: pret
+    pastille: "GCD 1,5 s"
+    fait: "Coup du lémure, sans position à tenir ; renforce Fauchage croisé. C'est le bouton de Gibet."
+    quand: "Pendant le Linceul, en alternance avec Fauchage croisé."
+  Fauchage croisé:
+    famille: rafale
+    priorite: pret
+    pastille: "GCD 1,5 s"
+    memo: false
+    fait: "Coup du lémure, sans position à tenir ; renforce Fauchage du néant. C'est le bouton de Potence."
+    quand: "Pendant le Linceul, en alternance avec Fauchage du néant."
+  Tranchage du lémure:
+    famille: rafale
+    priorite: pret
+    pastille: "2 Âmes du néant"
+    fait: "Aptitude du lémure ; chaque Fauchage donne une Âme du néant. C'est le bouton de Fétu."
+    quand: "Tous les deux Fauchages, dès qu'il s'allume."
+  Sacrificium:
+    famille: rafale
+    priorite: pret
+    pastille: "1 par Linceul"
+    fait: "Forte attaque du lémure, sur la cible et autour. C'est le bouton de Gloutonnerie."
+    quand: "Une fois pendant chaque Linceul, entre deux Fauchages."
+  Communio:
+    famille: rafale
+    priorite: pret
+    pastille: "incant. 1,3 s"
+    fait: "Finale du lémure, sur la cible et autour ; met fin à la transformation. Après Moisson abondante, prépare Perfectio."
+    quand: "Quand il ne reste qu'une Âme de lémure. Ne bougez pas pendant l'incantation."
+    par_palier:
+      90: {fait: "Finale du lémure, sur la cible et autour ; met fin à la transformation."}
+  Perfectio:
+    famille: rafale
+    priorite: pret
+    pastille: "après Communio"
+    fait: "Le coup le plus fort, sur la cible et autour. C'est le bouton de Communio."
+    quand: "Dès qu'il s'allume : après le Communio du Linceul qui suit Moisson abondante."
+
+  # --- Plusieurs ennemis
+  Tourbillon de la mort:
+    famille: zone
+    priorite: toujours
+    fait: "Pose Dessein de la Camarde sur les ennemis alentour : +10 % de vos dégâts sur eux pendant 30 s."
+    quand: "Dès 3 ennemis, à la place d'Ombre de la mort, pour garder la marque."
+  Faux tournoyante:
+    famille: zone
+    priorite: toujours
+    fait: "Premier coup du combo de zone, sur les ennemis alentour ; +10 d'âmes."
+    quand: "Dès 3 ennemis, à la place du combo."
+  Faux cauchemardesque:
+    famille: zone
+    priorite: toujours
+    fait: "Second coup du combo de zone ; +10 d'âmes."
+    quand: "Après Faux tournoyante."
+  Faux animique:
+    famille: zone
+    priorite: pret
+    pastille: "30 s ×2"
+    fait: "Version de zone de Tranchage animique : mêmes charges, même recharge ; +50 d'âmes."
+    quand: "Dès 3 ennemis, à la place de Tranchage animique."
+    par_palier:
+      70: {pastille: "30 s", fait: "Version de zone de Tranchage animique : même recharge ; +50 d'âmes."}
+  Andain sinistre:
+    famille: zone
+    priorite: pret
+    pastille: "50 d'âmes"
+    fait: "L'avatar frappe en éventail devant vous et ouvre un coup de faux : Guillotine."
+    quand: "Dès 4 ennemis, à la place de Fétu ensanglanté."
+    par_palier:
+      60: {fait: "L'avatar frappe en éventail devant vous."}
+  Guillotine:
+    famille: zone
+    priorite: pret
+    pastille: "après Fétu ou Andain"
+    fait: "Coup de faux en éventail, sans position à tenir ; remplit le linceul de 10."
+    quand: "Dès 3 ennemis, à la place de Gibet et Potence."
+    par_palier:
+      70: {fait: "Coup de faux en éventail, sans position à tenir."}
+  Guillotine tortionnaire:
+    famille: zone
+    priorite: pret
+    pastille: "après Gloutonnerie"
+    memo: false
+    fait: "Guillotine plus forte, après Gloutonnerie ; remplit le linceul de 10."
+    quand: "Dès 3 ennemis, à la place de Gibet et Potence tortionnaires."
+  Fauchage sinistre:
+    famille: zone
+    priorite: pret
+    pastille: "GCD 1,5 s"
+    fait: "Coup du lémure en éventail. C'est le bouton de Guillotine."
+    quand: "Pendant le Linceul, dès 3 ennemis, à la place des deux autres Fauchages."
+  Faux du lémure:
+    famille: zone
+    priorite: pret
+    pastille: "2 Âmes du néant"
+    fait: "Aptitude du lémure en éventail. C'est le bouton d'Andain sinistre."
+    quand: "Pendant le Linceul, dès 3 ennemis, à la place de Tranchage du lémure."
+
+  # --- Bouger et se protéger
+  Vrai Nord:
+    famille: utilitaire
+    priorite: moment
+    pastille: "45 s ×2"
+    fait: "Pendant 10 s, Gibet et Potence frappent fort où que vous soyez ; deux charges."
+    quand: "Quand vous ne pouvez pas vous placer de côté ou par derrière."
+    par_palier:
+      50: &vrai-nord-sans-position
+        fait: "Pendant 10 s, les coups à position réussissent où que vous soyez ; deux charges."
+        quand: "Inutile à ce niveau : aucun de vos coups n'a de position à tenir."
+      60: *vrai-nord-sans-position
+  Intrusion / Retraite de l'enfer:
+    groupe: [Intrusion de l'enfer, Retraite de l'enfer]
+    famille: utilitaire
+    priorite: moment
+    fait: "Bond de 15 yalms en avant (Intrusion) ou en arrière (Retraite) ; laisse un portail 10 s : le bouton devient Repli."
+    quand: "Pour sortir d'une zone dangereuse ou revenir vite ; la Harpé suivante est instantanée."
+    par_palier:
+      50: &enfer-sans-repli
+        fait: "Bond de 15 yalms en avant (Intrusion) ou en arrière (Retraite) ; même recharge pour les deux."
+      60: *enfer-sans-repli
+      70: *enfer-sans-repli
+  Repli:
+    famille: utilitaire
+    priorite: moment
+    pastille: "suite"
+    memo: false
+    fait: "Vous ramène au portail laissé par Intrusion ou Retraite de l'enfer, pendant 10 s."
+    quand: "Pour revenir au contact après avoir esquivé."
+  Blason arcanique:
+    famille: utilitaire
+    priorite: moment
+    fait: "Barrière de 10 % de vos PV max pendant 5 s ; une fois percée, soigne peu à peu vous et les équipiers proches."
+    quand: "Juste avant une grosse attaque."
+    par_palier:
+      50: &blason-avant-84 {fait: "Barrière de 10 % de vos PV max pendant 5 s."}
+      60: *blason-avant-84
+      70: *blason-avant-84
+      80: *blason-avant-84
+  Bain de sang:
+    famille: utilitaire
+    priorite: moment
+    fait: "Pendant 20 s, une partie de vos dégâts physiques vous soigne."
+    quand: "Avant de gros dégâts de groupe."
+  Restreinte:
+    famille: utilitaire
+    priorite: moment
+    fait: "Réduit les dégâts infligés par la cible pendant 15 s (10 % des physiques, 5 % des magiques)."
+    quand: "Avant de gros dégâts de groupe."
+    par_palier:
+      50: &restreinte-courte {fait: "Réduit quelques secondes les dégâts infligés par la cible (10 % des physiques, 5 % des magiques)."}
+      60: *restreinte-courte
+      70: *restreinte-courte
+      80: *restreinte-courte
+      90: *restreinte-courte
+  Second souffle:
+    famille: utilitaire
+    priorite: moment
+    fait: "Vous rend des PV."
+    quand: "Quand vos PV sont bas."
+  Portée de bras:
+    famille: utilitaire
+    priorite: moment
+    fait: "Annule la plupart des projections et attractions pendant 6 s."
+    quand: "Juste avant une projection annoncée."
+  Fauchage de jambe:
+    famille: utilitaire
+    priorite: moment
+    fait: "Étourdit la cible pendant 3 s."
+    quand: "Pour étourdir un ennemi dangereux."
+
+# Les frises. Toutes sont un « ordre conseillé » : au niveau 100, composé d'après les priorités et l'ouverture
+# simplifiée de la note de rotation, et d'après les infobulles ; en dessous, déduit de celui du niveau 100 en
+# retirant ce qui n'est pas encore appris.
+paliers:
+  100:
+    phases:
+      - &combo
+        id: combo
+        titre: "Combo et marque"
+        note: >-
+          La marque d'abord, puis le combo en boucle. Relancez Ombre de la mort dès que la marque va
+          tomber. Tranchage animique dès qu'il est prêt, sans dépasser 100 d'âmes.
+        source: game.jobs.faucheur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Ombre de la mort}
+          - {gcd: Tranchage}
+          - {gcd: Tranchage blafard}
+          - {gcd: Tranchage infernal}
+          - {repete: "en boucle"}
+      - &faux
+        id: faux
+        titre: "À 50 d'âmes : la faux"
+        note: >-
+          Fétu, puis le coup de faux tout de suite : rien entre les deux. Gibet de côté, Potence par
+          derrière, en alternance : le bouton de Fétu annonce lequel vient.
+        source: game.jobs.faucheur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Fétu ensanglanté]}
+          - {gcd: Gibet}
+          - {repete: "50 d'âmes plus tard"}
+          - {entre: [Potence suppliciante]}
+          - {gcd: Potence}
+      - id: lemure
+        titre: "À 50 de linceul : le lémure"
+        note: >-
+          Alternez les deux Fauchages ; Tranchage du lémure tous les deux Fauchages ; Sacrificium une
+          fois, quand vous voulez ; Communio au dernier coup. Aucune position à tenir.
+        source: game.jobs.faucheur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Linceul du lémure]}
+          - {gcd: Fauchage du néant, entre: [Sacrificium]}
+          - {gcd: Fauchage croisé, entre: [Tranchage du lémure]}
+          - {gcd: Fauchage du néant}
+          - {gcd: Fauchage croisé, entre: [Tranchage du lémure]}
+          - {gcd: Communio}
+      - id: rafale
+        titre: "Toutes les 2 min : Cercle arcanique"
+        note: >-
+          Près du groupe. Gloutonnerie demande 50 d'âmes. Moisson abondante s'allume quelques secondes
+          après le Cercle ; le Linceul qui suit est gratuit et finit par Communio puis Perfectio.
+          Ordre repris de l'ouverture simplifiée, à adapter.
+        source: game.jobs.faucheur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Ombre de la mort, entre: [Cercle arcanique]}
+          - {gcd: Tranchage animique, entre: [Gloutonnerie]}
+          - {gcd: Gibet tortionnaire}
+          - {gcd: Potence tortionnaire}
+          - {gcd: Moisson abondante, entre: [Linceul du lémure]}
+          - {repete: "le lémure"}
+          - {gcd: Perfectio}
+      - &zone
+        id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis. La marque de zone d'abord, puis les deux Faux en boucle. Andain sinistre dès
+          4 ennemis (Fétu sinon), puis Guillotine. Pendant le Linceul : Fauchage sinistre et Faux du lémure.
+        source: game.jobs.faucheur.rotation
+        nature: composee
+        memo: false          # quatre frises au plus sur l'aide-mémoire : celle-ci reste sur la page du job
+        pas:
+          - {gcd: Tourbillon de la mort}
+          - {gcd: Faux tournoyante}
+          - {gcd: Faux cauchemardesque}
+          - {gcd: Faux animique, entre: [Andain sinistre]}
+          - {gcd: Guillotine}
+  90:
+    phases:
+      - {<<: *combo, nature: derivee}
+      - {<<: *faux, nature: derivee}
+      - id: lemure
+        titre: "À 50 de linceul : le lémure"
+        note: >-
+          Alternez les deux Fauchages ; Tranchage du lémure tous les deux Fauchages ; Communio au
+          dernier coup. Aucune position à tenir.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Linceul du lémure]}
+          - {gcd: Fauchage du néant}
+          - {gcd: Fauchage croisé, entre: [Tranchage du lémure]}
+          - {gcd: Fauchage du néant}
+          - {gcd: Fauchage croisé, entre: [Tranchage du lémure]}
+          - {gcd: Communio}
+      - id: rafale
+        titre: "Toutes les 2 min : Cercle arcanique"
+        note: >-
+          Près du groupe. Gloutonnerie demande 50 d'âmes. Moisson abondante s'allume quelques secondes
+          après le Cercle ; le Linceul qui suit est gratuit. Ordre repris de l'ouverture simplifiée, à adapter.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Ombre de la mort, entre: [Cercle arcanique]}
+          - {gcd: Tranchage animique, entre: [Gloutonnerie]}
+          - {gcd: Gibet}
+          - {gcd: Potence}
+          - {gcd: Moisson abondante, entre: [Linceul du lémure]}
+          - {repete: "le lémure"}
+      - {<<: *zone, nature: derivee}
+  80:
+    phases:
+      - {<<: *combo, nature: derivee}
+      - {<<: *faux, nature: derivee}
+      - id: lemure
+        titre: "À 50 de linceul : le lémure"
+        note: >-
+          Alternez les deux Fauchages jusqu'à la fin de la transformation. Aucune position à tenir.
+          Ni Tranchage du lémure ni Communio à ce niveau.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Linceul du lémure]}
+          - {gcd: Fauchage du néant}
+          - {gcd: Fauchage croisé}
+          - {repete: "jusqu'à la dernière Âme de lémure"}
+      - id: rafale
+        titre: "Toutes les 2 min : Cercle arcanique"
+        note: >-
+          Près du groupe. Gloutonnerie demande 50 d'âmes et revient toutes les 60 s : lancez-la aussi
+          sans le Cercle. Ordre repris de l'ouverture simplifiée, à adapter.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Ombre de la mort, entre: [Cercle arcanique]}
+          - {gcd: Tranchage animique, entre: [Gloutonnerie]}
+          - {gcd: Gibet}
+          - {gcd: Potence}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis. La marque de zone d'abord, puis les deux Faux en boucle. Andain sinistre dès
+          4 ennemis (Fétu sinon), puis Guillotine. Pendant le Linceul : Fauchage sinistre.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {gcd: Tourbillon de la mort}
+          - {gcd: Faux tournoyante}
+          - {gcd: Faux cauchemardesque}
+          - {gcd: Faux animique, entre: [Andain sinistre]}
+          - {gcd: Guillotine}
+  70:
+    phases:
+      - {<<: *combo, nature: derivee}
+      - {<<: *faux, nature: derivee}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis. La marque de zone d'abord, puis les deux Faux en boucle. Andain sinistre dès
+          4 ennemis (Fétu sinon), puis Guillotine.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tourbillon de la mort}
+          - {gcd: Faux tournoyante}
+          - {gcd: Faux cauchemardesque}
+          - {gcd: Faux animique, entre: [Andain sinistre]}
+          - {gcd: Guillotine}
+  60:
+    phases:
+      - {<<: *combo, nature: derivee}
+      - id: ames
+        titre: "À 50 d'âmes"
+        note: >-
+          Tranchage animique donne 50 d'âmes d'un coup : de quoi payer Fétu ensanglanté. À ce niveau,
+          Fétu ne fait que frapper : pas encore de coup de faux.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchage animique, entre: [Fétu ensanglanté]}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis. La marque de zone d'abord, puis les deux Faux en boucle. À 50 d'âmes,
+          Andain sinistre dès 4 ennemis (Fétu sinon).
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tourbillon de la mort}
+          - {gcd: Faux tournoyante}
+          - {gcd: Faux cauchemardesque, entre: [Andain sinistre]}
+          - {repete: "en boucle"}
+  50:
+    phases:
+      - id: combo
+        titre: "Combo et marque"
+        note: >-
+          La marque d'abord, puis le combo en boucle. Relancez Ombre de la mort dès que la marque va
+          tomber. À 50 d'âmes, Fétu ensanglanté : à ce niveau, il ne fait que frapper.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Ombre de la mort}
+          - {gcd: Tranchage}
+          - {gcd: Tranchage blafard}
+          - {gcd: Tranchage infernal}
+          - {repete: "à 50 d'âmes"}
+          - {entre: [Fétu ensanglanté]}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis. La marque de zone d'abord, puis les deux Faux en boucle. Fétu ensanglanté à
+          50 d'âmes.
+        source: game.jobs.faucheur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tourbillon de la mort}
+          - {gcd: Faux tournoyante}
+          - {gcd: Faux cauchemardesque}
+          - {repete: "en boucle"}
