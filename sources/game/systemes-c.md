@@ -27,7 +27,7 @@ Les listes et tableaux des notes sont générés à partir de ces deux familles 
 | XIVAPI v2, feuille Quest (fr) | https://v2.xivapi.com/api/sheet/Quest | 2026-12-06 | idem | Noms FR de quêtes, PNJ, zone, genre de journal |
 | XIVAPI v2, feuilles ContentRoulette, Addon, Item, DeepDungeonItem (fr) | https://v2.xivapi.com/api/sheet/<feuille> | 2026-12-06 | idem | Noms FR des roulettes, vocabulaire de l'interface, objets, poteries |
 
-Illisible ou non lu : Guide de jeu FR du Lodestone et Base de données d'Éorzéa FR (non consultés, remplacés par XIVAPI) ; Icy Veins (non tenté). Les coordonnées de nombreux PNJ de départ de raids ne sont pas lues (XIVAPI ne les donne pas dans cette requête).
+Pour les donjons sans fond, les notes de mise à jour du Lodestone FR ont été lues le 2026-12-28 (voir la section `donjons-sans-fond`). Illisible ou non lu pour le reste du lot : Guide de jeu FR du Lodestone et Base de données d'Éorzéa FR (non consultés, remplacés par XIVAPI) ; Icy Veins (non tenté). Les coordonnées de nombreux PNJ de départ de raids ne sont pas lues (XIVAPI ne les donne pas dans cette requête).
 
 ## donjons
 
@@ -75,12 +75,72 @@ Illisible ou non lu : Guide de jeu FR du Lodestone et Base de données d'Éorzé
 
 ## donjons-sans-fond
 
-- Quatre donjons sans fond : Palais des morts (3.35, 200 étages, niveau 1 à 60, entrée à Quarrymill, Forêt du sud X:25.2 Y:20.6), Pilier des Cieux (4.35, 100 étages, niv. 61 à 70, Onokoro, Mer de Rubis X:21.4 Y:9.2), Eurêka Orthos (6.35, 100 étages, niv. 81 à 90, Huit Sentinelles, Mor Dhona X:34.8 Y:19.2), Sanctuaire des pèlerins (7.35, 100 zones, niv. 91 à 100, Wolekdorf, Il Mheg X:29.9 Y:6.0) `[R]` ; noms FR `[O]` XIVAPI (« le Pilier des Cieux », « Eurêka Orthos », « Le Sanctuaire des pèlerins »).
-- Quêtes : « Mystères souterrains dans la forêt » (The House That Death Built, niv. 17, Nojiro Marujiro), « Le Pilier des Cieux » (Knocking on Heaven's Door, niv. 61), « Le laboratoire secret » (Delve into Myth, niv. 81, Koh Rabntah, Mor Dhona X:21.8 Y:8.1), « Pèlerinage de Lumière » (Pilgrimage of Light, niv. 91, Cristarium X:10.3 Y:10.7) `[O]` `[R]`. Prérequis des autres : avoir fini l'étage 50 du Palais des morts `[R]`. Pour le Sanctuaire des pèlerins, le wiki indique aussi « épopée Endwalker » `[?]`.
-- Fonctionnement : pas de rôle imposé, 1 à 4 joueurs ; 60 minutes par série de 10 étages ; niveau de départ réduit ; équipement d'éther (« aetherpool ») seul efficace ; poteries magiques (« pomanders », *Poterie magique* en FR `[O]`) et magismobjets (« protomanders ») ; deux emplacements de sauvegarde ; grappe d'étages (10) à finir pour garder la progression ; le Palais des morts change au 7.31 (gain d'équipement d'éther plus rapide, étages 1 à 50 faisables en solo) et au 7.5 (échec de groupe non compté avant l'étage 100) `[R]`.
-- Récompenses par 10 étages (niveau 100) : 10 à 30 mémoquartz poétiques, 20 à 60 mathématiques, 5 à 30 mnémoniques selon l'étage, plus gils ; sous le niveau maximum : expérience et poétique `[R]`.
-- Montée de niveau : Palais des morts, étages 51 à 60 et Pilier des Cieux, étages 21 à 30, répétés ; Eurêka Orthos est impopulaire pour monter de 81 à 90 (files longues) ; Bozja est préféré `[R]`.
-- Sanctuaire des pèlerins : toutes les zones jouables en groupe aléatoire ; départ possible aux zones 1, 21, 31, 51, 71 ; récompense « Fragment de substrat magique de l'Aurore » (étages 30, 50, 70) et « Illumed Invocations » à l'étage 100 ; The Final Verse (entraînement au boss 99) et The Final Verse (Quantum) `[R]`. Objectifs hebdomadaires dans le Carnet d'objectifs `[R]`.
+Section revérifiée le 2026-12-28 contre les données du jeu (XIVAPI v2, `language=fr`) et les notes de mise à jour du Lodestone français. Tout ce qui porte `[O]` ci-dessous a été lu dans l'une de ces deux sources ; `[R]` = Console Games Wiki seul (lecture du 2026-12-06).
+
+Sources officielles lues le 2026-12-28 :
+
+| Source | URL |
+|---|---|
+| Note de mise à jour 3.35 (Palais des morts, sous-sols 1 à 50) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/1c6dedd9894a880f5725df2ff866f5601b79482e/ |
+| Note 3.45 (sous-sols 51 à 200) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/0fd681037e905aeee8424c4e1a1d67dd82a11d5e/ |
+| Note 4.35 (Pilier des Cieux) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/7db35a4e48b2e79fcade72144a2009a5b4af698c/ |
+| Note 6.35 (Eurêka Orthos) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/054c322cc69a49ec9dda04478c1d4dd590a1fefb/ |
+| Note 7.31 (substrats du Palais des morts) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/eb102d022b73df242dc5f2b18aaa41d875f34302/ |
+| Note 7.35 (Sanctuaire des pèlerins, Verset final) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/87ee58e4fc4ec6a594e2496f03cb84b64ef4883d/ |
+| Note 7.4 (types de mémoquartz, reconnexion) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/4432a2b957590a2292334c1e1e8f84954a90b25f/ |
+| Note 7.5 (défaites non comptées) | https://fr.finalfantasyxiv.com/lodestone/topics/detail/08da97d52cca7f154f6fd1238a8744f9586bff0d/ |
+| XIVAPI v2, feuille Quest, lignes 67092, 67923, 67093, 67924, 68667, 68668, 70199, 70200, 70201, 70941, 70942, 70943 | https://v2.xivapi.com/api/sheet/Quest/67092?language=fr |
+| XIVAPI v2, feuilles ENpcResident, Level, Map, PlaceName, Item, DeepDungeon, ContentFinderCondition | https://v2.xivapi.com/api/sheet/DeepDungeon?language=fr |
+
+Coordonnées : calculées depuis la feuille `Level` et arrondies au dixième le plus proche (convention de la base). Le Lodestone écrit souvent un dixième de moins (valeur tronquée) : chef enquêteur 25.2, 20.6 ; Kyusei 21.4, 9.2 ; Khatun 34.8, 19.2 ; Vanthau 29.9, 6.0 ; Nojiro Marujiro 12.0, 13.1 ; jeune fille 10.3, 10.7.
+
+### Quêtes de déblocage `[O]`
+
+| Donjon | Quête (FR / EN) | Niv. | PNJ, lieu, coordonnées | Quête préalable (feuille Quest) | Autre condition (Lodestone) | PNJ d'entrée |
+|---|---|---|---|---|---|---|
+| Palais des morts | Mystères souterrains dans la forêt / The House That Death Built | 17 | Nojiro Marujiro, Nouvelle Gridania X:12.1 Y:13.2 | Les révoltés de Clochecuivre (épopée, niv. 17) | aucune | chef enquêteur des vigiles sombres, Forêt du sud X:25.3 Y:20.7 |
+| Pilier des Cieux | Le Pilier des Cieux / Knocking on Heaven's Door | 61 | Hamakaze, Mer de Rubis X:6.2 Y:11.8 | Isari, village libéré (épopée, niv. 63) | 50e sous-sol du Palais des morts | Kyusei, Onokoro, Mer de Rubis X:21.5 Y:9.3 |
+| Eurêka Orthos | Le laboratoire secret / Delve into Myth | 81 | Koh Rabntah, Mor Dhona X:21.8 Y:8.2 | Arpenteur des finitudes (épopée, niv. 90) | 50e sous-sol du Palais des morts | Khatun, les Huit Sentinelles, Mor Dhona X:34.9 Y:19.3 |
+| Sanctuaire des pèlerins | Pèlerinage de Lumière / Pilgrimage of Light | 91 | jeune fille aux yeux étincelants (bright-eyed child), Cristarium X:10.4 Y:10.8 | Arpenteur des finitudes (épopée, niv. 90) | 50e sous-sol du Palais des morts | Vanthau, Il Mheg X:30.0 Y:6.0 |
+
+- La condition « 50e sous-sol du Palais des morts » n'est pas une quête préalable dans la feuille `Quest` (champ `PreviousQuest`) ; elle est écrite dans les notes 4.35, 6.35 et 7.35 `[O]`, et le script des trois quêtes porte un paramètre `REWARD_DD1_50F_COMP`.
+- Toutes ces quêtes : catégorie « Combattants et mages (sauf jobs restreints) », genre de journal du nom du donjon, section « Missions spéciales » `[O]`.
+
+### Quêtes de suite `[O]`
+
+- Palais des morts : « Les profondeurs du labyrinthe souterrain » (What Lies Beneath, niv. 17, chef enquêteur des vigiles sombres ; après la quête de déblocage et le 50e sous-sol ; condition d'accès aux sous-sols 51 à 200, note 3.45). « La réunion de deux bagues » (The Nightmare's End, niv. 50, Balan, titre « Vigile sombre », Forêt du sud X:25.0 Y:20.6 ; après « Les noces funèbres de Tam-Tara » et le 50e sous-sol). « Repos éternel » (Dead but Not Gone, niv. 60, enquêteur des vigiles sombres, Forêt du sud X:25.0 Y:20.5 ; après « La réunion de deux bagues » et le 100e sous-sol). « Les noces funèbres de Tam-Tara » (Corpse Groom, niv. 50) a pour préalable « L'ultime passe d'armes ».
+- Pilier des Cieux : « Aller plus haut » (On the Shoulders of Giants, niv. 61, Kyusei, Mer de Rubis X:21.5 Y:9.3 ; après « Le Pilier des Cieux » et le 30e étage) : départ au 21e étage au niveau 70, accès au-delà du 30e.
+- Eurêka Orthos : « Une rage millénaire éteinte » (Rage Extinguished, niv. 81, Koh Rabntah, Mor Dhona X:34.8 Y:19.4 ; après « Le laboratoire secret » et le 30e sous-sol) : départ au 21e sous-sol au niveau 90, accès au-delà du 30e. « Le véritable sens d'Eurêka » (Orthos Unveiled, niv. 81 ; après la précédente et le 100e sous-sol).
+- Sanctuaire des pèlerins : « Conte de fées » (Faerie Tale, niv. 91, Aenc Daen, Il Mheg X:29.9 Y:5.9 ; après « Pèlerinage de Lumière » et la zone 30) : départs aux zones 1, 21, 31, 51, 71, poignées de l'Aurore. « Un arbrisseau et sa branchette » (A Branch and Their Sapling, niv. 91, Aenc Daen ; après « Conte de fées » et la dernière zone) : Le Verset final (quantique).
+
+### Règles `[O]`
+
+- 1 à 4 joueurs, combattants et mages, aucun rôle imposé ; 60 minutes ; inscription auprès du PNJ d'entrée, en « équipe fixe » ou en « équipe formée par groupage » (toujours 4 membres).
+- Niveau propre au donjon (1 à 60, 61 à 70, 81 à 90, 91 à 100) ; l'équipement extérieur ne compte pas ; il est remplacé par le « substrat d'arme magique » et le « substrat d'armure magique » (EN : aetherpool arm / armor ; variantes empyréenne, Orthos, de l'Aurore), améliorés par les coffres en argent, maximum +99 depuis la 3.45, sans usure ni symbiose, propres à chaque donjon, conservés si on efface la sauvegarde.
+- Sauvegarde en sortant après le boss d'une série de 10 étages ; 2 emplacements (écrit dans la note 7.35) ; reprise avec le même job.
+- Poteries magiques : partagées, 3 exemplaires de chaque sorte, perdues en passant à la série suivante en groupage. Coffres : or = poteries, argent = substrats, bronze = objets. Pierre de téléportation (étage suivant) et pierre de résurrection, activées en tuant les monstres. Eurêka Orthos : « magismobjets » et semi-clones (Unéi, Doga, chevalier Oignon). Pilier des Cieux : magilithes (Ifrit, Titan, Garuda, Odin). Sanctuaire : encens de genévrier, candélabres de l'Aurore, autels de résurrection, « zones » au lieu d'étages.
+- Étages réservés aux équipes fixes avec sauvegarde sans défaite : à partir du 101e sous-sol (Palais des morts, 3.45), du 31e étage (Pilier des Cieux, 4.35), du 31e sous-sol (Eurêka Orthos, 6.35). Sanctuaire des pèlerins : groupage possible à partir de la zone 31, avec un degré de substrats minimal (zone 11 : 1 ; 21 : 3 ; 31 : 26 ; 41 : 43 ; 51 : 60 ; 61 : 81 ; 71 : 94).
+- 7.31, Palais des morts : coffre en argent +1 → +5 au minimum, probabilité de réussite augmentée jusqu'au sous-sol 100, boss +1 → +10, degré plafonné jusqu'au sous-sol 50, « essence de survivant » au lieu de potions.
+- 7.4 : types de mémoquartz des donjons sans fond modifiés ; 10 minutes pour se reconnecter si toute l'équipe est déconnectée.
+- 7.5 : défaites non comptées jusqu'à l'étage 30 (Pilier des Cieux, Eurêka Orthos, Sanctuaire des pèlerins) et jusqu'à l'étage 100 (Palais des morts) ; le nombre de défaites n'est plus affiché.
+- Le Verset final (the Final Verse, niv. 91, 1 à 4 joueurs, 90 minutes, après avoir atteint la zone 99) et Le Verset final (quantique) (niv. 100, 4 joueurs, 15 à 40 offrandes sacramentelles) : noms FR XIVAPI `ContentFinderCondition` et note 7.35.
+
+### Récompenses
+
+- `[O]` Noms français des objets (feuille `Item`) : Tesson de poterie gelmorraine (Gelmorran Potsherd), Tesson de poterie empyréenne (Empyrean Potsherd), Fragment de substrat magique Orthos (Orthos Aetherpool Fragment), Fragment de substrat magique de l'Aurore (Illumed Aetherpool Glass), Bréviaire de l'Aurore (Illumed Invocations), Poignée padjale (Aetherpool Grip), Poignée empyréenne, Poignée Orthos, Poignée de l'Aurore, Cimier de feu (Firecrest), Citrouille de verre (Glass Pumpkin).
+- `[O]` Tesson gelmorrain au 50e et au 100e sous-sol, échange auprès de E-Una-Kotor, Forêt du sud X:25.1 Y:20.7 (3.45). Tessons empyréens à partir du 30e étage, « fournisseuse de la Confédération », Mer de Rubis (21.2, 9.3 selon le Lodestone ; non recalculé). Fragments Orthos à partir du 30e sous-sol, système de synthèse, Mor Dhona (34.9, 19.0 selon le Lodestone ; non recalculé). Fragments de l'Aurore aux zones 30, 50, 70, Ose Wyd, Il Mheg X:30.0 Y:6.0.
+- `[O]` Poignées : substrats à +10 contre une poignée (−10 degrés) après la quête de suite (4.35, 6.35, 7.35) ; 3 poignées de l'Aurore contre une arme (7.35). Arme kinna : 100e sous-sol (3.45). Armes padjales : niveau d'équipement 60, niveau d'objet 235 (3.35).
+- `[O]` Sanctuaire des pèlerins au niveau 100 (7.35) : zone 10 = 10 poétiques, 20 et 5 des deux mémoquartz du moment, 1 000 gils ; zone 20 = 20, 40, 10, 1 500 ; zone 30 et au-delà = 30, 60, 15, 2 000. Niveaux 91 à 99 : expérience, poétiques, gils. Le bonus d'arsenal est appliqué.
+- `[R]` Noms actuels des mémoquartz versés (mathématiques, mnémoniques) ; montants actuels du Palais des morts (1 000 à 3 000 gils, 10 à 50 poétiques ; au niveau 100, 20 à 60 mathématiques et 5 à 30 mnémoniques) ; 200e sous-sol : Cimier de feu ou Citrouille de verre ; zone 100 : Bréviaire de l'Aurore ; mécanisme actuel de la poignée padjale (3 poignées contre une arme padjale).
+
+### Non vérifié de source officielle (reste `[R]`)
+
+- Lieux-dits des PNJ d'entrée : Moulin de la Carrière (Quarrymill) et Wolekdorf (noms FR `[O]` dans `PlaceName`, rattachement du PNJ au lieu-dit `[R]`). Onokoro et les Huit Sentinelles sont écrits dans le Lodestone.
+- Burnel (Mor Dhona X:21.8 Y:8.2, PNJ et position `[O]`) comme raccourci vers les Huit Sentinelles.
+- « Sous-sols 1 à 50 du Palais des morts faisables seul » depuis la 7.31 (déduction du wiki).
+- Expérience par série (30 % d'un niveau, +10 % par série).
+- Méthodes de montée de job (sous-sols 51 à 60, étages 21 à 30), impopularité d'Eurêka Orthos.
+- Nature exacte du paramètre `REWARD_DD1_50F_COMP` (valeur 320) dans les scripts de quête.
 
 ## carnets-hebdomadaires
 
