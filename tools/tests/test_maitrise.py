@@ -428,3 +428,35 @@ def test_entre_de_plus_de_deux_elements_refuse():
     }
     with pytest.raises(ErreurFiche, match=r"astromancien.*palier 100.*rafale.*3 actions"):
         construire("astromancien", fiche, ACTIONS, FAMILLES)
+
+
+def test_pas_sans_gcd_garde_ses_aptitudes():
+    fiche = _copie(FICHE)
+    fiche["paliers"][100]["phases"][0]["pas"] = [{"entre": ["Horoscope"]}, {"gcd": "A"}]
+    pas = _guide(fiche)["paliers"]["100"]["phases"][0]["pas"]
+    assert pas == [{"entre": ["Horoscope"]}, {"gcd": "A", "entre": []}]
+
+
+def pas_vide(fiche):
+    fiche["paliers"][100]["phases"][0]["pas"] = [{}]
+    return fiche
+
+
+def pas_sans_gcd_avec_une_action_de_gcd(fiche):
+    fiche["paliers"][100]["phases"][0]["pas"] = [{"entre": ["A"]}]
+    return fiche
+
+
+def pas_sans_gcd_trop_charge(fiche):
+    fiche["paliers"][100]["phases"][0]["pas"] = [{"entre": ["Horoscope"] * 3}]
+    return fiche
+
+
+@pytest.mark.parametrize("casse, attendu", [
+    (pas_vide, "pas sans gcd, entre ni repete"),
+    (pas_sans_gcd_avec_une_action_de_gcd, "est en entre mais est une action de GCD"),
+    (pas_sans_gcd_trop_charge, "en début de phase"),
+])
+def test_refus_des_pas_sans_gcd(casse, attendu):
+    with pytest.raises(ErreurFiche, match=attendu):
+        construire("astromancien", casse(_copie(FICHE)), ACTIONS, FAMILLES)

@@ -204,22 +204,26 @@ def _phases(job, palier, fiche, entrees, tempos):
             if "repete" in etape:
                 pas.append({"repete": etape["repete"]})
                 continue
-            if "gcd" not in etape:
-                _refuser(job, lieu, "pas sans gcd ni repete")
             entre = list(etape.get("entre", []))
-            for cle in [etape["gcd"], *entre]:
+            # Un pas sans gcd : des aptitudes lancées avant le premier GCD de la phase (début de rafale).
+            gcd = etape.get("gcd")
+            if gcd is None and not entre:
+                _refuser(job, lieu, "pas sans gcd, entre ni repete")
+            for cle in [*([gcd] if gcd else []), *entre]:
                 verifier(lieu, cle)
-            if tempos[etape["gcd"]] != "gcd":
-                _refuser(job, lieu, f"« {etape['gcd']} » est en gcd mais n'est pas une action de GCD")
+            if gcd and tempos[gcd] != "gcd":
+                _refuser(job, lieu, f"« {gcd} » est en gcd mais n'est pas une action de GCD")
             for cle in entre:
                 if tempos[cle] != "entre":
                     _refuser(job, lieu, f"« {cle} » est en entre mais est une action de GCD")
             if len(entre) > ENTRE_MAX:
                 _refuser(
                     job, lieu,
-                    f"{len(entre)} actions entre deux GCD après « {etape['gcd']} », {ENTRE_MAX} au plus",
+                    f"{len(entre)} actions entre deux GCD "
+                    + (f"après « {gcd} »" if gcd else "en début de phase")
+                    + f", {ENTRE_MAX} au plus",
                 )
-            pas.append({"gcd": etape["gcd"], "entre": entre})
+            pas.append({"gcd": gcd, "entre": entre} if gcd else {"entre": entre})
         phases.append({
             "id": phase["id"], "titre": phase["titre"], "note": phase.get("note", ""),
             "source": phase["source"], "nature": phase["nature"],

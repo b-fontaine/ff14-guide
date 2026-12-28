@@ -46,22 +46,31 @@ La pastille se résout dans cet ordre : `par_palier[palier].pastille`, puis `pas
 
 Dans une phase, chaque pas `{gcd, entre}` est vérifié au palier : `gcd` doit être une action de GCD (sort ou technique), chaque élément d'`entre` une aptitude, et `entre` ne compte pas plus de deux éléments. `avant` n'est pas contraint.
 
+Un pas peut se passer de `gcd` : `{entre: [Combat acharné, Imperator]}` dessine des aptitudes lancées avant le premier GCD de la phase (une rafale qui s'ouvre par ses bonus). Les mêmes contrôles s'appliquent à `entre`. Un pas `{repete: "…"}` est un texte libre posé sur la frise : « × 8 », « en boucle », « 3 coups de remplissage ».
+
+Une jauge n'a pas de champ : son coût se lit dans l'infobulle officielle et s'écrit dans la `pastille` de l'action (« 50 de jauge »), sa règle dans le mode d'emploi. De même pour une action à charges (« 30 s ×2 ») ou une action de suite dont la recharge du jeu n'a pas de sens (« suite » au lieu de « 1 s »).
+
 Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans tenir compte de la casse, de l'apostrophe typographique ni des espaces insécables ; entre deux actions de même nom, on retient celle dont `joueur` est vrai, puis le plus petit identifiant ; l'homonyme écarté n'apparaît jamais. Le nom affiché d'une action seule ou d'une lignée est le nom officiel du jeu ; la clé de la fiche ne sert de libellé que pour un `groupe`, et reste l'identifiant des phases.
 
 ## Ce que le format ne décrit pas encore
 
-Essai sur papier, d'après `.kb/game/jobs/paladin/rotation.md` (tank) et `.kb/game/jobs/samourai/rotation.md` (DPS de mêlée). Aucun code n'est étendu : ce sont des écarts à décider avant d'écrire ces fiches.
+Le Paladin (tank) a été écrit ; le Samouraï (DPS de mêlée) n'est qu'un essai sur papier, d'après `.kb/game/jobs/samourai/rotation.md` : ses écarts restent à décider avant d'écrire la fiche.
 
 ### Paladin
 
-- **Combo à trois coups.** Lame rapide, Lame déchaînée, Autorité royale s'enchaînent dans un ordre fixe ; la frise `{gcd, entre}` les aligne bien, mais ne dit pas que Autorité royale ouvre une fenêtre de sorts à dépenser.
-- **Effets à dépenser.** Esprit saint instantané (Puissance divine), Absolution, Oraison, Sépulcre « à dépenser avant la prochaine Autorité royale » : c'est une règle de priorité de remplissage, pas une suite de pas. La fiche ne peut l'écrire que dans une `note`.
-- **Rafale toutes les 60 s.** Une phase `repete` dit « × 8 », pas « toutes les 60 s » ni « les trois GCD de remplissage, Sépulcre en priorité ».
-- **Multi-cibles.** Un seuil par nombre de cibles (à partir de 2, de 3, selon le niveau) n'a pas de place : la frise est mono-cible.
-- **Ouverture.** Le pull à distance avec une incantation lancée avant le pull n'a pas de notion de temps avant le début.
-- **Jauges et ressources.** La fiche n'a aucun champ pour les jauges.
+Fiche écrite (`paladin.yaml`, premier tank). Ce que l'essai a donné :
 
-Familles qu'il faudrait pour un tank : dégâts, mitigation personnelle, mitigation du groupe, gestion de la menace (provocation, renvoi), utilitaire.
+- **Combo à trois coups.** Trois `gcd` alignés : bien exprimé.
+- **Effets à dépenser.** La boucle hors rafale se dessine en « ordre conseillé » (combo, Absolution, Oraison, Sépulcre, Esprit saint) ; l'échéance « avant la prochaine Autorité royale » reste dans la `note` et les `quand`. La frise montre un ordre valable, pas la liberté de placement.
+- **Rafale toutes les 60 s.** Une phase titrée « Toutes les 60 s ». Elle s'ouvre par deux aptitudes : c'est ce qui a demandé le pas sans `gcd`. « Trois coups de remplissage » passe par `repete`.
+- **Multi-cibles.** Une phase « Plusieurs ennemis » ; le seuil qui change avec le niveau s'écrit dans `par_palier` et dans la note.
+- **Ouverture.** Non dessinée : la base n'en donne que le principe (l'ouverture du guide n'est publiée qu'en image). Une phrase dans la note de la rafale.
+- **Jauge de serment.** Par la `pastille` et le mode d'emploi, sans champ.
+- **Colonnes.** Cinq familles pour le tank : dégâts en continu, rafale, se protéger, protéger le groupe, tenir les ennemis. Une seule colonne de dégâts (15 sorts) faisait défiler l'aide-mémoire en 1080p : une colonne ne tient qu'une dizaine de sorts à 14 px.
+- **Défensifs.** Pas de frise : ils se placent devant un gros coup, pas dans une rotation. Les colonnes « Se protéger » et « Protéger le groupe », rangées par priorité, suffisent.
+- **Boutons qui se transforment.** Oraison, Sépulcre et les trois Lames ont leur entrée (`memo: false`) pour que la frise montre leur icône ; l'aide-mémoire ne garde que le premier de chaque chaîne.
+
+Reste mal exprimé : le fait qu'un combo doit se jouer dans l'ordre alors que les coups de remplissage sont libres (rien ne les distingue sur la frise).
 
 ### Samouraï
 
