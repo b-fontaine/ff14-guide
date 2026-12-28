@@ -3,10 +3,11 @@
 
 Usage : python3 tools/cache_jeu.py [--force]
 Tables : quêtes (nom FR/EN, niveau, catégorie, prérequis, type d'icône, classes admises),
-catégories de journal, jobs, quêtes à courant éthéré par zone.
+catégories de journal, jobs, quêtes à courant éthéré par zone, actions des joueurs (sorts, techniques, aptitudes).
 Une requête par seconde. Voir .kb/api/donnees/xivapi/ pour la syntaxe.
 """
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -54,11 +55,71 @@ def entree_zone(champs):
             "facteur": champ(champs, "Territory", "fields", "Map", "fields", "SizeFactor")}
 
 
+TYPES_ACTION = {"Sort": "sort", "Technique d'arme": "technique", "Aptitude": "aptitude"}
+CHAMPS_ACTION = ("Name@fr,Name@en,ClassJobCategory.Name@fr,ClassJobLevel,ActionCategory.Name@fr,Recast100ms,"
+                 "Cast100ms,MaxCharges,Icon,IsPlayerAction,IsPvP,IsRoleAction")
+
+
+def numero_icone(icone):
+    """Numéro de l'icône : `id`, sinon déduit du chemin (ui/icon/003000/003141_hr1.tex -> 3141)."""
+    if icone.get("id"):
+        return icone["id"]
+    m = re.search(r"(\d+)(?:_hr1)?\.tex$", icone.get("path_hr1") or icone.get("path") or "")
+    return int(m.group(1)) if m else 0
+
+
+def entree_action(row_id, champs):
+    """Action de joueur utilisable en PvE : sort, technique d'arme ou aptitude d'un ou plusieurs jobs.
+    None pour le PvP, une action sans niveau, sans nom, sans job ou d'un autre type."""
+    type_ = TYPES_ACTION.get(champ(champs, "ActionCategory", "fields", "Name@fr"))
+    jobs = (champ(champs, "ClassJobCategory", "fields", "Name@fr") or "").split()
+    if (not type_ or not jobs or not champs.get("Name@fr") or not champs.get("ClassJobLevel")
+            or champs.get("IsPvP")):
+        return None
+    return {"id": row_id, "fr": champs["Name@fr"], "en": champs.get("Name@en"), "niv": champs["ClassJobLevel"],
+            "jobs": jobs, "type": type_, "recharge": (champs.get("Recast100ms") or 0) / 10,
+            "incantation": (champs.get("Cast100ms") or 0) / 10, "charges": champs.get("MaxCharges") or 1,
+            "icone": numero_icone(champs.get("Icon") or {}), "joueur": bool(champs.get("IsPlayerAction")),
+            "role": bool(champs.get("IsRoleAction")), "desc": None}
+
+
+def nettoyer_description(texte):
+    """Description sans balises, retours à la ligne conservés. None si rien ne reste."""
+    return re.sub(r"<[^>]*>", "", texte or "").strip() or None
+
+
+def descriptions(ids):
+    """Description FR de chaque action (feuille ActionTransient), par paquets de 100, une requête par seconde."""
+    res = {}
+    for i in range(0, len(ids), 100):
+        q = urllib.parse.urlencode({"rows": ",".join(map(str, ids[i:i + 100])), "fields": "Description@fr"}, safe=",@")
+        req = urllib.request.Request(API + "ActionTransient?" + q, headers={"User-Agent": "kb-tools"})
+        for r in json.load(urllib.request.urlopen(req, timeout=60))["rows"]:
+            res[r["row_id"]] = nettoyer_description(r["fields"].get("Description@fr"))
+        time.sleep(1)
+    return res
+
+
+def telecharger_actions():
+    actions = [a for r in feuille("Action", CHAMPS_ACTION) if (a := entree_action(r["row_id"], r["fields"]))]
+    textes = descriptions([a["id"] for a in actions])
+    for a in actions:
+        a["desc"] = textes.get(a["id"])
+    ecrire("actions.json", actions)
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
-    if (CACHE / "quetes-jeu.json").exists() and "--force" not in sys.argv:
-        print("cache présent (--force pour le refaire)")
-        return
+    force = "--force" in sys.argv
+    if (CACHE / "quetes-jeu.json").exists() and not force:
+        print("tables présentes (--force pour les refaire)")
+    else:
+        telecharger_tables()
+    if force or not (CACHE / "actions.json").exists():
+        telecharger_actions()
+
+
+def telecharger_tables():
     quetes = []
     for r in feuille("Quest", "Name@fr,Name@en,ClassJobLevel,JournalGenre.row_id,PreviousQuest[].row_id,"
                               "Expansion.row_id,IsRepeatable,EventIconType.row_id,PlaceName.Name@fr,"

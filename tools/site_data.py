@@ -21,6 +21,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cartes import nom_fichier, position  # noqa: E402
 from guide_perso import lire_lieux, norm, propre  # noqa: E402
+from maitrise import ErreurFiche, actions_du_job, charger_fiches, construire  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
@@ -58,6 +59,39 @@ def slug(s):
 def entete(chemin):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", chemin.read_text(encoding="utf-8"), re.S)
     return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, "")
+
+
+def notes_de_fiche(ident, fiche, kb):
+    """Contrôle les sources d'une fiche de job et rend les notes de la base qu'elle cite.
+
+    Une source de la fiche est l'identifiant d'une note de `kb` ; celle d'une phase, une note ou une adresse http(s).
+    Rend {identifiant: {"titre", "externes"}}, `externes` étant les adresses http(s) de l'en-tête de la note.
+    Sort du programme en nommant la fiche (et le palier et la phase) au premier écart.
+    """
+    def note(source):
+        chemin = kb / (source.replace(".", "/") + ".md")
+        return chemin if chemin.is_file() else None
+
+    cites = []
+    for source in fiche.get("sources") or []:
+        if note(source) is None:
+            sys.exit(f"fiche de job {ident}.yaml : source « {source} » : aucune note de ce nom dans .kb/")
+        cites.append(source)
+    for palier, contenu in (fiche.get("paliers") or {}).items():
+        for phase in (contenu or {}).get("phases") or []:
+            source = str(phase.get("source") or "")
+            if re.match(r"^https?://", source):
+                continue
+            if note(source) is None:
+                sys.exit(f"fiche de job {ident}.yaml : palier {palier} / phase {phase.get('id', '?')} : "
+                         f"source « {source} » : ni une note de .kb/, ni une adresse http(s)")
+            cites.append(source)
+    notes = {}
+    for source in dict.fromkeys(cites):
+        meta = entete(note(source))[0]
+        externes = [str(s) for s in meta.get("sources") or [] if re.match(r"^https?://", str(s))]
+        notes[source] = {"titre": propre(meta.get("titre")) or source, "externes": externes}
+    return notes
 
 
 def champs_lieu(l):
@@ -290,6 +324,27 @@ def main():
                      "chapitre": max(chapitre(principale["id"]), 0 if libre else PREMIER_CHAPITRE[1]),
                      "essai": (principale["ext"] or 0) <= ESSAI_EXT_MAX, "resume": resume, "quetes": qs})
 
+    # --- 5 bis. guides de maîtrise : une fiche tools/jobs/<job>.yaml par job
+    dossier_fiches = ROOT / "tools" / "jobs"
+    fiches = charger_fiches(dossier_fiches)
+    maitrise = {}
+    if fiches:
+        actions_jeu = charger("actions.json")
+        familles_par_role = yaml.safe_load((dossier_fiches / "familles.yaml").read_text(encoding="utf-8")) or {}
+    for ident, contenu in fiches.items():
+        job = next((j for j in jobs if j["id"] == ident), None)
+        if job is None:
+            sys.exit(f"fiche de job {ident}.yaml : aucun job de ce nom dans jobs.json")
+        familles = familles_par_role.get(job["role"])
+        if not familles:
+            sys.exit(f"fiche de job {ident}.yaml : aucune famille de sorts pour le rôle « {job['role']} » (tools/jobs/familles.yaml)")
+        try:
+            maitrise[ident], alertes = construire(ident, contenu, actions_du_job(actions_jeu, job["sigle"]), familles)
+        except ErreurFiche as e:
+            sys.exit(str(e))
+        maitrise[ident]["notes"] = notes_de_fiche(ident, contenu, KB)
+        avert.extend(alertes)
+
     # --- 6. vol
     terrain = {}
     for p in sorted((KB / "game" / "vol").glob("*/*.md")):
@@ -374,6 +429,7 @@ def main():
     ecrire("parcours.json", {"categories": categories, "items": items})
     ecrire("chapitres.json", chapitres)
     ecrire("jobs.json", jobs)
+    ecrire("maitrise.json", maitrise)
     ecrire("vol.json", vol)
     ecrire("cartes.json", dict(sorted(cartes.items())))
     ecrire("guides.json", guides)

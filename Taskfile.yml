@@ -34,15 +34,18 @@ tasks:
 
   dev:
     desc: 'Lance le site en développement (PORT=4321 ; arguments après -- transmis à Astro)'
-    deps: [install, cartes]
+    deps: [install, cartes, 'icones:dev']
     dir: '{{.SITE}}'
     interactive: true
+    # Le site de développement montre les jobs en brouillon (icônes : voir icones:dev).
+    env:
+      JOBS_BROUILLONS: '1'
     cmds:
       - npm run dev -- --port {{.PORT}} {{.CLI_ARGS}}
 
   build:
     desc: 'Construit le site dans site/dist (BASE_PATH=/sous-dossier/ et SITE_URL facultatifs)'
-    deps: [install, 'cartes:strict']
+    deps: [install, 'cartes:strict', 'icones:strict']
     dir: '{{.SITE}}'
     cmds:
       - npm run build
@@ -63,11 +66,15 @@ tasks:
 
   # --- Données du site ------------------------------------------------------
 
+  # run: once — plusieurs tâches en dépendent en parallèle : sans cela, site_data.py tournerait deux fois à la fois
+  # et l'une lirait un fichier à moitié écrit.
   cache:
     desc: Télécharge les tables du jeu depuis XIVAPI v2 (une fois ; voir cache:refresh)
+    run: once
     status:
       - test -f data/cache/quetes-jeu.json
       - grep -q '"carte"' data/cache/courants.json
+      - test -f data/cache/actions.json
     cmds:
       - python3 tools/cache_jeu.py --force
 
@@ -78,6 +85,7 @@ tasks:
 
   data:
     desc: Régénère site/src/data à partir du jeu, du catalogue et de la base
+    run: once
     deps: [cache]
     sources:
       - tools/site_data.py
@@ -89,6 +97,9 @@ tasks:
       - data/cache/jobs.json
       - data/cache/courants.json
       - data/cache/quetes-lieux.json
+      - data/cache/actions.json
+      - tools/maitrise.py
+      - tools/jobs/*.yaml
       - .kb/game/**/*.md
     generates:
       - '{{.SITE}}/src/data/*.json'
@@ -112,6 +123,27 @@ tasks:
     deps: [data]
     cmds:
       - uv run tools/cartes.py --strict
+
+  icones:
+    desc: Copie dans le site les icônes des actions (téléchargées une fois, gardées dans data/cache/icones)
+    deps: [data]
+    cmds:
+      - uv run tools/icones.py
+
+  'icones:strict':
+    desc: Comme icones, mais échoue s'il manque une icône
+    deps: [data]
+    cmds:
+      - uv run tools/icones.py --strict
+
+  # Un env: posé sur dev n'atteint pas ses deps : la variable est donc posée ici, sur la tâche qui lance l'outil.
+  'icones:dev':
+    desc: Comme icones, y compris pour les jobs en brouillon (utilisé par dev)
+    deps: [data]
+    env:
+      JOBS_BROUILLONS: '1'
+    cmds:
+      - uv run tools/icones.py
 
   # --- Base de connaissances ------------------------------------------------
 
@@ -211,6 +243,8 @@ tasks:
     desc: Contrôle tout, puis publie le site en ligne
     prompt: Publier le site en ligne, à la place de la version actuelle ?
     preconditions:
+      - sh: test -z "${JOBS_BROUILLONS:-}"
+        msg: "JOBS_BROUILLONS est défini : la publication n'emporte jamais de job en brouillon. Relancez sans cette variable (unset JOBS_BROUILLONS)."
       - sh: test -f .firebaserc
         msg: "Aucun projet Firebase choisi : task firebase:project -- identifiant-du-projet"
     cmds:

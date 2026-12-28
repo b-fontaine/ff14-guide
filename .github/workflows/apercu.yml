@@ -47,6 +47,8 @@ jobs:
       - name: Construction (sans compte)
         if: steps.secret.outputs.present == 'oui'
         run: task build
+        env:
+          JOBS_BROUILLONS: '1'
 
       - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         if: steps.secret.outputs.present == 'oui'
@@ -55,3 +57,6 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           expires: 7d
           firebaseToolsVersion: '16.0.1'
+        # Le predeploy de firebase.json lance la garde de publication : elle n'admet les jobs en brouillon qu'avec cette variable.
+        env:
+          JOBS_BROUILLONS: '1'

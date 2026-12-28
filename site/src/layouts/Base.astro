@@ -13,8 +13,10 @@ interface Props {
   titre: string;
   description?: string;
   page?: string;
+  /** Page d'un job en brouillon : ni indexée, ni admise par la garde de publication (marqueur ff14g-brouillon). */
+  brouillon?: boolean;
 }
-const { titre, description = 'Guide de Final Fantasy XIV pour joueurs occasionnels : ce qui est à votre portée, quête par quête.', page = '' } = Astro.props;
+const { titre, description = 'Guide de Final Fantasy XIV pour joueurs occasionnels : ce qui est à votre portée, quête par quête.', page = '', brouillon = false } = Astro.props;
 const NAV = [
   { id: 'parcours', href: 'parcours/', libelle: 'Parcours' },
   { id: 'epopee', href: 'epopee/', libelle: 'Épopée' },
@@ -32,6 +34,8 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
+    {brouillon && <meta name="robots" content="noindex" />}
+    {brouillon && <meta name="ff14g-brouillon" content="1" />}
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#060b1a" />
     <meta name="referrer" content="no-referrer" />

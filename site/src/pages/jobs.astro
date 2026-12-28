@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Quete from '../components/Quete.astro';
 import { jobs, meta, u, ROLES, type Job } from '../lib/site';
 import { libelleChapitre, nomOfficiel } from '../lib/chapitres';
+import { guidesJobs } from '../lib/maitrise';
 
 const FILTRES = [
   { id: '', libelle: 'Tout' },
@@ -83,6 +84,7 @@ const TYPE: Record<string, string> = { classe: 'Classe', job: 'Job', metier: 'MÃ
               {j.restreint && <span class="etiquette etiquette--or">Job restreint</span>}
             </p>
             {j.resume && <p class="job-resume">{j.resume}</p>}
+            {guidesJobs[j.id] && <p class="job-guide"><a class="bouton" href={u(`jobs/${j.id}/`)}>Apprendre Ã  le jouer</a></p>}
             <ul class="job-deblocage" role="list">
               <li><span class="meta-cle">QuÃªte au niveau</span> {j.niv}</li>
               {j.chapitre > 0 && (
@@ -210,6 +212,9 @@ const TYPE: Record<string, string> = { classe: 'Classe', job: 'Job', metier: 'MÃ
     margin: 0;
     color: var(--texte-2);
     font-size: 0.97rem;
+  }
+  .job-guide {
+    margin: 0;
   }
   .job-deblocage {
     display: grid;

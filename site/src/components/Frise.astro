@@ -1,0 +1,37 @@
+---
+// Frise d'une phase de rotation : sorts liés au GCD sur la ligne du bas, actions « entre deux GCD » décalées
+// au-dessus, ce qui se lance avant le combat à gauche d'un trait.
+import Icone from './Icone.astro';
+import type { Phase, Sort } from '../lib/maitrise';
+interface Props {
+  phase: Phase;
+  sorts: Pick<Sort, 'cle' | 'nom' | 'icone'>[];
+  taille?: string;
+}
+const { phase, sorts, taille = '3em' } = Astro.props;
+const parCle = new Map(sorts.map((s) => [s.cle, s]));
+// Une action absente de la liste ne devrait pas exister (la construction des données le refuse) : on garde son nom.
+const trouver = (cle: string) => parCle.get(cle) ?? { cle, nom: cle, icone: 0 };
+---
+<div class="frise-sorts-defile" tabindex="0" role="group" aria-label={`Frise : ${phase.titre}`}>
+  <div class="frise-sorts" style={`--t:${taille}`}>
+    {phase.avant.length > 0 && (
+      <>
+        <span class="haut">{phase.avant.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
+        <span class="sep" aria-hidden="true"></span>
+      </>
+    )}
+    {phase.pas.map((p) =>
+      p.repete ? (
+        <span class="fois">{p.repete}</span>
+      ) : (
+        <>
+          {p.gcd && <Icone nom={trouver(p.gcd).nom} icone={trouver(p.gcd).icone} taille={taille} />}
+          {p.entre && p.entre.length > 0 && (
+            <span class="haut">{p.entre.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
+          )}
+        </>
+      ),
+    )}
+  </div>
+</div>
