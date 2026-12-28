@@ -2,7 +2,7 @@
 id: game.systemes.grandes-compagnies.sceaux-de-compagnie
 titre: "Sceaux de compagnie : à quoi ils servent et comment en gagner"
 type: fiche
-resume: "Les sceaux de compagnie sont la monnaie des grades et du catalogue ; ils viennent surtout du carnet de chasse, des missions de ravitaillement, des Prises de guerre, des mandats de grande compagnie et de quelques missions aléatoires."
+resume: "Les sceaux de compagnie sont la monnaie des grades et du catalogue ; ils viennent surtout du bestiaire, des missions de ravitaillement, des Prises de guerre, des mandats de grande compagnie et de quelques missions aléatoires."
 tags: [grande-compagnie, sceaux, monnaie, seals]
 publics: [essai, reprise, niveau-max, tous]
 patch: "7.58"
@@ -20,7 +20,7 @@ Chaque compagnie a **ses sceaux** (sceau de compagnie limséen / gridanien / uld
 ## Sources de sceaux `[R]`
 | Source | Remarque |
 |---|---|
-| **Carnet de chasse de compagnie** | 3 rangs de 10 cibles ≈ 20 775 sceaux au total : [[game.systemes.grandes-compagnies.carnet-de-chasse-de-compagnie]] |
+| **Bestiaire de compagnie** (*hunting log*) | 3 rangs de 10 cibles ≈ 20 775 sceaux au total : [[game.systemes.grandes-compagnies.carnet-de-chasse-de-compagnie]] |
 | **Missions de ravitaillement** (*Supply & Provisioning Missions*) | une demande par jour et par métier de l'artisanat ou de la récolte : [[game.systemes.grandes-compagnies.approvisionnement-et-livraisons]] |
 | **Prises de guerre** (*Expert Delivery*) | à partir de sergent (2e classe) ; l'une des meilleures sources |
 | **Mandats de grande compagnie** (*Grand Company leves*) | bonus pour sa propre compagnie |
@@ -34,7 +34,7 @@ Chaque compagnie a **ses sceaux** (sceau de compagnie limséen / gridanien / uld
 - Objet **Titre de prime exceptionnelle** (*Priority Seal Allowance*) : +15 % pendant 2 h, récompense des missions d'escouade prioritaires `[R]`.
 
 ## Conseils `[M]`
-- Pour passer vite de soldat à major : carnet de chasse et Prises de guerre chaque soir.
+- Pour passer vite de soldat à major : bestiaire et Prises de guerre chaque soir.
 - Un joueur qui a un servant ou plusieurs métiers peut compléter avec les demandes quotidiennes.
 
 

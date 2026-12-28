@@ -21,7 +21,7 @@ La colonne « Feuille » donne la feuille et le numéro de ligne quand il a ét�
 
 - Teinture *Rose Pink* : `Stain#7` donne « Rose floral » (la note disait « Rose pâle »). Corrigé.
 - *Mech Ops* : `PlaceName#5300`, `Addon#16724`, `Addon#16738` et sept lignes de `ENpcResident` donnent « Interventions mécaniques » (la note disait « Opérations de robots »). Corrigé.
-- *Hunting Log* : `MainCommand#8`, `Addon#1880`, `Addon#1888`, `Addon#8603` et `HowTo#45` donnent « Bestiaire » ; `Addon#8604` donne « Bestiaire (GC) ». Mais les hauts faits `Achievement#728` à `#738` et `#1051` (*Bump on a Log: …*) s'appellent « Carnet de chasse : … ». Les données donnent donc les deux mots : « carnet de chasse » n'a pas été renommé dans les notes ; `grandes-compagnies/carnet-de-chasse-de-compagnie.md` dit désormais que le menu s'appelle « Bestiaire », avec `[?]` sur le terme à retenir.
+- *Hunting Log* : `MainCommand#8`, `Addon#1880`, `Addon#1888`, `Addon#8603` et `HowTo#45` donnent « Bestiaire » ; `Addon#8604` donne « Bestiaire (GC) ». Les hauts faits `Achievement#728` à `#738` et `#1051` (*Bump on a Log: …*) s'appellent « Carnet de chasse : … ». Le propriétaire a retenu « Bestiaire » le 2026-12-29 : appliqué dans les six notes de `grandes-compagnies/` qui en parlent, « carnet de chasse » gardé une fois entre parenthèses, nom exact des hauts faits inchangé, fichier et identifiant `carnet-de-chasse-de-compagnie` non renommés.
 - *Aether Currents* : `MainCommand#67` donne « Vents éthérés ». Terme retenu par le propriétaire le 2026-12-28 ; appliqué dans `montures/` (trois notes), « courants éthérés » gardé une fois entre parenthèses.
 
 ## Carnet d'exploration, entrées 1 à 80 {#carnet-exploration}
@@ -605,7 +605,7 @@ Les lignes 1 à 80 de `Adventure` (`#2162688` à `#2162767`) suivent l'ordre du 
 | `carnet-de-chasse-de-compagnie.md` | Sylvan Sough | Murmureur sylvain | BNpcName#230 |
 | `carnet-de-chasse-de-compagnie.md` | Thunderclap Guivre | Guivre foudroyante | BNpcName#1196 |
 | `carnet-de-chasse-de-compagnie.md` | Wanderer's Palace | Le Palais du Vagabond | ContentFinderCondition#10 |
-| `carnet-de-chasse-de-compagnie.md` | carnet de chasse (hunting log) | inchangé ; ajout : menu « Bestiaire » | MainCommand#8, Addon#1880, Achievement#736 |
+| `carnet-de-chasse-de-compagnie.md` (et cinq autres notes du dossier) | carnet de chasse (hunting log) | bestiaire | MainCommand#8, Addon#1880, Achievement#736 |
 | `carrefour.md` | missions d'approvisionnement, livraisons d'équipement, leves | missions de ravitaillement, Prises de guerre, mandats de grande compagnie | Addon#4570 ; HowTo#89 ; Addon#4574 ; HowTo#90 ; Completion#2015 ; HowTo#112 |
 | `changer-de-compagnie.md` | missions commandées | missions d'incursion (*Command Missions*) | Addon#10510 |
 | `choisir.md` | Quartier général des Deux Vipères | + (*Adders' Nest*) | PlaceName#591 |

@@ -2,7 +2,7 @@
 id: game.systemes.grandes-compagnies.grades-et-promotions
 titre: "Grades et promotions de grande compagnie (liste complète)"
 type: reference
-resume: "Une grande compagnie compte 19 grades de soldat 3e classe à général ; seuls les 11 premiers (jusqu'à capitaine) sont atteignables ; les promotions se paient en sceaux et certaines exigent quêtes, carnet de chasse ou escouade."
+resume: "Une grande compagnie compte 19 grades de soldat 3e classe à général ; seuls les 11 premiers (jusqu'à capitaine) sont atteignables ; les promotions se paient en sceaux et certaines exigent quêtes, bestiaire ou escouade."
 tags: [grande-compagnie, grade, promotion, sous-lieutenant, sceaux]
 publics: [essai, reprise, niveau-max, tous]
 patch: "7.58"
@@ -25,11 +25,11 @@ Les noms français sont ceux des données du jeu `[O]` ; ils sont identiques pou
 | 2 | **soldat 2e classe** | Private Second Class | 2 000 | 15 000 | — |
 | 3 | **soldat 1re classe** | Private First Class | 3 000 | 20 000 | — |
 | 4 | **caporal** | Corporal | 4 000 | 25 000 | — |
-| 5 | **adjudant** | Sergeant Third Class | 5 000 | 30 000 | carnet de chasse rang 1 ; débloque les mandats de grande compagnie (*Grand Company leves*) de niveau 30 à 40 |
+| 5 | **adjudant** | Sergeant Third Class | 5 000 | 30 000 | bestiaire (*hunting log*) rang 1 ; débloque les mandats de grande compagnie (*Grand Company leves*) de niveau 30 à 40 |
 | 6 | **sergent** | Sergeant Second Class | 6 000 | 35 000 | débloque les Prises de guerre (*Expert Delivery*) |
 | 7 | **sergent-major** | Sergeant First Class | 7 000 | 40 000 | — |
 | 8 | **major** | Chief Sergeant | 8 000 | 45 000 | quête « Opération Dzemael » (*Shadows Uncast*, niveau 44, exige sergent-major) |
-| 9 | **sous-lieutenant** | Second Lieutenant | 9 000 | 50 000 | quête « Opération Val d'Aurum » (*Gilding the Bilious*, niveau 47) ; carnet de chasse rang 2 ; débloque logement, Chasse, escouades, changement de compagnie |
+| 9 | **sous-lieutenant** | Second Lieutenant | 9 000 | 50 000 | quête « Opération Val d'Aurum » (*Gilding the Bilious*, niveau 47) ; bestiaire rang 2 ; débloque logement, Chasse, escouades, changement de compagnie |
 | 10 | **lieutenant** | First Lieutenant | 10 000 | 80 000 | mission d'escouade « Subtilisation de cristaux (important) » (*Flagged Mission: Crystal Recovery*, voir [[game.systemes.escouades.grades-debloques]]) ; manuels de recrutement |
 | 11 | **capitaine** | Captain | 0 | 90 000 | mission d'escouade « Destruction des forces spéciales impériales (important) » (*Flagged Mission: Sapper Strike*) après 5 missions d'incursion (*Command Missions*) différentes |
 
@@ -38,7 +38,7 @@ Les grades au-dessus de capitaine existent dans le menu mais **ne sont pas attei
 ## Points clés
 - Pour atteindre **sous-lieutenant** (grade 9) : 2 000 + 3 000 + … + 9 000 = **44 000 sceaux** dépensés au total d'après le tableau, plus les deux quêtes de donjon (Dzemael, Val d'Aurum) `[?]` : la colonne des sceaux semble décalée d'un rang par rapport à `GrandCompanyRank.RequiredSeals` (vérification indépendante) ; le total est à contrôler en jeu.
 - **Sous-lieutenant** est le grade le plus utile : [[game.systemes.grandes-compagnies.logement-et-sous-lieutenant]].
-- Le carnet de chasse aide à les atteindre : [[game.systemes.grandes-compagnies.carnet-de-chasse-de-compagnie]].
+- Le bestiaire aide à les atteindre : [[game.systemes.grandes-compagnies.carnet-de-chasse-de-compagnie]].
 - Le **lieutenant** et le **capitaine** passent par l'escouade : [[game.systemes.escouades.carrefour]].
 - Après un changement de compagnie, on repart du bas : [[game.systemes.grandes-compagnies.changer-de-compagnie]].
 
