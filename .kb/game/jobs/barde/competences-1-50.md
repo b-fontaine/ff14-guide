@@ -6,7 +6,7 @@ resume: "Table des actions du Barde de 1 à 50 (nom officiel, recharge, effet) e
 tags: [barde, competences, table]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 sources:
   - sources/game/jobs-distance-physique.md#barde
@@ -21,7 +21,7 @@ Barde, actions de 1 à 50 (Guide des jobs officiel FR, 2026-12-06 `[O]`). Noms a
 | 2 | Tir droit (*Straight Shot*) | Technique d'arme | 2,5 s | Attaque plus forte ; demande Œil de faucon ou Rafale de coups |
 | 4 | Tir furieux (*Raging Strikes*) | Aptitude | 120 s | +15 % de dégâts pendant 20 s |
 | 6 | Morsure venimeuse (*Venomous Bite*) | Technique d'arme | 2,5 s | Attaque et poison |
-| 12 | Hémorragie (*Bloodletter*) | Aptitude | 15 s | Attaque ; 3 charges (trait 84) ; partage sa recharge avec Pluie mortelle |
+| 12 | Hémorragie (*Bloodletter*) | Aptitude | 15 s | Attaque ; 2 charges, 3 à partir du niveau 84 (trait Hémorragie améliorée) ; partage sa recharge avec Pluie mortelle |
 | 15 | Tir repoussant (*Repelling Shot*) | Aptitude | 30 s | Éloigne la cible de 10 yalms ; quête de classe |
 | 18 | Salve fulgurante (*Quick Nock*) | Technique d'arme | 2,5 s | Attaque en éventail |
 | 25 | Rafale impitoyable (*Wide Volley*) | Technique d'arme | 2,5 s | Zone ; plus forte sous Rafale de coups |

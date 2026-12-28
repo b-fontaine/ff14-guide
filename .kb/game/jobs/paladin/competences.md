@@ -38,7 +38,7 @@ Actions du Paladin au patch 7.58, d'après le Guide des jobs officiel FR (noms, 
 | 50 | Invincible | Hallowed Ground | Aptitude | 420 s | Invulnérabilité |
 | 52 | Forteresse | Bulwark | Aptitude | 90 s | Mitigation personnelle supplémentaire |
 | 54 | Lame étripante | Goring Blade | Technique d'arme | 2,5 s | Attaque puissante de la rafale |
-| 56 | Voile divin | Divine Veil | Aptitude | 90 s | Barrière pour le groupe |
+| 56 | Voile divin | Divine Veil | Aptitude | 90 s | Barrière pour le groupe (10 % de vos PV max, 30 s) ; à partir du niveau 88 (trait Voile divin amélioré), soigne aussi le groupe (puissance 400) |
 | 58 | Clémence | Clemency | Sort | 2,5 s | Soin direct (urgence) |
 | 60 | Autorité royale | Royal Authority | Technique d'arme | 2,5 s | 3e coup du combo, donne Grâce divine (*Divine Might*) à partir du niveau 64 `[O]` |
 | 62 | Intervention | Intervention | Aptitude | 10 s | Réduit les dégâts subis par un allié ; coûte 50 de jauge |
@@ -72,7 +72,7 @@ Actions du Paladin au patch 7.58, d'après le Guide des jobs officiel FR (noms, 
 | 32 | Portée de bras | Arm's Length | Aptitude | 120 s | Bloque projections et attractions |
 | 48 | Dérobade | Shirk | Aptitude | 120 s | Transfère 25 % de l'inimitié à un allié |
 
-**Traits importants de 80 à 100** `[O]` : Requiescat amélioré (80) ; Maîtrise de Schiltron et Intervention améliorée (82) ; Maîtrise de la magie divine II et Actions améliorées (84) ; Maîtrise d'Esprits intérieurs (86) ; Voile divin amélioré (88) ; Maîtrise de Sentinelle (92) ; Actions améliorées II (94) ; Maîtrise de Requiescat (96) ; Lame de vaillance améliorée (100).
+**Traits importants de 80 à 100** `[O]` : Requiescat amélioré (80) ; Maîtrise de Schiltron et Intervention améliorée (82) ; Maîtrise de la magie divine II et Actions améliorées (84) ; Maîtrise d'Esprits intérieurs (86) ; Voile divin amélioré (88, ajoute un soin de groupe de puissance 400) ; Maîtrise de Sentinelle (92) ; Actions améliorées II (94) ; Maîtrise de Requiescat (96) ; Lame de vaillance améliorée (100).
 
 **Jauge de serment** (*Oath Gauge*) : se remplit avec les auto-attaques sous Volonté de fer ; à 50, on la dépense avec Schiltron (sacré), Intervention ou Couverture. `[R]` `[O]`
 

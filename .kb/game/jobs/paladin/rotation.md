@@ -23,7 +23,7 @@ Rotation du Paladin au niveau 100, d'après The Balance (Basic Guide et Openers,
 
 **Rafale (toutes les 60 s)** : Combat acharné, Imperator (niv. 96 ; Requiescat avant), Lame étripante, Confiteor, Lame de foi, Lame de vérité, Lame de vaillance, trois GCD de remplissage (Sépulcre en priorité). Dans la fenêtre : Cercle du destin, Expiation, deux Irruptions brutales, Lame d'honneur après Lame de vaillance.
 
-**Multi-cibles** : à partir de 2 cibles, Éclipse totale puis Évidence ; Cercle sacré à la place d'Esprit saint ; Lame étripante rentable jusqu'à 3 cibles (niveau 93 et moins). Au niveau 94 et plus, Évidence à partir de 3 cibles. `[R]`
+**Multi-cibles** : contre plusieurs ennemis, Éclipse totale puis Évidence remplacent le combo, et Cercle sacré remplace Esprit saint. `[R]` Le nombre de cibles à partir duquel c'est rentable (2 ou 3 selon le niveau et selon les guides), et celui au-delà duquel Lame étripante ne l'est plus, ne sont pas confirmés. `[?]`
 
 **Ouverture simplifiée** : pull à distance avec Esprit saint (incantation lancée environ 1,75 s avant), puis Combat acharné, Imperator et la rafale. L'ouverture exacte de The Balance n'est publiée qu'en image : non lue `[?]`.
 

@@ -6,7 +6,7 @@ resume: "Entretenir Vent de tempête avec Œil de la tempête, remplir la jauge 
 tags: [guerrier, tank, rotation]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -18,7 +18,7 @@ liens: [game.jobs.guerrier.a-garder, game.jobs.guerrier.a-lancer-des-que-possibl
 
 Rotation du Guerrier au niveau 100 d'après The Balance (Basic Guide et Openers, patch 7.4) `[R]` ; les niveaux plus bas se déduisent de [[game.jobs.guerrier.competences]]. Voir aussi [[game.jobs.guerrier.a-lancer-des-que-possible]].
 
-**Principe** : garder Vent de tempête (*Surging Tempest*) actif (le rafraîchir à 7 à 15 s restantes, jamais au-delà de 60 s), remplir la jauge sans dépasser 110, et la dépenser pendant les bonus de groupe. `[R]`
+**Principe** : garder Vent de tempête (*Surging Tempest*) actif (le rafraîchir à 7 à 15 s restantes, jamais au-delà de 60 s), remplir la jauge sans la laisser déborder, et la dépenser pendant les bonus de groupe. `[R]` Le seuil chiffré donné par un guide tiers pour « ne pas déborder » n'est pas confirmé. `[?]`
 
 **Mono-cible** : combo Coup puissant, Mutilation, puis Œil de la tempête (pour le bonus) ou Couperet de justice (pour la jauge). Dépenser la jauge : Bête intérieure, Sape-fendeur, Chaos intérieur (même bouton). Griffade primitive puis Dévastateur dans les 20 s. `[R]`
 
