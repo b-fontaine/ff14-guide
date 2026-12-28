@@ -1,0 +1,636 @@
+# Fiche du Chevalier noir : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. Les coûts (3000 PM, 50 de jauge de sang) se lisent dans
+# la feuille Action du jeu (XIVAPI v2). Les infobulles lues sont celles du niveau 100 : ce que font
+# les trois degrés de Delirium de sang avant le niveau 96 n'a pas été lu, la fiche ne l'affirme pas.
+brouillon: true
+sources:
+  - game.jobs.chevalier-noir.rotation
+  - game.jobs.chevalier-noir.a-lancer-des-que-possible
+  - game.jobs.chevalier-noir.a-garder
+  - game.jobs.chevalier-noir.competences
+  - game.jobs.chevalier-noir.specificites
+  - game.jobs.chevalier-noir.carrefour
+  - game.roles.tank.bien-jouer
+  - game.roles.tank.erreurs-frequentes
+  - game.roles.tank.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+mode_d_emploi:
+  - titre: "À quoi sert le Chevalier noir"
+    texte: >-
+      C'est le tank à la grande épée et à la magie noire. Il encaisse, pose une barrière sur lui ou
+      sur un allié, et frappe fort. C'est le plus technique des quatre tanks : il faut surveiller
+      ses PM et, à partir du niveau 62, une jauge de sang.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un coup, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux coups, deux au plus. Toutes vos défenses et
+      une bonne part de vos dégâts sont des aptitudes : elles ne vous font pas perdre de coup.
+  - titre: "Les PM : trois boutons à 3000"
+    texte: >-
+      Tranchant d'ombre (une cible), Déluge d'ombre (en ligne) et la barrière Nuit noirissime coûtent
+      chacun 3000 PM. Les PM reviennent avec Frappe siphon, Noirceur insoumise, Tranchage-habillage et
+      Delirium de sang. Deux règles : ne laissez pas les PM plafonner, et gardez de quoi payer
+      Nuit noirissime quand un gros coup approche.
+  - titre: "Ténèbres intérieures : +10 % de dégâts"
+    texte: >-
+      Chaque Tranchant ou Déluge vous donne Ténèbres intérieures pendant 30 s, 60 s au plus en les
+      cumulant. Tant que l'effet dure, vous frappez 10 % plus fort. En pratique : un Tranchant
+      au moins toutes les 30 s, et l'effet ne tombe jamais.
+  - titre: "La jauge de sang (niveau 62)"
+    texte: >-
+      Dévoreur d'âme et Noirceur insoumise la remplissent de 20, chaque coup sous Delirium de sang
+      de 10. Marée de sang (une cible) et Quietus (plusieurs ennemis) en coûtent 50. Ne la laissez pas
+      atteindre 100 : le sang en trop est perdu.
+  - titre: "La rafale : 60 s et 2 minutes"
+    texte: >-
+      Toutes les 60 s : Delirium de sang et Tranchage-habillage, avec vos Tranchants et vos Marées de sang.
+      Toutes les 2 minutes s'y ajoutent Ombre vivante (niveau 80), les deux charges de Porteur d'ombre
+      (niveau 90) et Sillon de morgue (niveau 100) : c'est le moment où tout le groupe frappe le plus fort.
+  - titre: "Se protéger : défenses longues et défenses courtes"
+    texte: >-
+      Les défenses ne suivent pas une rotation. Les longues (Rempart 20 s, Vigile ténébreux 15 s)
+      couvrent un gros pull : alternez-les au lieu de les empiler. Les courtes (Nuit noirissime 7 s,
+      Esprit ténébreux et Oblation 10 s) se placent juste avant un gros coup annoncé, pas en avance.
+  - titre: "Mort-vivant : l'invulnérabilité à condition"
+    texte: >-
+      Pendant 10 s, un coup mortel vous laisse à 1 PV au lieu de vous tuer. Mais il faut ensuite
+      recevoir, en 10 s, des soins égaux à tous vos PV : sinon vous tombez K.O. Vos coups d'épée
+      vous rendent alors des PV : continuez à frapper et prévenez le soigneur.
+  - titre: "Tenir les ennemis"
+    texte: >-
+      Activez Férocité avant le premier pull. Commencez par un seul groupe de monstres pour
+      voir si le soigneur suit, puis gardez les ennemis face à vous, dos au groupe. Un monstre part
+      sur un allié : Provocation.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Le combo en boucle. Marée de sang dès 50 de sang. Un Tranchant d'ombre quand les PM approchent
+      du maximum. Delirium de sang et Ombre vivante à chaque recharge. Face à plusieurs ennemis,
+      Déchaînement puis Noirceur insoumise. Et la protection : une grande défense par pull.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Oublier Férocité : les monstres partent sur les autres. Empiler toutes les défenses sur le même
+      pull. Laisser les PM ou le sang plafonner. Dépenser tous ses PM en Tranchants juste avant un
+      gros coup : plus de quoi payer Nuit noirissime. Lancer Mort-vivant sans personne pour vous soigner.
+
+actions:
+  # --- Dégâts : en continu
+  Taillade violente:
+    famille: degats
+    priorite: toujours
+    fait: "Premier coup du combo."
+    quand: "En boucle : Taillade violente, Frappe siphon, Dévoreur d'âme."
+  Frappe siphon:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Deuxième coup du combo ; rend des PM."
+    quand: "Juste après Taillade violente."
+  Dévoreur d'âme:
+    famille: degats
+    priorite: toujours
+    fait: "Troisième coup du combo ; rend des PV et 20 de sang."
+    quand: "Juste après Frappe siphon."
+    par_palier:
+      50: &devoreur-sans-sang {fait: "Troisième coup du combo ; rend des PV."}
+      60: *devoreur-sans-sang
+  Marée de sang:
+    famille: degats
+    priorite: toujours
+    pastille: "50 de sang"
+    fait: "Forte attaque ; coûte 50 de jauge de sang. Sous Delirium de sang, elle devient Delirium écarlate."
+    quand: "Dans la rafale, ou avant que la jauge de sang ne déborde."
+    par_palier:
+      70: &maree-simple {fait: "Forte attaque ; coûte 50 de jauge de sang."}
+      80: *maree-simple
+      90: *maree-simple
+  Tranchant d'ombre:
+    lignee: [Tranchant de ténèbres, Tranchant d'ombre]
+    famille: degats
+    priorite: toujours
+    pastille: "3000 PM"
+    fait: "Attaque à glisser entre deux coups ; coûte 3000 PM et donne Ténèbres intérieures (+10 % de dégâts) pour 30 s."
+    quand: "Avant que les PM ne plafonnent, pour garder Ténèbres intérieures, et dans la rafale."
+  Déchaînement:
+    famille: degats
+    priorite: toujours
+    fait: "Frappe les ennemis alentour et augmente l'inimitié ; se poursuit par Noirceur insoumise."
+    quand: "À partir de 3 ennemis, à la place du combo."
+    par_palier:
+      50: &dechainement-groupe {quand: "Face à un groupe d'ennemis, à la place du combo."}
+      60: *dechainement-groupe
+      70: *dechainement-groupe
+      80: *dechainement-groupe
+      90: *dechainement-groupe
+  Noirceur insoumise:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Suite de Déchaînement, sur les ennemis alentour ; rend des PM et 20 de sang."
+    quand: "Juste après Déchaînement."
+    par_palier:
+      50: &noirceur-sans-sang {fait: "Suite de Déchaînement, sur les ennemis alentour ; rend des PM."}
+      60: *noirceur-sans-sang
+  Quietus:
+    famille: degats
+    priorite: toujours
+    pastille: "50 de sang"
+    fait: "Frappe les ennemis alentour ; coûte 50 de jauge de sang. Sous Delirium de sang, il devient Empalement sanglant."
+    quand: "Face à un groupe d'ennemis, à la place de Marée de sang."
+    par_palier:
+      70: &quietus-simple {fait: "Frappe les ennemis alentour ; coûte 50 de jauge de sang."}
+      80: *quietus-simple
+      90: *quietus-simple
+  Déluge d'ombre:
+    lignee: [Déluge de ténèbres, Déluge d'ombre]
+    famille: degats
+    priorite: toujours
+    pastille: "3000 PM"
+    fait: "Comme Tranchant d'ombre, mais en ligne droite sur les ennemis devant vous ; coûte 3000 PM."
+    quand: "Face à un groupe d'ennemis, à la place de Tranchant d'ombre."
+    par_palier:
+      50: &deluge-tenebres
+        fait: "Comme Tranchant de ténèbres, mais en ligne droite sur les ennemis devant vous ; coûte 3000 PM."
+        quand: "Face à un groupe d'ennemis, à la place de Tranchant de ténèbres."
+      60: *deluge-tenebres
+      70: *deluge-tenebres
+
+  # --- Dégâts : la rafale
+  Delirium de sang:
+    lignee: [Arme de sang, Delirium de sang]
+    famille: rafale
+    priorite: pret
+    fait: "Trois degrés pendant 15 s : Marée de sang devient Delirium écarlate, et chaque coup rend des PM et 10 de sang."
+    quand: "À chaque recharge, avec 70 de sang ou moins."
+    par_palier:
+      50: &arme-de-sang {fait: "Trois degrés pendant 15 s : chaque coup rend des PM.", quand: "À chaque recharge."}
+      60: *arme-de-sang
+      70: &delirium-avant-96 {fait: "Trois degrés pendant 15 s : chaque coup rend des PM et 10 de sang."}
+      80: *delirium-avant-96
+      90: *delirium-avant-96
+  Delirium écarlate:
+    famille: rafale
+    priorite: pret
+    fait: "Remplace Marée de sang sous Delirium de sang ; rend des PM. Suivi de Punition réciproque, puis de Brise-montagne."
+    quand: "Les trois coups à la suite, dès que Delirium de sang est lancé."
+  Punition réciproque:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Deuxième coup de la chaîne de Delirium de sang ; rend des PM."
+    quand: "Juste après Delirium écarlate."
+  Brise-montagne:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Troisième coup de la chaîne de Delirium de sang, le plus fort ; rend des PM."
+    quand: "Juste après Punition réciproque."
+  Empalement sanglant:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Remplace Quietus sous Delirium de sang : frappe les ennemis alentour et rend des PM."
+    quand: "À partir de 3 ennemis, à la place de la chaîne de Delirium écarlate."
+  Tranchage-habillage:
+    famille: rafale
+    priorite: pret
+    fait: "Forte attaque qui rend des PV et des PM."
+    quand: "À chaque recharge, sur une cible seule."
+  Drainage abyssal:
+    famille: rafale
+    priorite: pret
+    fait: "Frappe la cible et les ennemis autour ; rend des PV et des PM. Même recharge que Tranchage-habillage."
+    quand: "Face à un groupe d'ennemis, à la place de Tranchage-habillage."
+  Ombre vivante:
+    famille: rafale
+    priorite: pret
+    fait: "Votre ombre se bat à vos côtés pendant 22 s ; prépare Sillon de morgue."
+    quand: "À chaque recharge : elle ouvre la grande rafale, toutes les 2 minutes."
+    par_palier:
+      80: &ombre-simple {fait: "Votre ombre se bat à vos côtés pendant 22 s."}
+      90: *ombre-simple
+  Sillon de morgue:
+    famille: rafale
+    priorite: pret
+    fait: "Très forte attaque en ligne droite, possible dans les 30 s qui suivent Ombre vivante."
+    quand: "Dans la grande rafale, juste après Ombre vivante."
+  Porteur d'ombre:
+    famille: rafale
+    priorite: pret
+    pastille: "60 s ×2"
+    fait: "Forte attaque en ligne droite ; deux charges ; demande Ténèbres intérieures."
+    quand: "Les deux charges dans la grande rafale, toutes les 2 minutes."
+  Terre salée:
+    famille: rafale
+    priorite: pret
+    fait: "Cercle à vos pieds qui blesse les ennemis à l'intérieur pendant 15 s."
+    quand: "À chaque recharge, sous les ennemis ; puis Sel et Ténèbres."
+    par_palier:
+      60: &terre-seule {quand: "À chaque recharge, sous les ennemis."}
+      70: *terre-seule
+      80: *terre-seule
+  Sel et Ténèbres:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Frappe les ennemis qui se trouvent dans votre Terre salée."
+    quand: "Une fois par Terre salée, tant que le cercle est au sol."
+
+  # --- Se protéger
+  Nuit noirissime:
+    famille: se-proteger
+    priorite: moment
+    pastille: "15 s + 3000 PM"
+    fait: "Barrière sur vous ou un équipier, égale à 25 % de ses PV, pendant 7 s ; coûte 3000 PM. Entièrement consommée, elle rend gratuit le prochain Tranchant ou Déluge."
+    quand: "Juste avant un gros coup annoncé, sur vous ou sur l'allié visé ; pas en continu."
+  Rempart:
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 20 % vos dégâts subis pendant 20 s."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Vigile ténébreux, pas en même temps."
+    par_palier:
+      50: &rempart-mur {quand: "Gros pull ou gros coup annoncé ; en alternance avec Mur d'ombre, pas en même temps."}
+      60: *rempart-mur
+      70: *rempart-mur
+      80: *rempart-mur
+      90: *rempart-mur
+  Vigile ténébreux:
+    lignee: [Mur d'ombre, Vigile ténébreux]
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 40 % vos dégâts subis pendant 15 s ; vous rend des PV s'ils passent sous la moitié, ou à la fin de l'effet."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Rempart."
+    par_palier:
+      50: &mur-d-ombre {fait: "Réduit de 30 % vos dégâts subis pendant 15 s."}
+      60: *mur-d-ombre
+      70: *mur-d-ombre
+      80: *mur-d-ombre
+      90: *mur-d-ombre
+  Esprit ténébreux:
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 20 % les dégâts magiques et de 10 % les dégâts physiques que vous subissez pendant 10 s."
+    quand: "Juste avant un gros coup, surtout s'il est magique."
+  Portée de bras:
+    famille: se-proteger
+    priorite: moment
+    fait: "Annule la plupart des projections et attractions pendant 6 s."
+    quand: "Juste avant une projection annoncée."
+  Mort-vivant:
+    famille: se-proteger
+    priorite: urgence
+    fait: "Pendant 10 s, un coup mortel vous laisse à 1 PV. Il faut ensuite être soigné de tous vos PV en 10 s, sinon vous tombez K.O."
+    quand: "Coup qui vous tuerait, avec un soigneur prêt à vous remonter ; continuez à frapper, vos coups vous soignent."
+
+  # --- Protéger le groupe
+  Missionnaire des Ténèbres:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques subis par vous et les équipiers alentour pendant 15 s."
+    quand: "Avant des dégâts de zone, avec les équipiers près de vous."
+  Rétorsion:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant 15 s."
+    quand: "Dégâts de groupe ou gros coup, avec les ennemis à portée."
+    par_palier:
+      50: &retorsion-courte {fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant quelques secondes."}
+      60: *retorsion-courte
+      70: *retorsion-courte
+      80: *retorsion-courte
+      90: *retorsion-courte
+  Oblation:
+    famille: proteger-groupe
+    priorite: moment
+    pastille: "60 s ×2"
+    fait: "Réduit de 10 % les dégâts subis par vous ou un équipier pendant 10 s ; deux charges."
+    quand: "Sur un allié qui va prendre un gros coup, notamment l'autre tank ; ou sur vous."
+
+  # --- Tenir les ennemis
+  Férocité:
+    famille: tenir-ennemis
+    priorite: toujours
+    pastille: "posture"
+    fait: "Posture de tank : augmente fortement l'inimitié que vous générez."
+    quand: "À activer avant le premier pull."
+  Détérioration:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Sort d'attaque à distance qui augmente l'inimitié envers vous."
+    quand: "Pour attirer un ennemi éloigné."
+  Foulée ténébreuse:
+    famille: tenir-ennemis
+    priorite: moment
+    pastille: "30 s ×2"
+    fait: "Vous amène d'un bond sur l'ennemi ciblé et augmente l'inimitié envers vous ; deux charges."
+    quand: "Pour rejoindre un ennemi, à la demande."
+  Provocation:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Vous place en tête de la liste d'inimitié de la cible."
+    quand: "Pour reprendre un ennemi parti sur un allié."
+  Interjection:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Interrompt l'incantation de la cible."
+    quand: "Sur une incantation dangereuse."
+  Coup bas:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Étourdit la cible pendant 5 s."
+    quand: "Pour étourdir un ennemi dangereux."
+  Dérobade:
+    famille: tenir-ennemis
+    priorite: moment
+    memo: false
+    fait: "Transfère 25 % de votre inimitié à l'équipier ciblé."
+    quand: "En raid à deux tanks, après la Provocation de l'autre tank."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Marée de sang seulement à 50 de sang. Tranchant d'ombre avant que les PM ne plafonnent, au moins deux par minute.
+          Terre salée puis Sel et Ténèbres à chaque recharge.
+        source: game.jobs.chevalier-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Taillade violente}
+          - {gcd: Frappe siphon}
+          - {gcd: Dévoreur d'âme, entre: [Tranchant d'ombre]}
+          - {gcd: Marée de sang}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          La rafale des 2 minutes sans Ombre vivante, Sillon de morgue ni Porteur d'ombre. Ordre composé d'après les priorités de The Balance.
+          Lancez Delirium de sang avec 70 de sang ou moins ; Tranchant d'ombre autant que les PM le permettent.
+        source: game.jobs.chevalier-noir.rotation
+        nature: composee
+        memo: false
+        pas:
+          - {entre: [Delirium de sang]}
+          - {gcd: Delirium écarlate, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {gcd: Punition réciproque, entre: [Tranchant d'ombre]}
+          - {gcd: Brise-montagne, entre: [Tranchant d'ombre]}
+          - {gcd: Marée de sang}
+          - {repete: "puis la boucle"}
+      - id: grande-rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Ordre conseillé, composé d'après les priorités de The Balance ; l'ouverture exacte du guide n'a pas été lue.
+          Toutes les 60 s, entre deux : la même rafale sans Ombre vivante, Sillon de morgue ni Porteur d'ombre.
+        source: game.jobs.chevalier-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Ombre vivante, Delirium de sang]}
+          - {gcd: Sillon de morgue, entre: [Tranchant d'ombre, Porteur d'ombre]}
+          - {gcd: Delirium écarlate, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {gcd: Punition réciproque, entre: [Porteur d'ombre]}
+          - {gcd: Brise-montagne, entre: [Tranchant d'ombre]}
+          - {gcd: Marée de sang}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Déluge d'ombre et Drainage abyssal remplacent Tranchant d'ombre et Tranchage-habillage.
+          Quietus à 50 de sang ; sous Delirium de sang, il devient Empalement sanglant.
+        source: game.jobs.chevalier-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Déchaînement, entre: [Terre salée]}
+          - {gcd: Noirceur insoumise, entre: [Déluge d'ombre]}
+          - {gcd: Quietus, entre: [Drainage abyssal]}
+          - {repete: "en boucle"}
+  90:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Marée de sang seulement à 50 de sang. Tranchant d'ombre avant que les PM ne plafonnent, au moins deux par minute.
+          Terre salée puis Sel et Ténèbres à chaque recharge.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Taillade violente}
+          - {gcd: Frappe siphon}
+          - {gcd: Dévoreur d'âme, entre: [Tranchant d'ombre]}
+          - {gcd: Marée de sang}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : la chaîne de Delirium écarlate n'existe pas encore.
+          Pendant Delirium de sang, Marée de sang chaque fois qu'elle est utilisable, sinon le combo.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {entre: [Delirium de sang]}
+          - {gcd: Marée de sang, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {repete: "Marée de sang dès que possible"}
+      - id: grande-rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : Sillon de morgue n'existe pas encore.
+          Toutes les 60 s, entre deux : la même rafale sans Ombre vivante ni Porteur d'ombre.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Ombre vivante, Delirium de sang]}
+          - {gcd: Marée de sang, entre: [Tranchant d'ombre, Porteur d'ombre]}
+          - {gcd: Taillade violente, entre: [Tranchage-habillage, Porteur d'ombre]}
+          - {repete: "Marée de sang dès que possible"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Déluge d'ombre et Drainage abyssal remplacent Tranchant d'ombre et Tranchage-habillage.
+          Quietus à 50 de sang.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Déchaînement, entre: [Terre salée]}
+          - {gcd: Noirceur insoumise, entre: [Déluge d'ombre]}
+          - {gcd: Quietus, entre: [Drainage abyssal]}
+          - {repete: "en boucle"}
+  80:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Marée de sang seulement à 50 de sang. Tranchant d'ombre avant que les PM ne plafonnent, au moins deux par minute.
+          Terre salée à chaque recharge.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Taillade violente}
+          - {gcd: Frappe siphon}
+          - {gcd: Dévoreur d'âme, entre: [Tranchant d'ombre]}
+          - {gcd: Marée de sang}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : la chaîne de Delirium écarlate n'existe pas encore.
+          Pendant Delirium de sang, Marée de sang chaque fois qu'elle est utilisable, sinon le combo.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: false
+        pas:
+          - {entre: [Delirium de sang]}
+          - {gcd: Marée de sang, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {repete: "Marée de sang dès que possible"}
+      - id: grande-rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : ni Porteur d'ombre ni Sillon de morgue à ce niveau.
+          Toutes les 60 s, entre deux : la même rafale sans Ombre vivante.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Ombre vivante, Delirium de sang]}
+          - {gcd: Marée de sang, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {repete: "Marée de sang dès que possible"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Déluge d'ombre et Drainage abyssal remplacent Tranchant d'ombre et Tranchage-habillage.
+          Quietus à 50 de sang.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Déchaînement, entre: [Terre salée]}
+          - {gcd: Noirceur insoumise, entre: [Déluge d'ombre]}
+          - {gcd: Quietus, entre: [Drainage abyssal]}
+          - {repete: "en boucle"}
+  70:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Marée de sang seulement à 50 de sang. Tranchant de ténèbres avant que les PM ne plafonnent, au moins deux par minute.
+          Terre salée à chaque recharge.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Taillade violente}
+          - {gcd: Frappe siphon}
+          - {gcd: Dévoreur d'âme, entre: [Tranchant d'ombre]}
+          - {gcd: Marée de sang}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : ni Ombre vivante ni chaîne de Delirium écarlate à ce niveau.
+          Pendant Delirium de sang, Marée de sang chaque fois qu'elle est utilisable, sinon le combo.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Delirium de sang]}
+          - {gcd: Marée de sang, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {repete: "Marée de sang dès que possible"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Déluge de ténèbres et Drainage abyssal remplacent Tranchant de ténèbres et Tranchage-habillage.
+          Quietus à 50 de sang.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Déchaînement, entre: [Terre salée]}
+          - {gcd: Noirceur insoumise, entre: [Déluge d'ombre]}
+          - {gcd: Quietus, entre: [Drainage abyssal]}
+          - {repete: "en boucle"}
+  60:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo à trois coups, en boucle : pas encore de jauge de sang. Un Tranchant de ténèbres avant que les PM ne plafonnent,
+          pour garder Ténèbres intérieures. Terre salée à chaque recharge.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Taillade violente}
+          - {gcd: Frappe siphon}
+          - {gcd: Dévoreur d'âme, entre: [Tranchant d'ombre]}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : Arme de sang tient la place de Delirium de sang et rend des PM
+          à chaque coup, de quoi payer des Tranchants de ténèbres. Puis le combo.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Delirium de sang]}
+          - {gcd: Taillade violente, entre: [Tranchage-habillage, Tranchant d'ombre]}
+          - {repete: "le combo"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Déluge de ténèbres et Drainage abyssal remplacent Tranchant de ténèbres et Tranchage-habillage.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Déchaînement, entre: [Terre salée]}
+          - {gcd: Noirceur insoumise, entre: [Déluge d'ombre, Drainage abyssal]}
+          - {repete: "en boucle"}
+  50:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo à trois coups, en boucle : pas encore de jauge de sang. Un Tranchant de ténèbres avant que les PM ne plafonnent,
+          pour garder Ténèbres intérieures.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Taillade violente}
+          - {gcd: Frappe siphon}
+          - {gcd: Dévoreur d'âme, entre: [Tranchant d'ombre]}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : Arme de sang tient la place de Delirium de sang et rend des PM
+          à chaque coup, de quoi payer des Tranchants de ténèbres. Puis le combo.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Delirium de sang]}
+          - {gcd: Taillade violente, entre: [Tranchant d'ombre]}
+          - {repete: "le combo"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis : Déchaînement puis Noirceur insoumise, et Déluge de ténèbres à la place de Tranchant de ténèbres.
+        source: game.jobs.chevalier-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Déchaînement}
+          - {gcd: Noirceur insoumise, entre: [Déluge d'ombre]}
+          - {repete: "en boucle"}
