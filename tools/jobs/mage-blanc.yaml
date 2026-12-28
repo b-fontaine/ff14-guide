@@ -1,0 +1,575 @@
+# Fiche du Mage blanc : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action.
+brouillon: true
+sources:
+  - game.jobs.mage-blanc.rotation
+  - game.jobs.mage-blanc.a-lancer-des-que-possible
+  - game.jobs.mage-blanc.a-garder
+  - game.jobs.mage-blanc.specificites
+  - game.jobs.mage-blanc.carrefour
+  - game.jobs.mage-blanc.competences-1-50
+  - game.jobs.mage-blanc.competences-51-100
+  - game.roles.soigneur.actions-de-role
+  - game.roles.soigneur.bien-jouer
+  - game.roles.soigneur.erreurs-frequentes
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+# Le Mage blanc n'a pas de cartes : la quatrième colonne du soigneur porte ses lys.
+titres_familles:
+  bonus: "Lys et bonus"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Mage blanc"
+    texte: >-
+      C'est le soigneur à soins purs : il soigne fort et vite, et attaque avec un seul sort de
+      base. Difficulté faible : peu de boutons à surveiller, pas de ressource compliquée. C'est
+      un bon premier soigneur. Son défaut : très peu de barrières, donc il répare les dégâts
+      plus qu'il ne les empêche.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux sorts, deux au plus. Règle d'or : ne jamais
+      laisser le GCD inactif, et attaquer dès que personne n'a besoin de soin.
+  - titre: "Soigner : les aptitudes d'abord, les sorts à incantation en dernier"
+    texte: >-
+      Les aptitudes de soin ne coûtent ni GCD ni PM : elles passent en premier. Tétragramme sur
+      un allié bas, Faveur divine sur le tank, Asile et Assises pour le groupe, Bénédiction
+      quand le tank est au plus mal. Viennent ensuite les soins à lys, gratuits et instantanés.
+      Les sorts de soin arrivent en dernier : Récup sur le tank, Extra Médica pour le groupe,
+      Extra Soin en secours. Ils coûtent des PM et un sort d'attaque.
+  - titre: "Les lys : des soins gratuits qui préparent une attaque"
+    texte: >-
+      À partir du niveau 52, votre jauge reçoit un lys toutes les 20 s en combat, trois au plus.
+      Offrande de réconfort (une cible) et Offrande de ravissement (le groupe, niveau 76) en
+      dépensent un : elles sont instantanées et ne coûtent aucun PM. Ne restez pas à trois lys
+      pleins : le suivant serait perdu. À partir du niveau 74, chaque lys dépensé nourrit le lys
+      de sang ; au bout de trois, Offrande de misère est prête : une très grosse attaque.
+  - titre: "Attaquer le reste du temps"
+    texte: >-
+      Sur un ennemi : posez les dégâts sur la durée (Extra Vent, puis Lumen au niveau 72), qui
+      durent 30 s, et relancez-les avant qu'ils ne s'arrêtent. Entre deux, le sort d'attaque de
+      base. Assises à chaque recharge. Sur un groupe de monstres : collez-vous à eux et lancez
+      Miracle en boucle. Il frappe tout autour de vous et étourdit les monstres 4 s.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Faveur divine puis Récup sur le tank au début du pull. Miracle en boucle dès 3 monstres,
+      Assises à chaque recharge. Offrande de ravissement dès que le groupe est entamé,
+      Tétragramme si le tank est bas. Sur un boss : les dégâts sur la durée, puis le sort
+      d'attaque. Rêve lucide quand les PM baissent. Pour relever : Magie prompte puis Vie.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Ne faire que soigner alors que tout va bien. Garder Bénédiction « au cas où » toute la
+      partie. Garder trois lys pleins. Lancer Tempérance après les dégâts. Poser Asile là où
+      personne ne reste. Lancer Indulgence plénière sans la faire suivre d'un soin de groupe.
+      Bouger pendant une incantation : le sort est annulé. Relever sans Magie prompte en plein
+      combat : Vie demande 8 s d'incantation.
+
+actions:
+  # --- Dégâts
+  Terre:
+    lignee: [Terre, Extra Terre, Méga Terre, Giga Terre, Chatoiement, Méga Chatoiement]
+    famille: degats
+    priorite: toujours
+    fait: "Attaque magique sur la cible : votre sort d'attaque de base."
+    quand: "Le reste du temps, dès que personne n'a besoin de soin."
+  Vent:
+    lignee: [Vent, Extra Vent, Lumen]
+    famille: degats
+    priorite: toujours
+    fait: "Sort instantané : frappe la cible, puis lui inflige des dégâts pendant 30 s."
+    quand: "À garder en place sur le boss : le relancer avant qu'il ne s'arrête. Utile aussi pour attaquer en bougeant."
+  Miracle:
+    lignee: [Miracle, Méga Miracle]
+    famille: degats
+    priorite: toujours
+    fait: "Attaque magique sur tous les ennemis autour de vous ; les étourdit 4 s."
+    quand: "En boucle dès 3 monstres, collé à eux, à la place du sort de base."
+    par_palier:
+      50: &miracle-avant-80
+        quand: "En boucle dès 2 monstres, collé à eux, à la place du sort de base."
+      60: *miracle-avant-80
+      70: *miracle-avant-80
+  Assises:
+    famille: degats
+    priorite: pret
+    fait: "Frappe les ennemis autour de vous, soigne le groupe alentour et vous rend 5 % de vos PM."
+    quand: "À chaque recharge, près des ennemis ; encore mieux juste après un coup sur le groupe."
+  Giga Chatoiement:
+    famille: degats
+    priorite: pret
+    pastille: "après Présence"
+    fait: "Forte attaque instantanée sur la cible et les ennemis autour ; trois par Présence d'esprit."
+    quand: "Les trois dans les 30 s qui suivent Présence d'esprit ; pratiques pour bouger."
+
+  # --- Soigner une cible
+  Tétragramme:
+    famille: soin-cible
+    priorite: pret
+    fait: "Gros soin immédiat sur la cible, sans GCD ni PM."
+    quand: "Dès qu'un allié est bas, avant tout sort de soin ; ne pas le gaspiller sur une cible presque pleine."
+    par_palier:
+      100:
+        pastille: "60 s ×2"
+        fait: "Gros soin immédiat sur la cible, sans GCD ni PM ; deux charges."
+  Faveur divine:
+    famille: soin-cible
+    priorite: pret
+    fait: "Pose sur un allié une barrière qui absorbe des dégâts pendant 15 s."
+    quand: "Sur le tank avant le pull, puis à chaque recharge tant qu'il prend des coups."
+    par_palier:
+      90: &faveur-apres-88
+        pastille: "30 s ×2"
+        fait: "Pose sur un allié une barrière qui absorbe des dégâts pendant 15 s ; deux charges."
+      100: *faveur-apres-88
+  Récup:
+    famille: soin-cible
+    priorite: pret
+    fait: "Sort instantané : soigne la cible pendant 18 s."
+    quand: "Sur le tank au début de chaque pull, puis à renouveler tant qu'il prend des coups."
+  Aquavoile:
+    famille: soin-cible
+    priorite: moment
+    fait: "Réduit de 15 % les dégâts subis par un allié pendant 8 s."
+    quand: "Sur le tank, juste avant une grosse attaque annoncée ; pas à vide."
+  Bénédiction:
+    famille: soin-cible
+    priorite: urgence
+    fait: "Rend tous ses PV à la cible."
+    quand: "Tank tombé très bas. Ne pas la garder « au cas où » toute la partie : elle revient en 3 minutes."
+  Extra Soin:
+    famille: soin-cible
+    priorite: urgence
+    fait: "Sort à incantation : soigne la cible."
+    quand: "En secours, quand les aptitudes et les lys ne suffisent pas."
+    par_palier:
+      50:
+        quand: "Votre soin principal à ce niveau, avec Récup ; il remplace Soin."
+  Soin:
+    famille: soin-cible
+    priorite: urgence
+    memo: false
+    fait: "Sort à incantation : petit soin sur la cible."
+    quand: "Presque jamais : Extra Soin le remplace dès le niveau 30."
+
+  # --- Soigner le groupe
+  Asile:
+    famille: soin-groupe
+    priorite: pret
+    fait: "Zone au sol de 24 s : soigne ceux qui s'y tiennent et augmente de 10 % les soins qu'ils reçoivent."
+    quand: "Sous le tank ou le groupe, là où l'on va rester ; souvent, sans la garder."
+    par_palier:
+      60: &asile-avant-78
+        fait: "Zone au sol de 24 s : soigne peu à peu ceux qui s'y tiennent."
+      70: *asile-avant-78
+  Tempérance:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Pendant 20 s : vos sorts de soin sont 20 % plus forts et le groupe subit 10 % de dégâts en moins. Prépare Caresse divine."
+    quand: "Avant de gros dégâts sur le groupe, ou au début d'un pull dangereux ; pas après."
+    par_palier:
+      80: &temperance-avant-100
+        fait: "Pendant 20 s : vos sorts de soin sont 20 % plus forts et le groupe subit 10 % de dégâts en moins."
+      90: *temperance-avant-100
+  Caresse divine:
+    famille: soin-groupe
+    priorite: moment
+    pastille: "après Tempérance"
+    fait: "Barrière de 10 s sur le groupe alentour ; une fois dissipée, elle soigne pendant 15 s."
+    quand: "Dans les 30 s qui suivent Tempérance, juste avant le coup sur le groupe."
+  Indulgence plénière:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Pendant 10 s : le groupe alentour subit 10 % de dégâts en moins, et vos soins de groupe le soignent un peu plus."
+    quand: "Juste avant un soin de groupe (Médica, Méga Soin, Offrande de ravissement), à lancer aussitôt après."
+  Tintinnabule:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Pose une cloche pour 20 s : chaque coup que vous recevez soigne le groupe, 5 fois au plus ; le reste soigne à la fin."
+    quand: "Avant des dégâts répétés sur le groupe ; ne pas la relancer trop tôt."
+  Extra Médica:
+    lignee: [Extra Médica, Méga Médica]
+    famille: soin-groupe
+    priorite: moment
+    fait: "Sort à incantation : soigne le groupe alentour, puis encore pendant 15 s."
+    quand: "Quand les aptitudes et les lys ne suffisent pas pour le groupe."
+  Méga Soin:
+    famille: soin-groupe
+    priorite: urgence
+    memo: false
+    fait: "Sort à incantation : gros soin sur la cible et les alliés autour d'elle ; coûte beaucoup de PM."
+    quand: "En dernier, quand le groupe est regroupé et très bas ; Sponte juste avant le rend gratuit."
+  Médica:
+    famille: soin-groupe
+    priorite: urgence
+    memo: false
+    fait: "Sort à incantation : soigne le groupe alentour, sans soin sur la durée."
+    quand: "En secours, pour un soin de groupe immédiat."
+
+  # --- Lys et bonus
+  Offrande de réconfort:
+    famille: bonus
+    priorite: pret
+    pastille: "1 lys"
+    fait: "Soin instantané et sans PM sur la cible ; dépense un lys et nourrit le lys de sang."
+    quand: "Dès qu'un allié a besoin de soin et qu'un lys est prêt ; avant tout sort de soin. Ne pas rester à trois lys."
+    par_palier:
+      60: &reconfort-avant-74
+        fait: "Soin instantané et sans PM sur la cible ; dépense un lys."
+      70: *reconfort-avant-74
+  Offrande de ravissement:
+    famille: bonus
+    priorite: pret
+    pastille: "1 lys"
+    fait: "Soin instantané et sans PM sur vous et le groupe alentour ; dépense un lys et nourrit le lys de sang."
+    quand: "Dès que le groupe est entamé et qu'un lys est prêt ; votre soin de groupe de référence."
+  Offrande de misère:
+    famille: bonus
+    priorite: pret
+    pastille: "lys de sang"
+    fait: "Très grosse attaque instantanée sur la cible et les ennemis autour ; demande le lys de sang, prêt après trois lys dépensés."
+    quand: "Dès que le lys de sang est prêt ; encore plus rentable sur un groupe de monstres."
+  Présence d'esprit:
+    famille: bonus
+    priorite: pret
+    fait: "Pendant 15 s, vos sorts se lancent et se rechargent 20 % plus vite."
+    quand: "À chaque recharge, si possible quand le groupe lance ses bonus (toutes les 2 minutes)."
+    par_palier:
+      100:
+        fait: "Pendant 15 s, vos sorts se lancent et se rechargent 20 % plus vite ; donne aussi trois Giga Chatoiement."
+        quand: "À chaque recharge, si possible quand le groupe lance ses bonus (toutes les 2 minutes) ; puis les trois Giga Chatoiement."
+  Sponte:
+    famille: bonus
+    priorite: moment
+    pastille: "60 s ×2"
+    fait: "Votre prochaine action ne coûte aucun PM ; deux charges."
+    quand: "Avant un soin coûteux (Méga Soin) ou avant Vie ; sans attendre, sauf si les PM sont justes."
+
+  # --- Utilitaire
+  Rêve lucide:
+    famille: utilitaire
+    priorite: pret
+    fait: "Vous rend des PM pendant 21 s."
+    quand: "Vers 80 % de PM, puis à chaque recharge."
+  Magie prompte:
+    famille: utilitaire
+    priorite: urgence
+    fait: "Votre prochain sort est instantané."
+    quand: "Pour relever avec Vie."
+    par_palier:
+      100: {pastille: "40 s"}
+  Vie:
+    famille: utilitaire
+    priorite: urgence
+    fait: "Relève un allié KO, qui revient avec Affaiblissement ; 8 s d'incantation."
+    quand: "En combat, toujours après Magie prompte ; Sponte avant si les PM sont justes."
+  Déplacement éthéréen:
+    famille: utilitaire
+    priorite: moment
+    fait: "Vous déplace d'un bond de 15 yalms vers l'avant."
+    quand: "Pour sortir vite d'une zone dangereuse sans perdre un sort."
+  Stoïcisme:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    fait: "Pendant 6 s, vos sorts ne peuvent pas être interrompus et la plupart des projections sont annulées."
+    quand: "Juste avant une projection ou une attraction annoncée."
+  Secours:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Attire l'allié ciblé près de vous."
+    quand: "Pour sortir un allié d'un piège, en le prévenant."
+  Guérison:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Retire une altération d'état de la cible."
+    quand: "Sur une altération dangereuse, pas à chaque fois."
+  Sérénité:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Endort un ennemi pendant 30 s."
+    quand: "Presque jamais en donjon : le sommeil s'arrête au premier coup."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Sur un ennemi, toutes les 30 s"
+        note: >-
+          Lumen pour poser les dégâts sur la durée, puis Méga Chatoiement jusqu'au renouvellement, 30 s plus tard. Assises à chaque recharge, près de l'ennemi. Dès qu'un soin est nécessaire : une aptitude ou un lys d'abord. Ordre composé d'après les priorités de la note de rotation, pas une séquence publiée.
+        source: game.jobs.mage-blanc.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Vent}
+          - {gcd: Terre, entre: [Assises]}
+          - {gcd: Terre}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Présence d'esprit à chaque recharge, si possible quand le groupe lance ses bonus : elle donne trois Giga Chatoiement instantanés, à lancer dans les 30 s. Ordre composé d'après les priorités de la note de rotation, pas une séquence publiée.
+        source: game.jobs.mage-blanc.rotation
+        nature: composee
+        memo: false
+        pas:
+          - {entre: [Présence d'esprit]}
+          - {gcd: Giga Chatoiement, entre: [Assises]}
+          - {gcd: Giga Chatoiement}
+          - {gcd: Giga Chatoiement}
+          - {repete: "puis Méga Chatoiement"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Faveur divine et Récup sur le tank au début du pull. Dès 3 monstres : Méga Miracle en boucle, collé à eux (il frappe autour de vous et étourdit 4 s). Assises à chaque recharge, Offrande de misère dès que le lys de sang est prêt. Lumen sur un monstre pendant que le tank rassemble. Ordre composé d'après la note de rotation, pas une séquence publiée.
+        source: game.jobs.mage-blanc.rotation
+        nature: composee
+        memo: true
+        avant: [Faveur divine, Récup]
+        pas:
+          - {gcd: Miracle, entre: [Assises]}
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {repete: "Méga Miracle en continu"}
+      - id: lys
+        titre: "Les lys : trois soins, puis l'attaque"
+        note: >-
+          Un lys arrive toutes les 20 s, trois au plus : ne restez pas plein. Chaque Offrande de soin dépense un lys, sans PM, et nourrit le lys de sang ; après trois, Offrande de misère est prête. L'ordre entre réconfort (une cible) et ravissement (le groupe) est libre. Composé d'après la description de la jauge, pas une séquence publiée.
+        source: game.jobs.mage-blanc.competences-51-100
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Offrande de ravissement}
+          - {gcd: Offrande de réconfort}
+          - {gcd: Offrande de ravissement}
+          - {repete: "3 lys dépensés"}
+          - {gcd: Offrande de misère}
+      - id: soins
+        titre: "Soigner le tank : dans cet ordre"
+        note: >-
+          Un ordre de priorité, pas une suite à dérouler : arrêtez-vous dès que le tank va bien. Faveur divine et Récup au début du pull ; Tétragramme, glissé entre deux sorts d'attaque, s'il est bas ; puis un lys (Offrande de réconfort) ; Extra Soin, à incantation, en dernier. Bénédiction s'il est au plus mal. Composé d'après la priorité de soins de la note de rotation.
+        source: game.jobs.mage-blanc.rotation
+        nature: composee
+        memo: true
+        avant: [Faveur divine]
+        pas:
+          - {gcd: Récup}
+          - {gcd: Terre, entre: [Tétragramme]}
+          - {gcd: Offrande de réconfort}
+          - {repete: "Extra Soin en dernier"}
+
+  # Paliers 90 à 50 : dérivés du niveau 100 en retirant les actions pas encore apprises
+  # (Giga Chatoiement 92, Méga Miracle et Méga Chatoiement 82, Offrande de ravissement 76,
+  # lys de sang 74, Lumen 72, Faveur divine 66, Tétragramme 60, Assises 56, lys 52),
+  # d'après le tableau « Par palier » de la note de rotation.
+  90:
+    phases:
+      - id: boucle
+        titre: "Sur un ennemi, toutes les 30 s"
+        note: >-
+          Lumen pour poser les dégâts sur la durée, puis Méga Chatoiement jusqu'au renouvellement, 30 s plus tard. Assises et Présence d'esprit à chaque recharge. Dès qu'un soin est nécessaire : une aptitude ou un lys d'abord. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Vent}
+          - {gcd: Terre, entre: [Présence d'esprit, Assises]}
+          - {gcd: Terre}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Faveur divine et Récup sur le tank au début du pull. Dès 3 monstres : Méga Miracle en boucle, collé à eux (il frappe autour de vous et étourdit 4 s). Assises à chaque recharge, Offrande de misère dès que le lys de sang est prêt. Lumen sur un monstre pendant que le tank rassemble. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Faveur divine, Récup]
+        pas:
+          - {gcd: Miracle, entre: [Assises]}
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {repete: "Méga Miracle en continu"}
+      - &lys-derive
+        id: lys
+        titre: "Les lys : trois soins, puis l'attaque"
+        note: >-
+          Un lys arrive toutes les 20 s, trois au plus : ne restez pas plein. Chaque Offrande de soin dépense un lys, sans PM, et nourrit le lys de sang ; après trois, Offrande de misère est prête. L'ordre entre réconfort (une cible) et ravissement (le groupe) est libre. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.competences-51-100
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Offrande de ravissement}
+          - {gcd: Offrande de réconfort}
+          - {gcd: Offrande de ravissement}
+          - {repete: "3 lys dépensés"}
+          - {gcd: Offrande de misère}
+      - &soins-derive
+        id: soins
+        titre: "Soigner le tank : dans cet ordre"
+        note: >-
+          Un ordre de priorité, pas une suite à dérouler : arrêtez-vous dès que le tank va bien. Faveur divine et Récup au début du pull ; Tétragramme, glissé entre deux sorts d'attaque, s'il est bas ; puis un lys (Offrande de réconfort) ; Extra Soin, à incantation, en dernier. Bénédiction s'il est au plus mal. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Faveur divine]
+        pas:
+          - {gcd: Récup}
+          - {gcd: Terre, entre: [Tétragramme]}
+          - {gcd: Offrande de réconfort}
+          - {repete: "Extra Soin en dernier"}
+
+  80:
+    phases:
+      - id: boucle
+        titre: "Sur un ennemi, toutes les 30 s"
+        note: >-
+          Lumen pour poser les dégâts sur la durée, puis Chatoiement jusqu'au renouvellement, 30 s plus tard. Assises et Présence d'esprit à chaque recharge. Dès qu'un soin est nécessaire : une aptitude ou un lys d'abord. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Vent}
+          - {gcd: Terre, entre: [Présence d'esprit, Assises]}
+          - {gcd: Terre}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Faveur divine et Récup sur le tank au début du pull. Dès 3 monstres : Miracle en boucle, collé à eux (il frappe autour de vous et étourdit 4 s). Assises à chaque recharge, Offrande de misère dès que le lys de sang est prêt. Lumen sur un monstre pendant que le tank rassemble. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Faveur divine, Récup]
+        pas:
+          - {gcd: Miracle, entre: [Assises]}
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {repete: "Miracle en continu"}
+      - *lys-derive
+      - *soins-derive
+
+  70:
+    phases:
+      - id: boucle
+        titre: "Sur un ennemi, toutes les 30 s"
+        note: >-
+          Extra Vent pour poser les dégâts sur la durée, puis Giga Terre jusqu'au renouvellement, 30 s plus tard. Assises et Présence d'esprit à chaque recharge. Dès qu'un soin est nécessaire : une aptitude ou un lys d'abord. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Vent}
+          - {gcd: Terre, entre: [Présence d'esprit, Assises]}
+          - {gcd: Terre}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Faveur divine et Récup sur le tank au début du pull. Dès 2 monstres : Miracle en boucle, collé à eux (il frappe autour de vous et étourdit 4 s). Assises à chaque recharge. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Faveur divine, Récup]
+        pas:
+          - {gcd: Miracle, entre: [Assises]}
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {repete: "Miracle en continu"}
+      - id: soins
+        titre: "Soigner le tank : dans cet ordre"
+        note: >-
+          Un ordre de priorité, pas une suite à dérouler : arrêtez-vous dès que le tank va bien. Faveur divine et Récup au début du pull ; Tétragramme, glissé entre deux sorts d'attaque, s'il est bas ; puis un lys (Offrande de réconfort, un lys toutes les 20 s) ; Extra Soin, à incantation, en dernier. Bénédiction s'il est au plus mal. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Faveur divine]
+        pas:
+          - {gcd: Récup}
+          - {gcd: Terre, entre: [Tétragramme]}
+          - {gcd: Offrande de réconfort}
+          - {repete: "Extra Soin en dernier"}
+
+  60:
+    phases:
+      - id: boucle
+        titre: "Sur un ennemi, toutes les 30 s"
+        note: >-
+          Extra Vent pour poser les dégâts sur la durée, puis Méga Terre jusqu'au renouvellement, 30 s plus tard. Assises et Présence d'esprit à chaque recharge. Dès qu'un soin est nécessaire : une aptitude ou un lys d'abord. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Vent}
+          - {gcd: Terre, entre: [Présence d'esprit, Assises]}
+          - {gcd: Terre}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Récup sur le tank au début du pull. Dès 2 monstres : Miracle en boucle, collé à eux (il frappe autour de vous et étourdit 4 s). Assises à chaque recharge. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Récup]
+        pas:
+          - {gcd: Miracle, entre: [Assises]}
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {repete: "Miracle en continu"}
+      - id: soins
+        titre: "Soigner le tank : dans cet ordre"
+        note: >-
+          Un ordre de priorité, pas une suite à dérouler : arrêtez-vous dès que le tank va bien. Récup au début du pull ; Tétragramme, glissé entre deux sorts d'attaque, s'il est bas ; puis un lys (Offrande de réconfort, un lys toutes les 20 s) ; Extra Soin, à incantation, en dernier. Bénédiction s'il est au plus mal. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Récup}
+          - {gcd: Terre, entre: [Tétragramme]}
+          - {gcd: Offrande de réconfort}
+          - {repete: "Extra Soin en dernier"}
+
+  50:
+    phases:
+      - id: boucle
+        titre: "Sur un ennemi, toutes les 30 s"
+        note: >-
+          Extra Vent pour poser les dégâts sur la durée, puis Extra Terre jusqu'au renouvellement, 30 s plus tard. Présence d'esprit à chaque recharge. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Vent}
+          - {gcd: Terre, entre: [Présence d'esprit]}
+          - {gcd: Terre}
+          - {repete: "en boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Récup sur le tank au début du pull. Dès 2 monstres : Miracle en boucle, collé à eux (il frappe autour de vous et étourdit 4 s). Sur un seul ennemi : Extra Terre. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        avant: [Récup]
+        pas:
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {gcd: Miracle}
+          - {repete: "Miracle en continu"}
+      - id: soins
+        titre: "Soigner le tank : dans cet ordre"
+        note: >-
+          Un ordre de priorité, pas une suite à dérouler : arrêtez-vous dès que le tank va bien. Pas encore de lys à ce niveau : Récup au début du pull, Extra Soin quand il baisse, Bénédiction, glissée entre deux sorts, s'il est au plus mal. Extra Médica pour le groupe. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.mage-blanc.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Récup}
+          - {gcd: Extra Soin}
+          - {gcd: Terre, entre: [Bénédiction]}
+          - {repete: "puis reprendre l'attaque"}
