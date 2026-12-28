@@ -6,7 +6,7 @@ resume: "Table des actions de l'Érudit de 52 à 100, traits clés, jauge d'éth
 tags: [érudit, actions, niveau-51-100, traits, jauge, fée]
 publics: [reprise, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -27,7 +27,7 @@ Niveaux, noms français, recharges : `[O]` (Guide des jobs FR, lu le 2026-12-06)
 | 52 | Traité de la persévérance | Indomitability | Aptitude | 30 s | Soin de zone (400), consomme un éther |
 | 54 | Loi de l'ébullition | Broil | Sort | 2,5 s | Attaque (220) ; remplace Ruine |
 | 56 | Stratagème du déploiement | Deployment Tactics | Aptitude | 90 s (120 s avant le niv. 88) | Partage le bouclier Réconfort avec les alliés proches |
-| 58 | Stratagème de l'urgence | Emergency Tactics | Aptitude | 15 s | Le bouclier du prochain soin devient du soin ; une action homonyme (recharge 1 s) existe au niv. 100, rôle non vérifié `[?]` |
+| 58 | Stratagème de l'urgence | Emergency Tactics | Aptitude | 15 s | Le bouclier du prochain soin devient du soin. Au niveau 100, Séraphisme réinitialise sa recharge et la réduit à 1 s : c'est la seconde version de l'action (recharge 1 s) que montrent les données du jeu `[O]` |
 | 60 | Dissipation | Dissipation | Aptitude | 180 s | Renvoie la fée : charges d'éther complètes, +20 % de soins (30 s) |
 | 62 | Traité de l'excogitation | Excogitation | Aptitude | 45 s | Soin automatique de 800 quand la cible passe sous un seuil |
 | 64 | Loi de l'ébullition II | Broil II | Sort | 2,5 s | Attaque (240) |

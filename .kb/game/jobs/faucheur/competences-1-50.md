@@ -6,7 +6,7 @@ resume: "Table des actions du Faucheur de 1 à 50 (nom français, anglais, type,
 tags: [faucheur, competences, actions, role]
 publics: [reprise, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -35,7 +35,7 @@ Le job commence au niveau 70 (voir [[game.jobs.faucheur.deblocage]]) ; les actio
 | 35 | Tourbillon de la mort (*Whorl of Death*) | Technique | 2,5 s | Zone ; applique Dessein de la Camarde |
 | 40 | Blason arcanique (*Arcane Crest*) | Aptitude | 30 s | Barrière de 10 % des PV max (5 s) ; soigne les alliés proches si elle est consommée |
 | 45 | Faux cauchemardesque (*Nightmare Scythe*) | Technique | 2,5 s | Après Faux tournoyante ; zone ; +10 âmes |
-| 50 | Fétu ensanglanté (*Blood Stalk*) | Aptitude | 1 s | 50 âmes : l'avatar attaque ; donne Moissonneur d'âmes (30 s) |
+| 50 | Fétu ensanglanté (*Blood Stalk*) | Aptitude | 1 s | 50 âmes : l'avatar attaque ; à partir du niveau 70 (trait Avatar amélioré), donne 1 degré de Moissonneur d'âmes (30 s) |
 
 ## Actions de rôle (DPS de mêlée)
 
