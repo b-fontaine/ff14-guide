@@ -105,7 +105,7 @@ Familles qu'il faudrait pour un DPS : dégâts à enchaîner (combos), jauge et 
 
 ### Sage
 
-Fiche écrite en brouillon (`sage.yaml`, second soigneur). Les cinq colonnes du soigneur ont tenu ; seul le titre « Cartes et bonus » ne convenait pas : c'est ce qui a demandé `titres_familles`.
+Fiche écrite, relue par le propriétaire et publiée (`sage.yaml`, second soigneur). Les cinq colonnes du soigneur ont tenu ; seul le titre « Cartes et bonus » ne convenait pas : c'est ce qui a demandé `titres_familles`.
 
 - **Sorts transformés par Eukrasia.** Chaque sort eucrasique a son entrée, avec la pastille « après Eukrasia » ; dans une frise, Eukrasia puis le sort transformé sont deux `gcd` qui se suivent. Les données du jeu les marquent hors barre de raccourcis (`joueur` faux) : ils ne sont donc jamais listés d'office, il faut les décrire.
 - **Jauges.** Bile de vipère et Croc de vipère passent par la `pastille` (« 1 vésicule · 30 s », « 1 croc ») et le mode d'emploi, sans champ.
@@ -113,6 +113,14 @@ Fiche écrite en brouillon (`sage.yaml`, second soigneur). Les cinq colonnes du 
 - **Job qui commence au niveau 70.** Les paliers 50 et 60 existent quand même (donjons synchronisés) ; le mode d'emploi le dit.
 
 Reste mal exprimé : un effet à garder en place (les dégâts sur la durée, toutes les 30 s) n'a qu'un `repete` en texte ; la note d'une phase est coupée à trois lignes sur l'aide-mémoire, il faut donc mettre l'essentiel au début.
+
+### Chevalier noir
+
+Fiche écrite, relue par le propriétaire et publiée (`chevalier-noir.yaml`, second tank), sans changement de format. Les cinq colonnes du tank ont tenu ; la colonne « Rafale (60 s) » devient « Rafale (60 s et 2 min) » par `titres_familles`, pour ce job seul : Delirium de sang et Tranchage-habillage reviennent toutes les 60 s, Ombre vivante toutes les 2 minutes. La page du Paladin garde le titre du rôle.
+
+- **Deux rafales.** Deux phases, « Toutes les 60 s » et « Toutes les 2 minutes » ; seule la seconde est sur l'aide-mémoire quand les deux existent.
+- **Ressources.** PM et jauge de sang passent par la `pastille` (« 3000 PM », « 50 de sang ») et le mode d'emploi.
+- **Effet qui change avec le niveau.** Avant le niveau 96, Delirium de sang rend Marée de sang gratuite ; ensuite il la remplace par une chaîne de trois coups. Les deux se disent par `par_palier`.
 
 ### Pictomancien
 
