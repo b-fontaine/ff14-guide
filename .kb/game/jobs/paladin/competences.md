@@ -6,7 +6,7 @@ resume: "Table des 38 actions du Paladin avec niveau, nom français et anglais, 
 tags: [paladin, tank, competences]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -40,7 +40,7 @@ Actions du Paladin au patch 7.58, d'après le Guide des jobs officiel FR (noms, 
 | 54 | Lame étripante | Goring Blade | Technique d'arme | 2,5 s | Attaque puissante de la rafale |
 | 56 | Voile divin | Divine Veil | Aptitude | 90 s | Barrière pour le groupe |
 | 58 | Clémence | Clemency | Sort | 2,5 s | Soin direct (urgence) |
-| 60 | Autorité royale | Royal Authority | Technique d'arme | 2,5 s | 3e coup du combo, donne Puissance divine |
+| 60 | Autorité royale | Royal Authority | Technique d'arme | 2,5 s | 3e coup du combo, donne Grâce divine (*Divine Might*) à partir du niveau 64 `[O]` |
 | 62 | Intervention | Intervention | Aptitude | 10 s | Réduit les dégâts subis par un allié ; coûte 50 de jauge |
 | 64 | Esprit saint | Holy Spirit | Sort | 2,5 s | Attaque magique |
 | 66 | Irruption brutale | Intervene | Aptitude | 30 s | Saut vers la cible, attaque (2 charges) |

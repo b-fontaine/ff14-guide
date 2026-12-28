@@ -6,7 +6,7 @@ resume: "Boucler Lame rapide, Lame déchaînée, Autorité royale ; dépenser le
 tags: [paladin, tank, rotation]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -19,7 +19,7 @@ liens: [game.jobs.paladin.a-garder, game.jobs.paladin.a-lancer-des-que-possible,
 
 Rotation du Paladin au niveau 100, d'après The Balance (Basic Guide et Openers, patch 7.4) et Icy Veins (7.55) `[R]`. Les niveaux plus bas se déduisent de [[game.jobs.paladin.competences]]. Voir [[game.jobs.paladin.a-lancer-des-que-possible]].
 
-**Mono-cible, hors rafale** : Lame rapide, Lame déchaînée, Autorité royale (combo). Après Autorité royale : Absolution, Oraison, Sépulcre, et Esprit saint instantané (Puissance divine). Dépenser tous ces effets avant la prochaine Autorité royale. Priorité de remplissage : Sépulcre, puis Oraison ou Esprit saint, puis Autorité royale ou Absolution.
+**Mono-cible, hors rafale** : Lame rapide, Lame déchaînée, Autorité royale (combo). Après Autorité royale : Absolution, Oraison, Sépulcre, et Esprit saint instantané (effet Grâce divine, *Divine Might* `[O]`). Dépenser tous ces effets avant la prochaine Autorité royale. Priorité de remplissage : Sépulcre, puis Oraison ou Esprit saint, puis Autorité royale ou Absolution.
 
 **Rafale (toutes les 60 s)** : Combat acharné, Imperator (niv. 96 ; Requiescat avant), Lame étripante, Confiteor, Lame de foi, Lame de vérité, Lame de vaillance, trois GCD de remplissage (Sépulcre en priorité). Dans la fenêtre : Cercle du destin, Expiation, deux Irruptions brutales, Lame d'honneur après Lame de vaillance.
 
@@ -37,7 +37,7 @@ Rotation du Paladin au niveau 100, d'après The Balance (Basic Guide et Openers,
 | 90 | Les trois Lames après Confiteor |
 | 100 | Imperator (96) ; Lame d'honneur |
 
-**Version minimum viable (joueur occasionnel)** : jouer le combo Lame rapide, Lame déchaînée, Autorité royale en boucle ; lancer Combat acharné et Imperator à chaque disponibilité et utiliser Confiteor puis les Lames ; lancer Esprit saint quand l'effet Puissance divine est actif. Se concentrer sur la mitigation : [[game.jobs.paladin.a-garder]].
+**Version minimum viable (joueur occasionnel)** : jouer le combo Lame rapide, Lame déchaînée, Autorité royale en boucle ; lancer Combat acharné et Imperator à chaque disponibilité et utiliser Confiteor puis les Lames ; lancer Esprit saint quand l'effet Grâce divine est actif. Se concentrer sur la mitigation : [[game.jobs.paladin.a-garder]].
 
 **Erreur fréquente** : Requiescat/Imperator hors de Combat acharné ; chercher le vieux combo de Lame étripante (il n'existe plus). `[R]`
 

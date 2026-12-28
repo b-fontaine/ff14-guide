@@ -6,7 +6,7 @@ resume: "Le Paladin est le tank le plus protecteur du groupe, avec des sorts de 
 tags: [paladin, tank, specificites]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 sources:
   - sources/game/jobs-tanks.md#paladin
@@ -22,7 +22,7 @@ Comparaison avec les autres tanks (rôle : [[game.roles.tank.carrefour]]).
 - Invincible (420 s) rattrape un pull raté.
 
 **Faiblesses** `[R]`
-- Rotation à surveiller : trois chaînes de procs à ne pas gâcher (Autorité royale, Puissance divine, Requiescat/Imperator et Lames).
+- Rotation à surveiller : trois chaînes de procs à ne pas gâcher (Autorité royale, Grâce divine, Requiescat/Imperator et Lames).
 - Une partie des dégâts passe par des sorts : il faut garder les yeux sur la barre de statuts. `[M]`
 - Compte sur ses mitigations de groupe : les jouer à contretemps les fait perdre.
 

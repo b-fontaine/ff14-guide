@@ -1,10 +1,9 @@
 # Fiche du Paladin : partie éditoriale du guide du job (format : tools/jobs/README.md).
-# Brouillon : à relire par le propriétaire avant publication.
+# Relue par le propriétaire le 2026-12-28 : publiée.
 # Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
 # chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
 # ou sur l'infobulle officielle de l'action. L'effet qui rend Esprit saint instantané s'appelle
-# « Grâce divine » dans les infobulles du jeu (les notes de la base disent « Puissance divine »).
-brouillon: true
+# « Grâce divine » dans les infobulles du jeu.
 sources:
   - game.jobs.paladin.rotation
   - game.jobs.paladin.a-lancer-des-que-possible
@@ -80,6 +79,8 @@ actions:
     memo: false
     fait: "Deuxième coup du combo ; rend des PM."
     quand: "Juste après Lame rapide."
+    par_palier:
+      50: {fait: "Deuxième coup du combo."}
   Autorité royale:
     lignee: [Rage de Halone, Autorité royale]
     famille: degats
@@ -112,6 +113,9 @@ actions:
     priorite: toujours
     fait: "Sort d'attaque qui vous soigne un peu ; instantané après Autorité royale."
     quand: "Quand il est instantané (effet Grâce divine), avant la prochaine Autorité royale."
+    par_palier:
+      70: &esprit-sans-soin {fait: "Sort d'attaque ; instantané après Autorité royale."}
+      80: *esprit-sans-soin
   Éclipse totale:
     famille: degats
     priorite: toujours
@@ -132,12 +136,14 @@ actions:
     par_palier:
       50: &evidence-sans-sort {fait: "Suite d'Éclipse totale, sur les ennemis alentour."}
       60: *evidence-sans-sort
-      70: {fait: "Suite d'Éclipse totale ; rend le prochain Esprit saint instantané."}
+      70: *evidence-sans-sort
   Cercle sacré:
     famille: degats
     priorite: toujours
     fait: "Sort sur les ennemis alentour, qui vous soigne un peu."
     quand: "Face à plusieurs ennemis, à la place d'Esprit saint."
+    par_palier:
+      80: {fait: "Sort sur les ennemis alentour."}
 
   # --- Dégâts : la rafale
   Combat acharné:
@@ -205,6 +211,8 @@ actions:
     priorite: pret
     fait: "Attaque qui rend des PM."
     quand: "À chaque recharge."
+    par_palier:
+      50: {fait: "Attaque à glisser entre deux coups."}
   Irruption brutale:
     famille: rafale
     priorite: pret
@@ -221,10 +229,10 @@ actions:
     fait: "Réduit vos dégâts subis pendant 8 s et vous soigne un peu ; coûte 50 de jauge de serment."
     quand: "À chaque groupe d'ennemis, dès que la jauge atteint 50."
     par_palier:
-      50: &schiltron-simple {fait: "Réduit de 15 % vos dégâts subis pendant 6 s ; coûte 50 de jauge de serment."}
-      60: *schiltron-simple
-      70: *schiltron-simple
-      80: *schiltron-simple
+      50: &schiltron-court {fait: "Réduit de 15 % vos dégâts subis pendant quelques secondes ; coûte 50 de jauge de serment."}
+      60: *schiltron-court
+      70: *schiltron-court
+      80: {fait: "Réduit de 15 % vos dégâts subis pendant 6 s ; coûte 50 de jauge de serment."}
   Rempart:
     famille: se-proteger
     priorite: moment
@@ -284,12 +292,21 @@ actions:
     priorite: moment
     fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant 15 s."
     quand: "Dégâts de groupe ou gros coup, avec les ennemis à portée."
+    par_palier:
+      50: &retorsion-courte {fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant quelques secondes."}
+      60: *retorsion-courte
+      70: *retorsion-courte
+      80: *retorsion-courte
+      90: *retorsion-courte
   Intervention:
     famille: proteger-groupe
     priorite: moment
     pastille: "50 de jauge"
     fait: "Réduit les dégâts subis par un équipier pendant 8 s ; coûte 50 de jauge de serment."
     quand: "Sur un allié qui va prendre un gros coup, notamment l'autre tank."
+    par_palier:
+      70: &intervention-simple {fait: "Réduit de 10 % les dégâts subis par un équipier pendant quelques secondes ; coûte 50 de jauge de serment."}
+      80: *intervention-simple
   Couverture:
     famille: proteger-groupe
     priorite: moment
