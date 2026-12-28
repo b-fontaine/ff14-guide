@@ -6,10 +6,11 @@ resume: "Le nom français d'une quête achevée retrouve sa ligne dans les donn�
 tags: [quetes, xivapi, progression, deblocages, epopee]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 sources:
   - sources/api/lodestone-pages-privees.md#quetes
+  - sources/api/lodestone-pages-privees.md#hauts-faits-vol
 liens: [api.personnage.pages-privees.carrefour, api.personnage.pages-privees.quetes-achevees, api.donnees.xivapi.carrefour]
 ---
 La liste des quêtes achevées ([[api.personnage.pages-privees.quetes-achevees]]) ne sert que reliée aux données du jeu ([[api.donnees.xivapi.carrefour]]).
@@ -21,6 +22,7 @@ La liste des quêtes achevées ([[api.personnage.pages-privees.quetes-achevees]]
 Pièges rencontrés `[O]` :
 
 - les noms du jeu contiennent des **césures invisibles** (U+00AD) et des espaces insécables, absents du Lodestone : les retirer avant de comparer (sans cela, 18 échecs au lieu de 1) ;
+- des noms du jeu commencent par un **pictogramme** (caractère à usage privé, observé U+E0BE) suivi d'une espace, là où le Lodestone n'affiche qu'une espace : le retirer aussi (1 228 noms sur 5 374 dans le cache ; sans cela, 13 quêtes sans correspondance au lieu de 1 sur une liste de 1 741, lecture du 2026-12-28) ;
 - 48 noms sont portés par plusieurs quêtes ; la catégorie ou le lieu affiché par le Lodestone en départage 40 ;
 - les 8 restants sont des **variantes exclusives** d'une même quête (cité de départ, grande compagnie, quêtes de classe en double) : les compter toutes comme faites ;
 - la seule quête sans correspondance diffère par ses guillemets (droits sur le Lodestone, typographiques dans le jeu) ;
