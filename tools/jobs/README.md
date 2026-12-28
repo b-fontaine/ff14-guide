@@ -72,6 +72,19 @@ Fiche écrite et publiée (`paladin.yaml`, premier tank). Ce que l'essai a donn�
 
 Reste mal exprimé : le fait qu'un combo doit se jouer dans l'ordre alors que les coups de remplissage sont libres (rien ne les distingue sur la frise).
 
+### Machiniste
+
+Fiche écrite en brouillon (`machiniste.yaml`, premier DPS à distance physique), sans changement de format. Les colonnes du rôle sont sous la clé `dps-distance-physique` de `familles.yaml` (la clé que `site_data.py` donne au Barde, au Machiniste et au Danseur) : dégâts en continu, gros coups à recharge, jauges, rafale de 2 minutes, groupe et survie.
+
+- **Combo et remplacements.** Trois `gcd` alignés ; les tirs « chauffés », Ancre aérienne, la Reine, Double échec et Échec et mat sont des `lignee`.
+- **Deux jauges.** Coût dans la `pastille` (« 50 de chaleur », « 50+ de batterie »), gain dans `fait`, règle dans le mode d'emploi. La colonne « Jauges » tient lieu de rappel sur l'aide-mémoire.
+- **Surchauffe.** Un pas `{entre: [Hypercharge]}` puis cinq pas `{gcd: Tir ardent, entre: [une aptitude]}`. Deux choses restent du texte : le GCD de 1,5 s (la frise espace tous les GCD de la même façon ; les données du jeu donnent 2,5 s, corrigé par la `pastille`) et la limite d'une seule aptitude entre deux tirs (le contrôle en accepte deux).
+- **Outils à recharge propre.** Ils s'intercalent dans le combo dès qu'ils sont prêts : la frise de la boucle ne montre que le combo, les outils sont dans leur colonne, rangés sous « dès que c'est prêt ». Même limite que les effets à dépenser du Paladin.
+- **Charges et traits.** Les infobulles décrivent le niveau 100 : le nombre de charges (« 20 s ×2 ») et les recharges réduites par un trait se corrigent dans `par_palier`.
+- **Action hors barres.** Excavation n'est pas une action « de joueur » dans les données (elle remplace Tronçonneuses rotatives) : une entrée de fiche l'accepte quand même, avec son icône.
+- **Aptitude qui occupe le GCD.** Lance-flammes est une aptitude dans les données mais prend la place des tirs pendant 10 s : elle reste hors frise, dans sa colonne et dans la note « Plusieurs ennemis ».
+- **Automate.** Il agit seul : une entrée, pas de frise.
+
 ### Samouraï
 
 - **Combos à embranchements.** Trois combos (Gekkô, Kasha, Yukikaze) partent du même premier coup ; le choix entre eux dépend de règles de priorité (sous Meikyô Shisui ou non, Fûgetsu avant Fûka). Une suite de `gcd` est linéaire.
