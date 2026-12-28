@@ -54,11 +54,11 @@ Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans
 
 ## Ce que le format ne décrit pas encore
 
-Le Paladin (tank) a été écrit ; le Samouraï (DPS de mêlée) n'est qu'un essai sur papier, d'après `.kb/game/jobs/samourai/rotation.md` : ses écarts restent à décider avant d'écrire la fiche.
+Le Paladin (tank) a été écrit, relu par le propriétaire et publié ; le Samouraï (DPS de mêlée) n'est qu'un essai sur papier, d'après `.kb/game/jobs/samourai/rotation.md` : ses écarts restent à décider avant d'écrire la fiche.
 
 ### Paladin
 
-Fiche écrite (`paladin.yaml`, premier tank). Ce que l'essai a donné :
+Fiche écrite et publiée (`paladin.yaml`, premier tank). Ce que l'essai a donné :
 
 - **Combo à trois coups.** Trois `gcd` alignés : bien exprimé.
 - **Effets à dépenser.** La boucle hors rafale se dessine en « ordre conseillé » (combo, Absolution, Oraison, Sépulcre, Esprit saint) ; l'échéance « avant la prochaine Autorité royale » reste dans la `note` et les `quand`. La frise montre un ordre valable, pas la liberté de placement.
