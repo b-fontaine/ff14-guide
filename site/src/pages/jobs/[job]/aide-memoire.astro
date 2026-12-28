@@ -26,7 +26,20 @@ const sources = ['la base du guide', ...externes].join(' et ');
 
 const phases = (palier: string) => guide.paliers[palier].phases.filter((p) => p.memo).slice(0, 4);
 const colonnes = (palier: string) => sortsParFamille(guide, palier, { memo: true });
----
+
+// Largeur des colonnes : proportionnelle à la quantité de texte à y afficher (à hauteur égale, la surface nécessaire
+// suit le texte), avec un plancher pour qu'une colonne courte reste lisible. Équivalents en caractères : une icône
+// et sa pastille, un titre de priorité.
+const CARACTERES_PAR_SORT = 40;
+const CARACTERES_PAR_PRIORITE = 25;
+const PLANCHER = 0.6;
+const largeurs = (palier: string) => {
+  const poids = colonnes(palier).map((c) =>
+    c.priorites.reduce((n, g) => n + CARACTERES_PAR_PRIORITE + g.sorts.reduce((m, s) => m + CARACTERES_PAR_SORT + s.nom.length + s.fait.length + s.quand.length, 0), 0),
+  );
+  const moyenne = poids.reduce((a, b) => a + b, 0) / Math.max(1, poids.length);
+  return poids.map((w) => `minmax(0,${Math.max(w, PLANCHER * moyenne).toFixed(1)}fr)`).join(' ');
+};
 ---
 <!doctype html>
 <html lang="fr" data-theme="sombre">
@@ -71,7 +84,7 @@ const colonnes = (palier: string) => sortsParFamille(guide, palier, { memo: true
                 ))}
               </div>
             )}
-            <div class="memo-grille" data-grille style={`grid-template-columns:${colonnes(String(p)).map((c) => `minmax(0,${(1 + c.priorites.reduce((n, g) => n + g.sorts.length, 0)) ** 1.3}fr)`).join(' ')}`}>
+            <div class="memo-grille" data-grille style={`grid-template-columns:${largeurs(String(p))}`}>
               {colonnes(String(p)).map((c) => (
                 <div class="boite memo-colonne">
                   <h2>{c.titre}</h2>
