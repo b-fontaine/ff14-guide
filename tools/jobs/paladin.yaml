@@ -1,0 +1,591 @@
+# Fiche du Paladin : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. L'effet qui rend Esprit saint instantané s'appelle
+# « Grâce divine » dans les infobulles du jeu (les notes de la base disent « Puissance divine »).
+brouillon: true
+sources:
+  - game.jobs.paladin.rotation
+  - game.jobs.paladin.a-lancer-des-que-possible
+  - game.jobs.paladin.a-garder
+  - game.jobs.paladin.competences
+  - game.jobs.paladin.specificites
+  - game.jobs.paladin.carrefour
+  - game.roles.tank.bien-jouer
+  - game.roles.tank.erreurs-frequentes
+  - game.roles.tank.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+mode_d_emploi:
+  - titre: "À quoi sert le Paladin"
+    texte: >-
+      C'est le tank au bouclier : il encaisse bien et c'est celui qui protège le plus le groupe.
+      Il mêle coups d'épée et sorts de lumière. Difficulté moyenne : facile jusqu'au niveau 60,
+      puis il faut suivre quelques effets à ne pas gâcher.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un coup, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux coups, deux au plus. Presque toutes vos
+      défenses sont des aptitudes : elles ne vous font pas perdre de coup.
+  - titre: "Le combo et ce qu'il prépare"
+    texte: >-
+      Lame rapide, Lame déchaînée, Autorité royale, toujours dans cet ordre. À partir du niveau 76,
+      Autorité royale prépare trois coups (Absolution, puis Oraison, puis Sépulcre) et rend le prochain
+      Esprit saint instantané. Règle unique : tout dépenser avant la prochaine Autorité royale.
+  - titre: "La rafale, toutes les 60 s"
+    texte: >-
+      Combat acharné augmente vos dégâts pendant 20 s : lancez-le à chaque recharge. Juste après,
+      Imperator (Requiescat avant le niveau 96), puis Lame étripante, Confiteor et les trois Lames.
+      Glissez-y Cercle du destin, Expiation et les deux charges d'Irruption brutale.
+      Ne lancez jamais Imperator ou Requiescat sans Combat acharné.
+  - titre: "La jauge de serment"
+    texte: >-
+      Elle se remplit toute seule avec vos attaques automatiques tant que Volonté de fer est active.
+      Chaque tranche de 50 paie un Schiltron sacré (pour vous), une Intervention ou une Couverture
+      (pour un allié). En donjon : un Schiltron sacré à chaque groupe d'ennemis.
+  - titre: "Se protéger : une défense par pull"
+    texte: >-
+      Les défenses ne suivent pas une rotation : on les place devant un gros pull ou un gros coup
+      annoncé. Alternez Rempart et Garde extrême (Sentinelle avant le niveau 92) au lieu de les empiler,
+      pour en avoir encore une au pull suivant. Invincible se garde pour la vraie urgence.
+  - titre: "Tenir les ennemis"
+    texte: >-
+      Activez Volonté de fer avant le premier pull. Commencez par un seul groupe de monstres pour
+      voir si le soigneur suit, puis gardez les ennemis face à vous, dos au groupe. Un monstre part
+      sur un allié : Provocation.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Le combo en boucle, Esprit saint quand il est instantané. Combat acharné et Imperator à chaque
+      recharge, puis Confiteor et les Lames. Face à plusieurs ennemis, Éclipse totale puis Évidence.
+      Et surtout la protection : Schiltron sacré à chaque groupe, une grande défense par pull.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Oublier Volonté de fer : les monstres partent sur les autres. Empiler toutes les défenses sur le
+      même pull. Lancer Requiescat ou Imperator hors de Combat acharné. Lancer Clémence alors qu'un
+      soigneur est en vie : c'est un coup perdu. Bouger pendant Passe d'armes : l'effet s'arrête.
+
+actions:
+  # --- Dégâts : en continu
+  Lame rapide:
+    famille: degats
+    priorite: toujours
+    fait: "Premier coup du combo."
+    quand: "En boucle : Lame rapide, Lame déchaînée, Autorité royale."
+    par_palier:
+      50: {quand: "En boucle : Lame rapide, Lame déchaînée, Rage de Halone."}
+  Lame déchaînée:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Deuxième coup du combo ; rend des PM."
+    quand: "Juste après Lame rapide."
+  Autorité royale:
+    lignee: [Rage de Halone, Autorité royale]
+    famille: degats
+    priorite: toujours
+    fait: "Troisième coup du combo ; prépare Absolution et rend le prochain Esprit saint instantané."
+    quand: "Juste après Lame déchaînée."
+    par_palier:
+      50: {fait: "Troisième coup du combo."}
+      60: {fait: "Troisième coup du combo."}
+      70: {fait: "Troisième coup du combo ; rend le prochain Esprit saint instantané."}
+  Absolution:
+    famille: degats
+    priorite: toujours
+    fait: "Coup préparé par Autorité royale ; il prépare Oraison, qui prépare Sépulcre."
+    quand: "Les trois avant la prochaine Autorité royale."
+  Oraison:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Coup préparé par Absolution ; il prépare Sépulcre."
+    quand: "Avant la prochaine Autorité royale."
+  Sépulcre:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Coup préparé par Oraison."
+    quand: "Avant la prochaine Autorité royale ; le meilleur coup pour compléter la rafale."
+  Esprit saint:
+    famille: degats
+    priorite: toujours
+    fait: "Sort d'attaque qui vous soigne un peu ; instantané après Autorité royale."
+    quand: "Quand il est instantané (effet Grâce divine), avant la prochaine Autorité royale."
+  Éclipse totale:
+    famille: degats
+    priorite: toujours
+    fait: "Frappe les ennemis alentour ; se poursuit par Évidence."
+    quand: "À partir de 3 ennemis, à la place du combo."
+    par_palier:
+      50: &eclipse-avant-94 {quand: "À partir de 2 ennemis, à la place du combo."}
+      60: *eclipse-avant-94
+      70: *eclipse-avant-94
+      80: *eclipse-avant-94
+      90: *eclipse-avant-94
+  Évidence:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Suite d'Éclipse totale ; rend le prochain Cercle sacré instantané."
+    quand: "Juste après Éclipse totale."
+    par_palier:
+      50: &evidence-sans-sort {fait: "Suite d'Éclipse totale, sur les ennemis alentour."}
+      60: *evidence-sans-sort
+      70: {fait: "Suite d'Éclipse totale ; rend le prochain Esprit saint instantané."}
+  Cercle sacré:
+    famille: degats
+    priorite: toujours
+    fait: "Sort sur les ennemis alentour, qui vous soigne un peu."
+    quand: "Face à plusieurs ennemis, à la place d'Esprit saint."
+
+  # --- Dégâts : la rafale
+  Combat acharné:
+    famille: rafale
+    priorite: pret
+    fait: "Augmente vos dégâts de 25 % pendant 20 s et prépare Lame étripante."
+    quand: "À chaque recharge : il ouvre la rafale."
+    par_palier:
+      50: {fait: "Augmente vos dégâts de 25 % pendant 20 s."}
+  Imperator:
+    lignee: [Requiescat, Imperator]
+    famille: rafale
+    priorite: pret
+    fait: "Attaque, puis rend vos sorts instantanés et plus forts ; prépare Confiteor."
+    quand: "Juste après Combat acharné, jamais sans lui."
+    par_palier:
+      70: {fait: "Attaque, puis rend vos sorts instantanés et plus forts."}
+  Lame étripante:
+    famille: rafale
+    priorite: pret
+    fait: "Forte attaque, possible seulement après Combat acharné."
+    quand: "À chaque rafale."
+  Confiteor:
+    famille: rafale
+    priorite: pret
+    fait: "Fort sort sur la cible et autour, possible après Imperator ; suivi des trois Lames (foi, vérité, vaillance)."
+    quand: "Dans la rafale, puis les trois Lames à la suite."
+    par_palier:
+      80: {fait: "Fort sort sur la cible et autour, possible après Requiescat.", quand: "Dans la rafale."}
+      90: {fait: "Fort sort sur la cible et autour, possible après Requiescat ; suivi des trois Lames (foi, vérité, vaillance)."}
+  Lame de foi:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Première Lame, sur la cible et autour ; elle suit Confiteor."
+    quand: "Dans la rafale, juste après Confiteor."
+  Lame de vérité:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Deuxième Lame, sur la cible et autour."
+    quand: "Dans la rafale, juste après Lame de foi."
+  Lame de vaillance:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Troisième Lame, sur la cible et autour ; prépare Lame d'honneur."
+    quand: "Dans la rafale, juste après Lame de vérité."
+    par_palier:
+      90: {fait: "Troisième Lame, sur la cible et autour."}
+  Lame d'honneur:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Forte attaque sur la cible et autour, possible après Lame de vaillance."
+    quand: "Dès qu'elle apparaît, après Lame de vaillance."
+  Cercle du destin:
+    famille: rafale
+    priorite: pret
+    fait: "Frappe les ennemis alentour, puis les blesse pendant 15 s."
+    quand: "À chaque recharge, de préférence pendant Combat acharné."
+  Expiation:
+    lignee: [Esprits intérieurs, Expiation]
+    famille: rafale
+    priorite: pret
+    fait: "Attaque qui rend des PM."
+    quand: "À chaque recharge."
+  Irruption brutale:
+    famille: rafale
+    priorite: pret
+    pastille: "30 s ×2"
+    fait: "Fonce sur la cible et la frappe ; deux charges."
+    quand: "Les deux charges pendant Combat acharné."
+
+  # --- Se protéger
+  Schiltron sacré:
+    lignee: [Schiltron, Schiltron sacré]
+    famille: se-proteger
+    priorite: pret
+    pastille: "50 de jauge"
+    fait: "Réduit vos dégâts subis pendant 8 s et vous soigne un peu ; coûte 50 de jauge de serment."
+    quand: "À chaque groupe d'ennemis, dès que la jauge atteint 50."
+    par_palier:
+      50: &schiltron-simple {fait: "Réduit de 15 % vos dégâts subis pendant 6 s ; coûte 50 de jauge de serment."}
+      60: *schiltron-simple
+      70: *schiltron-simple
+      80: *schiltron-simple
+  Rempart:
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 20 % vos dégâts subis pendant 20 s."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Garde extrême, pas en même temps."
+    par_palier:
+      50: &rempart-sentinelle {quand: "Gros pull ou gros coup annoncé ; en alternance avec Sentinelle, pas en même temps."}
+      60: *rempart-sentinelle
+      70: *rempart-sentinelle
+      80: *rempart-sentinelle
+      90: *rempart-sentinelle
+  Garde extrême:
+    lignee: [Sentinelle, Garde extrême]
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 40 % vos dégâts subis pendant 15 s et pose une barrière sur vous."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Rempart."
+    par_palier:
+      50: &sentinelle {fait: "Réduit de 30 % vos dégâts subis pendant 15 s."}
+      60: *sentinelle
+      70: *sentinelle
+      80: *sentinelle
+      90: *sentinelle
+  Forteresse:
+    famille: se-proteger
+    priorite: moment
+    fait: "Bloque toutes les attaques dirigées contre vous pendant 10 s."
+    quand: "Une défense de plus sur un gros pull ; ne pas la lancer trop tard."
+  Portée de bras:
+    famille: se-proteger
+    priorite: moment
+    fait: "Annule la plupart des projections et attractions pendant 6 s."
+    quand: "Juste avant une projection annoncée."
+  Invincible:
+    famille: se-proteger
+    priorite: urgence
+    fait: "Annule les dégâts de la plupart des attaques contre vous pendant 10 s."
+    quand: "Pull raté ou coup qui vous tuerait ; à ne pas gâcher sur un petit pull."
+
+  # --- Protéger le groupe
+  Voile divin:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Barrière sur vous et les équipiers alentour, avec un petit soin."
+    quand: "Avant des dégâts de zone ou un pull large."
+    par_palier:
+      60: &voile-simple {fait: "Barrière sur vous et les équipiers alentour."}
+      70: *voile-simple
+      80: *voile-simple
+  Passe d'armes:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 15 % les dégâts des équipiers placés derrière vous ; s'arrête si vous bougez ou agissez."
+    quand: "Juste avant un gros dégât de groupe, brièvement ; prévenez le groupe."
+  Rétorsion:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant 15 s."
+    quand: "Dégâts de groupe ou gros coup, avec les ennemis à portée."
+  Intervention:
+    famille: proteger-groupe
+    priorite: moment
+    pastille: "50 de jauge"
+    fait: "Réduit les dégâts subis par un équipier pendant 8 s ; coûte 50 de jauge de serment."
+    quand: "Sur un allié qui va prendre un gros coup, notamment l'autre tank."
+  Couverture:
+    famille: proteger-groupe
+    priorite: moment
+    pastille: "120 s + jauge"
+    fait: "Vous prenez pendant 12 s les attaques visant un équipier proche ; coûte 50 de jauge de serment."
+    quand: "Pour protéger un allié en danger, resté près de vous."
+  Clémence:
+    famille: proteger-groupe
+    priorite: urgence
+    fait: "Soigne la cible ; si c'est un équipier, vous récupérez la moitié du soin."
+    quand: "Seulement quand le soigneur ne peut plus soigner."
+
+  # --- Tenir les ennemis
+  Volonté de fer:
+    famille: tenir-ennemis
+    priorite: toujours
+    pastille: "posture"
+    fait: "Posture de tank : augmente fortement l'inimitié que vous générez."
+    quand: "À activer avant le premier pull."
+  Lancer de bouclier:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Attaque à distance qui augmente l'inimitié envers vous."
+    quand: "Pour attirer un ennemi éloigné."
+  Provocation:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Vous place en tête de la liste d'inimitié de la cible."
+    quand: "Pour reprendre un ennemi parti sur un allié."
+  Interjection:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Interrompt l'incantation de la cible."
+    quand: "Sur une incantation dangereuse."
+  Coup bas:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Étourdit la cible pendant 5 s."
+    quand: "Pour étourdir un ennemi dangereux."
+  Dérobade:
+    famille: tenir-ennemis
+    priorite: moment
+    memo: false
+    fait: "Transfère 25 % de votre inimitié à l'équipier ciblé."
+    quand: "En raid à deux tanks, après la Provocation de l'autre tank."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Après Autorité royale, dépensez Absolution, Oraison, Sépulcre et l'Esprit saint instantané avant la prochaine Autorité royale.
+          Expiation et Cercle du destin à chaque recharge.
+        source: game.jobs.paladin.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Lame rapide}
+          - {gcd: Lame déchaînée}
+          - {gcd: Autorité royale}
+          - {gcd: Absolution}
+          - {gcd: Oraison}
+          - {gcd: Sépulcre}
+          - {gcd: Esprit saint}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, composé d'après la liste de The Balance. Pour finir, trois coups de remplissage, Sépulcre en priorité.
+          En début de combat : Esprit saint lancé environ 1,75 s avant le pull, puis cette rafale ; l'ouverture exacte du guide n'est publiée qu'en image.
+        source: game.jobs.paladin.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Combat acharné, Imperator]}
+          - {gcd: Lame étripante, entre: [Cercle du destin, Expiation]}
+          - {gcd: Confiteor, entre: [Irruption brutale]}
+          - {gcd: Lame de foi, entre: [Irruption brutale]}
+          - {gcd: Lame de vérité}
+          - {gcd: Lame de vaillance, entre: [Lame d'honneur]}
+          - {repete: "3 coups de remplissage"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Éclipse totale puis Évidence, et Cercle sacré à la place d'Esprit saint. La rafale reste la même.
+        source: game.jobs.paladin.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Éclipse totale, entre: [Cercle du destin]}
+          - {gcd: Évidence}
+          - {gcd: Cercle sacré}
+          - {repete: "en boucle"}
+  90:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Après Autorité royale, dépensez Absolution, Oraison, Sépulcre et l'Esprit saint instantané avant la prochaine Autorité royale.
+          Expiation et Cercle du destin à chaque recharge.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Lame rapide}
+          - {gcd: Lame déchaînée}
+          - {gcd: Autorité royale}
+          - {gcd: Absolution}
+          - {gcd: Oraison}
+          - {gcd: Sépulcre}
+          - {gcd: Esprit saint}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : Requiescat tient la place d'Imperator, Lame d'honneur n'existe pas encore.
+          Pour finir, des coups de remplissage, Sépulcre en priorité.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Combat acharné, Imperator]}
+          - {gcd: Lame étripante, entre: [Cercle du destin, Expiation]}
+          - {gcd: Confiteor, entre: [Irruption brutale]}
+          - {gcd: Lame de foi, entre: [Irruption brutale]}
+          - {gcd: Lame de vérité}
+          - {gcd: Lame de vaillance}
+          - {repete: "coups de remplissage"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 2 ennemis : Éclipse totale puis Évidence, et Cercle sacré à la place d'Esprit saint. La rafale reste la même.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Éclipse totale, entre: [Cercle du destin]}
+          - {gcd: Évidence}
+          - {gcd: Cercle sacré}
+          - {repete: "en boucle"}
+  80:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Après Autorité royale, dépensez Absolution, Oraison, Sépulcre et l'Esprit saint instantané avant la prochaine Autorité royale.
+          Esprits intérieurs et Cercle du destin à chaque recharge.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Lame rapide}
+          - {gcd: Lame déchaînée}
+          - {gcd: Autorité royale}
+          - {gcd: Absolution}
+          - {gcd: Oraison}
+          - {gcd: Sépulcre}
+          - {gcd: Esprit saint}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : les Lames n'existent pas encore.
+          Après Confiteor, Esprit saint tant que l'effet de Requiescat dure, puis la boucle.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Combat acharné, Imperator]}
+          - {gcd: Lame étripante, entre: [Cercle du destin, Expiation]}
+          - {gcd: Confiteor, entre: [Irruption brutale]}
+          - {gcd: Esprit saint, entre: [Irruption brutale]}
+          - {repete: "Esprit saint sous Requiescat"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 2 ennemis : Éclipse totale puis Évidence, et Cercle sacré à la place d'Esprit saint.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Éclipse totale, entre: [Cercle du destin]}
+          - {gcd: Évidence}
+          - {gcd: Cercle sacré}
+          - {repete: "en boucle"}
+  70:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Autorité royale rend le prochain Esprit saint instantané : lancez-le avant la prochaine Autorité royale.
+          Esprits intérieurs et Cercle du destin à chaque recharge.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Lame rapide}
+          - {gcd: Lame déchaînée}
+          - {gcd: Autorité royale}
+          - {gcd: Esprit saint}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : ni Confiteor ni Lames à ce niveau.
+          Esprit saint tant que l'effet de Requiescat dure, puis la boucle.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Combat acharné, Imperator]}
+          - {gcd: Lame étripante, entre: [Cercle du destin, Expiation]}
+          - {gcd: Esprit saint, entre: [Irruption brutale]}
+          - {gcd: Esprit saint, entre: [Irruption brutale]}
+          - {repete: "Esprit saint sous Requiescat"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 2 ennemis : Éclipse totale puis Évidence, à la place du combo.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Éclipse totale, entre: [Cercle du destin]}
+          - {gcd: Évidence}
+          - {repete: "en boucle"}
+  60:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo à trois coups, en boucle. Esprits intérieurs et Cercle du destin à chaque recharge.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Lame rapide}
+          - {gcd: Lame déchaînée}
+          - {gcd: Autorité royale}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : Combat acharné, Lame étripante, puis le combo pendant les 20 s de l'effet.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Combat acharné]}
+          - {gcd: Lame étripante, entre: [Cercle du destin, Expiation]}
+          - {repete: "le combo"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 2 ennemis : Éclipse totale puis Évidence, à la place du combo.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Éclipse totale, entre: [Cercle du destin]}
+          - {gcd: Évidence}
+          - {repete: "en boucle"}
+  50:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo à trois coups, en boucle. Esprits intérieurs et Cercle du destin à chaque recharge.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Lame rapide}
+          - {gcd: Lame déchaînée}
+          - {gcd: Autorité royale}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Ordre conseillé, déduit de la rafale du niveau 100 : Combat acharné, puis le combo pendant les 20 s de l'effet.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Combat acharné]}
+          - {gcd: Lame rapide, entre: [Cercle du destin, Expiation]}
+          - {repete: "le combo"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 2 ennemis : Éclipse totale puis Évidence, à la place du combo.
+        source: game.jobs.paladin.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Éclipse totale, entre: [Cercle du destin]}
+          - {gcd: Évidence}
+          - {repete: "en boucle"}
