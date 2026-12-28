@@ -6,7 +6,7 @@ resume: "Table des actions du Faucheur de 55 à 100, traits principaux et jauges
 tags: [faucheur, competences, traits, jauges, linceul]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -31,7 +31,7 @@ Début : [[game.jobs.faucheur.competences-1-50]]. Noms français et effets `[O]`
 | 70 | Gibet suppliciant / Potence suppliciante (*Unveiled Gibbet / Unveiled Gallows*) | Aptitude | 1 s | Remplacent Fétu ensanglanté quand l'avatar est renforcé |
 | 72 | Cercle arcanique (*Arcane Circle*) | Aptitude | 120 s | +3 % de dégâts pour soi et les alliés proches (20 s) |
 | 74 | Repli (*Regress*) | Aptitude | 1 s | Retour au portail créé par Intrusion/Retraite |
-| 76 | Gloutonnerie (*Gluttony*) | Aptitude | 60 s | 50 âmes : l'avatar attaque en zone ; 2 degrés de Bourreau |
+| 76 | Gloutonnerie (*Gluttony*) | Aptitude | 60 s | 50 âmes : l'avatar attaque en zone ; à partir du niveau 96 (trait Gloutonnerie améliorée), 2 degrés de Bourreau `[O]` ; avant 96, 2 degrés de Moissonneur d'âmes selon le Console Games Wiki `[R]` |
 | 80 | Linceul du lémure (*Enshroud*) | Aptitude | 5 s | 50 linceul : transformation en lémure (30 s) |
 | 80 | Fauchage du néant / Fauchage croisé / Fauchage sinistre (*Void Reaping / Cross Reaping / Grim Reaping*) | Technique | 1,5 s | Remplacent Gibet / Potence / Guillotine pendant le lémure |
 | 82 | Semence d'âmes (*Soulsow*) | Sort | 5 s de lancement | Instantané hors combat ; donne Lune des moissons |
@@ -51,7 +51,7 @@ Début : [[game.jobs.faucheur.competences-1-50]]. Noms français et effets `[O]`
 - 78, Tranchage et Faux animiques : 2 charges.
 - 86, Âme du néant : accumule des Âmes du néant (Tranchage du lémure, Faux du lémure).
 - 88, Cercle arcanique amélioré : les alliés proches reçoivent Cercle sacrificiel.
-- 96, Gloutonnerie améliorée : 2 degrés de Bourreau.
+- 96, Gloutonnerie améliorée : Gloutonnerie donne 2 degrés de Bourreau (Gibet, Potence et Guillotine deviennent « tortionnaires »). Ce qu'elle donne avant 96 n'est pas écrit dans le jeu : 2 degrés de Moissonneur d'âmes selon le Console Games Wiki `[R]`.
 - 100, Moisson abondante améliorée : donne Perfectio occulta.
 
 ## Jauges

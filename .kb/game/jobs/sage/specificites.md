@@ -6,7 +6,7 @@ resume: "Le Sage a les meilleurs dégâts des soigneurs et des soins GCD faibles
 tags: [sage, soigneur, comparaison, boucliers, eukrasia]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -19,7 +19,8 @@ liens: [game.jobs.astromancien.specificites, game.jobs.erudit.specificites, game
 Contexte : le Sage est l'un des deux soigneurs « à boucliers » avec l'Érudit. Voir [[game.roles.soigneur.carrefour]].
 
 ## Style
-- **Boucliers eucrasiques** : Eukrasia + Diagnosis/Prognosis donnent un soin plus un bouclier ; les consommer en entier charge les Addersting. `[R]`
+- **Boucliers eucrasiques** : Eukrasia + Diagnosis/Prognosis donnent un soin plus un bouclier. `[R]`
+- **Croc de vipère** (*Addersting*, trait du niveau 66, trois au plus) : on en gagne un quand le bouclier de Diagnosis eucrasique (sur n'importe qui) a absorbé tout son montant, ou celui de Prognosis eucrasique posé sur soi-même. `[O]`
 - **Addersgall** : quatre soins hors GCD (Druochole, Ixochole, Kerachole, Taurochole) gratuits en dégâts et qui redonnent des PM. `[R]`
 - Plus de dix recharges ne dépassent pas 3 minutes : jeu très proactif. `[R]`
 - Comparaison : [[game.jobs.mage-blanc.specificites]], [[game.jobs.erudit.specificites]], [[game.jobs.astromancien.specificites]].

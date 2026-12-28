@@ -6,12 +6,12 @@ resume: Tableau des ninjutsu du Ninja et des mudrâs à enchaîner pour chacun ;
 tags: [ninja, ninjutsu, mudra]
 publics: [reprise, niveau-max, tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-28'
 fiabilite: O
 sources: [sources/game/jobs-melee-a.md#ninja, sources/game/actions-xivapi/ninja.csv]
 liens: [game.jobs.ninja.competences-1-50, game.jobs.ninja.carrefour, game.jobs.ninja.a-lancer-des-que-possible, game.jobs.ninja.rotation]
 ---
-Contexte : le Ninja (*Ninja*) lance un ninjutsu en pressant une séquence de mudrâs (Ten, Chi, Jin) puis le bouton Ninjutsu ; voir [[game.jobs.ninja.competences-1-50]] pour les charges (2 par mudrâ, recharge 20 s). Source : Guide des jobs FR [O] ; noms anglais, niveaux, types et recharges `[O]` (données du jeu, XIVAPI v2, patch 7.58). Fiche d'ensemble : [[game.jobs.ninja.carrefour]].
+Contexte : le Ninja (*Ninja*) lance un ninjutsu en pressant une séquence de mudrâs (Ten, Chi, Jin) puis le bouton Ninjutsu ; voir [[game.jobs.ninja.competences-1-50]] pour les charges (2 charges, recharge 20 s ; une charge par ninjutsu, voir « Règles »). Source : Guide des jobs FR [O] ; noms anglais, niveaux, types et recharges `[O]` (données du jeu, XIVAPI v2, patch 7.58). Fiche d'ensemble : [[game.jobs.ninja.carrefour]].
 
 | Niv. | Ninjutsu FR (EN) | Mudrâs | Effet |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Contexte : le Ninja (*Ninja*) lance un ninjutsu en pressant une séquence de mud
 
 ## Règles [O] [R]
 - Seule la **dernière mudrâ** détermine le ninjutsu (The Balance) ; ne pas lancer une autre action entre les mudrâs et le ninjutsu, sinon la séquence échoue.
-- Chaque mudrâ consomme une charge ; sous Kassatsu, aucune charge n'est consommée pendant 15 s.
+- **Une charge par ninjutsu, pas par mudrâ** : seule la première mudrâ de la séquence consomme une charge (Ten, Chi, Jin : recharge 20 s, 2 charges). Les mudrâs suivantes sont des versions sans charge (recharge 0,5 s) [O]. Sous Kassatsu, on lance un ninjutsu sans tenir compte de la recharge des mudrâs, pendant 15 s [O].
 - Compter environ trois ninjutsu par minute (20 s de recharge), un quatrième avec Kassatsu [R].
 - Dissimulation rend les charges de mudrâ hors combat [O].
 - Un ninjutsu à une mudrâ (Fûma Shuriken) déclenche aussi les recharges [O].

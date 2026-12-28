@@ -6,7 +6,7 @@ resume: "Tranchage animique, Gloutonnerie, Cercle arcanique et Ombre de la mort 
 tags: [faucheur, cooldowns, a-lancer, ames]
 publics: [reprise, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -28,7 +28,7 @@ Rotation complète : [[game.jobs.faucheur.rotation]]. Les exceptions : [[game.jo
 | Moissonneurs et Bourreaux (Gibet/Potence) | À dépenser sur le coup renforcé, sinon ils sont perdus `[R]` |
 | Moisson abondante (88) | Dès qu'elle est disponible : elle prépare le Linceul et Perfectio `[R]` |
 | Perfectio (100) | Dès que Perfectio parata est actif, avant expiration `[R]` |
-| Linceul du lémure (80) | À 50 de linceul, ou dès que l'Hôte idéal va expirer `[R]` |
+| Linceul du lémure (80) | À 50 de linceul, ou dès que l'effet Linceul du lémure préparé (30 s, donné par Moisson abondante `[O]`) va expirer `[R]` |
 
 ## Les âmes
 

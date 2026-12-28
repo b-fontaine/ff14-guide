@@ -6,7 +6,7 @@ resume: "Soins hors GCD d'abord, Lumen en continu, Chatoiement en remplissage ; 
 tags: [mage-blanc, rotation, priorité, donjon, PM]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -26,14 +26,14 @@ Contexte : rotation du Mage blanc au niveau 100, puis par palier. Guides : The B
 
 ## Dégâts, niveau 100 `[R]`
 - **Mono-cible** : Lumen toujours actif ; Méga Chatoiement entre deux ; une aptitude à chaque GCD ; Assises et Présence d'esprit à chaque recharge ; Giga Chatoiement (3 charges) pendant Présence d'esprit.
-- **Multi-cibles** : Méga Miracle surtout en donjon (étourdit) ; Offrande de misère est un gain avec plusieurs cibles ; Assises rentable dès ~2 cibles ; en raid, Miracle demande ~3 cibles.
+- **Multi-cibles** : Méga Miracle surtout en donjon, quand plusieurs monstres sont groupés (il les étourdit 4 s `[O]`) ; Offrande de misère est un gain avec plusieurs cibles ; Assises rentable dès ~2 cibles. Le nombre de cibles à partir duquel Miracle vaut mieux que Chatoiement, en donjon comme en raid, n'est pas confirmé `[?]`.
 - **PM** : Rêve lucide vers 80 % ; soins à Lys gratuits ; Sponte pour les soins coûteux et Vie ; la Piété règle la régénération de PM.
 
 ## Par palier de niveau `[R]` (The Balance, 7.3)
 | Palier | Soins | Dégâts |
 |---|---|---|
 | 50 | Extra Soin remplace Soin ; Récup sur le tank ; Extra Médica ; Bénédiction près de sa recharge | Miracle si plusieurs ennemis, sinon Terre |
-| 60 | Offrande de réconfort remplace Extra Soin (0 PM) ; Asile souvent ; Tétragramme souvent | Assises à chaque recharge ; Miracle dès 2 cibles |
+| 60 | Offrande de réconfort remplace Extra Soin (0 PM) ; Asile souvent ; Tétragramme souvent | Assises à chaque recharge ; Miracle contre plusieurs ennemis (seuil non confirmé `[?]`) |
 | 70 | Faveur divine à chaque recharge ; Indulgence plénière avec Médica / Méga Soin | Inchangé |
 | 80 | Offrande de ravissement et de réconfort ; Tempérance sur les pulls | Lumen + Chatoiement ; Offrandes ajoutent des dégâts via Misery ; Miracle plus utile seulement pour étourdir |
 | 90 | Faveur divine à chaque recharge ; Aquavoile pour les coups de tank ; Tintinnabule | Lys plus indispensables, Misery en trash |
@@ -43,7 +43,7 @@ Contexte : rotation du Mage blanc au niveau 100, puis par palier. Guides : The B
 1. Lumen sur les monstres pendant que le tank rassemble, puis Chatoiement.
 2. Récup sur le tank au début de pull ; Faveur divine avant.
 3. Offrande de ravissement dès que le groupe est entamé ; Tétragramme si le tank est bas.
-4. Miracle (Méga Miracle) si 3 monstres ou plus ; Assises à chaque recharge.
+4. Miracle (Méga Miracle) quand plusieurs monstres sont groupés autour de vous (seuil exact non confirmé `[?]`) ; Assises à chaque recharge.
 5. Rêve lucide quand les PM descendent ; Magie prompte puis Vie pour relever.
 
 Ne vous inquiétez pas des fenêtres de 2 minutes : voir [[game.roles.notions-de-combat.carrefour]]. Actions à réserver : [[game.jobs.mage-blanc.a-garder]]. À lancer vite : [[game.jobs.mage-blanc.a-lancer-des-que-possible]].

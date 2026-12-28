@@ -6,7 +6,7 @@ resume: "Le Guerrier est le plus simple des tanks et le plus solide seul, grâce
 tags: [guerrier, tank, specificites]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 sources:
   - sources/game/jobs-tanks.md#guerrier
@@ -26,7 +26,7 @@ Comparaison avec les autres tanks (rôle : [[game.roles.tank.carrefour]]).
 **Faiblesses**
 - Moins de protections de groupe que le Paladin ; pas de protection ciblée d'un allié aussi forte que Couverture `[M]`.
 - Pas de soin d'urgence sur un allié fort (seulement Exaltation naissante, 76) `[O]`.
-- Il faut ne jamais laisser la jauge dépasser 110 `[R]`.
+- Il faut éviter de gaspiller la jauge en la laissant déborder `[R]` ; le seuil chiffré donné par un guide tiers n'est pas confirmé `[?]`.
 
 **Pour qui ?** Le joueur occasionnel qui veut un tank costaud et peu de choses à retenir. Autres tanks : [[game.jobs.paladin.carrefour]], [[game.jobs.chevalier-noir.carrefour]], [[game.jobs.pistosabreur.carrefour]].
 
