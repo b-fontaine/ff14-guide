@@ -484,3 +484,20 @@ def pas_sans_gcd_trop_charge(fiche):
 def test_refus_des_pas_sans_gcd(casse, attendu):
     with pytest.raises(ErreurFiche, match=attendu):
         construire("astromancien", casse(_copie(FICHE)), ACTIONS, FAMILLES)
+
+
+def test_position_d_un_coup_de_cote_ou_par_derriere():
+    fiche = _copie(FICHE)
+    fiche["actions"]["A"]["position"] = "derriere"
+    guide = _guide(fiche)
+    assert _sort(guide, 50, "A")["position"] == "derriere"
+    assert _sort(guide, 100, "A")["position"] == "derriere"
+    # sans le champ, la clé est absente : les autres fiches ne changent pas
+    assert "position" not in _sort(guide, 100, "Horoscope")
+
+
+def test_position_inconnue_refusee():
+    fiche = _copie(FICHE)
+    fiche["actions"]["A"]["position"] = "dessus"
+    with pytest.raises(ErreurFiche, match="actions / A : position inconnue « dessus »"):
+        _guide(fiche)

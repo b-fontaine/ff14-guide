@@ -1,20 +1,23 @@
 ---
 // Frise d'une phase de rotation : sorts liés au GCD sur la ligne du bas, actions « entre deux GCD » décalées
-// au-dessus, ce qui se lance avant le combat à gauche d'un trait.
+// au-dessus, ce qui se lance avant le combat à gauche d'un trait. Un coup à donner de côté ou par derrière porte
+// son étiquette sous l'icône.
 import Icone from './Icone.astro';
-import type { Phase, Sort } from '../lib/maitrise';
+import { POSITIONS, type Phase, type Sort } from '../lib/maitrise';
 interface Props {
   phase: Phase;
-  sorts: Pick<Sort, 'cle' | 'nom' | 'icone'>[];
+  sorts: Pick<Sort, 'cle' | 'nom' | 'icone' | 'position'>[];
   taille?: string;
 }
 const { phase, sorts, taille = '3em' } = Astro.props;
 const parCle = new Map(sorts.map((s) => [s.cle, s]));
 // Une action absente de la liste ne devrait pas exister (la construction des données le refuse) : on garde son nom.
 const trouver = (cle: string) => parCle.get(cle) ?? { cle, nom: cle, icone: 0 };
+const position = (cle?: string) => (cle ? trouver(cle).position : undefined);
+const placee = phase.pas.some((p) => position(p.gcd));
 ---
 <div class="frise-sorts-defile" tabindex="0" role="group" aria-label={`Frise : ${phase.titre}`}>
-  <div class="frise-sorts" style={`--t:${taille}`}>
+  <div class:list={['frise-sorts', { 'frise-sorts--placee': placee }]} style={`--t:${taille}`}>
     {phase.avant.length > 0 && (
       <>
         <span class="haut">{phase.avant.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
@@ -26,7 +29,14 @@ const trouver = (cle: string) => parCle.get(cle) ?? { cle, nom: cle, icone: 0 };
         <span class="fois">{p.repete}</span>
       ) : (
         <>
-          {p.gcd && <Icone nom={trouver(p.gcd).nom} icone={trouver(p.gcd).icone} taille={taille} />}
+          {p.gcd && position(p.gcd) ? (
+            <span class="place">
+              <Icone nom={trouver(p.gcd).nom} icone={trouver(p.gcd).icone} taille={taille} />
+              <span class="place-nom">{POSITIONS[position(p.gcd)!].court}</span>
+            </span>
+          ) : (
+            p.gcd && <Icone nom={trouver(p.gcd).nom} icone={trouver(p.gcd).icone} taille={taille} />
+          )}
           {p.entre && p.entre.length > 0 && (
             <span class="haut">{p.entre.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
           )}
