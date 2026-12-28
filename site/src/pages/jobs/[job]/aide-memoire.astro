@@ -7,7 +7,7 @@ import Frise from '../../../components/Frise.astro';
 import Sort from '../../../components/Sort.astro';
 import Paliers from '../../../components/Paliers.astro';
 import { jobs, meta, u, ROLES } from '../../../lib/site';
-import { adressesExternes, enumerer, estAdresse, guidesJobs, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../../lib/maitrise';
+import { adressesExternes, aUnPasLibre, enumerer, estAdresse, guidesJobs, LEGENDE_FRISE, LEGENDE_LIBRE, libelleSource, PALIERS, pasAPlat, sortsParFamille, type Phase } from '../../../lib/maitrise';
 
 export function getStaticPaths() {
   return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
@@ -31,6 +31,15 @@ const provenance = (bande: Phase[]) => {
   const noms = [...notes.map((s) => `« ${libelleSource(guide, s).texte} »`), ...new Set(sites)];
   const debut = bande.some((ph) => ph.nature !== 'publiee') ? "Ordre conseillé, d'après" : "D'après";
   return `${debut} ${enumerer(noms)}`;
+};
+// Largeur des frises du bandeau : proportionnelle au nombre de pas. Un cadre en pointillé élargit sa frise (son
+// étiquette, ses marges) : dans un bandeau qui en contient, aucune colonne ne descend sous la largeur de sa frise.
+const bandeColonnes = (bande: Phase[]) => {
+  const libre = aUnPasLibre(bande);
+  return bande
+    .map((ph) => `${Math.max(3, pasAPlat(ph.pas).length + (ph.avant.length > 0 ? 1 : 0))}fr`)
+    .map((fr) => (libre ? `minmax(min-content,${fr})` : fr))
+    .join(' ');
 };
 const colonnes = (palier: string) => sortsParFamille(guide, palier, { memo: true });
 
@@ -84,7 +93,7 @@ const largeurs = (palier: string) => {
         return (
           <section class="memo-palier" data-palier={p} hidden={p !== 100} aria-label={`Niveau ${p}`}>
             {bande.length > 0 && (
-              <div class="boite memo-bande" style={`grid-template-columns:${bande.map((ph) => `${Math.max(3, ph.pas.length + (ph.avant.length > 0 ? 1 : 0))}fr`).join(' ')}`}>
+              <div class="boite memo-bande" style={`grid-template-columns:${bandeColonnes(bande)}`}>
                 {bande.map((ph) => (
                   <div class="memo-phase">
                     <h2>{ph.titre}</h2>
@@ -92,7 +101,7 @@ const largeurs = (palier: string) => {
                     {ph.note && <p class="legende memo-note">{ph.note}</p>}
                   </div>
                 ))}
-                <p class="legende memo-legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
+                <p class="legende memo-legende">{LEGENDE_FRISE}{aUnPasLibre(bande) && ` ${LEGENDE_LIBRE}`}</p>
               </div>
             )}
             <div class="memo-grille" data-grille style={`grid-template-columns:${largeurs(String(p))}`}>
@@ -269,6 +278,16 @@ const largeurs = (palier: string) => {
   }
   .memo .frise-sorts .sep {
     background: #e8c66a;
+  }
+  /* Un cadre rehausse sa frise : les autres frises du bandeau prennent la même hauteur, pour rester alignées. */
+  .memo-bande:has(.frise-sorts--libre) .frise-sorts {
+    padding-top: calc(var(--t, 3em) * 0.75 + var(--e));
+  }
+  .memo .frise-sorts .libre {
+    border-color: #98a1b6;
+  }
+  .memo .frise-sorts .libre-nom {
+    color: #c3c9d8;
   }
   .memo .frise-sorts .fois {
     background: #161b27;

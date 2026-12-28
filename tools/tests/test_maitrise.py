@@ -501,3 +501,128 @@ def test_position_inconnue_refusee():
     fiche["actions"]["A"]["position"] = "dessus"
     with pytest.raises(ErreurFiche, match="actions / A : position inconnue « dessus »"):
         _guide(fiche)
+
+
+def test_position_par_palier():
+    fiche = _copie(FICHE)
+    fiche["actions"]["A"]["par_palier"][50]["position"] = "derriere"
+    guide = _guide(fiche)
+    assert _sort(guide, 50, "A")["position"] == "derriere"
+    # aux autres paliers, sans position sur l'entrée, la clé reste absente
+    assert "position" not in _sort(guide, 60, "A")
+    # celle du palier l'emporte sur celle de l'entrée
+    fiche["actions"]["A"]["position"] = "cote"
+    guide = _guide(fiche)
+    assert _sort(guide, 50, "A")["position"] == "derriere"
+    assert _sort(guide, 60, "A")["position"] == "cote"
+
+
+def test_position_par_palier_inconnue_refusee():
+    fiche = _copie(FICHE)
+    fiche["actions"]["A"]["par_palier"][50]["position"] = "dessus"
+    with pytest.raises(ErreurFiche, match="actions / A : par_palier 50 : position inconnue « dessus »"):
+        _guide(fiche)
+
+
+def test_aptitude_qui_occupe_le_gcd():
+    fiche = _avec_pas({"gcd": "Horoscope", "entre": ["B / C"]})
+    fiche["actions"]["Horoscope"]["occupe_gcd"] = True
+    guide = _guide(fiche)
+    assert _sort(guide, 100, "Horoscope")["tempo"] == "gcd"
+    assert guide["paliers"]["100"]["phases"][0]["pas"] == [{"gcd": "Horoscope", "entre": ["B / C"]}]
+    # la pastille écrite dans la fiche reste ; les autres entrées ne changent pas
+    assert _sort(guide, 100, "Horoscope")["pastille"] == "carte"
+    assert _sort(guide, 100, "B / C")["tempo"] == "entre"
+    assert set(_sort(guide, 100, "Horoscope")) == set(_sort(_guide(), 100, "Horoscope"))
+
+
+def test_aptitude_qui_occupe_le_gcd_refusee_entre_deux_gcd():
+    fiche = _avec_pas({"gcd": "A", "entre": ["Horoscope"]})
+    fiche["actions"]["Horoscope"]["occupe_gcd"] = True
+    with pytest.raises(ErreurFiche, match="« Horoscope » est en entre mais est une action de GCD"):
+        _guide(fiche)
+
+
+def test_aptitude_en_gcd_sans_declaration_le_message_nomme_occupe_gcd():
+    with pytest.raises(ErreurFiche, match=r"« Horoscope » est en gcd.*occupe_gcd: true"):
+        _guide(_avec_pas({"gcd": "Horoscope"}))
+
+
+def occupe_gcd_sur_une_action_de_gcd(fiche):
+    fiche["actions"]["A"]["occupe_gcd"] = True
+    return fiche
+
+
+def occupe_gcd_qui_n_est_pas_un_booleen(fiche):
+    fiche["actions"]["Horoscope"]["occupe_gcd"] = "oui"
+    return fiche
+
+
+@pytest.mark.parametrize("casse, attendu", [
+    (occupe_gcd_sur_une_action_de_gcd, "actions / A : occupe_gcd inutile"),
+    (occupe_gcd_qui_n_est_pas_un_booleen, "actions / Horoscope : occupe_gcd vaut true ou false, pas « oui »"),
+])
+def test_refus_d_occupe_gcd(casse, attendu):
+    with pytest.raises(ErreurFiche, match=attendu):
+        _guide(casse(_copie(FICHE)))
+
+
+def test_occupe_gcd_faux_ne_change_rien():
+    fiche = _copie(FICHE)
+    fiche["actions"]["Horoscope"]["occupe_gcd"] = False
+    assert _guide(fiche) == _guide()
+
+
+def test_pas_libre():
+    guide = _guide(_avec_pas(
+        {"gcd": "A"},
+        {"libre": "si allumée", "pas": [{"gcd": "A", "entre": ["Horoscope"]}]},
+        {"libre": "au choix", "pas": [{"gcd": "A"}, {"repete": "ou"}, {"entre": ["B / C"]}]},
+    ))
+    assert guide["paliers"]["100"]["phases"][0]["pas"] == [
+        {"gcd": "A", "entre": []},
+        {"libre": "si allumée", "pas": [{"gcd": "A", "entre": ["Horoscope"]}]},
+        {"libre": "au choix", "pas": [{"gcd": "A", "entre": []}, {"repete": "ou"}, {"entre": ["B / C"]}]},
+    ]
+
+
+def test_aptitude_qui_occupe_le_gcd_dans_un_pas_libre():
+    fiche = _avec_pas({"libre": "au choix", "pas": [{"gcd": "Horoscope"}, {"repete": "ou"}, {"gcd": "A"}]})
+    fiche["actions"]["Horoscope"]["occupe_gcd"] = True
+    pas = _guide(fiche)["paliers"]["100"]["phases"][0]["pas"]
+    assert pas[0]["pas"][0] == {"gcd": "Horoscope", "entre": []}
+
+
+@pytest.mark.parametrize("pas, attendu", [
+    ({"gcd": "A"}, "une liste de pas"),
+    ("A", "une liste de pas"),
+    (["A"], "une liste de pas"),
+    ([{"libre": "au choix", "pas": {"gcd": "A"}}], "une liste de pas"),
+    ([{"libre": "au choix", "pas": None}], "une liste de pas"),
+    ([{"repete": "ou", "libre": "au choix", "pas": [{"gcd": "A"}]}], "repete ne se mêle à aucune autre clé"),
+    ([{"gcd": "A", "pas": [{"gcd": "A"}]}], "clé inconnue « pas »"),
+    ([{"gcd": "A", "si": "allumée"}], "clé inconnue « si »"),
+])
+def test_refus_des_pas_mal_formes(pas, attendu):
+    fiche = _copie(FICHE)
+    fiche["paliers"][100]["phases"][0]["pas"] = pas
+    with pytest.raises(ErreurFiche, match=rf"astromancien : palier 100 / phase rafale : .*{attendu}"):
+        _guide(fiche)
+
+
+@pytest.mark.parametrize("pas, attendu", [
+    ({"libre": "", "pas": [{"gcd": "A"}]}, "pas libre sans libellé"),
+    ({"libre": True, "pas": [{"gcd": "A"}]}, "pas libre sans libellé"),
+    ({"libre": "quand la touche s'allume enfin", "pas": [{"gcd": "A"}]}, "trop long .30 caractères, 20 au plus."),
+    ({"libre": "au choix"}, "pas libre « au choix » sans action dans pas"),
+    ({"libre": "au choix", "pas": [{"repete": "ou"}]}, "pas libre « au choix » sans action dans pas"),
+    ({"libre": "au choix", "gcd": "A"}, "pas libre « au choix » : seuls libre et pas sont permis"),
+    ({"libre": "au choix", "pas": [{"libre": "ordre libre", "pas": [{"gcd": "A"}]}]},
+     "pas libre « ordre libre » dans un autre pas libre"),
+    ({"libre": "au choix", "pas": [{"gcd": "Horoscope"}]}, "« Horoscope » est en gcd"),
+    ({"libre": "au choix", "pas": [{"gcd": "Z"}]}, "« Z » pas décrite dans actions"),
+    ({"libre": "au choix", "pas": [{}]}, "pas sans gcd, entre ni repete"),
+])
+def test_refus_des_pas_libres(pas, attendu):
+    with pytest.raises(ErreurFiche, match=rf"astromancien : palier 100 / phase rafale : .*{attendu}"):
+        _guide(_avec_pas(pas))

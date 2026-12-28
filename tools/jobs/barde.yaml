@@ -1,5 +1,5 @@
 # Fiche du Barde : partie éditoriale du guide du job (format : tools/jobs/README.md).
-# Brouillon : à relire par le propriétaire avant publication.
+# Relue par le propriétaire le 2026-12-28 : publiée.
 # Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
 # chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
 # ou sur l'infobulle officielle de l'action. Les infobulles décrivent le niveau 100 : ce qu'un trait
@@ -9,7 +9,6 @@
 # Les frises sont composées d'après les priorités de la note de rotation : l'ouverture de The Balance
 # n'est publiée qu'en image et n'a pas été lue. Aucun seuil chiffré n'est écrit pour passer aux
 # tirs de zone : la base n'en donne pas.
-brouillon: true
 sources:
   - game.jobs.barde.rotation
   - game.jobs.barde.a-lancer-des-que-possible
@@ -340,10 +339,15 @@ paliers:
         nature: composee
         memo: true
         pas:
-          - {gcd: Morsure de la tempête}
-          - {gcd: Morsure caustique}
+          - libre: "ordre libre"
+            pas:
+              - {gcd: Morsure de la tempête}
+              - {gcd: Morsure caustique}
           - {gcd: Tir éclatant, entre: [Flèche empyréenne]}
-          - {gcd: Flèche rayonnante, entre: [Tir crève-cœur]}
+          - libre: "si allumée"
+            pas:
+              - {gcd: Flèche rayonnante}
+          - {entre: [Tir crève-cœur]}
           - {repete: "tirs, ≈ 40 s"}
           - {gcd: Mâchoires de fer}
           - {repete: "en boucle"}
@@ -373,10 +377,12 @@ paliers:
         pas:
           - {entre: [Menuet du Vagabond, Tir furieux]}
           - {gcd: Tir éclatant, entre: [Voix de combat, Final radieux]}
-          - {gcd: Rappel radieux, entre: [Rafale de coups, Vent venimeux]}
-          - {gcd: Flèche rayonnante}
-          - {gcd: Flèche résonante}
-          - {gcd: Mâchoires de fer}
+          - libre: "ordre libre"
+            pas:
+              - {gcd: Rappel radieux, entre: [Rafale de coups, Vent venimeux]}
+              - {gcd: Flèche rayonnante}
+              - {gcd: Flèche résonante}
+              - {gcd: Mâchoires de fer}
           - {gcd: Trait alpha}
           - {gcd: Flèche explosive}
       - id: zone
@@ -389,7 +395,9 @@ paliers:
         memo: true
         pas: &zone
           - {gcd: Morsure de Ladon, entre: [Pluie mortelle]}
-          - {gcd: Morsure de l'ombre}
+          - libre: "si allumée"
+            pas:
+              - {gcd: Morsure de l'ombre}
           - {repete: "en boucle"}
   90:
     phases:
@@ -402,10 +410,15 @@ paliers:
         nature: derivee
         memo: true
         pas: &boucle-machoires
-          - {gcd: Morsure de la tempête}
-          - {gcd: Morsure caustique}
+          - libre: "ordre libre"
+            pas:
+              - {gcd: Morsure de la tempête}
+              - {gcd: Morsure caustique}
           - {gcd: Tir éclatant, entre: [Flèche empyréenne]}
-          - {gcd: Flèche rayonnante, entre: [Tir crève-cœur]}
+          - libre: "si allumée"
+            pas:
+              - {gcd: Flèche rayonnante}
+          - {entre: [Tir crève-cœur]}
           - {repete: "tirs, ≈ 40 s"}
           - {gcd: Mâchoires de fer}
           - {repete: "en boucle"}
@@ -580,7 +593,9 @@ paliers:
           - {gcd: Morsure de la tempête}
           - {gcd: Morsure caustique}
           - {gcd: Tir éclatant, entre: [Tir crève-cœur]}
-          - {gcd: Flèche rayonnante}
+          - libre: "si allumée"
+            pas:
+              - {gcd: Flèche rayonnante}
           - {repete: "tirs, ≈ 40 s"}
           - {repete: "puis les deux Morsures"}
       - id: chants

@@ -11,9 +11,10 @@ PRIORITES = ["toujours", "pret", "moment", "urgence"]
 NATURES = ["publiee", "composee", "derivee"]
 PHASES_MEMO_MAX = 4
 SEUIL_GCD = 2.5
-CHAMPS_PAR_PALIER = ["fait", "quand", "pastille"]
+CHAMPS_PAR_PALIER = ["fait", "quand", "pastille", "position"]
 ENTRE_MAX = 2
 POSITIONS = ["cote", "derriere"]
+LIBRE_MAX = 20
 
 
 class ErreurFiche(Exception):
@@ -73,6 +74,11 @@ def _action_connue(job, lieu, index, nom):
     return action
 
 
+def _position_connue(job, lieu, position):
+    if position not in POSITIONS:
+        _refuser(job, lieu, f"position inconnue « {position} » (attendu : {', '.join(POSITIONS)})")
+
+
 def _membres(entree):
     """Noms officiels couverts par une entrée de la fiche, dans l'ordre."""
     if "lignee" in entree:
@@ -99,11 +105,13 @@ def _lire_entrees(job, fiche, index, familles):
         for champ in ("fait", "quand"):
             if not entree.get(champ):
                 _refuser(job, lieu, f"champ {champ} manquant")
-        if "position" in entree and entree["position"] not in POSITIONS:
-            _refuser(
-                job, lieu,
-                f"position inconnue « {entree['position']} » (attendu : {', '.join(POSITIONS)})",
-            )
+        if "position" in entree:
+            _position_connue(job, lieu, entree["position"])
+        if "occupe_gcd" in entree:
+            if not isinstance(entree["occupe_gcd"], bool):
+                _refuser(job, lieu, f"occupe_gcd vaut true ou false, pas « {entree['occupe_gcd']} »")
+            if entree["occupe_gcd"] and all(_tempo(a) == "gcd" for a in actions):
+                _refuser(job, lieu, "occupe_gcd inutile : le jeu en fait déjà une action de GCD")
         for palier in entree.get("par_palier", {}):
             if int(palier) not in PALIERS:
                 _refuser(job, lieu, f"par_palier : palier inconnu {palier}")
@@ -115,6 +123,8 @@ def _lire_entrees(job, fiche, index, familles):
                         f"par_palier {palier} : clé inconnue « {champ} » "
                         f"(attendu : {', '.join(CHAMPS_PAR_PALIER)})",
                     )
+            if "position" in variante:
+                _position_connue(job, f"{lieu} : par_palier {palier}", variante["position"])
         entrees[cle] = (entree, actions, "lignee" in entree)
     return entrees
 
@@ -159,13 +169,15 @@ def _officiel(action, palier):
 
 
 def _sort(cle, entree, action, palier):
-    tempo = _tempo(action)
+    # Une aptitude déclarée `occupe_gcd` prend la place d'un coup : elle se range avec les actions de GCD.
+    tempo = "gcd" if entree.get("occupe_gcd") else _tempo(action)
     texte = {"fait": entree["fait"], "quand": entree["quand"]}
     variante = {int(p): v for p, v in entree.get("par_palier", {}).items()}.get(palier, {})
     texte.update({k: v for k, v in variante.items() if k in texte})
     pastille = variante.get("pastille") or entree.get("pastille")
-    # Coup à donner de côté ou par derrière : la clé n'existe que pour ces actions.
-    position = {"position": entree["position"]} if "position" in entree else {}
+    # Coup à donner de côté ou par derrière : la clé n'existe que pour ces actions, aux paliers où elle vaut.
+    placee = variante.get("position") or entree.get("position")
+    position = {"position": placee} if placee else {}
     return {
         "cle": cle,
         "nom": cle if "groupe" in entree else action["fr"],
@@ -218,33 +230,75 @@ def _phases(job, palier, fiche, entrees, tempos):
         if phase["nature"] not in NATURES:
             _refuser(job, lieu, f"nature inconnue « {phase['nature']} » (attendu : {', '.join(NATURES)})")
         avant = list(phase.get("avant", []))
-        pas = []
         for cle in avant:
             verifier(lieu, cle)
-        for etape in phase.get("pas", []):
-            if "repete" in etape:
-                pas.append({"repete": etape["repete"]})
-                continue
-            entre = list(etape.get("entre", []))
-            # Un pas sans gcd : des aptitudes lancées avant le premier GCD de la phase (début de rafale).
-            gcd = etape.get("gcd")
-            if gcd is None and not entre:
-                _refuser(job, lieu, "pas sans gcd, entre ni repete")
-            for cle in [*([gcd] if gcd else []), *entre]:
-                verifier(lieu, cle)
-            if gcd and tempos[gcd] != "gcd":
-                _refuser(job, lieu, f"« {gcd} » est en gcd mais n'est pas une action de GCD")
-            for cle in entre:
-                if tempos[cle] != "entre":
-                    _refuser(job, lieu, f"« {cle} » est en entre mais est une action de GCD")
-            if len(entre) > ENTRE_MAX:
-                _refuser(
-                    job, lieu,
-                    f"{len(entre)} actions entre deux GCD "
-                    + (f"après « {gcd} »" if gcd else "en début de phase")
-                    + f", {ENTRE_MAX} au plus",
-                )
-            pas.append({"gcd": gcd, "entre": entre} if gcd else {"entre": entre})
+
+        def lire(etapes, dans_un_cadre=False):
+            if not isinstance(etapes, list) or not all(isinstance(e, dict) for e in etapes):
+                _refuser(job, lieu, "pas : une liste de pas {gcd, entre}, {repete} ou {libre, pas} est attendue")
+            pas = []
+            for etape in etapes:
+                if "repete" in etape:
+                    if set(etape) - {"repete"}:
+                        _refuser(job, lieu, f"pas « {etape['repete']} » : repete ne se mêle à aucune autre clé")
+                    pas.append({"repete": etape["repete"]})
+                    continue
+                if "libre" in etape:
+                    # Cadre en pointillé : des pas qui ne sont pas fixes (sous condition, au choix, ordre libre).
+                    libelle = etape["libre"]
+                    if dans_un_cadre:
+                        _refuser(job, lieu, f"pas libre « {libelle} » dans un autre pas libre")
+                    if not isinstance(libelle, str) or not libelle.strip():
+                        _refuser(job, lieu, "pas libre sans libellé (ex. « si allumée », « au choix », « ordre libre »)")
+                    if len(libelle) > LIBRE_MAX:
+                        _refuser(
+                            job, lieu,
+                            f"libellé de pas libre « {libelle} » trop long "
+                            f"({len(libelle)} caractères, {LIBRE_MAX} au plus)",
+                        )
+                    if set(etape) - {"libre", "pas"}:
+                        _refuser(
+                            job, lieu,
+                            f"pas libre « {libelle} » : seuls libre et pas sont permis, ses actions vont dans pas",
+                        )
+                    dedans = lire(etape.get("pas", []), dans_un_cadre=True)
+                    if not any("repete" not in p for p in dedans):
+                        _refuser(job, lieu, f"pas libre « {libelle} » sans action dans pas")
+                    pas.append({"libre": libelle, "pas": dedans})
+                    continue
+                if set(etape) - {"gcd", "entre"}:
+                    _refuser(
+                        job, lieu,
+                        f"pas : clé inconnue « {sorted(set(etape) - {'gcd', 'entre'})[0]} » "
+                        "(attendu : gcd, entre, ou bien repete, ou bien libre et pas)",
+                    )
+                entre = list(etape.get("entre", []))
+                # Un pas sans gcd : des aptitudes lancées avant le premier GCD de la phase (début de rafale).
+                gcd = etape.get("gcd")
+                if gcd is None and not entre:
+                    _refuser(job, lieu, "pas sans gcd, entre ni repete")
+                for cle in [*([gcd] if gcd else []), *entre]:
+                    verifier(lieu, cle)
+                if gcd and tempos[gcd] != "gcd":
+                    _refuser(
+                        job, lieu,
+                        f"« {gcd} » est en gcd mais n'est pas une action de GCD "
+                        "(si elle prend la place d'un coup, déclarer occupe_gcd: true dans actions)",
+                    )
+                for cle in entre:
+                    if tempos[cle] != "entre":
+                        _refuser(job, lieu, f"« {cle} » est en entre mais est une action de GCD")
+                if len(entre) > ENTRE_MAX:
+                    _refuser(
+                        job, lieu,
+                        f"{len(entre)} actions entre deux GCD "
+                        + (f"après « {gcd} »" if gcd else "en début de phase")
+                        + f", {ENTRE_MAX} au plus",
+                    )
+                pas.append({"gcd": gcd, "entre": entre} if gcd else {"entre": entre})
+            return pas
+
+        pas = lire(phase.get("pas", []))
         phases.append({
             "id": phase["id"], "titre": phase["titre"], "note": phase.get("note", ""),
             "source": phase["source"], "nature": phase["nature"],

@@ -1,23 +1,26 @@
 ---
 // Frise d'une phase de rotation : sorts liés au GCD sur la ligne du bas, actions « entre deux GCD » décalées
 // au-dessus, ce qui se lance avant le combat à gauche d'un trait. Un coup à donner de côté ou par derrière porte
-// son étiquette sous l'icône.
+// son étiquette sous l'icône. Un cadre en pointillé entoure les pas qui ne sont pas fixes (sous condition, au choix,
+// ordre libre), avec son étiquette au-dessus.
 import Icone from './Icone.astro';
-import { POSITIONS, type Phase, type Sort } from '../lib/maitrise';
+import FrisePas from './FrisePas.astro';
+import { pasAPlat, type Phase, type Sort } from '../lib/maitrise';
+type Dessin = Pick<Sort, 'cle' | 'nom' | 'icone' | 'position'>;
 interface Props {
   phase: Phase;
-  sorts: Pick<Sort, 'cle' | 'nom' | 'icone' | 'position'>[];
+  sorts: Dessin[];
   taille?: string;
 }
 const { phase, sorts, taille = '3em' } = Astro.props;
 const parCle = new Map(sorts.map((s) => [s.cle, s]));
 // Une action absente de la liste ne devrait pas exister (la construction des données le refuse) : on garde son nom.
-const trouver = (cle: string) => parCle.get(cle) ?? { cle, nom: cle, icone: 0 };
-const position = (cle?: string) => (cle ? trouver(cle).position : undefined);
-const placee = phase.pas.some((p) => position(p.gcd));
+const trouver = (cle: string): Dessin => parCle.get(cle) ?? { cle, nom: cle, icone: 0 };
+const placee = pasAPlat(phase.pas).some((p) => p.gcd && trouver(p.gcd).position);
+const libre = phase.pas.some((p) => p.libre);
 ---
 <div class="frise-sorts-defile" tabindex="0" role="group" aria-label={`Frise : ${phase.titre}`}>
-  <div class:list={['frise-sorts', { 'frise-sorts--placee': placee }]} style={`--t:${taille}`}>
+  <div class:list={['frise-sorts', { 'frise-sorts--placee': placee, 'frise-sorts--libre': libre }]} style={`--t:${taille}`}>
     {phase.avant.length > 0 && (
       <>
         <span class="haut">{phase.avant.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
@@ -25,22 +28,13 @@ const placee = phase.pas.some((p) => position(p.gcd));
       </>
     )}
     {phase.pas.map((p) =>
-      p.repete ? (
-        <span class="fois">{p.repete}</span>
+      p.libre ? (
+        <span class="libre" role="group" aria-label={p.libre}>
+          <span class="libre-nom" aria-hidden="true">{p.libre}</span>
+          <span class="libre-pas">{(p.pas ?? []).map((q) => <FrisePas pas={q} trouver={trouver} taille={taille} />)}</span>
+        </span>
       ) : (
-        <>
-          {p.gcd && position(p.gcd) ? (
-            <span class="place">
-              <Icone nom={trouver(p.gcd).nom} icone={trouver(p.gcd).icone} taille={taille} />
-              <span class="place-nom">{POSITIONS[position(p.gcd)!].court}</span>
-            </span>
-          ) : (
-            p.gcd && <Icone nom={trouver(p.gcd).nom} icone={trouver(p.gcd).icone} taille={taille} />
-          )}
-          {p.entre && p.entre.length > 0 && (
-            <span class="haut">{p.entre.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
-          )}
-        </>
+        <FrisePas pas={p} trouver={trouver} taille={taille} />
       ),
     )}
   </div>

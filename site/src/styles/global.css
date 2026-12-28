@@ -1602,6 +1602,7 @@ tr:last-child td {
 }
 .frise-sorts .place {
   display: block;
+  position: relative;
 }
 .frise-sorts .place-nom {
   position: absolute;
@@ -1612,6 +1613,39 @@ tr:last-child td {
   line-height: 1.2;
   white-space: nowrap;
   color: var(--cristal);
+}
+/* Pas qui ne sont pas fixes (sous condition, au choix, ordre libre) : un cadre en pointillé sur toute la hauteur de
+   la frise, son étiquette en haut. L'étiquette est dans le flux : le cadre s'élargit pour elle, rien ne se recouvre. */
+.frise-sorts {
+  --e: 1.35em;
+}
+.frise-sorts--libre {
+  padding-top: calc(var(--t, 3em) * 0.75 + var(--e));
+}
+.frise-sorts .libre {
+  display: grid;
+  grid-template-rows: var(--e) auto;
+  justify-items: center;
+  /* Le bas du cadre tient dans la marge basse de la frise (0,3 rem), quelle que soit la taille du texte. */
+  margin: calc(var(--t, 3em) * -0.75 - var(--e)) -0.1em calc(-0.2rem - 1px);
+  padding: 0 0.25em 0.2rem;
+  border: 1px dashed var(--texte-2);
+  border-radius: 0.4em;
+}
+.frise-sorts .libre-nom {
+  font-size: max(11px, 0.72em);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--texte-2);
+}
+.frise-sorts .libre-pas {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+  padding-top: calc(var(--t, 3em) * 0.75);
+}
+.frise-sorts .libre .place-nom {
+  top: calc(100% + 0.4em);
 }
 .sort .pastille.pastille--position {
   background: none;

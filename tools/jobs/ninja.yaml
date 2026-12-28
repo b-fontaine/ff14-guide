@@ -1,5 +1,5 @@
 # Fiche du Ninja : partie éditoriale du guide du job (format : tools/jobs/README.md).
-# Brouillon : à relire par le propriétaire avant publication.
+# Relue par le propriétaire le 2026-12-28 : publiée.
 # Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
 # chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`,
 # sur l'infobulle officielle de l'action ou sur celle d'un trait (XIVAPI v2, TraitTransient).
@@ -8,12 +8,12 @@
 # nombre de signes (page Ninjutsu) ; l'ordre Ten, Chi, Jin sous Ten Chi Jin, puis Meisui (pages
 # Ten Chi Jin et Meisui).
 # Les signes et les ninjutsu sont des aptitudes dans les données du jeu, mais ils prennent la place
-# d'un coup : ils ne sont donc dessinés dans aucune frise comme une action « entre deux GCD ». Leur
-# combinaison est écrite dans la pastille du ninjutsu ; Suiton n'apparaît qu'à gauche du trait de la
-# frise de rafale, comme ce qui se prépare avant.
+# d'un coup (infobulle : « partage le temps de recharge des techniques d'arme ») : ils portent
+# `occupe_gcd: true` et se dessinent sur la rangée du bas des frises, signe par signe. Ten, Chi et Jin
+# ont chacun une entrée hors aide-mémoire pour que la frise montre leur icône ; l'aide-mémoire garde
+# le groupe « Ten, Chi, Jin ».
 # Aucune frise n'est la séquence publiée d'un guide : l'ordre est composé d'après les infobulles et
 # les priorités de la note de rotation.
-brouillon: true
 sources:
   - game.jobs.ninja.rotation
   - game.jobs.ninja.mudras-ninjutsu
@@ -161,12 +161,38 @@ actions:
     famille: ressource
     priorite: pret
     pastille: "20 s ×2"
+    occupe_gcd: true
     fait: "Les trois signes. Un à trois signes, puis Ninjutsu : le dernier signe décide du sort."
     quand: "Avant d'avoir deux charges en réserve. Aucun autre bouton entre les signes et Ninjutsu."
+  Ten:
+    famille: ressource
+    priorite: pret
+    pastille: "signe"
+    occupe_gcd: true
+    memo: false
+    fait: "Le signe du ciel."
+    quand: "En premier pour Raiton et Suiton ; en dernier pour Katon et Fûton."
+  Chi:
+    famille: ressource
+    priorite: pret
+    pastille: "signe"
+    occupe_gcd: true
+    memo: false
+    fait: "Le signe de la terre."
+    quand: "Après Ten pour Raiton ; avant Ten pour Katon."
+  Jin:
+    famille: ressource
+    priorite: pret
+    pastille: "signe"
+    occupe_gcd: true
+    memo: false
+    fait: "Le signe de l'homme."
+    quand: "En dernier pour Suiton ; en premier pour Fûton."
   Ninjutsu:
     famille: ressource
     priorite: pret
     pastille: "après les signes"
+    occupe_gcd: true
     memo: false
     fait: "Lance le ninjutsu préparé par les signes ; le bouton prend son nom et son icône."
     quand: "Juste après les signes, dans les 6 s. Regardez son icône avant de presser."
@@ -174,12 +200,14 @@ actions:
     famille: ressource
     priorite: moment
     pastille: "1 signe"
+    occupe_gcd: true
     fait: "Ninjutsu à distance, le plus simple : un seul signe, n'importe lequel."
     quand: "Pour débuter, ou quand le temps manque pour deux signes."
   Raiton:
     famille: ressource
     priorite: pret
     pastille: "Ten → Chi"
+    occupe_gcd: true
     fait: "Ninjutsu de foudre, le plus fort sur une cible ; offre un coup de Raijû."
     quand: "Votre ninjutsu habituel sur une ou deux cibles. Jin puis Chi marche aussi."
     par_palier:
@@ -191,6 +219,7 @@ actions:
     famille: ressource
     priorite: pret
     pastille: "Ten → Chi → Jin"
+    occupe_gcd: true
     fait: "Ninjutsu d'eau ; donne pendant 20 s l'effet que demande Kunai explosifs."
     quand: "Juste avant Kunai explosifs, toutes les 60 s. Chi, Ten puis Jin marche aussi."
     par_palier:
@@ -214,12 +243,14 @@ actions:
     famille: ressource
     priorite: pret
     pastille: "Kassatsu, Ten → Jin"
+    occupe_gcd: true
     fait: "Ninjutsu de glace très fort ; remplace Hyôton sous Kassatsu."
     quand: "Avec chaque Kassatsu, sur une cible."
   Hyôton:
     famille: ressource
     priorite: moment
     pastille: "Ten → Jin"
+    occupe_gcd: true
     memo: false
     fait: "Ninjutsu de glace faible ; cloue la cible sur place pendant 15 s."
     quand: "Rarement : il frappe bien moins fort que Raiton. Sa combinaison sert à Hyôshô Ranryû."
@@ -228,6 +259,7 @@ actions:
     famille: ressource
     priorite: urgence
     pastille: "raté"
+    occupe_gcd: true
     fait: "Ce que devient le bouton Ninjutsu quand la combinaison de signes n'existe pas."
     quand: "Jamais exprès. Reprenez le combo et recommencez au prochain ninjutsu."
 
@@ -239,12 +271,13 @@ actions:
     fait: "Vous frappez la cible 10 % plus fort pendant 15 s. Demande l'effet de Suiton ou de Fûton."
     quand: "Toutes les 60 s, juste après Suiton ; une fois sur deux avec Dokumori."
     par_palier:
+      # Attaque sournoise frappe plus fort par derrière ; Kunai explosifs, qui la remplace au niveau 92, non.
       50: &sournoise-rapine
-        fait: "Vous frappez la cible 10 % plus fort pendant 15 s ; plus forte par derrière. Demande l'effet de Suiton ou de Fûton."
+        position: derriere
         quand: "Toutes les 60 s, juste après Suiton ; une fois sur deux avec Rapine."
       60: *sournoise-rapine
       70: &sournoise-dokumori
-        fait: "Vous frappez la cible 10 % plus fort pendant 15 s ; plus forte par derrière. Demande l'effet de Suiton ou de Fûton."
+        position: derriere
       80: *sournoise-dokumori
       90: *sournoise-dokumori
   Dokumori:
@@ -344,18 +377,21 @@ actions:
     famille: zone
     priorite: pret
     pastille: "Chi → Ten"
+    occupe_gcd: true
     fait: "Ninjutsu de feu, sur la cible et les ennemis autour."
     quand: "Dès 3 ennemis, à la place de Raiton. Jin puis Ten marche aussi."
   Gôka Mekkyaku:
     famille: zone
     priorite: pret
     pastille: "Kassatsu, Chi → Ten"
+    occupe_gcd: true
     fait: "Ninjutsu de feu très fort, en zone ; remplace Katon sous Kassatsu."
     quand: "Avec Kassatsu, dès 3 ennemis."
   Fûton:
     famille: zone
     priorite: pret
     pastille: "Jin → Chi → Ten"
+    occupe_gcd: true
     fait: "Ninjutsu de vent en zone ; donne pendant 20 s le même effet que Suiton."
     quand: "Dès 3 ennemis, à la place de Suiton, avant Kunai explosifs. Chi, Jin puis Ten marche aussi."
     par_palier:
@@ -368,6 +404,7 @@ actions:
     famille: zone
     priorite: moment
     pastille: "Ten → Jin → Chi"
+    occupe_gcd: true
     fait: "Pose autour de vous, pour 18 s, une aire qui blesse et ralentit les ennemis."
     quand: "Dès 2 ennemis, s'ils vont rester dans l'aire. Jin, Ten puis Chi marche aussi."
   Kuchiyose Ogama:
@@ -476,10 +513,14 @@ paliers:
         nature: composee
         memo: true
         pas:
-          - {repete: "Raiton, puis"}
-          - {gcd: Croc de Raijû}
-          - {repete: "ou"}
-          - {gcd: Griffe de Raijû}
+          - {gcd: Ten}
+          - {gcd: Chi}
+          - {gcd: Raiton}
+          - libre: "au choix"
+            pas:
+              - {gcd: Croc de Raijû}
+              - {repete: "ou"}
+              - {gcd: Griffe de Raijû}
       - id: rafale
         titre: "Rafale (toutes les 2 min)"
         note: >-
@@ -488,9 +529,11 @@ paliers:
         source: game.jobs.ninja.a-garder
         nature: composee
         memo: true
-        avant: [Suiton]
         pas:
-          - {entre: [Dokumori, Kunai explosifs]}
+          - {gcd: Ten}
+          - {gcd: Chi}
+          - {gcd: Jin}
+          - {gcd: Suiton, entre: [Dokumori, Kunai explosifs]}
           - {repete: "puis vos plus gros coups"}
       - id: ten-chi-jin
         titre: "Ten Chi Jin (dans la rafale)"
@@ -502,14 +545,15 @@ paliers:
         memo: true
         pas:
           - {entre: [Ten Chi Jin]}
-          - {repete: "Ten, Chi, Jin"}
-          - {entre: [Tenri Jindô, Meisui]}
+          - {gcd: Fûma Shuriken}
+          - {gcd: Raiton}
+          - {gcd: Suiton, entre: [Tenri Jindô, Meisui]}
       - &zone
         id: zone
         titre: "Plusieurs ennemis"
         note: >-
-          Combo de zone à partir de 4 ennemis. Dès 3 : Katon (Chi puis Ten) à la place de Raiton,
-          Fûton à la place de Suiton, Kuchiyose Ogama à la place de Bhavacakra.
+          Combo de zone dès 4 ennemis. Dès 3 : Katon (Chi puis Ten) remplace Raiton, Fûton remplace
+          Suiton, Kuchiyose Ogama remplace Bhavacakra.
         source: game.jobs.ninja.rotation
         nature: composee
         memo: false          # quatre frises au plus sur l'aide-mémoire : celle-ci reste sur la page du job
@@ -529,9 +573,11 @@ paliers:
         source: game.jobs.ninja.a-garder
         nature: derivee
         memo: true
-        avant: [Suiton]
         pas:
-          - {entre: [Dokumori, Kunai explosifs]}
+          - {gcd: Ten}
+          - {gcd: Chi}
+          - {gcd: Jin}
+          - {gcd: Suiton, entre: [Dokumori, Kunai explosifs]}
           - {repete: "puis vos plus gros coups"}
       - &tcj-meisui
         id: ten-chi-jin
@@ -544,8 +590,9 @@ paliers:
         memo: true
         pas:
           - {entre: [Ten Chi Jin]}
-          - {repete: "Ten, Chi, Jin"}
-          - {entre: [Meisui]}
+          - {gcd: Fûma Shuriken}
+          - {gcd: Raiton}
+          - {gcd: Suiton, entre: [Meisui]}
       - {<<: *zone, nature: derivee}
   80:
     phases:
@@ -559,9 +606,11 @@ paliers:
         source: game.jobs.ninja.a-garder
         nature: derivee
         memo: true
-        avant: [Suiton]
         pas:
-          - {entre: [Dokumori, Kunai explosifs]}
+          - {gcd: Ten}
+          - {gcd: Chi}
+          - {gcd: Jin}
+          - {gcd: Suiton, entre: [Dokumori, Kunai explosifs]}
           - {repete: "puis vos plus gros coups"}
       - *tcj-meisui
       - {<<: *zone, nature: derivee, memo: true}
@@ -578,7 +627,9 @@ paliers:
         memo: true
         pas:
           - {entre: [Ten Chi Jin]}
-          - {repete: "Ten, Chi, Jin"}
+          - {gcd: Fûma Shuriken}
+          - {gcd: Raiton}
+          - {gcd: Suiton}
       - {<<: *zone, nature: derivee, memo: true}
   60:
     phases:
@@ -592,9 +643,11 @@ paliers:
         source: game.jobs.ninja.a-garder
         nature: derivee
         memo: true
-        avant: [Suiton]
         pas:
-          - {entre: [Dokumori, Kunai explosifs]}
+          - {gcd: Ten}
+          - {gcd: Chi}
+          - {gcd: Jin}
+          - {gcd: Suiton, entre: [Dokumori, Kunai explosifs]}
           - {repete: "puis vos plus gros coups"}
       - id: zone
         titre: "Plusieurs ennemis"
