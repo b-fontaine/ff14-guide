@@ -9,6 +9,7 @@ brouillon: true
 sources: [game.jobs.astromancien.rotation]      # identifiants de notes de la base, au moins un
 mode_d_emploi:
   - {titre: "À quoi sert l'Astromancien", texte: "…"}
+titres_familles: {bonus: "Kardia, Eukrasia et jauge"}   # facultatif : titre d'une colonne pour ce job seulement
 actions:                                         # clé = identifiant utilisé par les phases
   Dignité essentielle:                           # une action du jeu : la clé est son nom officiel
     famille: soin-cible
@@ -41,6 +42,8 @@ paliers:
 ```
 
 Une entrée d'`actions` est soit une action seule (clé = nom officiel), soit une `lignee` (à un palier, c'est la dernière action apprise de la liste qui s'affiche, avec son nom et son icône), soit un `groupe` (libellé = la clé, icône de la première action apprise). Le tempo d'un groupe (GCD ou aptitude), donc sa pastille et sa place dans une frise, est celui de sa première action apprise au palier : un groupe qui mêle GCD et aptitudes est jugé sur elle. Les phases désignent des entrées par leur clé.
+
+Les colonnes sont celles du rôle (`familles.yaml`) : leur identifiant et leur ordre ne changent pas d'un job à l'autre. Quand le titre d'une colonne ne convient pas à un job (« Cartes et bonus » pour le Sage, qui n'a pas de cartes), `titres_familles` le remplace pour ce job seul : clé = identifiant de la famille, valeur = titre affiché. Une famille inconnue ou un titre vide est refusé ; sans ce champ, les titres du rôle s'affichent.
 
 La pastille se résout dans cet ordre : `par_palier[palier].pastille`, puis `pastille` de l'entrée, puis la valeur calculée (« GCD » ou la recharge du jeu). Les recharges du jeu ignorent les traits (ex. 60 s dans les données, 40 s à partir du niveau 94) : corriger au palier concerné.
 
@@ -96,3 +99,28 @@ Fiche écrite en brouillon (`machiniste.yaml`, premier DPS à distance physique)
 - **Remplacement de nom selon le niveau.** Hakaze devient Gyôfû au niveau 92 : la `lignee` le couvre.
 
 Familles qu'il faudrait pour un DPS : dégâts à enchaîner (combos), jauge et ressource, rafale et buffs, mobilité et positionnement, défensif et utilitaire.
+
+### Sage
+
+Fiche écrite en brouillon (`sage.yaml`, second soigneur). Les cinq colonnes du soigneur ont tenu ; seul le titre « Cartes et bonus » ne convenait pas : c'est ce qui a demandé `titres_familles`.
+
+- **Sorts transformés par Eukrasia.** Chaque sort eucrasique a son entrée, avec la pastille « après Eukrasia » ; dans une frise, Eukrasia puis le sort transformé sont deux `gcd` qui se suivent. Les données du jeu les marquent hors barre de raccourcis (`joueur` faux) : ils ne sont donc jamais listés d'office, il faut les décrire.
+- **Jauges.** Bile de vipère et Croc de vipère passent par la `pastille` (« 1 vésicule · 30 s », « 1 croc ») et le mode d'emploi, sans champ.
+- **Soins.** Pas de rotation de soins : une priorité n'est pas une séquence. Une seule frise de protection, « Avant un gros coup sur le groupe », pour montrer qu'une barrière se pose avant.
+- **Job qui commence au niveau 70.** Les paliers 50 et 60 existent quand même (donjons synchronisés) ; le mode d'emploi le dit.
+
+Reste mal exprimé : un effet à garder en place (les dégâts sur la durée, toutes les 30 s) n'a qu'un `repete` en texte ; la note d'une phase est coupée à trois lignes sur l'aide-mémoire, il faut donc mettre l'essentiel au début.
+
+### Pictomancien
+
+Fiche écrite, relue par le propriétaire et publiée (`pictomancien.yaml`, premier DPS magique), sans changement de format. Ce que l'essai a donné :
+
+- **Colonnes.** Cinq familles sous la clé de rôle `dps-magique` (celle de `tools/site_data.py`) : sorts à incantation, instantanés pour bouger, préparer puis déclencher, rafale, protection et utilitaire.
+- **Incantation ou instantané.** C'est ce qui compte pour un mage, et la recharge calculée ne le dit pas : la `pastille` porte « incant. 1,5 s » ou « instantané ». Les données du jeu ont le temps d'incantation ; le calculer serait un changement de format, pas encore fait.
+- **Esquisses à peindre puis à déclencher.** Une phase « Avant le combat » aligne les trois Picto ; la rafale les rappelle dans `avant`. Les sorts Picto sont des sorts : ils tiennent la place d'un `gcd`.
+- **Boutons génériques.** Picto Arme, Imagi Arme, Picto Paysage et Imagi Paysage s'affichent en jeu sous le nom de leur seule esquisse : un `groupe` dont la clé est ce nom (« Imagi Ciel ») et dont la première action porte la bonne icône.
+- **Combo sur un seul bouton.** Comme pour le Paladin : chaque sort a son entrée, `memo: false` sauf le premier.
+- **Jauge, peintures, charges.** Par la `pastille` (« 50 de jauge », « 1 Peinture blanche », « 40 s ×3 ») et le mode d'emploi.
+- **Aptitude au milieu d'une frise.** Le pas sans `gcd` sert aussi après un `repete` (« × 2 », puis Palette soustractive).
+
+Reste mal exprimé : le cycle des quatre animaux et de leurs symboles (texte seulement) ; la liberté de placement des Imagi dans la boucle (la note le dit, la frise ne le montre pas) ; le fait qu'un sort devient instantané sous condition (Gouttes arc-en-ciel).
