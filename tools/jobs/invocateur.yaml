@@ -1,0 +1,865 @@
+# Fiche de l'Invocateur : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action ou du trait (XIVAPI v2, feuilles Action et TraitTransient, patch 7.58).
+# Beaucoup de boutons se transforment selon l'invocation en cours :
+# - « Éclat des gemmes » devient le sort de feu, de terre ou de vent du primordial invoqué. Chaque élément a son
+#   entrée, une `lignee` qui commence par le bouton générique et suit le nom du sort au fil des niveaux
+#   (Extra Ruine topaze au niveau 50, Rite de topaze au niveau 80).
+# - « Flux astral » devient Brasier de mort, Ravivement, Brasier solaire, Cyclone écarlate, Casse-montagnes ou
+#   Sillage : chacun a son entrée ; le bouton générique est rangé en tête de la lignée de Brasier de mort.
+# - Le bouton de la grande invocation est une `lignee` : Infusion d'éther (50), Transe-Bahamut (60),
+#   Invocation Bahamut (70). Phénix et Sol-Bahamut, qui prennent sa place à tour de rôle, ont leur entrée.
+# La pastille des sorts dit s'il faut s'arrêter pour les lancer : « incant. 2,8 s » ou « instantané ».
+brouillon: true
+sources:
+  - game.jobs.invocateur.rotation
+  - game.jobs.invocateur.a-lancer-des-que-possible
+  - game.jobs.invocateur.a-garder
+  - game.jobs.invocateur.competences-1-50
+  - game.jobs.invocateur.competences-51-100
+  - game.jobs.invocateur.traits-et-jauge
+  - game.jobs.invocateur.specificites
+  - game.jobs.invocateur.carrefour
+  - game.roles.dps-magique.bien-jouer
+  - game.roles.dps-magique.erreurs-frequentes
+  - game.roles.dps-magique.attentes
+  - game.roles.dps-magique.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+titres_familles:
+  preparation: "Les invocations"
+  rafale: "Flux d'éther et rafale (2 min)"
+
+mode_d_emploi:
+  - titre: "À quoi sert l'Invocateur"
+    texte: >-
+      C'est un mage qui attaque de loin en appelant des créatures : une grande invocation chaque minute,
+      puis trois primordiaux, Titan, Garuda et Ifrit. Peu de sorts à incantation, beaucoup d'instantanés :
+      c'est le plus indulgent des DPS magiques. Il peut aussi relever un équipier mort en plein combat.
+      Difficulté faible à moyenne.
+  - titre: "Le rythme : incantations et instantanés"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Un sort à incantation demande de
+      rester immobile le temps de la barre : bouger l'annule, et le temps est perdu. Un sort instantané
+      se lance en courant. Les aptitudes, qui ont leur propre recharge, se glissent entre deux sorts,
+      deux au plus.
+  - titre: "Carbuncle d'abord"
+    texte: >-
+      Tout part de Carbuncle, votre familier : sans lui, aucune invocation n'est possible. Invoquez-le
+      avant le combat. Il s'efface pendant une invocation et revient tout seul quand elle prend fin.
+  - titre: "Le cycle d'une minute"
+    texte: >-
+      Toutes les 60 s, la grande invocation dure 15 s et vous donne trois Arcanes : rubis, topaze,
+      émeraude. Chaque Arcane paie un primordial : Ifrit, Titan, Garuda. Vous les invoquez l'un après
+      l'autre, dans l'ordre que vous voulez, chacun avec ses propres sorts. S'il reste du temps avant la
+      grande invocation suivante, vous lancez Méga Ruine. Puis tout recommence.
+  - titre: "La grande invocation, selon le niveau"
+    texte: >-
+      Au niveau 50, Infusion d'éther renforce seulement votre sort de base pendant 15 s. Au niveau 58,
+      Transe-Bahamut le change en Pulsar astral, instantané. Au niveau 70, Demi-Bahamut apparaît : une
+      Galvanisation et un Brasier de mort par invocation. Au niveau 80, Phénix alterne avec Bahamut. Au
+      niveau 100, Sol-Bahamut vient une fois sur deux. C'est toujours le même bouton et les mêmes gestes.
+  - titre: "Les trois primordiaux : lequel pour bouger"
+    texte: >-
+      Titan : quatre sorts instantanés, c'est le primordial pour courir. Garuda : quatre sorts instantanés
+      et rapides, plus Sillage (niveau 86), qui demande 3 s à l'arrêt. Ifrit : deux sorts de 2,8 s
+      d'incantation, puis Cyclone écarlate (niveau 86) qui vous projette sur la cible. Gardez Ifrit pour
+      un moment calme, et Titan pour le moment où il faut bouger.
+  - titre: "Le bouton qui change : Éclat des gemmes"
+    texte: >-
+      Un seul bouton, Éclat des gemmes, lance le sort du primordial en cours : feu, terre ou vent. Il
+      change de nom tout seul. Un second bouton, Flux astral (niveau 60), devient l'attaque spéciale du
+      moment : Brasier de mort sous Bahamut, puis, au niveau 86, Casse-montagnes, Sillage ou Cyclone
+      écarlate. Ces attaques spéciales se perdent si vous invoquez le primordial suivant avant de les lancer.
+  - titre: "Les charges : le Flux d'éther"
+    texte: >-
+      Aspiration d'énergie, toutes les 60 s, donne 2 Flux d'éther. Chacun paie une Suppuration (Nécrose au
+      niveau 92), une aptitude à glisser entre deux sorts. À partir du niveau 62, Aspiration d'énergie
+      prépare aussi Giga Ruine, un sort instantané : gardez-le pour bouger entre deux grandes invocations.
+  - titre: "Le bonus de groupe, toutes les 2 minutes"
+    texte: >-
+      Éclat ardent (niveau 66) augmente de 5 % vos dégâts et ceux des équipiers proches pendant 20 s.
+      Lancez-le en même temps que les bonus du groupe, juste avant une grande invocation, et dépensez vos
+      Flux d'éther pendant l'effet. Au niveau 96, il prépare aussi Étoile ardente.
+  - titre: "Relever et protéger"
+    texte: >-
+      Résurrection relève un équipier mort, mais demande 8 s d'incantation et 2 400 PM : lancez Magie
+      prompte juste avant pour la rendre instantanée, et prévenez pour ne pas relever à deux. Égide
+      rayonnante vous pose une barrière de 20 % de vos PV. Embrouillement réduit les dégâts infligés par
+      un ennemi. Phénix et Sol-Bahamut apportent chacun un soin, mais vous n'êtes pas soigneur.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Carbuncle invoqué avant le combat. La grande invocation dès qu'elle est prête, puis Titan, Garuda
+      et Ifrit, chacun suivi de ses sorts sur Éclat des gemmes. Aspiration d'énergie à chaque recharge,
+      puis ses deux charges. Méga Ruine quand rien d'autre n'est prêt. Face à plusieurs ennemis, les
+      versions de zone des mêmes boutons.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Retarder la grande invocation pour caser un Méga Ruine de plus. Lancer Giga Ruine pendant une grande
+      invocation au lieu de le garder pour après. Oublier Casse-montagnes avant le sort de topaze suivant.
+      Invoquer Ifrit juste avant de devoir courir : l'incantation est perdue. Arriver au combat
+      sans Carbuncle. Attaquer avant le tank.
+
+actions:
+  # --- Sorts à incantation
+  Méga Ruine:
+    lignee: [Ruine, Extra Ruine, Méga Ruine]
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 1,5 s"
+    fait: "Sort de base. Pendant une grande invocation, le bouton devient un sort instantané plus fort."
+    quand: "Quand rien d'autre n'est prêt, en attendant la grande invocation."
+    par_palier:
+      50: {fait: "Sort de base ; plus fort pendant les 15 s d'Infusion d'éther.", quand: "Quand rien d'autre n'est prêt, en attendant Infusion d'éther."}
+  Rite de rubis:
+    lignee: [Éclat des gemmes, Ruine rubis, Extra Ruine rubis, Méga Ruine rubis, Rite de rubis]
+    famille: incantation
+    priorite: pret
+    pastille: "incant. 2,8 s"
+    fait: "Sort de feu d'Ifrit (bouton Éclat des gemmes) : le plus fort, mais 2,8 s d'incantation. Deux par invocation."
+    quand: "Après Invocation Ifrit, à l'arrêt."
+  Sillage:
+    famille: incantation
+    priorite: pret
+    pastille: "incant. 3 s"
+    fait: "Fort sort de vent, sur le bouton Flux astral après Invocation Garuda ; laisse une zone de dégâts 15 s."
+    quand: "Une fois par Garuda, à l'arrêt, avant l'invocation suivante."
+  Tri-désastre:
+    lignee: [Fracas élémentaire, Tri-désastre]
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 1,5 s"
+    fait: "Sort de base de zone ; instantané pendant une grande invocation."
+    quand: "À partir de 3 ennemis, à la place de Méga Ruine."
+    par_palier:
+      50: {fait: "Sort de base de zone ; plus fort pendant Infusion d'éther.", quand: "À partir de 3 ennemis, à la place d'Extra Ruine."}
+  Resplendissement des gemmes:
+    famille: incantation
+    priorite: pret
+    pastille: "selon l'invocation"
+    fait: "Le sort de zone du primordial en cours (2,8 s d'incantation sous Ifrit)."
+    quand: "À partir de 3 ennemis, à la place d'Éclat des gemmes."
+
+  # --- Instantanés, pour bouger
+  Rite de topaze:
+    lignee: [Éclat des gemmes, Ruine topaze, Extra Ruine topaze, Méga Ruine topaze, Rite de topaze]
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Sort de terre de Titan, instantané (bouton Éclat des gemmes). Quatre par invocation."
+    quand: "Après Invocation Titan, en courant ; Casse-montagnes après chacun."
+    par_palier:
+      50: &topaze-simple {quand: "Après Invocation Titan, en courant."}
+      60: *topaze-simple
+      70: *topaze-simple
+      80: *topaze-simple
+  Casse-montagnes:
+    famille: mouvement
+    priorite: pret
+    pastille: "suite"
+    fait: "Aptitude de terre sur le bouton Flux astral, prête après chaque sort de topaze."
+    quand: "Après chaque Rite de topaze, avant le suivant : sinon elle est perdue."
+  Rite d'émeraude:
+    lignee: [Éclat des gemmes, Ruine émeraude, Extra Ruine émeraude, Méga Ruine émeraude, Rite d'émeraude]
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Sort de vent de Garuda, instantané et rapide (bouton Éclat des gemmes). Quatre par invocation."
+    quand: "Après Invocation Garuda, en courant."
+  Cyclone écarlate:
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Vous projette sur la cible ; sur le bouton Flux astral après Invocation Ifrit. Le bouton devient ensuite Assaut écarlate."
+    quand: "Une fois par Ifrit, quand aller au contact est sans danger."
+  Assaut écarlate:
+    famille: mouvement
+    priorite: pret
+    memo: false
+    pastille: "instantané"
+    fait: "Second coup de feu, sur la cible et autour ; possible seulement après Cyclone écarlate."
+    quand: "Juste après Cyclone écarlate, sur le même bouton."
+  Giga Ruine:
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Sort instantané, préparé par Aspiration d'énergie pour 60 s."
+    quand: "Entre deux grandes invocations, pour bouger ; jamais pendant."
+  Magie prompte:
+    famille: mouvement
+    priorite: moment
+    fait: "Rend votre prochain sort instantané."
+    quand: "D'abord pour Résurrection ; sinon pour un sort à incantation en courant."
+    par_palier:
+      100: {pastille: "40 s"}
+
+  # --- Les invocations
+  Invocation Bahamut:
+    lignee: [Infusion d'éther, Transe-Bahamut, Invocation Bahamut]
+    famille: preparation
+    priorite: pret
+    fait: "Grande invocation de 15 s : Méga Ruine devient instantané, et vous recevez les trois Arcanes. Sol-Bahamut une fois sur deux, puis Bahamut ou Phénix."
+    quand: "Dès qu'elle est prête, toutes les 60 s."
+    par_palier:
+      50: {fait: "Pendant 15 s, renforce Extra Ruine ; donne les trois Arcanes, pour Ifrit, Titan et Garuda. En combat seulement."}
+      60: {fait: "Transe de 15 s : Méga Ruine devient Pulsar astral, instantané ; donne les trois Arcanes. En combat seulement."}
+      70: {fait: "Invoque Demi-Bahamut pour 15 s : Méga Ruine devient Pulsar astral, instantané ; donne les trois Arcanes."}
+      80: &bahamut-phenix {fait: "Invoque Demi-Bahamut pour 15 s : Méga Ruine devient Pulsar astral, instantané ; donne les trois Arcanes. Alterne avec Invocation Phénix."}
+      90: *bahamut-phenix
+  Invocation Phénix:
+    famille: preparation
+    priorite: pret
+    fait: "À la place de Bahamut, à tour de rôle : mêmes 15 s, et Phénix soigne peu à peu le groupe."
+    quand: "Dès qu'elle est prête : mêmes gestes que sous Bahamut."
+  Invocation Sol-Bahamut:
+    famille: preparation
+    priorite: pret
+    fait: "À la place de Bahamut, une fois sur deux : mêmes 15 s, plus fortes ; prépare Lux solaris."
+    quand: "Dès qu'elle est prête, avec Éclat ardent."
+  Pulsar astral:
+    famille: preparation
+    priorite: toujours
+    pastille: "instantané"
+    fait: "Le sort instantané des 15 s, sur le bouton Méga Ruine ; il change de nom sous Phénix et Sol-Bahamut."
+    quand: "En boucle pendant la grande invocation."
+    par_palier:
+      60: &pulsar-transe {fait: "Le sort instantané des 15 s de la transe, sur le bouton Méga Ruine.", quand: "En boucle pendant la transe."}
+      70: {fait: "Le sort instantané des 15 s de Bahamut, sur le bouton Méga Ruine."}
+      80: &pulsar-phenix {fait: "Le sort instantané des 15 s de Bahamut, sur le bouton Méga Ruine. Sous Phénix : Flamme de la vie."}
+      90: *pulsar-phenix
+  Flamme de la vie:
+    famille: preparation
+    priorite: toujours
+    memo: false
+    pastille: "instantané"
+    fait: "Le sort instantané des 15 s de Phénix, sur le bouton Méga Ruine."
+    quand: "En boucle pendant Invocation Phénix."
+  Pulsar ombral:
+    famille: preparation
+    priorite: toujours
+    memo: false
+    pastille: "instantané"
+    fait: "Le sort instantané des 15 s de Sol-Bahamut, sur le bouton Méga Ruine."
+    quand: "En boucle pendant Invocation Sol-Bahamut."
+  Galvanisation Bahamut:
+    famille: preparation
+    priorite: pret
+    pastille: "1 par invocation"
+    fait: "Ordonne à l'invocation sa grosse attaque ; le bouton change de nom avec elle."
+    quand: "Une fois par grande invocation, entre deux sorts."
+    par_palier:
+      70: {fait: "Ordonne à Bahamut sa grosse attaque, Akh Morn.", quand: "Une fois par Bahamut, entre deux sorts."}
+  Galvanisation Phénix:
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "1 par invocation"
+    fait: "Ordonne à Phénix sa grosse attaque, Révélation ; sur le bouton de Galvanisation Bahamut."
+    quand: "Une fois par Phénix, entre deux sorts."
+  Galvanisation Sol Bahamut:
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "1 par invocation"
+    fait: "Ordonne à Sol-Bahamut sa grosse attaque, Exode ; sur le bouton de Galvanisation Bahamut."
+    quand: "Une fois par Sol-Bahamut, entre deux sorts."
+  Brasier de mort:
+    lignee: [Flux astral, Brasier de mort]
+    famille: preparation
+    priorite: pret
+    pastille: "1 par invocation"
+    fait: "Grosse attaque sur le bouton Flux astral. Sous Sol-Bahamut : Brasier solaire. Sous Phénix : Ravivement, un soin."
+    quand: "Une fois par grande invocation, entre deux sorts."
+    par_palier:
+      60: {pastille: "1 par transe", fait: "Grosse attaque sur le bouton Flux astral, pendant Transe-Bahamut.", quand: "Une fois par transe, entre deux sorts."}
+      70: {fait: "Grosse attaque sur le bouton Flux astral, pendant Bahamut.", quand: "Une fois par Bahamut, entre deux sorts."}
+      80: &brasier-phenix {fait: "Grosse attaque sur le bouton Flux astral, pendant Bahamut. Sous Phénix : Ravivement, un soin."}
+      90: *brasier-phenix
+  Brasier solaire:
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "1 par invocation"
+    fait: "Grosse attaque sur la cible et autour, sur le bouton Flux astral pendant Sol-Bahamut."
+    quand: "Une fois par Sol-Bahamut, entre deux sorts."
+  Invocation Titan:
+    lignee: [Invocation Topaze, Invocation Titan, Invocation Titan II]
+    famille: preparation
+    priorite: pret
+    pastille: "Arcane topaze"
+    fait: "Titan frappe, puis vous laisse 4 sorts de terre instantanés."
+    quand: "Souvent en premier : le primordial pour bouger."
+  Invocation Garuda:
+    lignee: [Invocation Émeraude, Invocation Garuda, Invocation Garuda II]
+    famille: preparation
+    priorite: pret
+    pastille: "Arcane émeraude"
+    fait: "Garuda frappe, puis vous laisse 4 sorts de vent instantanés, et prépare Sillage."
+    quand: "Quand vous voulez : se joue en bougeant, sauf Sillage."
+    par_palier:
+      50: &garuda-simple {fait: "Garuda frappe, puis vous laisse 4 sorts de vent instantanés.", quand: "Quand vous voulez : se joue en bougeant."}
+      60: *garuda-simple
+      70: *garuda-simple
+      80: *garuda-simple
+  Invocation Ifrit:
+    lignee: [Invocation Rubis, Invocation Ifrit, Invocation Ifrit II]
+    famille: preparation
+    priorite: pret
+    pastille: "Arcane rubis"
+    fait: "Ifrit frappe, puis vous laisse 2 sorts de feu à incantation, et prépare Cyclone écarlate."
+    quand: "Quand vous pouvez rester immobile quelques secondes."
+    par_palier:
+      50: &ifrit-simple {fait: "Ifrit frappe, puis vous laisse 2 sorts de feu à incantation."}
+      60: *ifrit-simple
+      70: *ifrit-simple
+      80: *ifrit-simple
+
+  # --- Flux d'éther et rafale (2 min)
+  Aspiration d'énergie:
+    famille: rafale
+    priorite: pret
+    fait: "Petite attaque qui donne 2 Flux d'éther et prépare Giga Ruine."
+    quand: "À chaque recharge, entre deux sorts."
+    par_palier:
+      50: &aspiration-simple {fait: "Petite attaque qui donne 2 Flux d'éther."}
+      60: *aspiration-simple
+  Nécrose:
+    lignee: [Suppuration, Nécrose]
+    famille: rafale
+    priorite: pret
+    pastille: "1 Flux d'éther"
+    fait: "Aptitude de dégâts sur une cible ; consomme un Flux d'éther."
+    quand: "Deux fois après Aspiration d'énergie ; pendant Éclat ardent s'il est prêt."
+    par_palier:
+      50: &suppuration-simple {quand: "Deux fois après Aspiration d'énergie, entre deux sorts."}
+      60: *suppuration-simple
+  Siphon d'énergie:
+    famille: rafale
+    priorite: pret
+    fait: "Aspiration d'énergie en version de zone, sur la même recharge."
+    quand: "À partir de 3 ennemis, à la place d'Aspiration d'énergie."
+  Brasier de peine:
+    famille: rafale
+    priorite: pret
+    pastille: "1 Flux d'éther"
+    fait: "Aptitude de zone ; consomme un Flux d'éther."
+    quand: "À partir de 3 ennemis, à la place de Nécrose."
+    par_palier:
+      50: &peine-suppuration {quand: "À partir de 3 ennemis, à la place de Suppuration."}
+      60: *peine-suppuration
+      70: *peine-suppuration
+      80: *peine-suppuration
+      90: *peine-suppuration
+  Éclat ardent:
+    famille: rafale
+    priorite: pret
+    fait: "+5 % de dégâts pour vous et les équipiers proches pendant 20 s ; prépare Étoile ardente."
+    quand: "Toutes les 2 minutes, avec les bonus du groupe, juste avant la grande invocation."
+    par_palier:
+      70: &eclat-simple {fait: "+5 % de dégâts pour vous et les équipiers proches pendant 20 s."}
+      80: *eclat-simple
+      90: *eclat-simple
+  Étoile ardente:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Forte attaque de zone, possible dans les 30 s après Éclat ardent."
+    quand: "Juste après Éclat ardent, entre deux sorts."
+
+  # --- Protection et utilitaire
+  Résurrection:
+    famille: utilitaire
+    priorite: urgence
+    pastille: "incant. 8 s"
+    fait: "Relève un équipier mort en plein combat. Coûte 2 400 PM."
+    quand: "Magie prompte, puis Résurrection. Prévenez, pour ne pas relever à deux."
+  Invocation Carbuncle:
+    famille: utilitaire
+    priorite: toujours
+    pastille: "incant. 1,5 s"
+    fait: "Votre familier : sans lui, aucune invocation."
+    quand: "Avant le combat, s'il n'est pas à vos côtés."
+  Égide rayonnante:
+    famille: utilitaire
+    priorite: moment
+    fait: "Barrière sur vous, de 20 % de vos PV, pendant 30 s. Demande Carbuncle : pas pendant une grande invocation."
+    quand: "Avant un coup annoncé."
+    par_palier:
+      90: &egide-deux {pastille: "60 s ×2"}
+      100: *egide-deux
+  Ravivement:
+    famille: utilitaire
+    priorite: moment
+    pastille: "sous Phénix"
+    fait: "Soin sur une cible, sur le bouton Flux astral pendant Phénix."
+    quand: "Une fois par Phénix, sur l'équipier le plus blessé."
+  Lux solaris:
+    famille: utilitaire
+    priorite: moment
+    pastille: "après Sol-Bahamut"
+    fait: "Soigne le groupe ; préparée par Sol-Bahamut pour 30 s."
+    quand: "Après un dégât de groupe ; ne la laissez pas se perdre."
+  Embrouillement:
+    famille: utilitaire
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant 15 s."
+    quand: "Juste avant un gros coup du boss."
+    par_palier:
+      50: &embrouillement-court {fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant quelques secondes."}
+      60: *embrouillement-court
+      70: *embrouillement-court
+      80: *embrouillement-court
+      90: *embrouillement-court
+  Stoïcisme:
+    famille: utilitaire
+    priorite: moment
+    fait: "Pendant 6 s, vos sorts ne peuvent pas être interrompus ; annule la plupart des projections et attractions."
+    quand: "Juste avant une projection annoncée."
+  Rêve lucide:
+    famille: utilitaire
+    priorite: moment
+    fait: "Rend des PM peu à peu pendant 21 s."
+    quand: "Dès que vos PM baissent, surtout après une Résurrection."
+  Médecine:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    pastille: "incant. 1,5 s"
+    fait: "Soin sur une cible."
+    quand: "En dépannage seulement : soigner n'est pas votre rôle."
+  Sommeil:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    pastille: "incant. 2,5 s"
+    fait: "Endort la cible et les ennemis autour pendant 30 s."
+    quand: "Rarement utile en donjon."
+
+paliers:
+  100:
+    phases:
+      - id: cycle
+        titre: "Le cycle d'une minute"
+        note: >-
+          Une grande invocation de 15 s, puis Titan, Garuda et Ifrit dans l'ordre que vous voulez, chacun avec ses sorts.
+          Sol-Bahamut une fois sur deux, puis Bahamut ou Phénix : même bouton, mêmes gestes, d'autres noms.
+          En attendant la suivante : Giga Ruine, puis Méga Ruine. Ne retardez jamais la grande invocation.
+        source: game.jobs.invocateur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Galvanisation Bahamut, Brasier de mort]}
+          - {repete: "15 s"}
+          - {gcd: Invocation Titan}
+          - {gcd: Invocation Garuda}
+          - {gcd: Invocation Ifrit}
+          - {repete: "chacun ses sorts"}
+          - {gcd: Giga Ruine}
+          - {gcd: Méga Ruine}
+          - {repete: "en attendant"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Éclat ardent juste avant Sol-Bahamut : +5 % de dégâts pour le groupe pendant 20 s. Pendant l'effet : Étoile ardente et les deux Nécrose,
+          en plus de la Galvanisation et du Brasier solaire. Ensuite Titan, souvent en premier.
+          La frise ne montre que ce qui s'ajoute au cycle ; ordre composé d'après les infobulles, la base ne donne pas l'ordre exact du guide.
+        source: game.jobs.invocateur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Éclat ardent]}
+          - {gcd: Invocation Sol-Bahamut}
+          - {gcd: Pulsar ombral, entre: [Étoile ardente, Nécrose]}
+          - {repete: "15 s"}
+      - id: titan-garuda
+        titre: "Titan et Garuda : en bougeant"
+        note: >-
+          Titan : quatre sorts instantanés, chacun suivi de Casse-montagnes. Garuda : Sillage d'abord, 3 s à l'arrêt, puis quatre sorts instantanés et rapides.
+          Sillage et Casse-montagnes se perdent si vous invoquez le primordial suivant avant de les lancer.
+        source: game.jobs.invocateur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Invocation Titan}
+          - {gcd: Rite de topaze, entre: [Casse-montagnes]}
+          - {repete: "× 4"}
+          - {gcd: Invocation Garuda}
+          - {gcd: Sillage}
+          - {gcd: Rite d'émeraude}
+          - {repete: "× 4"}
+      - id: ifrit
+        titre: "Ifrit : sur place"
+        note: >-
+          Deux sorts de 2,8 s d'incantation : restez immobile. Cyclone écarlate vous projette sur la cible, Assaut écarlate le suit.
+          Invoquez Ifrit dans un moment calme ; Cyclone écarlate se lance quand vous voulez avant l'invocation suivante.
+        source: game.jobs.invocateur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Invocation Ifrit}
+          - {gcd: Rite de rubis}
+          - {gcd: Rite de rubis}
+          - {gcd: Cyclone écarlate}
+          - {gcd: Assaut écarlate}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis, le même cycle avec les boutons de zone : Tri-désastre pour Méga Ruine, Resplendissement des gemmes pour Éclat des gemmes,
+          Siphon d'énergie pour Aspiration d'énergie, Brasier de peine pour Nécrose. Les invocations ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.invocateur.rotation
+        nature: composee
+        pas:
+          - {gcd: Tri-désastre}
+          - {gcd: Resplendissement des gemmes}
+          - {entre: [Siphon d'énergie, Brasier de peine]}
+          - {repete: "même cycle"}
+  90:
+    phases:
+      - id: cycle
+        titre: "Le cycle d'une minute"
+        note: >-
+          Une grande invocation de 15 s, puis Titan, Garuda et Ifrit dans l'ordre que vous voulez, chacun avec ses sorts.
+          Bahamut et Phénix à tour de rôle : même bouton, mêmes gestes, d'autres noms.
+          En attendant la suivante : Giga Ruine, puis Méga Ruine. Ne retardez jamais la grande invocation.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Galvanisation Bahamut, Brasier de mort]}
+          - {repete: "15 s"}
+          - {gcd: Invocation Titan}
+          - {gcd: Invocation Garuda}
+          - {gcd: Invocation Ifrit}
+          - {repete: "chacun ses sorts"}
+          - {gcd: Giga Ruine}
+          - {gcd: Méga Ruine}
+          - {repete: "en attendant"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Éclat ardent juste avant Invocation Bahamut : +5 % de dégâts pour le groupe pendant 20 s. Pendant l'effet : les deux Suppuration,
+          en plus de la Galvanisation et du Brasier de mort. Ensuite Titan, souvent en premier.
+          La frise ne montre que ce qui s'ajoute au cycle ; déduite de la rafale du niveau 100, sans Sol-Bahamut ni Étoile ardente.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Éclat ardent]}
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Nécrose, Nécrose]}
+          - {repete: "15 s"}
+      - id: titan-garuda
+        titre: "Titan et Garuda : en bougeant"
+        note: >-
+          Titan : quatre sorts instantanés, chacun suivi de Casse-montagnes. Garuda : Sillage d'abord, 3 s à l'arrêt, puis quatre sorts instantanés et rapides.
+          Sillage et Casse-montagnes se perdent si vous invoquez le primordial suivant avant de les lancer.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Titan}
+          - {gcd: Rite de topaze, entre: [Casse-montagnes]}
+          - {repete: "× 4"}
+          - {gcd: Invocation Garuda}
+          - {gcd: Sillage}
+          - {gcd: Rite d'émeraude}
+          - {repete: "× 4"}
+      - id: ifrit
+        titre: "Ifrit : sur place"
+        note: >-
+          Deux sorts de 2,8 s d'incantation : restez immobile. Cyclone écarlate vous projette sur la cible, Assaut écarlate le suit.
+          Invoquez Ifrit dans un moment calme ; Cyclone écarlate se lance quand vous voulez avant l'invocation suivante.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Ifrit}
+          - {gcd: Rite de rubis}
+          - {gcd: Rite de rubis}
+          - {gcd: Cyclone écarlate}
+          - {gcd: Assaut écarlate}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis, le même cycle avec les boutons de zone : Tri-désastre pour Méga Ruine, Resplendissement des gemmes pour Éclat des gemmes,
+          Siphon d'énergie pour Aspiration d'énergie, Brasier de peine pour Suppuration. Les invocations ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        pas:
+          - {gcd: Tri-désastre}
+          - {gcd: Resplendissement des gemmes}
+          - {entre: [Siphon d'énergie, Brasier de peine]}
+          - {repete: "même cycle"}
+  80:
+    phases:
+      - id: cycle
+        titre: "Le cycle d'une minute"
+        note: >-
+          Une grande invocation de 15 s, puis Titan, Garuda et Ifrit dans l'ordre que vous voulez, chacun avec ses sorts.
+          Bahamut et Phénix à tour de rôle : même bouton, mêmes gestes, d'autres noms.
+          En attendant la suivante : Giga Ruine, puis Méga Ruine. Ne retardez jamais la grande invocation.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Galvanisation Bahamut, Brasier de mort]}
+          - {repete: "15 s"}
+          - {gcd: Invocation Titan}
+          - {gcd: Invocation Garuda}
+          - {gcd: Invocation Ifrit}
+          - {repete: "chacun ses sorts"}
+          - {gcd: Giga Ruine}
+          - {gcd: Méga Ruine}
+          - {repete: "en attendant"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Éclat ardent juste avant Invocation Bahamut : +5 % de dégâts pour le groupe pendant 20 s. Pendant l'effet : les deux Suppuration,
+          en plus de la Galvanisation et du Brasier de mort. Ensuite Titan, souvent en premier.
+          La frise ne montre que ce qui s'ajoute au cycle ; déduite de la rafale du niveau 100.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Éclat ardent]}
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Nécrose, Nécrose]}
+          - {repete: "15 s"}
+      - id: titan-garuda
+        titre: "Titan et Garuda : en bougeant"
+        note: >-
+          Quatre sorts instantanés chacun, ceux de Garuda plus rapides : les deux primordiaux pour courir.
+          Ni Casse-montagnes ni Sillage à ce niveau.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Titan}
+          - {gcd: Rite de topaze}
+          - {repete: "× 4"}
+          - {gcd: Invocation Garuda}
+          - {gcd: Rite d'émeraude}
+          - {repete: "× 4"}
+      - id: ifrit
+        titre: "Ifrit : sur place"
+        note: >-
+          Deux sorts de 2,8 s d'incantation : restez immobile. Invoquez Ifrit dans un moment calme. Pas encore de Cyclone écarlate à ce niveau.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Ifrit}
+          - {gcd: Rite de rubis}
+          - {gcd: Rite de rubis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis, le même cycle avec les boutons de zone : Tri-désastre pour Méga Ruine, Resplendissement des gemmes pour Éclat des gemmes,
+          Siphon d'énergie pour Aspiration d'énergie, Brasier de peine pour Suppuration. Les invocations ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        pas:
+          - {gcd: Tri-désastre}
+          - {gcd: Resplendissement des gemmes}
+          - {entre: [Siphon d'énergie, Brasier de peine]}
+          - {repete: "même cycle"}
+  70:
+    phases:
+      - id: cycle
+        titre: "Le cycle d'une minute"
+        note: >-
+          Invocation Bahamut pour 15 s, puis Titan, Garuda et Ifrit dans l'ordre que vous voulez, chacun avec ses sorts.
+          En attendant la suivante : Giga Ruine, puis Méga Ruine. Ne retardez jamais Invocation Bahamut. Pas encore de Phénix à ce niveau.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Galvanisation Bahamut, Brasier de mort]}
+          - {repete: "15 s"}
+          - {gcd: Invocation Titan}
+          - {gcd: Invocation Garuda}
+          - {gcd: Invocation Ifrit}
+          - {repete: "chacun ses sorts"}
+          - {gcd: Giga Ruine}
+          - {gcd: Méga Ruine}
+          - {repete: "en attendant"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Éclat ardent juste avant Invocation Bahamut, une fois sur deux : +5 % de dégâts pour le groupe pendant 20 s. Pendant l'effet : les deux Suppuration,
+          en plus de la Galvanisation et du Brasier de mort. Ensuite Titan, souvent en premier.
+          La frise ne montre que ce qui s'ajoute au cycle ; déduite de la rafale du niveau 100.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Éclat ardent]}
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Nécrose, Nécrose]}
+          - {repete: "15 s"}
+      - id: titan-garuda
+        titre: "Titan et Garuda : en bougeant"
+        note: >-
+          Quatre sorts instantanés chacun, ceux de Garuda plus rapides : les deux primordiaux pour courir.
+          Le bouton Éclat des gemmes s'appelle ici Méga Ruine topaze ou Méga Ruine émeraude.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Titan}
+          - {gcd: Rite de topaze}
+          - {repete: "× 4"}
+          - {gcd: Invocation Garuda}
+          - {gcd: Rite d'émeraude}
+          - {repete: "× 4"}
+      - id: ifrit
+        titre: "Ifrit : sur place"
+        note: >-
+          Deux Méga Ruine rubis de 2,8 s d'incantation : restez immobile. Invoquez Ifrit dans un moment calme.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Ifrit}
+          - {gcd: Rite de rubis}
+          - {gcd: Rite de rubis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis, le même cycle avec les boutons de zone : Fracas élémentaire pour Méga Ruine, Resplendissement des gemmes pour Éclat des gemmes,
+          Siphon d'énergie pour Aspiration d'énergie, Brasier de peine pour Suppuration. Les invocations ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        pas:
+          - {gcd: Tri-désastre}
+          - {gcd: Resplendissement des gemmes}
+          - {entre: [Siphon d'énergie, Brasier de peine]}
+          - {repete: "même cycle"}
+  60:
+    phases:
+      - id: cycle
+        titre: "Le cycle d'une minute"
+        note: >-
+          Transe-Bahamut pour 15 s : Pulsar astral en boucle, un Brasier de mort, deux Suppuration après Aspiration d'énergie.
+          Puis Titan, Garuda et Ifrit dans l'ordre que vous voulez, chacun avec ses sorts. Méga Ruine en attendant la transe suivante.
+          Ni Bahamut ni Éclat ardent à ce niveau.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Bahamut}
+          - {gcd: Pulsar astral, entre: [Brasier de mort]}
+          - {gcd: Pulsar astral, entre: [Aspiration d'énergie, Nécrose]}
+          - {repete: "15 s"}
+          - {gcd: Invocation Titan}
+          - {gcd: Invocation Garuda}
+          - {gcd: Invocation Ifrit}
+          - {repete: "chacun ses sorts"}
+          - {gcd: Méga Ruine}
+          - {repete: "en attendant"}
+      - id: titan-garuda
+        titre: "Titan et Garuda : en bougeant"
+        note: >-
+          Quatre sorts instantanés chacun, ceux de Garuda plus rapides : les deux primordiaux pour courir.
+          Le bouton Éclat des gemmes s'appelle ici Méga Ruine topaze ou Méga Ruine émeraude.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Titan}
+          - {gcd: Rite de topaze}
+          - {repete: "× 4"}
+          - {gcd: Invocation Garuda}
+          - {gcd: Rite d'émeraude}
+          - {repete: "× 4"}
+      - id: ifrit
+        titre: "Ifrit : sur place"
+        note: >-
+          Deux Méga Ruine rubis de 2,8 s d'incantation : restez immobile. Invoquez Ifrit dans un moment calme.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Ifrit}
+          - {gcd: Rite de rubis}
+          - {gcd: Rite de rubis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis, le même cycle avec les boutons de zone : Fracas élémentaire pour Méga Ruine, Resplendissement des gemmes pour Éclat des gemmes,
+          Siphon d'énergie pour Aspiration d'énergie, Brasier de peine pour Suppuration. Les invocations ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tri-désastre}
+          - {gcd: Resplendissement des gemmes}
+          - {entre: [Siphon d'énergie, Brasier de peine]}
+          - {repete: "même cycle"}
+  50:
+    phases:
+      - id: cycle
+        titre: "Le cycle d'une minute"
+        note: >-
+          Infusion d'éther renforce Extra Ruine pendant 15 s et donne les trois Arcanes. Puis Titan, Garuda et Ifrit dans l'ordre que vous voulez, chacun avec ses sorts.
+          Extra Ruine en attendant la prochaine Infusion d'éther. Aspiration d'énergie à chaque recharge, puis deux Suppuration.
+          Pas encore de transe ni de Bahamut à ce niveau.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Bahamut}
+          - {gcd: Méga Ruine, entre: [Aspiration d'énergie, Nécrose]}
+          - {gcd: Méga Ruine, entre: [Nécrose]}
+          - {repete: "15 s"}
+          - {gcd: Invocation Titan}
+          - {gcd: Invocation Garuda}
+          - {gcd: Invocation Ifrit}
+          - {repete: "chacun ses sorts"}
+          - {gcd: Méga Ruine}
+          - {repete: "en attendant"}
+      - id: titan-garuda
+        titre: "Titan et Garuda : en bougeant"
+        note: >-
+          Quatre sorts instantanés chacun, ceux de Garuda plus rapides : les deux primordiaux pour courir.
+          Le bouton Éclat des gemmes s'appelle ici Extra Ruine topaze ou Extra Ruine émeraude.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Titan}
+          - {gcd: Rite de topaze}
+          - {repete: "× 4"}
+          - {gcd: Invocation Garuda}
+          - {gcd: Rite d'émeraude}
+          - {repete: "× 4"}
+      - id: ifrit
+        titre: "Ifrit : sur place"
+        note: >-
+          Deux Extra Ruine rubis de 2,8 s d'incantation : restez immobile. Invoquez Ifrit dans un moment calme.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Invocation Ifrit}
+          - {gcd: Rite de rubis}
+          - {gcd: Rite de rubis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis, le même cycle avec les boutons de zone : Fracas élémentaire pour Extra Ruine, Resplendissement des gemmes pour Éclat des gemmes,
+          Brasier de peine pour Suppuration. Les invocations ne changent pas : elles touchent déjà autour de la cible.
+        source: game.jobs.invocateur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tri-désastre}
+          - {gcd: Resplendissement des gemmes}
+          - {entre: [Aspiration d'énergie, Brasier de peine]}
+          - {repete: "même cycle"}
