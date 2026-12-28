@@ -80,7 +80,7 @@ Reste mal exprimé : le fait qu'un combo doit se jouer dans l'ordre alors que le
 
 ### Machiniste
 
-Fiche écrite en brouillon (`machiniste.yaml`, premier DPS à distance physique), sans changement de format. Les colonnes du rôle sont sous la clé `dps-distance-physique` de `familles.yaml` (la clé que `site_data.py` donne au Barde, au Machiniste et au Danseur) : dégâts en continu, gros coups à recharge, jauges, rafale de 2 minutes, groupe et survie.
+Fiche écrite, relue par le propriétaire et publiée (`machiniste.yaml`, premier DPS à distance physique), sans changement de format. Les colonnes du rôle sont sous la clé `dps-distance-physique` de `familles.yaml` (la clé que `site_data.py` donne au Barde, au Machiniste et au Danseur) : dégâts en continu, gros coups à recharge, jauges, rafale de 2 minutes, groupe et survie.
 
 - **Combo et remplacements.** Trois `gcd` alignés ; les tirs « chauffés », Ancre aérienne, la Reine, Double échec et Échec et mat sont des `lignee`.
 - **Deux jauges.** Coût dans la `pastille` (« 50 de chaleur », « 50+ de batterie »), gain dans `fait`, règle dans le mode d'emploi. La colonne « Jauges » tient lieu de rappel sur l'aide-mémoire.
