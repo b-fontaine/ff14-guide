@@ -28,6 +28,7 @@ liens:
 - game.jobs.mage-blanc.rotation
 - game.jobs.mage-blanc.specificites
 - game.jobs.mage-blanc.statistiques-materias
+- game.jobs.mage-blanc.traits-par-niveau
 - game.jobs.sage.carrefour
 - game.roles.soigneur.carrefour
 ---
@@ -43,6 +44,7 @@ Le défaut : pas de bouclier de groupe avant le niveau 100, donc il faut soigner
 - [[game.jobs.mage-blanc.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.mage-blanc.specificites]] : ce qui le distingue des autres soigneurs.
 - [[game.jobs.mage-blanc.competences-1-50]] et [[game.jobs.mage-blanc.competences-51-100]] : toutes les actions, traits et jauge.
+- [[game.jobs.mage-blanc.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.mage-blanc.a-lancer-des-que-possible]] : les actions à utiliser dès qu'elles sont prêtes.
 - [[game.jobs.mage-blanc.a-garder]] : les actions à réserver à une situation.
 - [[game.jobs.mage-blanc.rotation]] : priorité de soins, rotation, version minimum pour donjon.

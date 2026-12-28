@@ -28,6 +28,7 @@ liens:
 - game.jobs.invocateur.specificites
 - game.jobs.invocateur.statistiques-materias
 - game.jobs.invocateur.traits-et-jauge
+- game.jobs.invocateur.traits-par-niveau
 - game.roles.dps-magique.carrefour
 ---
 L'Invocateur (*Summoner*, SMN) vient de l'Arcaniste, une classe de A Realm Reborn (l'Arcaniste donne aussi l'Érudit). Il invoque Carbuncle, puis des invocations temporaires (Ifrit, Titan, Garuda) et de grands primordiaux (Bahamut, Phénix, Sol-Bahamut). C'est un DPS à distance magique : voir [[game.roles.dps-magique.carrefour]].
@@ -38,6 +39,7 @@ Notes du sujet :
 - [[game.jobs.invocateur.deblocage]] : comment l'obtenir.
 - [[game.jobs.invocateur.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.invocateur.competences-1-50]], [[game.jobs.invocateur.competences-51-100]], [[game.jobs.invocateur.traits-et-jauge]] : actions, traits, jauges.
+- [[game.jobs.invocateur.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.invocateur.specificites]] : ce qui le distingue.
 - [[game.jobs.invocateur.a-lancer-des-que-possible]] et [[game.jobs.invocateur.a-garder]] : quoi lancer tout de suite ou garder.
 - [[game.jobs.invocateur.rotation]] : l'ordre des invocations, avec une version minimale.

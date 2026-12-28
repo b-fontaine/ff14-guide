@@ -27,6 +27,7 @@ liens:
 - game.jobs.erudit.rotation
 - game.jobs.erudit.specificites
 - game.jobs.erudit.statistiques-materias
+- game.jobs.erudit.traits-par-niveau
 - game.jobs.mage-blanc.carrefour
 - game.jobs.sage.carrefour
 - game.roles.soigneur.carrefour
@@ -43,6 +44,7 @@ Les boucliers ne se cumulent pas : on apprend vite à ne pas les doubler. `[R]`
 - [[game.jobs.erudit.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.erudit.specificites]] : boucliers et fée contre les autres soigneurs.
 - [[game.jobs.erudit.competences-1-50]] et [[game.jobs.erudit.competences-51-100]] : actions, traits, jauges, fée.
+- [[game.jobs.erudit.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.erudit.a-lancer-des-que-possible]] et [[game.jobs.erudit.a-garder]].
 - [[game.jobs.erudit.rotation]] : priorité de soins et de dégâts, version minimum.
 - [[game.jobs.erudit.statistiques-materias]] : statistiques, materias, équipement, nourriture.

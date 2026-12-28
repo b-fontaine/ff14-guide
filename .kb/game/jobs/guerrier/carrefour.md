@@ -23,6 +23,7 @@ liens:
 - game.jobs.guerrier.rotation
 - game.jobs.guerrier.specificites
 - game.jobs.guerrier.statistiques-materias
+- game.jobs.guerrier.traits-par-niveau
 - game.roles.tank.carrefour
 ---
 
@@ -35,6 +36,7 @@ Rôle : voir [[game.roles.tank.carrefour]] ; vocabulaire : [[game.glossaire.lexi
 - [[game.jobs.guerrier.deblocage]] : où et comment le débloquer.
 - [[game.jobs.guerrier.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.guerrier.competences]] : toutes les actions avec niveau et recharge.
+- [[game.jobs.guerrier.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.guerrier.specificites]] : ce qui le distingue des autres tanks.
 - [[game.jobs.guerrier.a-lancer-des-que-possible]] : les actions à enchaîner dès qu'elles sont prêtes.
 - [[game.jobs.guerrier.a-garder]] : Holmgang, Damnation, Débarrassage, protections.

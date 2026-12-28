@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/jobs-melee-b.md#samourai
   - https://fr.finalfantasyxiv.com/jobguide/samurai/
-liens: [game.jobs.samourai.deblocage, game.jobs.samourai.competences-1-50, game.jobs.samourai.competences-51-100, game.jobs.samourai.specificites, game.jobs.samourai.a-lancer-des-que-possible, game.jobs.samourai.a-garder, game.jobs.samourai.rotation, game.jobs.samourai.statistiques-materias, game.roles.dps-melee.carrefour]
+liens: [game.jobs.samourai.deblocage, game.jobs.samourai.competences-1-50, game.jobs.samourai.competences-51-100, game.jobs.samourai.specificites, game.jobs.samourai.a-lancer-des-que-possible, game.jobs.samourai.a-garder, game.jobs.samourai.rotation, game.jobs.samourai.statistiques-materias, game.roles.dps-melee.carrefour, game.jobs.samourai.traits-par-niveau]
 ---
 
 # Samouraï (*Samurai*, SAM)
@@ -26,6 +26,7 @@ Le Samouraï est un DPS de mêlée qui enchaîne des combos au katana pour rempl
 - [[game.jobs.samourai.deblocage]] : quête, PNJ, coordonnées, prérequis, essai gratuit.
 - [[game.jobs.samourai.competences-1-50]] : actions des niveaux 1 à 50 et actions de rôle.
 - [[game.jobs.samourai.competences-51-100]] : actions des niveaux 52 à 100, traits, jauges.
+- [[game.jobs.samourai.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.samourai.specificites]] : ce qui le distingue des autres DPS de mêlée.
 - [[game.jobs.samourai.a-lancer-des-que-possible]] : les actions à utiliser dès qu'elles sont prêtes.
 - [[game.jobs.samourai.a-garder]] : les actions à réserver (Vrai Nord, défensifs, déplacements).

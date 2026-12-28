@@ -25,6 +25,7 @@ liens:
 - game.jobs.barde.rotation
 - game.jobs.barde.specificites
 - game.jobs.barde.statistiques-materias
+- game.jobs.barde.traits-par-niveau
 - game.jobs.danseur.carrefour
 - game.jobs.machiniste.carrefour
 - game.roles.dps-distance-physique.carrefour
@@ -43,6 +44,7 @@ Le Barde est un archer qui joue des chants de soutien pour tout le groupe ; c'es
 - [[game.jobs.barde.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.barde.competences-1-50]] : actions des niveaux 1 à 50, actions de rôle.
 - [[game.jobs.barde.competences-51-100]] : actions des niveaux 52 à 100, traits, jauges, chants.
+- [[game.jobs.barde.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.barde.specificites]] : ce qui distingue le Barde, forces, faiblesses, pour qui.
 - [[game.jobs.barde.a-lancer-des-que-possible]] : les actions à utiliser dès qu'elles sont prêtes.
 - [[game.jobs.barde.a-garder]] : les actions à réserver (Troubadour, Péon du Contemplateur, interruption).

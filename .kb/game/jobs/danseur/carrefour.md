@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/jobs-distance-physique.md#danseur
-liens: [game.jobs.barde.carrefour, game.jobs.danseur.a-garder, game.jobs.danseur.a-lancer-des-que-possible, game.jobs.danseur.competences-1-50, game.jobs.danseur.competences-51-100, game.jobs.danseur.deblocage, game.jobs.danseur.rotation, game.jobs.danseur.specificites, game.jobs.danseur.statistiques-materias, game.jobs.machiniste.carrefour, game.roles.dps-distance-physique.carrefour]
+liens: [game.jobs.barde.carrefour, game.jobs.danseur.a-garder, game.jobs.danseur.a-lancer-des-que-possible, game.jobs.danseur.competences-1-50, game.jobs.danseur.competences-51-100, game.jobs.danseur.deblocage, game.jobs.danseur.rotation, game.jobs.danseur.specificites, game.jobs.danseur.statistiques-materias, game.jobs.machiniste.carrefour, game.roles.dps-distance-physique.carrefour, game.jobs.danseur.traits-par-niveau]
 ---
 Le Danseur est un job de soutien qui enchaîne des pas de danse pour augmenter les dégâts du groupe ; il fait partie des DPS physiques à distance ([[game.roles.dps-distance-physique.carrefour]]).
 
@@ -25,6 +25,7 @@ Le Danseur est un job de soutien qui enchaîne des pas de danse pour augmenter l
 - [[game.jobs.danseur.deblocage]] : où et comment le débloquer, quêtes de job.
 - [[game.jobs.danseur.competences-1-50]] : actions des niveaux 1 à 50, actions de rôle.
 - [[game.jobs.danseur.competences-51-100]] : actions de 52 à 100, traits, jauges, pas de danse, partenaire.
+- [[game.jobs.danseur.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.danseur.specificites]] : ce qui le distingue, forces, faiblesses.
 - [[game.jobs.danseur.a-lancer-des-que-possible]] : actions à lancer sans attendre.
 - [[game.jobs.danseur.a-garder]] : Samba protectrice, Valse revigorante, Improvisation, partenaire.

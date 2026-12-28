@@ -26,6 +26,7 @@ liens:
 - game.jobs.astromancien.rotation
 - game.jobs.astromancien.specificites
 - game.jobs.astromancien.statistiques-materias
+- game.jobs.astromancien.traits-par-niveau
 - game.jobs.erudit.carrefour
 - game.jobs.mage-blanc.carrefour
 - game.jobs.sage.carrefour
@@ -43,6 +44,7 @@ C'est le soigneur le plus proche de la logique d'équipe : il aide les autres à
 - [[game.jobs.astromancien.quetes-de-job]] : les quêtes de job et de rôle, avec les actions offertes.
 - [[game.jobs.astromancien.specificites]] : cartes, mitigations, place parmi les soigneurs.
 - [[game.jobs.astromancien.competences-1-50]] et [[game.jobs.astromancien.competences-51-100]] : actions, cartes, traits.
+- [[game.jobs.astromancien.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.astromancien.a-lancer-des-que-possible]] et [[game.jobs.astromancien.a-garder]].
 - [[game.jobs.astromancien.rotation]] : priorité de soins, rotation, version minimum.
 - [[game.jobs.astromancien.statistiques-materias]] : statistiques, materias, équipement, nourriture.

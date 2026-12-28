@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/jobs-melee-b.md#rodeur-vipere
   - https://fr.finalfantasyxiv.com/jobguide/viper/
-liens: [game.jobs.rodeur-vipere.deblocage, game.jobs.rodeur-vipere.competences-1-50, game.jobs.rodeur-vipere.competences-51-100, game.jobs.rodeur-vipere.specificites, game.jobs.rodeur-vipere.a-lancer-des-que-possible, game.jobs.rodeur-vipere.a-garder, game.jobs.rodeur-vipere.rotation, game.jobs.rodeur-vipere.statistiques-materias, game.roles.dps-melee.carrefour]
+liens: [game.jobs.rodeur-vipere.deblocage, game.jobs.rodeur-vipere.competences-1-50, game.jobs.rodeur-vipere.competences-51-100, game.jobs.rodeur-vipere.specificites, game.jobs.rodeur-vipere.a-lancer-des-que-possible, game.jobs.rodeur-vipere.a-garder, game.jobs.rodeur-vipere.rotation, game.jobs.rodeur-vipere.statistiques-materias, game.roles.dps-melee.carrefour, game.jobs.rodeur-vipere.traits-par-niveau]
 ---
 
 # Rôdeur vipère (*Viper*, VPR)
@@ -26,6 +26,7 @@ Le Rôdeur vipère est le job de mêlée apparu avec Dawntrail (7.0). Il combat 
 - [[game.jobs.rodeur-vipere.deblocage]] : quête, PNJ, coordonnées, prérequis, essai gratuit.
 - [[game.jobs.rodeur-vipere.competences-1-50]] : actions des niveaux 1 à 50 et actions de rôle.
 - [[game.jobs.rodeur-vipere.competences-51-100]] : actions des niveaux 55 à 100, traits, jauges.
+- [[game.jobs.rodeur-vipere.traits-par-niveau]] : tous les traits triés par niveau, et ce qu'ils changent aux paliers 50 à 90.
 - [[game.jobs.rodeur-vipere.specificites]] : ce qui le distingue des autres DPS de mêlée.
 - [[game.jobs.rodeur-vipere.a-lancer-des-que-possible]] : les actions à utiliser dès qu'elles sont prêtes.
 - [[game.jobs.rodeur-vipere.a-garder]] : Reptation, Vrai Nord, défensifs.
