@@ -6,7 +6,7 @@ resume: "Une vingtaine de montures s'obtiennent en suivant l'épopée ou des qu�
 tags: [monture, quete, epopee, kirin, firebird]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -15,6 +15,7 @@ sources:
   - https://ffxivcollect.com/mounts
   - sources/game/systemes-a.md
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
+  - sources/game/audit-systemes.md
 liens: [game.systemes.montures.defis-extremes, game.systemes.montures.premier-chocobo, game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
 Source : liste FFXIV Collect `[R]` ; noms de montures et de quêtes en français : XIVAPI `[O]`. Les noms d'épopée peuvent dévoiler l'histoire : ils sont marqués SPOILER.
@@ -29,11 +30,11 @@ Il y a **22 montures** de ce type. La plupart tombent d'elles-mêmes si l'on sui
 | **Kirin** (*Kirin*) | 2.5 | quête « Qui se ressemble s'assemble » (*A Legend for a Legend*) | Série des défis extrêmes d'ARR, voir [[game.systemes.montures.defis-extremes]] |
 | **Midgardsormr** (*Midgardsormr*) | 3.0 | quête « Un dragon aux fers » (*Fetters of Lament*) | SPOILER : nom de monture révélateur |
 | **Manacutter** (*Manacutter*) | 3.0 | quête « La colère du dragon » (*Into the Aery*) |
-| **Chocobo noir** (*Black Chocobo*) | 3.0 | quête « Les chevaliers de l'Azur » (*Divine Intervention*) | Quête d'épopée d'Heavensward niveau 50 ; offre aussi la boussole d'éther |
+| **Chocobo noir** (*Black Chocobo*) | 3.0 | quête « Les chevaliers de l'Azur » (*Divine Intervention*) | Quête d'épopée d'Heavensward niveau 50 ; offre aussi la boussole éthéréenne (*Aether Compass*) |
 | **Hôô** (*Firebird*) | 3.5 | quête « Une brûlante amitié » (*Fiery Wings, Fiery Hearts*) | Série d'Heavensward (idem) |
 | **Yol** (*Yol*) | 4.0 | quête « La Force de Bardam » (*In the Footsteps of Bardam the Brave*) |
 | **Kamuy à neuf queues** (*Kamuy of the Nine Tails*) | 4.45 | quête « Le huitième en a neuf » (*A Lone Wolf No More*) | Série de Stormblood (idem) |
-| **Ehll Tou** (*Ehll Tou*) | 5.3 | quête « À vol de dragonnette » (*On Ehll Tou's Wings*) | Livraisons personnalisées : rang 5 avec Ehll Tou (niveau 70) |
+| **Ehll Tou** (*Ehll Tou*) | 5.3 | quête « À vol de dragonnette » (*On Ehll Tou's Wings*) | Commandes spéciales (*Custom Deliveries*) : rang 5 avec Ehll Tou (niveau 70) |
 | **Carte magique** (*Magicked Card*) | 5.55 | quête « Toutes les cartes en main » (*The Adventurer with All the Cards*) |
 | **Landerwaffe** (*Landerwaffe*) (2 places) | 5.5 | quête « Les ailes sombres d'Allag » (*The Dragon Made*) | Série de Shadowbringers (idem) |
 | **Argos** (*Argos*) | 6.0 | quête « Arpenteur des finitudes » (*Endwalker*) | SPOILER : monture de l'épopée d'Endwalker |
@@ -48,7 +49,7 @@ Il y a **22 montures** de ce type. La plupart tombent d'elles-mêmes si l'on sui
 
 ## Lecture
 - **Faciles** : chocobo destrier, armure magitek, licorne, chocobo noir, alpaga, Argos, monture de la quête de l'épopée d'Heavensward. Elles demandent juste d'avancer dans l'histoire `[M]`.
-- **Plus longues** : Ehll Tou (rang 5 de livraisons personnalisées, niveau 70 `[R]`), monture du Dresseur (*Beastmaster*, quête de job).
+- **Plus longues** : Ehll Tou (rang 5 de commandes spéciales, niveau 70 `[R]`), monture du Dresseur (*Beastmaster*, quête de job).
 - **Hors de portée sans groupe** : Kirin, Hôô, Kamuy à neuf queues, Landerwaffe, Bahamut apocryphe, Paire d'ailes de l'héritage : chaque quête exige 6 ou 7 montures de défis extrêmes `[R]`.
 - Quêtes à prérequis non vérifiés : Manacutter, Yol, Carte magique, O.V.N.I., Anden III, Seikret, Étalon nocturne `[?]` : consulter la quête en jeu.
 

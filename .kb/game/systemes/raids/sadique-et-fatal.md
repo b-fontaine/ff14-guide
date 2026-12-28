@@ -6,10 +6,11 @@ resume: "Le sadique (Savage) est la version difficile d'un raid à 8 ; le fatal 
 tags: ["sadique", "savage", "fatal", "ultimate", "hors-perimetre"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.raids.liste-raids-alliance", "game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour"]
 ---
 
@@ -21,11 +22,11 @@ Deux niveaux de difficulté dépassent le « normal » des raids. Ils sont expli
 - Donne les meilleures armes et armures ; sans intérêt pour qui joue une heure par soir `[R]`.
 
 ## Fatal (*Ultimate*)
-- Un seul combat à 8, sans recherche automatique, qui recommence au début à chaque échec ; débloqué en finissant le 4e combat sadique du palier précédent chez le ménestrel errant `[R]`.
-- Liste des fatals actuels (FR) `[O]` : L'Abîme infini de Bahamut, La Fantasmagorie d'Ultima, L'Odyssée d'Alexander, La Guerre du chant des dragons, Le Protocole Oméga, Avenirs réécrits, Danse démente.
+- Un seul combat à 8, sans recherche automatique, qui recommence au début à chaque échec ; débloqué en finissant le 4e combat sadique du palier précédent chez le ménestrel errant (*Wandering Minstrel*) `[R]`.
+- Liste des fatals actuels (FR) `[O]` : L'Abîme infini de Bahamut (*The Unending Coil of Bahamut*), La Fantasmagorie d'Ultima (*The Weapon's Refrain*), L'Odyssée d'Alexander (*The Epic of Alexander*), La Guerre du chant des dragons (*Dragonsong's Reprise*), Le Protocole Oméga (*The Omega Protocol*), Avenirs réécrits (*Futures Rewritten*), Danse démente (*Dancing Mad*).
 - Récompense : armes à effet spécial, titres, plaques d'aventurier `[R]`.
 
 ## Et le « chaotique » ?
-Raid en alliance difficile (La Tour de Ténèbres) ; voir [[game.systemes.raids.liste-raids-alliance]].
+Raid en alliance difficile (La Tour de Ténèbres (chaotique), *The Cloud of Darkness (Chaotic)*) ; voir [[game.systemes.raids.liste-raids-alliance]].
 
 Voir aussi : [[game.systemes.raids.raids-normaux-fonctionnement]], [[game.systemes.raids.carrefour]], [[game.glossaire.lexique.carrefour]].

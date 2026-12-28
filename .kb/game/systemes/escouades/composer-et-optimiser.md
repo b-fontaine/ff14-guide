@@ -6,15 +6,16 @@ resume: "On peut changer la classe des recrues avec des manuels ; la chimie (bon
 tags: [escouade, composition, chimie, affinite, classe, optimiser]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md
   - https://ffxiv.consolegameswiki.com/wiki/Adventurer_Squadrons
+  - sources/game/audit-systemes.md
 liens: [game.systemes.escouades.missions-commandees, game.systemes.grandes-compagnies.acheter-avec-les-sceaux, game.systemes.escouades.interet-aujourdhui, game.systemes.escouades.carrefour]
 ---
 ## Composer `[R]`
-- Quatre soldats partent en mission ; la **composition 1 tank, 1 soigneur, 2 DPS n'est pas exigée** pour les missions, mais elle l'est pour les missions commandées : [[game.systemes.escouades.missions-commandees]].
+- Quatre soldats partent en mission ; la **composition 1 tank, 1 soigneur, 2 DPS n'est pas exigée** pour les missions, mais elle l'est pour les missions d'incursion (*Command Missions*) : [[game.systemes.escouades.missions-commandees]].
 - Au grade de **lieutenant**, on peut acheter des manuels pour **changer la classe** d'une recrue : Défense = tanks ; Offense = DPS mêlée et distance physique ; Magie = soigneurs et DPS magiques ; la recrue perd **1 niveau** en changeant `[R]` : [[game.systemes.grandes-compagnies.acheter-avec-les-sceaux]].
 - Les recrues ne connaissent que des **classes de base** (pas de jobs) `[R]`.
 - Un soldat peut être habillé (mirage) à partir du niveau 51 avec un prisme `[R]`.

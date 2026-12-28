@@ -6,28 +6,29 @@ resume: "Dix-neuf montures ont 2, 4 ou 8 places : le propriétaire conduit, les 
 tags: [monture, multiplace, passager, pillion, ride-pillion]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#montures-liste
   - sources/game/systemes-a.md#montures-noms-fr
   - sources/game/systemes-a.md
+  - sources/game/audit-systemes.md
 liens: [game.systemes.montures.felicite-insulaire, game.systemes.montures.gold-saucer, game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
 Une monture à plusieurs places laisse **monter d'autres joueurs du groupe** (jusqu'à 2, 4 ou 8 en tout, selon la monture) `[R]`.
 
 ## Comment monter en passager
 1. Le propriétaire est à dos de monture multiplace et fait partie de **votre groupe** `[R]`.
-2. Cibler le propriétaire, ouvrir le menu Cible (clic droit au clavier), choisir « **monter en passager** » (*Ride Pillion*) puis le numéro de siège `[R]` (libellé français non vérifié `[?]`).
+2. Cibler le propriétaire, ouvrir le menu Cible (clic droit au clavier), choisir « **Monter à plusieurs** » (*Ride Pillion*) puis le numéro de siège `[R]` (libellé français `[O]`).
 3. Macro possible : `/micon "Regalia Type-G" mount` puis `/tpc` puis `/ridepillion <t> 2` (siège 2) `[R]`.
 4. Limites : impossible en JcJ ; impossible vers une zone que vous n'avez pas débloquée `[R]`.
 
 ## Liste
 | Monture | Patch | Source |
 |---|---|---|
-| **Chocobo de trait** (*Draught Chocobo*) (2 places) | 2.3 | campagne de parrainage (*Recruit a Friend*) reward |
-| **Chocobo de cérémonie** (*Ceremony Chocobo*) (2 places) | 2.45 | Ceremony of Eternal Bonding (Gold/Platinum) |
-| **Chocobo de trait rouge** (*Amber Draught Chocobo*) (2 places) | 3.0 | Calamity Salvager - 8 pennes de chocobo doré (campagne de parrainage (*Recruit a Friend*)) |
+| **Chocobo de trait** (*Draught Chocobo*) (2 places) | 2.3 | récompense de la campagne de parrainage (*Recruit a Friend*) |
+| **Chocobo de cérémonie** (*Ceremony Chocobo*) (2 places) | 2.45 | Cérémonie du lien éternel (*Ceremony of Eternal Bonding*) (Gold/Platinum) |
+| **Chocobo de trait rouge** (*Amber Draught Chocobo*) (2 places) | 3.0 | consigneur (*Calamity Salvager*) - 8 pennes de chocobo doré (campagne de parrainage) |
 | **Astérope** (*Astrope*) (2 places) | 3.3 | haut fait « Mentor, mentor VI » (*I Hope Mentor Will Notice Me VI*) |
 | **Gros Mog** (*Fat Moogle*) (2 places) | 3.35 | boutique en ligne (Station Mog) |
 | **Regalia Type-G** (*Regalia Type-G*) (4 places) | 4.5 | Final Fantasy XV collaboration |
@@ -41,7 +42,7 @@ Une monture à plusieurs places laisse **monter d'autres joueurs du groupe** (ju
 | **Croiseur-chasseur** (*Cruise Chaser*) (2 places) | 5.5 | boutique en ligne (Station Mog) |
 | **Blackjack** (*Blackjack*) (4 places) | 6.3 | 4,000,000 PGS |
 | **Garlond GL-IS** (*Garlond GL-IS*) (2 places) | 6.4 | boutique en ligne (Station Mog) |
-| **Garlond GL-IIT** (*Garlond GL-IIT*) (2 places) | 6.5 | 100,000 assignats insulaires azur (Sanctuary Rank 20) |
+| **Garlond GL-IIT** (*Garlond GL-IIT*) (2 places) | 6.5 | 100,000 assignats insulaires azur (rang de félicité 20) |
 | **Motodrone C9** (*Air-wheeler C9*) (4 places) | 7.2 | Poids lourds-légers CCA - match 4 (sadique) (*AAC Cruiserweight M4 (Savage)*) |
 | **Aéronef ancien** (*Ancient Airship*) (4 places) | 7.25 | 5,000 pièces d'argent des douze cités |
 

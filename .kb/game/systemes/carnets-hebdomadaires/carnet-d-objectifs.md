@@ -6,19 +6,20 @@ resume: "Le Carnet d'objectifs se débloque au niveau 15 (quête « Un carnet ou
 tags: ["challenge-log", "carnet-d-objectifs", "hebdomadaire", "gils", "limsa"]
 publics: ["essai", "reprise", "extension", "tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#carnets-hebdomadaires
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.roulettes.reinitialisation", "game.systemes.donjons-sans-fond.sanctuaire-des-pelerins", "game.systemes.carnets-hebdomadaires.carrefour", "game.systemes.mandats.carrefour", "game.systemes.quetes-tribales.carrefour"]
 ---
 
 Le Carnet d'objectifs (*Challenge Log*, « Carnet d'objectifs » `[O]`) est une liste d'objectifs hebdomadaires : terminer des donjons, des ALÉAS, des quêtes des peuples alliés… Chaque objectif donne gils et XP, et le total donne une prime. C'est un bonus « passif » : on le remplit sans y penser.
 
 ## Déblocage `[R]` `[O]`
-- Quête « Un carnet oublié » (*Rising to the Challenge*), niveau 15, PNJ I'tolwann, Limsa Lominsa - Le Tillac (X:11.5 Y:11.0).
-- Condition : avoir terminé la quête d'épopée « L'appel de la mer » de sa ville de départ.
+- Quête « Un carnet oublié » (*Rising to the Challenge*), niveau 15, PNJ I'tolwann, Limsa Lominsa - Le Tillac (*Limsa Lominsa Upper Decks*) (X:11.5 Y:11.0).
+- Condition : avoir terminé la quête d'épopée « L'appel de la mer » (*Call of the Sea*) de sa ville de départ.
 - Certaines catégories restent fermées jusqu'au déblocage de la fonction concernée (par exemple la chasse aux trésors).
 
 ## Fonctionnement `[R]`
@@ -28,11 +29,11 @@ Le Carnet d'objectifs (*Challenge Log*, « Carnet d'objectifs » `[O]`) est une 
 - Primes de complétion globale : 10 000 gils à 5, 10, 15 et 20 objectifs, 15 000 à 30 objectifs `[R]`.
 - Plafond d'environ 93 000 à 95 000 gils par semaine `[R]`.
 
-## Exemples d'objectifs `[R]` (noms en anglais ; nom FR non relevé)
-- « Feeling Lucky » : 3 donjons via une mission aléatoire (15 % d'XP, 1 000 gils).
-- « Dungeon Master » : 5 donjons (10 % d'XP, 2 000 gils).
-- « In Your FATE I/II » : 5 puis 10 ALÉAS au meilleur rang (1 000 puis 2 000 gils).
-- Le Sanctuaire des pèlerins ajoute des objectifs hebdomadaires dans ce carnet `[R]` (voir [[game.systemes.donjons-sans-fond.sanctuaire-des-pelerins]]).
+## Exemples d'objectifs `[R]` (noms français : feuille `ContentsNote` `[O]`)
+- « Missions aléatoires » (*Feeling Lucky*) : 3 donjons via une mission aléatoire (15 % d'XP, 1 000 gils).
+- « Donjons : victoires » (*Dungeon Master*) : 5 donjons (10 % d'XP, 2 000 gils).
+- « ALÉA : médaille d'or I » et « II » (*In Your FATE I/II*) : 5 puis 10 ALÉAS au meilleur rang (1 000 puis 2 000 gils).
+- Le Sanctuaire des pèlerins (*Pilgrim's Traverse*) ajoute des objectifs hebdomadaires dans ce carnet `[R]` (voir [[game.systemes.donjons-sans-fond.sanctuaire-des-pelerins]]).
 
 ## Conseil
 Ouvrir le carnet de temps en temps : beaucoup d'objectifs (donjons, ALÉAS, quêtes des peuples alliés) sont terminés par hasard en jouant normalement `[M]`.

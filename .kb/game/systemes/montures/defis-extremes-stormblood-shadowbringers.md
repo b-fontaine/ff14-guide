@@ -19,7 +19,8 @@ sources:
 - sources/game/systemes-a.md#montures-noms-fr
 - https://ffxivcollect.com/mounts
 - sources/recherche/2026-12-06-verification-faits-de-jeu.md
-maj: '2026-12-06'
+- sources/game/audit-systemes.md
+maj: '2026-12-29'
 patch: '7.58'
 liens:
 - game.systemes.montures.carrefour
@@ -31,20 +32,20 @@ Contexte : les défis extrêmes (*extreme trials*) donnent des montures ; ces s�
 | Monture | Patch | Source |
 |---|---|---|
 | **Kamuy de la grâce** (*Blissful Kamuy*) | 4.0 | Émanation (extrême) (*Emanation (Extreme)*) |
-| **Kamuy de la splendeur** (*Reveling Kamuy*) | 4.0 | la Crique aux tributs (extrême) (*The Pool of Tribute (Extreme)*) |
+| **Kamuy de la splendeur** (*Reveling Kamuy*) | 4.0 | La Crique aux tributs (extrême) (*The Pool of Tribute (Extreme)*) |
 | **Kamuy de la divinité** (*Legendary Kamuy*) | 4.1 | Le domaine de Shinryu (*The Minstrel's Ballad: Shinryu's Domain*) |
-| **Kamuy de l'ouest** (*Auspicious Kamuy*) | 4.2 | la Clairière de Jade (extrême) (*The Jade Stoa (Extreme)*) |
+| **Kamuy de l'ouest** (*Auspicious Kamuy*) | 4.2 | La Clairière de Jade (extrême) (*The Jade Stoa (Extreme)*) |
 | **Kamuy de la nuit** (*Lunar Kamuy*) | 4.3 | Castrum Fluminis (extrême) (*The Minstrel's Ballad: Tsukuyomi's Pain*) |
-| **Kamuy du sud** (*Euphonious Kamuy*) | 4.4 | le Nid des Lamentations (extrême) (*Hells' Kier (Extreme)*) |
-| **Kamuy de l'est** (*Hallowed Kamuy*) | 4.45 | l'Îlot des Amertumes (extrême) (*The Wreath of Snakes (Extreme)*) |
+| **Kamuy du sud** (*Euphonious Kamuy*) | 4.4 | Le Nid des Lamentations (extrême) (*Hells' Kier (Extreme)*) |
+| **Kamuy de l'est** (*Hallowed Kamuy*) | 4.45 | L'Îlot des Amertumes (extrême) (*The Wreath of Snakes (Extreme)*) |
 
-**Monture finale** : **Kamuy à neuf queues** (*Kamuy of the Nine Tails*) (4.45), quête : News Hawker, Kugane (X:11.6 Y:9.9) `[R]`.
+**Monture finale** : **Kamuy à neuf queues** (*Kamuy of the Nine Tails*) (4.45), quête : crieur de journaux (*News Hawker*), Kugane (X:11.6 Y:9.9) `[R]`.
 Hors série : **Rathalos** (*Rathalos*) (4.36), Chasse au Rathalos (extrême) (*The Great Hunt (Extreme)*).
 
 ## Shadowbringers
 | Monture | Patch | Source |
 |---|---|---|
-| **Dragon pixie** (*Fae Gwiber*) | 5.0 | la Valse du Monarque (extrême) (*The Dancing Plague (Extreme)*) |
+| **Dragon pixie** (*Fae Gwiber*) | 5.0 | La Valse du Monarque (extrême) (*The Dancing Plague (Extreme)*) |
 | **Dragon immaculé** (*Innocent Gwiber*) | 5.0 | La Couronne de l'Immaculé (extrême) (*The Crown of the Immaculate (Extreme)*) |
 | **Dragon ombragé** (*Shadow Gwiber*) | 5.1 | Le Râle de l'Agonie (extrême) (*The Minstrel's Ballad: Hades's Elegy*) |
 | **Dragon rubis** (*Ruby Gwiber*) | 5.2 | Les Nuées de Brandons (extrême) (*Cinder Drift (Extreme)*) |
@@ -52,6 +53,6 @@ Hors série : **Rathalos** (*Rathalos*) (4.36), Chasse au Rathalos (extrême) (*
 | **Dragon émeraude** (*Emerald Gwiber*) | 5.4 | Castrum Marinum (extrême) (*Castrum Marinum (Extreme)*) |
 | **Dragon diamant** (*Diamond Gwiber*) | 5.5 | Le Tillac des Cirrus (extrême) (*The Cloud Deck (Extreme)*) |
 
-**Monture finale** : **Landerwaffe** (*Landerwaffe*) (5.5), quête : Warmachina Fanatic, The Lochs (X:11.5 Y:22.5) `[R]`.
+**Monture finale** : **Landerwaffe** (*Landerwaffe*) (5.5), quête : maquettiste des Forges (*Warmachina Fanatic*), Les Lacs (*The Lochs*) (X:11.5 Y:22.5) `[R]`.
 
 Retour : [[game.systemes.montures.defis-extremes]] ; toutes les familles de montures : [[game.systemes.montures.carrefour]].

@@ -6,9 +6,10 @@ resume: Depuis 7.5, une petite maison accepte 300 meubles à l'intérieur, une m
 tags: [housing, decoration, meubles, limites]
 publics: [reprise, niveau-max]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: R
-sources: [sources/game/systemes-d.md#housing]
+perime_apres: '2027-02-19'
+sources: [sources/game/systemes-d.md#housing, sources/game/audit-systemes.md]
 liens: [game.systemes.gold-saucer.achats-et-route, game.systemes.teintures.carrefour]
 ---
 Décorer sa maison avec des meubles (*furnishings*), à acheter, fabriquer ou gagner (par exemple au Gold Saucer : [[game.systemes.gold-saucer.achats-et-route]]).
@@ -24,7 +25,7 @@ Décorer sa maison avec des meubles (*furnishings*), à acheter, fabriquer ou ga
 `[R]` Console Games Wiki ; avant 7.5 : 200/300/400 meubles et 100 en appartement. Jusqu'à 400 meubles s'affichent à l'écran.
 
 ## Intérieur
-- Papier peint, sols et éclairage se règlent dans le menu du domaine (Social > Logement > Hall du domaine). Depuis 7.1 : piliers, moulures et escaliers. `[R]`
+- Papier peint, sols et éclairage se règlent dans le menu du domaine (Social > Logement > « Bâtiment », *Estate Hall*). Depuis 7.1 : piliers, moulures et escaliers. `[R]`
 - Les meubles s'empilent (lampe sur table). Un **aperçu** (depuis 5.0) permet de voir taille et couleur d'un meuble, même non possédé. Les surplus se rangent dans la réserve (depuis 4.1). `[R]`
 
 ## Extérieur
@@ -34,5 +35,5 @@ Décorer sa maison avec des meubles (*furnishings*), à acheter, fabriquer ou ga
 
 ## Conseils
 - Un appartement suffit pour une première décoration ; le mobilier posé lui est lié et ne se revend pas. `[R]`
-- Ne pas viser la limite : les meubles de choix sont d'abord ceux qui servent (écurie, jardin, cloche).
+- Ne pas viser la limite : les meubles de choix sont d'abord ceux qui servent (écurie, jardin, sonnette).
 - Teinture des meubles : [[game.systemes.teintures.carrefour]].

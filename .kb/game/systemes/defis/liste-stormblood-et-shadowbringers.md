@@ -6,14 +6,16 @@ resume: "Tous les défis de Stormblood et Shadowbringers : niveaux 70 et 80, bru
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour"]
 ---
 
-Liste des défis de Stormblood (niveau 70) et de Shadowbringers (niveau 80), patch 7.58. Tous se font à 8 joueurs, sauf Chasse au Rathalos extrême à 4 `[R]`.
+Liste des défis de Stormblood (niveau 70) et de Shadowbringers (niveau 80), patch 7.58. Tous se font à 8 joueurs, sauf Chasse au Rathalos (extrême) à 4 `[R]`.
 
 Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un défi normal un peu plus long, sans difficulté supplémentaire notable `[R]`.
 

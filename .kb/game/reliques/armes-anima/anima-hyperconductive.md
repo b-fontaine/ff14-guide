@@ -6,19 +6,20 @@ resume: "40 objets non identifiés et 16 objets fabriqués (ou achetés) pour l'
 tags: ["reliques", "anima", "hyperconductive", "poetique"]
 publics: ["reprise", "extension"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/exploration-reliques.md#armes-anima
+  - sources/game/audit-reliques.md
 liens: ["game.reliques.armes-anima.carrefour", "game.reliques.armes-anima.reconditioned-sharpened"]
 ---
 **Anima (IL 210), quête « Anima nova »** (*Coming into Its Own*) `[O]`, à refaire par arme :
-- **10 de chaque** : *Unidentifiable Bone* (« fragment d'os mystérieux » `[O]`), *Shell*, *Ore* et *Seeds* (40 objets), à 150 poétiques chacun chez Sundry Splendors (6 000 au total), ou par les quêtes des peuples alliés, ou en raid Alexander: Gordias. `[R]`
-- **4 de chaque** : *Adamantite Francesca* (« francisque en adamantium » `[O]`), *Titanium Alloy Mirror*, *Dispelling Arrow* et *Kingcake* (16 objets), fabriqués, achetés au marché ou à la grande compagnie (5 000 sceaux chacun, 80 000 au total). Plus besoin d'HQ ni de spécialisation. `[R]`
+- **10 de chaque** : fragment d'os mystérieux (*Unidentifiable Bone*) `[O]`, coquillage mystérieux (*Unidentifiable Shell*), gemme brute mystérieuse (*Unidentifiable Ore*) et graines mystérieuses (*Unidentifiable Seeds*) (40 objets), à 150 poétiques chacun chez la commise aux objets de classe/job (*Sundry Splendors*) (6 000 au total), ou par les quêtes des peuples alliés, ou en raid Alexander : le Père (*Alexander: Gordias*). `[R]`
+- **4 de chaque** : francisque en adamantium (*Adamantite Francesca*) `[O]`, miroir en alliage de titane (*Titanium Alloy Mirror*), flèche-amulette (*Dispelling Arrow*) et brioche des rois (*Kingcake*) (16 objets), fabriqués, achetés au marché ou à la grande compagnie (5 000 sceaux chacun, 80 000 au total). Plus besoin d'HQ ni de spécialisation. `[R]`
 - Échanger le tout chez **Cristiana** (Mor Dhona X:21.4 Y:5.4) contre 4 objets spéciaux, puis les remettre à **Gerolt**. `[R]`
 
-**Hyperconductive (IL 230), quête « Parole à l'esprit »** (*Finding Your Voice*) `[O]` : acheter 5 **huiles isolantes** `[O]` à 350 poétiques chacune (1 750) chez Sundry Splendors et les remettre. `[R]`
+**Hyperconductive (IL 230), quête « Parole à l'esprit »** (*Finding Your Voice*) `[O]` : acheter 5 **huiles isolantes** (*Aether Oil*) `[O]` à 350 poétiques chacune (1 750) chez la commise aux objets de classe/job et les remettre. `[R]`
 
 Coût des deux étapes : 7 750 poétiques et 80 000 sceaux de compagnie par arme. `[R]`
 

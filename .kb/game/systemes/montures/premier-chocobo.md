@@ -6,13 +6,14 @@ resume: "Vers le niveau 20, on rejoint une grande compagnie, on achète une lice
 tags: [monture, chocobo, grande-compagnie, niveau-20, debuter]
 publics: [essai, reprise, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md
   - sources/game/systemes-a.md#montures-noms-fr
   - https://ffxiv.consolegameswiki.com/wiki/Mounts
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
+  - sources/game/audit-systemes.md
 liens: [game.systemes.grandes-compagnies.choisir, game.systemes.grandes-compagnies.sceaux-de-compagnie, game.systemes.chocobo-compagnon.carrefour, game.systemes.montures.vitesse-de-monture, game.systemes.montures.voler-et-plonger, game.systemes.chocobo-compagnon.debloquer, game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
 Le chocobo de compagnie (*Company Chocobo*, **chocobo destrier** en français `[O]`) est la toute première monture du jeu. Sans lui, aucune autre monture ne peut être chevauchée `[R]`. On l'obtient en environ une demi-heure de jeu une fois la quête principale de niveau 20 faite.
@@ -33,9 +34,9 @@ Le chocobo de compagnie (*Company Chocobo*, **chocobo destrier** en français `[
 | Maelstrom | À chacun sa monture (Limsa Lominsa) | R'ashaht Rhiki | Limsa Lominsa - Le Tillac (X:13.1 Y:12.8) | Fraegeim |
 | Immortels | À chacun sa monture (Ul'dah) | Swift Ryder | Ul'dah - Faubourg de Nald (X:8.4 Y:9.0) | Mimigun |
 
-4. Remettre la licence au palefrenier (*stable hand*), **donner un nom** à son chocobo, puis lui reparler `[R]`. Les coordonnées de l'étable ne sont pas données par les sources : elle se trouve au quartier général `[?]`.
+4. Remettre la licence au palefrenier (*chocobokeep*), **donner un nom** à son chocobo, puis lui reparler `[R]`. Les coordonnées de l'étable ne sont pas données par les sources : elle se trouve au quartier général `[?]`.
 5. Récompense : un sifflet chocobo (*Chocobo Whistle*) et le déblocage de la monture `[R]`.
-6. Invoquer la monture : ouvrir le guide des montures (menu Personnage) et glisser son icône sur une barre d'actions `[M]` (libellé exact du menu non vérifié). On peut bouger pendant l'invocation depuis le patch 7.2 `[R]`.
+6. Invoquer la monture : ouvrir l'Encyclopédie des montures (*Mount Guide*, menu Personnage) et glisser son icône sur une barre d'actions `[M]`. On peut bouger pendant l'invocation depuis le patch 7.2 `[R]`.
 
 ## Ensuite
 - Le chocobo suit votre nom, sa couleur et son barde : voir [[game.systemes.chocobo-compagnon.carrefour]].

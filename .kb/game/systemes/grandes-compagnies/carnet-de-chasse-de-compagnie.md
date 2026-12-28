@@ -6,15 +6,16 @@ resume: "Le carnet de chasse de compagnie donne des sceaux pour 30 cibles répar
 tags: [grande-compagnie, carnet-de-chasse, hunting-log, sceaux, grade]
 publics: [essai, reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#grandes-compagnies-general
   - sources/game/systemes-a.md#grandes-compagnies-chasse
   - https://ffxiv.consolegameswiki.com/wiki/Maelstrom_Hunting_Log
+  - sources/game/audit-systemes.md
 liens: [game.systemes.grandes-compagnies.grades-et-promotions, game.systemes.donjons.carrefour, game.systemes.grandes-compagnies.carrefour]
 ---
-Le **carnet de chasse** (*hunting log*) de la compagnie donne des **sceaux** (pas d'XP) `[R]`. Les trois compagnies ont les mêmes **récompenses** ; seules les cibles et les lieux changent.
+Le **carnet de chasse** (*hunting log*) de la compagnie donne des **sceaux** (pas d'XP) `[R]`. Dans le jeu en français, le menu qui l'affiche s'appelle « **Bestiaire** » (*Hunting Log*) `[O]` (feuilles `MainCommand` et `Addon`), alors que les hauts faits associés disent « Carnet de chasse : … » (*Bump on a Log*) `[O]` : les deux mots désignent la même chose, et le terme à retenir dans ce guide reste à trancher `[?]`. Les trois compagnies ont les mêmes **récompenses** ; seules les cibles et les lieux changent.
 
 | Rang | Condition | Récompense totale |
 |---|---|---|
@@ -25,14 +26,14 @@ Le **carnet de chasse** (*hunting log*) de la compagnie donne des **sceaux** (pa
 Le carnet est aussi une condition de grade : le rang 1 pour adjudant, le rang 2 pour sous-lieutenant `[R]` : [[game.systemes.grandes-compagnies.grades-et-promotions]].
 
 ## Exemple : rang 1 des Immortels `[R]`
-Amalj'aa Hunter ×3 (Thanalan oriental, Sandgate X:19 Y:28), Doctore ×3 (Halatali), Firemane ×1 (Halatali), Thunderclap Guivre ×1 (Halatali), Sylvan Sough ×3 (Forêt de l'est, X:19 Y:21), Kobold Footman ×3 et Kobold Pickman ×3 (Haute-Noscea, X:11 Y:22), Amalj'aa Seer ×3 (Thanalan du sud, X:20 Y:15), Ixali Lightwing ×3 (Forêt du nord, X:22 Y:28), Ixali Boundwing ×1 (Hautes terres du Coerthas central, X:32 Y:27).
+Chasseur amalj'aa (*Amalj'aa Hunter*) ×3 (Thanalan oriental, Le Seuil de sable, *Sandgate*, X:19 Y:28), laniste (*doctore*) ×3 (Halatali), Crin-de-feu (*Firemane*) ×1 (Halatali), guivre foudroyante (*Thunderclap Guivre*) ×1 (Halatali), murmureur sylvain (*Sylvan Sough*) ×3 (Forêt de l'est, X:19 Y:21), fantassin kobold (*Kobold Footman*) ×3 et piocheur kobold (*Kobold Pickman*) ×3 (Haute-Noscea, X:11 Y:22), voyant amalj'aa (*Amalj'aa Seer*) ×3 (Thanalan méridional, X:20 Y:15), Ixal aile-légère (*Ixali Lightwing*) ×3 (Forêt du nord, X:22 Y:28), Ixal aile-garrottée (*Ixali Boundwing*) ×1 (Hautes terres du Coerthas central, X:32 Y:27).
 
-Les listes des autres rangs et compagnies sont sur Console Games Wiki (*Maelstrom Hunting Log*, *Immortal Flames Hunting Log*, *Order of the Twin Adder Hunting Log*) `[R]`. Les noms de monstres sont en anglais ici faute de source française lue `[?]`.
+Les listes des autres rangs et compagnies sont sur Console Games Wiki (*Maelstrom Hunting Log*, *Immortal Flames Hunting Log*, *Order of the Twin Adder Hunting Log*) `[R]`. Les noms français des monstres viennent des données du jeu `[O]`.
 
 ## Récompense de haut fait
 Terminer le carnet de sa compagnie offre une mascotte, « Pantin P003 » (*Mammet #003* ; Maelstrom : P003L, Deux Vipères : P003G `[O]`) `[R]`.
 
-Les donjons de départ de la liste (Halatali, Sunken Temple of Qarn, Wanderer's Palace) comptent pour plusieurs cibles à la fois : voir [[game.systemes.donjons.carrefour]].
+Les donjons de départ de la liste (Halatali ; Le Temple enseveli de Qarn, *The Sunken Temple of Qarn* ; Le Palais du Vagabond, *The Wanderer's Palace*) comptent pour plusieurs cibles à la fois : voir [[game.systemes.donjons.carrefour]].
 
 
 Voir aussi : [[game.systemes.grandes-compagnies.carrefour]] pour tout le sujet des grandes compagnies.

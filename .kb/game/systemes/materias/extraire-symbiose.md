@@ -6,18 +6,19 @@ resume: "À symbiose 100 % on extrait une matéria sans perdre l'objet ; la quê
 tags: [materias, extraction, symbiose, spiritbond]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-b.md#materias
   - https://ffxiv.consolegameswiki.com/wiki/Materia
+  - sources/game/audit-systemes.md
 liens: [game.systemes.materias.carrefour]
 ---
 Contexte : la symbiose (*spiritbond*) mesure combien un équipement a servi. Retour : [[game.systemes.materias.carrefour]].
 
-**Déblocage** : quête « Matérialisation spirituelle » (*Forging the Spirit*) `[O]` ; PNJ Swynbroes au Brasier ; niveau 19, tout job. `[R]`
+**Déblocage** : quête « Matérialisation spirituelle » (*Forging the Spirit*) `[O]` ; PNJ Swynbroes aux Fumerolles (*The Bonfire*) ; niveau 19, tout job. `[R]`
 
-**Extraire** : équipement à symbiose 100 % (« pop » et éclair, chat) ; on obtient une matéria, l'objet reste et retombe à 1 %. Patch 7.4 : plus de confirmation. `[R]`
+**Extraire** (en jeu « Matérialiser », *Extract Materia*) : équipement à symbiose 100 % (« pop » et éclair, chat) ; on obtient une matéria, l'objet reste et retombe à 1 %. Patch 7.4 : plus de confirmation. `[R]`
 
 **Monter la symbiose**
 - Combat : par donjon ou FATE terminé, pas par monstre ; lent. `[R]`

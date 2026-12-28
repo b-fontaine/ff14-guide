@@ -6,11 +6,12 @@ resume: "Quatre lieux existent : Sinus Ardorum (7.21), Phaenna (7.31), Oizys (7.
 tags: ["exploration-cosmique", "planetes", "sinus-ardorum", "phaenna", "oizys", "auxesia"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/exploration-reliques.md#exploration-cosmique
+  - sources/game/audit-systemes.md
 liens: ["game.extensions.evercold.carrefour", "game.systemes.exploration-cosmique.carrefour", "game.systemes.exploration-cosmique.missions"]
 ---
 | Lieu | Patch | Date | Description |
@@ -22,7 +23,7 @@ liens: ["game.extensions.evercold.carrefour", "game.systemes.exploration-cosmiqu
 
 `[R]` Console Games Wiki (historique de la page). Les noms de lieux sont les mêmes en français `[O]`. Chaque planète s'ouvre par une quête de Searchingway (niveau 10) après la précédente. `[R]`
 
-Fonctionnement commun : une base (camp) plus une zone extérieure pour les missions ; le développement de la planète est propre à chaque monde de jeu ; on peut y rejoindre des groupes ; **vol interdit** ; durée de visite non limitée. Un système de navette « cosmoliner » apparaît quand la zone atteint le stade 3 de développement (très vite après la sortie). `[R]`
+Fonctionnement commun : une base (camp) plus une zone extérieure pour les missions ; le développement de la planète est propre à chaque monde de jeu ; on peut y rejoindre des groupes ; **vol interdit** ; durée de visite non limitée. Un système de cosmo-navettes (*cosmoliner*) apparaît quand la zone atteint le stade 3 de développement (très vite après la sortie). `[R]`
 
 Prochaines planètes : « de nouvelles planètes sortiront avec de futurs patchs » ; rien n'est annoncé pour la 7.58 dans les sources lues `[?]`. Voir aussi [[game.extensions.evercold.carrefour]].
 

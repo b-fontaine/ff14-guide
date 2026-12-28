@@ -15,7 +15,7 @@ publics:
 - extension
 - reprise
 patch: '7.58'
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -24,6 +24,7 @@ sources:
 - sources/game/systemes-a.md
 - https://ffxivcollect.com/mounts
 - sources/recherche/2026-12-06-verification-faits-de-jeu.md
+- sources/game/audit-systemes.md
 liens:
 - game.systemes.montures.carrefour
 - game.systemes.montures.defis-extremes-arr-heavensward
@@ -34,9 +35,9 @@ liens:
 ---
 Chaque extension a des **défis extrêmes** (*extreme trials*, ceux qui donnent une monture) : combats à 8 joueurs plus difficiles que la version normale, réservés au niveau maximum de l'extension en principe. Source : FFXIV Collect pour les montures, pages de quêtes de Console Games Wiki pour les séries `[R]` ; noms de défis en français : XIVAPI `[O]`.
 
-**Monture finale d'une série** : posséder toutes les montures d'une extension déclenche une quête qui offre la monture finale (Kirin, Hôô, etc.). Pour l'extension d'ARR, il en faut 6 (le Cauchemar, *Nightmare*, n'est pas requis) ; pour les autres, 7 `[R]`.
+**Monture finale d'une série** : posséder toutes les montures d'une extension déclenche une quête qui offre la monture finale (Kirin, Hôô, etc.). Pour l'extension d'ARR, il en faut 6 (l'Alicorne de jais, *Nightmare*, n'est pas requise) ; pour les autres, 7 `[R]`.
 
-Pour un joueur occasionnel : **peu réaliste**. Il faut un groupe motivé (la monture est un tirage aléatoire, donc rarement obtenue du premier coup `[M]`) ; refaire les anciens défis en les surclassant est possible mais reste une affaire de séances organisées `[M]`. Les défis dits « Ballade du ménestrel » (*Minstrel's Ballad*) sont aussi des défis extrêmes.
+Pour un joueur occasionnel : **peu réaliste**. Il faut un groupe motivé (la monture est un tirage aléatoire, donc rarement obtenue du premier coup `[M]`) ; refaire les anciens défis en les surclassant est possible mais reste une affaire de séances organisées `[M]`. Les défis dont le nom anglais commence par *The Minstrel's Ballad* (en français, le nom seul : Le règne de Thordan, L'ire de Nidhogg...) sont aussi des défis extrêmes.
 
 ## Les séries, par groupe d'extensions
 

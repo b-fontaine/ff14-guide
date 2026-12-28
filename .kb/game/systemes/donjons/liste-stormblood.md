@@ -6,11 +6,13 @@ resume: "Tous les donjons de Stormblood avec IL, type et quêtes de déblocage d
 tags: ["donjons", "stormblood", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.stormblood.carrefour", "game.systemes.donjons.carrefour"]
 ---
 
@@ -37,7 +39,7 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 | Les Ténèbres de Ghimlyt — The Ghimlyt Dark | 70 | 360 | donjons avancés | épopée (scénario principal) |
 
 Repères :
-- Cinq donjons de montée de niveau, puis les donjons de niveau 70 de l'épopée (Ala Mhigo, Skalla, L'Escarre, Ténèbres de Ghimlyt).
-- Le Château de Kugane, Le Temple du Poing, Hells' Lid, Le Continuum fractal (brutal), Le Compas de l'Hirondelle et L'Arboretum (brutal) sont optionnels ; le classement de Hells' Lid et du Compas de l'Hirondelle reste à confirmer en jeu `[?]`. (La série « Conte des quatre animaux sacrés » citée auparavant est introuvable dans les données du jeu : retirée.)
+- Cinq donjons de montée de niveau, puis les donjons de niveau 70 de l'épopée (Ala Mhigo, La Cité engloutie de Skalla, L'Escarre, Les Ténèbres de Ghimlyt).
+- Le Château de Kugane, Le Temple du Poing, Le Couvercle des enfers, Le Continuum fractal (brutal), Le Compas de l'Hirondelle et L'Arboretum Sainte-Mocianne (brutal) sont optionnels ; le classement du Couvercle des enfers et du Compas de l'Hirondelle reste à confirmer en jeu `[?]`. (La série « Conte des quatre animaux sacrés » citée auparavant est introuvable dans les données du jeu : retirée.)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.stormblood.carrefour]], [[game.systemes.donjons.carrefour]].

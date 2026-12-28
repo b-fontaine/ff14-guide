@@ -6,10 +6,12 @@ resume: "Les raids de l'extension en cours limitent le butin à un jeton par com
 tags: ["raids", "butin", "hebdomadaire", "jetons", "reset"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.roulettes.reinitialisation", "game.systemes.roulettes.recompenses-quotidiennes", "game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour"]
 ---
 

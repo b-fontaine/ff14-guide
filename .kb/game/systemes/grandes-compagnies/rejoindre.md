@@ -6,12 +6,13 @@ resume: "On rejoint sa compagnie par une quête d'épopée de niveau 20 auprès 
 tags: [grande-compagnie, quete, niveau-20, adhesion, officier-du-personnel]
 publics: [essai, reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#grandes-compagnies-general
   - sources/game/systemes-a.md
   - https://ffxiv.consolegameswiki.com/wiki/Grand_Company
+  - sources/game/audit-systemes.md
 liens: [game.guides.debuter.priorites-epopee, game.systemes.grandes-compagnies.choisir, game.systemes.montures.premier-chocobo, game.systemes.grandes-compagnies.sceaux-de-compagnie, game.systemes.grandes-compagnies.carrefour]
 ---
 ## Avant
@@ -30,7 +31,7 @@ liens: [game.guides.debuter.priorites-epopee, game.systemes.grandes-compagnies.c
 | Immortels | « Pour la prospérité d'Ul'dah » (*For Coin and Country*) |
 
 4. Récompense : le grade de **soldat 3e classe** (*Private Third Class*), 200 sceaux de compagnie, et le droit d'acheter la licence de chocobo `[R]`.
-5. Avec le pack « Tales of Adventure » (saut d'histoire de la boutique), on est inscrit automatiquement dans la compagnie de sa cité de départ `[R]`.
+5. Avec le pack « Contes d'aventures » (*Tales of Adventure*, saut d'histoire de la boutique), on est inscrit automatiquement dans la compagnie de sa cité de départ `[R]`.
 
 ## Ensuite
 - Obtenir le chocobo : [[game.systemes.montures.premier-chocobo]].

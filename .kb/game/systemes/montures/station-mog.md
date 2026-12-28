@@ -6,13 +6,14 @@ resume: "La boutique en ligne (Station Mog) vend une cinquantaine de montures co
 tags: [monture, station-mog, boutique, payant, premium]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-a.md#montures-liste
   - sources/game/systemes-a.md#montures-noms-fr
   - https://ffxivcollect.com/mounts
+  - sources/game/audit-systemes.md
 liens: [api.editeur.station-mog.carrefour, game.systemes.montures.evenements-saisonniers, game.systemes.montures.parrainage-et-collector, game.systemes.montures.vitesse-de-monture, game.systemes.montures.plusieurs-places, game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
 La **Station Mog** est la boutique du compte Square Enix (achats en argent réel). Voir [[api.editeur.station-mog.carrefour]] pour la boutique elle-même. Les prix ne sont pas lus ici `[?]` : ils changent selon la région et la date.
@@ -58,7 +59,7 @@ Source : FFXIV Collect `[R]`, groupe « Premium » dont une source est la boutiq
 
 ## Lecture
 - **Aucune monture de la boutique n'est nécessaire** pour progresser `[M]`.
-- **Bonus de vitesse précoce** : SDS Fenrir, Garlond GL-IS et Hardy-Daytona roulent plus vite avant d'avoir les améliorations de zone ; au patch 8.0, la page annonce que ce bonus s'appliquera à toutes les montures dès qu'on en possède une `[?]` : [[game.systemes.montures.vitesse-de-monture]].
+- **Bonus de vitesse précoce** : SLE Fenrir, Garlond GL-IS et Hardy-Daytona roulent plus vite avant d'avoir les améliorations de zone ; au patch 8.0, la page annonce que ce bonus s'appliquera à toutes les montures dès qu'on en possède une `[?]` : [[game.systemes.montures.vitesse-de-monture]].
 - Les montures à plusieurs places sont signalées dans la colonne Monture : [[game.systemes.montures.plusieurs-places]].
 
 

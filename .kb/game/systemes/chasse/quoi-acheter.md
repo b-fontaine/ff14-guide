@@ -6,22 +6,23 @@ resume: "Les insignes de chasse s'échangent contre de l'équipement de rattrapa
 tags: ["chasse", "achats", "equipement", "insignes"]
 publics: ["reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#chasse
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.chasse.monnaies-et-recompenses", "game.systemes.aleas.rangs-partages-et-gemmes", "game.systemes.chasse.carrefour"]
 ---
 
 Les insignes de chasse se dépensent chez le PNJ de l'extension concernée ([[game.systemes.chasse.monnaies-et-recompenses]]). Cette note résume ce qu'on peut y trouver ; le catalogue exact n'a pas été relu pour ce lot `[?]`.
 
 ## Ce que le wiki indique `[R]`
-- HW (insignes Centurio) : armes, armures et accessoires autrefois obtenus avec des mémoquartz de l'époque (Droit et Ésotérisme).
-- SB (Centurio) : idem avec Vérité et Création.
-- ShB (insignes de chasse) : équipement autrefois acheté en Goétia et Fantasmagorie.
-- EW (insignes de chasse) : équipement d'Aphorisme et Astronomie.
-- DT (insignes de chasse) : équipement d'Esthétique.
+- HW (insignes Centurio) : armes, armures et accessoires autrefois obtenus avec des mémoquartz de l'époque (juridiques (*Law*) et ésotériques (*Esoterics*)).
+- SB (Centurio) : idem avec les mémoquartz véridiques (*Verity*) et cosmogoniques (*Creation*).
+- ShB (insignes de chasse) : équipement autrefois acheté en mémoquartz goétiques (*Goetia*) et fantasmagoriques (*Phantasmagoria*).
+- EW (insignes de chasse) : équipement des mémoquartz aphoristiques (*Aphorism*) et astronomiques (*Astronomy*).
+- DT (insignes de chasse) : équipement des mémoquartz esthétiques (*Aesthetics*).
 
 ## Conseils `[M]`
 - Pour monter un job dans une extension (niveaux 51 à 99), l'équipement des PNJ de chasse est un bon point de départ gratuit en termes de mémoquartz.

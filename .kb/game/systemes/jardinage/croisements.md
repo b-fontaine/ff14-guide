@@ -6,9 +6,9 @@ resume: Deux espèces plantées côte à côte peuvent donner une graine nouvell
 tags: [jardinage, croisement, graines, ffxivgardening]
 publics: [niveau-max]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: R
-sources: [sources/game/systemes-d.md#jardinage]
+sources: [sources/game/systemes-d.md#jardinage, sources/game/audit-systemes.md]
 liens: [game.systemes.jardinage.ce-qui-vaut-la-peine, game.systemes.jardinage.materiel-et-lieux]
 ---
 Le croisement (*crossbreeding*) est la seule façon d'obtenir certaines graines rares. `[R]` ffxivgardening.com.
@@ -25,7 +25,7 @@ Le croisement (*crossbreeding*) est la seule façon d'obtenir certaines graines 
 
 ## Où lire les tableaux
 - Page « Crossbreed Diagrams », « Seed List » et tableur communautaire de ffxivgardening.com. Dans ma lecture, les recettes (graine A + graine B = résultat) sont des images : non lisibles, donc non recopiées ici. `[?]`
-- Exemples de graines « croisement seul » : Gysahl Greens, Curiel Root, Mimett Gourd, Pahsana Fruit, Sylkis Bud, Tantalplant, Thavnairian Onion. `[R]`
-- À retenir : la page propose six schémas pour l'oignon de Thavnairian. `[R]`
+- Exemples de graines « croisement seul » : Légumes de Gysahl (*Gysahl Greens*), Carotte de Curiel (*Curiel Root*), Potiron de Mimett (*Mimett Gourd*), Tomate de Pahsana (*Pahsana Fruit*), Artichaut de Sylkis (*Sylkis Bud*), Aubergine de Tantal (*Tantalplant*), Oignon de Thavnair (*Thavnairian Onion*). `[R]`
+- À retenir : la page propose six schémas pour l'Oignon de Thavnair. `[R]`
 
 Ne rien conclure d'une recette entendue ailleurs sans la comparer à ces tableaux. Pour un joueur occasionnel, un croisement long est une activité de fond : voir [[game.systemes.jardinage.ce-qui-vaut-la-peine]].

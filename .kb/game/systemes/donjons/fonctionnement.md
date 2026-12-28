@@ -6,10 +6,12 @@ resume: "Un donjon se fait à 4 (tank, soigneur, 2 DPS) via l'Outil de mission ;
 tags: ["donjons", "synchronisation", "item-level", "etiquette", "outil-de-mission"]
 publics: ["essai", "reprise", "extension", "niveau-max", "tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.donjons.carrefour", "game.roles.tank.carrefour", "game.roles.soigneur.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.donjons.renforts-adjuration", "game.systemes.materias.carrefour", "game.glossaire.lexique.carrefour"]
 ---
 
@@ -27,9 +29,9 @@ Un donjon est une zone fermée, à parcourir à 4 joueurs pour battre plusieurs 
 ## Lancer un donjon
 1. Ouvrir l'Outil de mission (*Duty Finder*) `[O]`.
 2. Choisir le donjon ou une mission aléatoire (voir [[game.systemes.roulettes.carrefour]]) et s'inscrire avec le rôle voulu.
-3. Pour une équipe préparée, utiliser la Recherche d'équipe (*Party Finder*) `[O]`. Les réglages « Sans restriction » (désynchronisé) et « IL minimum » ne servent qu'aux anciens donjons ou aux joueurs avancés `[O]`.
-4. Un donjon fini peut être revisité librement en Mode exploration `[O]`.
-5. Un joueur seul peut utiliser les Renforts ou l'Adjuration : [[game.systemes.donjons.renforts-adjuration]].
+3. Pour une équipe préparée, utiliser la Recherche d'équipe (*Party Finder*) `[O]`. Les réglages « Sans restriction » (*Unrestricted Party*, désynchronisé) et « Niveau d'objet minimum » (*Minimum IL*) ne servent qu'aux anciens donjons ou aux joueurs avancés `[O]`.
+4. Un donjon fini peut être revisité librement en Mode exploration (*Explorer Mode*) `[O]`.
+5. Un joueur seul peut utiliser les Renforts (*Duty Support*) ou l'Adjuration (*Trust*) : [[game.systemes.donjons.renforts-adjuration]].
 
 ## Récompenses
 - Depuis la 6.0 les monstres ordinaires ne donnent plus d'XP : elle est versée à la mort des boss et à la fin du donjon `[R]`.

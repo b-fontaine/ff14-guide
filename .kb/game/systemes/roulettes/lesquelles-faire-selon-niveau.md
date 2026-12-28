@@ -6,11 +6,12 @@ resume: "De 16 à 49 : gain de niveaux ; 50 à 99 : défis, raids en alliance, r
 tags: ["roulettes", "niveau", "leveling", "conseils"]
 publics: ["essai", "reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#roulettes
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.roulettes.recompenses-quotidiennes", "game.systemes.roulettes.bonus-de-role-en-demande", "game.systemes.roulettes.reinitialisation", "game.guides.niveau-max.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.roulettes.carrefour"]
 ---
 
@@ -18,7 +19,7 @@ Quand on joue une heure le soir, mieux vaut choisir la mission aléatoire qui ra
 
 ## Niveaux 1 à 49
 - Dès le niveau 10 : opérations de guilde (courtes, peu d'XP) `[R]`.
-- Dès le niveau 16 (après Sastasha et L'Hypogée de Tam-Tara) : **gain de niveaux**, la plus rentable : XP bonus importante et gils/insignes `[R]`.
+- Dès le niveau 16 (après Sastasha et L'Hypogée de Tam-Tara, *The Tam-Tara Deepcroft*) : **gain de niveaux**, la plus rentable : XP bonus importante et gils/sceaux de compagnie (*Company Seals*) `[R]`.
 
 ## Niveaux 50 à 79
 - **Épopée** (niv. 50) et **donjons avancés** dès que débloquées ; **défis** dès 2 défis ; **raids en alliance** (niv. 50, IL 70) et **raids normaux** (niv. 60) ; chacune compte comme une mission aléatoire séparée par jour `[R]`.

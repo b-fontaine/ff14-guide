@@ -6,13 +6,14 @@ resume: "Le Front sud de Bozja et les Hauts plateaux de Zadnor sont des champs d
 tags: ["bozja", "zadnor", "shadowbringers", "exploration", "carrefour"]
 publics: ["reprise", "extension"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/exploration-reliques.md#bozja
+  - sources/game/audit-systemes.md
 liens: ["game.extensions.shadowbringers.carrefour", "game.reliques.armes-resistance.carrefour", "game.systemes.bozja.actions-oubliees", "game.systemes.bozja.castrum-delubrum", "game.systemes.bozja.conseils", "game.systemes.bozja.deblocage", "game.systemes.bozja.escarmouches-affrontements", "game.systemes.bozja.rang-et-faits-d-armes", "game.systemes.bozja.xp-80-90", "game.systemes.bozja.zadnor", "game.systemes.zones-exploration.carrefour"]
 ---
-« Save the Queen: Blades of Gunnhildr » est la série d'opérations de terrain de Shadowbringers : deux champs de bataille (Front sud de Bozja, Hauts plateaux de Zadnor), des raids (Castrum Lacus Litore, Delubrum Reginae, Le Dalriada) et l'arme relique de la Résistance. Tu y es synchronisé niveau 80, avec un équipement de niveau d'objet 430 fixe. `[R]`
+« Garde-la-Reine » (*Save the Queen: Blades of Gunnhildr*) est la série de missions d'exploration (*Field Operations*) de Shadowbringers : deux champs de bataille (Front sud de Bozja, Hauts plateaux de Zadnor), des raids (Castrum Lacus Litore, Delubrum Reginae, Le Dalriada) et l'arme relique de la Résistance. Tu y es synchronisé niveau 80, avec un équipement de niveau d'objet 430 fixe. `[R]`
 
 - [[game.systemes.bozja.deblocage]] : quêtes, PNJ, coordonnées, prérequis.
 - [[game.systemes.bozja.rang-et-faits-d-armes]] : rang de résistant, pts de faits d'armes (*mettle*).

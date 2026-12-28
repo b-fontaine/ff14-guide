@@ -6,56 +6,56 @@ resume: Quarante vues de A Realm Reborn avec zone, coordonnées, météo, heure 
 tags: [carnet-exploration, arr, liste, coordonnees]
 publics: [reprise]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: R
-sources: [sources/game/systemes-d.md#carnet-exploration, sources/recherche/2026-12-06-verification-faits-de-jeu.md]
+sources: [sources/game/systemes-d.md#carnet-exploration, sources/recherche/2026-12-06-verification-faits-de-jeu.md, sources/game/audit-systemes.md]
 liens: [game.systemes.carnet-exploration.arr-41-a-80, game.systemes.carnet-exploration.deblocage-et-fonctionnement]
 ---
-Les entrées 1 à 40 du carnet. Source : Console Games Wiki, page Sightseeing Log (`[R]`). Météo en français officiel `[O]` ; zones et noms d'entrées en anglais (français non lu). Les heures sont celles d'Éorzéa (24 h) ; les émotes sont données avec leur commande anglaise.
+Les entrées 1 à 40 du carnet. Source : Console Games Wiki, page Sightseeing Log (`[R]`). Noms des entrées, zones et émotes en français officiel, lus dans les données du jeu (feuilles `Adventure`, `PlaceName`, `Emote`) `[O]`, avec l'anglais en italique à la première mention ; météo en français officiel `[O]`. Les heures sont celles d'Éorzéa (24 h). Coordonnées, météo et heures viennent du wiki `[R]`.
 
 Les entrées 41 à 80 : [[game.systemes.carnet-exploration.arr-41-a-80]]. Règles : [[game.systemes.carnet-exploration.deblocage-et-fonctionnement]].
 
 | # | Nom | Zone | X, Y | Météo | Heure d'Éorzéa | Émote |
 |---|---|---|---|---|---|---|
-| 1 | Barracuda Piers | Limsa Lominsa - Le Tillac | 9.5, 7.8 | Clair ou Dégagé | 08h-12h | Lookout |
-| 2 | The Astalicia | Limsa Lominsa - L'Entrepont | 7.1, 15.1 | Clair ou Dégagé | 18h-05h | Lookout |
-| 3 | Seasong Grotto | Middle La Noscea | 20.3, 19.1 | Pluie ou Pluie torrentielle | 05h-08h | Pray |
-| 4 | The Skylift | Middle La Noscea | 16.0, 17.3 | Clair ou Dégagé | 12h-17h | Lookout |
-| 5 | La Thagran Eastroad | Middle La Noscea | 25.3, 27.5 | Couvert | 08h-12h | Lookout |
-| 6 | The Salt Strand | Lower La Noscea | 23.1, 40.2 | Clair ou Dégagé | 18h-05h | Lookout |
-| 7 | Red Rooster Stead | Lower La Noscea | 33.5, 19.3 | Brouillard | 05h-08h | Lookout |
-| 8 | Brewer's Beacon | Western La Noscea | 29.9, 30.7 | Clair ou Dégagé | 05h-08h | Lookout |
-| 9 | The Leatherworkers' Guild | Old Gridania | 12.8, 7.8 | Couvert | 12h-17h | Lookout |
-| 10 | Apkallu Falls | Old Gridania | 10.8, 6.4 | Clair ou Dégagé | 18h-05h | Lookout |
-| 11 | Bentbranch Meadows | Central Shroud | 21.8, 21.8 | Clair ou Dégagé | 12h-17h | Sit |
-| 12 | The Sanctum of the Twelve | East Shroud | 17.6, 18.2 | Clair ou Dégagé | 08h-12h | Pray |
-| 13 | Little Solace | East Shroud | 22.3, 26.2 | Clair ou Dégagé | 18h-05h | Lookout |
-| 14 | Royal Promenade | Ul'dah - Faubourg de Thal | 11.1, 11.6 | Clair ou Dégagé | 05h-08h | Salute |
-| 15 | The Gold Court | Ul'dah - Faubourg de Thal | 11.5, 11.2 | Couvert | 12h-17h | Lookout |
-| 16 | The Jewel of the Desert | Western Thanalan | 22.3, 22.3 | Clair ou Dégagé | 18h-05h | Lookout |
-| 17 | The Ruins of Sil'dih | Central Thanalan | 15.9, 22.9 | Brouillard | 08h-12h | Lookout |
-| 18 | The Lonely Giant | Eastern Thanalan | 19.5, 24.7 | Pluie ou Pluie torrentielle | 17h-18h | Comfort |
-| 19 | The Invisible City | Eastern Thanalan | 14.3, 18.5 | Couvert | 08h-12h | Lookout |
-| 20 | Highbridge | Eastern Thanalan | 21.0, 20.7 | Clair ou Dégagé | 05h-08h | Pray |
-| 21 | Woad Whisper Canyon | Middle La Noscea | 20.0, 13.1 | Clair ou Dégagé | 12h-17h | Lookout |
-| 22 | Summerford Farms | Middle La Noscea | 25.7, 17 | Clair ou Dégagé | 05h-08h | Lookout |
-| 23 | The Grey Fleet | Lower La Noscea | 31.5, 12.7 | Pluie ou Pluie torrentielle | 12h-17h | Lookout |
-| 24 | Hidden Falls | Eastern La Noscea | 32.6, 23.5 | Clair ou Dégagé | 08h-12h | Sit |
-| 25 | Gullperch Tower | Eastern La Noscea | 29.6, 33.8 | Pluie ou Pluie torrentielle | 18h-05h | Lookout |
-| 26 | The Navigator | Western La Noscea | 26.9, 26.6 | Clair ou Dégagé | 17h-18h | Pray |
-| 27 | The Ship Graveyard | Western La Noscea | 17.1, 36.2 | Vents violents | 18h-05h | Lookout |
-| 28 | Camp Skull Valley | Western La Noscea | 22.8, 22.4 | Clair ou Dégagé | 08h-12h | Lookout |
-| 29 | Tidegate | Western La Noscea | 19.4, 23.1 | Clair ou Dégagé | 12h-17h | Lookout |
-| 30 | Camp Bronze Lake | Upper La Noscea | 30.8, 22.4 | Clair ou Dégagé | 17h-18h | Lookout |
-| 31 | Thalaos | Upper La Noscea | 12.9, 22.0 | Clair ou Dégagé | 12h-17h | Lookout |
-| 32 | Jijiroon's Trading Post | Upper La Noscea | 29.1, 25.4 | Orages violents | 18h-05h | Lookout |
-| 33 | The Floating City of Nym | Outer La Noscea | 12.7, 15.1 | Clair ou Dégagé | 18h-05h | Lookout |
-| 34 | Camp Overlook | Outer La Noscea | 17.1, 16.3, Z 0.8 | Couvert | 05h-08h | Lookout |
-| 35 | U'Ghamaro Mines | Outer La Noscea | 23.4, 11.7, Z 0.7 | Clair ou Dégagé | 12h-17h | Lookout |
-| 36 | The Hermit's Hovel | Outer La Noscea | 15.4, 10.1 | Pluie ou Pluie torrentielle | 18h-05h | Sit |
-| 37 | The Carline Canopy | New Gridania | 14.3, 14.3 | Clair ou Dégagé | 08h-12h | Lookout |
-| 38 | The Lancers' Guild | Old Gridania | 14.2, 5.9 | Pluie ou Pluie torrentielle | 05h-08h | Lookout |
-| 39 | The Bannock | Central Shroud | 23.4, 19.9 | Pluie ou Pluie torrentielle | 05h-08h | Lookout |
-| 40 | Haukke Manor | Central Shroud | 13.6, 23.1 | Clair ou Dégagé | 18h-05h | Lookout |
+| 1 | Quais du barracuda (*Barracuda Piers*) | Limsa Lominsa - Le Tillac | 9.5, 7.8 | Clair ou Dégagé | 08h-12h | Scruter (*Lookout*) |
+| 2 | Astalicia (*The Astalicia*) | Limsa Lominsa - L'Entrepont | 7.1, 15.1 | Clair ou Dégagé | 18h-05h | Scruter |
+| 3 | Stèle du chant marin (*Seasong Grotto*) | Noscea centrale | 20.3, 19.1 | Pluie ou Pluie torrentielle | 05h-08h | Prier (*Pray*) |
+| 4 | Ascenciel (*The Skylift*) | Noscea centrale | 16.0, 17.3 | Clair ou Dégagé | 12h-17h | Scruter |
+| 5 | Route orientale de la Thagran (*La Thagran Eastroad*) | Noscea centrale | 25.3, 27.5 | Couvert | 08h-12h | Scruter |
+| 6 | Atolls de sel (*The Salt Strand*) | Basse-Noscea | 23.1, 40.2 | Clair ou Dégagé | 18h-05h | Scruter |
+| 7 | Métairie du Coq rouge (*Red Rooster Stead*) | Basse-Noscea | 33.5, 19.3 | Brouillard | 05h-08h | Scruter |
+| 8 | Phare des Brasseurs (*Brewer's Beacon*) | Noscea occidentale | 29.9, 30.7 | Clair ou Dégagé | 05h-08h | Scruter |
+| 9 | Guilde des tanneurs (*The Leatherworkers' Guild*) | Vieille Gridania | 12.8, 7.8 | Couvert | 12h-17h | Scruter |
+| 10 | Chutes de l'Apkallu (*Apkallu Falls*) | Vieille Gridania | 10.8, 6.4 | Clair ou Dégagé | 18h-05h | Scruter |
+| 11 | Ranch de Brancharquée (*Bentbranch Meadows*) | Forêt centrale | 21.8, 21.8 | Clair ou Dégagé | 12h-17h | S'asseoir (*Sit*) |
+| 12 | Sanctuaire des Douze (*The Sanctum of the Twelve*) | Forêt de l'est | 17.6, 18.2 | Clair ou Dégagé | 08h-12h | Prier |
+| 13 | Le Refuge (*Little Solace*) | Forêt de l'est | 22.3, 26.2 | Clair ou Dégagé | 18h-05h | Scruter |
+| 14 | Promenade royale (*Royal Promenade*) | Ul'dah - Faubourg de Thal | 11.1, 11.6 | Clair ou Dégagé | 05h-08h | Saluer (*Salute*) |
+| 15 | Cour dorée (*The Gold Court*) | Ul'dah - Faubourg de Thal | 11.5, 11.2 | Couvert | 12h-17h | Scruter |
+| 16 | Ul'dah (*The Jewel of the Desert*) | Thanalan occidental | 22.3, 22.3 | Clair ou Dégagé | 18h-05h | Scruter |
+| 17 | Vestiges de Sil'dih (*The Ruins of Sil'dih*) | Thanalan central | 15.9, 22.9 | Brouillard | 08h-12h | Scruter |
+| 18 | Le géant solitaire (*The Lonely Giant*) | Thanalan oriental | 19.5, 24.7 | Pluie ou Pluie torrentielle | 17h-18h | Consoler (*Comfort*) |
+| 19 | La Cité invisible (*The Invisible City*) | Thanalan oriental | 14.3, 18.5 | Couvert | 08h-12h | Scruter |
+| 20 | Le Viaduc (*Highbridge*) | Thanalan oriental | 21.0, 20.7 | Clair ou Dégagé | 05h-08h | Prier |
+| 21 | Canyon des Chuchotements (*Woad Whisper Canyon*) | Noscea centrale | 20.0, 13.1 | Clair ou Dégagé | 12h-17h | Scruter |
+| 22 | Vergers d'Estival (*Summerford Farms*) | Noscea centrale | 25.7, 17 | Clair ou Dégagé | 05h-08h | Scruter |
+| 23 | Flotte grise (*The Grey Fleet*) | Basse-Noscea | 31.5, 12.7 | Pluie ou Pluie torrentielle | 12h-17h | Scruter |
+| 24 | Chute cachée (*Hidden Falls*) | Noscea orientale | 32.6, 23.5 | Clair ou Dégagé | 08h-12h | S'asseoir par terre (*Sit on Ground*) |
+| 25 | Tour de la Mouette (*Gullperch Tower*) | Noscea orientale | 29.6, 33.8 | Pluie ou Pluie torrentielle | 18h-05h | Scruter |
+| 26 | Statue de Llymlaen (*The Navigator*) | Noscea occidentale | 26.9, 26.6 | Clair ou Dégagé | 17h-18h | Prier |
+| 27 | Cimetière de bateaux (*The Ship Graveyard*) | Noscea occidentale | 17.1, 36.2 | Vents violents | 18h-05h | Scruter |
+| 28 | Camp de la vallée du Crâne (*Camp Skull Valley*) | Noscea occidentale | 22.8, 22.4 | Clair ou Dégagé | 08h-12h | Scruter |
+| 29 | Barrages du nord et du sud (*Tidegate*) | Noscea occidentale | 19.4, 23.1 | Clair ou Dégagé | 12h-17h | Scruter |
+| 30 | Camp du lac d'Airain (*Camp Bronze Lake*) | Haute-Noscea | 30.8, 22.4 | Clair ou Dégagé | 17h-18h | Scruter |
+| 31 | Thalaos | Haute-Noscea | 12.9, 22.0 | Clair ou Dégagé | 12h-17h | Scruter |
+| 32 | Comptoir de Jijiroon (*Jijiroon's Trading Post*) | Haute-Noscea | 29.1, 25.4 | Orages violents | 18h-05h | Scruter |
+| 33 | Cité flottante de Nym (*The Floating City of Nym*) | Noscea extérieure | 12.7, 15.1 | Clair ou Dégagé | 18h-05h | Scruter |
+| 34 | Camp du Guet (*Camp Overlook*) | Noscea extérieure | 17.1, 16.3, Z 0.8 | Couvert | 05h-08h | Scruter |
+| 35 | Mines d'U'Ghamaro (*U'Ghamaro Mines*) | Noscea extérieure | 23.4, 11.7, Z 0.7 | Clair ou Dégagé | 12h-17h | Scruter |
+| 36 | Masure de l'ermite (*The Hermit's Hovel*) | Noscea extérieure | 15.4, 10.1 | Pluie ou Pluie torrentielle | 18h-05h | S'asseoir |
+| 37 | Don de Figaga (*The Carline Canopy*) | Nouvelle Gridania | 14.3, 14.3 | Clair ou Dégagé | 08h-12h | Scruter |
+| 38 | Guilde des maîtres d'hast (*The Lancers' Guild*) | Vieille Gridania | 14.2, 5.9 | Pluie ou Pluie torrentielle | 05h-08h | Scruter |
+| 39 | Le Bannock (*The Bannock*) | Forêt centrale | 23.4, 19.9 | Pluie ou Pluie torrentielle | 05h-08h | Scruter |
+| 40 | Manoir des Haukke (*Haukke Manor*) | Forêt centrale | 13.6, 23.1 | Clair ou Dégagé | 18h-05h | Scruter |
 
 Deux vues indiquent aussi une hauteur (Z) à respecter : 34, 35.

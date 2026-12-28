@@ -6,24 +6,25 @@ resume: "Le chocobo monte du rang 1 au rang 20 ; il faut un oignon de Thavnair p
 tags: [chocobo, compagnon, rang, xp, oignon-de-thavnair]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-a.md#chocobo-compagnon-general
   - sources/game/systemes-a.md#chocobo-compagnon-rangs
   - https://ffxiv.consolegameswiki.com/wiki/Chocobo_Raising
+  - sources/game/audit-systemes.md
 liens: [game.systemes.defis.carrefour, game.systemes.chocobo-compagnon.ecurie-et-entrainement, game.systemes.jardinage.carrefour, game.systemes.chocobo-compagnon.carrefour, game.systemes.montures.premier-chocobo]
 ---
 Le compagnon suit **votre niveau** mais a son propre **rang** (1 à 20) `[R]`. Il gagne de l'expérience de compagnon quand il est invoqué et que vous tuez des monstres **proches de votre niveau**, ou grâce à l'écurie `[R]`. Il ne gagne rien avec l'XP d'aléa, de quête ou de levée `[R]`.
 
 ## Comment on gagne de l'XP
 - Tuer des monstres proches de votre niveau en zone ouverte (aléas synchronisés compris) `[R]`.
-- Défis du carnet « Bosom Buddies » : 20 monstres = 5 % de la barre du rang en cours, 100 monstres = 10 % `[R]`. Voir [[game.systemes.defis.carrefour]].
+- Défis du Carnet d'objectifs « Compagnon : ennemis vaincus I » et « II » (*Bosom Buddies I* et *II*) : 20 monstres = 5 % de la barre du rang en cours, 100 monstres = 10 % `[R]`. Voir [[game.systemes.defis.carrefour]].
 - Entraînement en écurie, une fois par heure : [[game.systemes.chocobo-compagnon.ecurie-et-entrainement]].
 
 ## Rang 10 et suivants
-Au rang 10, la barre se bloque ; il faut donner un **oignon de Thavnair** (`[O]` : oignon de Thavnair) pour passer chaque rang, jusqu'au rang 20 `[R]`. L'oignon ne s'utilise que barre pleine, un seul à la fois `[R]`. Il pousse en jardinage en 10 jours (arrosage toutes les 48 h) ou s'achète sur le tableau des ventes ; deux quêtes d'Heavensward en offrent chacune un (« Un régime de champion » et « Un équilibre à préserver » `[O]`) `[R]`. Voir [[game.systemes.jardinage.carrefour]]. Au total il faut environ 8 à 10 oignons `[R]`.
+Au rang 10, la barre se bloque ; il faut donner un **oignon de Thavnair** (*Thavnairian Onion*, `[O]`) pour passer chaque rang, jusqu'au rang 20 `[R]`. L'oignon ne s'utilise que barre pleine, un seul à la fois `[R]`. Il pousse en jardinage en 10 jours (arrosage toutes les 48 h) ou s'achète sur le tableau des ventes ; deux quêtes d'Heavensward en offrent chacune un (« Un régime de champion » (*Landing a Stable Job*) et « Un équilibre à préserver » (*A Hunter's True Nature*) `[O]`) `[R]`. Voir [[game.systemes.jardinage.carrefour]]. Au total il faut environ 8 à 10 oignons `[R]`.
 
 Au rang 20, le chocobo ne gagne plus rien `[R]`.
 
@@ -53,7 +54,7 @@ La ligne « rang 0 » est l'état de départ avant le premier rang `[?]`.
 | 18 | 3 400 000 | 18 020 | 0 53 % |
 | 19 | 3 620 000 | 18 100 | 0 5 % |
 
-Hauts faits associés : *Bosom Buddies I, II, III* (rangs 1, 5, 10) ; le palier III offre une tenue de chocobo `[R]`.
+Hauts faits associés : Mon fier destrier I, II et III (*Bosom Buddies I*, *II*, *III*) (rangs 1, 5, 10) ; le palier III offre une tenue de chocobo `[R]`.
 
 
 Voir aussi : [[game.systemes.chocobo-compagnon.carrefour]] pour tout le sujet du chocobo compagnon, [[game.systemes.montures.premier-chocobo]] pour obtenir le chocobo de départ.

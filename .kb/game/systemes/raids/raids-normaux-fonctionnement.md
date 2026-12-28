@@ -6,10 +6,12 @@ resume: "Un raid à 8 se joue par palier de 4 combats ; on s'inscrit à l'Outil 
 tags: ["raids", "raids-normaux", "huit-joueurs", "item-level"]
 publics: ["reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.raids.butin-hebdomadaire", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.carrefour"]
 ---
 
@@ -23,7 +25,7 @@ Les raids à 8 sont des suites de combats de boss, en équipe de 8 (2 groupes de
 ## Jouer
 1. S'inscrire à l'Outil de mission avec le rôle voulu `[O]` ; l'IL moyen doit atteindre le minimum du combat.
 2. Les raids de l'extension en cours sont aussi dans l'Outil de raid (*Raid Finder*) `[O]`.
-3. Les raids anciens se font en « Sans restriction » ou via la mission aléatoire des raids normaux (voir [[game.systemes.roulettes.liste-des-roulettes]]) `[R]`.
+3. Les raids anciens se font en « Sans restriction » (*Unrestricted Party*) ou via la Mission aléatoire : raids normaux (*Duty Roulette: Normal Raids*) (voir [[game.systemes.roulettes.liste-des-roulettes]]) `[R]`.
 
 ## Récompenses `[R]`
 - Pièces d'équipement ou jetons (« tokens ») à échanger chez un PNJ ; le dernier combat d'un palier donne une récompense de fin ; 7 de ces récompenses plus 500 mémoquartz plafonnés donnent une arme (4 plus tard) `[R]`.

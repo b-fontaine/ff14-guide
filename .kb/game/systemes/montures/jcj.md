@@ -1,20 +1,22 @@
 ---
 id: game.systemes.montures.jcj
-titre: "Montures du JcJ (Front, Festin, séries JcJ)"
+titre: "Montures du JcJ (Front, The Feast, séries JcJ)"
 type: reference
-resume: "Vingt et une montures viennent du JcJ : saisons du Festin (anciennes), séries JcJ de niveau 25, marques de loup ou cristaux-trophées."
+resume: "Vingt et une montures viennent du JcJ : saisons de The Feast (anciennes), séries JcJ de niveau 25, marques de loup ou cristaux-trophées."
 tags: [monture, jcj, pvp, front, serie-jcj]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-a.md#montures-liste
   - sources/game/systemes-a.md#montures-noms-fr
   - https://ffxivcollect.com/mounts
+  - sources/game/audit-systemes.md
 liens: [game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
-Le JcJ (joueur contre joueur) de FF14 est facultatif. Les montures viennent des **séries JcJ** (*PvP Series*, palier 25 de chaque série) `[R]`, de l'ancien *Feast* (saisons 3 à 20) et de marques de loup ou de cristaux-trophées `[R]`. Source : FFXIV Collect `[R]`.
+Le JcJ (joueur contre joueur) de FF14 est facultatif. Les montures viennent des **séries JcJ** (*PvP Series*, palier 25 de chaque série) `[R]`, de l'ancien mode The Feast (saisons 3 à 20) et de marques de loup ou de cristaux-trophées `[R]`. Source : FFXIV Collect `[R]`.
 
 | Monture | Patch | Source |
 |---|---|---|
@@ -41,7 +43,7 @@ Le JcJ (joueur contre joueur) de FF14 est facultatif. Les montures viennent des 
 | **Astéropoing** (*Rocket Punch*) | 7.56 | PvP Series 12 - Level 25 |
 
 ## Lecture
-- Les saisons du Festin sont **terminées** : les montures qui n'ont que cette source ne sont plus gagnables, sauf achat à un autre joueur si l'échange est permis `[?]`.
+- Les saisons de The Feast sont **terminées** : les montures qui n'ont que cette source ne sont plus gagnables, sauf achat à un autre joueur si l'échange est permis `[?]`.
 - Les séries JcJ récentes (palier 25) sont **réalistes** : on gagne de l'expérience JcJ en jouant des parties du Crystalline Conflict ou du Front `[M]`. La disponibilité des séries passées n'est pas vérifiée `[?]`.
 
 

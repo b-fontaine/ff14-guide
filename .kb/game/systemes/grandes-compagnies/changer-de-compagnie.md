@@ -6,12 +6,13 @@ resume: "Dès le grade de sous-lieutenant on peut changer de compagnie gratuitem
 tags: [grande-compagnie, changer, transfert, gils, sous-lieutenant]
 publics: [essai, reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#grandes-compagnies-general
   - sources/game/systemes-a.md#grandes-compagnies-changer
   - https://ffxiv.consolegameswiki.com/wiki/Grand_Company
+  - sources/game/audit-systemes.md
 liens: [game.systemes.grandes-compagnies.choisir, game.systemes.escouades.grades-debloques, game.systemes.grandes-compagnies.carrefour]
 ---
 ## Conditions `[R]`
@@ -26,7 +27,7 @@ liens: [game.systemes.grandes-compagnies.choisir, game.systemes.escouades.grades
 
 ## Ce qui change
 - **Sceaux** : ceux de l'ancienne compagnie ne suivent pas ; ils restent en réserve si l'on revient `[R]`.
-- **Escouade** : elle vous suit une fois le grade de sous-lieutenant atteint dans la nouvelle compagnie ; il faut refaire les missions marquées d'un drapeau ; les missions commandées déjà réussies restent comptées `[R]` : [[game.systemes.escouades.grades-debloques]].
+- **Escouade** : elle vous suit une fois le grade de sous-lieutenant atteint dans la nouvelle compagnie ; il faut refaire les missions marquées d'un drapeau ; les missions d'incursion (*Command Missions*) déjà réussies restent comptées `[R]` : [[game.systemes.escouades.grades-debloques]].
 - **Objets de marque** (mirages, montures, mascottes) de l'ancienne compagnie deviennent inutilisables ; si un mirage est actif, il est remplacé par l'apparence par défaut `[R]`.
 - On peut « maximiser » les trois compagnies en y repassant `[R]`.
 

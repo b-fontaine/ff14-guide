@@ -6,18 +6,19 @@ resume: "Un train de chasse est un groupe qui enchaîne les cibles de rang A d'u
 tags: ["chasse", "trains-de-chasse", "rang-a", "rang-s", "discord"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#chasse
+  - sources/game/audit-systemes.md
 liens: ["game.vol.general.carrefour", "game.systemes.chasse.contrats-et-rangs", "game.systemes.chasse.carrefour"]
 ---
 
 Un « train de chasse » (*hunt train*) est un groupe organisé qui tue toutes les cibles de rang A d'une extension d'affilée `[R]`.
 
 ## Principe `[R]`
-- Un « conducteur » connaît les positions des cibles du moment ; le groupe (jusqu'à 8, souvent via la Recherche d'équipe) se téléporte de zone en zone.
+- Un « conducteur » connaît les positions des cibles du moment ; le groupe (jusqu'à 8, souvent via la Recherche d'équipe (*Party Finder*)) se téléporte de zone en zone.
 - Un train complet de 12 cibles A (6 zones × 2) rapporte : 480 insignes de l'extension, 360 poétiques et 120 à 240 mémoquartz du palier actuel.
 - Les S et SS se chassent aussi en groupe ; les centres de données ont des serveurs Discord qui annoncent l'apparition des cibles S (outils comme « Faloop » cités par le wiki) `[R]`.
 

@@ -6,10 +6,11 @@ resume: "Déchiffrer la carte, trouver la zone sur la carte du monde, creuser (e
 tags: ["cartes-aux-tresors", "dechiffrer", "creuser", "coffre", "pas-a-pas"]
 publics: ["reprise", "extension", "tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#cartes-aux-tresors
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.cartes-aux-tresors.grades-de-cartes", "game.systemes.cartes-aux-tresors.gains-et-groupe", "game.systemes.cartes-aux-tresors.carrefour"]
 ---
 
@@ -23,7 +24,7 @@ Déroulé d'une chasse au trésor `[R]`.
 
 ## Précautions `[R]`
 - La carte est perdue dès que le piège est déclenché.
-- On peut garder jusqu'à 3 copies d'un type : 1 déchiffrée, 1 dans l'inventaire, 1 dans le sac de chocobo.
+- On peut garder jusqu'à 3 copies d'un type : 1 déchiffrée, 1 dans l'inventaire, 1 dans la sacoche chocobo (*Chocobo Saddlebag*).
 - Le niveau conseillé dépend du grade (voir [[game.systemes.cartes-aux-tresors.grades-de-cartes]]).
 
 Voir aussi : [[game.systemes.cartes-aux-tresors.gains-et-groupe]], [[game.systemes.cartes-aux-tresors.carrefour]].

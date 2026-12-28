@@ -6,10 +6,12 @@ resume: "Un défi est un combat de boss à 4 ou 8 joueurs ; normal et brutal son
 tags: ["defis", "trials", "extreme", "irreel", "boss"]
 publics: ["essai", "reprise", "extension", "niveau-max", "tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.defis.carrefour", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.glossaire.lexique.carrefour"]
 ---
 
@@ -27,8 +29,8 @@ Un défi (*trial*) est un combat contre un boss unique, souvent un personnage im
 
 ## À retenir
 - Normal et brutal se débloquent en suivant l'épopée de l'extension : pas de quête spéciale, et pas d'IL minimum (sauf au niveau maximum) `[R]`. Certains défis, au niveau maximum, sont optionnels et proposés par des quêtes de fonctionnalité `[R]`.
-- Les défis normaux sont dans la mission aléatoire « défis » ; les Renforts couvrent les 4 défis à 4 joueurs de l'épopée ARR et quelques défis de l'épopée récente (niveaux 89, 93, 99 et un de niveau 100 au patch 7.3) `[R]`.
-- Pas de synchro d'IL pour la plupart des défis : un joueur bien équipé rend les anciens défis très faciles, y compris certains extrêmes. À l'inverse, activer « IL minimum » dans la Recherche d'équipe redonne la difficulté d'origine `[R]`.
+- Les défis normaux sont dans la mission aléatoire « défis » ; les Renforts (*Duty Support*) couvrent les 4 défis à 4 joueurs de l'épopée ARR et quelques défis de l'épopée récente (niveaux 89, 93, 99 et un de niveau 100 au patch 7.3) `[R]`.
+- Pas de synchro d'IL pour la plupart des défis : un joueur bien équipé rend les anciens défis très faciles, y compris certains extrêmes. À l'inverse, activer « Niveau d'objet minimum » (*Minimum IL*) dans la Recherche d'équipe (*Party Finder*) redonne la difficulté d'origine `[R]`.
 - Un défi extrême est facultatif pour l'épopée `[R]`. On l'appelle parfois « EX » suivi d'un numéro dans le jargon des joueurs `[R]`.
 - Les « Ballades du ménestrel » sont les extrêmes qui concernent des boss importants pour l'histoire : leur nom FR est celui du défi normal suivi de « (extrême) » `[O]`.
 
