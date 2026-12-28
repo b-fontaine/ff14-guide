@@ -2,13 +2,14 @@
 id: game.extensions.stormblood.deblocages
 titre: Stormblood — ce qui se débloque
 type: reference
-resume: "Samouraï et Mage rouge dès le niveau 50 à Ul'dah ; raids Omega ; alliance Ivalice ; peuples alliés Kojin, Ananta, Namazu ; Eureka et reconstruction de Doma."
+resume: "Samouraï et Mage rouge dès le niveau 50 à Ul'dah ; raids Omega ; alliance Ivalice ; peuples alliés Kojin, Ananta, Namazu ; Eurêka et reconstruction de Doma."
 tags: [stormblood, deblocages, jobs, raids, peuples-allies, eureka]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 sources:
+  - sources/game/audit-extensions.md#stormblood
   - sources/game/extensions.md#stormblood
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
   - https://v2.xivapi.com/api/sheet/Quest/68095
@@ -28,23 +29,37 @@ Samouraï et Mage rouge : niveau 50 dans un job de combat suffit ; l'épopée St
 `[O]` (données du jeu, XIVAPI v2, 2026-12-06). Le Mage bleu est un job restreint (niveau 1, déblocage après « L'ultime passe d'armes » (*The Ultimate Weapon*)) : [[game.jobs.mage-bleu.carrefour]].
 
 ## Raids de 8 joueurs : Omega
-Deltascape (IL 295, *Into the Deltascape*), Sigmascape (325, *No Slowing Down*), Alphascape (355, *In the Beginning, There Was Chaos*). `[R]` Voir [[game.systemes.raids.carrefour]].
+| Palier | IL | Quête |
+|---|---|---|
+| Deltastice (*Deltascape*) | 295 | « Que le test commence » (*Into the Deltascape*) |
+| Sigmastice (*Sigmascape*) | 325 | « Attention au déraillement » (*No Slowing Down*) |
+| Alphastice (*Alphascape*) | 355 | « Dernier appel » (*In the Beginning, There Was Chaos*) |
+
+`[R]` Voir [[game.systemes.raids.carrefour]].
 
 ## Raids en alliance (24 joueurs)
-Royal City of Rabanastre (IL 305, *A City Fallen*), Ridorana Lighthouse (335, *Annihilation*), Orbonne Monastery (365, *The City of Lost Angels*) : la série « Return to Ivalice ». `[R]`
+| Raid | IL | Quête |
+|---|---|---|
+| La Cité royale de Rabanastre (*The Royal City of Rabanastre*) | 305 | « La Cité royale de Rabanastre » (*A City Fallen*) |
+| Le Phare de Ridorana (*The Ridorana Lighthouse*) | 335 | « La lumière au bout du monde » (*Annihilation*) |
+| Le Monastère d'Orbonne (*The Orbonne Monastery*) | 365 | « L'ange du monastère » (*The City of Lost Angels*) |
+
+C'est la série Return to Ivalice (nom français non lu `[?]`). `[R]`
 
 ## Peuples alliés (niveau 60)
 | Peuple allié | Quête | PNJ, lieu |
 |---|---|---|
-| Kojin | Heaven-sent | Vexed Villager, Ruby Sea |
-| Ananta | Brooding Broodmother | M'rahz Nunh, The Fringes |
-| Namazu | One Size Fits All | Seigetsu the Enlightened, Azim Steppe (longue chaîne avant) |
+| Kojin | « Kami miniature » (*Heaven-sent*) | pêcheur inquiet (*vexed villager*), Mer de Rubis (*The Ruby Sea*) |
+| Ananta | « Les garde-frontières de la Velodyna » (*Brooding Broodmother*) | M'rahz Nunh, Les Marges (*The Fringes*) |
+| Namazu | « Tenue de fête exigée » (*One Size Fits All*) | Seigetsu (*Seigetsu the Enlightened*), Steppe d'Azim (*The Azim Steppe*) ; longue chaîne avant |
 `[R]` Voir [[game.systemes.quetes-tribales.carrefour]].
 
 ## Autres
-- Vol : zones SB accessibles par quêtes de courants ; plongée ajoutée ; la vitesse de monture s'applique partout. `[R]` Voir [[game.vol.stormblood.carrefour]].
-- Eureka (zone d'exploration niveau 70, reliques) : [[game.systemes.eureka.carrefour]], [[game.reliques.armes-eureka.carrefour]]. `[R]`
+- Vol : zones SB accessibles par quêtes de vents éthérés ; plongée ajoutée ; la vitesse de monture s'applique partout. `[R]` Voir [[game.vol.stormblood.carrefour]].
+- Eurêka (*Eureka*, zone d'exploration niveau 70, reliques) : [[game.systemes.eureka.carrefour]], [[game.reliques.armes-eureka.carrefour]]. `[R]`
 - Reconstruction de Doma : [[game.systemes.reconstruction-doma.carrefour]]. Déblocage non vérifié `[M]`.
 - Kugane : Shirogane, quartier résidentiel : [[game.systemes.housing.carrefour]].
+
+Noms français : données du jeu (XIVAPI v2 et cache des quêtes, 2026-12-28). `[O]`
 
 Retour : [[game.extensions.stormblood.carrefour]].
