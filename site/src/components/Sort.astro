@@ -1,9 +1,10 @@
 ---
-// Fiche d'un sort : icône, nom, pastille, ce qu'il fait, quand l'utiliser (et, si demandé, la description du jeu).
+// Fiche d'un sort : icône, nom, pastille, position à tenir s'il y en a une, ce qu'il fait, quand l'utiliser (et, si
+// demandé, la description du jeu).
 import Icone from './Icone.astro';
-import type { Sort } from '../lib/maitrise';
+import { POSITIONS, type Sort } from '../lib/maitrise';
 interface Props {
-  sort: Pick<Sort, 'nom' | 'icone' | 'pastille' | 'tempo' | 'fait' | 'quand' | 'officiel'>;
+  sort: Pick<Sort, 'nom' | 'icone' | 'pastille' | 'tempo' | 'fait' | 'quand' | 'officiel' | 'position'>;
   officiel?: boolean;
   taille?: string;
 }
@@ -16,6 +17,7 @@ const lignes = officiel && sort.officiel ? sort.officiel.split('\n') : [];
     <p class="sort-tete">
       <span class="sort-nom">{sort.nom}</span>
       <span class:list={['pastille', { 'pastille--gcd': sort.tempo === 'gcd' }]}>{sort.pastille}</span>
+      {sort.position && <span class="pastille pastille--position">{POSITIONS[sort.position].long}</span>}
     </p>
     <p class="sort-fait">{sort.fait}</p>
     <p class="sort-quand"><span class="visuellement-cache">Quand : </span>{sort.quand}</p>

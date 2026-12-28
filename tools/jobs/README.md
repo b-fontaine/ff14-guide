@@ -18,6 +18,7 @@ actions:                                         # clé = identifiant utilisé p
     quand: "…"
     par_palier: {50: {quand: "…"}}               # facultatif : variante de fait, quand ou pastille (autre clé refusée)
     pastille: "carte"                            # facultatif : remplace la recharge affichée
+    position: cote                               # facultatif : cote | derriere, pour un coup à donner de côté ou par derrière
     memo: true                                   # défaut true ; false = page du job seulement
   Malfaisance:
     lignee: [Malfaisance, Malfaisance II, Malfaisance III, Malfaisance IV, Malfaisance en chute]
@@ -52,6 +53,8 @@ Dans une phase, chaque pas `{gcd, entre}` est vérifié au palier : `gcd` doit �
 Un pas peut se passer de `gcd` : `{entre: [Combat acharné, Imperator]}` dessine des aptitudes lancées avant le premier GCD de la phase (une rafale qui s'ouvre par ses bonus). Les mêmes contrôles s'appliquent à `entre`. Un pas `{repete: "…"}` est un texte libre posé sur la frise : « × 8 », « en boucle », « 3 coups de remplissage ».
 
 Une jauge n'a pas de champ : son coût se lit dans l'infobulle officielle et s'écrit dans la `pastille` de l'action (« 50 de jauge »), sa règle dans le mode d'emploi. De même pour une action à charges (« 30 s ×2 ») ou une action de suite dont la recharge du jeu n'a pas de sens (« suite » au lieu de « 1 s »).
+
+`position` marque un coup qui frappe plus fort de côté (`cote`) ou par derrière (`derriere`) : la frise écrit « côté » ou « derrière » sous son icône, la liste des sorts ajoute une pastille « de côté » ou « par derrière ». C'est une propriété de l'action, pas d'un pas de frise ; toute autre valeur est refusée. Sans le champ, rien ne change.
 
 Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans tenir compte de la casse, de l'apostrophe typographique ni des espaces insécables ; entre deux actions de même nom, on retient celle dont `joueur` est vrai, puis le plus petit identifiant ; l'homonyme écarté n'apparaît jamais. Le nom affiché d'une action seule ou d'une lignée est le nom officiel du jeu ; la clé de la fiche ne sert de libellé que pour un `groupe`, et reste l'identifiant des phases.
 
@@ -124,3 +127,17 @@ Fiche écrite, relue par le propriétaire et publiée (`pictomancien.yaml`, prem
 - **Aptitude au milieu d'une frise.** Le pas sans `gcd` sert aussi après un `repete` (« × 2 », puis Palette soustractive).
 
 Reste mal exprimé : le cycle des quatre animaux et de leurs symboles (texte seulement) ; la liberté de placement des Imagi dans la boucle (la note le dit, la frise ne le montre pas) ; le fait qu'un sort devient instantané sous condition (Gouttes arc-en-ciel).
+
+### Rôdeur vipère
+
+Fiche écrite, relue par le propriétaire et publiée (`rodeur-vipere.yaml`, premier DPS de mêlée ; clé de rôle `dps-melee`). Ce que l'essai a donné :
+
+- **Colonnes.** Cinq familles pour la mêlée : combos, jauge et charges, rafale, plusieurs ennemis, bouger et se protéger. Les titres sont ceux du rôle, pas du job : les Anneaux se rangent sous « Jauge et charges ».
+- **Positionnels.** Le champ `position`, ajouté pour ce job.
+- **Combo à embranchements.** Pas de champ : le cycle est fixe et le jeu allume le bon bouton. La frise dessine deux combos à la suite (finale de côté, puis par derrière) et un `repete` « puis les Déchirements ». Un pas à deux icônes au choix reste à inventer pour le Samouraï, dont le choix dépend de règles.
+- **Aptitudes de suite.** `entre` est ordonné : les deux Morsures après chaque Anneaux s'y écrivent dans l'ordre qui compte, les Cycles après chaque Ère aussi.
+- **Boutons qui se transforment.** La plupart des coups ne se posent pas dans la barre de raccourcis : ils remplacent un bouton. Le bouton d'origine sans effet propre (Queue serpentine, Crochets vicieux, Crochets frénétiques) est rangé en tête d'une `lignee` avec le coup qu'il devient, pour ne pas apparaître comme une action oubliée. Chaque coup d'une paire a son entrée pour que la frise montre son icône ; l'aide-mémoire ne garde que le premier (`memo: false` sur l'autre).
+- **Jauges.** Par la `pastille` (« 50 de jauge », « 1 Âme ») et le mode d'emploi.
+- **Job qui commence au niveau 80.** Les paliers 50 à 70 sont écrits quand même : ils servent en donjon synchronisé vers le bas.
+
+Reste mal exprimé : sur l'aide-mémoire, un sort représente parfois sa paire (« Crochets d'acier » pour les deux Crochets) et seul son texte le dit.

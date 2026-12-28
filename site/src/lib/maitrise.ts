@@ -8,6 +8,12 @@ import { guides, u } from './site';
 export const BROUILLONS: boolean = process.env.JOBS_BROUILLONS === '1';
 
 export type Tempo = 'gcd' | 'entre';
+export type Position = 'cote' | 'derriere';
+/** Coup à donner de côté ou par derrière : libellé court (frise) et long (liste des sorts). */
+export const POSITIONS: Record<Position, { court: string; long: string }> = {
+  cote: { court: 'côté', long: 'de côté' },
+  derriere: { court: 'derrière', long: 'par derrière' },
+};
 export type Sort = {
   cle: string;
   nom: string;
@@ -22,6 +28,7 @@ export type Sort = {
   officiel: string | null;
   role: boolean;
   niv: number;
+  position?: Position;
 };
 export type Autre = {
   nom: string;
