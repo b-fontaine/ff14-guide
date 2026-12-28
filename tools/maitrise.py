@@ -13,6 +13,7 @@ PHASES_MEMO_MAX = 4
 SEUIL_GCD = 2.5
 CHAMPS_PAR_PALIER = ["fait", "quand", "pastille"]
 ENTRE_MAX = 2
+POSITIONS = ["cote", "derriere"]
 
 
 class ErreurFiche(Exception):
@@ -98,6 +99,11 @@ def _lire_entrees(job, fiche, index, familles):
         for champ in ("fait", "quand"):
             if not entree.get(champ):
                 _refuser(job, lieu, f"champ {champ} manquant")
+        if "position" in entree and entree["position"] not in POSITIONS:
+            _refuser(
+                job, lieu,
+                f"position inconnue « {entree['position']} » (attendu : {', '.join(POSITIONS)})",
+            )
         for palier in entree.get("par_palier", {}):
             if int(palier) not in PALIERS:
                 _refuser(job, lieu, f"par_palier : palier inconnu {palier}")
@@ -146,6 +152,8 @@ def _sort(cle, entree, action, palier):
     variante = {int(p): v for p, v in entree.get("par_palier", {}).items()}.get(palier, {})
     texte.update({k: v for k, v in variante.items() if k in texte})
     pastille = variante.get("pastille") or entree.get("pastille")
+    # Coup à donner de côté ou par derrière : la clé n'existe que pour ces actions.
+    position = {"position": entree["position"]} if "position" in entree else {}
     return {
         "cle": cle,
         "nom": cle if "groupe" in entree else action["fr"],
@@ -160,6 +168,7 @@ def _sort(cle, entree, action, palier):
         "officiel": _officiel(action, palier),
         "role": bool(action.get("role")),
         "niv": action["niv"],
+        **position,
     }
 
 
