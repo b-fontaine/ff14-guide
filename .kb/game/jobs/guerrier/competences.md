@@ -6,7 +6,7 @@ resume: "Table des 33 actions du Guerrier avec niveau, nom français et anglais,
 tags: [guerrier, tank, competences]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -67,7 +67,7 @@ Actions du Guerrier au patch 7.58, d'après le Guide des jobs officiel FR et EN 
 | 32 | Portée de bras | Arm's Length | Aptitude | 120 s | Bloque projections et attractions |
 | 48 | Dérobade | Shirk | Aptitude | 120 s | Transfère 25 % de l'inimitié à un allié |
 
-**Traits importants** `[O]` : Maîtrise du protecteur (1, −20 % de dégâts subis) ; Jauge de la bête (35) ; Maîtrise de Bête intérieure (54) ; Maîtrise de Cyclone de fer (60) ; Maîtrise de Berserk (70) ; Chaos naissant (72) ; Maîtrise de la jauge de la bête (74, la jauge se remplit avec le combo de Tempête de mithril) ; Maîtrise d'Intuition pure (82) ; Maîtrise de Représailles (92) ; Griffade primitive améliorée (100).
+**Traits importants** `[O]` : Maîtrise du protecteur (1, −20 % de dégâts subis) ; Jauge de la bête (35) ; Maîtrise de Bête intérieure (54) ; Maîtrise de Cyclone de fer (60) ; Cri de guerre amélioré (66, Sape-fendeur et Décimation réduisent de 5 s la recharge de Cri de guerre) ; Maîtrise de Berserk (70) ; Chaos naissant (72) ; Maîtrise de la jauge de la bête (74, la jauge se remplit avec le combo de Tempête de mithril) ; Maîtrise d'Intuition pure (82) ; Maîtrise de Représailles (92) ; Griffade primitive améliorée (100).
 
 **Jauge de la bête** `[O]` : se remplit avec Mutilation, Couperet de justice, Œil de la tempête et le combo de Tempête de mithril ; on dépense 50 par Sape-fendeur ou Décimation. Combos : Coup puissant, Mutilation, Couperet de justice (soin et jauge) ; Coup puissant, Mutilation, Œil de la tempête (Vent de tempête et jauge) ; Domination, Tempête de mithril (zone).
 

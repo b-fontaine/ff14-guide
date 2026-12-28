@@ -6,7 +6,7 @@ resume: "Combos pour les âmes, Gibet/Potence avec l'avatar, Linceul à 50 de li
 tags: [faucheur, rotation, mono-cible, zone, ouverture]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -23,7 +23,7 @@ Source : guide de base The Balance, patch 7.5, mis à jour le 2026-08-05 `[R]` ;
 ## Mono-cible, par priorité (niveau 100)
 
 1. Dépenser Moissonneurs et Bourreaux sur le Gibet ou la Potence renforcé.
-2. Linceul du lémure quand l'Hôte idéal va expirer.
+2. Linceul du lémure quand l'effet Linceul du lémure préparé (30 s, donné par Moisson abondante `[O]`) va expirer.
 3. Perfectio dès qu'il est actif et avant l'expiration.
 4. Garder Ombre de la mort actif.
 5. Cercle arcanique à la recharge, sauf départ du boss.
@@ -46,7 +46,7 @@ Semence d'âmes avant le combat, Harpé au compte à rebours ; Ombre de la mort 
 
 | Niveau | À faire |
 |---|---|
-| 70 à 79 | Combos, Ombre de la mort, Fétu → Gibet/Potence, Cercle arcanique (72), Gloutonnerie (76) |
+| 70 à 79 | Combos, Ombre de la mort, Fétu → un seul coup (Gibet ou Potence), Cercle arcanique (72), Gloutonnerie (76) |
 | 80 à 89 | Linceul du lémure et Fauchages ; Lune des moissons |
 | 90 à 99 | Communio, Sacrificium (92), tortionnaires (96) |
 | 100 | Perfectio, Moisson abondante améliorée |
@@ -55,7 +55,7 @@ Semence d'âmes avant le combat, Harpé au compte à rebours ; Ombre de la mort 
 
 1. Combo Tranchage → blafard → infernal en boucle.
 2. Garder Ombre de la mort sur la cible.
-3. À 50 âmes : Fétu ensanglanté, puis Gibet et Potence (côté, derrière).
+3. À 50 âmes : Fétu ensanglanté, puis un seul coup : Gibet (de côté) ou Potence (par derrière), en alternant d'une fois sur l'autre. Fétu ne donne qu'un degré de Moissonneur d'âmes ; les deux coups de suite ne viennent qu'après Gloutonnerie `[O]`.
 4. À 50 de linceul : Linceul du lémure, puis les Fauchages jusqu'à Communio.
 5. Cercle arcanique dès que le groupe attaque ([[game.jobs.faucheur.a-garder]]).
 6. Tranchage animique et Gloutonnerie à la recharge ([[game.jobs.faucheur.a-lancer-des-que-possible]]).

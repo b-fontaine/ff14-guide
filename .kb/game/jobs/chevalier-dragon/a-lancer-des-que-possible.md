@@ -6,7 +6,7 @@ resume: Lance acérée, Grand saut, Piqué du dragon, Geirskögul et Percée des
 tags: [chevalier-dragon, buffs, oGCD, sauts]
 publics: [reprise, niveau-max, tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-28'
 fiabilite: R
 perime_apres: '2027-02-19'
 sources: [sources/game/jobs-melee-a.md#chevalier-dragon]
@@ -21,7 +21,7 @@ Contexte : actions du Chevalier dragon (*Dragoon*) à utiliser **dès qu'elles s
 | Piqué mirage (*Mirage Dive*) | 68 | 1 s | À lancer juste après le saut [R] |
 | Geirskögul | 60 | 60 s | Après les autres buffs, pour qu'il en profite ; ouvre Vie du dragon (+15 %, 20 s) [R] |
 | Naströnd (*Nastrond*) | 70 | 2 s | À utiliser dans les 20 s de Vie du dragon [R] |
-| Plongeon céleste (*Stardiver*) | 80 | 30 s | Sous Vie du dragon ; ne pas le glisser entre deux coups, son animation est longue [R] |
+| Plongeon céleste (*Stardiver*) | 80 | 30 s | Sous Vie du dragon [O] ; c'est une aptitude, elle se place donc entre deux coups, mais son animation est longue : ne pas l'accompagner d'une autre aptitude dans le même intervalle (conseil de The Balance, formulation non confirmée [?]) |
 | Traversée céleste (*Starcross*) | 100 | 1 s | Après le Plongeon céleste, animation courte [R] |
 | Piqué du dragon (*Dragonfire Dive*) | 50 | 120 s | Hors cadence, à chaque recharge ; suivi de Envol du dragon (92) [R] |
 | Percée des dragons anciens (*Wyrmwind Thrust*) | 90 | 10 s | Dès qu'elle est disponible : avant la prochaine Percée Raiden ou Fureur du dragon, sinon une charge est perdue [R] |

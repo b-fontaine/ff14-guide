@@ -6,7 +6,7 @@ resume: "Un DPS de mêlée à avatar et à transformation en lémure, qui apport
 tags: [faucheur, specificites, positionnels, forces, faiblesses]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
@@ -23,7 +23,7 @@ Le Faucheur est un DPS de mêlée ([[game.roles.dps-melee.carrefour]]). Fiche d'
 ## Le principe
 
 - Les combos Tranchage → Tranchage blafard → Tranchage infernal remplissent la Jauge des âmes `[O]`.
-- Avec 50 âmes, Fétu ensanglanté fait attaquer l'avatar et donne Moissonneur d'âmes : les deux coups suivants sont Gibet et Potence `[O]`.
+- Avec 50 âmes, Fétu ensanglanté fait attaquer l'avatar et donne un degré de Moissonneur d'âmes : le coup suivant, un seul, est Gibet ou Potence `[O]`. Deux coups de suite ne viennent qu'après Gloutonnerie (76) : 2 degrés de Bourreau à partir du niveau 96 `[O]`, 2 degrés de Moissonneur d'âmes avant, selon le Console Games Wiki `[R]`.
 - Ces coups remplissent la Jauge du linceul ; à 50, Linceul du lémure transforme le Faucheur pour 30 s : cinq grosses attaques à 1,5 s `[O]`.
 - Ombre de la mort (Dessein de la Camarde) doit rester actif sur la cible `[R]`.
 
@@ -40,7 +40,7 @@ Gibet : de côté ; Potence : par derrière ; chacun renforce l'autre pendant 60
 ## Faiblesses
 
 - Démarre au niveau 70 : il faut déjà un job de combat 70 et Endwalker `[R]`.
-- Plusieurs états à surveiller (renforts Gibet/Potence, Hôte idéal, Perfectio parata) `[O]`.
+- Plusieurs états à surveiller (renforts Gibet/Potence, Linceul du lémure préparé, Perfectio parata) `[O]`.
 - Ses coups les plus forts sont groupés dans des fenêtres : une erreur de timing coûte plus cher `[M]`.
 
 ## Pour qui ?
