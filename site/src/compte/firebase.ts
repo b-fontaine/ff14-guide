@@ -1,13 +1,9 @@
-// Compte facultatif : tout ce qui parle à Firebase Authentication.
-// Ce module n'est chargé que par import dynamique, depuis la page /compte/ : ailleurs, le site ne fait
-// aucune requête vers Google, même pour un joueur connecté (l'en-tête ne lit que le marqueur local).
+// Compte facultatif : connexion, déconnexion et suppression du compte (Firebase Authentication).
+// Ce module n'est chargé que par import dynamique, depuis la page /compte/. Les pages de coches ne chargent que
+// app.ts et coches-distant.ts ; l'en-tête ne lit que le marqueur local.
 
-import { initializeApp } from 'firebase/app';
 import {
-  initializeAuth,
-  browserLocalPersistence,
   browserPopupRedirectResolver,
-  connectAuthEmulator,
   onAuthStateChanged,
   sendSignInLinkToEmail,
   isSignInWithEmailLink,
@@ -19,30 +15,12 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { CLE_MARQUEUR, CLE_EMAIL_LIEN, CLE_SUITE_LIEN } from '../lib/compte';
+import { CLE_EMAIL_LIEN, CLE_SUITE_LIEN } from '../lib/compte';
+import { app, auth, EMULATEUR, marquer } from './app';
+import { distant } from './coches-distant';
+import { estConnexionRecente, supprimerCompteEtCoches } from '../lib/suppression';
 
-const env = import.meta.env;
-// Pas de collecte automatique de données par le SDK (option de firebase/app).
-const app = initializeApp(
-  {
-    apiKey: env.PUBLIC_FIREBASE_API_KEY,
-    authDomain: env.PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: env.PUBLIC_FIREBASE_PROJECT_ID,
-    appId: env.PUBLIC_FIREBASE_APP_ID,
-  },
-  { automaticDataCollectionEnabled: false },
-);
-
-// Session gardée dans le stockage local du navigateur. Le module des fenêtres de connexion (Google)
-// n'est passé qu'au moment d'un clic : rien n'est préchargé à l'ouverture de la page.
-const auth = initializeAuth(app, { persistence: browserLocalPersistence });
-// Écrit en toutes lettres pour que la construction remplace la valeur et retire ce code hors émulateur.
-if (import.meta.env.PUBLIC_FIREBASE_EMULATEUR === '1') {
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-}
-auth.languageCode = 'fr';
-
-export const EMULATEUR = import.meta.env.PUBLIC_FIREBASE_EMULATEUR === '1';
+export { EMULATEUR };
 
 export type Moyen = 'google' | 'lien';
 export type Compte = { email: string; moyens: Moyen[]; cree: string | null; derniere: string | null };
@@ -63,12 +41,6 @@ function stocker(cle: string, valeur: string | null) {
   } catch {
     /* stockage indisponible */
   }
-}
-
-function marquer(connecte: boolean) {
-  stocker(CLE_MARQUEUR, connecte ? '1' : null);
-  document.documentElement.dataset.compte = connecte ? 'oui' : 'non';
-  window.dispatchEvent(new CustomEvent('ff14g:compte', { detail: connecte }));
 }
 
 /** Suit l'état de connexion ; garde le marqueur local (lu par l'en-tête) à jour. */
@@ -149,11 +121,22 @@ export async function deconnexion(): Promise<void> {
   marquer(false);
 }
 
-/** Supprime le compte. Peut échouer avec auth/requires-recent-login : voir reconnecterGoogle. */
+// Firebase exige une connexion de moins de 5 minutes pour supprimer un compte ; 4 minutes laissent une marge.
+const CONNEXION_RECENTE_MS = 4 * 60 * 1000;
+
+/** Supprime le compte et ses coches. Peut échouer avec auth/requires-recent-login : voir reconnecterGoogle. */
 export async function supprimer(): Promise<void> {
   const u = auth.currentUser;
   if (!u) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
-  await deleteUser(u);
+  await supprimerCompteEtCoches({
+    distant,
+    // Jeton rafraîchi : issuedAtTime est l'heure du serveur au moment présent.
+    connexionRecente: async () => {
+      const r = await u.getIdTokenResult(true);
+      return estConnexionRecente(r.authTime, r.issuedAtTime, CONNEXION_RECENTE_MS);
+    },
+    supprimerCompte: () => deleteUser(u),
+  });
   oublierMemo();
   marquer(false);
 }

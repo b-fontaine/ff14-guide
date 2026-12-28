@@ -1,8 +1,9 @@
 # Site « Une heure en Éorzéa »
 
 Guide de Final Fantasy XIV pour joueurs occasionnels. Site statique Astro, sans framework d'interface,
-sans appel réseau à l'exécution, sauf le compte facultatif, et seulement sur la page `/compte/` (voir plus bas).
-Le profil et les cases cochées restent dans le `localStorage` du navigateur.
+sans appel réseau à l'exécution pour un visiteur non connecté (voir « Compte facultatif » plus bas).
+Sans compte, le profil et les cases cochées restent dans le `localStorage` du navigateur ; avec un compte, les cases
+cochées sont gardées dans Cloud Firestore, le profil restant dans le navigateur.
 
 ## Installer et lancer
 
@@ -50,6 +51,8 @@ uv run tools/site_data.py      # écrit site/src/data/*.json
 
 Une fiche marquée `brouillon: true` n'est construite (page, aide-mémoire, icônes) que si la variable `JOBS_BROUILLONS=1` est posée : `task dev`, les contrôles et les aperçus la posent, la publication ne la pose jamais. Attention : l'aperçu d'une pull request est une adresse publique provisoire (7 jours), ouverte à qui la connaît ; il montre les jobs en brouillon, avec leur bandeau « Brouillon, non relu » (pages non indexées). Les pages d'un brouillon portent le marqueur `<meta name="ff14g-brouillon">` : la garde de publication (`tools/garde_publication.sh`) refuse un `site/dist` qui en contient un, sauf si `JOBS_BROUILLONS=1` est posée (aperçus) ; `task deploy` refuse de démarrer si la variable est définie.
 
+Tests : `task test:site` (JavaScript du site, `node --test`), `task test` (outils Python), `task regles:test` (règles Firestore contre l'émulateur, demande Java 25 ou plus).
+
 ## Organisation
 
 - `src/pages/` : accueil, parcours, épopée, jobs, vol, guides (`notes/`), à propos.
@@ -83,7 +86,7 @@ task deploy:preview        # adresse provisoire de 7 jours, sans toucher au site
 task deploy                # contrôle complet (task verify), demande confirmation, puis publie
 ```
 
-L'outil Firebase est lancé par `npx firebase-tools@16`, sans installation globale ; il demande Node 22 ou plus.
+L'outil Firebase est lancé par `npx firebase-tools@16.0.1` (version figée), sans installation globale ; il demande Node 22 ou plus.
 
 Non configuré ici : nom de domaine personnalisé, déploiement automatique depuis GitHub, politique de sécurité
 du contenu (CSP, voir « Compte facultatif »). Le site contient un script en ligne (choix du thème avant affichage) : une CSP stricte
@@ -124,8 +127,9 @@ L'environnement `production` (Settings > Environments) permet d'exiger une appro
 ## Compte facultatif
 
 Un compte Firebase Authentication, sans mot de passe : connexion par Google ou par lien reçu par e-mail, réservée aux
-16 ans et plus (case à cocher). Il ne fait que connecter le joueur : le profil et les cases cochées restent dans le
-navigateur. Pages `/compte/` et `/confidentialite/`, accès discret dans l'en-tête, lien dans le pied de page.
+16 ans et plus (case à cocher). Le compte garde l'adresse e-mail et les cases cochées (Cloud Firestore, document
+`coches/{uid}`, champs `ids` et `maj`) ; le profil reste dans le navigateur, ainsi que les cases cochées sans compte, que la
+page Compte permet d'ajouter au compte sur demande. Pages `/compte/` et `/confidentialite/`, accès discret dans l'en-tête, lien dans le pied de page.
 
 **Rien ne change sans configuration.** Sans les quatre variables `PUBLIC_FIREBASE_*`, la construction ne produit ni les
 pages du compte, ni l'accès dans l'en-tête, ni aucun code Firebase (`grep -ri firebase dist` ne trouve rien).
@@ -138,16 +142,21 @@ Copier `site/.env.template` en `site/.env` (ignoré par git) et remplir, ou pass
 |---|---|
 | `PUBLIC_FIREBASE_API_KEY`, `PUBLIC_FIREBASE_AUTH_DOMAIN`, `PUBLIC_FIREBASE_PROJECT_ID`, `PUBLIC_FIREBASE_APP_ID` | Configuration de l'application Web (console Firebase > Paramètres du projet > Vos applications). Publiques : elles finissent dans les pages. |
 | `PUBLIC_EDITEUR_NOM`, `PUBLIC_EDITEUR_CONTACT` | Responsable du site et contact (adresse e-mail ou adresse web), affichés sur la page Confidentialité. **Obligatoires** dès que le compte est activé : sinon la construction échoue. |
-| `PUBLIC_FIREBASE_EMULATEUR` | `1` : branche le site sur l'émulateur d'authentification (`127.0.0.1:9099`). Exige un projet `demo-…`. |
+| `PUBLIC_FIREBASE_EMULATEUR` | `1` : branche le site sur les émulateurs d'authentification (`127.0.0.1:9099`) et Firestore (`127.0.0.1:8080`). Exige un projet `demo-…`. |
 
 Une configuration Firebase incomplète fait aussi échouer la construction, avec la liste de ce qui manque.
 
-### Aucun appel réseau hors de la page de compte
+### Quand Firebase est contacté
 
-Le module Firebase (`src/compte/firebase.ts`) est chargé par import dynamique, **seulement sur `/compte/`**. L'accès de
+**Un visiteur non connecté ne contacte jamais Firebase.** Pour un joueur connecté, Firebase (Authentication et Cloud
+Firestore) est contacté sur `/compte/` et sur les pages qui se servent des coches (accueil, parcours, vol, jobs), à
+l'arrivée et à chaque coche ; pas sur les pages de guide. Le code Firebase est chargé par import dynamique. L'accès de
 l'en-tête affiche l'état à partir du seul marqueur local `ff14g:compte` (tenu à jour par la page de compte), sans charger
-Firebase. Un visiteur, connecté ou non, ne fait aucune requête hors du site tant qu'il n'ouvre pas `/compte/`. La fenêtre
-Google n'est préparée qu'au clic.
+Firebase. La fenêtre Google n'est préparée qu'au clic.
+
+Le navigateur garde une copie des coches du compte (`ff14g:fait-compte`) pour les afficher sans attendre ; elle est
+effacée à la déconnexion et à la suppression du compte, qui efface aussi les coches en ligne. La liste locale `ff14g:fait`
+n'est pas modifiée tant que le joueur est connecté.
 
 Sécurité du lien par e-mail : le lien (à usage unique) est retiré de la barre d'adresse dès l'arrivée ; une action au retour
 (`?suite=supprimer`, reconnexion avant suppression) n'est suivie que si cet appareil l'a demandée (`ff14g:compte-suite`),
@@ -155,17 +164,17 @@ et la fenêtre de suppression garde toujours le focus sur « Annuler ».
 
 ### Essayer avec les émulateurs, sans compte Google
 
-Les émulateurs demandent Java 11 ou plus. Projet fictif `demo-ff14-guide` : aucun service réel n'est touché.
+Les émulateurs demandent Java 25 ou plus. Projet fictif `demo-ff14-guide` : aucun service réel n'est touché.
 
 ```bash
 task compte:emulateurs     # construit avec l'émulateur, sert http://127.0.0.1:5000/, interface http://127.0.0.1:4000/
 # ou, en développement :
-task compte:auth           # dans un terminal : émulateur d'authentification seul
+task compte:auth           # dans un terminal : émulateurs d'authentification et Firestore
 task compte:dev            # dans un autre : site en développement branché dessus
 ```
 
 Les liens « envoyés » par e-mail s'affichent dans le terminal des émulateurs et dans l'interface (onglet Authentication) ;
-on peut aussi les lire par `GET http://127.0.0.1:9099/emulator/v1/projects/demo-ff14-guide/oobCodes`. La connexion Google
+les coches se lisent dans l'onglet Firestore ; on peut aussi lire les liens par `GET http://127.0.0.1:9099/emulator/v1/projects/demo-ff14-guide/oobCodes`. La connexion Google
 ouvre une fenêtre de l'émulateur où l'on crée un compte fictif. Sans `PUBLIC_EDITEUR_*` dans `site/.env`, ces tâches
 utilisent des valeurs marquées « démonstration » : ces constructions restent locales (`task build` et `task deploy`
 reconstruisent avec `site/.env`).
@@ -184,13 +193,27 @@ reconstruisent avec `site/.env`).
 3. **Paramètres du projet > Vos applications** : créer une application Web et recopier sa configuration dans `site/.env`.
 4. **Google Cloud > API et services > Identifiants**, clé d'API de l'application Web : la restreindre par **référent HTTP**
    (domaines du site, plus le domaine d'authentification) et par **API** (celles du compte : Identity Toolkit API et Token
-   Service API ; liste à confirmer dans la console). Refaire ensuite le test de connexion. La clé est publique par nature :
+   Service API, plus Cloud Firestore API ; liste à confirmer dans la console). Refaire ensuite le test de connexion. La clé est publique par nature :
    ces restrictions limitent ce qu'on peut faire avec elle.
 5. **Authentication > Modèles** : vérifier le **nom public du projet** (affiché dans l'e-mail et sur l'écran Google),
    l'**expéditeur** et la langue (français) de l'e-mail de connexion. Le site demande le français (`auth.languageCode = 'fr'`),
    ce qui n'a pas pu être vérifié avec l'émulateur.
-6. **Quotas** (Authentication > Utilisation, et la page des quotas de la documentation) : surveiller le nombre de liens
+6. **Firestore Database > Créer une base de données** : mode **production**, à **Paris (`europe-west9`)**. Le lieu ne
+   se change plus ensuite. Si la console ne propose pas ce lieu, s'arrêter et décider avant de continuer : la page
+   Confidentialité doit nommer le lieu réellement créé.
+7. **Publier les règles**, avant de publier le site : `task regles:deploy` (demande confirmation). Les tester d'abord avec
+   `task regles:test`.
+8. **Quotas** (Authentication > Utilisation, et la page des quotas de la documentation) : surveiller le nombre de liens
    envoyés par jour ; au-delà du quota, le site affiche « Le site a envoyé trop de liens aujourd'hui ».
+
+### Ordre de mise en ligne
+
+Base créée et règles publiées d'abord, site ensuite. `PUBLICATION_AUTO` à `oui` publie le site à chaque fusion dans `main`.
+Si le site part avant la base et les règles, pour un joueur déjà connecté, toutes les cases apparaissent décochées sur le
+parcours, le vol, les jobs et l'accueil, avec un message d'échec, et la suppression du compte échoue (ses coches du
+navigateur, `ff14g:fait`, ne sont pas touchées). Donc, **avant** la fusion dans `main` : base créée (étape 6), règles
+publiées (étape 7), clé d'API contrôlée (étape 4) et phrase du lieu de la base complétée dans la page Confidentialité
+(`src/compte/pages/confidentialite.astro`).
 
 ### Avant la première mise en ligne du compte : tester Google sur une adresse d'aperçu
 
@@ -223,7 +246,7 @@ Politique à viser, en en-tête HTTP dans `firebase.json` (ou en `<meta>` produi
 
 ```
 default-src 'self'; script-src 'self' 'sha256-…' https://apis.google.com; style-src 'self';
-connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com;
+connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com;
 frame-src https://<domaine d'authentification>; img-src 'self' data:; object-src 'none'; base-uri 'self';
 frame-ancestors 'none'
 ```
@@ -234,6 +257,6 @@ Pourquoi elle n'est pas en place : Astro 7.5 sait produire une CSP avec les empr
 interdisent les attributs `style="…"` qu'emploie l'accueil (`style="--i: …"`). Il faudrait reprendre ces animations,
 puis vérifier la fenêtre Google en production : hors du périmètre de cette étape.
 
-Le texte de la page Confidentialité s'appuie sur https://firebase.google.com/support/privacy (lu le 21 décembre 2026) :
-Firebase Authentication traite les données aux États-Unis. Il n'est pas un avis juridique ; à faire relire.
+Le texte de la page Confidentialité s'appuie sur https://firebase.google.com/support/privacy (lu le 27 décembre 2026) :
+Firebase Authentication traite les données aux États-Unis, Cloud Firestore est un service « global » dont le lieu se choisit à la création de la base, dans la console (instruction au propriétaire, pas citation de la page). Il n'est pas un avis juridique ; à faire relire.
 

@@ -28,9 +28,9 @@ import { u, NOM_SITE } from '../../lib/site';
           <ul class="compte-liste" role="list">
             <li data-oui><strong>Il vous connecte</strong> au site avec votre adresse e-mail, par Google ou par un lien reçu par e-mail.</li>
             <li data-oui><strong>Pas de mot de passe</strong> à retenir : le site n'en gère aucun.</li>
-            <li data-non>
-              <strong>Il ne garde pas votre profil</strong> pour l'instant. Votre niveau, votre chapitre et vos cases cochées restent dans ce
-              navigateur, avec ou sans compte.
+            <li data-oui>
+              <strong>Il garde vos cases cochées</strong>, pour les retrouver sur un autre appareil. Votre niveau et votre chapitre restent dans
+              ce navigateur.
             </li>
             <li data-oui><strong>Vous pouvez le supprimer</strong> ici à tout moment, en deux clics.</li>
           </ul>
@@ -120,15 +120,25 @@ import { u, NOM_SITE } from '../../lib/site';
           <div><dt>Compte créé le</dt><dd data-info-cree></dd></div>
           <div><dt>Dernière connexion</dt><dd data-info-derniere></dd></div>
         </dl>
-        <p class="compte-note">Votre profil et vos cases cochées restent dans ce navigateur : le compte ne les enregistre pas.</p>
+        <p class="compte-note">Vos cases cochées sont gardées avec votre compte. Votre profil (niveau, chapitre) reste dans ce navigateur.</p>
         <button type="button" class="bouton" data-deconnexion>Se déconnecter</button>
       </div>
+
+      <section class="carte compte-carte compte-etroit compte-coches" aria-labelledby="t-coches">
+        <h2 id="t-coches">Vos coches</h2>
+        <div aria-live="polite">
+          <p data-coches-compte>Lecture de vos coches…</p>
+          <p data-coches-locales hidden></p>
+        </div>
+        <button type="button" class="bouton" data-reprendre hidden>Les ajouter à mon compte</button>
+      </section>
 
       <div class="compte-danger compte-etroit">
         <h2>Supprimer mon compte</h2>
         <p>
-          La suppression est définitive. Firebase retire votre adresse e-mail et votre identifiant de ses systèmes, sauvegardes comprises,
-          sous 180 jours au plus. Votre profil, gardé dans ce navigateur, n'est pas touché.
+          La suppression est définitive. Vos cases cochées en ligne sont effacées tout de suite. Firebase retire votre adresse e-mail et votre
+          identifiant de ses systèmes, sauvegardes comprises, sous 180 jours au plus. Votre profil et les cases cochées sans compte, gardés
+          dans ce navigateur, ne sont pas touchés.
         </p>
         <button type="button" class="bouton bouton-danger" data-ouvrir-suppression>Supprimer mon compte…</button>
       </div>
@@ -177,6 +187,8 @@ import { u, NOM_SITE } from '../../lib/site';
 
 <script>
   import { CLE_MARQUEUR, CLE_SUITE_LIEN } from '../../lib/compte';
+  import { MSG_ECRITURE, MSG_LECTURE } from '../../lib/coches';
+  import { coches, EVT_FAIT, EVT_MESSAGE } from '../../lib/profil';
 
   type Vue = 'chargement' | 'deconnecte' | 'envoye' | 'confirmer' | 'connecte' | 'supprime';
   type Module = typeof import('../firebase');
@@ -191,6 +203,7 @@ import { u, NOM_SITE } from '../../lib/site';
     racine.dataset.vue = v;
     for (const s of racine.querySelectorAll<HTMLElement>('[data-pour]')) s.hidden = s.dataset.pour !== v;
     if (focus) racine.querySelector<HTMLElement>(`[data-pour="${v}"] h2[tabindex]`)?.focus();
+    if (v === 'connecte') synchroniserCoches();
   }
   function signaler(texte: string, cible = erreur) {
     cible.textContent = texte;
@@ -200,6 +213,53 @@ import { u, NOM_SITE } from '../../lib/site';
     b.disabled = oui;
     b.setAttribute('aria-busy', String(oui));
   }
+
+  // --- Vos coches : lues dans la base à l'affichage de la vue « connecté », redessinées à chaque changement.
+  const cochesCompte = $('[data-coches-compte]');
+  const cochesLocales = $('[data-coches-locales]');
+  const reprendre = $<HTMLButtonElement>('[data-reprendre]');
+  let lectureEchouee = false;
+  function dessinerCoches() {
+    const n = coches.faits().size;
+    if (coches.synchronise()) {
+      cochesCompte.textContent =
+        n === 0 ? 'Votre compte ne garde encore aucune case cochée.' : `Votre compte garde ${n} ${n === 1 ? 'case cochée' : 'cases cochées'}.`;
+    } else {
+      cochesCompte.textContent = lectureEchouee ? "Vos coches n'ont pas pu être lues. Rechargez la page." : 'Lecture de vos coches…';
+    }
+    const k = coches.aReprendre().length;
+    cochesLocales.hidden = reprendre.hidden = k === 0;
+    if (k > 0) cochesLocales.textContent = `Ce navigateur en contient ${k === 1 ? '1 autre, cochée' : `${k} autres, cochées`} sans compte.`;
+  }
+  function synchroniserCoches() {
+    lectureEchouee = false;
+    dessinerCoches();
+    coches.synchroniser().then(dessinerCoches, dessinerCoches);
+  }
+  addEventListener(EVT_FAIT, dessinerCoches);
+  // Connexion ou déconnexion dans cette page. Cet écouteur est posé après celui de profil.ts (importé plus haut) : la source est
+  // déjà passée au compte. Si la vue « connecté » est déjà là, la lecture est relancée ; sinon `montrer` s'en charge à son affichage.
+  addEventListener('ff14g:compte', (e) => {
+    if ((e as CustomEvent).detail === true && vueActuelle === 'connecte') synchroniserCoches();
+  });
+  addEventListener(EVT_MESSAGE, (e) => {
+    if ((e as CustomEvent).detail === MSG_LECTURE && !coches.synchronise()) {
+      lectureEchouee = true;
+      dessinerCoches();
+    }
+  });
+  reprendre.addEventListener('click', async () => {
+    occupe(reprendre, true);
+    try {
+      await coches.reprendre();
+      signaler('');
+    } catch {
+      signaler(MSG_ECRITURE);
+    } finally {
+      occupe(reprendre, false);
+      dessinerCoches();
+    }
+  });
 
   const DATE = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
   function date(t: string | null): string {
