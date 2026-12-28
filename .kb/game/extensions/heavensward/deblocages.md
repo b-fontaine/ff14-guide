@@ -2,7 +2,7 @@
 id: game.extensions.heavensward.deblocages
 titre: Heavensward — ce qui se débloque
 type: reference
-resume: "Jobs Chevalier noir, Astromancien, Machiniste à Ishgard dès le niveau 50 ; raids Alexander ; peuples alliés Vanu Vanu, Vath, Moogles ; vol par courants éthérés."
+resume: "Jobs Chevalier noir, Astromancien, Machiniste à Ishgard dès le niveau 50 ; raids Alexander ; peuples alliés Vanu Vanu, Vath, Moogles ; vol par vents éthérés."
 tags: [heavensward, deblocages, jobs, raids, peuples-allies, vol]
 publics: [tous]
 patch: "7.58"
@@ -56,7 +56,7 @@ Chevalier noir, Astromancien, Machiniste. Prérequis : niveau 50 dans un job de 
 `[R]` Voir [[game.systemes.quetes-tribales.carrefour]].
 
 ## Vol
-Introduit avec Heavensward : dans chaque zone d'HW, il faut accorder les courants éthérés (menu Voyage), certains obtenus par quêtes. `[R]` Voir [[game.vol.heavensward.carrefour]].
+Introduit avec Heavensward : dans chaque zone d'HW, il faut accorder les vents éthérés (autrefois appelés « courants éthérés » dans ce guide ; menu Voyage), certains obtenus par quêtes. `[R]` Voir [[game.vol.heavensward.carrefour]].
 
 ## Reliques
 Armes du Zodiaque puis Anima (patchs 3.x) : voir [[game.reliques.armes-zodiaque.carrefour]], [[game.reliques.armes-anima.carrefour]]. Contenu non obligatoire. `[M]`

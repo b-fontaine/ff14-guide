@@ -43,7 +43,7 @@ Voir [[game.systemes.quetes-tribales.carrefour]].
 
 ## Autres
 - Reliques : armes du Zodiaque, après « L'ultime passe d'armes » (*The Ultimate Weapon*) (Nedrick Ironheart puis Gerolt) `[R]` ; voir [[game.reliques.armes-zodiaque.carrefour]].
-- Vol : arrivé dans les zones ARR au patch 5.3, après la quête « L'ultime passe d'armes » (*The Ultimate Weapon*) ; pas de courants éthérés à collecter. `[R]` Voir [[game.vol.a-realm-reborn.carrefour]].
+- Vol : arrivé dans les zones ARR au patch 5.3, après la quête « L'ultime passe d'armes » (*The Ultimate Weapon*) ; pas de vents éthérés (autrefois appelés « courants éthérés » dans ce guide) à collecter. `[R]` Voir [[game.vol.a-realm-reborn.carrefour]].
 - Chocobo et montures : [[game.systemes.montures.carrefour]], [[game.systemes.chocobo-compagnon.carrefour]]. Gold Saucer : [[game.systemes.gold-saucer.carrefour]] (déblocage niveau 15, dossier).
 - Jobs : aucun job nouveau ; les jobs de base sont dans [[game.guides.debuter.carrefour]].
 

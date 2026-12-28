@@ -10,6 +10,7 @@ maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
+  - sources/game/systemes-c.md#donjons-sans-fond
   - sources/game/audit-extensions.md#dawntrail
   - sources/game/extensions.md#dawntrail
   - sources/ffxiv-base-de-connaissances.md
@@ -66,8 +67,8 @@ Série Echoes of Vana'diel (nom français non lu `[?]`).
 - Exploration cosmique : « Un projet d'envergure cosmique » (*A Cosmic Homecoming*), Namingway, Vieille Sharlayan X:12.7 Y:13.6 ; fin de la quête « Arpenteur des finitudes » (*Endwalker*) requise. `[R]` Voir [[game.systemes.exploration-cosmique.carrefour]].
 - Livraisons personnalisées : Nitowikwe (« Nitowikwe et ses commandes spéciales », *Laying New Tracks*, 7.15) et Tiisol Ja (« Tiisol Ja et ses commandes spéciales », *Taco Time*, 7.51). `[R]` Voir [[game.artisanat.livraisons-personnalisees.carrefour]].
 - Opération de terrain de l'île de Lunule (*Occult Crescent*) : [[game.systemes.ile-de-lunule.carrefour]] ; reliques : [[game.reliques.armes-fantomes.carrefour]]. `[M]`
-- Donjon sans fond Le Sanctuaire des pèlerins (*Pilgrim's Traverse*, 91+) : [[game.systemes.donjons-sans-fond.carrefour]].
-- Vol : [[game.vol.dawntrail.carrefour]] : 10 courants de terrain et 5 quêtes par zone.
+- Donjon sans fond Le Sanctuaire des pèlerins (*Pilgrim's Traverse*) : quête « Pèlerinage de Lumière » (*Pilgrimage of Light*), niveau 91, jeune fille aux yeux étincelants, Cristarium X:10.4 Y:10.8. Il faut la fin d'Endwalker et le 50e sous-sol du Palais des morts ; rien de Dawntrail n'est demandé. `[O]` Voir [[game.systemes.donjons-sans-fond.carrefour]].
+- Vol : [[game.vol.dawntrail.carrefour]] : 10 vents éthérés de terrain et 5 quêtes par zone.
 
 Noms français : données du jeu (XIVAPI v2 et cache des quêtes, 2026-12-28). `[O]`
 

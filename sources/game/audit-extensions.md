@@ -480,3 +480,10 @@ Dawntrail. Noms relevés dans les notes de `.kb/game/extensions/dawntrail/`.
 | 5322 | Beastmaster | Dresseur |
 | 5277 | Pilgrim's Traverse | Sanctuaire des pèlerins |
 | 4509 | Heritage Found | L'Hoirie recouvrée |
+
+## vocabulaire-et-donjons-sans-fond
+
+Ajouts du 2026-12-28, après la première passe.
+
+- « Vents éthérés » remplace « courants éthérés » dans les notes d'extensions (décision du propriétaire du 2026-12-28 : c'est le terme du jeu). L'ancien mot reste une fois entre parenthèses dans `a-realm-reborn/deblocages`, `heavensward/deblocages`, `heavensward/conseils` et `endwalker/deblocages`. Chaque mention a été relue.
+- Déblocage d'Eurêka Orthos (`endwalker/deblocages`) et du Sanctuaire des pèlerins (`dawntrail/deblocages`) alignés sur `.kb/game/systemes/donjons-sans-fond/quand-les-debloquer.md` : PNJ, coordonnées et conditions (fin d'Endwalker, 50e sous-sol du Palais des morts). Cache des quêtes : 70199 *Delve into Myth* « Le laboratoire secret » niv. 81 ; 70941 *Pilgrimage of Light* « Pèlerinage de Lumière » niv. 91, Cristarium.

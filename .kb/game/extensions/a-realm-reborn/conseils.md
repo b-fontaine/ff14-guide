@@ -28,7 +28,7 @@ Contexte : conseils de parcours pour un joueur qui n'a qu'une heure par soir. Il
 - Une quête principale oubliée bloque le donjon suivant : repérer l'icône dorée sur la carte.
 - Le niveau d'objet minimum bloque parfois un donjon ou une épreuve de la fin d'ARR. `[R]`
 - Un job joué sans comprendre : voir [[game.roles.notions-de-combat.carrefour]].
-- Le vol dans ARR ne dépend pas des courants éthérés mais de l'épopée. `[R]`
+- Le vol dans ARR ne dépend pas des vents éthérés mais de l'épopée. `[R]`
 
 Noms français : données du jeu (XIVAPI v2 et cache des quêtes, 2026-12-28). `[O]`
 

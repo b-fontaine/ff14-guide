@@ -55,7 +55,7 @@ C'est la série Return to Ivalice (nom français non lu `[?]`). `[R]`
 `[R]` Voir [[game.systemes.quetes-tribales.carrefour]].
 
 ## Autres
-- Vol : zones SB accessibles par quêtes de courants ; plongée ajoutée ; la vitesse de monture s'applique partout. `[R]` Voir [[game.vol.stormblood.carrefour]].
+- Vol : zones SB accessibles par quêtes de vents éthérés ; plongée ajoutée ; la vitesse de monture s'applique partout. `[R]` Voir [[game.vol.stormblood.carrefour]].
 - Eurêka (*Eureka*, zone d'exploration niveau 70, reliques) : [[game.systemes.eureka.carrefour]], [[game.reliques.armes-eureka.carrefour]]. `[R]`
 - Reconstruction de Doma : [[game.systemes.reconstruction-doma.carrefour]]. Déblocage non vérifié `[M]`.
 - Kugane : Shirogane, quartier résidentiel : [[game.systemes.housing.carrefour]].
