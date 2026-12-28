@@ -33,14 +33,14 @@ paliers:
         note: "…"
         source: "https://… ou game.jobs.astromancien.rotation"
         nature: composee                         # publiee | composee | derivee
-        memo: true                               # affichée sur l'aide-mémoire ; 4 au plus par palier
+        memo: true                               # défaut false ; true = affichée sur l'aide-mémoire, 4 au plus par palier
         avant: [Étoile terrestre]
         pas:
           - {gcd: Malfaisance, entre: [Vitesse de la lumière]}
           - {repete: "× 8"}
 ```
 
-Une entrée d'`actions` est soit une action seule (clé = nom officiel), soit une `lignee` (à un palier, c'est la dernière action apprise de la liste qui s'affiche, avec son nom et son icône), soit un `groupe` (libellé = la clé, icône de la première action apprise). Les phases désignent des entrées par leur clé.
+Une entrée d'`actions` est soit une action seule (clé = nom officiel), soit une `lignee` (à un palier, c'est la dernière action apprise de la liste qui s'affiche, avec son nom et son icône), soit un `groupe` (libellé = la clé, icône de la première action apprise). Le tempo d'un groupe (GCD ou aptitude), donc sa pastille et sa place dans une frise, est celui de sa première action apprise au palier : un groupe qui mêle GCD et aptitudes est jugé sur elle. Les phases désignent des entrées par leur clé.
 
 La pastille se résout dans cet ordre : `par_palier[palier].pastille`, puis `pastille` de l'entrée, puis la valeur calculée (« GCD » ou la recharge du jeu). Les recharges du jeu ignorent les traits (ex. 60 s dans les données, 40 s à partir du niveau 94) : corriger au palier concerné.
 
@@ -54,12 +54,12 @@ Essai sur papier, d'après `.kb/game/jobs/paladin/rotation.md` (tank) et `.kb/ga
 
 ### Paladin
 
-- **Combo à trois coups.** Lame rapide, Lame déchaînée, Autorité royale s'enchaînent dans un ordre fixe ; la frise `{gcd, entre}` les aligne bien, mais ne dit pas que le combo se casse si on le quitte, ni que Autorité royale ouvre une fenêtre de sorts à dépenser.
+- **Combo à trois coups.** Lame rapide, Lame déchaînée, Autorité royale s'enchaînent dans un ordre fixe ; la frise `{gcd, entre}` les aligne bien, mais ne dit pas que Autorité royale ouvre une fenêtre de sorts à dépenser.
 - **Effets à dépenser.** Esprit saint instantané (Puissance divine), Absolution, Oraison, Sépulcre « à dépenser avant la prochaine Autorité royale » : c'est une règle de priorité de remplissage, pas une suite de pas. La fiche ne peut l'écrire que dans une `note`.
 - **Rafale toutes les 60 s.** Une phase `repete` dit « × 8 », pas « toutes les 60 s » ni « les trois GCD de remplissage, Sépulcre en priorité ».
 - **Multi-cibles.** Un seuil par nombre de cibles (à partir de 2, de 3, selon le niveau) n'a pas de place : la frise est mono-cible.
 - **Ouverture.** Le pull à distance avec une incantation lancée avant le pull n'a pas de notion de temps avant le début.
-- **Jauges et ressources.** Aucune.
+- **Jauges et ressources.** La fiche n'a aucun champ pour les jauges.
 
 Familles qu'il faudrait pour un tank : dégâts, mitigation personnelle, mitigation du groupe, gestion de la menace (provocation, renvoi), utilitaire.
 

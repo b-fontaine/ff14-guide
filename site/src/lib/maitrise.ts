@@ -44,9 +44,12 @@ export type Phase = {
   pas: Pas[];
 };
 export type PalierGuide = { sorts: Sort[]; autres: Autre[]; phases: Phase[] };
+/** Note de la base citée par la fiche : son titre et les adresses http(s) de son en-tête (résolus par site_data.py). */
+export type NoteCitee = { titre: string; externes: string[] };
 export type Guide = {
   brouillon: boolean;
   sources: string[];
+  notes: Record<string, NoteCitee>;
   mode_d_emploi: { titre: string; texte: string }[];
   familles: { id: string; titre: string }[];
   paliers: Record<string, PalierGuide>;
@@ -86,21 +89,40 @@ export function initiales(nom: string): string {
 
 const guideParId = new Map(guides.map((g) => [g.id, g]));
 
+/** Une source de fiche est une adresse quand elle commence par http(s). */
+export const estAdresse = (source: string) => /^https?:\/\//.test(source);
+
 /**
- * Libellé d'une source de fiche : une note de la base (son titre et le lien vers elle, s'il existe une page),
- * ou l'adresse d'un guide (son nom de domaine et le lien).
+ * Libellé d'une source de fiche : l'adresse d'un guide (son nom de domaine et le lien), ou une note de la base (son
+ * titre, avec le lien vers sa page quand le site la publie).
  */
-export function libelleSource(source: string): { texte: string; href: string } {
-  if (/^https?:\/\//.test(source)) {
-    return { texte: new URL(source).hostname.replace(/^www\./, ''), href: source };
+export function libelleSource(guide: Guide, source: string): { texte: string; href: string; note: boolean } {
+  if (estAdresse(source)) {
+    return { texte: new URL(source).hostname.replace(/^www\./, ''), href: source, note: false };
   }
-  const note = guideParId.get(source);
-  if (note) {
-    return { texte: note.titre.replace(/\s+—\s+(carrefour|sommaire)$/i, ''), href: u(`notes/${note.chemin}/`) };
+  const page = guideParId.get(source);
+  if (page) {
+    return { texte: page.titre.replace(/\s+—\s+(carrefour|sommaire)$/i, ''), href: u(`notes/${page.chemin}/`), note: true };
   }
-  // Note de la base sans page sur le site (ex. les notes de jobs) : pas de lien.
-  const fin = source.split('.').pop() ?? source;
-  return { texte: `la base du guide (${fin.replace(/-/g, ' ')})`, href: '' };
+  // Note de la base sans page sur le site (ex. les notes de jobs) : son titre, sans lien.
+  return { texte: guide.notes[source]?.titre ?? source, href: '', note: true };
+}
+
+/** Adresses externes citées par les notes `ids`, sans doublon, dans l'ordre. */
+export function adressesExternes(guide: Guide, ids: string[]): string[] {
+  return [...new Set(ids.flatMap((id) => guide.notes[id]?.externes ?? []))];
+}
+
+/** Adresse lisible : domaine et chemin, sans « www. » ni barre finale. */
+export function adresseCourte(adresse: string): string {
+  const url = new URL(adresse);
+  return (url.hostname.replace(/^www\./, '') + url.pathname).replace(/\/$/, '');
+}
+
+/** « a », « a et b », « a, b et c ». */
+export function enumerer(elements: string[]): string {
+  if (elements.length < 2) return elements.join('');
+  return `${elements.slice(0, -1).join(', ')} et ${elements[elements.length - 1]}`;
 }
 
 export type ColonneSorts = {

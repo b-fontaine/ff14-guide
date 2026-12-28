@@ -127,3 +127,18 @@ def test_main_lit_jobs_brouillons(tmp_path, monkeypatch, capsys):
     assert icones.main([]) == 0
     assert telecharger.appels == [500]
     assert "1 icône(s) prête(s)" in capsys.readouterr().out
+
+
+def test_main_n_accepte_que_jobs_brouillons_1(tmp_path, monkeypatch):
+    """Même règle que le site (maitrise.ts) : seule la valeur « 1 » fait copier les icônes des brouillons."""
+    fichier = tmp_path / "maitrise.json"
+    fichier.write_text(json.dumps({"guerrier": _guide(True, {"50": ([500], [])})}), encoding="utf-8")
+    monkeypatch.setattr(icones, "MAITRISE_JSON", fichier)
+    monkeypatch.setattr(icones, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(icones, "SORTIE", tmp_path / "sortie")
+    telecharger = _Telechargeur(reponse=_png())
+    monkeypatch.setattr(icones, "telecharger_xivapi", telecharger)
+    for valeur in ("0", "oui", "true", " 1"):
+        monkeypatch.setenv("JOBS_BROUILLONS", valeur)
+        assert icones.main([]) == 0
+    assert telecharger.appels == []

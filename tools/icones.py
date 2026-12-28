@@ -6,7 +6,7 @@
 """Icônes des actions : numéros utiles, téléchargement depuis XIVAPI et réduction.
 
 Les numéros viennent de site/src/data/maitrise.json (produit par site_data.py).
-Les jobs en brouillon n'ont leurs icônes copiées que si JOBS_BROUILLONS est défini
+Les jobs en brouillon n'ont leurs icônes copiées que si JOBS_BROUILLONS vaut 1
 (task dev) : une construction du site n'en emporte aucune.
 
 Usage : uv run tools/icones.py [--strict]
@@ -100,7 +100,7 @@ def preparer(icones, cache, sortie, telecharger):
 
 def main(argv):
     strict = "--strict" in argv
-    brouillons = bool(os.environ.get("JOBS_BROUILLONS"))
+    brouillons = os.environ.get("JOBS_BROUILLONS") == "1"
     maitrise = json.loads(MAITRISE_JSON.read_text(encoding="utf-8"))
     icones = icones_utiles(maitrise, brouillons)
     manquantes = preparer(icones, CACHE, SORTIE, telecharger_xivapi)

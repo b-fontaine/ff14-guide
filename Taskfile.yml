@@ -37,6 +37,9 @@ tasks:
     deps: [install, cartes, 'icones:dev']
     dir: '{{.SITE}}'
     interactive: true
+    # Le site de développement montre les jobs en brouillon (icônes : voir icones:dev).
+    env:
+      JOBS_BROUILLONS: '1'
     cmds:
       - npm run dev -- --port {{.PORT}} {{.CLI_ARGS}}
 
@@ -240,6 +243,8 @@ tasks:
     desc: Contrôle tout, puis publie le site en ligne
     prompt: Publier le site en ligne, à la place de la version actuelle ?
     preconditions:
+      - sh: test -z "${JOBS_BROUILLONS:-}"
+        msg: "JOBS_BROUILLONS est défini : la publication n'emporte jamais de job en brouillon. Relancez sans cette variable (unset JOBS_BROUILLONS)."
       - sh: test -f .firebaserc
         msg: "Aucun projet Firebase choisi : task firebase:project -- identifiant-du-projet"
     cmds:

@@ -21,13 +21,14 @@ export function ajuster(zone: HTMLElement, min = 0.5, max = 2.5): number {
   return bas;
 }
 
-/** Plus petite taille de police (px) d'un texte visible sous `racine`. */
-export function plusPetiteTaille(racine: HTMLElement): number {
+/** Plus petite taille de police (px) d'un texte visible sous `racine` ; avec `filtre`, des seuls textes contenus dans un élément qui y répond. */
+export function plusPetiteTaille(racine: HTMLElement, filtre?: string): number {
   let min = Infinity;
   const marcheur = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
   for (let n = marcheur.nextNode(); n; n = marcheur.nextNode()) {
     const el = n.parentElement;
     if (!el || !n.textContent?.trim() || !el.getClientRects().length) continue;
+    if (filtre && !el.closest(filtre)) continue;
     min = Math.min(min, parseFloat(getComputedStyle(el).fontSize));
   }
   return min;

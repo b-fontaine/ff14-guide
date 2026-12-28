@@ -7,7 +7,7 @@ import Frise from '../../../components/Frise.astro';
 import Sort from '../../../components/Sort.astro';
 import Paliers from '../../../components/Paliers.astro';
 import { jobs, meta, u, ROLES } from '../../../lib/site';
-import { guidesJobs, libelleSource, PALIERS, sortsParFamille } from '../../../lib/maitrise';
+import { adressesExternes, enumerer, estAdresse, guidesJobs, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../../lib/maitrise';
 
 export function getStaticPaths() {
   return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
@@ -18,13 +18,20 @@ const guide = guidesJobs[id];
 const fiche = jobs.find((j) => j.id === id);
 if (!fiche) throw new Error(`Fiche de job sans job du site : ${id}`);
 const role = fiche.role ? ROLES[fiche.role]?.titre : null;
-// Une seule mention : la base du guide, puis les sites externes distincts (par nom de domaine).
-const externes = [...new Set([...guide.sources, ...Object.values(guide.paliers).flatMap((p) => p.phases.map((ph) => ph.source))]
-  .filter((s) => /^https?:\/\//.test(s))
-  .map((s) => libelleSource(s).texte))];
-const sources = ['la base du guide', ...externes].join(' et ');
-
 const phases = (palier: string) => guide.paliers[palier].phases.filter((p) => p.memo).slice(0, 4);
+
+// Provenance des frises affichées à un palier : le titre de chaque note citée par ses phases (entre guillemets), puis
+// les sites distincts (par nom de domaine) que citent ces phases ou ces notes. Une frise composée ou dérivée est un
+// « ordre conseillé », jamais présentée comme la séquence d'un guide.
+const provenance = (bande: Phase[]) => {
+  if (bande.length === 0) return "D'après la base du guide";
+  const cites = [...new Set(bande.map((ph) => ph.source))];
+  const notes = cites.filter((s) => !estAdresse(s));
+  const sites = [...cites.filter(estAdresse), ...adressesExternes(guide, notes)].map((s) => libelleSource(guide, s).texte);
+  const noms = [...notes.map((s) => `« ${libelleSource(guide, s).texte} »`), ...new Set(sites)];
+  const debut = bande.some((ph) => ph.nature !== 'publiee') ? "Ordre conseillé, d'après" : "D'après";
+  return `${debut} ${enumerer(noms)}`;
+};
 const colonnes = (palier: string) => sortsParFamille(guide, palier, { memo: true });
 
 // Largeur des colonnes : proportionnelle à la quantité de texte à y afficher (à hauteur égale, la surface nécessaire
@@ -47,8 +54,15 @@ const largeurs = (palier: string) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    {guide.brouillon && <meta name="ff14g-brouillon" content="1" />}
     <meta name="color-scheme" content="dark" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- La page reste cachée le temps du premier ajustement ; filet : visible au bout d'une seconde quoi qu'il arrive. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        document.documentElement.classList.add('pret');
+      }, 1000);
+    </script>
     <meta name="referrer" content="no-referrer" />
     <title>{`Aide-mémoire ${fiche.nom}`}</title>
     <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
@@ -71,17 +85,14 @@ const largeurs = (palier: string) => {
           <section class="memo-palier" data-palier={p} hidden={p !== 100} aria-label={`Niveau ${p}`}>
             {bande.length > 0 && (
               <div class="boite memo-bande" style={`grid-template-columns:${bande.map((ph) => `${Math.max(3, ph.pas.length + (ph.avant.length > 0 ? 1 : 0))}fr`).join(' ')}`}>
-                {bande.map((ph, i) => (
+                {bande.map((ph) => (
                   <div class="memo-phase">
                     <h2>{ph.titre}</h2>
                     <Frise phase={ph} sorts={palier.sorts} taille="2.2em" />
-                    {i === 0 ? (
-                      <p class="legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
-                    ) : (
-                      ph.note && <p class="legende">{ph.note}</p>
-                    )}
+                    {ph.note && <p class="legende memo-note">{ph.note}</p>}
                   </div>
                 ))}
+                <p class="legende memo-legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
               </div>
             )}
             <div class="memo-grille" data-grille style={`grid-template-columns:${largeurs(String(p))}`}>
@@ -101,8 +112,11 @@ const largeurs = (palier: string) => {
         );
       })}
 
-      <footer class="memo-pied" title={`D'après ${sources}, patch ${meta.patch}`}>
-        D'après {sources}, patch {meta.patch}{guide.brouillon && <> · <strong>Brouillon, non relu</strong></>}
+      <footer class="memo-pied">
+        {PALIERS.map((p) => guide.paliers[String(p)] && (
+          <span data-palier={p} hidden={p !== 100}>{provenance(phases(String(p)))}, patch {meta.patch}</span>
+        ))}
+        {guide.brouillon && <> · <strong>Brouillon, non relu</strong></>}
       </footer>
     </main>
   </body>
@@ -152,16 +166,19 @@ const largeurs = (palier: string) => {
     margin: 0;
     font-size: 1.7em;
   }
+  /* Petits textes hors de la grille (en-tête, bandeau, pied) : leur propre plancher de 11 px. Seul le texte de la
+     grille, qui suit --z, fait passer la page en mode défilement (voir le script). */
   .memo-role {
     color: #8fd19e;
+    font-size: max(11px, 1em);
   }
   .memo-retour {
     color: #98a1b6;
-    font-size: 0.85em;
+    font-size: max(11px, 0.85em);
   }
   .memo-plein {
     font: inherit;
-    font-size: 0.85em;
+    font-size: max(11px, 0.85em);
     color: #c9d0e0;
     background: #1a2030;
     border: 1px solid #2c3447;
@@ -184,7 +201,7 @@ const largeurs = (palier: string) => {
   .memo .puce {
     min-height: 0;
     padding: 0.15em 0.7em;
-    font-size: 0.85em;
+    font-size: max(11px, 0.85em);
     background: #1c2231;
     border-color: transparent;
     color: #9aa3b8;
@@ -214,7 +231,11 @@ const largeurs = (palier: string) => {
   .memo-bande {
     flex: none;
     display: grid;
-    gap: 2em;
+    gap: 0.3em 2em;
+  }
+  .memo-legende {
+    grid-column: 1 / -1;
+    margin: 0;
   }
   .memo-phase {
     min-width: 0;
@@ -222,39 +243,37 @@ const largeurs = (palier: string) => {
   .memo h2 {
     margin: 0 0 0.5em;
     font-family: var(--police);
-    font-size: 0.8em;
+    font-size: max(11px, 0.8em);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #e8c66a;
     font-weight: 700;
   }
   .memo .legende {
-    font-size: 0.8em;
+    font-size: max(11px, 0.8em);
     color: #98a1b6;
   }
-  /* Le bandeau ne dépend pas de --z : sa hauteur est bornée par ses notes (3 lignes au plus). */
-  .memo-phase .legende {
+  /* Le bandeau ne dépend pas de --z : sa hauteur est bornée par ses notes (3 lignes au plus) et la légende. */
+  .memo-note {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     line-clamp: 3;
     overflow: hidden;
   }
-  .memo .pastille {
-    font-size: 0.85em;
-  }
   html.js:not(.pret) .memo .scene {
     visibility: hidden;
   }
-  .memo .frise::after {
+  .memo .frise-sorts::after {
     background: #2b3246;
   }
-  .memo .frise .sep {
+  .memo .frise-sorts .sep {
     background: #e8c66a;
   }
-  .memo .frise .fois {
+  .memo .frise-sorts .fois {
     background: #161b27;
     color: #98a1b6;
+    font-size: max(11px, 0.9em);
   }
   .memo-grille {
     --z: 1;
@@ -298,6 +317,7 @@ const largeurs = (palier: string) => {
     color: #f0d68a;
   }
   .memo .pastille {
+    font-size: max(11px, 0.85em);
     background: #8fa4d6;
     border-color: transparent;
     color: #0d1017;
@@ -311,11 +331,8 @@ const largeurs = (palier: string) => {
   }
   .memo-pied {
     flex: none;
-    font-size: 0.75em;
+    font-size: max(11px, 0.75em);
     color: #7c859a;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   html.defile .memo-palier,
   html.defile .memo-grille {
@@ -324,8 +341,10 @@ const largeurs = (palier: string) => {
   html.defile .memo .boite {
     overflow: visible;
   }
+  /* En mode défilement, les colonnes pondérées seraient trop étroites pour leurs mots : grille à colonnes de largeur minimale. */
   html.defile .memo-grille {
     grid-template-rows: none;
+    grid-template-columns: repeat(auto-fill, minmax(14em, 1fr)) !important;
   }
 </style>
 
@@ -334,34 +353,41 @@ const largeurs = (palier: string) => {
   import { ajuster, plusPetiteTaille } from '../../../lib/ajuste';
 
   const MIN_PX = 11;
-  const scene = document.querySelector<HTMLElement>('[data-scene]')!;
+  // Texte de la grille, qui suit --z ; les autres petits textes ont leur plancher en CSS.
+  const TEXTE_GRILLE = '.sort-nom, .sort-fait, .sort-quand, .memo-colonne h3';
   const racine = document.documentElement;
+  let scene: HTMLElement | null = null;
 
   function ajusterTout() {
-    const palier = scene.querySelector<HTMLElement>('[data-palier]:not([hidden])');
+    const palier = scene?.querySelector<HTMLElement>('section[data-palier]:not([hidden])');
     const grille = palier?.querySelector<HTMLElement>('[data-grille]');
-    if (!grille) return;
+    if (!scene || !grille) return;
     racine.classList.remove('defile');
     scene.style.removeProperty('--k');
     ajuster(grille);
-    // Un texte sous 11 px : la page défile, avec tout le texte à 11 px au moins.
-    if (plusPetiteTaille(scene) < MIN_PX - 0.01) {
+    // Un texte de la grille sous 11 px : la page défile, avec ce texte à 11 px au moins.
+    const plusPetit = plusPetiteTaille(grille, TEXTE_GRILLE);
+    if (plusPetit < MIN_PX - 0.01) {
       racine.classList.add('defile');
       grille.style.setProperty('--z', '1');
-      scene.style.setProperty('--k', String(Math.max(1, MIN_PX / plusPetiteTaille(scene))));
+      scene.style.setProperty('--k', String(Math.max(1, MIN_PX / plusPetiteTaille(grille, TEXTE_GRILLE))));
     }
   }
 
-  let image = 0;
+  // Anti-rebond : un redimensionnement envoie des dizaines d'événements ; on ajuste une fois, 120 ms après le dernier.
+  let minuteur: number | undefined;
   const planifier = () => {
-    cancelAnimationFrame(image);
-    image = requestAnimationFrame(ajusterTout);
+    clearTimeout(minuteur);
+    minuteur = window.setTimeout(ajusterTout, 120);
   };
 
   try {
-    brancherPaliers(scene, scene.dataset.job!, ajusterTout);
-    addEventListener('resize', planifier);
-    document.fonts?.ready.then(ajusterTout);
+    scene = document.querySelector<HTMLElement>('[data-scene]');
+    if (scene) {
+      brancherPaliers(scene, scene.dataset.job!, ajusterTout);
+      addEventListener('resize', planifier);
+      document.fonts?.ready.then(ajusterTout);
+    }
   } finally {
     racine.classList.add('pret');
   }

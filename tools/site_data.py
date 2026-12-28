@@ -61,6 +61,39 @@ def entete(chemin):
     return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, "")
 
 
+def notes_de_fiche(ident, fiche, kb):
+    """Contrôle les sources d'une fiche de job et rend les notes de la base qu'elle cite.
+
+    Une source de la fiche est l'identifiant d'une note de `kb` ; celle d'une phase, une note ou une adresse http(s).
+    Rend {identifiant: {"titre", "externes"}}, `externes` étant les adresses http(s) de l'en-tête de la note.
+    Sort du programme en nommant la fiche (et le palier et la phase) au premier écart.
+    """
+    def note(source):
+        chemin = kb / (source.replace(".", "/") + ".md")
+        return chemin if chemin.is_file() else None
+
+    cites = []
+    for source in fiche.get("sources") or []:
+        if note(source) is None:
+            sys.exit(f"fiche de job {ident}.yaml : source « {source} » : aucune note de ce nom dans .kb/")
+        cites.append(source)
+    for palier, contenu in (fiche.get("paliers") or {}).items():
+        for phase in (contenu or {}).get("phases") or []:
+            source = str(phase.get("source") or "")
+            if re.match(r"^https?://", source):
+                continue
+            if note(source) is None:
+                sys.exit(f"fiche de job {ident}.yaml : palier {palier} / phase {phase.get('id', '?')} : "
+                         f"source « {source} » : ni une note de .kb/, ni une adresse http(s)")
+            cites.append(source)
+    notes = {}
+    for source in dict.fromkeys(cites):
+        meta = entete(note(source))[0]
+        externes = [str(s) for s in meta.get("sources") or [] if re.match(r"^https?://", str(s))]
+        notes[source] = {"titre": propre(meta.get("titre")) or source, "externes": externes}
+    return notes
+
+
 def champs_lieu(l):
     """Champs d'une quête à afficher : PNJ, lieu, coordonnées, carte et position en pourcentage.
 
@@ -305,13 +338,11 @@ def main():
         familles = familles_par_role.get(job["role"])
         if not familles:
             sys.exit(f"fiche de job {ident}.yaml : aucune famille de sorts pour le rôle « {job['role']} » (tools/jobs/familles.yaml)")
-        for source in contenu.get("sources") or []:
-            if not (KB / (source.replace(".", "/") + ".md")).exists():
-                sys.exit(f"fiche de job {ident}.yaml : source « {source} » : aucune note de ce nom dans .kb/")
         try:
             maitrise[ident], alertes = construire(ident, contenu, actions_du_job(actions_jeu, job["sigle"]), familles)
         except ErreurFiche as e:
             sys.exit(str(e))
+        maitrise[ident]["notes"] = notes_de_fiche(ident, contenu, KB)
         avert.extend(alertes)
 
     # --- 6. vol

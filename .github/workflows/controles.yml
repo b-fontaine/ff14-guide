@@ -33,8 +33,15 @@ jobs:
         env:
           JOBS_BROUILLONS: '1'
 
+      # « astromancien » est le job témoin, en brouillon : à changer si sa fiche change (publiée, ou retirée).
       - name: L'aide-mémoire du job en brouillon est construit
         run: test -f site/dist/jobs/astromancien/aide-memoire/index.html
+
+      # Les contrôles qui suivent portent sur la construction de production : sans brouillon.
+      - name: Construction de production (sans brouillon)
+        run: |
+          task build
+          test ! -e site/dist/jobs/astromancien
 
       - name: Les index de la base sont à jour
         run: |

@@ -48,7 +48,7 @@ uv run tools/site_data.py      # écrit site/src/data/*.json
 
 `maitrise.json` (dans `src/data/`, généré par `tools/site_data.py` comme les autres) porte les fiches des jobs, tirées de `tools/jobs/*.yaml` et des actions du jeu ; il alimente la page `/jobs/<job>/` et l'aide-mémoire plein écran `/jobs/<job>/aide-memoire/`. Pour écrire une fiche, voir `tools/jobs/README.md`.
 
-Une fiche marquée `brouillon: true` n'est construite (page, aide-mémoire, icônes) que si la variable `JOBS_BROUILLONS=1` est posée : `task dev`, les contrôles et les aperçus la posent, la publication ne la pose jamais.
+Une fiche marquée `brouillon: true` n'est construite (page, aide-mémoire, icônes) que si la variable `JOBS_BROUILLONS=1` est posée : `task dev`, les contrôles et les aperçus la posent, la publication ne la pose jamais. Attention : l'aperçu d'une pull request est une adresse publique provisoire (7 jours), ouverte à qui la connaît ; il montre les jobs en brouillon, avec leur bandeau « Brouillon, non relu » (pages non indexées). Les pages d'un brouillon portent le marqueur `<meta name="ff14g-brouillon">` : la garde de publication (`tools/garde_publication.sh`) refuse un `site/dist` qui en contient un, sauf si `JOBS_BROUILLONS=1` est posée (aperçus) ; `task deploy` refuse de démarrer si la variable est définie.
 
 ## Organisation
 

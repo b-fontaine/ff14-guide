@@ -5,7 +5,7 @@ import Sort from '../../components/Sort.astro';
 import Paliers from '../../components/Paliers.astro';
 import Icone from '../../components/Icone.astro';
 import { jobs, meta, u, ROLES } from '../../lib/site';
-import { guidesJobs, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../lib/maitrise';
+import { adresseCourte, adressesExternes, guidesJobs, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../lib/maitrise';
 
 export function getStaticPaths() {
   return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
@@ -17,13 +17,15 @@ const fiche = jobs.find((j) => j.id === id);
 if (!fiche) throw new Error(`Fiche de job sans job du site : ${id}`);
 const role = fiche.role ? ROLES[fiche.role]?.titre : null;
 
-const sources = guide.sources.map(libelleSource);
+const sources = guide.sources.map((s) => libelleSource(guide, s));
+// Adresses externes des notes d'origine (en-tête de chaque note), telles que la base les donne.
+const externes = adressesExternes(guide, guide.sources);
 const mention = (p: Phase) => {
-  const s = libelleSource(p.source);
+  const s = libelleSource(guide, p.source);
   return { debut: p.nature === 'publiee' ? "D'après" : 'Ordre conseillé, d\'après', ...s };
 };
 ---
-<Base titre={`Jouer ${fiche.nom}`} page="jobs" description={`Apprendre à jouer ${fiche.nom} : les sorts, la rotation et les conseils, par palier de niveau.`}>
+<Base titre={`Jouer ${fiche.nom}`} page="jobs" brouillon={guide.brouillon} description={`Apprendre à jouer ${fiche.nom} : les sorts, la rotation et les conseils, par palier de niveau.`}>
   <nav class="fil" aria-label="Fil d'Ariane">
     <ol role="list">
       <li><a href={u('jobs/')}>Jobs</a></li>
@@ -103,14 +105,27 @@ const mention = (p: Phase) => {
             {palier.autres.length > 0 && (
               <section class="sorts-famille" aria-labelledby={`f-${p}-autres`}>
                 <h3 id={`f-${p}-autres`}>Autres actions</h3>
-                <ul class="autres-liste" role="list">
-                  {palier.autres.map((a) => (
-                    <li class="autre">
-                      <Icone nom={a.nom} icone={a.icone} taille="1.8em" decoratif />
-                      <span>{a.nom}</span>
-                      <span class:list={['pastille', { 'pastille--gcd': a.tempo === 'gcd' }]}>{a.pastille}</span>
-                    </li>
-                  ))}
+                <ul class:list={['autres-liste', { 'autres-liste--officiel': p === 100 }]} role="list">
+                  {palier.autres.map((a) => {
+                    const lignes = p === 100 && a.officiel ? a.officiel.split('\n') : [];
+                    return (
+                      <li class="autre">
+                        <Icone nom={a.nom} icone={a.icone} taille="1.8em" decoratif />
+                        <div class="autre-corps">
+                          <p class="autre-tete">
+                            <span>{a.nom}</span>
+                            <span class:list={['pastille', { 'pastille--gcd': a.tempo === 'gcd' }]}>{a.pastille}</span>
+                          </p>
+                          {lignes.length > 0 && (
+                            <p class="sort-officiel">
+                              <span class="sort-officiel-cle">Selon le jeu :</span>
+                              {lignes.map((l, i) => <>{i > 0 && <br />}{l}</>)}
+                            </p>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             )}
@@ -121,9 +136,15 @@ const mention = (p: Phase) => {
 
     <footer class="job-pied">
       <p>
-        Patch {meta.patch} · sources :
+        Patch {meta.patch} · notes du guide :
         {sources.map((s, i) => <>{i > 0 ? ', ' : ' '}{s.href ? <a href={s.href}>{s.texte}</a> : s.texte}</>)}.
       </p>
+      {externes.length > 0 && (
+        <p>
+          Sites cités par ces notes :
+          {externes.map((a, i) => <>{i > 0 ? ', ' : ' '}<a href={a}>{adresseCourte(a)}</a></>)}.
+        </p>
+      )}
     </footer>
   </div>
 </Base>
@@ -226,11 +247,24 @@ const mention = (p: Phase) => {
   .autres-liste {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   }
+  .autres-liste--officiel {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  }
   .autre {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.6em;
     padding: 0.2em 0;
+  }
+  .autre-corps p {
+    margin: 0;
+  }
+  .autre-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2em 0.5em;
+    min-height: 1.8em;
   }
   .job-pied {
     padding-top: 1rem;
