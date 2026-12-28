@@ -1,37 +1,39 @@
 ---
 id: game.vol.stormblood.mer-de-rubis
-titre: "Mer de Rubis — courants éthérés (The Ruby Sea)"
+titre: "Mer de Rubis — vents éthérés (The Ruby Sea)"
 type: reference
-resume: "Mer de Rubis (*The Ruby Sea*) : 9 courants éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
-tags: [vol, courants-ethere, aether-currents, stormblood, mer-de-rubis, mer de rubis]
+resume: "Mer de Rubis (*The Ruby Sea*) : 9 vents éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
+tags: [vol, vents-etheres, courants-ethere, aether-currents, stormblood, mer-de-rubis, mer de rubis]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: V
+perime_apres: 2027-02-19
 sources:
   - sources/game/vol-1.md#ruby
+  - sources/game/audit-vol.md#lieux
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/ (feuilles AetherCurrentCompFlgSet, Quest, Level, EObj ; version 7.58x1)
 liens: [game.vol.general.principe, game.vol.general.boussole-et-menu, game.vol.general.nombres-par-zone, game.vol.stormblood.carrefour, game.extensions.stormblood.carrefour]
 ---
 # Mer de Rubis (*The Ruby Sea*)
 
-Zone de Stormblood. Pour voler ici, il faut attiser tous les courants éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
+Zone de Stormblood. Pour voler ici, il faut s'harmoniser avec tous les vents éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
 
-## Courants sur le terrain
+## Vents sur le terrain
 
-S'approcher et interagir avec le tourbillon vert (*Aether Current*).
+S'approcher et interagir avec le tourbillon vert, que le jeu nomme « vent éthéré » (*aether current*).
 
 | N° | Position | Accès | Fiabilité |
 |---|---|---|---|
 | 1 | X:29.9 Y:37.5 | Au sud-ouest de Sakazuki. | [V] (données du jeu : X:30.0 Y:37.5) |
 | 2 | X:21.9 Y:9.0 | Sur le toit d'une cabane. | [V] (données du jeu : X:21.9 Y:9.0) |
 | 3 | X:35.3 Y:20.4 | Sous une falaise, près d'un arbre. | [V] (données du jeu : X:35.4 Y:20.4) |
-| 4 | X:5.3 Y:26.1 | Sur l'île de Zekki. Selon Console Games Wiki, l'accès se fait en nageant jusqu'à une grotte sous-marine en X:12.2 Y:25.3 (Z:-1.1) `[R]` ; les données du jeu placent le courant en hauteur (Z:36.6), donc dans l'île, sans indiquer l'accès `[?]`. | [V] (données du jeu : X:5.4 Y:26.2) |
+| 4 | X:5.3 Y:26.1 | Sur l'Île de Zekki (*The Isle of Zekki*). Selon Console Games Wiki, l'accès se fait en nageant jusqu'à une grotte sous-marine en X:12.2 Y:25.3 (Z:-1.1) `[R]` ; les données du jeu placent le vent en hauteur (Z:36.6), donc dans l'île, sans indiquer l'accès `[?]`. | [V] (données du jeu : X:5.4 Y:26.2) |
 
-## Quêtes qui donnent un courant
+## Quêtes qui donnent un vent
 
-Le courant est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
+Le vent est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
 
 | Quête | PNJ | Départ | Niv. | Prérequis | Fiabilité |
 |---|---|---|---|---|---|
@@ -43,11 +45,11 @@ Le courant est donné à la fin de la quête (parfois seulement de la première 
 
 ## Épopée
 
-Quête(s) d'épopée qui donne(nt) un courant : Isari, village libéré (*Tide Goes in, Imperials Go Out*). Elles arrivent d'elles-mêmes au fil de l'épopée.
+Quête(s) d'épopée qui donne(nt) un vent : Isari, village libéré (*Tide Goes in, Imperials Go Out*). Elles arrivent d'elles-mêmes au fil de l'épopée.
 
 ## Ordre conseillé
 
-Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de courant se débloque.
+Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de vent éthéré se débloque.
 
 1. Sortir la tête de l'eau (*Pulling Double Booty*), niveau 62, après Des pirates dans le besoin.
 2. Curieux butin (*The Price of Betrayal*), niveau 62, après Les pirates de la Confédération.
@@ -57,6 +59,6 @@ Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête 
 
 ## Particularités
 
-Plongée : l'accès au courant n°4 passe, d'après Console Games Wiki, par une grotte sous-marine ; il faut avoir débloqué la plongée en monture, par la quête d'épopée *In Soroban We Trust* (*Plongée dans les fonds marins*, niveau 63, Soroban, X:29.9 Y:17.1, Mer de Rubis). Source : Console Games Wiki `[R]` ; position de la quête recoupée dans les données du jeu.
+Plongée : l'accès au vent n°4 passe, d'après Console Games Wiki, par une grotte sous-marine ; il faut avoir débloqué la plongée en monture, par la quête d'épopée « Plongée dans les fonds marins » (*In Soroban We Trust*, niveau 63, Soroban, X:29.9 Y:17.1, Mer de Rubis). Source : Console Games Wiki `[R]` ; position de la quête recoupée dans les données du jeu.
 
 Voir aussi : [[game.vol.stormblood.carrefour]], [[game.extensions.stormblood.carrefour]], [[game.vol.general.nombres-par-zone]].

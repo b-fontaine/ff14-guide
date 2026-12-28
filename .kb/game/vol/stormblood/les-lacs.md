@@ -1,37 +1,39 @@
 ---
 id: game.vol.stormblood.les-lacs
-titre: "Les Lacs — courants éthérés (The Lochs)"
+titre: "Les Lacs — vents éthérés (The Lochs)"
 type: reference
-resume: "Les Lacs (*The Lochs*) : 9 courants éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
-tags: [vol, courants-ethere, aether-currents, stormblood, les-lacs, les lacs]
+resume: "Les Lacs (*The Lochs*) : 9 vents éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
+tags: [vol, vents-etheres, courants-ethere, aether-currents, stormblood, les-lacs, les lacs]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: V
+perime_apres: 2027-02-19
 sources:
   - sources/game/vol-1.md#lochs
+  - sources/game/audit-vol.md#lieux
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/ (feuilles AetherCurrentCompFlgSet, Quest, Level, EObj ; version 7.58x1)
 liens: [game.vol.general.principe, game.vol.general.boussole-et-menu, game.vol.general.nombres-par-zone, game.vol.stormblood.carrefour, game.extensions.stormblood.carrefour]
 ---
 # Les Lacs (*The Lochs*)
 
-Zone de Stormblood. Pour voler ici, il faut attiser tous les courants éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
+Zone de Stormblood. Pour voler ici, il faut s'harmoniser avec tous les vents éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
 
-## Courants sur le terrain
+## Vents sur le terrain
 
-S'approcher et interagir avec le tourbillon vert (*Aether Current*).
+S'approcher et interagir avec le tourbillon vert, que le jeu nomme « vent éthéré » (*aether current*).
 
 | N° | Position | Accès | Fiabilité |
 |---|---|---|---|
 | 1 | X:13.8 Y:21.8 | Sur un petit rocher près d'une falaise, un peu au nord de la route principale. | [V] (données du jeu : X:13.9 Y:21.8) |
-| 2 | X:23.6 Y:37.2 | Au bord d'une falaise, derrière le monastère de Sali. | [V] (données du jeu : X:23.7 Y:37.3) |
-| 3 | X:35.1 Y:31.9 | À côté d'un marqueur de carte « Gatekeeper ». | [V] (données du jeu : X:35.2 Y:31.9) |
+| 2 | X:23.6 Y:37.2 | Au bord d'une falaise, derrière le Monastère de Sali (*Sali Monastery*). | [V] (données du jeu : X:23.7 Y:37.3) |
+| 3 | X:35.1 Y:31.9 | À côté d'un marqueur de carte « Gatekeeper » (nom anglais du wiki, nom français non trouvé `[?]`). | [V] (données du jeu : X:35.2 Y:31.9) |
 | 4 | X:26.7 Y:22.8 | Au bord de l'estrade qui surplombe l'entrée. | [V] (données du jeu : X:26.7 Y:22.9) |
 
-## Quêtes qui donnent un courant
+## Quêtes qui donnent un vent
 
-Le courant est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
+Le vent est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
 
 | Quête | PNJ | Départ | Niv. | Prérequis | Fiabilité |
 |---|---|---|---|---|---|
@@ -43,11 +45,11 @@ Le courant est donné à la fin de la quête (parfois seulement de la première 
 
 ## Épopée
 
-Quête(s) d'épopée qui donne(nt) un courant : Tempête de sang (*Stormblood*). Elles arrivent d'elles-mêmes au fil de l'épopée.
+Quête(s) d'épopée qui donne(nt) un vent : Tempête de sang (*Stormblood*). Elles arrivent d'elles-mêmes au fil de l'épopée.
 
 ## Ordre conseillé
 
-Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de courant se débloque.
+Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de vent éthéré se débloque.
 
 1. Âmes errantes (*A Rite to Rest*), niveau 69, après Rassemblements aux Lacs.
 2. Une résistance à toute épreuve (*Are They Ill-tempered*), niveau 69, après La marche pour la liberté.
@@ -57,6 +59,6 @@ Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête 
 
 ## Particularités
 
-Quatre quêtes de niveau 69 sont groupées au nord-ouest (X:8-11.5 Y:20-22.6) autour du lac ; la dernière, *Stormblood* (niveau 70), est la quête d'épopée de fin de zone.
+Quatre quêtes de niveau 69 sont groupées au nord-ouest (X:8-11.5 Y:20-22.6) autour du lac ; la dernière, « Tempête de sang » (*Stormblood*) (niveau 70), est la quête d'épopée de fin de zone.
 
 Voir aussi : [[game.vol.stormblood.carrefour]], [[game.extensions.stormblood.carrefour]], [[game.vol.general.nombres-par-zone]].

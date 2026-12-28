@@ -1,27 +1,27 @@
 ---
 id: game.vol.dawntrail.carrefour
-titre: "Dawntrail — vol et courants éthérés"
+titre: "Dawntrail — vol et vents éthérés"
 type: carrefour
 resume: "Les six zones de Dawntrail, l'ordre de l'épopée, le moment où chacune devient volable, les zones en deux parties."
-tags: [vol, courants-etheres, aether-currents, dawntrail]
+tags: [vol, vents-etheres, courants-etheres, aether-currents, dawntrail]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
-perime_apres: 2027-02-19
 perime_apres: 2027-02-19
 sources:
   - sources/game/vol-2.md#dawntrail
+  - sources/game/audit-vol.md#vocabulaire
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
 liens: [game.extensions.dawntrail.carrefour, game.vol.general.carrefour, game.vol.dawntrail.kozamauka, game.vol.dawntrail.urqopacha, game.vol.dawntrail.yak-tel, game.vol.dawntrail.shaaloani, game.vol.dawntrail.heritage-found, game.vol.dawntrail.living-memory]
 ---
-Dawntrail (patchs 7.x, niveaux 90 à 100) compte 6 zones ; chacune demande 15 courants éthérés (10 sur le terrain, 5 par des quêtes) : 90 courants en tout `[R]`. Règle générale du vol et courants des extensions précédentes : [[game.vol.general.carrefour]]. Contexte de l'extension : [[game.extensions.dawntrail.carrefour]].
+Dawntrail (patchs 7.x, niveaux 90 à 100) compte 6 zones ; chacune demande 15 vents éthérés (10 sur le terrain, 5 par des quêtes) : 90 vents en tout `[R]`. Règle générale du vol et vents des extensions précédentes : [[game.vol.general.carrefour]]. Contexte de l'extension : [[game.extensions.dawntrail.carrefour]].
 
 ## Zones, dans l'ordre où elles deviennent volables
 
-Les numéros « n°X » sont le rang de la quête dans la liste d'épopée de Console Games Wiki (100 quêtes) `[R]`. La zone est **entièrement volable** une fois tous ses courants pris : le dernier est en général la quête d'épopée de la colonne de droite, plus les quêtes annexes qu'elle ouvre.
+Les numéros « n°X » sont le rang de la quête dans la liste d'épopée de Console Games Wiki (100 quêtes) `[R]`. La zone est **entièrement volable** une fois tous ses vents pris : le dernier est en général la quête d'épopée de la colonne de droite, plus les quêtes annexes qu'elle ouvre.
 
-| Zone | 1re visite dans l'épopée | Quête d'épopée qui donne un courant | Note |
+| Zone | 1re visite dans l'épopée | Quête d'épopée qui donne un vent | Note |
 |---|---|---|---|
 | Kozama'uka | nord n°6 (90), sud n°20 (91) | n°29 *Le sauvetage de Wuk Lamat* (92) | [[game.vol.dawntrail.kozamauka]] |
 | Urqopacha | nord n°12 (90), sud n°20 (91) | n°36 *Les grands rêveurs* (93) | [[game.vol.dawntrail.urqopacha]] |
@@ -34,12 +34,12 @@ Ordre de visite dans l'histoire : Kozama'uka, Urqopacha, Yak T'el, Shaaloani, L'
 
 ## Zones en deux parties
 
-Kozama'uka et Urqopacha : la partie sud s'ouvre avec *For All Turali* (n°20, niveau 91). Les quatre autres zones n'ont qu'une partie.
+Kozama'uka et Urqopacha : la partie sud s'ouvre avec « Pour le bien de tous » (*For All Turali*) (n°20, niveau 91). Les quatre autres zones n'ont qu'une partie.
 
 ## Conseil
 
-Chaque zone a 10 courants de terrain : prévoir une soirée par zone. Les quêtes annexes arrivent par paires après des étapes précises de l'épopée ; deux quêtes d'Urqopacha n'apparaissent qu'après la quête d'épopée de la zone. Chaque note de zone donne les coordonnées X/Y exactes des courants.
+Chaque zone a 10 vents de terrain : prévoir une soirée par zone. Les quêtes annexes arrivent par paires après des étapes précises de l'épopée ; deux quêtes d'Urqopacha n'apparaissent qu'après la quête d'épopée de la zone. Chaque note de zone donne les coordonnées X/Y exactes des vents.
 
-Doute à lever en jeu : une source du lot général dit que les quêtes annexes ne seraient plus toutes exigées pour voler `[?]` ; ces notes les listent toutes, par prudence. Le menu des courants éthérés du jeu indique l'état exact de la zone.
+Doute à lever en jeu : une source du lot général dit que les quêtes annexes ne seraient plus toutes exigées pour voler `[?]` ; ces notes les listent toutes, par prudence. La fenêtre « Vents éthérés » du jeu (menu principal, rubrique « Déplacements ») indique l'état exact de la zone.
 
-Evercold (8.0, sortie 2027-02-23) pourrait ramener les zones Dawntrail à 4 courants de terrain `[?]` : tout ce qui suit est valable en 7.58.
+Evercold (8.0, sortie 2027-02-23) pourrait ramener les zones Dawntrail à 4 vents de terrain `[?]` : tout ce qui suit est valable en 7.58.

@@ -1,12 +1,12 @@
 ---
 id: api.donnees.xivapi.exemples-recette-monture-mascotte-courant
-titre: "XIVAPI v2 — exemples testés : recette, monture, mascotte, courant éthéré"
+titre: "XIVAPI v2 — exemples testés : recette, monture, mascotte, vent éthéré"
 type: pas-a-pas
-resume: "Comment lire une recette, chercher une monture ou une mascotte et lister les courants éthérés par zone, requêtes vérifiées le 2026-12-06."
-tags: [xivapi, exemples, recette, monture, mascotte, courant-etheré, curl]
+resume: "Comment lire une recette, chercher une monture ou une mascotte et lister les vents éthérés (*Aether Currents*) par zone, requêtes vérifiées le 2026-12-06."
+tags: [xivapi, exemples, recette, monture, mascotte, vent-ethere, courant-etheré, curl]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: "V"
 sources:
   - sources/api/donnees.md#xivapi
@@ -37,11 +37,11 @@ curl -sG "$B/search" --data-urlencode 'sheets=Companion' --data-urlencode 'query
 ```
 Le nom d'une monture ou d'une mascotte est dans `Singular`, pas `Name`. Certains noms français sortent en minuscules (« chocobo destrier ») ou mêlés d'anglais (« chocobo Legacy ») : c'est la donnée du jeu, ne pas « corriger » à la main `[V]` (réponses réelles, ids 25, 45, 151, 152). Les lignes sans nom (`Singular:""`) sont des emplacements vides. Les listes complètes se récupèrent par [[api.donnees.xivapi.pagination-et-limites]]. Le lien entre une monture et l'objet qui la débloque n'a pas été testé `[?]`.
 
-## Courants éthérés (feuilles `AetherCurrent`, `AetherCurrentCompFlgSet`)
+## Vents éthérés (feuilles `AetherCurrent`, `AetherCurrentCompFlgSet`)
 
 ```bash
 curl -s "$B/sheet/AetherCurrentCompFlgSet/1?language=fr&fields=Territory.PlaceName.Name,Territory.Name"
 # {"row_id":1,"fields":{"Territory":{"value":397,…,"fields":{"Name":"r2f1","PlaceName":{…"Name":"Hautes terres du Coerthas occidental"}}}}}
 curl -s "$B/sheet/AetherCurrentCompFlgSet?limit=2&language=fr&fields=Territory,AetherCurrents[].Quest.Name"
 ```
-Un ensemble (`AetherCurrentCompFlgSet`) correspond à une zone et liste jusqu'à 15 courants `[V]` (requêtes exécutées) ; ceux qui sont liés à une quête ont `Quest` renseigné (ex. courant 2818048 → quête 67144, « Une trahison millénaire »), les autres (`Quest.value: 0`) sont des courants à trouver en exploration. Les coordonnées des courants ne figurent pas dans ces champs : non testé `[?]` (chercher côté Teamcraft : [[api.donnees.teamcraft.carrefour]]). Côté jeu, les courants éthérés servent à débloquer le vol : [[game.vol.general.carrefour]].
+Un ensemble (`AetherCurrentCompFlgSet`) correspond à une zone et liste jusqu'à 15 vents éthérés (« courants éthérés » dans d'anciens guides) `[V]` (requêtes exécutées) ; ceux qui sont liés à une quête ont `Quest` renseigné (ex. vent 2818048 → quête 67144, « Une trahison millénaire »), les autres (`Quest.value: 0`) sont des vents à trouver en exploration. Les coordonnées des vents ne figurent pas dans ces champs : non testé `[?]` (chercher côté Teamcraft : [[api.donnees.teamcraft.carrefour]]). Côté jeu, les vents éthérés servent à débloquer le vol : [[game.vol.general.carrefour]].
