@@ -1,0 +1,879 @@
+# Fiche du Mage rouge : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action ou du trait (XIVAPI v2, feuilles Action et TraitTransient, patch 7.58).
+# La pastille des sorts dit ce qui compte pour ce job : « court · 2 s » (à lancer à la main),
+# « long · 5 s » (à lancer en instantané, juste après un court) ou « instantané ».
+# Les techniques à l'épée s'affichent sous leur nom enchanté (Riposte devient Riposte enchantée
+# quand le mana suffit) : une `lignee` par bouton. Leur pastille porte le coût en mana.
+brouillon: true
+sources:
+  - game.jobs.mage-rouge.rotation
+  - game.jobs.mage-rouge.a-lancer-des-que-possible
+  - game.jobs.mage-rouge.a-garder
+  - game.jobs.mage-rouge.competences-1-50
+  - game.jobs.mage-rouge.competences-51-100
+  - game.jobs.mage-rouge.traits-et-jauge
+  - game.jobs.mage-rouge.specificites
+  - game.jobs.mage-rouge.carrefour
+  - game.roles.dps-magique.bien-jouer
+  - game.roles.dps-magique.erreurs-frequentes
+  - game.roles.dps-magique.attentes
+  - game.roles.dps-magique.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+titres_familles:
+  incantation: "Sorts : un court, puis un long"
+  mouvement: "Entre deux sorts, et pour bouger"
+  preparation: "À 50 de chaque mana : l'épée"
+  utilitaire: "Ressusciter, protéger, utilitaire"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Mage rouge"
+    texte: >-
+      C'est un mage qui attaque de loin, puis va finir à l'épée. Ses sorts remplissent deux manas,
+      le blanc et le noir ; quand ils sont pleins, il les dépense dans un combo au contact.
+      Difficulté moyenne : deux jauges à surveiller, mais on bouge beaucoup plus qu'avec un autre mage.
+      Il sait aussi ressusciter (niveau 64) et soigner un peu (niveau 54). Le job commence au niveau 50.
+  - titre: "Le rythme : un sort court, puis un long"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Chaque sort lancé avec une barre
+      d'incantation rend le sort suivant instantané (effet Chaîne de sorts, 15 s). Toute la boucle en
+      découle : un sort court (2 s) à la main, puis un sort long (5 s) qui part tout seul, et on
+      recommence. Ne lancez jamais un sort long à la main. Les aptitudes, qui ont leur propre recharge,
+      se glissent entre deux sorts sans casser l'effet.
+  - titre: "Quand la touche s'allume"
+    texte: >-
+      VerFoudre a une chance sur deux d'allumer VerFeu ; VerVent a une chance sur deux d'allumer VerTerre.
+      Ces deux sorts courts passent avant À-coup : quand la touche s'allume, c'est elle votre sort
+      court. Sinon, À-coup. L'effet dure 30 s : servez-vous-en sans attendre.
+  - titre: "Deux manas à monter ensemble"
+    texte: >-
+      VerFoudre et VerFeu remplissent le mana noir ; VerVent et VerTerre, le mana blanc ; À-coup, un peu
+      des deux. Lancez le sort long de la couleur la plus basse pour garder les deux manas proches.
+      Avec plus de 30 d'écart, le plus bas se remplit moins vite. Chaque mana plafonne à 100 : dépensez avant.
+  - titre: "À 50 de chaque mana : le combo à l'épée"
+    texte: >-
+      Approchez-vous, puis Riposte, Zwerchhau, Redoublement : avec assez de mana, les trois coups
+      deviennent enchantés et coûtent 50 de chaque mana en tout. À partir du niveau 68, ils donnent trois
+      cristaux de mana : VerFoudre devient VerBrasier et, au niveau 70, VerVent devient VerMiracle.
+      Lancez celui de votre mana le plus bas, puis Calcination (niveau 80) et Résolution (niveau 90),
+      sur le bouton d'À-coup. Ces sorts de conclusion sont instantanés : reculez en les lançant.
+  - titre: "Entre deux sorts"
+    texte: >-
+      Flèche, Contre de sixte (niveau 56), Engagement et Corps-à-corps sont des aptitudes de dégâts :
+      lancez-les dès qu'elles sont prêtes, entre deux sorts. Corps-à-corps vous amène sur la cible.
+      Déplacement partage la recharge d'Engagement et vous fait sauter 15 yalms en arrière : attention
+      au vide et aux zones derrière vous.
+  - titre: "La rafale, toutes les 2 minutes"
+    texte: >-
+      Enhardissement (niveau 58) augmente de 5 % les dégâts des équipiers proches et de 10 % vos dégâts
+      magiques, pendant 20 s : lancez-le en même temps que les bonus du groupe. Manafication (niveau 60)
+      offre un combo à l'épée sans mana, avec une portée allongée de 25 yalms. Au niveau 92, Enhardissement prépare
+      Épine croisée ; au niveau 100, Manafication prépare Syncristallisation. Vous avez 30 s pour les lancer.
+  - titre: "Bouger sans perdre de sorts"
+    texte: >-
+      Un sort long instantané se lance en courant : bougez pendant celui-là, arrêtez-vous pour le court.
+      Accélération rend instantané votre prochain sort long et allume à coup sûr VerFeu ou VerTerre.
+      Magie prompte fait de même pour n'importe quel sort. Le combo à l'épée et ses sorts de conclusion
+      sont instantanés. En dernier secours, Reprise (niveau 76) est un coup instantané pour 5 de chaque mana.
+  - titre: "Ressusciter, soigner, protéger"
+    texte: >-
+      VerVie (niveau 64) ressuscite un équipier. Son incantation dure 10 s, mais lancée juste après un
+      sort court, ou après Magie prompte, elle est instantanée. Elle coûte cher en PM : Rêve lucide
+      ensuite. VerSoin (niveau 54) est un soin de secours, quand le soigneur est à terre ou débordé.
+      Barrière anti-magie (niveau 86) et Embrouillement réduisent un gros dégât magique.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Un sort court, un sort long, en alternant VerFoudre et VerVent. La touche allumée d'abord.
+      À 50 de chaque mana, le combo à l'épée puis les sorts de conclusion. Flèche et Contre de sixte à
+      chaque recharge. Enhardissement avec le groupe. Face à plusieurs ennemis, Extra VerFoudre ou Extra
+      VerVent puis Impact, et Moulinet trois fois à la place du combo. VerVie prête pour un équipier tombé.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Lancer un sort long à la main. Laisser un mana atteindre 100, ou dépasser 30 d'écart entre les deux.
+      Interrompre le combo à l'épée en cours de route. Laisser Épine croisée ou Syncristallisation
+      s'éteindre. Bouger pendant une incantation : elle est perdue. Attaquer avant le tank.
+      Se servir de VerSoin en plein combat alors que le soigneur fait son travail.
+
+actions:
+  # --- Sorts : un court, puis un long
+  À-coup:
+    lignee: [À-coup, Extra À-coup, Méga À-coup]
+    famille: incantation
+    priorite: toujours
+    pastille: "court · 2 s"
+    fait: "Sort court par défaut ; remplit chaque mana de 2 et rend le sort suivant instantané."
+    quand: "Comme sort court, quand ni VerFeu ni VerTerre n'est allumé."
+  VerFeu:
+    famille: incantation
+    priorite: pret
+    pastille: "court · 2 s"
+    fait: "Sort court à préférer à À-coup ; remplit le mana noir de 5. Possible seulement quand la touche s'allume."
+    quand: "Quand la touche s'allume, à la place d'À-coup."
+  VerTerre:
+    famille: incantation
+    priorite: pret
+    pastille: "court · 2 s"
+    fait: "Sort court à préférer à À-coup ; remplit le mana blanc de 5. Possible seulement quand la touche s'allume."
+    quand: "Quand la touche s'allume, à la place d'À-coup."
+  VerFoudre:
+    lignee: [VerFoudre, Méga VerFoudre]
+    famille: incantation
+    priorite: toujours
+    pastille: "long · 5 s"
+    fait: "Sort long ; remplit le mana noir de 6 et allume VerFeu une fois sur deux."
+    quand: "En instantané, juste après un sort court, quand le mana noir est le plus bas."
+  VerVent:
+    lignee: [VerVent, Méga VerVent]
+    famille: incantation
+    priorite: toujours
+    pastille: "long · 5 s"
+    fait: "Sort long ; remplit le mana blanc de 6 et allume VerTerre une fois sur deux."
+    quand: "En instantané, juste après un sort court, quand le mana blanc est le plus bas."
+  Extra VerFoudre:
+    famille: incantation
+    priorite: toujours
+    pastille: "court · 2 s"
+    fait: "Sort court de zone, sur la cible et autour ; remplit le mana noir de 7."
+    quand: "À partir de 3 ennemis, comme sort court, quand le mana noir est le plus bas."
+  Extra VerVent:
+    famille: incantation
+    priorite: toujours
+    pastille: "court · 2 s"
+    fait: "Sort court de zone, sur la cible et autour ; remplit le mana blanc de 7."
+    quand: "À partir de 3 ennemis, comme sort court, quand le mana blanc est le plus bas."
+  Impact:
+    lignee: [Éparpillement, Impact]
+    famille: incantation
+    priorite: toujours
+    pastille: "long · 5 s"
+    fait: "Sort long de zone, sur la cible et autour ; remplit chaque mana de 3."
+    quand: "À partir de 3 ennemis, en instantané, juste après Extra VerFoudre ou Extra VerVent."
+
+  # --- Entre deux sorts, et pour bouger
+  Flèche:
+    famille: mouvement
+    priorite: pret
+    fait: "Attaque à distance sur la cible."
+    quand: "À chaque recharge, entre deux sorts."
+  Contre de sixte:
+    famille: mouvement
+    priorite: pret
+    pastille: "35 s"
+    fait: "Attaque sur la cible et les ennemis autour."
+    quand: "À chaque recharge, entre deux sorts."
+    par_palier:
+      60: &sixte-lent {pastille: "45 s"}
+      70: *sixte-lent
+  Engagement:
+    famille: mouvement
+    priorite: pret
+    pastille: "35 s ×2"
+    fait: "Attaque au contact, sans bouger. Deux charges, partagées avec Déplacement."
+    quand: "Quand vous êtes au contact, pendant le combo à l'épée ; préférez-le à Déplacement."
+  Corps-à-corps:
+    famille: mouvement
+    priorite: pret
+    pastille: "35 s ×2"
+    fait: "Vous amène sur la cible et la frappe. Deux charges."
+    quand: "Pour rejoindre la cible avant le combo à l'épée ; sinon dès que c'est prêt, si le contact est sûr."
+  Déplacement:
+    famille: mouvement
+    priorite: moment
+    pastille: "35 s ×2"
+    fait: "Attaque au contact, puis saut de 15 yalms en arrière. Deux charges, partagées avec Engagement."
+    quand: "Pour quitter le contact d'un bond, seulement si l'arrière est dégagé."
+  Accélération:
+    famille: mouvement
+    priorite: pret
+    pastille: "55 s ×2"
+    fait: "Votre prochain sort long est instantané et allume à coup sûr VerFeu ou VerTerre ; prépare aussi Impact majestueux. Deux charges."
+    quand: "Sans laisser les deux charges pleines ; gardez-en une pour bouger."
+    par_palier:
+      50: &acceleration-une {pastille: "55 s", fait: "Votre prochain sort long est instantané et allume à coup sûr VerFeu ou VerTerre.", quand: "À chaque recharge, ou gardée pour un déplacement proche."}
+      60: *acceleration-une
+      70: *acceleration-une
+      80: *acceleration-une
+      90: {fait: "Votre prochain sort long est instantané et allume à coup sûr VerFeu ou VerTerre. Deux charges."}
+  Impact majestueux:
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Fort sort instantané sur la cible et autour ; remplit chaque mana de 3. Sur le bouton d'À-coup, après Accélération."
+    quand: "Dans les 30 s après Accélération ; pratique pour bouger."
+  Magie prompte:
+    famille: mouvement
+    priorite: moment
+    fait: "Rend votre prochain sort instantané."
+    quand: "Pour ressusciter sans attendre, ou pour lancer un sort long en courant."
+    par_palier:
+      50: &prompte-sans-vie {quand: "Pour lancer un sort long en courant."}
+      60: *prompte-sans-vie
+      100: {pastille: "40 s"}
+  Reprise:
+    lignee: [Reprise, Reprise enchantée]
+    famille: mouvement
+    priorite: moment
+    pastille: "5 de chaque mana"
+    fait: "Coup instantané à l'épée, hors combo ; enchanté dès 5 de chaque mana."
+    quand: "En dernier secours, pour bouger quand rien d'autre n'est instantané."
+
+  # --- À 50 de chaque mana : l'épée
+  Riposte:
+    lignee: [Riposte, Riposte enchantée]
+    famille: preparation
+    priorite: pret
+    pastille: "20 de chaque mana"
+    fait: "Premier coup du combo à l'épée, au contact. Les trois coups coûtent 50 de chaque mana en tout."
+    quand: "À 50 de chaque mana, puis Zwerchhau et Redoublement sans rien lancer d'autre entre eux."
+  Zwerchhau:
+    lignee: [Zwerchhau, Zwerchhau enchanté]
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "15 de chaque mana"
+    fait: "Deuxième coup du combo à l'épée."
+    quand: "Juste après Riposte enchantée."
+  Redoublement:
+    lignee: [Redoublement, Redoublement enchanté]
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "15 de chaque mana"
+    fait: "Troisième coup du combo à l'épée ; avec les trois cristaux de mana, VerFoudre devient VerBrasier et VerVent devient VerMiracle."
+    quand: "Juste après Zwerchhau enchanté."
+    par_palier:
+      50: &redoublement-simple {fait: "Troisième coup du combo à l'épée."}
+      60: *redoublement-simple
+  VerBrasier:
+    famille: preparation
+    priorite: pret
+    pastille: "instantané"
+    fait: "Fort sort instantané sur la cible et autour, sur le bouton de VerFoudre ; remplit le mana noir de 11. Demande les 3 cristaux du combo à l'épée."
+    quand: "Juste après le combo à l'épée, si le mana noir est le plus bas."
+  VerMiracle:
+    famille: preparation
+    priorite: pret
+    pastille: "instantané"
+    fait: "Fort sort instantané sur la cible et autour, sur le bouton de VerVent ; remplit le mana blanc de 11. Demande les 3 cristaux du combo à l'épée."
+    quand: "Juste après le combo à l'épée, si le mana blanc est le plus bas."
+  Calcination:
+    famille: preparation
+    priorite: pret
+    pastille: "instantané"
+    fait: "Fort sort instantané sur la cible et autour, sur le bouton d'À-coup ; remplit chaque mana de 4."
+    quand: "Juste après VerBrasier ou VerMiracle."
+  Résolution:
+    famille: preparation
+    priorite: pret
+    pastille: "instantané"
+    fait: "Fort sort instantané en ligne droite, sur le bouton d'À-coup ; remplit chaque mana de 4."
+    quand: "Juste après Calcination."
+  Moulinet:
+    lignee: [Moulinet, Moulinet enchanté]
+    famille: preparation
+    priorite: pret
+    pastille: "20 de chaque mana"
+    fait: "Coup en éventail devant vous ; le bouton devient Deuxième, puis Troisième Moulinet. Les trois coûtent 50 de chaque mana en tout."
+    quand: "À partir de 3 ennemis, à 50 de chaque mana, à la place du combo à l'épée."
+  Deuxième Moulinet:
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "15 de chaque mana"
+    fait: "Deuxième coup en éventail."
+    quand: "Juste après Moulinet enchanté, sur le même bouton."
+  Troisième Moulinet:
+    famille: preparation
+    priorite: pret
+    memo: false
+    pastille: "15 de chaque mana"
+    fait: "Troisième coup en éventail ; avec les trois cristaux de mana, les sorts de conclusion s'ouvrent comme après le combo à l'épée."
+    quand: "Juste après Deuxième Moulinet, sur le même bouton."
+    par_palier:
+      60: {fait: "Troisième coup en éventail."}
+
+  # --- Rafale
+  Enhardissement:
+    famille: rafale
+    priorite: pret
+    fait: "+5 % de dégâts pour les équipiers proches et +10 % pour vos dégâts magiques, pendant 20 s ; prépare Épine croisée."
+    quand: "À chaque recharge, en même temps que les bonus du groupe."
+    par_palier:
+      60: &enhardissement-simple {fait: "+5 % de dégâts pour les équipiers proches et +10 % pour vos dégâts magiques, pendant 20 s."}
+      70: *enhardissement-simple
+      80: *enhardissement-simple
+      90: *enhardissement-simple
+  Épine croisée:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Forte attaque sur la cible et autour ; possible seulement après Enhardissement."
+    quand: "Dans les 30 s après Enhardissement, entre deux sorts."
+  Manafication:
+    famille: rafale
+    priorite: pret
+    fait: "Offre trois coups d'épée enchantés sans dépenser de mana, de loin (portée allongée de 25 yalms) pendant 30 s ; prépare Syncristallisation. En combat seulement."
+    quand: "À chaque recharge, puis le combo à l'épée tout de suite. Jamais au milieu d'un combo : elle l'interrompt."
+    par_palier:
+      60: &manafication-simple {fait: "Offre trois coups d'épée enchantés sans dépenser de mana, de loin (portée allongée de 25 yalms) pendant 30 s. En combat seulement."}
+      70: *manafication-simple
+      80: *manafication-simple
+      90: *manafication-simple
+  Syncristallisation:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Très forte attaque sur la cible et autour, sur le bouton de Manafication ; possible seulement après elle."
+    quand: "Dans les 30 s après Manafication, entre deux coups."
+
+  # --- Ressusciter, protéger, utilitaire
+  VerVie:
+    famille: utilitaire
+    priorite: urgence
+    pastille: "incant. 10 s"
+    fait: "Ressuscite un équipier. Coûte beaucoup de PM."
+    quand: "Juste après un sort court, ou après Magie prompte : elle part alors instantanément."
+  VerSoin:
+    famille: utilitaire
+    priorite: urgence
+    pastille: "court · 2 s"
+    fait: "Soigne la cible. Comme tout sort court, rend le sort suivant instantané."
+    quand: "En secours, quand le soigneur est à terre ou débordé ; pas pour soigner en continu."
+  Barrière anti-magie:
+    famille: utilitaire
+    priorite: moment
+    fait: "Pendant 10 s, réduit de 10 % les dégâts magiques reçus par vous et les équipiers proches, et augmente de 5 % les soins reçus."
+    quand: "Juste avant une attaque magique sur tout le groupe."
+  Embrouillement:
+    famille: utilitaire
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant 15 s."
+    quand: "Juste avant un gros coup du boss."
+    par_palier:
+      50: &embrouillement-court {fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant quelques secondes."}
+      60: *embrouillement-court
+      70: *embrouillement-court
+      80: *embrouillement-court
+      90: *embrouillement-court
+  Rêve lucide:
+    famille: utilitaire
+    priorite: moment
+    fait: "Rend des PM peu à peu pendant 21 s."
+    quand: "Dès que vos PM baissent, surtout après une résurrection."
+    par_palier:
+      50: &reve-sans-vie {quand: "Dès que vos PM baissent."}
+      60: *reve-sans-vie
+  Stoïcisme:
+    famille: utilitaire
+    priorite: moment
+    fait: "Pendant 6 s, vos sorts ne peuvent pas être interrompus ; annule la plupart des projections et attractions."
+    quand: "Juste avant une projection annoncée."
+  Sommeil:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    pastille: "incant. 2,5 s"
+    fait: "Endort la cible et les ennemis autour pendant 30 s."
+    quand: "Rarement utile en donjon."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Boucle : court, puis long"
+        note: >-
+          Un sort court à la main, puis un sort long instantané. Court : VerFeu ou VerTerre quand la touche s'allume, sinon Méga À-coup.
+          Long : celui du mana le plus bas. Flèche, Contre de sixte et Engagement entre deux sorts.
+          Un exemple d'enchaînement, composé d'après les priorités : la touche ne s'allume qu'une fois sur deux.
+        source: game.jobs.mage-rouge.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerFoudre}
+          - {gcd: VerFeu}
+          - {gcd: VerVent}
+          - {gcd: VerTerre}
+          - {gcd: VerFoudre}
+          - {repete: "en boucle"}
+      - id: epee
+        titre: "À 50 de chaque mana"
+        note: >-
+          Au contact (Corps-à-corps vous y amène) : les trois coups d'épée, puis VerBrasier si le noir est le plus bas, VerMiracle si c'est le blanc.
+          Calcination et Résolution suivent. Tout est instantané : reculez pendant les sorts de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {gcd: VerBrasier}
+          - {repete: "ou"}
+          - {gcd: VerMiracle}
+          - {gcd: Calcination}
+          - {gcd: Résolution}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Enhardissement avec les bonus du groupe, Manafication pour un combo à l'épée offert, même sans mana et de loin.
+          Un ordre valable, composé d'après les infobulles : la base ne donne pas l'ordre exact du guide.
+          Les sorts de conclusion suivent ; avec 50 de chaque mana en plus, un second combo aussi.
+        source: game.jobs.mage-rouge.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Enhardissement, Manafication]}
+          - {gcd: Riposte, entre: [Épine croisée]}
+          - {gcd: Zwerchhau, entre: [Syncristallisation]}
+          - {gcd: Redoublement}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Extra VerFoudre ou Extra VerVent (le mana le plus bas) comme sort court, Impact en instantané.
+          À 50 de chaque mana, Moulinet trois fois, puis les mêmes sorts de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Extra VerFoudre}
+          - {gcd: Impact}
+          - {gcd: Extra VerVent}
+          - {gcd: Impact}
+          - {repete: "puis"}
+          - {gcd: Moulinet}
+          - {repete: "× 3"}
+      - id: vervie
+        titre: "Ressusciter sans s'arrêter"
+        note: >-
+          VerVie demande 10 s d'incantation : ne la lancez jamais à la main. Juste après un sort court, elle est instantanée.
+          Magie prompte fait de même si vous venez de lancer un sort long.
+        source: game.jobs.mage-rouge.a-garder
+        nature: composee
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerVie}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVie}
+      - id: bouger
+        titre: "Un sort long en courant"
+        note: >-
+          Accélération rend le prochain sort long instantané, sans sort court avant, et prépare Impact majestueux, instantané lui aussi :
+          deux sorts de suite en courant.
+        source: game.jobs.mage-rouge.a-garder
+        nature: composee
+        pas:
+          - {entre: [Accélération]}
+          - {gcd: VerFoudre}
+          - {gcd: Impact majestueux}
+  90:
+    phases:
+      - id: boucle
+        titre: "Boucle : court, puis long"
+        note: >-
+          Un sort court à la main, puis un sort long instantané. Court : VerFeu ou VerTerre quand la touche s'allume, sinon Méga À-coup.
+          Long : celui du mana le plus bas. Flèche, Contre de sixte et Engagement entre deux sorts.
+          Un exemple d'enchaînement : la touche ne s'allume qu'une fois sur deux.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerFoudre}
+          - {gcd: VerFeu}
+          - {gcd: VerVent}
+          - {gcd: VerTerre}
+          - {gcd: VerFoudre}
+          - {repete: "en boucle"}
+      - id: epee
+        titre: "À 50 de chaque mana"
+        note: >-
+          Au contact (Corps-à-corps vous y amène) : les trois coups d'épée, puis VerBrasier si le noir est le plus bas, VerMiracle si c'est le blanc.
+          Calcination et Résolution suivent. Tout est instantané : reculez pendant les sorts de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {gcd: VerBrasier}
+          - {repete: "ou"}
+          - {gcd: VerMiracle}
+          - {gcd: Calcination}
+          - {gcd: Résolution}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Enhardissement avec les bonus du groupe, Manafication pour un combo à l'épée offert, même sans mana et de loin.
+          Un ordre valable, déduit de la rafale du niveau 100, sans Épine croisée ni Syncristallisation.
+          Avec 50 de chaque mana en plus, un second combo suit.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Enhardissement, Manafication]}
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {repete: "+ conclusion"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Extra VerFoudre ou Extra VerVent (le mana le plus bas) comme sort court, Impact en instantané.
+          À 50 de chaque mana, Moulinet trois fois, puis les mêmes sorts de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra VerFoudre}
+          - {gcd: Impact}
+          - {gcd: Extra VerVent}
+          - {gcd: Impact}
+          - {repete: "puis"}
+          - {gcd: Moulinet}
+          - {repete: "× 3"}
+      - id: vervie
+        titre: "Ressusciter sans s'arrêter"
+        note: >-
+          VerVie demande 10 s d'incantation : ne la lancez jamais à la main. Juste après un sort court, elle est instantanée.
+          Magie prompte fait de même si vous venez de lancer un sort long.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerVie}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVie}
+      - id: bouger
+        titre: "Un sort long en courant"
+        note: >-
+          Accélération rend le prochain sort long instantané, sans sort court avant. Magie prompte aussi.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Accélération]}
+          - {gcd: VerFoudre}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVent}
+  80:
+    phases:
+      - id: boucle
+        titre: "Boucle : court, puis long"
+        note: >-
+          Un sort court à la main, puis un sort long instantané. Court : VerFeu ou VerTerre quand la touche s'allume, sinon Extra À-coup.
+          Long : celui du mana le plus bas. Flèche, Contre de sixte et Engagement entre deux sorts.
+          Un exemple d'enchaînement : la touche ne s'allume qu'une fois sur deux.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerFoudre}
+          - {gcd: VerFeu}
+          - {gcd: VerVent}
+          - {gcd: VerTerre}
+          - {gcd: VerFoudre}
+          - {repete: "en boucle"}
+      - id: epee
+        titre: "À 50 de chaque mana"
+        note: >-
+          Au contact (Corps-à-corps vous y amène) : les trois coups d'épée, puis VerBrasier si le noir est le plus bas, VerMiracle si c'est le blanc.
+          Calcination suit. Tout est instantané : reculez pendant les sorts de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {gcd: VerBrasier}
+          - {repete: "ou"}
+          - {gcd: VerMiracle}
+          - {gcd: Calcination}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Enhardissement avec les bonus du groupe, Manafication pour un combo à l'épée offert, même sans mana et de loin.
+          Un ordre valable, déduit de la rafale du niveau 100.
+          Avec 50 de chaque mana en plus, un second combo suit.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Enhardissement, Manafication]}
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {repete: "+ conclusion"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Extra VerFoudre ou Extra VerVent (le mana le plus bas) comme sort court, Impact en instantané.
+          À 50 de chaque mana, Moulinet trois fois, puis les mêmes sorts de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra VerFoudre}
+          - {gcd: Impact}
+          - {gcd: Extra VerVent}
+          - {gcd: Impact}
+          - {repete: "puis"}
+          - {gcd: Moulinet}
+          - {repete: "× 3"}
+      - id: vervie
+        titre: "Ressusciter sans s'arrêter"
+        note: >-
+          VerVie demande 10 s d'incantation : ne la lancez jamais à la main. Juste après un sort court, elle est instantanée.
+          Magie prompte fait de même si vous venez de lancer un sort long.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerVie}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVie}
+      - id: bouger
+        titre: "Un sort long en courant"
+        note: >-
+          Accélération rend le prochain sort long instantané, sans sort court avant. Magie prompte aussi.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Accélération]}
+          - {gcd: VerFoudre}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVent}
+  70:
+    phases:
+      - id: boucle
+        titre: "Boucle : court, puis long"
+        note: >-
+          Un sort court à la main, puis un sort long instantané. Court : VerFeu ou VerTerre quand la touche s'allume, sinon Extra À-coup.
+          Long : celui du mana le plus bas. Flèche, Contre de sixte et Engagement entre deux sorts.
+          Un exemple d'enchaînement : la touche ne s'allume qu'une fois sur deux.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerFoudre}
+          - {gcd: VerFeu}
+          - {gcd: VerVent}
+          - {gcd: VerTerre}
+          - {gcd: VerFoudre}
+          - {repete: "en boucle"}
+      - id: epee
+        titre: "À 50 de chaque mana"
+        note: >-
+          Au contact (Corps-à-corps vous y amène) : les trois coups d'épée, puis VerBrasier si le noir est le plus bas, VerMiracle si c'est le blanc.
+          Ce sort de conclusion est instantané : reculez en le lançant.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {gcd: VerBrasier}
+          - {repete: "ou"}
+          - {gcd: VerMiracle}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Enhardissement avec les bonus du groupe, Manafication pour un combo à l'épée offert, même sans mana et de loin.
+          Un ordre valable, déduit de la rafale du niveau 100.
+          Avec 50 de chaque mana en plus, un second combo suit.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Enhardissement, Manafication]}
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {repete: "+ conclusion"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Extra VerFoudre ou Extra VerVent (le mana le plus bas) comme sort court, Impact en instantané.
+          À 50 de chaque mana, Moulinet trois fois, puis le même sort de conclusion.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra VerFoudre}
+          - {gcd: Impact}
+          - {gcd: Extra VerVent}
+          - {gcd: Impact}
+          - {repete: "puis"}
+          - {gcd: Moulinet}
+          - {repete: "× 3"}
+      - id: vervie
+        titre: "Ressusciter sans s'arrêter"
+        note: >-
+          VerVie demande 10 s d'incantation : ne la lancez jamais à la main. Juste après un sort court, elle est instantanée.
+          Magie prompte fait de même si vous venez de lancer un sort long.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerVie}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVie}
+      - id: bouger
+        titre: "Un sort long en courant"
+        note: >-
+          Accélération rend le prochain sort long instantané, sans sort court avant. Magie prompte aussi.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Accélération]}
+          - {gcd: VerFoudre}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVent}
+  60:
+    phases:
+      - id: boucle
+        titre: "Boucle : court, puis long"
+        note: >-
+          Un sort court à la main, puis un sort long instantané. Court : VerFeu ou VerTerre quand la touche s'allume, sinon À-coup.
+          Long : celui du mana le plus bas. Flèche, Contre de sixte et Engagement entre deux sorts.
+          Un exemple d'enchaînement : la touche ne s'allume qu'une fois sur deux.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerFoudre}
+          - {gcd: VerFeu}
+          - {gcd: VerVent}
+          - {gcd: VerTerre}
+          - {gcd: VerFoudre}
+          - {repete: "en boucle"}
+      - id: epee
+        titre: "À 50 de chaque mana"
+        note: >-
+          Au contact (Corps-à-corps vous y amène) : les trois coups d'épée, sans rien lancer d'autre entre eux, puis retour aux sorts.
+          Pas encore de sort de conclusion à ce niveau.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {repete: "puis les sorts"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Enhardissement avec les bonus du groupe, Manafication pour un combo à l'épée offert, même sans mana et de loin.
+          Un ordre valable, déduit de la rafale du niveau 100.
+          Avec 50 de chaque mana en plus, un second combo suit.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Enhardissement, Manafication]}
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {repete: "puis les sorts"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Extra VerFoudre ou Extra VerVent (le mana le plus bas) comme sort court, Éparpillement en instantané.
+          À 50 de chaque mana, Moulinet trois fois.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra VerFoudre}
+          - {gcd: Impact}
+          - {gcd: Extra VerVent}
+          - {gcd: Impact}
+          - {repete: "puis"}
+          - {gcd: Moulinet}
+          - {repete: "× 3"}
+      - id: bouger
+        titre: "Un sort long en courant"
+        note: >-
+          Accélération rend le prochain sort long instantané, sans sort court avant. Magie prompte aussi.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Accélération]}
+          - {gcd: VerFoudre}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVent}
+  50:
+    phases:
+      - id: boucle
+        titre: "Boucle : court, puis long"
+        note: >-
+          Un sort court à la main, puis un sort long instantané. Court : VerFeu ou VerTerre quand la touche s'allume, sinon À-coup.
+          Long : celui du mana le plus bas. Flèche et Engagement entre deux sorts.
+          Un exemple d'enchaînement : la touche ne s'allume qu'une fois sur deux.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: À-coup}
+          - {gcd: VerFoudre}
+          - {gcd: VerFeu}
+          - {gcd: VerVent}
+          - {gcd: VerTerre}
+          - {gcd: VerFoudre}
+          - {repete: "en boucle"}
+      - id: epee
+        titre: "À 50 de chaque mana"
+        note: >-
+          Au contact (Corps-à-corps vous y amène) : les trois coups d'épée, sans rien lancer d'autre entre eux, puis retour aux sorts.
+          Pas encore de sort de conclusion à ce niveau.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Riposte}
+          - {gcd: Zwerchhau}
+          - {gcd: Redoublement}
+          - {repete: "puis les sorts"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis : Extra VerFoudre ou Extra VerVent (le mana le plus bas) comme sort court, Éparpillement en instantané.
+          Pas encore de Moulinet à ce niveau : le mana se dépense avec le combo à l'épée, sur un seul ennemi.
+        source: game.jobs.mage-rouge.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra VerFoudre}
+          - {gcd: Impact}
+          - {gcd: Extra VerVent}
+          - {gcd: Impact}
+          - {repete: "en boucle"}
+      - id: bouger
+        titre: "Un sort long en courant"
+        note: >-
+          Accélération rend le prochain sort long instantané, sans sort court avant. Magie prompte aussi.
+        source: game.jobs.mage-rouge.a-garder
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Accélération]}
+          - {gcd: VerFoudre}
+          - {repete: "ou"}
+          - {entre: [Magie prompte]}
+          - {gcd: VerVent}
