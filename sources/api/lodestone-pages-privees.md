@@ -68,3 +68,23 @@ Les pages `currency/`, `goldsaucer/`, `goldsaucer/tripletriad/`, `pvp/` et `reta
 ## acces
 
 Ces pages s'obtiennent avec la session du site (cookie), ouverte par le joueur via la connexion Square Enix. Aucune API, aucun jeton documenté. Aucun texte de Square Enix n'a été lu sur la lecture automatisée de ces pages ; le Contrat d'utilisateur lu pour `sources/api/personnage-editeur.md` ne traite pas du Lodestone.
+
+## hauts-faits-vol
+
+Observation du 2026-12-28 (patch 7.58), même méthode que ci-dessus : navigateur du propriétaire, connecté par lui-même, lecture seule, une requête par seconde. Aucune valeur personnelle n'est consignée.
+
+Données du jeu, XIVAPI v2 : `https://v2.xivapi.com/api/search?sheets=Achievement&query=Name@fr~"Aux quatre vents"&language=fr&fields=Name,Description` renvoie 30 hauts faits, un par zone à courants éthérés. Nom : « Aux quatre vents : <zone> ». Description : « S'harmoniser avec tous les vents éthérés de <zone>. »
+
+| Extension | Identifiants (feuille `Achievement`) |
+|---|---|
+| Heavensward | 1157 à 1162 (Hautes terres du Coerthas occidental, Avant-pays dravanien, Arrière-pays dravanien, L'Écume des cieux de Dravania, L'Écume des cieux d'Abalathia, Azys Lla) |
+| Stormblood | 1870 à 1875 (Les Marges, Les Pics, Les Lacs, Mer de Rubis, Yanxia, Steppe d'Azim) |
+| Shadowbringers | 2329 à 2334 (Grand-Lac, Kholusia, Amh Araeng, Il Mheg, Rak'tika, La Tempête) |
+| Endwalker | 3003 à 3008 (Le Labyrinthos, Thavnair, Garlemald, Mare Lamentorum, Elpis, Ultima Thulé) |
+| Dawntrail | 3540 à 3545 (Urqopacha, Kozama'uka, Yak T'el, Shaaloani, L'Hoirie recouvrée, La Mémoire vivante) |
+
+Lodestone : la fiche d'un haut fait pour un personnage est à `/lodestone/character/<id>/achievement/detail/<identifiant du haut fait>/`, l'identifiant étant celui de la feuille `Achievement`. La page répond 200 que le haut fait soit obtenu ou non. Obtenu : le bloc `.entry__achievement__view` porte en plus la classe `entry__achievement__view--complete` (et `.achievement__base` la classe `achievement__base--complete`). Les 30 fiches ont été lues avec la session du propriétaire ; la lecture sans session n'a pas été essayée.
+
+Recoupement sur le personnage observé : le joueur a dit voler dans une zone ; son haut fait était marqué obtenu, et celui d'une zone où il n'a pas joué ne l'était pas. Dans quatre zones où le haut fait était obtenu, la liste des quêtes achevées ne permettait pas de retrouver une des quêtes à courant.
+
+Pictogramme en tête des noms de quêtes : dans le cache des données du jeu (`data/cache/quetes-jeu.json`, tiré de XIVAPI v2), 1 228 noms français sur 5 374 commencent par un caractère de la zone à usage privé d'Unicode (observé : U+E0BE), suivi d'une espace. Le Lodestone affiche à cet endroit une simple espace. Sans retirer ce caractère avant de comparer, 13 quêtes d'une liste de 1 741 restaient sans correspondance, contre 1 après l'avoir retiré.
