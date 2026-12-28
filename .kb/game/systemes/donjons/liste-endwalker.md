@@ -6,11 +6,12 @@ resume: "Tous les donjons d'Endwalker : épopée (81 à 90, patchs 6.1 à 6.5) e
 tags: ["donjons", "endwalker", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour"]
 ---
 
@@ -35,8 +36,8 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 | Le Souterrain lunaire — The Lunar Subterrane `SPOILER` | 90 | 620 | donjons avancés | épopée (scénario principal) |
 
 Repères :
-- Les deux optionnels, Risette-sur-lune et Rêve électrique de Stigma-4, se débloquent chez les Loporrits à Vieille Sharlayan (quête « Cutting the Cheese » : X:11.8 Y:11.4 `[R]`).
-- Piège de l'IL : les donjons des patchs 6.1 à 6.5 demandent 560 à 620 d'IL ; l'équipement Credendum IL 660 acheté en mémoquartz poétiques au niveau 90 règle le problème `[R]`.
+- Les deux optionnels, Risette-sur-lune et Rêve électrique de Stigma-4, se débloquent chez les Loporrits à Vieille Sharlayan (quête « La face cachée de la lune » (*Cutting the Cheese*) : X:11.8 Y:11.4 `[R]`).
+- Piège de l'IL : les donjons des patchs 6.1 à 6.5 demandent 560 à 620 d'IL ; l'équipement du credo (*Credendum*) IL 660 acheté en mémoquartz poétiques au niveau 90 règle le problème `[R]`.
 - Les donjons de niveau 90 donnent des mémoquartz poétiques `[R]`.
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].

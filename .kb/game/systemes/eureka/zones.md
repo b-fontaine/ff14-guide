@@ -6,10 +6,11 @@ resume: "Anemos (niv. élémentaire 1-20), Pagos (20-35), Pyros (35-50), Hydatos
 tags: ["eureka", "anemos", "pagos", "pyros", "hydatos"]
 publics: ["reprise", "extension"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/exploration-reliques.md#eureka
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.eureka.carrefour", "game.systemes.eureka.monstres-notoires"]
 ---
 | Zone (nom officiel `[O]`) | Patch | Niveau élémentaire | Synchro | Ambiance |
@@ -21,6 +22,6 @@ liens: ["game.systemes.eureka.carrefour", "game.systemes.eureka.monstres-notoire
 
 `[R]` Console Games Wiki. Limite de 180 minutes par visite et par joueur dans chaque zone. Un joueur seul peut entrer ; jusqu'à 144 joueurs coexistent dans la zone. `[R]`
 
-À chaque zone : un camp de départ (changement de job, magia melder), des **elementals** (« fées ») qui donnent +10 % de dégâts et +10 % d'XP élémentaire pendant une heure, et des boss notoires. L'XP de chaîne (jusqu'à 30 ennemis) augmente le gain. Les dégâts d'ennemis de niveau élémentaire plus haut sont forts : viser des monstres de ton niveau. `[R]`
+À chaque zone : un camp de départ (changement de job, répartiteur Magia, *magia melder*), des **élémentaires** (*elementals*, « fées ») qui donnent +10 % de dégâts et +10 % d'XP élémentaire pendant une heure, et des monstres célèbres (*notorious monsters*). L'XP de chaîne (jusqu'à 30 ennemis) augmente le gain. Les dégâts d'ennemis de niveau élémentaire plus haut sont forts : viser des monstres de ton niveau. `[R]`
 
 Les boss : [[game.systemes.eureka.monstres-notoires]]. Retour : [[game.systemes.eureka.carrefour]].

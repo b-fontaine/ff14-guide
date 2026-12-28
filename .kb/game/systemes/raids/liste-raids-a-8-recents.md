@@ -6,11 +6,12 @@ resume: "Les raids à 8 de Shadowbringers, Endwalker et Dawntrail : paliers, IL,
 tags: ["raids", "eden", "pandaemonium", "arcadion", "liste"]
 publics: ["reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour"]
 ---
 
@@ -25,7 +26,7 @@ Les tableaux utilisent les données du jeu `[O]`. En Dawntrail, l'Arcadion est l
 | Les Accords d'Éden | Eden's Verse | 4 | 455 |
 | La Promesse d'Éden | Eden's Promise | 4 | 485 |
 
-Quête de départ : « Conquérir le Cœur » (*Deploy the Core*), Ryne, zone de quête : Le Grand Vide `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.shadowbringers.carrefour]].
+Quête de départ : « Conquérir le Cœur » (*Deploy the Core*), Ryne, zone de quête : Le Grand Vide (*The Empty*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.shadowbringers.carrefour]].
 
 ## Endwalker (niveau 90)
 | Palier (FR) | EN | Combats | IL min |
@@ -34,7 +35,7 @@ Quête de départ : « Conquérir le Cœur » (*Deploy the Core*), Ryne, zone de
 | Le Purgatoire du Pandæmonium (Abyssos) | Abyssos | 4 | 585 |
 | Le Paradis du Pandæmonium (Anabaseios) | Anabaseios | 4 | 615 |
 
-Quête de départ : « “Tous les démons” » (*The Crystal from Beyond*), Nemjiji, Vieille Sharlayan X:9.6 Y:11.9 `[O]` `[R]` (dossier interne §9.2). Voir [[game.extensions.endwalker.carrefour]].
+Quête de départ : « “Tous les démons” » (*The Crystal from Beyond*), Nemjiji, Vieille Sharlayan (*Old Sharlayan*) X:9.6 Y:11.9 `[O]` `[R]` (dossier interne §9.2). Voir [[game.extensions.endwalker.carrefour]].
 
 ## Dawntrail (niveau 100)
 | Palier (FR) | EN | Combats | IL min |
@@ -43,7 +44,7 @@ Quête de départ : « “Tous les démons” » (*The Crystal from Beyond*), Ne
 | Poids lourds-légers CCA (Arcadion) | AAC Cruiserweight | 4 | 715 |
 | Poids lourds CCA (Arcadion) | AAC Heavyweight | 4 | 745 |
 
-Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), homme au chapeau de cow-boy (Metem), Solution Neuf `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.dawntrail.carrefour]].
+Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), homme au chapeau de cow-boy (*Stylish Stranger*, c'est-à-dire Metem), Solution Neuf (*Solution Nine*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.dawntrail.carrefour]].
 
 Remarques :
 - Les noms de combats (« Cloaque », « Fournaise »…) ne sont pas listés : ils révèlent des éléments d'intrigue.

@@ -14,7 +14,8 @@ fiabilite: R
 perime_apres: '2027-02-19'
 sources:
 - sources/game/complements.md#mascottes
-maj: '2026-12-06'
+- sources/game/audit-systemes.md
+maj: '2026-12-29'
 patch: '7.58'
 liens:
 - api.donnees.xivapi.exemples-recette-monture-mascotte-courant
@@ -40,7 +41,7 @@ Une mascotte est un petit animal ou personnage qui trotte derrière vous : elle 
 
 ## Ce qu'elles font quand même
 - Quelques-unes servent à faire apparaître des marques d'élite de la chasse (*Elite Marks*) `[R]` : [[game.systemes.chasse.carrefour]].
-- Au Gold Saucer, elles servent de pions dans le jeu de plateau *Lord of Verminion* (patch 3.1) `[R]` : [[game.systemes.gold-saucer.verminion-et-mahjong]].
+- Au Gold Saucer, elles servent de pions dans le jeu de plateau Choc des mascottes (*Lord of Verminion*, patch 3.1) `[R]` : [[game.systemes.gold-saucer.verminion-et-mahjong]].
 
 ## Combien y en a-t-il
 La liste de Console Games Wiki compte **587 mascottes** ; 539 peuvent encore s'obtenir et 48 ne le peuvent plus ; parmi les 539, 52 passent par la boutique en ligne `[R]` (comptage de la page lue le 2026-12-06, patch 7.58). Où en obtenir : [[game.systemes.mascottes.ou-en-obtenir-facilement]] et [[game.systemes.mascottes.par-mode-d-obtention]].

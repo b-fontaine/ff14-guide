@@ -6,9 +6,9 @@ resume: 'La météo se calcule à partir de l''heure Unix : un nombre de 0 à 99
 tags: [meteo, formule, algorithme, prevision]
 publics: [niveau-max]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: R
-sources: [sources/game/systemes-d.md#meteo]
+sources: [sources/game/systemes-d.md#meteo, sources/game/audit-systemes.md]
 liens: [game.systemes.meteo.cycles-et-usages, game.systemes.meteo.heure-eorzeenne]
 ---
 L'algorithme, repris de la documentation du dépôt de données xivapi/ffxiv-datamining (page « Weather », qui cite SaintCoinach). `[R]`
@@ -38,4 +38,4 @@ def cible(t):
 ```
 Les tables de taux par zone ne sont pas reprises ici : elles viennent des données du jeu (feuille `WeatherRate`). `[?]`
 
-Pour l'usage courant, préférer le prévisionniste ([[game.systemes.meteo.cycles-et-usages]]). La période de calcul correspond à l'heure d'Éorzéa décrite dans [[game.systemes.meteo.heure-eorzeenne]].
+Pour l'usage courant, préférer le météorologue ([[game.systemes.meteo.cycles-et-usages]]). La période de calcul correspond à l'heure d'Éorzéa décrite dans [[game.systemes.meteo.heure-eorzeenne]].

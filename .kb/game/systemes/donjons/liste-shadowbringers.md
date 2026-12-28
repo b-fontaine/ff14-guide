@@ -2,14 +2,16 @@
 id: game.systemes.donjons.liste-shadowbringers
 titre: "Donjons de Shadowbringers (niveaux 71 à 80)"
 type: reference
-resume: "Tous les donjons de Shadowbringers : Holminster à Paglth'an, IL, quêtes de déblocage des optionnels."
+resume: "Tous les donjons de Shadowbringers : Holminster à La grande prairie de Paglth'an, IL, quêtes de déblocage des optionnels."
 tags: ["donjons", "shadowbringers", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.shadowbringers.carrefour", "game.systemes.donjons.carrefour"]
 ---
 
@@ -35,7 +37,7 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 
 Repères :
 - Cinq donjons de montée de niveau dans l'épopée (Holminster, Dohn Mheg, Enchevêtrement des Qitari, Puits de Malikah, Mont Gulg).
-- Amaurote, Cosmos coruscant, Anamnesis Anydre, La Traversée de Norvrandt, L'Atelier abandonné de Matoya et Paglth'an sont des donjons d'épopée de niveau 80 ; La Macle de Syrcus et Akadaemia Anydre sont optionnels `[O]`.
+- Amaurote, Cosmos coruscant, Anamnesis Anydre, La Traversée de Norvrandt, L'Atelier abandonné de Matoya et La grande prairie de Paglth'an sont des donjons d'épopée de niveau 80 ; La Macle de Syrcus et Akadaemia Anydre sont optionnels `[O]`.
 - Les IL de synchro (440 à 500) font que les anciens donjons restent de bons exercices au niveau maximum `[R]`.
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.donjons.carrefour]].

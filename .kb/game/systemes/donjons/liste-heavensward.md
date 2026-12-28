@@ -6,10 +6,12 @@ resume: "Tous les donjons de Heavensward : du Vigile du Crépuscule à Sohm Al (
 tags: ["donjons", "heavensward", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.heavensward.carrefour", "game.systemes.donjons.carrefour"]
 ---
 

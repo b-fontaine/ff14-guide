@@ -11,11 +11,13 @@ tags:
 publics:
 - tous
 patch: '7.58'
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
 - sources/game/systemes-a.md#montures-liste
 - sources/game/systemes-a.md#montures-noms-fr
+- sources/game/audit-systemes.md
 liens:
 - game.glossaire.lexique.carrefour
 - game.systemes.chocobo-compagnon.carrefour
@@ -54,13 +56,13 @@ Les montures de FF14 : comment obtenir la première, aller plus vite, voler, pui
 ## Bien démarrer
 - [[game.systemes.montures.premier-chocobo]] : pas-à-pas du premier chocobo (quête « À chacun sa monture »).
 - [[game.systemes.montures.vitesse-de-monture]] : améliorations de vitesse par zone, cartes détaillées.
-- [[game.systemes.montures.voler-et-plonger]] : vol, plongée, courants d'éther.
+- [[game.systemes.montures.voler-et-plonger]] : vol, plongée, vents éthérés.
 - [[game.systemes.montures.realistes]] : quelles montures viser en jouant peu.
 
 ## Par mode d'obtention
 - [[game.systemes.montures.epopee-et-quetes]] : montures d'épopée et de quêtes.
 - [[game.systemes.montures.hauts-faits]] : montures de hauts faits.
-- [[game.systemes.montures.defis-extremes]] : défis extrêmes par extension et montures finales (Kirin, Firebird, etc.).
+- [[game.systemes.montures.defis-extremes]] : défis extrêmes par extension et montures finales (Kirin, Hôô, etc.).
   - [[game.systemes.montures.defis-extremes-arr-heavensward]] : A Realm Reborn et Heavensward.
   - [[game.systemes.montures.defis-extremes-stormblood-shadowbringers]] : Stormblood et Shadowbringers.
   - [[game.systemes.montures.defis-extremes-endwalker-dawntrail]] : Endwalker et Dawntrail.

@@ -1,23 +1,24 @@
 ---
 id: game.systemes.chocobo-compagnon.sacoche-de-chocobo
-titre: "Sacoche de chocobo : inventaire supplémentaire"
+titre: "Sacoche chocobo : inventaire supplémentaire"
 type: fiche
-resume: "La sacoche de chocobo ajoute 70 emplacements, débloquée par la quête « Meilleur ami de l'homme » ; elle ne s'ouvre pas en instance."
+resume: "La sacoche chocobo ajoute 70 emplacements, débloquée par la quête « Meilleur ami de l'homme » ; elle ne s'ouvre pas en instance."
 tags: [chocobo, sacoche, inventaire, saddlebag]
 publics: [tous, reprise]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#chocobo-compagnon-general
   - https://ffxiv.consolegameswiki.com/wiki/Chocobo_Saddlebag
+  - sources/game/audit-systemes.md
 liens: [game.systemes.chocobo-compagnon.debloquer, game.systemes.cartes-aux-tresors.carrefour, game.systemes.chocobo-compagnon.carrefour, game.systemes.montures.premier-chocobo]
 ---
-La **sacoche de chocobo** (*Chocobo Saddlebag*) est un inventaire à part, comme celui d'un servant `[R]`.
+La **sacoche chocobo** (*Chocobo Saddlebag*) `[O]` est un inventaire à part, comme celui d'un servant `[R]`.
 
 ## Ce qu'il faut savoir `[R]`
 - **70 emplacements**, ajoutés au patch 4.2.
-- Débloquée par la quête « Meilleur ami de l'homme » (niveau 30) : [[game.systemes.chocobo-compagnon.debloquer]].
+- Débloquée par la quête « Meilleur ami de l'homme » (*My Feisty Little Chocobo*, niveau 30) : [[game.systemes.chocobo-compagnon.debloquer]].
 - Ouverture : menu Personnage, ou **Ctrl + Maj + I** au clavier.
 - **Inaccessible en instance** (donjons, opérations de terrain).
 - Une seconde sacoche de 70 emplacements existe via l'abonnement premium de l'application Companion (page de 2026 : 5 dollars par mois) `[?]` : prix et conditions à vérifier avant tout achat.

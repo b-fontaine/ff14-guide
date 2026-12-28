@@ -2,27 +2,28 @@
 id: game.systemes.roulettes.recompenses-quotidiennes
 titre: "Récompense quotidienne des missions aléatoires"
 type: reference
-resume: "La première mission aléatoire de chaque catégorie, chaque jour, donne de l'XP (sous le niveau maximum) ou des mémoquartz (au niveau maximum), plus gils et insignes."
+resume: "La première mission aléatoire de chaque catégorie, chaque jour, donne de l'XP (sous le niveau maximum) ou des mémoquartz (au niveau maximum), plus gils et sceaux de compagnie."
 tags: ["roulettes", "recompenses", "memoquartz", "xp"]
 publics: ["reprise", "extension", "niveau-max", "tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#roulettes
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.roulettes.bonus-de-role-en-demande", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.roulettes.reinitialisation", "game.systemes.roulettes.carrefour"]
 ---
 
 Chaque mission aléatoire a une récompense quotidienne, une seule fois par jour et par catégorie `[R]`. Ce qui est versé dépend du niveau du job au moment de l'inscription `[R]`.
 
 ## Sous le niveau maximum
-- De l'XP bonus (calculée au moment du tirage, selon le niveau du job et du contenu), des gils, des insignes de grande compagnie (certaines missions aléatoires) `[R]`.
-- Agrégats éruptifs et versatiles inactifs (*Cracked Novacluster / Prismaticluster*) pour « gain de niveaux » et « raids en alliance » en bonus de rôle, seulement à moins de 10 niveaux du maximum `[R]`.
-- Les gils et insignes varient avec le niveau : les valeurs ci-dessous sont celles d'un job niveau 90 `[R]`.
+- De l'XP bonus (calculée au moment du tirage, selon le niveau du job et du contenu), des gils, des sceaux de compagnie (*Company Seals*) (certaines missions aléatoires) `[R]`.
+- Agrégat éruptif inactif (*Cracked Novacluster*) et Agrégat versatile inactif (*Cracked Prismaticluster*) pour « gain de niveaux » et « raids en alliance » en bonus de rôle, seulement à moins de 10 niveaux du maximum `[R]`.
+- Les gils et sceaux varient avec le niveau : les valeurs ci-dessous sont celles d'un job niveau 90 `[R]`.
 
 ## Au niveau maximum : mémoquartz
-| Mission aléatoire | Poétiques | Non plafonnés | Plafonnés | Gils | Insignes |
+| Mission aléatoire | Poétiques | Non plafonnés | Plafonnés | Gils | Sceaux |
 |---|---|---|---|---|---|
 | Expert | — | 60 | 40 | 7 200 | — |
 | Donjons supérieurs | — | 100 | 15 | 7 200 | — |
@@ -39,7 +40,7 @@ Chaque mission aléatoire a une récompense quotidienne, une seule fois par jour
 
 ## Détails
 - Le type de mémoquartz change à chaque patch majeur pair (x.0, x.2, x.4) `[R]`.
-- Le Challenge quotidien Front donne 600 XP JcJ, 1 500 XP de série et 1 000 marques de loup, hors périmètre `[R]`.
+- Le Challenge quotidien : Front (*Daily Challenge: Frontline*) donne 600 XP JcJ, 1 500 XP de série et 1 000 marques de loup (*Wolf Marks*), hors périmètre `[R]`.
 - Piège : on ne gagne le bonus qu'une fois par jour par catégorie ; une seconde « donjons avancés » le même jour ne le redonne pas, mais le bonus de rôle, lui, si `[R]` (voir [[game.systemes.roulettes.bonus-de-role-en-demande]]).
 
 Voir aussi : [[game.systemes.roulettes.liste-des-roulettes]], [[game.systemes.roulettes.reinitialisation]], [[game.systemes.roulettes.carrefour]].

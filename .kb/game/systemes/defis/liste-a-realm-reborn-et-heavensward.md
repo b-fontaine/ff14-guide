@@ -6,14 +6,16 @@ resume: "Tous les défis (normaux, brutaux, extrêmes) de A Realm Reborn et Heav
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour"]
 ---
 
-Liste des défis (*trials*) des deux premières extensions, patch 7.58. Les défis à 4 joueurs (Ifrit, Titan, Garuda, Porta Decumana) peuvent se faire avec des Renforts ; tous les autres à 8 `[R]`.
+Liste des défis (*trials*) des deux premières extensions, patch 7.58. Les défis à 4 joueurs (Ifrit, Titan, Garuda, Porta Decumana) peuvent se faire avec des Renforts (*Duty Support*) ; tous les autres à 8 `[R]`.
 
 Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un défi normal un peu plus long, sans difficulté supplémentaire notable `[R]`.
 
@@ -75,7 +77,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Unité de contention P1P6 (extrême) — Containment Bay P1T6 (Extreme) | 60 | 235 | 8 |
 | Unité de contention Z1P9 (extrême) — Containment Bay Z1T9 (Extreme) | 60 | 250 | 8 |
 
-- Les défis de niveau 50 et 60 sont dans la mission aléatoire « défis » (normaux et brutaux seulement). Les extrêmes n'y figurent pas `[R]`.
+- Les défis de niveau 50 et 60 sont dans la « Mission aléatoire : défis » (*Duty Roulette: Trials*) (normaux et brutaux seulement). Les extrêmes n'y figurent pas `[R]`.
 - Les « Ballades du ménestrel » sont les extrêmes de combats importants pour l'histoire ; leur nom en jeu est « <défi> (extrême) » ; le nom FR est donné dans le tableau `[O]`.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.heavensward.carrefour]], [[game.systemes.defis.carrefour]].

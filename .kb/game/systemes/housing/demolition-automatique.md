@@ -6,9 +6,10 @@ resume: 'Une maison inutilisée est démolie au bout de 45 jours : y entrer au m
 tags: [housing, demolition, inactivite, piege]
 publics: [reprise, niveau-max]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: R
-sources: [sources/game/systemes-d.md#housing, sources/ffxiv-base-de-connaissances.md#7]
+perime_apres: '2027-02-19'
+sources: [sources/game/systemes-d.md#housing, sources/ffxiv-base-de-connaissances.md#7, sources/game/audit-systemes.md]
 liens: [game.guides.reprise.carrefour, game.systemes.housing.types-et-prix]
 ---
 Les maisons et terrains non visités sont récupérés par le jeu. Piège classique pour un joueur occasionnel qui s'absente. `[R]`
@@ -25,6 +26,6 @@ Les maisons et terrains non visités sont récupérés par le jeu. Piège classi
 
 ## Si c'est trop tard
 - La démolition automatique rend 80 % du prix du terrain (pas des permis, extérieurs, chambres, ateliers de CL et leurs vaisseaux). `[R]`
-- Les objets sont conservés 35 jours chez le gardien résidentiel ; seul le propriétaire peut les récupérer. `[R]`
+- Les objets sont conservés 35 jours chez l'officier du logement (*resident caretaker*) ; seul le propriétaire peut les récupérer. `[R]`
 - Renoncer soi-même au terrain ne rend pas les gils. `[R]`
 - 7.58 : on peut renoncer à une chambre privée de CL depuis n'importe où sur son monde d'origine, meubles encore placés, avec 35 jours pour les récupérer. `[R]`

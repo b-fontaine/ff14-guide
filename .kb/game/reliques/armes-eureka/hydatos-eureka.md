@@ -6,10 +6,11 @@ resume: "À Hydatos, quatre paliers de cristaux Hydatos et cinq écailles de dra
 tags: ["reliques", "eureka", "hydatos"]
 publics: ["extension"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/exploration-reliques.md#armes-eureka
+  - sources/game/audit-reliques.md
 liens: ["game.reliques.armes-eureka.carrefour", "game.reliques.armes-eureka.physeos", "game.systemes.eureka.monstres-notoires"]
 ---
 | Palier | IL | Coût d'après le wiki |
@@ -21,8 +22,8 @@ liens: ["game.reliques.armes-eureka.carrefour", "game.reliques.armes-eureka.phys
 
 Total : 350 cristaux Hydatos et 5 écailles. `[R]` (répartition rapprochée du texte, noms perdus `[?]`)
 
-- **Cristaux Hydatos** : monstres notoires d'Hydatos (moins nombreux qu'aux zones précédentes) ; une bonne source est la FATE « The Baldesion Arsenal: Expedition Support », qui n'existe que pendant un passage de l'Arsenal. `[R]`
-- **Écailles de dragon de cristal** `[O]` : 3 par victoire d'or sur le Provenance Watcher (« Crystalline Provenance »), uniquement par ce combat. `[R]`
+- **Cristaux Hydatos** (*Hydatos Crystal*) : monstres notoires d'Hydatos (moins nombreux qu'aux zones précédentes) ; une bonne source est l'ALÉA Eurêka et son arsenal (*The Baldesion Arsenal: Expedition Support*), qui n'existe que pendant un passage de l'Arsenal. `[R]`
+- **Écailles de dragon de cristal** (*Crystalline Scale*) `[O]` : 3 par victoire d'or sur le gardien de Provenance (*Provenance Watcher*) (ALÉA Défi : Provenance indéfinie (*Crystalline Provenance*)), uniquement par ce combat. `[R]`
 - À ce palier, l'arme a son **apparence et ses statistiques finales** (hors bonus d'Eurêka) : on peut s'arrêter ici si seul le glamour compte. `[R]`
 
 Suite : [[game.reliques.armes-eureka.physeos]]. Retour : [[game.reliques.armes-eureka.carrefour]]. Boss : [[game.systemes.eureka.monstres-notoires]].

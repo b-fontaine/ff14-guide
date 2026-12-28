@@ -6,27 +6,28 @@ resume: "On change la couleur du chocobo en lui donnant six fruits à l'écurie 
 tags: [chocobo, compagnon, teinture, couleur, plumage, fruits]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#chocobo-compagnon-general
   - sources/game/systemes-a.md
   - sources/game/systemes-a.md#chocobo-compagnon-couleurs
   - https://ffxiv.consolegameswiki.com/wiki/Chocobo_Colors
+  - sources/game/audit-systemes.md
 liens: [game.systemes.chocobo-compagnon.ecurie-et-entrainement, game.systemes.chocobo-compagnon.carrefour, game.systemes.montures.premier-chocobo]
 ---
-La couleur du chocobo compagnon change aussi celle du **chocobo destrier** (la monture) : c'est le même oiseau `[R]`. Il faut une **écurie** (voir [[game.systemes.chocobo-compagnon.ecurie-et-entrainement]]).
+La couleur du chocobo compagnon change aussi celle du **chocobo destrier** (*company chocobo*, la monture) : c'est le même oiseau `[R]`. Il faut une **écurie** (voir [[game.systemes.chocobo-compagnon.ecurie-et-entrainement]]).
 
 ## Les six fruits `[R]` (noms français `[O]`)
 | Fruit (FR) | Effet sur le plumage (R / V / B) |
 |---|---|
-| pomme de Xelphatol | +5 / −5 / −5 (plus rouge) |
-| poire alligator de Mamook | −5 / +5 / −5 (plus vert) |
-| grappe de raisin d'O'Ghomoro | −5 / −5 / +5 (plus bleu) |
-| prune de Doma | −5 / +5 / +5 |
-| groseille sanguine du Val | +5 / −5 / +5 |
-| ananas des Cieldalaes | +5 / +5 / −5 |
-| citron de Radz-at-Han (*Han Lemon*) | remet le jaune par défaut |
+| pomme de Xelphatol (*Xelphatol Apple*) | +5 / −5 / −5 (plus rouge) |
+| poire alligator de Mamook (*Mamook Pear*) | −5 / +5 / −5 (plus vert) |
+| raisin d'O'Ghomoro (*O'Ghomoro Berries*) | −5 / −5 / +5 (plus bleu) |
+| prune de Doma (*Doman Plum*) | −5 / +5 / +5 |
+| groseille sanguine du Val (*Valfruit*) | +5 / −5 / +5 |
+| ananas des Cieldalaes (*Cieldalaes Pineapple*) | +5 / +5 / −5 |
+| citron de Radz-at-Han (*Han Lemon*) | remet le jaune par défaut, Jaune désert (*Desert Yellow*) |
 
 ## Pas à pas `[R]`
 1. Mettre le chocobo **à l'écurie** ; donner **un premier fruit** : cela démarre une fenêtre de **6 heures**.
@@ -36,9 +37,9 @@ La couleur du chocobo compagnon change aussi celle du **chocobo destrier** (la m
 5. Pour revenir au jaune de départ : un citron de Radz-at-Han.
 
 ## Exemples de recettes `[R]`
-- **Blanc neige** : 16 prunes de Doma, 13 groseilles, 5 ananas.
-- **Noir de suie** : 19 pommes de Xelphatol, 23 poires, 32 raisins d'O'Ghomoro.
-- **Rose pâle** (*Rose Pink*) : 1 raisin, 4 prunes, 7 groseilles.
+- **Blanc neige** (*Snow White*) : 16 prunes de Doma, 13 groseilles, 5 ananas.
+- **Noir suie** (*Soot Black*) : 19 pommes de Xelphatol, 23 poires, 32 raisins d'O'Ghomoro.
+- **Rose floral** (*Rose Pink*) : 1 raisin, 4 prunes, 7 groseilles.
 
 Ces quantités demandent des dizaines de fruits : à acheter sur le tableau des ventes ou à cultiver `[M]`. Un calculateur communautaire existe, mais il n'a pas été lu ici `[?]`.
 

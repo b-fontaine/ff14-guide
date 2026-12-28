@@ -2,17 +2,18 @@
 id: game.systemes.montures.realistes
 titre: "Quelles montures viser quand on joue une heure par soir"
 type: fiche
-resume: "Pour un joueur occasionnel : le chocobo et les montures d'épopée d'abord, puis les peuples alliés, les Aventures imaginaires de Khloe, la Gold Saucer, l'artisanat et la Félicité insulaire ; laisser les raids sadiques et les montures payantes."
+resume: "Pour un joueur occasionnel : le chocobo et les montures d'épopée d'abord, puis les peuples alliés, les Aventures imaginaires de Khloe, le Gold Saucer, l'artisanat et la Félicité insulaire ; laisser les raids sadiques et les montures payantes."
 tags: [monture, realiste, occasionnel, priorites, conseil]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: M
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-a.md#montures-liste
   - sources/game/systemes-a.md#montures-noms-fr
   - https://ffxivcollect.com/mounts
+  - sources/game/audit-systemes.md
 liens: [game.systemes.montures.carrefour, game.systemes.montures.premier-chocobo, game.systemes.montures.epopee-et-quetes, game.systemes.montures.quetes-tribales, game.systemes.montures.aventures-imaginaires, game.systemes.montures.gold-saucer, game.systemes.montures.felicite-insulaire, game.systemes.montures.artisanat-recolte-assignats, game.systemes.montures.evenements-saisonniers, game.systemes.montures.hauts-faits, game.systemes.montures.chasse, game.systemes.montures.cartes-aux-tresors, game.systemes.montures.donjons-et-donjons-sans-fond, game.systemes.montures.aleas-et-gemmes-bicolores, game.systemes.montures.jcj, game.systemes.montures.defis-extremes, game.systemes.montures.raids-sadiques, game.systemes.montures.eureka-bozja-occult-crescent, game.systemes.montures.station-mog, game.systemes.montures.parrainage-et-collector, game.systemes.montures.gil-et-divers, game.systemes.montures.voler-et-plonger, game.systemes.montures.vitesse-de-monture]
 ---
 Cette note est un **avis éditorial** `[M]`, fondé sur les familles décrites dans [[game.systemes.montures.carrefour]] ; chaque monture citée vient de la liste FFXIV Collect (`[R]`) et les noms français de XIVAPI (`[O]`).
@@ -24,10 +25,10 @@ Cette note est un **avis éditorial** `[M]`, fondé sur les familles décrites d
 ## Palier 2 : régulier, quelques semaines à quelques mois, seul
 - **Quêtes des peuples alliés** (quelques quêtes par jour, une monture par peuple à un rang donné) : [[game.systemes.montures.quetes-tribales]].
 - **Aventures imaginaires** (carnet hebdomadaire) : [[game.systemes.montures.aventures-imaginaires]].
-- **Gold Saucer** : Adamantoise (200 000 PGS), Pod 602 (300 000) : [[game.systemes.montures.gold-saucer]].
+- **Gold Saucer** : Adamankhélone (200 000 PGS), Pod 602 (300 000) : [[game.systemes.montures.gold-saucer]].
 - **Félicité insulaire** : tout se fait seul : [[game.systemes.montures.felicite-insulaire]].
 - **Artisanat, récolte, assignats d'Ishgard, Exploration cosmique** : [[game.systemes.montures.artisanat-recolte-assignats]].
-- **Événement en cours** (par exemple la Starlight Celebration) : [[game.systemes.montures.evenements-saisonniers]].
+- **Événement en cours** (par exemple la fête des étoiles, *Starlight Celebration*) : [[game.systemes.montures.evenements-saisonniers]].
 
 ## Palier 3 : long ou à groupe, à garder pour plus tard
 - **Hauts faits** (certains simples, d'autres de centaines de tâches) : [[game.systemes.montures.hauts-faits]].

@@ -6,11 +6,12 @@ resume: "Tous les défis d'Endwalker et de Dawntrail (niveau 90 et 100), extrêm
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour"]
 ---
 
@@ -68,7 +69,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Le domaine de Shinryu (irréel) — Shinryu's Domain (Unreal) | 100 | 690 | 8 |
 
 - Au niveau 100 la mission aléatoire « défis » prend les défis normaux de Dawntrail (voir [[game.systemes.roulettes.liste-des-roulettes]]).
-- Défi irréel : Le domaine de Shinryu (irréel), IL 690 : un seul irréel est disponible à la fois ; il s'ouvre via le mini-jeu des Faux Hollows `[R]`.
+- Défi irréel : Le domaine de Shinryu (irréel), IL 690 : un seul irréel est disponible à la fois ; il s'ouvre via le mini-jeu Touché-tourné (*Faux Hollows*) `[R]`.
 - Evercold (8.0) ajoutera de nouveaux défis ; cette note sera à revoir `[R]`.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.dawntrail.carrefour]], [[game.systemes.defis.carrefour]].

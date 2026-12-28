@@ -6,14 +6,15 @@ resume: "Raid à 24 joueurs (3 groupes de 8) : on s'inscrit à l'Outil de missio
 tags: ["raids-en-alliance", "24-joueurs", "outil-de-mission"]
 publics: ["reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.raids.liste-raids-alliance", "game.systemes.raids.butin-hebdomadaire", "game.systemes.raids.carrefour"]
 ---
 
-Un raid en alliance réunit 24 joueurs : trois groupes de 8 (1 tank, 2 soigneurs, 5 DPS) `[R]`. Ce sont des contenus de difficulté normale, parfois longs (30 à 50 minutes pour les séries récentes, 15 à 20 pour la Tour de Cristal) `[R]`.
+Un raid en alliance réunit 24 joueurs : trois groupes de 8 (1 tank, 2 soigneurs, 5 DPS) `[R]`. Ce sont des contenus de difficulté normale, parfois longs (30 à 50 minutes pour les séries récentes, 15 à 20 pour la Tour de Cristal, *Crystal Tower*) `[R]`.
 
 ## Déblocage `[R]`
 - Une série par extension, trois raids chacun, à faire dans l'ordre.
@@ -21,7 +22,7 @@ Un raid en alliance réunit 24 joueurs : trois groupes de 8 (1 tank, 2 soigneurs
 
 ## Inscription
 - Outil de mission, avec l'IL moyen demandé ; un groupe peut s'inscrire jusqu'à 8 `[R]`.
-- La mission aléatoire « raids en alliance » en tire un au hasard. L'IL minimum de la mission aléatoire est celui du raid le plus exigeant accessible (règle 7.0) `[R]`.
+- La Mission aléatoire : raids en alliance (*Duty Roulette: Alliance Raids*) en tire un au hasard. L'IL minimum de la mission aléatoire est celui du raid le plus exigeant accessible (règle 7.0) `[R]`.
 
 ## Butin
 - Chaque boss laisse des coffres d'équipement de rattrapage ; le dernier donne des miniatures, cartes Triple Triad et partitions `[R]`.

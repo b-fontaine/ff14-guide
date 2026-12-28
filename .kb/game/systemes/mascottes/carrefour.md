@@ -13,7 +13,8 @@ publics:
 fiabilite: R
 sources:
 - sources/game/complements.md#mascottes
-maj: '2026-12-06'
+- sources/game/audit-systemes.md
+maj: '2026-12-29'
 patch: '7.58'
 liens:
 - game.glossaire.lexique.carrefour
@@ -32,4 +33,4 @@ Les mascottes (*minions*) sont de petits compagnons décoratifs qu'on collection
 - [[game.systemes.mascottes.par-mode-d-obtention]] : combien de mascottes par mode d'obtention, boutique, événements, malles-surprises.
 - [[game.systemes.mascottes.pour-les-enfants]] : celles qui plaisent aux plus jeunes et comment les gagner sans acheter.
 
-Sujets voisins : [[game.systemes.gold-saucer.carrefour]] (PGS, *Lord of Verminion*), [[game.systemes.montures.carrefour]] (les montures, autre collection), [[game.guides.enfants.carrefour]], [[game.glossaire.lexique.carrefour]].
+Sujets voisins : [[game.systemes.gold-saucer.carrefour]] (PGS, Choc des mascottes (*Lord of Verminion*)), [[game.systemes.montures.carrefour]] (les montures, autre collection), [[game.guides.enfants.carrefour]], [[game.glossaire.lexique.carrefour]].

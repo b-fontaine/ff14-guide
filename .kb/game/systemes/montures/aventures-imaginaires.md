@@ -6,20 +6,21 @@ resume: "Onze montures s'achètent avec des folioles irréelles et des certifica
 tags: [monture, aventures-imaginaires, wondrous-tails, khloe, hebdomadaire]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/systemes-a.md#montures-liste
   - sources/game/systemes-a.md#montures-noms-fr
   - https://ffxivcollect.com/mounts
+  - sources/game/audit-systemes.md
 liens: [game.systemes.carnets-hebdomadaires.carrefour, game.systemes.roulettes.carrefour, game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
-Le carnet hebdomadaire d'**Aventures imaginaires** (*Wondrous Tails*, `[O]` : quête « Aventures imaginaires », comptoir de Khloe Aliapoh à Idyllshire) se débloque au niveau 60 `[R]`. Il demande de réussir quelques donjons ou défis chaque semaine et récompense en certificats de mérite et en folioles irréelles. Voir [[game.systemes.carnets-hebdomadaires.carrefour]] et [[game.systemes.roulettes.carrefour]]. Source des montures : FFXIV Collect `[R]`.
+Le carnet hebdomadaire d'**Aventures imaginaires** (*Wondrous Tails*, `[O]` : quête « Aventures imaginaires », comptoir de Khloe Aliapoh à Idyllée (*Idyllshire*)) se débloque au niveau 60 `[R]`. Il demande de réussir quelques donjons ou défis chaque semaine et récompense en certificats de mérite et en folioles irréelles. Voir [[game.systemes.carnets-hebdomadaires.carrefour]] et [[game.systemes.roulettes.carrefour]]. Source des montures : FFXIV Collect `[R]`.
 
 | Monture | Patch | Source |
 |---|---|---|
-| **Incitatus** (*Incitatus*) | 5.3 | 2 certificat de mérite d'argent de Khloe ; 250 folioles irréelles |
-| **Constructeur 06S** (*Construct VI-S*) | 5.4 | 2 certificat de mérite d'argent de Khloe ; 250 folioles irréelles |
+| **Incitatus** (*Incitatus*) | 5.3 | 2 certificats de mérite d'argent de Khloe ; 250 folioles irréelles |
+| **Constructeur 06S** (*Construct VI-S*) | 5.4 | 2 certificats de mérite d'argent de Khloe ; 250 folioles irréelles |
 | **Calydontis** (*Calydontis*) | 6.0 | 1 certificat de mérite d'or de Khloe ; 600 folioles irréelles |
 | **Troll** (*Troll*) | 6.1 | 1 certificat de mérite d'or de Khloe ; 600 folioles irréelles |
 | **Lanier merveilleux** (*Wondrous Lanner*) | 6.2 | 1 certificat de mérite d'or de Khloe ; 600 folioles irréelles |

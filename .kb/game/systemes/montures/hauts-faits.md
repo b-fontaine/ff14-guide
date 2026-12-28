@@ -6,12 +6,14 @@ resume: "Cinquante montures sont des récompenses de hauts faits : certaines vie
 tags: [monture, haut-fait, achievement, recompense]
 publics: [reprise, niveau-max, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-a.md#montures-liste
   - sources/game/systemes-a.md#montures-noms-fr
   - https://ffxivcollect.com/mounts
+  - sources/game/audit-systemes.md
 liens: [game.roles.tank.carrefour, game.systemes.montures.carrefour, game.systemes.montures.realistes]
 ---
 Source : FFXIV Collect `[R]` ; noms de hauts faits en français : XIVAPI `[O]`. Les chiffres romains (I à VI) désignent le palier d'une série de hauts faits.
@@ -20,8 +22,8 @@ Trois montures (Ahriman, Béhémoth, Griffe d'arrestation magitek) s'achètent p
 
 | Monture | Patch | Source |
 |---|---|---|
-| **Ahriman** (*Ahriman*) | 2.0 | Jonathas - Old Gridania - 6 jetons de hauts faits |
-| **Béhémoth** (*Behemoth*) | 2.1 | Jonathas - Old Gridania - 6 jetons de hauts faits |
+| **Ahriman** (*Ahriman*) | 2.0 | Jonathas - Vieille Gridania (*Old Gridania*) - 6 jetons de hauts faits |
+| **Béhémoth** (*Behemoth*) | 2.1 | Jonathas - Vieille Gridania - 6 jetons de hauts faits |
 | **Armure magitek type C** (*Gilded Magitek Armor*) | 2.1 | haut fait « La grande coqueluche » (*Everybody's Darling*) |
 | **Lion de guerre** (*Warlion*) | 2.2 | haut fait « Chevalier errant à mi-temps » (*But Somebody's Gotta Do It (Paladin)*) |
 | **Ours de guerre** (*Warbear*) | 2.2 | haut fait « Je suis chef de guerre, moi » (*But Somebody's Gotta Do It (Warrior)*) |
@@ -42,7 +44,7 @@ Trois montures (Ahriman, Béhémoth, Griffe d'arrestation magitek) s'achètent p
 | **Panthère de combat** (*Battle Panther*) | 4.0 | haut fait « Chevalier noir philanthrope III » (*Tank You, Dark Knight III*) |
 | **Tigre centurio** (*Centurio Tiger*) | 4.0 | haut fait « Chasseur légendaire » (*You Got Game*) |
 | **Vengeur magitek** (*Magitek Avenger*) | 4.1 | haut fait « Les Ailes du triomphe III » (*Die Another Day III*) |
-| **Griffe d'arrestation magitek** (*Magitek Death Claw*) | 4.2 | Jonathas - Old Gridania - 6 jetons de hauts faits |
+| **Griffe d'arrestation magitek** (*Magitek Death Claw*) | 4.2 | Jonathas - Vieille Gridania - 6 jetons de hauts faits |
 | **Juedi** (*Juedi*) | 4.35 | haut fait « Parure céleste » (*Dressed for Heaven*) |
 | **Module d'escorte sphérique** (*Safeguard System*) | 4.3 | haut fait « La sueur de son front V » (*Front and Center V*) |
 | **Tigre de guerre** (*War Tiger*) | 5.0 | haut fait « Pistosabreur philanthrope II » (*Tank You, Gunbreaker II*) |
@@ -68,11 +70,11 @@ Trois montures (Ahriman, Béhémoth, Griffe d'arrestation magitek) s'achètent p
 | **Super mécano cosmique mobile** (*High Mobility Vacuum Suit*) | 7.21 | haut fait « Grand explorateur du cosmos » (*Out of This World*) |
 | **Chandelier de la Lumière originelle** (*Chandelier of First Light*) | 7.35 | haut fait « Mystique raffiné » (*Faerie Favors*) |
 | **Bonhomme de neige turalien** (*Turali Snowman*) | 7.4 | haut fait « Par monts et par vaux V » (*Worqor and Peace V*) |
-| **Hydre** (*Hydra*) | 7.56 | Kornago Merchant - Bentbranch Meadows (Requires Achievement "A Beast in the Hand V") |
+| **Hydre** (*Hydra*) | 7.56 | marchand du cornago (*Kornago Merchant*) - Ranch de Brancharquée (*Bentbranch Meadows*) (demande le haut fait « Adepte des bêtes V » (*A Beast in the Hand V*)) |
 | **Golem de tourmaline** (*Tourmaline Golem*) | 7.56 | haut fait « As du Dédale » (*Crucible Contender*) |
 
 ## Lecture pour un joueur occasionnel
-- Beaucoup sont **longues** : paliers de centaines de tâches (« Tank You… », « A Life of Adventure… »), JcJ (Front, séries) ou pêche `[M]`.
+- Beaucoup sont **longues** : paliers de centaines de tâches (« … philanthrope », « … du corps et de l'esprit »), JcJ (Front, séries) ou pêche `[M]`.
 - Les hauts faits « philanthrope » (tanks) obligent à jouer ce rôle en donjon : voir [[game.roles.tank.carrefour]].
 - La difficulté de chaque haut fait n'est pas évaluée individuellement ici `[?]` : ouvrir le haut fait en jeu (menu Personnage > Hauts faits) pour lire la tâche exacte.
 

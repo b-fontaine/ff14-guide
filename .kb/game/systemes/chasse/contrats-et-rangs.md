@@ -6,15 +6,16 @@ resume: "Des contrats quotidiens (monstres ordinaires) et un contrat d'élite he
 tags: ["chasse", "contrats", "rangs", "marques-elite", "hebdomadaire"]
 publics: ["reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#chasse
+  - sources/game/audit-systemes.md
 liens: ["game.systemes.chasse.deblocage", "game.systemes.chasse.trains-de-chasse", "game.systemes.chasse.monnaies-et-recompenses", "game.systemes.chasse.carrefour"]
 ---
 
-La chasse a deux sources de récompenses : les contrats (à prendre sur un tableau) et les cibles d'élite (qui apparaissent d'elles-mêmes) `[R]`. Le contrat d'élite s'appelle « Contrat d'élite » dans l'interface `[O]`.
+La chasse a deux sources de récompenses : les contrats (à prendre sur un tableau) et les cibles d'élite (qui apparaissent d'elles-mêmes) `[R]`. Le contrat d'élite s'appelle « Contrat d'élite » (*Elite Mark Bill*) dans l'interface `[O]`.
 
 ## Les contrats
 - Contrats quotidiens : 5 par niveau de difficulté (1 à 3), à tuer des monstres ordinaires de la zone ; remise à zéro à 15:00 UTC `[R]`.
