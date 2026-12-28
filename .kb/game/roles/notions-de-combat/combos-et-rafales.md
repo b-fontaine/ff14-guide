@@ -6,8 +6,9 @@ resume: Un combo est une suite de techniques à lancer dans l'ordre ; les buffs 
 tags: [combo, rafale, buff]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#combat]
 liens: [game.jobs.paladin.carrefour, game.roles.notions-de-combat.gcd-et-ogcd, game.roles.notions-de-combat.carrefour, game.glossaire.lexique.actions-et-jargon]
 ---

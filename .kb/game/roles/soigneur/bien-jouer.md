@@ -6,8 +6,9 @@ resume: Faire des dégâts par défaut, soigner au besoin, garder du mana et lan
 tags: [soigneur, bonnes pratiques]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#soigneur]
 liens: [game.roles.notions-de-combat.gcd-et-ogcd, game.roles.notions-de-combat.dot-mitigation-resurrection, game.roles.notions-de-combat.zones-et-marqueurs, game.roles.soigneur.carrefour]
 ---

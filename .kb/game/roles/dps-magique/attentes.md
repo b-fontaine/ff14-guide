@@ -6,13 +6,14 @@ resume: 'Dégâts explosifs de loin, limités par les temps d''incantation : il 
 tags: [dps, magique, donjon, défi, raid]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
-sources: [sources/game/roles.md#dps-magique, sources/ffxiv-base-de-connaissances.md]
+perime_apres: 2027-02-19
+sources: [sources/game/roles.md#dps-magique, sources/ffxiv-base-de-connaissances.md, sources/game/audit-guides-roles.md#roles]
 liens: [game.systemes.donjons.carrefour, game.systemes.defis.carrefour, game.systemes.raids.carrefour, game.roles.notions-de-combat.zones-et-marqueurs, game.roles.notions-de-combat.inimitie, game.roles.entrainement.etiquette-en-groupe]
 ---
 
-Définition officielle : le DPS magique à distance est limité dans ses déplacements par les temps d'incantation, mais excelle en dégâts explosifs (« burst ») `[O]`. Jobs : Mage noir, Invocateur, Mage rouge, Pictomancien (et Mage bleu, job limité).
+Définition officielle : le DPS magique à distance est limité dans ses déplacements par les temps d'incantation, mais excelle en dégâts explosifs (« burst ») `[O]`. Jobs : Mage noir, Invocateur, Mage rouge, Pictomancien (et Mage bleu, job restreint, *Limited Job*).
 
 - **Donjon** : lancer ses sorts depuis la distance, attaque de zone dès 3 cibles `[R]`. Voir [[game.systemes.donjons.carrefour]].
 - **Défi / raid** : même principe ; certains jobs apportent un soutien (par ex. résurrection du Mage rouge et de l'Invocateur) `[M]`. Voir [[game.systemes.defis.carrefour]], [[game.systemes.raids.carrefour]].

@@ -6,13 +6,14 @@ resume: Paladin et Guerrier sont les choix les plus indulgents ; Chevalier noir 
 tags: [tank, débuter, choix du job]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: M
-sources: [sources/game/roles.md#tank]
+perime_apres: 2027-02-19
+sources: [sources/game/roles.md#tank, sources/game/audit-guides-roles.md#roles]
 liens: [game.jobs.paladin.carrefour, game.jobs.guerrier.carrefour, game.jobs.chevalier-noir.carrefour, game.jobs.pistosabreur.carrefour, game.roles.entrainement.carrefour, game.roles.tank.carrefour]
 ---
 
-Quatre jobs tank existent. Conseil général (connaissance du modèle `[M]`, à nuancer par vos goûts) :
+Quatre jobs tank existent (liste des données du jeu `[O]`). Conseil général (connaissance du modèle `[M]`, à nuancer par vos goûts) :
 
 - **Paladin** : mêlée avec bouclier, simple à lire, bon choix de départ. [[game.jobs.paladin.carrefour]]
 - **Guerrier** : très résistant, rotation régulière, indulgent. [[game.jobs.guerrier.carrefour]]

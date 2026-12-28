@@ -6,9 +6,10 @@ resume: La Salle des novices, accessible dès le niveau 15, apprend les bases du
 tags: [salle des novices, hall of the novice, débutant]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
-sources: [sources/game/roles.md#entrainement]
+perime_apres: 2027-02-19
+sources: [sources/game/roles.md#entrainement, sources/game/audit-guides-roles.md#roles]
 liens: [game.guides.debuter.carrefour, game.roles.entrainement.mannequins-et-stone-sky-sea, game.roles.entrainement.carrefour]
 ---
 
@@ -17,7 +18,7 @@ liens: [game.guides.debuter.carrefour, game.roles.entrainement.mannequins-et-sto
 - Niveau 15 `[R]`.
 - Deux volets : l'entraînement de base (propre au rôle) et l'entraînement tactique, ouvert à tous les jobs selon une source `[?]` : détail dans le guide du débutant : [[game.guides.debuter.carrefour]].
 - Contenu : bases du rôle, équipement et anneau d'XP de départ `[R]`.
-- Les tâches précises, le PNJ et les coordonnées ne sont pas relus ici ; à vérifier dans le jeu `[?]`.
+- PNJ : le chef instructeur (*the Smith*) `[O]`. Les tâches précises et les coordonnées ne sont pas relues ici ; à vérifier dans le jeu `[?]`.
 
 Utile après quelques niveaux de jeu, avant de faire sa première mission dans l'Outil de mission. Voir [[game.guides.debuter.carrefour]].
 

@@ -6,8 +6,9 @@ resume: Enchaîner les combos sans trou, rester derrière ou sur le flanc du bos
 tags: [dps, mêlée, bonnes pratiques]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#dps-melee]
 liens: [game.roles.notions-de-combat.gcd-et-ogcd, game.roles.notions-de-combat.combos-et-rafales, game.roles.dps-melee.actions-de-role, game.roles.notions-de-combat.zones-et-marqueurs, game.roles.dps-melee.carrefour]
 ---

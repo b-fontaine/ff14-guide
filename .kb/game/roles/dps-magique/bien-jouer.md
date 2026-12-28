@@ -6,8 +6,9 @@ resume: Planifier ses déplacements, utiliser Magie prompte et Stoïcisme à bon
 tags: [dps, magique, bonnes pratiques]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#dps-magique]
 liens: [game.roles.notions-de-combat.gcd-et-ogcd, game.roles.dps-magique.actions-de-role, game.roles.notions-de-combat.combos-et-rafales, game.roles.dps-magique.carrefour]
 ---

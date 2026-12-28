@@ -6,8 +6,9 @@ resume: Dégâts constants de loin, avec du soutien (buffs, soins légers, mobil
 tags: [dps, distance physique, donjon, défi, raid]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#dps-distance-physique, sources/ffxiv-base-de-connaissances.md]
 liens: [game.systemes.donjons.carrefour, game.systemes.defis.carrefour, game.systemes.raids.carrefour, game.roles.notions-de-combat.inimitie, game.roles.entrainement.etiquette-en-groupe]
 ---

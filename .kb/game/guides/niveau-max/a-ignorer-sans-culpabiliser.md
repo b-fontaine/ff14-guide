@@ -6,11 +6,13 @@ resume: "Raids difficiles, ultimes, reliques, logement, chasses de rang S et opt
 tags: [facultatif, culpabilite, occasionnel]
 publics: [niveau-max, reprise]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: M
+perime_apres: 2027-02-19
 sources:
   - sources/game/guides.md#niveau-max
   - sources/ffxiv-base-de-connaissances.md
+  - sources/game/audit-guides-roles.md#guides
 liens: [game.guides.niveau-max.carrefour, game.guides.niveau-max.contenus-niveau-100, game.guides.niveau-max.routine-hebdomadaire, game.guides.debuter.erreurs-classiques]
 ---
 # Ce qu'on peut ignorer
@@ -20,10 +22,10 @@ Contexte : FF14 propose toujours plus que ce qu'on peut faire en une heure par s
 Facultatif, donc ignorable : `[M]` (avis du rédacteur, non une règle du jeu)
 - Les raids de version difficile et les raids ultimes.
 - Les armes reliques et fantômes : [[game.guides.niveau-max.contenus-niveau-100]].
-- Les chasses de rang élevé et leurs trains de joueurs. `[R]`
+- Les contrats de chasse (*The Hunt*) de rang élevé et leurs « trains » (des joueurs qui enchaînent ensemble les monstres recherchés). `[R]`
 - Le logement, hors envie particulière.
 - La minimisation de chaque rotation : un job joué proprement suffit.
-- Les 900 Mnemonics chaque semaine : on peut en laisser sur la table, il n'y a pas de pénalité. `[M]`
+- Les 900 mémoquartz allagois mnémoniques (*Allagan Tomestone of Mnemonics*) chaque semaine : on peut en laisser sur la table, il n'y a pas de pénalité. `[M]`
 
 À garder : la routine minimale ([[game.guides.niveau-max.routine-hebdomadaire]]) et la fin de l'épopée.
 

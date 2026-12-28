@@ -15,9 +15,11 @@ publics:
 - reprise
 - tous
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
 - sources/game/complements.md#changer-de-job
-maj: '2026-12-06'
+- sources/game/audit-guides-roles.md#guides
+maj: 2026-12-29
 patch: '7.58'
 liens:
 - game.guides.debuter.carrefour
@@ -36,19 +38,19 @@ Contexte : dans Final Fantasy XIV on n'a **qu'un seul personnage** pour tous les
 - Les jobs ajoutés depuis Heavensward n'ont pas de classe de départ et reçoivent leur cristal dès qu'on les débloque `[R]`.
 
 ## Comment on change
-1. **De classe à job** (ex. Gladiateur vers Paladin) : équiper le **cristal de job** (*soul crystal*) correspondant, par exemple le « cristal de paladin » `[O]` ; le retirer ramène à la classe `[R]`.
+1. **De classe à job** (ex. Gladiateur vers Paladin) : équiper le **cristal de job** (*soul crystal*) correspondant, par exemple le « Cristal de paladin » (*Soul of the Paladin*) `[O]` ; le retirer ramène à la classe `[R]`.
 2. **D'un job à un autre** : équiper l'**arme** du job voulu ; pour un job qui a une classe, équiper aussi son cristal `[R]`. Pour un job sans classe, le cristal s'équipe tout seul avec l'arme `[R]`.
 3. Les armes et cristaux inutilisés se rangent dans l'**Arsenal** (*Armoury Chest*), qui contient jusqu'à 26 cristaux, 50 armes et anneaux, 35 pièces par type d'armure `[R]` `[O]`.
 4. Pour changer d'un geste, enregistrer une tenue par job (section suivante) `[R]`.
 
 ## Tenues enregistrées (*gear sets*)
-- Une **tenue enregistrée** est un ensemble d'équipement lié à une arme, pour changer rapidement `[R]` ; l'interface la nomme « Liste des tenues » `[O]`.
+- Une **tenue enregistrée** est un ensemble d'équipement lié à une arme, pour changer rapidement `[R]` ; l'interface la nomme « Liste des tenues » (*Gear Set List*) `[O]`.
 - On y accède dès qu'on possède une deuxième classe ; le nombre d'emplacements croît à chaque classe ou job débloqué `[R]` ; le maximum exact n'est pas indiqué `[?]`.
 - On peut assigner une tenue à une barre d'action pour changer d'un geste `[R]`.
 - **Les barres d'action ne sont pas partagées** entre une classe et son job ; on les copie avec les commandes `/hotbar copy` ou `/chotbar copy` `[R]` : [[game.guides.reprise.refaire-ses-barres]].
 
 ## Bonus d'arsenal
-Quand on monte un second job, le **bonus d'arsenal** double (+100 %, puis +50 % de 90 à 100) l'expérience des monstres et des ALÉAS pour tout job de combat en retard sur le meilleur `[R]` : [[game.guides.niveau-max.monter-ses-autres-jobs]].
+Quand on monte un second job, le **bonus d'arsenal** (*Armoury Bonus*, nom `[O]`) double (+100 %, puis +50 % de 90 à 100) l'expérience des monstres et des ALÉAS pour tout job de combat en retard sur le meilleur `[R]` : [[game.guides.niveau-max.monter-ses-autres-jobs]].
 
 ## Débloquer un job
 - Les dix premiers jobs : quête de job au niveau 30 de la classe, après la quête de l'épopée « Le danger des Sylphes » (*Sylph-management*, niveau 20) `[R]` `[O]`.

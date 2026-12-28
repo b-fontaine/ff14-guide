@@ -2,16 +2,17 @@
 id: game.guides.reprise.guides-perimes
 titre: "Reconnaître un guide de job périmé"
 type: fiche
-resume: "Un guide valable doit citer un patch 7.x ; la mention de mécaniques disparues (sceaux et Redraw de l'Astromancien, combo avec Lame étripante du Paladin) trahit une page périmée."
+resume: "Un guide valable doit citer un patch 7.x ; la mention de mécaniques disparues (sceaux et Retirage de l'Astromancien, combo avec Lame étripante du Paladin) trahit une page périmée."
 tags: [guides, peremption, reprise, jobs]
 publics: [reprise]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/guides.md#reprise
   - sources/ffxiv-base-de-connaissances.md
+  - sources/game/audit-guides-roles.md#guides
 liens: [game.guides.reprise.carrefour, game.guides.niveau-max.consequences-evercold, game.guides.essai-gratuit.limites]
 ---
 # Guides périmés : comment les repérer
@@ -20,7 +21,7 @@ Contexte : beaucoup de pages du web décrivent un jeu d'avant Dawntrail. Retour 
 
 ## Règles
 - Exiger un **patch 7.x** dans le guide. Les rotations d'avant 7.0 ne valent plus. `[R]`
-- Signaux d'alerte, jobs : *Redraw*, sceaux, Astrodyne pour l'Astromancien (mécaniques d'avant 7.0) ; Lame étripante en combo pour le Paladin (avant 6.3). `[R]`
+- Signaux d'alerte, jobs : Retirage (*Redraw*), sceaux, Astrodynamie (*Astrodyne*) pour l'Astromancien (mécaniques d'avant 7.0) ; Lame étripante (*Goring Blade*) en combo pour le Paladin (avant 6.3). `[R]` ; noms français `[O]`
 - Depuis l'extension suivante (8.0), tous les guides devront à nouveau être vérifiés : les jobs auront deux modes, Reborn et Evolved. `[R]` : voir [[game.guides.niveau-max.consequences-evercold]].
 
 ## Idées reçues périmées hors jobs

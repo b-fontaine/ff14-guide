@@ -6,8 +6,9 @@ resume: Se mettre trop loin, oublier le soutien, attaquer avant le tank, ne pas 
 tags: [dps, distance physique, erreurs]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#dps-distance-physique]
 liens: [game.roles.notions-de-combat.inimitie, game.glossaire.lexique.actions-et-jargon, game.roles.dps-distance-physique.carrefour]
 ---

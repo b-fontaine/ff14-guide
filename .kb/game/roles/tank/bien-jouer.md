@@ -6,8 +6,9 @@ resume: Un premier pull petit pour jauger le soigneur, puis des pulls plus gros,
 tags: [tank, pull, bonnes pratiques]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#tank, sources/ffxiv-base-de-connaissances.md]
 liens: [game.roles.notions-de-combat.inimitie, game.roles.notions-de-combat.zones-et-marqueurs, game.roles.tank.actions-de-role, game.roles.notions-de-combat.positionnels, game.roles.tank.carrefour]
 ---
