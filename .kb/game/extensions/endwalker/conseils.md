@@ -6,10 +6,11 @@ resume: "Finir l'épopée, faire les quêtes de rôle, acheter Credendum au 90 ;
 tags: [endwalker, conseils, pieges, priorites]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
+  - sources/game/audit-extensions.md#endwalker
   - sources/game/extensions.md#endwalker
   - sources/ffxiv-base-de-connaissances.md#8-donjons-et-defis-dendwalker
   - sources/ffxiv-base-de-connaissances.md#9-deblocages-dendwalker
@@ -23,7 +24,7 @@ Contexte : tiré du dossier (sections 8 à 10), pour un joueur occasionnel. `[R]
 3. Le niveau d'objet 660 : [[game.extensions.endwalker.equipement]].
 
 ## Garder pour plus tard
-Pandæmonium, Myths of the Realm, Eureka Orthos, Manderville, peuples alliés, île sanctuaire : [[game.extensions.endwalker.deblocages]]. Défis extrêmes : au niveau 90, en recherche d'équipe.
+Pandæmonium, Myths of the Realm, Eurêka Orthos (*Eureka Orthos*), Manderville, peuples alliés, île sanctuaire : [[game.extensions.endwalker.deblocages]]. Défis extrêmes : au niveau 90, en recherche d'équipe.
 
 ## Pièges
 - Fin de l'histoire prise pour fin du contenu. `[R]`
@@ -31,5 +32,7 @@ Pandæmonium, Myths of the Realm, Eureka Orthos, Manderville, peuples alliés, �
 - Soigneur qui ne fait que soigner : faire des dégâts entre les soins. `[R]` Voir [[game.roles.soigneur.carrefour]].
 - Tank qui tire sans regarder le soigneur, DPS qui attire avant le tank : voir [[game.roles.tank.carrefour]].
 - Surinvestir avant la 8.0 : niveau de job, équipement et poétique changent. `[R]` Voir [[game.extensions.evercold.carrefour]].
+
+Noms français : données du jeu (XIVAPI v2 et cache des quêtes, 2026-12-28). `[O]`
 
 Retour : [[game.extensions.endwalker.carrefour]]. Suite : [[game.extensions.dawntrail.conseils]].
