@@ -1,0 +1,640 @@
+# Fiche du Sage : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. La base écrit « Addersgall » et « Addersting » :
+# la fiche emploie les noms français du jeu, Bile de vipère (vésicules) et Croc de vipère.
+brouillon: true
+sources:
+  - game.jobs.sage.rotation
+  - game.jobs.sage.a-lancer-des-que-possible
+  - game.jobs.sage.a-garder
+  - game.jobs.sage.specificites
+  - game.jobs.sage.carrefour
+  - game.jobs.sage.competences-1-50
+  - game.jobs.sage.competences-51-100
+  - game.roles.soigneur.actions-de-role
+  - game.roles.soigneur.bien-jouer
+  - game.roles.soigneur.erreurs-frequentes
+  - game.roles.notions-de-combat.gcd-et-ogcd
+  - game.systemes.donjons.fonctionnement
+
+# Le Sage n'a pas de cartes : la quatrième colonne du soigneur change de titre pour lui seul.
+titres_familles:
+  bonus: "Kardia, Eukrasia et jauge"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Sage"
+    texte: >-
+      C'est un soigneur à boucliers : il protège avant le coup plutôt que de réparer après, et
+      il soigne en attaquant. C'est aussi le soigneur qui fait le plus de dégâts. Difficulté
+      moyenne à élevée : ses sorts de soin sont les plus faibles des soigneurs, il faut donc
+      anticiper. Pour un tout premier soigneur, le Mage blanc est plus simple.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux sorts, deux au plus. Règle d'or : ne jamais
+      laisser le GCD inactif, et attaquer dès que personne n'a besoin de soin.
+  - titre: "Kardia : soigner en attaquant"
+    texte: >-
+      Posez Kardia sur le tank au début du donjon : l'effet reste en place. Ensuite, chacun de
+      vos sorts d'attaque soigne un peu le tank. Tant que vous attaquez, le tank est soigné :
+      c'est une raison de plus de ne jamais s'arrêter. Soteria renforce ces soins pendant 15 s
+      quand le tank prend des coups.
+  - titre: "Eukrasia : un bouton qui en transforme d'autres"
+    texte: >-
+      Eukrasia est instantané et change votre prochain sort. Dosis devient Dosis eucrasique,
+      des dégâts sur la durée (30 s) à garder en place tout le temps. Diagnosis et Prognosis
+      deviennent des soins qui posent une barrière de 30 s, sur une cible ou sur le groupe.
+      À partir du niveau 82, Dyskrasia devient aussi des dégâts sur la durée autour de vous.
+      Les sorts eucrasiques n'ont pas de bouton à eux : ils remplacent le sort d'origine.
+  - titre: "La Bile de vipère : des soins gratuits"
+    texte: >-
+      La jauge de Bile de vipère (Addersgall en anglais) contient jusqu'à trois vésicules ; il en
+      revient une toutes les 20 s. Druochole, Kerachole, Ixochole et Taurochole en dépensent une,
+      ne coûtent pas de GCD et rendent 7 % de vos PM. Ce sont vos soins principaux : utilisez-les
+      avant tout sort de soin, et ne restez pas à trois vésicules pleines. À partir du niveau 66,
+      une seconde jauge, le Croc de vipère, se remplit quand une barrière de Diagnosis eucrasique
+      est entièrement consommée ; un croc permet de lancer Toxikon, une attaque instantanée.
+  - titre: "Les barrières se posent avant le coup"
+    texte: >-
+      Une barrière absorbe des dégâts à venir : posée après le coup, elle ne sert à rien. Avant
+      un gros coup sur le groupe : Kerachole, puis Eukrasia et Prognosis si cela ne suffit pas.
+      Avant un gros coup sur le tank : Eukrasia et Diagnosis, ou Haima (niveau 70). Les soins de
+      Bile de vipère et les autres aptitudes d'abord, les sorts de soin en dernier.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Kardia sur le tank. Eukrasia puis Dosis sur la cible toutes les 30 s, Dosis le reste du
+      temps. Sur un groupe de monstres : Dyskrasia en boucle, Phlegma quand il est prêt,
+      Kerachole en début de pull. Physis et Soteria pour aider le tank, puis les soins de Bile de
+      vipère avant tout sort de soin. Si tout est en recharge : Eukrasia et Diagnosis sur le tank.
+      Pour relever : Magie prompte puis Egeiro.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Ne faire que soigner alors que tout va bien : sans attaque, Kardia ne soigne plus. Poser
+      une barrière après le coup. Garder ses vésicules de Bile de vipère pleines au lieu de les
+      dépenser. Lancer Taurochole sur un tank qui a tous ses PV. Lancer Holos trop tôt : ses
+      effets sont passés quand le coup arrive. Relever sans Magie prompte en plein combat.
+  - titre: "Avant le niveau 70"
+    texte: >-
+      Le Sage s'obtient au niveau 70, avec toutes ses actions jusqu'à ce niveau. Les paliers 50
+      et 60 de ce guide ne servent donc que dans un donjon plus ancien, où votre niveau est
+      ramené vers le bas : les actions apprises plus tard y sont indisponibles.
+
+actions:
+  # --- Dégâts
+  Dosis:
+    lignee: [Dosis, Dosis II, Dosis III]
+    famille: degats
+    priorite: toujours
+    fait: "Attaque magique sur la cible : votre sort d'attaque de base. Soigne la cible de Kardia."
+    quand: "Le reste du temps, dès que personne n'a besoin de soin."
+  Dosis eucrasique:
+    lignee: [Dosis eucrasique, Dosis eucrasique II, Dosis eucrasique III]
+    famille: degats
+    priorite: toujours
+    pastille: "après Eukrasia"
+    fait: "Inflige des dégâts à la cible pendant 30 s."
+    quand: "À garder en place tout le temps : Eukrasia puis Dosis, toutes les 30 s."
+  Dyskrasia:
+    lignee: [Dyskrasia, Dyskrasia II]
+    famille: degats
+    priorite: toujours
+    fait: "Attaque instantanée sur les ennemis autour de vous. Soigne la cible de Kardia."
+    quand: "En boucle sur un groupe de monstres, en restant près d'eux."
+  Dyskrasia eucrasique:
+    famille: degats
+    priorite: toujours
+    pastille: "après Eukrasia"
+    fait: "Inflige des dégâts pendant 30 s aux ennemis autour de vous ; ne se cumule pas avec Dosis eucrasique III."
+    quand: "Sur un groupe de monstres : Eukrasia puis Dyskrasia, toutes les 30 s."
+  Phlegma:
+    lignee: [Phlegma, Phlegma II, Phlegma III]
+    famille: degats
+    priorite: pret
+    pastille: "40 s ×2"
+    fait: "Forte attaque instantanée sur la cible et les ennemis autour ; deux charges."
+    quand: "Ne jamais rester à deux charges pleines ; au mieux, quand le groupe lance ses bonus (toutes les 2 minutes)."
+  Psyché:
+    famille: degats
+    priorite: pret
+    fait: "Forte attaque sur la cible et les ennemis autour, sans coûter de GCD."
+    quand: "À chaque recharge, si possible pendant les bonus du groupe."
+  Toxikon:
+    lignee: [Toxikon, Toxikon II]
+    famille: degats
+    priorite: moment
+    pastille: "1 croc"
+    fait: "Attaque instantanée sur la cible et les ennemis autour ; dépense un Croc de vipère."
+    quand: "Pour continuer d'attaquer pendant que vous bougez."
+
+  # --- Soigner une cible
+  Druochole:
+    famille: soin-cible
+    priorite: pret
+    pastille: "1 vésicule"
+    fait: "Soigne la cible et vous rend 7 % de vos PM."
+    quand: "Dès qu'un allié a besoin de soin et qu'une vésicule est prête ; avant tout sort de soin."
+  Taurochole:
+    famille: soin-cible
+    priorite: pret
+    pastille: "1 vésicule · 45 s"
+    fait: "Soigne un allié, réduit de 10 % les dégâts qu'il subit pendant 15 s et vous rend 7 % de vos PM."
+    quand: "Sur le tank qui a déjà perdu des PV, pas à PV pleins ; ne se cumule pas avec Kerachole."
+  Haima:
+    famille: soin-cible
+    priorite: moment
+    fait: "Barrière sur un allié, qui se reforme jusqu'à 5 fois en 15 s ; ce qui en reste à la fin le soigne."
+    quand: "Sur le tank en difficulté, avant les coups ; Physis II juste avant."
+    par_palier:
+      80: &haima-alterne
+        quand: "Sur le tank en difficulté, avant les coups ; Physis II juste avant, en alternance avec Panhaima."
+      90: *haima-alterne
+      100: *haima-alterne
+  Krasis:
+    famille: soin-cible
+    priorite: moment
+    fait: "L'allié reçoit 20 % de soins en plus pendant 10 s."
+    quand: "Sur le tank, juste avant de le soigner, pas après."
+  Diagnosis eucrasique:
+    famille: soin-cible
+    priorite: moment
+    pastille: "après Eukrasia"
+    fait: "Soigne la cible et lui pose une barrière de 30 s."
+    quand: "Sur le tank avant le combat ou avant un gros coup : la barrière entièrement consommée donne un Croc de vipère. Pas un soin d'urgence."
+    par_palier:
+      50: &diagnosis-avant-66
+        quand: "Sur le tank avant un gros coup, ou quand toutes les aptitudes de soin sont en recharge. Pas un soin d'urgence."
+      60: *diagnosis-avant-66
+  Diagnosis:
+    famille: soin-cible
+    priorite: urgence
+    memo: false
+    fait: "Soigne la cible."
+    quand: "En dernier recours : la version eucrasique et les aptitudes de soin passent avant."
+
+  # --- Soigner le groupe
+  Kerachole:
+    famille: soin-groupe
+    priorite: pret
+    pastille: "1 vésicule · 30 s"
+    fait: "Réduit de 10 % les dégâts subis par le groupe et le soigne pendant 15 s ; vous rend 7 % de vos PM."
+    quand: "En début de pull et avant un coup sur tout le groupe ; ne pas la garder trop longtemps."
+    par_palier:
+      50: &kerachole-avant-78
+        fait: "Réduit de 10 % les dégâts subis par le groupe pendant 15 s ; vous rend 7 % de vos PM."
+      60: *kerachole-avant-78
+      70: *kerachole-avant-78
+  Ixochole:
+    famille: soin-groupe
+    priorite: pret
+    pastille: "1 vésicule · 30 s"
+    fait: "Vous soigne, ainsi que le groupe alentour, et vous rend 7 % de vos PM."
+    quand: "Après un coup sur tout le groupe, avant tout sort de soin."
+  Physis:
+    lignee: [Physis, Physis II]
+    famille: soin-groupe
+    priorite: pret
+    fait: "Soigne le groupe pendant 15 s et augmente de 10 % les soins que chacun reçoit."
+    quand: "Tôt, dès que le groupe ou le tank commence à prendre des coups ; juste avant Haima."
+    par_palier:
+      50:
+        fait: "Vous soigne, ainsi que le groupe alentour, pendant 15 s."
+        quand: "Tôt, dès que le groupe ou le tank commence à prendre des coups."
+      60:
+        quand: "Tôt, dès que le groupe ou le tank commence à prendre des coups."
+  Holos:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Soigne le groupe, lui pose une barrière de 30 s et réduit de 10 % les dégâts subis pendant 20 s."
+    quand: "Juste avant un gros coup sur tout le groupe ; trop tôt, ses effets sont passés."
+  Panhaima:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Barrière sur tout le groupe, qui se reforme jusqu'à 5 fois en 15 s ; ce qui en reste à la fin soigne."
+    quand: "Avant des coups répétés sur le groupe, en alternance avec Haima."
+  Pneuma:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Attaque en ligne droite qui soigne en même temps tout le groupe."
+    quand: "Quand le tank ou le groupe a perdu des PV : un soin qui ne fait perdre aucun dégât. Zoe juste avant le renforce."
+  Philosophia:
+    famille: soin-groupe
+    priorite: moment
+    fait: "Pendant 20 s, vos sorts de soin sont 20 % plus forts et chacun de vos sorts soigne un peu le groupe."
+    quand: "Gros dégâts de groupe, avec Physis II et Prognosis eucrasique II ; ne pas l'oublier."
+  Prognosis eucrasique:
+    lignee: [Prognosis eucrasique, Prognosis eucrasique II]
+    famille: soin-groupe
+    priorite: moment
+    pastille: "après Eukrasia"
+    fait: "Vous soigne un peu, ainsi que le groupe alentour, et pose une barrière de 30 s."
+    quand: "Avant un gros coup sur tout le groupe, quand les aptitudes ne suffisent pas."
+  Pepsis:
+    famille: soin-groupe
+    priorite: urgence
+    memo: false
+    fait: "Met fin à vos barrières eucrasiques et soigne aussitôt ceux qui les portaient."
+    quand: "Quand une barrière posée ne servira plus ; inutile sans barrière."
+  Prognosis:
+    famille: soin-groupe
+    priorite: urgence
+    memo: false
+    fait: "Vous soigne, ainsi que le groupe alentour."
+    quand: "En dernier recours : la version eucrasique et les aptitudes de soin passent avant."
+
+  # --- Kardia, Eukrasia et jauge
+  Kardia:
+    famille: bonus
+    priorite: toujours
+    pastille: "une fois"
+    fait: "Désigne un allié : chacun de vos sorts d'attaque le soigne."
+    quand: "Sur le tank, au début du donjon ; l'effet reste en place."
+  Eukrasia:
+    famille: bonus
+    priorite: toujours
+    pastille: "instantané"
+    fait: "Transforme votre prochain Dosis en dégâts sur la durée, Diagnosis et Prognosis en soin avec barrière."
+    quand: "Juste avant le sort à transformer ; l'effet s'arrête dès que ce sort est lancé."
+    par_palier:
+      90: &eukrasia-apres-82
+        fait: "Transforme votre prochain Dosis ou Dyskrasia en dégâts sur la durée, Diagnosis et Prognosis en soin avec barrière."
+      100: *eukrasia-apres-82
+  Soteria:
+    famille: bonus
+    priorite: pret
+    fait: "Pendant 15 s, les soins de Kardia sont 70 % plus forts (4 degrés)."
+    quand: "Quand le tank prend des coups, en continuant d'attaquer."
+    par_palier:
+      100: {pastille: "60 s"}
+  Rizomata:
+    famille: bonus
+    priorite: moment
+    fait: "Vous donne une vésicule de Bile de vipère."
+    quand: "Quand il n'en reste plus et qu'il faut soigner, ou que vos PM baissent."
+  Zoe:
+    famille: bonus
+    priorite: moment
+    fait: "Votre prochain sort de soin rend 50 % de PV en plus."
+    quand: "Juste avant un sort de soin qui doit compter, par exemple Prognosis eucrasique avant un gros coup."
+    par_palier:
+      90: &zoe-apres-88
+        pastille: "90 s"
+        quand: "Juste avant Pneuma ou un sort de soin qui doit compter."
+      100: *zoe-apres-88
+
+  # --- Utilitaire
+  Rêve lucide:
+    famille: utilitaire
+    priorite: pret
+    fait: "Vous rend des PM pendant 21 s."
+    quand: "Vers 7 000 à 8 000 PM ; le Sage en a rarement besoin."
+  Ikaros:
+    famille: utilitaire
+    priorite: moment
+    fait: "Vous déplace d'un bond jusqu'à l'allié ou l'ennemi ciblé."
+    quand: "Pour rejoindre vite un allié bien placé pendant une mécanique."
+  Magie prompte:
+    famille: utilitaire
+    priorite: urgence
+    fait: "Votre prochain sort est instantané."
+    quand: "Pour relever avec Egeiro."
+    par_palier:
+      100: {pastille: "40 s"}
+  Egeiro:
+    famille: utilitaire
+    priorite: urgence
+    fait: "Relève un allié KO, qui revient avec Affaiblissement."
+    quand: "En combat, toujours après Magie prompte."
+  Secours:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Attire l'allié ciblé près de vous."
+    quand: "Pour sortir un allié d'un piège, en le prévenant."
+  Guérison:
+    famille: utilitaire
+    priorite: urgence
+    memo: false
+    fait: "Retire une altération d'état de la cible."
+    quand: "Sur une altération dangereuse, pas à chaque fois."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Début de combat, puis toutes les 30 s"
+        note: >-
+          Avant le combat : Kardia sur le tank, puis Eukrasia et Diagnosis sur lui (sa barrière, une fois consommée, donne un Croc de vipère). Ensuite Eukrasia puis Dosis pour poser les dégâts sur la durée, et Dosis III jusqu'au renouvellement, 30 s plus tard. Toxikon II pour attaquer en bougeant. Ordre composé d'après les priorités de la note de rotation, pas une séquence publiée.
+        source: game.jobs.sage.rotation
+        nature: composee
+        memo: true
+        avant: [Kardia, Eukrasia, Diagnosis eucrasique]
+        pas:
+          - {gcd: Eukrasia}
+          - {gcd: Dosis eucrasique}
+          - {gcd: Dosis}
+          - {gcd: Dosis}
+          - {repete: "Dosis III jusqu'au renouvellement"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Quand le groupe lance ses bonus, aux minutes paires : les deux charges de Phlegma III et Psyché. Psyché revient toutes les 60 s : la lancer aussi entre deux. Ne restez jamais à deux charges de Phlegma pleines. Ordre composé d'après les priorités de la note de rotation, pas une séquence publiée.
+        source: game.jobs.sage.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Phlegma, entre: [Psyché]}
+          - {gcd: Phlegma}
+          - {gcd: Dosis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Kerachole en début de pull. Eukrasia puis Dyskrasia pour les dégâts sur la durée (30 s), Phlegma et Psyché dès qu'ils sont prêts, Dyskrasia II le reste du temps, près des monstres. Chaque attaque soigne le tank par Kardia. Ordre composé d'après les priorités de la note de rotation, pas une séquence publiée.
+        source: game.jobs.sage.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Dyskrasia eucrasique}
+          - {gcd: Phlegma, entre: [Psyché]}
+          - {gcd: Dyskrasia}
+          - {repete: "Dyskrasia II en continu"}
+      - id: barriere
+        titre: "Avant un gros coup sur le groupe"
+        note: >-
+          Kerachole d'abord ; Eukrasia puis Prognosis (Prognosis eucrasique II) seulement si le coup est gros. Holos ou Panhaima à la place quand ils sont prêts. Une barrière se pose avant le coup : après, elle ne sert plus. Ordre composé d'après les priorités de la note de rotation, pas une séquence publiée.
+        source: game.jobs.sage.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Prognosis eucrasique}
+          - {repete: "puis reprendre l'attaque"}
+
+  # Paliers 90 à 50 : dérivés du niveau 100 en retirant les actions pas encore apprises
+  # (Psyché 92, Dyskrasia eucrasique 82, Croc de vipère 66), d'après le tableau « Par palier »
+  # de la note de rotation.
+  90:
+    phases:
+      - id: boucle
+        titre: "Début de combat, puis toutes les 30 s"
+        note: >-
+          Avant le combat : Kardia sur le tank, puis Eukrasia et Diagnosis sur lui (sa barrière, une fois consommée, donne un Croc de vipère). Ensuite Eukrasia puis Dosis pour poser les dégâts sur la durée, et Dosis III jusqu'au renouvellement, 30 s plus tard. Toxikon II pour attaquer en bougeant. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        avant: [Kardia, Eukrasia, Diagnosis eucrasique]
+        pas:
+          - {gcd: Eukrasia}
+          - {gcd: Dosis eucrasique}
+          - {gcd: Dosis}
+          - {gcd: Dosis}
+          - {repete: "Dosis III jusqu'au renouvellement"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Quand le groupe lance ses bonus, aux minutes paires : les deux charges de Phlegma III. Ne restez jamais à deux charges pleines. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Phlegma}
+          - {gcd: Phlegma}
+          - {gcd: Dosis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Kerachole en début de pull. Eukrasia puis Dyskrasia pour les dégâts sur la durée (30 s), Phlegma dès qu'ils sont prêts, Dyskrasia II le reste du temps, près des monstres. Chaque attaque soigne le tank par Kardia. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Dyskrasia eucrasique}
+          - {gcd: Phlegma}
+          - {gcd: Dyskrasia}
+          - {repete: "Dyskrasia II en continu"}
+      - id: barriere
+        titre: "Avant un gros coup sur le groupe"
+        note: >-
+          Kerachole d'abord ; Eukrasia puis Prognosis (Prognosis eucrasique) seulement si le coup est gros. Holos ou Panhaima à la place quand ils sont prêts. Une barrière se pose avant le coup : après, elle ne sert plus. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Prognosis eucrasique}
+          - {repete: "puis reprendre l'attaque"}
+
+  80:
+    phases:
+      - id: boucle
+        titre: "Début de combat, puis toutes les 30 s"
+        note: >-
+          Avant le combat : Kardia sur le tank, puis Eukrasia et Diagnosis sur lui (sa barrière, une fois consommée, donne un Croc de vipère). Ensuite Eukrasia puis Dosis pour poser les dégâts sur la durée, et Dosis II jusqu'au renouvellement, 30 s plus tard. Toxikon pour attaquer en bougeant. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        avant: [Kardia, Eukrasia, Diagnosis eucrasique]
+        pas:
+          - {gcd: Eukrasia}
+          - {gcd: Dosis eucrasique}
+          - {gcd: Dosis}
+          - {gcd: Dosis}
+          - {repete: "Dosis II jusqu'au renouvellement"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Quand le groupe lance ses bonus, aux minutes paires : les deux charges de Phlegma II. Ne restez jamais à deux charges pleines. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Phlegma}
+          - {gcd: Phlegma}
+          - {gcd: Dosis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Kerachole en début de pull, Phlegma dès qu'il est prêt, Dyskrasia le reste du temps, près des monstres. Chaque attaque soigne le tank par Kardia. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Phlegma}
+          - {gcd: Dyskrasia}
+          - {repete: "Dyskrasia en continu"}
+      - id: barriere
+        titre: "Avant un gros coup sur le groupe"
+        note: >-
+          Kerachole d'abord ; Eukrasia puis Prognosis (Prognosis eucrasique) seulement si le coup est gros. Holos ou Panhaima à la place quand ils sont prêts. Une barrière se pose avant le coup : après, elle ne sert plus. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Prognosis eucrasique}
+          - {repete: "puis reprendre l'attaque"}
+
+  70:
+    phases:
+      - id: boucle
+        titre: "Début de combat, puis toutes les 30 s"
+        note: >-
+          Avant le combat : Kardia sur le tank, puis Eukrasia et Diagnosis sur lui (sa barrière, une fois consommée, donne un Croc de vipère). Ensuite Eukrasia puis Dosis pour poser les dégâts sur la durée, et Dosis jusqu'au renouvellement, 30 s plus tard. Toxikon pour attaquer en bougeant. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        avant: [Kardia, Eukrasia, Diagnosis eucrasique]
+        pas:
+          - {gcd: Eukrasia}
+          - {gcd: Dosis eucrasique}
+          - {gcd: Dosis}
+          - {gcd: Dosis}
+          - {repete: "Dosis jusqu'au renouvellement"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Quand le groupe lance ses bonus, aux minutes paires : les deux charges de Phlegma. Ne restez jamais à deux charges pleines. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Phlegma}
+          - {gcd: Phlegma}
+          - {gcd: Dosis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Kerachole en début de pull, Phlegma dès qu'il est prêt, Dyskrasia le reste du temps, près des monstres. Chaque attaque soigne le tank par Kardia. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Phlegma}
+          - {gcd: Dyskrasia}
+          - {repete: "Dyskrasia en continu"}
+      - id: barriere
+        titre: "Avant un gros coup sur le groupe"
+        note: >-
+          Kerachole d'abord ; Eukrasia puis Prognosis (Prognosis eucrasique) seulement si le coup est gros. Une barrière se pose avant le coup : après, elle ne sert plus. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Prognosis eucrasique}
+          - {repete: "puis reprendre l'attaque"}
+
+  60:
+    phases:
+      - id: boucle
+        titre: "Début de combat, puis toutes les 30 s"
+        note: >-
+          Avant le combat : Kardia sur le tank. Ensuite Eukrasia puis Dosis pour poser les dégâts sur la durée, et Dosis jusqu'au renouvellement, 30 s plus tard. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        avant: [Kardia]
+        pas:
+          - {gcd: Eukrasia}
+          - {gcd: Dosis eucrasique}
+          - {gcd: Dosis}
+          - {gcd: Dosis}
+          - {repete: "Dosis jusqu'au renouvellement"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Quand le groupe lance ses bonus, aux minutes paires : les deux charges de Phlegma. Ne restez jamais à deux charges pleines. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Phlegma}
+          - {gcd: Phlegma}
+          - {gcd: Dosis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Kerachole en début de pull, Phlegma dès qu'il est prêt, Dyskrasia le reste du temps, près des monstres. Chaque attaque soigne le tank par Kardia. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Phlegma}
+          - {gcd: Dyskrasia}
+          - {repete: "Dyskrasia en continu"}
+      - id: barriere
+        titre: "Avant un gros coup sur le groupe"
+        note: >-
+          Kerachole d'abord ; Eukrasia puis Prognosis (Prognosis eucrasique) seulement si le coup est gros. Une barrière se pose avant le coup : après, elle ne sert plus. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Prognosis eucrasique}
+          - {repete: "puis reprendre l'attaque"}
+
+  50:
+    phases:
+      - id: boucle
+        titre: "Début de combat, puis toutes les 30 s"
+        note: >-
+          Avant le combat : Kardia sur le tank. Ensuite Eukrasia puis Dosis pour poser les dégâts sur la durée, et Dosis jusqu'au renouvellement, 30 s plus tard. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        avant: [Kardia]
+        pas:
+          - {gcd: Eukrasia}
+          - {gcd: Dosis eucrasique}
+          - {gcd: Dosis}
+          - {gcd: Dosis}
+          - {repete: "Dosis jusqu'au renouvellement"}
+      - id: rafale
+        titre: "Toutes les 2 minutes"
+        note: >-
+          Quand le groupe lance ses bonus, aux minutes paires : les deux charges de Phlegma. Ne restez jamais à deux charges pleines. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Phlegma}
+          - {gcd: Phlegma}
+          - {gcd: Dosis}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Kerachole en début de pull, Phlegma dès qu'il est prêt, Dyskrasia le reste du temps, près des monstres. Chaque attaque soigne le tank par Kardia. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Phlegma}
+          - {gcd: Dyskrasia}
+          - {repete: "Dyskrasia en continu"}
+      - id: barriere
+        titre: "Avant un gros coup sur le groupe"
+        note: >-
+          Kerachole d'abord ; Eukrasia puis Prognosis (Prognosis eucrasique) seulement si le coup est gros. Une barrière se pose avant le coup : après, elle ne sert plus. Dérivé de l'ordre composé du niveau 100.
+        source: game.jobs.sage.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Kerachole]}
+          - {gcd: Eukrasia}
+          - {gcd: Prognosis eucrasique}
+          - {repete: "puis reprendre l'attaque"}

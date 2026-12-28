@@ -121,6 +121,18 @@ def test_forme_du_guide():
     assert sort["fait"] == "Soigne le groupe."
 
 
+def test_titre_de_famille_propre_au_job():
+    fiche = _copie(FICHE)
+    fiche["titres_familles"] = {"bonus": "Kardia et jauge"}
+    guide = _guide(fiche)
+    assert [f["id"] for f in guide["familles"]] == [f["id"] for f in FAMILLES]
+    titres = {f["id"]: f["titre"] for f in guide["familles"]}
+    assert titres["bonus"] == "Kardia et jauge"
+    assert titres["degats"] == "Dégâts"
+    # les familles du rôle, partagées entre les jobs, ne sont pas modifiées
+    assert FAMILLES[3] == {"id": "bonus", "titre": "Cartes et bonus"}
+
+
 def test_sorts_selon_le_palier():
     guide = _guide()
     cles_50 = [s["cle"] for s in guide["paliers"]["50"]["sorts"]]
@@ -316,6 +328,16 @@ def cinq_phases_memo(fiche):
     return fiche
 
 
+def titre_de_famille_inconnue(fiche):
+    fiche["titres_familles"] = {"nulle-part": "Titre"}
+    return fiche
+
+
+def titre_de_famille_vide(fiche):
+    fiche["titres_familles"] = {"bonus": ""}
+    return fiche
+
+
 def palier_inconnu(fiche):
     fiche["paliers"][55] = {"phases": []}
     return fiche
@@ -332,6 +354,8 @@ def palier_inconnu(fiche):
     (priorite_inconnue, "priorite"),
     (cinq_phases_memo, "4"),
     (palier_inconnu, "55"),
+    (titre_de_famille_inconnue, "titres_familles.*nulle-part"),
+    (titre_de_famille_vide, "titres_familles.*bonus"),
 ])
 def test_refus(casse, attendu):
     with pytest.raises(ErreurFiche, match=attendu):

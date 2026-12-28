@@ -119,6 +119,18 @@ def _lire_entrees(job, fiche, index, familles):
     return entrees
 
 
+def _familles_du_job(job, fiche, familles):
+    """Familles du rôle, avec le titre propre au job là où la fiche en donne un (`titres_familles`)."""
+    titres = fiche.get("titres_familles") or {}
+    ids_familles = {f["id"] for f in familles}
+    for ident, titre in titres.items():
+        if ident not in ids_familles:
+            _refuser(job, "titres_familles", f"famille inconnue « {ident} »")
+        if not titre:
+            _refuser(job, "titres_familles", f"titre vide pour « {ident} »")
+    return [{**f, "titre": titres.get(f["id"], f["titre"])} for f in familles]
+
+
 def _apprises(actions, palier):
     return [a for a in actions if a["niv"] <= palier]
 
@@ -258,7 +270,7 @@ def construire(job, fiche, actions_job, familles):
         "brouillon": bool(fiche.get("brouillon", False)),
         "sources": list(fiche["sources"]),
         "mode_d_emploi": list(fiche.get("mode_d_emploi", [])),
-        "familles": list(familles),
+        "familles": _familles_du_job(job, fiche, familles),
         "paliers": {},
     }
     avertissements = []
