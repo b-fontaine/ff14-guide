@@ -21,14 +21,17 @@ D = ROOT / "data"
 EPOPEE, FONCTION = 3, 8  # Quest.EventIconType : quête d'épopée, quête qui débloque une fonction
 
 
+PRIVE = re.compile("[\ue000-\uf8ff]")  # pictogrammes propres au jeu, en tête de certains noms de quêtes
+
+
 def norm(s):
-    """Nom comparable : sans césures invisibles ni espaces insécables, minuscules."""
-    s = unicodedata.normalize("NFKC", s or "").replace("­", "").replace("’", "'")
+    """Nom comparable : sans pictogramme du jeu, césures invisibles ni espaces insécables, minuscules."""
+    s = unicodedata.normalize("NFKC", PRIVE.sub("", s or "")).replace("­", "").replace("’", "'")
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
 def propre(s):
-    return re.sub(r"\s+", " ", (s or "").replace("­", "").replace(" ", " ")).strip()
+    return re.sub(r"\s+", " ", PRIVE.sub("", s or "").replace("­", "").replace(" ", " ")).strip()
 
 
 def charger(nom):
