@@ -1,0 +1,31 @@
+---
+// Un pas simple d'une frise : un texte libre, ou un coup lié au GCD (avec son étiquette de position s'il en a une)
+// suivi des actions à glisser après lui. Sert à la frise et à l'intérieur de ses cadres en pointillé.
+import Icone from './Icone.astro';
+import { POSITIONS, type Pas, type Sort } from '../lib/maitrise';
+type Dessin = Pick<Sort, 'cle' | 'nom' | 'icone' | 'position'>;
+interface Props {
+  pas: Pas;
+  trouver: (cle: string) => Dessin;
+  taille: string;
+}
+const { pas: p, trouver, taille } = Astro.props;
+const gcd = p.gcd ? trouver(p.gcd) : undefined;
+---
+{p.repete ? (
+  <span class="fois">{p.repete}</span>
+) : (
+  <>
+    {gcd && gcd.position ? (
+      <span class="place">
+        <Icone nom={gcd.nom} icone={gcd.icone} taille={taille} />
+        <span class="place-nom">{POSITIONS[gcd.position].court}</span>
+      </span>
+    ) : (
+      gcd && <Icone nom={gcd.nom} icone={gcd.icone} taille={taille} />
+    )}
+    {p.entre && p.entre.length > 0 && (
+      <span class="haut">{p.entre.map((c) => <Icone nom={trouver(c).nom} icone={trouver(c).icone} taille={taille} />)}</span>
+    )}
+  </>
+)}

@@ -5,7 +5,7 @@ import Sort from '../../components/Sort.astro';
 import Paliers from '../../components/Paliers.astro';
 import Icone from '../../components/Icone.astro';
 import { jobs, meta, u, ROLES } from '../../lib/site';
-import { adresseCourte, adressesExternes, guidesJobs, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../lib/maitrise';
+import { adresseCourte, adressesExternes, aUnPasLibre, guidesJobs, LEGENDE_FRISE, LEGENDE_LIBRE, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../lib/maitrise';
 
 export function getStaticPaths() {
   return Object.keys(guidesJobs).map((job) => ({ params: { job } }));
@@ -83,7 +83,7 @@ const mention = (p: Phase) => {
                   </article>
                 );
               })}
-              <p class="legende">En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.</p>
+              <p class="legende">{LEGENDE_FRISE}{aUnPasLibre(palier.phases) && ` ${LEGENDE_LIBRE}`}</p>
             </div>
           )}
 

@@ -39,7 +39,8 @@ export type Autre = {
   role: boolean;
   niv: number;
 };
-export type Pas = { gcd?: string; entre?: string[]; repete?: string };
+/** Un pas de frise. `libre` : cadre en pointillé autour de pas qui ne sont pas fixes, avec son étiquette. */
+export type Pas = { gcd?: string; entre?: string[]; repete?: string; libre?: string; pas?: Pas[] };
 export type Phase = {
   id: string;
   titre: string;
@@ -50,6 +51,19 @@ export type Phase = {
   avant: string[];
   pas: Pas[];
 };
+/** Les pas d'une phase, ceux des cadres `libre` compris, à plat. */
+export function pasAPlat(pas: Pas[]): Pas[] {
+  return pas.flatMap((p) => (p.libre ? pasAPlat(p.pas ?? []) : [p]));
+}
+
+/** Vrai si une des phases dessine un cadre `libre` : la légende l'explique alors. */
+export function aUnPasLibre(phases: Phase[]): boolean {
+  return phases.some((ph) => ph.pas.some((p) => p.libre));
+}
+
+export const LEGENDE_FRISE = 'En bas : sorts liés au GCD. Au-dessus : actions à glisser entre deux GCD.';
+export const LEGENDE_LIBRE = "En pointillé : ce qui n'est pas fixe, l'étiquette dit pourquoi.";
+
 export type PalierGuide = { sorts: Sort[]; autres: Autre[]; phases: Phase[] };
 /** Note de la base citée par la fiche : son titre et les adresses http(s) de son en-tête (résolus par site_data.py). */
 export type NoteCitee = { titre: string; externes: string[] };
