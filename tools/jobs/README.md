@@ -86,7 +86,7 @@ Familles qu'il faudrait pour un DPS : dégâts à enchaîner (combos), jauge et 
 
 ### Pictomancien
 
-Fiche écrite en brouillon (`pictomancien.yaml`, premier DPS magique), sans changement de format. Ce que l'essai a donné :
+Fiche écrite, relue par le propriétaire et publiée (`pictomancien.yaml`, premier DPS magique), sans changement de format. Ce que l'essai a donné :
 
 - **Colonnes.** Cinq familles sous la clé de rôle `dps-magique` (celle de `tools/site_data.py`) : sorts à incantation, instantanés pour bouger, préparer puis déclencher, rafale, protection et utilitaire.
 - **Incantation ou instantané.** C'est ce qui compte pour un mage, et la recharge calculée ne le dit pas : la `pastille` porte « incant. 1,5 s » ou « instantané ». Les données du jeu ont le temps d'incantation ; le calculer serait un changement de format, pas encore fait.
