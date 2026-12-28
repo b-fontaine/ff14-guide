@@ -97,3 +97,17 @@ Fiche écrite en brouillon (`sage.yaml`, second soigneur). Les cinq colonnes du 
 - **Job qui commence au niveau 70.** Les paliers 50 et 60 existent quand même (donjons synchronisés) ; le mode d'emploi le dit.
 
 Reste mal exprimé : un effet à garder en place (les dégâts sur la durée, toutes les 30 s) n'a qu'un `repete` en texte ; la note d'une phase est coupée à trois lignes sur l'aide-mémoire, il faut donc mettre l'essentiel au début.
+
+### Pictomancien
+
+Fiche écrite, relue par le propriétaire et publiée (`pictomancien.yaml`, premier DPS magique), sans changement de format. Ce que l'essai a donné :
+
+- **Colonnes.** Cinq familles sous la clé de rôle `dps-magique` (celle de `tools/site_data.py`) : sorts à incantation, instantanés pour bouger, préparer puis déclencher, rafale, protection et utilitaire.
+- **Incantation ou instantané.** C'est ce qui compte pour un mage, et la recharge calculée ne le dit pas : la `pastille` porte « incant. 1,5 s » ou « instantané ». Les données du jeu ont le temps d'incantation ; le calculer serait un changement de format, pas encore fait.
+- **Esquisses à peindre puis à déclencher.** Une phase « Avant le combat » aligne les trois Picto ; la rafale les rappelle dans `avant`. Les sorts Picto sont des sorts : ils tiennent la place d'un `gcd`.
+- **Boutons génériques.** Picto Arme, Imagi Arme, Picto Paysage et Imagi Paysage s'affichent en jeu sous le nom de leur seule esquisse : un `groupe` dont la clé est ce nom (« Imagi Ciel ») et dont la première action porte la bonne icône.
+- **Combo sur un seul bouton.** Comme pour le Paladin : chaque sort a son entrée, `memo: false` sauf le premier.
+- **Jauge, peintures, charges.** Par la `pastille` (« 50 de jauge », « 1 Peinture blanche », « 40 s ×3 ») et le mode d'emploi.
+- **Aptitude au milieu d'une frise.** Le pas sans `gcd` sert aussi après un `repete` (« × 2 », puis Palette soustractive).
+
+Reste mal exprimé : le cycle des quatre animaux et de leurs symboles (texte seulement) ; la liberté de placement des Imagi dans la boucle (la note le dit, la frise ne le montre pas) ; le fait qu'un sort devient instantané sous condition (Gouttes arc-en-ciel).
