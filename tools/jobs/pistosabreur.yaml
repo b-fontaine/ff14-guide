@@ -1,0 +1,728 @@
+# Fiche du Pistosabreur : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. Les coûts en cartouches se lisent dans ces infobulles.
+# Les infobulles lues sont celles du niveau 100 ; ce que les traits ajoutent a été lu dans XIVAPI v2
+# (TraitTransient, language=fr) : barrière d'Impact brutal (52), Rupture sonique préparée (54),
+# 2 charges d'Aurore (84), Hypervitesse (86), 3 cartouches et 6 sous Cartouche de sang (88),
+# Insigne fatidique (96), Combo du cœur (100). Ce que Cartouche de sang donne entre les niveaux 76
+# et 87 n'a pas été lu : la fiche ne l'affirme pas.
+brouillon: true
+sources:
+  - game.jobs.pistosabreur.rotation
+  - game.jobs.pistosabreur.a-lancer-des-que-possible
+  - game.jobs.pistosabreur.a-garder
+  - game.jobs.pistosabreur.competences
+  - game.jobs.pistosabreur.specificites
+  - game.jobs.pistosabreur.carrefour
+  - game.roles.tank.bien-jouer
+  - game.roles.tank.erreurs-frequentes
+  - game.roles.tank.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+titres_familles:
+  rafale: "Rafale : Sans pitié (60 s)"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Pistosabreur"
+    texte: >-
+      C'est le tank au pistolame, mi-lame mi-pistolet. Il encaisse, protège un allié toutes les 25 s
+      et frappe par rafales très denses. C'est le tank le plus nerveux : beaucoup de boutons à
+      enchaîner vite. Le job commence au niveau 60 ; les paliers 50 et 60 ne servent qu'en donjon
+      synchronisé vers le bas.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un coup, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux coups, deux au plus. Toutes vos défenses sont des
+      aptitudes : elles ne vous font pas perdre de coup.
+  - titre: "Les cartouches : le combo les gagne"
+    texte: >-
+      Le combo Tranchant acéré, Impact brutal, Salve tranchante donne une Cartouche d'éther. Face à
+      un groupe, Tranchage démoniaque puis Massacre démoniaque en donne une aussi. Vous en portez 2
+      au plus, 3 à partir du niveau 88. Une cartouche gagnée quand le barillet est plein est perdue.
+  - titre: "Les cartouches : quatre façons de les dépenser"
+    texte: >-
+      Croc pugnace (1 cartouche) lance le second combo. Acharnement (2 cartouches, niveau 90) est le
+      gros coup de la rafale. Frappe explosive (1 cartouche) sert de trop-plein : seulement quand
+      le barillet est plein. Tourbillon fatidique (1 cartouche, niveau 72) la remplace face à
+      plusieurs ennemis.
+  - titre: "Le second combo : Croc pugnace"
+    texte: >-
+      Croc pugnace, Griffe sauvage, Serre vicieuse : trois coups sur le même bouton, qui change
+      d'icône. À partir du niveau 70, chaque coup allume Consécution : glissez-la tout de suite
+      après, avant le coup suivant, sinon elle est perdue. Le rythme devient : coup, Consécution,
+      coup, Consécution, coup, Consécution.
+  - titre: "La rafale : Sans pitié, toutes les 60 s"
+    texte: >-
+      Sans pitié augmente vos dégâts de 20 % pendant 20 s, soit environ huit coups. Tout ce qui frappe
+      fort se joue dedans : Croc pugnace et sa suite, Rupture sonique, Acharnement, Arc de choc,
+      Zone de destruction. Au niveau 100, Cartouche de sang se lance juste avant : elle donne
+      3 cartouches et prépare Règne animal, Sang noble, Cœur de lion.
+  - titre: "Se protéger : défenses longues et défenses courtes"
+    texte: >-
+      Les défenses ne suivent pas une rotation. Les longues (Rempart et Camouflage 20 s, Nébuleuse
+      15 s) couvrent un gros pull : alternez-les au lieu de les empiler. La courte, Cœur de pierre
+      puis Cœur de corindon, revient toutes les 25 s : placez-la juste avant un gros coup, sur vous
+      ou sur l'allié visé.
+  - titre: "Bolide : l'invulnérabilité à condition"
+    texte: >-
+      Pendant 10 s, presque plus rien ne vous blesse. Mais Bolide commence par ramener vos PV à la
+      moitié : quand l'effet s'arrête, il faut que le soigneur vous ait remonté. Recharge de
+      6 minutes : gardez-le pour le coup qui vous tuerait, et prévenez le soigneur.
+  - titre: "Tenir les ennemis"
+    texte: >-
+      Activez Garde royale avant le premier pull. Commencez par un seul groupe de monstres pour
+      voir si le soigneur suit, puis gardez les ennemis face à vous, dos au groupe. Un monstre part
+      sur un allié : Provocation.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Le combo en boucle. Sans pitié à chaque recharge. Croc pugnace et sa suite dès qu'une charge
+      est prête. Frappe explosive quand les cartouches sont pleines. Face à plusieurs ennemis,
+      Tranchage démoniaque puis Massacre démoniaque. Et la protection : une grande défense par pull.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Oublier Garde royale : les monstres partent sur les autres. Finir un combo avec le barillet
+      plein : la cartouche est perdue. Oublier Consécution entre deux coups de Croc pugnace.
+      Empiler toutes les défenses sur le même pull. Lancer Bolide sans soigneur pour vous remonter.
+
+actions:
+  # --- Dégâts : en continu
+  Tranchant acéré:
+    famille: degats
+    priorite: toujours
+    fait: "Premier coup du combo."
+    quand: "En boucle : Tranchant acéré, Impact brutal, Salve tranchante."
+  Impact brutal:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Deuxième coup du combo ; rend des PV et pose sur vous une barrière du même montant."
+    quand: "Juste après Tranchant acéré."
+    par_palier:
+      50: {fait: "Deuxième coup du combo ; rend des PV."}
+  Salve tranchante:
+    famille: degats
+    priorite: toujours
+    fait: "Troisième coup du combo ; donne une Cartouche d'éther."
+    quand: "Juste après Impact brutal ; pas avec le barillet plein, la cartouche serait perdue."
+  Croc pugnace:
+    famille: degats
+    priorite: pret
+    pastille: "30 s ×2 · 1 cartouche"
+    fait: "Forte attaque qui lance le second combo ; coûte une cartouche ; deux charges. Le bouton devient Griffe sauvage, puis Serre vicieuse."
+    quand: "Dès qu'une charge est prête, sans garder les deux pleines, et dans Sans pitié ; pas à partir de 3 ennemis."
+    par_palier:
+      60: &croc-groupe {quand: "Dès qu'une charge est prête, sans garder les deux pleines, et dans Sans pitié."}
+      70: *croc-groupe
+      80: *croc-groupe
+      90: *croc-groupe
+  Griffe sauvage:
+    famille: degats
+    priorite: pret
+    memo: false
+    fait: "Deuxième coup du second combo ; remplace Croc pugnace sur le même bouton."
+    quand: "Juste après Croc pugnace et sa Consécution."
+    par_palier:
+      60: {quand: "Juste après Croc pugnace."}
+  Serre vicieuse:
+    famille: degats
+    priorite: pret
+    memo: false
+    fait: "Troisième coup du second combo, le plus fort."
+    quand: "Juste après Griffe sauvage et sa Consécution."
+    par_palier:
+      60: {quand: "Juste après Griffe sauvage."}
+  Consécution:
+    famille: degats
+    priorite: pret
+    pastille: "suite"
+    fait: "Bouton qui s'allume après Croc pugnace, Griffe sauvage, Serre vicieuse, Frappe explosive et Tourbillon fatidique : un coup en plus, à glisser entre deux."
+    quand: "Tout de suite après chacun de ces coups : l'effet disparaît au coup suivant."
+    par_palier:
+      70: &consecution-croc
+        fait: "Bouton qui s'allume après Croc pugnace, Griffe sauvage et Serre vicieuse : un coup en plus, à glisser entre deux."
+      80: *consecution-croc
+      90:
+        fait: "Bouton qui s'allume après Croc pugnace, Griffe sauvage, Serre vicieuse et Frappe explosive : un coup en plus, à glisser entre deux."
+  Arrachage de la jugulaire:
+    famille: degats
+    priorite: pret
+    memo: false
+    pastille: "suite"
+    fait: "Ce que devient Consécution après Croc pugnace."
+    quand: "Juste après Croc pugnace, avant le coup suivant."
+  Lacération de l'abdomen:
+    famille: degats
+    priorite: pret
+    memo: false
+    pastille: "suite"
+    fait: "Ce que devient Consécution après Griffe sauvage."
+    quand: "Juste après Griffe sauvage, avant le coup suivant."
+  Perforation des yeux:
+    famille: degats
+    priorite: pret
+    memo: false
+    pastille: "suite"
+    fait: "Ce que devient Consécution après Serre vicieuse."
+    quand: "Juste après Serre vicieuse, avant le coup suivant."
+  Zone de destruction:
+    lignee: [Zone de danger, Zone de destruction]
+    famille: degats
+    priorite: pret
+    fait: "Forte attaque à glisser entre deux coups."
+    quand: "À chaque recharge ; une fois sur deux, elle tombe dans Sans pitié."
+    par_palier:
+      50: &zone-danger {fait: "Attaque à glisser entre deux coups."}
+      60: *zone-danger
+      70: *zone-danger
+  Frappe explosive:
+    famille: degats
+    priorite: moment
+    pastille: "1 cartouche"
+    fait: "Forte attaque ; coûte une cartouche. Allume Consécution (Hypervitesse)."
+    quand: "Quand le barillet est plein, pour ne pas perdre une cartouche ; ou pour vider le reste dans Sans pitié."
+    par_palier:
+      50: &frappe-simple {fait: "Forte attaque ; coûte une cartouche."}
+      60: *frappe-simple
+      70: *frappe-simple
+      80: *frappe-simple
+  Hypervitesse:
+    famille: degats
+    priorite: moment
+    memo: false
+    pastille: "suite"
+    fait: "Ce que devient Consécution après Frappe explosive."
+    quand: "Juste après Frappe explosive, avant le coup suivant."
+  Tranchage démoniaque:
+    famille: degats
+    priorite: toujours
+    fait: "Frappe les ennemis alentour et augmente l'inimitié ; se poursuit par Massacre démoniaque."
+    quand: "À partir de 3 ennemis, à la place du combo."
+    par_palier:
+      50: &tranchage-groupe {quand: "Face à un groupe d'ennemis, à la place du combo."}
+      60: *tranchage-groupe
+      70: *tranchage-groupe
+      80: *tranchage-groupe
+      90: *tranchage-groupe
+  Massacre démoniaque:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Suite de Tranchage démoniaque, sur les ennemis alentour ; donne une Cartouche d'éther."
+    quand: "Juste après Tranchage démoniaque."
+  Tourbillon fatidique:
+    famille: degats
+    priorite: moment
+    pastille: "1 cartouche"
+    fait: "Frappe les ennemis alentour ; coûte une cartouche. Allume Consécution (Insigne fatidique)."
+    quand: "Dès 2 ennemis, à la place de Frappe explosive."
+    par_palier:
+      80: &tourbillon-simple
+        fait: "Frappe les ennemis alentour ; coûte une cartouche."
+        quand: "Face à un groupe d'ennemis, à la place de Frappe explosive."
+      90: *tourbillon-simple
+  Insigne fatidique:
+    famille: degats
+    priorite: moment
+    memo: false
+    pastille: "suite"
+    fait: "Ce que devient Consécution après Tourbillon fatidique ; frappe les ennemis alentour."
+    quand: "Juste après Tourbillon fatidique, avant le coup suivant."
+
+  # --- Dégâts : la rafale
+  Sans pitié:
+    famille: rafale
+    priorite: pret
+    fait: "Augmente vos dégâts de 20 % pendant 20 s ; prépare Rupture sonique."
+    quand: "À chaque recharge : c'est elle qui ouvre la rafale."
+    par_palier:
+      50: {fait: "Augmente vos dégâts de 20 % pendant 20 s."}
+  Cartouche de sang:
+    famille: rafale
+    priorite: pret
+    fait: "Donne 3 cartouches et porte le barillet à 6 pendant 30 s ; prépare Règne animal."
+    quand: "À chaque recharge, juste avant Sans pitié."
+    par_palier:
+      80:
+        fait: "Vous donne des Cartouches d'éther d'un coup."
+        quand: "À chaque recharge, dans Sans pitié, une fois vos cartouches dépensées : rien ne doit déborder."
+      90: {fait: "Donne 3 cartouches et porte le barillet à 6 pendant 30 s."}
+  Rupture sonique:
+    famille: rafale
+    priorite: pret
+    pastille: "après Sans pitié"
+    fait: "Attaque qui laisse des dégâts sur la durée pendant 15 s ; utilisable dans les 30 s qui suivent Sans pitié."
+    quand: "Une fois par Sans pitié, pendant l'effet."
+  Acharnement:
+    famille: rafale
+    priorite: pret
+    pastille: "60 s · 2 cartouches"
+    fait: "Très forte attaque sur les ennemis alentour ; coûte deux cartouches."
+    quand: "Dans Sans pitié, quel que soit le nombre d'ennemis ; gardez-lui deux cartouches."
+  Règne animal:
+    famille: rafale
+    priorite: pret
+    pastille: "après Cartouche de sang"
+    fait: "Très forte attaque sur la cible et les ennemis autour, possible dans les 30 s qui suivent Cartouche de sang. Le bouton devient Sang noble, puis Cœur de lion."
+    quand: "Les trois coups à la suite, dans Sans pitié ; quel que soit le nombre d'ennemis."
+  Sang noble:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Deuxième coup de la chaîne de Règne animal."
+    quand: "Juste après Règne animal."
+  Cœur de lion:
+    famille: rafale
+    priorite: pret
+    memo: false
+    fait: "Troisième coup de la chaîne de Règne animal, le plus fort."
+    quand: "Juste après Sang noble."
+  Arc de choc:
+    famille: rafale
+    priorite: pret
+    fait: "Frappe les ennemis alentour et leur laisse des dégâts sur la durée pendant 15 s."
+    quand: "À chaque recharge, dans Sans pitié, au contact des ennemis."
+
+  # --- Se protéger
+  Cœur de corindon:
+    lignee: [Cœur de pierre, Cœur de corindon]
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 15 % les dégâts subis par vous ou un équipier pendant 8 s, et de 15 % de plus les 4 premières secondes ; rend des PV si la cible passe sous la moitié, ou à la fin de l'effet."
+    quand: "Juste avant un gros coup annoncé, sur vous ou sur l'allié visé ; souvent, la recharge est courte."
+    par_palier:
+      70: &coeur-de-pierre {fait: "Réduit de 15 % les dégâts subis par vous ou un équipier pendant 7 s."}
+      80: *coeur-de-pierre
+  Rempart:
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 20 % vos dégâts subis pendant 20 s."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Grande nébuleuse, pas en même temps."
+    par_palier:
+      50: &rempart-nebuleuse {quand: "Gros pull ou gros coup annoncé ; en alternance avec Nébuleuse, pas en même temps."}
+      60: *rempart-nebuleuse
+      70: *rempart-nebuleuse
+      80: *rempart-nebuleuse
+      90: *rempart-nebuleuse
+  Grande nébuleuse:
+    lignee: [Nébuleuse, Grande nébuleuse]
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 40 % vos dégâts subis pendant 15 s ; augmente vos PV maximums de 20 % et vous rend ce supplément."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Rempart."
+    par_palier:
+      50: &nebuleuse {fait: "Réduit de 30 % vos dégâts subis pendant 15 s."}
+      60: *nebuleuse
+      70: *nebuleuse
+      80: *nebuleuse
+      90: *nebuleuse
+  Camouflage:
+    famille: se-proteger
+    priorite: moment
+    fait: "Augmente de 50 % vos chances de parade et réduit de 10 % vos dégâts subis pendant 20 s."
+    quand: "Sur un pull, quand Rempart et Nébuleuse rechargent ; plutôt contre des coups physiques."
+  Portée de bras:
+    famille: se-proteger
+    priorite: moment
+    fait: "Annule la plupart des projections et attractions pendant 6 s."
+    quand: "Juste avant une projection annoncée."
+  Bolide:
+    famille: se-proteger
+    priorite: urgence
+    fait: "Ramène vos PV à la moitié, puis vous rend invulnérable à la plupart des attaques pendant 10 s."
+    quand: "Coup qui vous tuerait, avec un soigneur prêt à vous remonter avant la fin des 10 s."
+
+  # --- Protéger le groupe
+  Cœur de Lumière:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques subis par vous et les équipiers alentour pendant 15 s."
+    quand: "Avant des dégâts de zone, avec les équipiers près de vous."
+  Rétorsion:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant 15 s."
+    quand: "Dégâts de groupe ou gros coup, avec les ennemis à portée."
+    par_palier:
+      50: &retorsion-courte {fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant quelques secondes."}
+      60: *retorsion-courte
+      70: *retorsion-courte
+      80: *retorsion-courte
+      90: *retorsion-courte
+  Aurore:
+    famille: proteger-groupe
+    priorite: moment
+    pastille: "60 s ×2"
+    fait: "Soin sur la durée pendant 18 s, sur vous ou un équipier ; deux charges."
+    quand: "Sur une cible blessée, vous compris ; ne gardez pas les deux charges pleines."
+    par_palier:
+      50: &aurore-simple
+        pastille: "60 s"
+        fait: "Soin sur la durée pendant 18 s, sur vous ou un équipier."
+        quand: "Sur une cible blessée, vous compris."
+      60: *aurore-simple
+      70: *aurore-simple
+      80: *aurore-simple
+
+  # --- Tenir les ennemis
+  Garde royale:
+    famille: tenir-ennemis
+    priorite: toujours
+    pastille: "posture"
+    fait: "Posture de tank : augmente fortement l'inimitié que vous générez."
+    quand: "À activer avant le premier pull."
+  Barillet tonnerre:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Attaque à distance qui augmente l'inimitié envers vous."
+    quand: "Pour attirer un ennemi éloigné."
+  Trajectoire optimale:
+    famille: tenir-ennemis
+    priorite: moment
+    pastille: "30 s ×2"
+    fait: "Vous amène d'un bond sur l'ennemi ciblé et augmente l'inimitié envers vous ; deux charges."
+    quand: "Pour rejoindre un ennemi, à la demande."
+  Provocation:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Vous place en tête de la liste d'inimitié de la cible."
+    quand: "Pour reprendre un ennemi parti sur un allié."
+  Interjection:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Interrompt l'incantation de la cible."
+    quand: "Sur une incantation dangereuse."
+  Coup bas:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Étourdit la cible pendant 5 s."
+    quand: "Pour étourdir un ennemi dangereux."
+  Dérobade:
+    famille: tenir-ennemis
+    priorite: moment
+    memo: false
+    fait: "Transfère 25 % de votre inimitié à l'équipier ciblé."
+    quand: "En raid à deux tanks, après la Provocation de l'autre tank."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo donne une cartouche. Frappe explosive seulement barillet plein (3 cartouches).
+          Zone de destruction à chaque recharge.
+        source: game.jobs.pistosabreur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Tranchant acéré}
+          - {gcd: Impact brutal}
+          - {gcd: Salve tranchante, entre: [Zone de destruction]}
+          - {gcd: Frappe explosive, entre: [Hypervitesse]}
+          - {repete: "en boucle"}
+      - id: croc
+        titre: "Croc pugnace, dès que prêt"
+        note: >-
+          Une cartouche pour les trois coups. Consécution tout de suite après chaque coup :
+          elle disparaît au coup suivant.
+        source: game.jobs.pistosabreur.competences
+        nature: publiee
+        memo: true
+        pas:
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+      - id: rafale
+        titre: "Toutes les 60 s : Sans pitié"
+        note: >-
+          Ordre conseillé, composé d'après les priorités de The Balance ; l'ouverture exacte du guide n'a pas été lue.
+          Cartouche de sang d'abord : ses 3 cartouches paient Croc pugnace et Acharnement. S'il en reste, Frappe explosive.
+        source: game.jobs.pistosabreur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Cartouche de sang, Sans pitié]}
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire, Zone de destruction]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen, Arc de choc]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+          - {gcd: Acharnement}
+          - {gcd: Rupture sonique}
+          - {gcd: Règne animal}
+          - {gcd: Sang noble}
+          - {gcd: Cœur de lion}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Dès 3 ennemis ; Tourbillon fatidique dès 2. Acharnement et Règne animal restent dans Sans pitié ;
+          plus de Croc pugnace.
+        source: game.jobs.pistosabreur.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Tranchage démoniaque}
+          - {gcd: Massacre démoniaque, entre: [Arc de choc]}
+          - {gcd: Tourbillon fatidique, entre: [Insigne fatidique]}
+          - {repete: "en boucle"}
+  90:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo donne une cartouche. Frappe explosive seulement barillet plein (3 cartouches).
+          Zone de destruction à chaque recharge.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchant acéré}
+          - {gcd: Impact brutal}
+          - {gcd: Salve tranchante, entre: [Zone de destruction]}
+          - {gcd: Frappe explosive, entre: [Hypervitesse]}
+          - {repete: "en boucle"}
+      - id: croc
+        titre: "Croc pugnace, dès que prêt"
+        note: >-
+          Une cartouche pour les trois coups. Consécution tout de suite après chaque coup :
+          elle disparaît au coup suivant.
+        source: game.jobs.pistosabreur.competences
+        nature: publiee
+        memo: true
+        pas:
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+      - id: rafale
+        titre: "Toutes les 60 s : Sans pitié"
+        note: >-
+          Cartouche de sang d'abord : ses 3 cartouches paient Croc pugnace et Acharnement. S'il en reste, Frappe explosive.
+          Ordre déduit de la rafale du niveau 100 : Règne animal n'existe pas encore.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Cartouche de sang, Sans pitié]}
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire, Zone de destruction]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen, Arc de choc]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+          - {gcd: Acharnement}
+          - {gcd: Rupture sonique}
+          - {gcd: Frappe explosive, entre: [Hypervitesse]}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Tourbillon fatidique remplace Frappe explosive. Acharnement reste dans Sans pitié.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchage démoniaque}
+          - {gcd: Massacre démoniaque, entre: [Arc de choc]}
+          - {gcd: Tourbillon fatidique}
+          - {repete: "en boucle"}
+  80:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo donne une cartouche. Frappe explosive seulement barillet plein (2 cartouches).
+          Zone de destruction à chaque recharge.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchant acéré}
+          - {gcd: Impact brutal}
+          - {gcd: Salve tranchante, entre: [Zone de destruction]}
+          - {gcd: Frappe explosive}
+          - {repete: "en boucle"}
+      - id: croc
+        titre: "Croc pugnace, dès que prêt"
+        note: >-
+          Une cartouche pour les trois coups. Consécution tout de suite après chaque coup :
+          elle disparaît au coup suivant.
+        source: game.jobs.pistosabreur.competences
+        nature: publiee
+        memo: true
+        pas:
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+      - id: rafale
+        titre: "Toutes les 60 s : Sans pitié"
+        note: >-
+          Cartouche de sang une fois le barillet vidé, puis encore Frappe explosive tant qu'il reste des cartouches.
+          Ordre déduit de la rafale du niveau 100 : ni Acharnement ni Règne animal à ce niveau, et 2 cartouches au plus.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Sans pitié]}
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire, Zone de destruction]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen, Arc de choc]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+          - {gcd: Rupture sonique}
+          - {gcd: Frappe explosive, entre: [Cartouche de sang]}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Tourbillon fatidique remplace Frappe explosive.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchage démoniaque}
+          - {gcd: Massacre démoniaque, entre: [Arc de choc]}
+          - {gcd: Tourbillon fatidique}
+          - {repete: "en boucle"}
+  70:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo donne une cartouche. Frappe explosive seulement barillet plein (2 cartouches).
+          Zone de danger à chaque recharge.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchant acéré}
+          - {gcd: Impact brutal}
+          - {gcd: Salve tranchante, entre: [Zone de destruction]}
+          - {gcd: Frappe explosive}
+          - {repete: "en boucle"}
+      - id: croc
+        titre: "Croc pugnace, dès que prêt"
+        note: >-
+          Une cartouche pour les trois coups. Consécution tout de suite après chaque coup :
+          elle disparaît au coup suivant.
+        source: game.jobs.pistosabreur.competences
+        nature: publiee
+        memo: true
+        pas:
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+      - id: rafale
+        titre: "Toutes les 60 s : Sans pitié"
+        note: >-
+          Arrivez avec 2 cartouches : une pour Croc pugnace, une pour Frappe explosive.
+          Ordre déduit de la rafale du niveau 100 : ni Cartouche de sang, ni Acharnement, ni Règne animal à ce niveau.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Sans pitié]}
+          - {gcd: Croc pugnace, entre: [Arrachage de la jugulaire, Zone de destruction]}
+          - {gcd: Griffe sauvage, entre: [Lacération de l'abdomen, Arc de choc]}
+          - {gcd: Serre vicieuse, entre: [Perforation des yeux]}
+          - {gcd: Rupture sonique}
+          - {gcd: Frappe explosive}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Pas encore de Tourbillon fatidique : Frappe explosive quand le barillet est plein.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchage démoniaque}
+          - {gcd: Massacre démoniaque, entre: [Arc de choc]}
+          - {repete: "en boucle"}
+  60:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo donne une cartouche. Frappe explosive seulement barillet plein (2 cartouches).
+          Zone de danger à chaque recharge.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchant acéré}
+          - {gcd: Impact brutal}
+          - {gcd: Salve tranchante, entre: [Zone de destruction]}
+          - {gcd: Frappe explosive}
+          - {repete: "en boucle"}
+      - id: croc
+        titre: "Croc pugnace, dès que prêt"
+        note: >-
+          Une cartouche pour les trois coups, sur le même bouton. Pas encore de Consécution (niveau 70).
+        source: game.jobs.pistosabreur.competences
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Croc pugnace}
+          - {gcd: Griffe sauvage}
+          - {gcd: Serre vicieuse}
+      - id: rafale
+        titre: "Toutes les 60 s : Sans pitié"
+        note: >-
+          Arrivez avec 2 cartouches : une pour Croc pugnace, une pour Frappe explosive.
+          Ordre déduit de la rafale du niveau 100 : ni Consécution, ni Arc de choc, ni Cartouche de sang à ce niveau.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Sans pitié]}
+          - {gcd: Croc pugnace, entre: [Zone de destruction]}
+          - {gcd: Griffe sauvage}
+          - {gcd: Serre vicieuse}
+          - {gcd: Rupture sonique}
+          - {gcd: Frappe explosive}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Frappe explosive quand le barillet est plein.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchage démoniaque}
+          - {gcd: Massacre démoniaque}
+          - {repete: "en boucle"}
+  50:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Le combo donne une cartouche ; seule dépense à ce niveau : Frappe explosive. Gardez-en 2 pour Sans pitié.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchant acéré}
+          - {gcd: Impact brutal}
+          - {gcd: Salve tranchante, entre: [Zone de destruction]}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s : Sans pitié"
+        note: >-
+          Arrivez avec 2 cartouches et dépensez-les en Frappe explosive pendant Sans pitié.
+          Ordre déduit de la rafale du niveau 100 : ni Croc pugnace ni Rupture sonique à ce niveau.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Sans pitié]}
+          - {gcd: Frappe explosive, entre: [Zone de destruction]}
+          - {gcd: Frappe explosive}
+          - {repete: "puis le combo"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Frappe explosive quand le barillet est plein.
+        source: game.jobs.pistosabreur.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Tranchage démoniaque}
+          - {gcd: Massacre démoniaque}
+          - {repete: "en boucle"}
