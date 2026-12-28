@@ -1,11 +1,13 @@
 # Fiche du Chevalier noir : partie éditoriale du guide du job (format : tools/jobs/README.md).
-# Brouillon : à relire par le propriétaire avant publication.
+# Relue par le propriétaire le 2026-12-28 : publiée.
 # Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
 # chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
 # ou sur l'infobulle officielle de l'action. Les coûts (3000 PM, 50 de jauge de sang) se lisent dans
-# la feuille Action du jeu (XIVAPI v2). Les infobulles lues sont celles du niveau 100 : ce que font
-# les trois degrés de Delirium de sang avant le niveau 96 n'a pas été lu, la fiche ne l'affirme pas.
-brouillon: true
+# la feuille Action du jeu (XIVAPI v2). Les infobulles lues sont celles du niveau 100. Avant le
+# niveau 96, l'effet Delirium de sang rend Marée de sang et Quietus gratuits : texte de l'effet lu dans
+# la feuille Status du jeu et recoupé avec le Console Games Wiki (note game.jobs.chevalier-noir.competences).
+# Les frises de rafale sont composées d'après les priorités de The Balance (niveau 100) ou déduites
+# du niveau 100 (paliers inférieurs) : l'ouverture exacte du guide n'a pas été lue.
 sources:
   - game.jobs.chevalier-noir.rotation
   - game.jobs.chevalier-noir.a-lancer-des-que-possible
@@ -17,6 +19,11 @@ sources:
   - game.roles.tank.erreurs-frequentes
   - game.roles.tank.actions-de-role
   - game.roles.notions-de-combat.gcd-et-ogcd
+
+# La colonne « Rafale (60 s) » du tank ne dit que la moitié de la rafale du Chevalier noir :
+# Delirium de sang et Tranchage-habillage reviennent toutes les 60 s, Ombre vivante toutes les 2 minutes.
+titres_familles:
+  rafale: "Rafale (60 s et 2 min)"
 
 mode_d_emploi:
   - titre: "À quoi sert le Chevalier noir"
@@ -104,7 +111,7 @@ actions:
     fait: "Forte attaque ; coûte 50 de jauge de sang. Sous Delirium de sang, elle devient Delirium écarlate."
     quand: "Dans la rafale, ou avant que la jauge de sang ne déborde."
     par_palier:
-      70: &maree-simple {fait: "Forte attaque ; coûte 50 de jauge de sang."}
+      70: &maree-simple {fait: "Forte attaque ; coûte 50 de jauge de sang, rien sous Delirium de sang."}
       80: *maree-simple
       90: *maree-simple
   Tranchant d'ombre:
@@ -141,7 +148,7 @@ actions:
     fait: "Frappe les ennemis alentour ; coûte 50 de jauge de sang. Sous Delirium de sang, il devient Empalement sanglant."
     quand: "Face à un groupe d'ennemis, à la place de Marée de sang."
     par_palier:
-      70: &quietus-simple {fait: "Frappe les ennemis alentour ; coûte 50 de jauge de sang."}
+      70: &quietus-simple {fait: "Frappe les ennemis alentour ; coûte 50 de jauge de sang, rien sous Delirium de sang."}
       80: *quietus-simple
       90: *quietus-simple
   Déluge d'ombre:
@@ -168,7 +175,7 @@ actions:
     par_palier:
       50: &arme-de-sang {fait: "Trois degrés pendant 15 s : chaque coup rend des PM.", quand: "À chaque recharge."}
       60: *arme-de-sang
-      70: &delirium-avant-96 {fait: "Trois degrés pendant 15 s : chaque coup rend des PM et 10 de sang."}
+      70: &delirium-avant-96 {fait: "Trois degrés pendant 15 s : Marée de sang et Quietus ne coûtent pas de sang, et chaque coup rend des PM et 10 de sang."}
       80: *delirium-avant-96
       90: *delirium-avant-96
   Delirium écarlate:
@@ -430,7 +437,7 @@ paliers:
         titre: "Toutes les 60 s"
         note: >-
           Ordre conseillé, déduit de la rafale du niveau 100 : la chaîne de Delirium écarlate n'existe pas encore.
-          Pendant Delirium de sang, Marée de sang chaque fois qu'elle est utilisable, sinon le combo.
+          Sous Delirium de sang, Marée de sang ne coûte pas de sang et consomme un degré : trois de suite.
         source: game.jobs.chevalier-noir.rotation
         nature: derivee
         memo: false
@@ -484,7 +491,7 @@ paliers:
         titre: "Toutes les 60 s"
         note: >-
           Ordre conseillé, déduit de la rafale du niveau 100 : la chaîne de Delirium écarlate n'existe pas encore.
-          Pendant Delirium de sang, Marée de sang chaque fois qu'elle est utilisable, sinon le combo.
+          Sous Delirium de sang, Marée de sang ne coûte pas de sang et consomme un degré : trois de suite.
         source: game.jobs.chevalier-noir.rotation
         nature: derivee
         memo: false
@@ -537,7 +544,7 @@ paliers:
         titre: "Toutes les 60 s"
         note: >-
           Ordre conseillé, déduit de la rafale du niveau 100 : ni Ombre vivante ni chaîne de Delirium écarlate à ce niveau.
-          Pendant Delirium de sang, Marée de sang chaque fois qu'elle est utilisable, sinon le combo.
+          Sous Delirium de sang, Marée de sang ne coûte pas de sang et consomme un degré : trois de suite.
         source: game.jobs.chevalier-noir.rotation
         nature: derivee
         memo: true

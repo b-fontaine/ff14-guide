@@ -6,7 +6,7 @@ resume: "Table des 35 actions du Chevalier noir avec niveau, nom français et an
 tags: [chevalier-noir, tank, competences]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -14,6 +14,7 @@ sources:
   - https://fr.finalfantasyxiv.com/jobguide/darkknight/
   - https://na.finalfantasyxiv.com/jobguide/darkknight/
   - sources/game/actions-xivapi/chevalier-noir.csv
+  - https://ffxiv.consolegameswiki.com/wiki/Bloodspiller
 liens: [game.glossaire.lexique.carrefour, game.jobs.chevalier-noir.a-garder, game.jobs.chevalier-noir.carrefour, game.jobs.chevalier-noir.rotation]
 ---
 
@@ -42,7 +43,7 @@ Actions du Chevalier noir au patch 7.58, d'après le Guide des jobs officiel FR 
 | 62 | Marée de sang | Bloodspiller | Technique d'arme | 2,5 s | Attaque (600) ; coûte 50 de Jauge de sang |
 | 64 | Quietus | Quietus | Technique d'arme | 2,5 s | Zone ; coûte 50 de Jauge de sang |
 | 66 | Missionnaire des Ténèbres | Dark Missionary | Aptitude | 90 s | Réduit les dégâts subis par vous et les alliés proches, 15 s |
-| 68 | Delirium de sang | Delirium | Aptitude | 60 s | 3 degrés d'Arme de sang, 15 s (remplace Arme de sang) |
+| 68 | Delirium de sang | Delirium | Aptitude | 60 s | 3 degrés de Delirium de sang et d'Arme de sang, 15 s (remplace Arme de sang) |
 | 70 | Nuit noirissime | The Blackest Night | Aptitude | 15 s | Barrière (25 % des PV max, 7 s) ; donne Arts ténébreux |
 | 74 | Déluge d'ombre | Flood of Shadow | Aptitude | 1 s | Version améliorée de Déluge de ténèbres |
 | 74 | Tranchant d'ombre | Edge of Shadow | Aptitude | 1 s | Version améliorée de Tranchant de ténèbres |
@@ -72,6 +73,8 @@ Actions du Chevalier noir au patch 7.58, d'après le Guide des jobs officiel FR 
 **Traits importants** `[O]` : Maîtrise du protecteur (1) ; Sang noir (62, active la Jauge de sang) ; Sang noir II (66) ; Maîtrise d'Arme de sang (68) ; Maîtrise de Ténèbres intérieures (74) ; Détérioration améliorée (84) ; Ombre vivante améliorée (88) et II (90) ; Maîtrise de Mur d'ombre (92) ; Delirium de sang amélioré (96) ; Ombre vivante améliorée III (100).
 
 **Jauges** `[O]` : **Jauge de sang** (dès 62) : se remplit avec les combos et sert à Marée de sang et Quietus (50 chacun). **Ténèbres intérieures** (*Darkside*) : +10 % de dégâts tant qu'il dure. **PM** : sert à Tranchant et Déluge. **Arts ténébreux** : un Tranchant ou Déluge gratuit après Nuit noirissime.
+
+**Delirium de sang avant le niveau 96** `[V]` : sous l'effet, Marée de sang et Quietus ne coûtent pas de Jauge de sang ; chaque Marée de sang consomme un degré (texte de l'effet dans les données du jeu, recoupé avec le Console Games Wiki, lus le 2026-12-28). À partir du niveau 96, le trait Delirium de sang amélioré les remplace sous l'effet par Delirium écarlate et Empalement sanglant `[O]`.
 
 **Combos** `[O]` : Taillade violente, Frappe siphon, Dévoreur d'âme. Zone : Déchaînement, Noirceur insoumise.
 
