@@ -586,11 +586,28 @@ def test_pas_libre():
     ]
 
 
-def test_sans_pas_libre_la_phase_ne_change_pas():
-    assert all(
-        "libre" not in pas
-        for palier in _guide()["paliers"].values() for phase in palier["phases"] for pas in phase["pas"]
-    )
+def test_aptitude_qui_occupe_le_gcd_dans_un_pas_libre():
+    fiche = _avec_pas({"libre": "au choix", "pas": [{"gcd": "Horoscope"}, {"repete": "ou"}, {"gcd": "A"}]})
+    fiche["actions"]["Horoscope"]["occupe_gcd"] = True
+    pas = _guide(fiche)["paliers"]["100"]["phases"][0]["pas"]
+    assert pas[0]["pas"][0] == {"gcd": "Horoscope", "entre": []}
+
+
+@pytest.mark.parametrize("pas, attendu", [
+    ({"gcd": "A"}, "une liste de pas"),
+    ("A", "une liste de pas"),
+    (["A"], "une liste de pas"),
+    ([{"libre": "au choix", "pas": {"gcd": "A"}}], "une liste de pas"),
+    ([{"libre": "au choix", "pas": None}], "une liste de pas"),
+    ([{"repete": "ou", "libre": "au choix", "pas": [{"gcd": "A"}]}], "repete ne se mêle à aucune autre clé"),
+    ([{"gcd": "A", "pas": [{"gcd": "A"}]}], "clé inconnue « pas »"),
+    ([{"gcd": "A", "si": "allumée"}], "clé inconnue « si »"),
+])
+def test_refus_des_pas_mal_formes(pas, attendu):
+    fiche = _copie(FICHE)
+    fiche["paliers"][100]["phases"][0]["pas"] = pas
+    with pytest.raises(ErreurFiche, match=rf"astromancien : palier 100 / phase rafale : .*{attendu}"):
+        _guide(fiche)
 
 
 @pytest.mark.parametrize("pas, attendu", [

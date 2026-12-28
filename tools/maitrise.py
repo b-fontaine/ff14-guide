@@ -234,9 +234,13 @@ def _phases(job, palier, fiche, entrees, tempos):
             verifier(lieu, cle)
 
         def lire(etapes, dans_un_cadre=False):
+            if not isinstance(etapes, list) or not all(isinstance(e, dict) for e in etapes):
+                _refuser(job, lieu, "pas : une liste de pas {gcd, entre}, {repete} ou {libre, pas} est attendue")
             pas = []
             for etape in etapes:
                 if "repete" in etape:
+                    if set(etape) - {"repete"}:
+                        _refuser(job, lieu, f"pas « {etape['repete']} » : repete ne se mêle à aucune autre clé")
                     pas.append({"repete": etape["repete"]})
                     continue
                 if "libre" in etape:
@@ -257,11 +261,17 @@ def _phases(job, palier, fiche, entrees, tempos):
                             job, lieu,
                             f"pas libre « {libelle} » : seuls libre et pas sont permis, ses actions vont dans pas",
                         )
-                    dedans = lire(etape.get("pas") or [], dans_un_cadre=True)
+                    dedans = lire(etape.get("pas", []), dans_un_cadre=True)
                     if not any("repete" not in p for p in dedans):
                         _refuser(job, lieu, f"pas libre « {libelle} » sans action dans pas")
                     pas.append({"libre": libelle, "pas": dedans})
                     continue
+                if set(etape) - {"gcd", "entre"}:
+                    _refuser(
+                        job, lieu,
+                        f"pas : clé inconnue « {sorted(set(etape) - {'gcd', 'entre'})[0]} » "
+                        "(attendu : gcd, entre, ou bien repete, ou bien libre et pas)",
+                    )
                 entre = list(etape.get("entre", []))
                 # Un pas sans gcd : des aptitudes lancées avant le premier GCD de la phase (début de rafale).
                 gcd = etape.get("gcd")

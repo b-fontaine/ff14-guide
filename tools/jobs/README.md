@@ -68,7 +68,7 @@ Un pas `{libre: "…", pas: […]}` entoure d'un cadre en pointillé des pas qui
 
 Une jauge n'a pas de champ : son coût se lit dans l'infobulle officielle et s'écrit dans la `pastille` de l'action (« 50 de jauge »), sa règle dans le mode d'emploi. De même pour une action à charges (« 30 s ×2 ») ou une action de suite dont la recharge du jeu n'a pas de sens (« suite » au lieu de « 1 s »).
 
-`position` marque un coup qui frappe plus fort de côté (`cote`) ou par derrière (`derriere`) : la frise écrit « côté » ou « derrière » sous son icône, la liste des sorts ajoute une pastille « de côté » ou « par derrière ». C'est une propriété de l'action, pas d'un pas de frise ; toute autre valeur est refusée. Sans le champ, rien ne change. Quand la position ne vaut qu'à certains paliers (une `lignee` dont une seule forme a un positionnel : Attaque sournoise, puis Kunai explosifs au niveau 92), elle s'écrit dans `par_palier` : celle du palier l'emporte sur celle de l'entrée, et les paliers qui n'en ont pas restent sans marque.
+`position` marque un coup qui frappe plus fort de côté (`cote`) ou par derrière (`derriere`) : la frise écrit « côté » ou « derrière » sous son icône, la liste des sorts ajoute une pastille « de côté » ou « par derrière ». C'est une propriété de l'action, pas d'un pas de frise ; toute autre valeur est refusée. Sans le champ, rien ne change. Quand la position ne vaut qu'à certains paliers (une `lignee` dont une seule forme a un positionnel : Attaque sournoise, puis Kunai explosifs au niveau 92), elle s'écrit dans `par_palier` : celle du palier l'emporte sur celle de l'entrée, et un palier qui n'en donne pas prend celle de l'entrée. Pour qu'un palier reste sans marque, ne pas en mettre sur l'entrée : seulement dans les paliers concernés.
 
 Priorités : `toujours`, `pret`, `moment`, `urgence`. Les noms se comparent sans tenir compte de la casse, de l'apostrophe typographique ni des espaces insécables ; entre deux actions de même nom, on retient celle dont `joueur` est vrai, puis le plus petit identifiant ; l'homonyme écarté n'apparaît jamais. Le nom affiché d'une action seule ou d'une lignée est le nom officiel du jeu ; la clé de la fiche ne sert de libellé que pour un `groupe`, et reste l'identifiant des phases.
 
@@ -179,9 +179,9 @@ Reste mal exprimé : les variantes d'une même combinaison de signes (Jin puis C
 
 Les cadres `libre` posés dans les fiches en brouillon, tous tirés d'une phrase que la note de la frise disait déjà :
 
-- **Sous condition.** Barde (Flèche rayonnante, Morsure de l'ombre : « si allumée »), Danseur (Cascade inversée, Fontaine en cascade et leurs équivalents de zone ; les pas de danse « selon la jauge »), Mage rouge (VerFeu, VerTerre : « si allumé »), Pistosabreur (Frappe explosive : « si barillet plein »).
+- **Sous condition.** Barde (Flèche rayonnante, Morsure de l'ombre : « si allumée »), Danseur (Cascade inversée, Fontaine en cascade et leurs équivalents de zone ; les pas de danse « selon la jauge »), Mage rouge (VerFeu, VerTerre : « sinon À-coup », puisque le sort court part de toute façon), Pistosabreur (Frappe explosive : « si barillet plein »).
 - **Au choix.** Guerrier (troisième coup du combo), Mage rouge (VerBrasier ou VerMiracle : « selon le mana »), Mage blanc (les trois lys), Érudit (les trois charges de Flux d'éther : « selon le besoin »), Mage noir (Paradoxe en phase de feu : « où vous voulez »).
-- **Ordre libre.** Samouraï (les trois combos), Invocateur (Titan, Garuda, Ifrit), Barde (les deux Morsures ; les six gros tirs de la rafale du niveau 100).
+- **Ordre libre.** Samouraï (les trois combos), Invocateur (Titan, Garuda, Ifrit), Barde (les deux Morsures ; les gros tirs de la rafale du niveau 100, sauf Trait alpha puis Flèche explosive, dont l'ordre est imposé).
 
 Le Moine déclare Méditation `occupe_gcd` (elle déclenche le GCD) ; elle reste dans `avant`.
 
