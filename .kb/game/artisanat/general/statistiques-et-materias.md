@@ -6,13 +6,14 @@ resume: "Trois statistiques comptent : Habileté (progression), Contrôle (quali
 tags: ["artisanat", "statistiques", "materia", "savoir-faire", "controle", "PS"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/artisanat.md#fonctionnement
   - sources/game/artisanat.md#materias
   - sources/game/artisanat.md#verification-xivapi-du-2026-12-06
+  - sources/game/audit-artisanat.md#general
 liens: ["game.artisanat.general.assignats-artisan", "game.artisanat.general.synthese-rapide-et-recyclage", "game.systemes.materias.carrefour"]
 ---
 Contexte : un artisan lit trois statistiques sur son équipement. Noms français officiels lus dans la feuille `BaseParam` du jeu [O] : *Craftsmanship* = Habileté, *Control* = Contrôle, *CP* = PS.
@@ -34,7 +35,7 @@ Trois matéria, jusqu'au niveau (*tier*) XII. Noms français et valeurs lus dans
 | Matéria de l'art magique (*Craftsman's Cunning*) | PS | +9 | +11 |
 | Matéria du contrôle (*Craftsman's Command*) | Contrôle | +15 | +23 |
 
-Les niveaux VI, VIII, X et XII ne vont que dans le premier emplacement de surfusion ; les niveaux VII, IX et XI sont prévus pour les emplacements suivants. Au niveau 100, les niveaux actuels sont XI (surfusion libre) et XII (premier emplacement seulement) [R] (règle d'emplacement : Console Games Wiki, non relue dans les données). Les matéria s'achètent aussi contre assignats : [[game.artisanat.general.assignats-artisan]].
+Les niveaux VI, VIII, X et XII ne vont que dans le premier emplacement de sertissage avancé (*Advanced Materia Melding*, « surfusion » ou *overmeld* en jargon) ; les niveaux VII, IX et XI sont prévus pour les emplacements suivants. Au niveau 100, les niveaux actuels sont XI (sertissage avancé libre) et XII (premier emplacement seulement) [R] (règle d'emplacement : Console Games Wiki, non relue dans les données). Les matéria s'achètent aussi contre assignats : [[game.artisanat.general.assignats-artisan]].
 
 ## Que viser ?
 Pour un joueur occasionnel, des valeurs de départ « moyennes » suffisent : la synthèse rapide et les recettes courantes sont tolérantes. Les seuils précis de chaque rotation sont donnés par Teamcraft [R]. Pose et retrait des matéria : [[game.systemes.materias.carrefour]].

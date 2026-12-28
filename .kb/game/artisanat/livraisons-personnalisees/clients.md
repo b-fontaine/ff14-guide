@@ -1,12 +1,12 @@
 ---
 id: game.artisanat.livraisons-personnalisees.clients
-titre: "Livraisons personnalisées — les 12 clients"
+titre: "Commandes spéciales (livraisons personnalisées) — les 12 clients"
 type: reference
 resume: "Les douze clients, de Zhloe Aliapoh (3.55a) à Tiisol Ja (7.51), avec lieu, niveau de déblocage et quête d'ouverture en français."
-tags: ["livraisons-personnalisees", "clients", "zhloe", "nitowikwe", "tiisol-ja"]
+tags: ["commandes-speciales", "livraisons-personnalisees", "clients", "zhloe", "nitowikwe", "tiisol-ja"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -14,9 +14,10 @@ sources:
   - sources/recherche/2026-12-06-rapport-deep-research.md#A08
   - sources/game/artisanat.md#verification-xivapi-du-2026-12-06
   - sources/game/actions-xivapi/quetes-diverses.csv
+  - sources/game/audit-artisanat.md#general
 liens: ["game.artisanat.livraisons-personnalisees.deblocage", "game.artisanat.livraisons-personnalisees.fonctionnement"]
 ---
-Contexte : liste des 12 clients des livraisons personnalisées. Les noms, lieux, coordonnées, niveaux de déblocage et quêtes d'ouverture viennent des données du jeu (XIVAPI v2, feuille `SatisfactionNpc`, version 7.58x1, 2026-12-06) [O] ; les numéros de patch viennent du wiki et du rapport de recherche A08 [R]. Le « niveau de déblocage » est le champ du jeu `LevelUnlock` (niveau du métier à partir duquel le client est proposé ; interprétation du champ `[?]`). Chaque client a 6 livraisons par semaine [O].
+Contexte : liste des 12 clients des commandes spéciales (*Custom Deliveries*). Les noms, lieux, coordonnées, niveaux de déblocage et quêtes d'ouverture viennent des données du jeu (XIVAPI v2, feuille `SatisfactionNpc`, version 7.58x1, 2026-12-06) [O] ; les numéros de patch viennent du wiki et du rapport de recherche A08 [R]. Le « niveau de déblocage » est le champ du jeu `LevelUnlock` (niveau du métier à partir duquel le client est proposé ; interprétation du champ `[?]`). Chaque client a 6 livraisons par semaine [O].
 
 | Client | Patch | Niveau de déblocage | Lieu du client (carte de la zone) | Quête d'ouverture (FR, EN), donneur, niveau |
 |---|---|---|---|---|

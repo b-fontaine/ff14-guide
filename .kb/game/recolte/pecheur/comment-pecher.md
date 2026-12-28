@@ -1,14 +1,15 @@
 ---
 id: game.recolte.pecheur.comment-pecher
-titre: 'Comment pêcher : appâts, ferrage, mooch, météo'
+titre: 'Comment pêcher : appâts, ferrage, pêche au vif, météo'
 type: fiche
 resume: On choisit un appât, on lance (Pêche), on attend la touche, on ferre avec le bon coup ; la Pêche au vif utilise un poisson comme appât ; la météo et l'heure comptent.
 tags: [pecheur, appat, ferrage, mooch, meteo]
 publics: [essai, reprise]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: O
-sources: [sources/game/recolte.md#pecheur, sources/game/recolte.md#verification-xivapi-du-2026-12-06, sources/game/actions-xivapi/pecheur.csv]
+perime_apres: '2027-02-19'
+sources: [sources/game/recolte.md#pecheur, sources/game/recolte.md#verification-xivapi-du-2026-12-06, sources/game/actions-xivapi/pecheur.csv, sources/game/audit-recolte.md#recolte]
 liens: [game.recolte.pecheur.carrefour, game.recolte.pecheur.gros-poissons, game.systemes.meteo.carrefour]
 ---
 Noms français officiels, niveaux et coûts lus dans les données du jeu (XIVAPI v2, feuille `Action`, 7.58x1) `[O]` ; liste complète dans `sources/game/actions-xivapi/pecheur.csv`.
