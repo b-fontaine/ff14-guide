@@ -160,11 +160,11 @@ def main():
     w("")
 
     # 6. Vol
-    w("## Vol : quêtes à courant éthéré par zone")
+    w("## Vol : quêtes à vent éthéré par zone")
     w("")
-    w("Seules les quêtes sont connues ; les courants ramassés sur le terrain ne sont pas lisibles.")
+    w("Seules les quêtes sont connues ; les vents éthérés ramassés sur le terrain ne sont pas lisibles.")
     w("")
-    w("| Zone | Quêtes à courant faites | Restantes |")
+    w("| Zone | Quêtes à vent éthéré faites | Restantes |")
     w("|---|---|---|")
     for z in zones:
         n = sum(1 for i in z["quetes"] if fait(i))

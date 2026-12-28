@@ -367,7 +367,7 @@ def main():
         ext = min((q["ext"] or 0) for q in qs) if qs else 0
         pts = terrain.get(norm(z["zone"]))
         if pts is None and norm(z["zone"]) != "azys lla":
-            avert.append(f"vol : pas de courants de terrain lus pour « {z['zone']} »")
+            avert.append(f"vol : pas de vents éthérés de terrain lus pour « {z['zone']} »")
         if "carte" not in z:
             sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
         carte = z["carte"]

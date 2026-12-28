@@ -267,9 +267,9 @@ def main():
         for i in z["quetes"]:
             q = par_id.get(i)
             if q and dispo(q) and q.get("ic") != 3:
-                vol.append(item(q, z["zone"], None, "quête à courant éthéré"))
-    sections.append(("vol", "Vol : quêtes à courant qui manquent", "Il faut tous les courants d'une zone pour y voler. "
-                     "Seules les quêtes sont connues ici ; les courants à ramasser sur le terrain ne sont lisibles nulle part.",
+                vol.append(item(q, z["zone"], None, "quête à vent éthéré"))
+    sections.append(("vol", "Vol : quêtes à vent éthéré qui manquent", "Il faut tous les vents éthérés d'une zone pour y voler. "
+                     "Seules les quêtes sont connues ici ; les vents éthérés à ramasser sur le terrain ne sont lisibles nulle part.",
                      vol))
 
     # 7. Peuples alliés
@@ -441,7 +441,7 @@ footer p{margin:0 0 8px}
   %CORPS%
   <footer>
     <p>Établi à partir des %N% quêtes achevées lues sur le Lodestone le %LU%, croisées avec les données du jeu (patch %PATCH%). Noms, niveaux, PNJ et coordonnées viennent des données du jeu.</p>
-    <p>Limites : la page ne voit que les quêtes. Elle ignore les conditions de grade, de haut fait ou d'objet, les courants éthérés ramassés sur le terrain et ce que vous avez fait depuis la lecture. Les phrases d'explication sont des conseils, pas des données du jeu.</p>
+    <p>Limites : la page ne voit que les quêtes. Elle ignore les conditions de grade, de haut fait ou d'objet, les vents éthérés ramassés sur le terrain et ce que vous avez fait depuis la lecture. Les phrases d'explication sont des conseils, pas des données du jeu.</p>
     <p>Les cases cochées sont gardées dans ce navigateur seulement.</p>
   </footer>
 </div>

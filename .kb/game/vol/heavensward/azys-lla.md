@@ -1,30 +1,32 @@
 ---
 id: game.vol.heavensward.azys-lla
-titre: "Azys Lla — courants éthérés (Azys Lla)"
+titre: "Azys Lla — vents éthérés (Azys Lla)"
 type: reference
-resume: "Azys Lla (*Azys Lla*) : aucun courant sur le terrain, 5 courants donnés par des quêtes d'épopée ; coordonnées de départ et ordre."
-tags: [vol, courants-ethere, aether-currents, heavensward, azys-lla, azys lla]
+resume: "Azys Lla (*Azys Lla*) : aucun vent sur le terrain, 5 vents donnés par des quêtes d'épopée ; coordonnées de départ et ordre."
+tags: [vol, vents-etheres, courants-ethere, aether-currents, heavensward, azys-lla, azys lla]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: R
+perime_apres: 2027-02-19
 sources:
   - sources/game/vol-1.md#azys
+  - sources/game/audit-vol.md#lieux
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/ (feuilles AetherCurrentCompFlgSet, Quest, Level, EObj ; version 7.58x1)
 liens: [game.vol.general.principe, game.vol.general.boussole-et-menu, game.vol.general.nombres-par-zone, game.vol.heavensward.carrefour, game.extensions.heavensward.carrefour]
 ---
 # Azys Lla (*Azys Lla*)
 
-Zone de Heavensward. Pour voler ici, il faut attiser tous les courants éthérés de la zone : **5 au total** (0 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
+Zone de Heavensward. Pour voler ici, il faut s'harmoniser avec tous les vents éthérés de la zone : **5 au total** (0 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
 
-## Courants sur le terrain
+## Vents sur le terrain
 
-Aucun : tous les courants de cette zone viennent de quêtes.
+Aucun : tous les vents de cette zone viennent de quêtes.
 
-## Quêtes qui donnent un courant
+## Quêtes qui donnent un vent
 
-Le courant est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
+Le vent est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
 
 | Quête | PNJ | Départ | Niv. | Prérequis | Fiabilité |
 |---|---|---|---|---|---|
@@ -36,11 +38,11 @@ Le courant est donné à la fin de la quête (parfois seulement de la première 
 
 ## Épopée
 
-Quête(s) d'épopée qui donne(nt) un courant : Un dragon aux fers (*Fetters of Lament*) ; Allag, l'autre empire (*Systematic Exploration*) ; Suivez le guide (*In Node We Trust*) ; L'île des chimères (*Chimerical Maintenance*) ; Revanche impériale (*Close Encounters of the VIth Kind*). Elles arrivent d'elles-mêmes au fil de l'épopée.
+Quête(s) d'épopée qui donne(nt) un vent : Un dragon aux fers (*Fetters of Lament*) ; Allag, l'autre empire (*Systematic Exploration*) ; Suivez le guide (*In Node We Trust*) ; L'île des chimères (*Chimerical Maintenance*) ; Revanche impériale (*Close Encounters of the VIth Kind*). Elles arrivent d'elles-mêmes au fil de l'épopée.
 
 ## Ordre conseillé
 
-Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de courant se débloque.
+Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de vent éthéré se débloque.
 
 1. Allag, l'autre empire (*Systematic Exploration*), niveau 59, après L'Entreprise Excelsior.
 2. Suivez le guide (*In Node We Trust*), niveau 59, après Allag, l'autre empire.
@@ -50,6 +52,6 @@ Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête 
 
 ## Particularités
 
-Azys Lla n'a aucun courant sur le terrain : les 5 courants viennent de la chaîne d'épopée de la zone, faite dans l'ordre. Divergence de coordonnées : Console Games Wiki place *Systematic Exploration* en X:21 Y:15 et *Close Encounters of the VIth Kind* en X:37 Y:11, les données du jeu en X:9.6 Y:11.3 et X:35.3 Y:24.1 (lieu du PNJ de départ) ; se fier à l'icône de quête.
+Azys Lla n'a aucun vent sur le terrain : les 5 vents viennent de la chaîne d'épopée de la zone, faite dans l'ordre. Divergence de coordonnées : Console Games Wiki place « Allag, l'autre empire » (*Systematic Exploration*) en X:21 Y:15 et « Revanche impériale » (*Close Encounters of the VIth Kind*) en X:37 Y:11, les données du jeu en X:9.6 Y:11.3 et X:35.3 Y:24.1 (lieu du PNJ de départ) ; se fier à l'icône de quête.
 
 Voir aussi : [[game.vol.heavensward.carrefour]], [[game.extensions.heavensward.carrefour]], [[game.vol.general.nombres-par-zone]].

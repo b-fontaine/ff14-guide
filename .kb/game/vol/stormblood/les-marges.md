@@ -1,26 +1,28 @@
 ---
 id: game.vol.stormblood.les-marges
-titre: "Les Marges — courants éthérés (The Fringes)"
+titre: "Les Marges — vents éthérés (The Fringes)"
 type: reference
-resume: "Les Marges (*The Fringes*) : 9 courants éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
-tags: [vol, courants-ethere, aether-currents, stormblood, les-marges, les marges]
+resume: "Les Marges (*The Fringes*) : 9 vents éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
+tags: [vol, vents-etheres, courants-ethere, aether-currents, stormblood, les-marges, les marges]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: V
+perime_apres: 2027-02-19
 sources:
   - sources/game/vol-1.md#fringes
+  - sources/game/audit-vol.md#lieux
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/ (feuilles AetherCurrentCompFlgSet, Quest, Level, EObj ; version 7.58x1)
 liens: [game.vol.general.principe, game.vol.general.boussole-et-menu, game.vol.general.nombres-par-zone, game.vol.stormblood.carrefour, game.extensions.stormblood.carrefour]
 ---
 # Les Marges (*The Fringes*)
 
-Zone de Stormblood. Pour voler ici, il faut attiser tous les courants éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
+Zone de Stormblood. Pour voler ici, il faut s'harmoniser avec tous les vents éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
 
-## Courants sur le terrain
+## Vents sur le terrain
 
-S'approcher et interagir avec le tourbillon vert (*Aether Current*).
+S'approcher et interagir avec le tourbillon vert, que le jeu nomme « vent éthéré » (*aether current*).
 
 | N° | Position | Accès | Fiabilité |
 |---|---|---|---|
@@ -29,9 +31,9 @@ S'approcher et interagir avec le tourbillon vert (*Aether Current*).
 | 3 | X:27.9 Y:21.6 | Sur une falaise qui surplombe le village. | [V] (données du jeu : X:28.0 Y:21.7) |
 | 4 | X:36.3 Y:17.2 | Sur une corniche, en contrebas du chemin qui monte. | [V] (données du jeu : X:36.4 Y:17.2) |
 
-## Quêtes qui donnent un courant
+## Quêtes qui donnent un vent
 
-Le courant est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
+Le vent est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
 
 | Quête | PNJ | Départ | Niv. | Prérequis | Fiabilité |
 |---|---|---|---|---|---|
@@ -43,11 +45,11 @@ Le courant est donné à la fin de la quête (parfois seulement de la première 
 
 ## Épopée
 
-Quête(s) d'épopée qui donne(nt) un courant : L'hospitalité des M (*The Silence of the Gods*). Elles arrivent d'elles-mêmes au fil de l'épopée.
+Quête(s) d'épopée qui donne(nt) un vent : L'hospitalité des M (*The Silence of the Gods*). Elles arrivent d'elles-mêmes au fil de l'épopée.
 
 ## Ordre conseillé
 
-Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de courant se débloque.
+Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de vent éthéré se débloque.
 
 1. Traque en armure (*Magiteknical Failure*), niveau 60, après La missive de Conrad.
 2. Amères disparitions (*The Hidden Truth*), niveau 61, après Une intervention revigorante.
@@ -57,6 +59,6 @@ Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête 
 
 ## Particularités
 
-Les quêtes à courant sont réparties entre le début (niveaux 60-61, autour de X:8-9 Y:11) et la fin de la zone (niveau 67, autour de X:27-31 Y:16-26) : on repasse donc à deux moments de l'épopée.
+Les quêtes à vent éthéré sont réparties entre le début (niveaux 60-61, autour de X:8-9 Y:11) et la fin de la zone (niveau 67, autour de X:27-31 Y:16-26) : on repasse donc à deux moments de l'épopée.
 
 Voir aussi : [[game.vol.stormblood.carrefour]], [[game.extensions.stormblood.carrefour]], [[game.vol.general.nombres-par-zone]].

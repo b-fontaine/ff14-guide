@@ -6,10 +6,11 @@ resume: "Depuis le patch 5.3, finir la quête d'épopée niveau 50 L'ultime pass
 tags: [vol, a-realm-reborn, the-ultimate-weapon, patch-5.3, deblocage]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: V
 sources:
   - sources/game/vol-1.md#a-realm-reborn
+  - sources/game/audit-vol.md#vocabulaire
   - https://eu.finalfantasyxiv.com/lodestone/topics/detail/dec171b9aa6a9b86ea8c3229b193f6c354e4dc8e
   - https://ffxiv.consolegameswiki.com/wiki/The_Ultimate_Weapon
   - https://ffxiv.consolegameswiki.com/wiki/Flying_Mount
@@ -30,9 +31,9 @@ Elle fait partie de l'épopée d'ARR (série « 7e ère ombrale »). Elle déblo
 
 ## Ce que le patch 5.3 a changé
 
-- Avant 5.3, aucun vol dans les zones d'ARR. Depuis 5.3, finir « L'ultime passe d'armes » (*The Ultimate Weapon*) suffit ; l'ancienne quête de chocobo *I Believe I Can Fly* a été supprimée. `[O]` notes de patch 5.3.
+- Avant 5.3, aucun vol dans les zones d'ARR. Depuis 5.3, finir « L'ultime passe d'armes » (*The Ultimate Weapon*) suffit ; l'ancienne quête de chocobo « Vole, beau volatile ! » (*I Believe I Can Fly*) a été supprimée. `[O]` notes de patch 5.3.
 - Les joueurs ayant déjà fini la quête gagnent le vol en se reconnectant ; il faut changer de zone une fois avant de voler. `[O]`
-- **Aucun courant éthéré** dans ARR : le vol s'active dès la fin de la quête. `[V]` (la feuille des courants ne contient pour ARR que cette quête.)
+- **Aucun vent éthéré** dans ARR : le vol s'active dès la fin de la quête. `[V]` (la feuille des vents ne contient pour ARR que cette quête.)
 
 ## Zones où l'on peut voler (liste officielle 5.3)
 
@@ -41,5 +42,5 @@ Noscea centrale (*Middle La Noscea*), Basse-Noscea (*Lower La Noscea*), Noscea o
 ## Exceptions
 
 - Les villes (Gridania, Ul'dah, Limsa Lominsa), les quartiers résidentiels et les instances ne sont pas dans la liste : pas de vol. `[M]` (déduit de la liste officielle, non testé en jeu).
-- Heavensward et au-delà : il faut en plus les courants éthérés de chaque zone, voir [[game.vol.general.principe]].
+- Heavensward et au-delà : il faut en plus les vents éthérés de chaque zone, voir [[game.vol.general.principe]].
 - Ordre conseillé : [[game.vol.general.conseils]]. L'extension ARR : [[game.extensions.a-realm-reborn.carrefour]].

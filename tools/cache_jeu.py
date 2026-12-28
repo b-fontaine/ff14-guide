@@ -3,7 +3,7 @@
 
 Usage : python3 tools/cache_jeu.py [--force]
 Tables : quêtes (nom FR/EN, niveau, catégorie, prérequis, type d'icône, classes admises),
-catégories de journal, jobs, quêtes à courant éthéré par zone, actions des joueurs (sorts, techniques, aptitudes).
+catégories de journal, jobs, quêtes à vent éthéré par zone, actions des joueurs (sorts, techniques, aptitudes).
 Une requête par seconde. Voir .kb/api/donnees/xivapi/ pour la syntaxe.
 """
 import json

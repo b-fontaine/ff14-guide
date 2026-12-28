@@ -1,26 +1,28 @@
 ---
 id: game.vol.stormblood.yanxia
-titre: "Yanxia — courants éthérés (Yanxia)"
+titre: "Yanxia — vents éthérés (Yanxia)"
 type: reference
-resume: "Yanxia (*Yanxia*) : 9 courants éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
-tags: [vol, courants-ethere, aether-currents, stormblood, yanxia, yanxia]
+resume: "Yanxia (*Yanxia*) : 9 vents éthérés pour voler (4 sur le terrain, 5 par quêtes), avec coordonnées X/Y et quêtes."
+tags: [vol, vents-etheres, courants-ethere, aether-currents, stormblood, yanxia, yanxia]
 publics: [reprise, extension, niveau-max]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-28
 fiabilite: V
+perime_apres: 2027-02-19
 sources:
   - sources/game/vol-1.md#yanxia
+  - sources/game/audit-vol.md#lieux
   - https://ffxiv.consolegameswiki.com/wiki/Aether_Currents
   - https://v2.xivapi.com/ (feuilles AetherCurrentCompFlgSet, Quest, Level, EObj ; version 7.58x1)
 liens: [game.vol.general.principe, game.vol.general.boussole-et-menu, game.vol.general.nombres-par-zone, game.vol.stormblood.carrefour, game.extensions.stormblood.carrefour]
 ---
 # Yanxia (*Yanxia*)
 
-Zone de Stormblood. Pour voler ici, il faut attiser tous les courants éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
+Zone de Stormblood. Pour voler ici, il faut s'harmoniser avec tous les vents éthérés de la zone : **9 au total** (4 sur le terrain, 5 donnés par des quêtes). Principe et menu : [[game.vol.general.principe]] ; boussole : [[game.vol.general.boussole-et-menu]]. Coordonnées lues en jeu et recoupées avec les données du jeu (patch 7.58).
 
-## Courants sur le terrain
+## Vents sur le terrain
 
-S'approcher et interagir avec le tourbillon vert (*Aether Current*).
+S'approcher et interagir avec le tourbillon vert, que le jeu nomme « vent éthéré » (*aether current*).
 
 | N° | Position | Accès | Fiabilité |
 |---|---|---|---|
@@ -29,9 +31,9 @@ S'approcher et interagir avec le tourbillon vert (*Aether Current*).
 | 3 | X:30.6 Y:37.9 | Au bord de la falaise, à l'extrémité sud de Castrum Fluminis. | [V] (données du jeu : X:30.7 Y:38.0) |
 | 4 | X:19.7 Y:32.7 | Au bord ouest du pont brisé. | [V] (données du jeu : X:19.5 Y:32.8) |
 
-## Quêtes qui donnent un courant
+## Quêtes qui donnent un vent
 
-Le courant est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
+Le vent est donné à la fin de la quête (parfois seulement de la première d'une série). Coordonnées = PNJ de départ.
 
 | Quête | PNJ | Départ | Niv. | Prérequis | Fiabilité |
 |---|---|---|---|---|---|
@@ -43,11 +45,11 @@ Le courant est donné à la fin de la quête (parfois seulement de la première 
 
 ## Épopée
 
-Quête(s) d'épopée qui donne(nt) un courant : Le premier pas en avant (*All the Little Angels*). Elles arrivent d'elles-mêmes au fil de l'épopée.
+Quête(s) d'épopée qui donne(nt) un vent : Le premier pas en avant (*All the Little Angels*). Elles arrivent d'elles-mêmes au fil de l'épopée.
 
 ## Ordre conseillé
 
-Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de courant se débloque.
+Suivre l'épopée de la zone ; à chaque PNJ rencontré, regarder si une quête annexe à icône de vent éthéré se débloque.
 
 1. Vis ma vie de riziculteur (*Fly, My Pretties*), niveau 64, après La triste réalité domienne.
 2. La bouillie et l'odeur (*Something Smells*), niveau 64, après La triste réalité domienne.

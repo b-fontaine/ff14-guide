@@ -10,20 +10,20 @@ const groupes = meta.extensions
   .filter((g) => g.zones.length);
 const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
 ---
-<Base titre="Débloquer le vol" page="vol" description="Zone par zone, les courants éthérés et les quêtes qui débloquent le vol dans Final Fantasy XIV.">
+<Base titre="Débloquer le vol" page="vol" description="Zone par zone, les vents éthérés et les quêtes qui débloquent le vol dans Final Fantasy XIV.">
   <header class="tete-page">
     <p class="surtitre">Vol</p>
     <h1>Voler, zone par zone</h1>
     <p class="chapeau">
-      Dans les zones des extensions, on vole après avoir réuni les <strong>courants éthérés</strong> de la zone : certains se
-      ramassent sur le terrain, d'autres s'obtiennent en terminant des quêtes. Cochez-les au fur et à mesure.
+      Dans les zones des extensions, on vole après avoir réuni les <strong>vents éthérés</strong> de la zone (les « courants éthérés » de beaucoup de
+      guides) : certains se ramassent sur le terrain, d'autres s'obtiennent en terminant des quêtes. Cochez-les au fur et à mesure.
     </p>
   </header>
 
   <aside class="encadre encadre--or vol-arr" aria-labelledby="arr-titre">
     <p class="encadre-titre" id="arr-titre">Et dans A Realm Reborn ?</p>
     <p>
-      Pas de courants éthérés : depuis le patch 5.3, terminer la quête d'épopée de niveau 50 <strong>« L'ultime passe d'armes »</strong>
+      Pas de vents éthérés : depuis le patch 5.3, terminer la quête d'épopée de niveau 50 <strong>« L'ultime passe d'armes »</strong>
       <span lang="en" class="quete-en">The Ultimate Weapon</span> débloque le vol dans les 17 zones de terrain d'A Realm Reborn.
       <span class="fiab" data-f="V" title="Recoupé par deux sources">V</span>
     </p>
@@ -73,7 +73,7 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
                   <span class="zone-progression">
                     <span class="zone-jauge" aria-hidden="true"><span data-jauge></span></span>
                     <span class="zone-compte"><span data-coches>0</span>/{total}</span>
-                    <span class="visuellement-cache">courants cochés</span>
+                    <span class="visuellement-cache">vents éthérés cochés</span>
                   </span>
                   <span class="etat etat--loin">Plus tard</span>
                   <span class="etat etat--bientot">Bientôt</span>
@@ -87,8 +87,8 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
                         {z.carte && (() => {
                           const points = z.terrain
                             .filter((t) => typeof t.px === 'number' && typeof t.py === 'number')
-                            .map((t) => ({ px: t.px!, py: t.py!, n: t.n, nom: `Courant ${t.n}`, fait: `v:${z.id}:t${t.n}` }));
-                          return <BoutonCarte carte={z.carte} titre={z.zone} libelle={`Voir les ${points.length} courants sur la carte`} points={points} />;
+                            .map((t) => ({ px: t.px!, py: t.py!, n: t.n, nom: `Vent éthéré ${t.n}`, fait: `v:${z.id}:t${t.n}` }));
+                          return <BoutonCarte carte={z.carte} titre={z.zone} libelle={`Voir les ${points.length} vents éthérés sur la carte`} points={points} />;
                         })()}
                       </div>
                       <ol class="courants" role="list">
@@ -100,7 +100,7 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
                             <li class="courant" data-fait-cible={id}>
                               <input type="checkbox" class="coche-seule" data-fait={id} id={`c-${z.id}-${t.n}`} />
                               <div class="courant-texte">
-                                <label for={`c-${z.id}-${t.n}`} class="courant-titre">Courant {t.n}</label>
+                                <label for={`c-${z.id}-${t.n}`} class="courant-titre">Vent éthéré {t.n}</label>
                                 <button type="button" class="coords" data-copie={`${z.zone} ${xy}`} aria-label={`Copier : ${z.zone} ${xy}`}>
                                   <span class="coords-xy"><span class="coords-axe">X:</span> {t.x.toFixed(1)} <span class="coords-axe">Y:</span> {t.y.toFixed(1)}</span>
                                 </button>
@@ -147,7 +147,7 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
   ))}
 
   <p class="vol-source">
-    Positions des courants : données du jeu et guides de joueurs repris dans la base du site ; certaines indications d'accès
+    Positions des vents éthérés : données du jeu et guides de joueurs repris dans la base du site ; certaines indications d'accès
     manquent. <a href={u('a-propos/')}>D'où viennent les données</a>.
   </p>
 </Base>
