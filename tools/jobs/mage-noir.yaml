@@ -1,0 +1,764 @@
+# Fiche du Mage noir : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action ou du trait (XIVAPI v2, feuilles Action et TraitTransient, patch 7.58).
+# Deux colonnes du rôle changent de titre : la phase de feu et la phase de glace remplacent
+# « Sorts à incantation » et « Préparer, puis déclencher ».
+# La pastille des sorts dit s'il faut s'arrêter pour les lancer : « incant. 2 s » ou « instantané ».
+# Les coûts en PM ne sont pas dans les sources lues : la fiche n'en cite aucun.
+brouillon: true
+sources:
+  - game.jobs.mage-noir.rotation
+  - game.jobs.mage-noir.a-lancer-des-que-possible
+  - game.jobs.mage-noir.a-garder
+  - game.jobs.mage-noir.competences-1-50
+  - game.jobs.mage-noir.competences-51-100
+  - game.jobs.mage-noir.traits-et-jauge
+  - game.jobs.mage-noir.specificites
+  - game.jobs.mage-noir.carrefour
+  - game.roles.dps-magique.bien-jouer
+  - game.roles.dps-magique.erreurs-frequentes
+  - game.roles.dps-magique.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+titres_familles:
+  incantation: "Phase de feu : dépenser les PM"
+  preparation: "Phase de glace : refaire les PM"
+  mouvement: "Foudre et sorts instantanés"
+  rafale: "Cercle et rafale (2 min)"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Mage noir"
+    texte: >-
+      C'est le mage aux plus gros sorts : il frappe de loin, fort, mais presque toujours à l'arrêt.
+      Il alterne deux phases, le feu qui dépense ses points de magie (PM) et la glace qui les lui rend.
+      Difficulté moyenne à élevée : comptez une vingtaine de minutes sur un mannequin avant d'être à l'aise.
+      Il n'a pas de résurrection.
+  - titre: "Le rythme : incantations et instantanés"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un sort, puis le suivant. Un sort à incantation demande de
+      rester immobile le temps de la barre : bouger l'annule, et le temps est perdu. Un sort instantané
+      se lance en courant. Les aptitudes, qui ont leur propre recharge, se glissent entre deux sorts,
+      deux au plus.
+  - titre: "Feu astral et Glace ombrale"
+    texte: >-
+      Un sort de feu vous met en Feu astral : vos sorts de feu frappent bien plus fort, mais coûtent le
+      double de PM, et vos PM ne remontent plus tout seuls. Un sort de glace vous met en Glace ombrale :
+      vos sorts de glace ne coûtent rien et chacun vous rend des PM. Tout le job tient là : vider ses PM
+      en feu, les refaire en glace, recommencer. Chaque état a trois degrés ; visez toujours le plus haut.
+  - titre: "Passer d'une phase à l'autre"
+    texte: >-
+      À partir du niveau 35, Méga Feu donne d'un coup le Feu astral au plus haut degré, et Méga Glace la
+      Glace ombrale au plus haut degré : ce sont vos deux portes. Au plus haut degré, le sort de l'élément
+      opposé se lance deux fois plus vite et ne coûte rien : changer de phase n'est donc pas une perte.
+      Face à plusieurs ennemis, Extra Feu et Extra Glace jouent le même rôle. Transposition échange les
+      deux états sans incantation, mais ne donne que le premier degré.
+  - titre: "Foudre : le dégât sur la durée"
+    texte: >-
+      Foudre pose un dégât qui dure (27 s avec Méga Foudre, 30 s avec Foudre majeure au niveau 92) : il
+      doit rester en place sur le boss. Elle demande l'effet Électrifié, que vous recevez à chaque entrée
+      ou changement de phase : une Foudre par phase au plus. Relancez-la quand il reste environ 3 s,
+      pas avant. Elle est instantanée : c'est aussi un bon sort pour bouger.
+  - titre: "Ce que chaque phase vous donne"
+    texte: >-
+      En glace, à partir du niveau 58, Giga Glace donne 3 Cœurs ombraux : chacun annule le surcoût d'un
+      sort de feu. En feu, au niveau 100, chaque Giga Feu donne une Âme astrale ; six permettent Astre
+      flamboyant. À partir du niveau 70, rester en feu ou en glace donne un Polyglotte toutes les 30 s
+      (1 en réserve, 2 au niveau 80, 3 au niveau 98) : il paie Xénoglossie ou Infect. Au niveau 90, changer
+      de phase au plus haut degré donne le Symbole paradoxal : Feu et Glace deviennent Paradoxe.
+  - titre: "Bouger sans perdre de sorts"
+    texte: >-
+      Gardez les instantanés pour les déplacements : Foudre, Xénoglossie, Paradoxe. Magie prompte rend un
+      sort instantané, Triple sort (niveau 66) les trois suivants. Finissez votre incantation avant de
+      bouger. Mieux vaut un sort perdu qu'un coup pris.
+  - titre: "Le cercle : Manalignements"
+    texte: >-
+      Manalignements (niveau 52) dessine un cercle à vos pieds pendant 20 s : dedans, vos sorts se lancent
+      et se rechargent 15 % plus vite. Il faut y rester. Entre les lignes (niveau 62) vous ramène d'un
+      bond à son centre ; Réalignement (niveau 96) déplace le cercle sous vos pieds. Posez-le quand vous
+      savez que vous pourrez rester en place.
+  - titre: "La rafale, toutes les 2 minutes"
+    texte: >-
+      Le Mage noir n'a pas de bonus de groupe. Sa rafale, c'est le cercle des Manalignements, Amplificateur
+      (niveau 86, un Polyglotte de plus) et Vasque de mana, qui rend tous les PM en plein feu : une
+      seconde phase de feu sans passer par la glace. Dépensez vos Polyglottes à ce moment-là.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Foudre toujours en place sur l'ennemi. En feu, enchaînez les sorts de feu ; quand les PM baissent,
+      Feu du désespoir (niveau 72). Passez en glace jusqu'au plein de PM, puis revenez au feu.
+      Dépensez le Polyglotte avec Xénoglossie. Arrêtez de lancer plutôt que de vous faire toucher.
+      Ne cherchez ni la rafale ni l'ouverture exactes.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Laisser tomber Foudre. Laisser le Polyglotte au maximum : le suivant est perdu. Repasser au feu
+      sans avoir refait ses PM. Annuler une incantation en bougeant. Poser le cercle puis en sortir.
+      Attaquer avant le tank. Utiliser un sort de zone sur un seul ennemi.
+
+actions:
+  # --- Phase de feu
+  Méga Feu:
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 3,5 s"
+    fait: "Fait entrer en Feu astral au plus haut degré. Deux fois plus rapide et gratuit en sortant de la glace ; instantané et gratuit sous Pyromane."
+    quand: "Pour ouvrir chaque phase de feu, PM pleins."
+    par_palier:
+      50: {quand: "Pour ouvrir chaque phase de feu, PM pleins ; et dès que Pyromane l'allume."}
+  Feu:
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 2 s"
+    fait: "Sort de feu de base ; 40 % de chances de donner Pyromane, qui rend le prochain Méga Feu instantané et gratuit."
+    quand: "Sous le niveau 60 : le sort de la phase de feu, en boucle."
+    par_palier:
+      50: {quand: "En Feu astral, en boucle, tant que les PM suffisent."}
+      90: &feu-paradoxe {quand: "Ne sert plus dans la boucle : c'est le bouton qui devient Paradoxe."}
+      100: *feu-paradoxe
+  Giga Feu:
+    famille: incantation
+    priorite: toujours
+    pastille: "incant. 2 s"
+    fait: "Le gros sort de la phase de feu ; possible seulement en Feu astral. Donne une Âme astrale (6 au plus)."
+    quand: "En boucle après Méga Feu : six par phase de feu."
+    par_palier:
+      60: &giga-feu-simple {fait: "Le gros sort de la phase de feu ; possible seulement en Feu astral.", quand: "En boucle après Méga Feu, tant que les PM suffisent."}
+      70: *giga-feu-simple
+      80: {fait: "Le gros sort de la phase de feu ; possible seulement en Feu astral.", quand: "En boucle après Méga Feu, jusqu'à ce que les PM baissent ; puis Feu du désespoir."}
+      90: {fait: "Le gros sort de la phase de feu ; possible seulement en Feu astral."}
+  Feu du désespoir:
+    famille: incantation
+    priorite: moment
+    pastille: "instantané"
+    fait: "Très gros sort de feu qui consomme tous les PM restants ; possible seulement en Feu astral."
+    quand: "Pour finir la phase de feu, quand il ne reste plus assez de PM pour un Giga Feu."
+    par_palier:
+      80: &desespoir-incante {pastille: "incant. 2 s"}
+      90: *desespoir-incante
+  Astre flamboyant:
+    famille: incantation
+    priorite: pret
+    pastille: "incant. 2 s · 6 Âmes"
+    fait: "Le plus gros sort de feu, sur la cible et autour ; demande l'Hexagramme astral plein, soit 6 Âmes astrales."
+    quand: "Dès le sixième Giga Feu (ou le deuxième Brasier), avant de quitter le feu : les Âmes disparaissent avec le Feu astral."
+  Extra Feu:
+    lignee: [Extra Feu, Extra Feu majeur]
+    famille: incantation
+    priorite: moment
+    pastille: "incant. 3 s"
+    fait: "Sort de feu sur la cible et les ennemis autour ; fait entrer en Feu astral au plus haut degré."
+    quand: "À partir de 3 ennemis : pour passer de la glace au feu."
+  Brasier:
+    famille: incantation
+    priorite: moment
+    pastille: "incant. 2 s"
+    fait: "Gros sort de feu de zone qui consomme tous les PM ; les Cœurs ombraux réduisent ce coût d'un tiers. Donne 3 Âmes astrales."
+    quand: "À partir de 3 ennemis : deux à la suite en Feu astral, puis Astre flamboyant."
+    par_palier:
+      50: {fait: "Gros sort de feu de zone qui consomme tous les PM ; possible seulement en Feu astral.", quand: "À partir de 3 ennemis : pour finir la phase de feu."}
+      60: &brasier-coeurs {fait: "Gros sort de feu de zone qui consomme tous les PM ; les Cœurs ombraux réduisent ce coût d'un tiers.", quand: "À partir de 3 ennemis : deux à la suite en Feu astral."}
+      70: *brasier-coeurs
+      80: *brasier-coeurs
+      90: *brasier-coeurs
+
+  # --- Phase de glace
+  Méga Glace:
+    famille: preparation
+    priorite: toujours
+    pastille: "incant. 3,5 s"
+    fait: "Fait entrer en Glace ombrale au plus haut degré. Deux fois plus rapide et gratuit en sortant du feu."
+    quand: "Dès que les PM sont vides. Magie prompte ou Triple sort la rendent instantanée."
+    par_palier:
+      50: &mega-glace-simple {quand: "Dès que les PM sont vides. Magie prompte la rend instantanée."}
+      60: *mega-glace-simple
+  Glace:
+    famille: preparation
+    priorite: moment
+    pastille: "incant. 2 s"
+    fait: "Sort de glace de base ; en Glace ombrale, il rend des PM."
+    quand: "Rarement : Giga Glace fait mieux."
+    par_palier:
+      50: {quand: "En Glace ombrale, si les PM ne sont pas pleins avant de repasser au feu."}
+      90: &glace-paradoxe {quand: "Ne sert plus dans la boucle : c'est le bouton qui devient Paradoxe."}
+      100: *glace-paradoxe
+  Giga Glace:
+    famille: preparation
+    priorite: toujours
+    pastille: "incant. 2 s"
+    fait: "Gros sort de glace, possible seulement en Glace ombrale ; donne 3 Cœurs ombraux, qui annulent le surcoût de trois sorts de feu."
+    quand: "Une fois par phase de glace, juste après Méga Glace."
+  Extra Glace:
+    lignee: [Extra Glace, Extra Glace majeure]
+    famille: preparation
+    priorite: moment
+    pastille: "incant. 3 s"
+    fait: "Sort de glace sur la cible et les ennemis autour ; fait entrer en Glace ombrale au plus haut degré."
+    quand: "À partir de 3 ennemis : pour passer du feu à la glace."
+  Gel:
+    famille: preparation
+    priorite: moment
+    pastille: "incant. 2 s"
+    fait: "Sort de glace de zone, possible seulement en Glace ombrale ; donne 3 Cœurs ombraux."
+    quand: "À partir de 3 ennemis : une fois par phase de glace, à la place de Giga Glace."
+    par_palier:
+      50: {fait: "Sort de glace de zone, possible seulement en Glace ombrale.", quand: "À partir de 3 ennemis : en glace, pour refaire les PM."}
+  Âme ombrale:
+    famille: preparation
+    priorite: moment
+    pastille: "instantané"
+    fait: "Sans dégâts : donne un degré de Glace ombrale et un Cœur ombral, et rend des PM. Possible seulement en Glace ombrale."
+    quand: "Quand il n'y a rien à frapper : entre deux groupes d'ennemis, pour repartir PM pleins."
+    par_palier:
+      50: {fait: "Sans dégâts : donne un degré de Glace ombrale et rend des PM. Possible seulement en Glace ombrale."}
+  Transposition:
+    famille: preparation
+    priorite: urgence
+    fait: "Échange Feu astral contre Glace ombrale, ou l'inverse, mais au premier degré seulement."
+    quand: "En dépannage, pour changer de phase sans incantation. Méga Feu et Méga Glace font mieux."
+
+  # --- Foudre et sorts instantanés
+  Foudre:
+    lignee: [Foudre, Méga Foudre, Foudre majeure]
+    famille: mouvement
+    priorite: toujours
+    pastille: "instantané"
+    fait: "Petit coup, puis dégâts sur la durée pendant 30 s. Demande Électrifié, reçu à chaque entrée ou changement de phase."
+    quand: "À garder toujours en place : relancez quand il reste environ 3 s. Bon sort pour bouger."
+    par_palier:
+      50: &foudre-27 {fait: "Petit coup, puis dégâts sur la durée pendant 27 s. Demande Électrifié, reçu à chaque entrée ou changement de phase."}
+      60: *foudre-27
+      70: *foudre-27
+      80: *foudre-27
+      90: *foudre-27
+  Extra Foudre:
+    lignee: [Extra Foudre, Giga Foudre, Extra Foudre majeure]
+    famille: mouvement
+    priorite: moment
+    pastille: "instantané"
+    fait: "La Foudre de zone : dégâts sur la durée sur la cible et les ennemis autour, pendant 24 s. Remplace Foudre : un seul des deux à la fois."
+    quand: "À partir de 3 ennemis, à la place de Foudre."
+    par_palier:
+      50: {fait: "La Foudre de zone : dégâts sur la durée sur la cible et les ennemis autour, pendant 18 s. Remplace Foudre : un seul des deux à la fois."}
+      60: {fait: "La Foudre de zone : dégâts sur la durée sur la cible et les ennemis autour, pendant 18 s. Remplace Foudre : un seul des deux à la fois."}
+      70: &giga-foudre-21 {fait: "La Foudre de zone : dégâts sur la durée sur la cible et les ennemis autour, pendant 21 s. Remplace Foudre : un seul des deux à la fois."}
+      80: *giga-foudre-21
+      90: *giga-foudre-21
+  Xénoglossie:
+    famille: mouvement
+    priorite: pret
+    pastille: "1 Polyglotte"
+    fait: "Très gros sort instantané sur une cible ; consomme un Polyglotte."
+    quand: "Pour bouger, et toujours avant que le Polyglotte soit au maximum."
+  Infect:
+    famille: mouvement
+    priorite: moment
+    pastille: "1 Polyglotte"
+    fait: "Gros sort instantané sur la cible et les ennemis autour ; consomme un Polyglotte."
+    quand: "À partir de 3 ennemis, à la place de Xénoglossie."
+    par_palier:
+      70: {pastille: "incant. 2 s", fait: "Gros sort sur la cible et les ennemis autour ; consomme un Polyglotte. Pas encore instantané à ce niveau.", quand: "Dès qu'un Polyglotte est là : il n'y en a qu'un en réserve."}
+  Paradoxe:
+    famille: mouvement
+    priorite: pret
+    pastille: "instantané"
+    fait: "Sort instantané qui remplace Feu et Glace quand vous avez le Symbole paradoxal. En feu, il donne Pyromane ; en glace, il est gratuit."
+    quand: "Une fois par phase, en feu comme en glace ; bon sort pour bouger."
+  Triple sort:
+    famille: mouvement
+    priorite: moment
+    pastille: "60 s ×2"
+    fait: "Rend vos trois prochains sorts instantanés, pendant 15 s. Deux charges."
+    quand: "Pour un déplacement prévu, ou pour rendre Méga Glace instantanée."
+  Magie prompte:
+    famille: mouvement
+    priorite: moment
+    fait: "Rend votre prochain sort instantané."
+    quand: "Pour lancer un sort long en courant, ou rendre Méga Glace instantanée."
+    par_palier:
+      100: {pastille: "40 s"}
+  Manipulation de l'éther:
+    famille: mouvement
+    priorite: moment
+    fait: "Vous déplace d'un bond vers l'équipier ciblé."
+    quand: "Pour sortir d'une zone ou rejoindre le groupe, si un équipier est au bon endroit."
+  Blessure:
+    famille: mouvement
+    priorite: urgence
+    memo: false
+    pastille: "instantané"
+    fait: "Petit sort instantané sans élément ; 20 % de chances de dégâts doublés."
+    quand: "En dernier recours, pour bouger quand aucun autre instantané n'est disponible."
+
+  # --- Cercle et rafale
+  Manalignements:
+    famille: rafale
+    priorite: pret
+    pastille: "120 s ×2"
+    fait: "Dessine un cercle à vos pieds pendant 20 s : dedans, vos sorts se lancent et se rechargent 15 % plus vite. Deux charges."
+    quand: "Quand vous pouvez rester en place 20 s ; une charge gardée pour la rafale de 2 minutes."
+  Entre les lignes:
+    famille: rafale
+    priorite: moment
+    fait: "Vous ramène d'un bond au centre de vos Manalignements."
+    quand: "Pour revenir dans le cercle après avoir esquivé."
+  Réalignement:
+    famille: rafale
+    priorite: moment
+    fait: "Déplace vos Manalignements sous vos pieds, pour le temps qu'il leur reste."
+    quand: "Quand le combat vous oblige à quitter le cercle."
+  Amplificateur:
+    famille: rafale
+    priorite: pret
+    fait: "Donne un Polyglotte ; possible en Feu astral ou en Glace ombrale."
+    quand: "À chaque recharge. Dépensez d'abord un Polyglotte s'ils sont au maximum."
+  Vasque de mana:
+    famille: rafale
+    priorite: pret
+    fait: "En Feu astral seulement : rend tous les PM, 3 Cœurs ombraux et le Symbole paradoxal. Une seconde phase de feu sans passer par la glace."
+    quand: "À chaque recharge, PM vides, en fin de phase de feu."
+    par_palier:
+      50: {fait: "En Feu astral seulement : rend tous les PM. Une seconde phase de feu sans passer par la glace."}
+      60: &vasque-coeurs {fait: "En Feu astral seulement : rend tous les PM et 3 Cœurs ombraux. Une seconde phase de feu sans passer par la glace."}
+      70: *vasque-coeurs
+      80: *vasque-coeurs
+      90: {pastille: "100 s"}
+      100: {pastille: "100 s"}
+
+  # --- Protection et utilitaire
+  Barrière de mana:
+    famille: utilitaire
+    priorite: moment
+    fait: "Barrière sur vous, de 30 % de vos PV, pendant 20 s."
+    quand: "Juste avant un coup annoncé."
+  Embrouillement:
+    famille: utilitaire
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant 15 s."
+    quand: "Juste avant un gros coup du boss sur le groupe ; régulièrement plutôt que jamais."
+    par_palier:
+      50: &embrouillement-court {fait: "Réduit de 10 % les dégâts magiques et de 5 % les dégâts physiques infligés par la cible, pendant quelques secondes."}
+      60: *embrouillement-court
+      70: *embrouillement-court
+      80: *embrouillement-court
+      90: *embrouillement-court
+  Stoïcisme:
+    famille: utilitaire
+    priorite: moment
+    fait: "Pendant 6 s, vos sorts ne peuvent pas être interrompus ; annule la plupart des projections et attractions."
+    quand: "Juste avant une projection annoncée."
+  Rêve lucide:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    fait: "Rend des PM peu à peu pendant 21 s."
+    quand: "Rarement utile au Mage noir : c'est la phase de glace qui refait ses PM."
+  Sommeil:
+    famille: utilitaire
+    priorite: moment
+    memo: false
+    pastille: "incant. 2,5 s"
+    fait: "Endort la cible et les ennemis autour pendant 30 s."
+    quand: "Rarement utile en donjon."
+
+paliers:
+  100:
+    phases:
+      - id: feu
+        titre: "Phase de feu"
+        note: >-
+          Méga Feu ouvre la phase, souvent instantané grâce à Pyromane. Six Giga Feu remplissent l'Hexagramme astral pour Astre flamboyant.
+          Paradoxe se place où vous voulez dans la phase : gardez-le pour un déplacement. Feu du désespoir vide les PM : toujours en dernier.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Méga Feu}
+          - {gcd: Giga Feu}
+          - {repete: "× 6"}
+          - {gcd: Paradoxe}
+          - {gcd: Astre flamboyant}
+          - {gcd: Feu du désespoir}
+          - {repete: "puis la glace"}
+      - id: glace
+        titre: "Phase de glace"
+        note: >-
+          Méga Glace fait passer en glace (instantanée avec Magie prompte ou Triple sort), Giga Glace donne les 3 Cœurs ombraux, Paradoxe est gratuit.
+          Foudre se relance quand son effet va finir, en glace comme en feu. Repartez au feu PM pleins.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Méga Glace}
+          - {gcd: Giga Glace}
+          - {gcd: Paradoxe}
+          - {gcd: Foudre}
+          - {repete: "puis le feu"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Cercle posé et Amplificateur avant la phase de feu ; restez dans le cercle. PM vides, Vasque de mana rend tout : une seconde phase de feu.
+          Dépensez vos Polyglottes avec Xénoglossie pendant ce temps. Vasque revient en 100 s : lancez-la dès qu'elle est prête.
+          Un ordre valable, composé d'après les infobulles : l'ouverture optimisée des guides place Vasque de mana un peu autrement.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Manalignements, Amplificateur]}
+          - {repete: "phase de feu"}
+          - {gcd: Feu du désespoir, entre: [Vasque de mana]}
+          - {gcd: Giga Feu}
+          - {repete: "× 6"}
+          - {gcd: Paradoxe}
+          - {gcd: Astre flamboyant}
+          - {gcd: Feu du désespoir}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Gel donne les Cœurs ombraux qui permettent deux Brasier ; deux Brasier remplissent l'Hexagramme pour Astre flamboyant.
+          Extra Foudre majeure en place, Infect pour dépenser le Polyglotte. Vasque de mana après Astre flamboyant : deux Brasier de plus.
+          Un ordre valable, composé d'après les infobulles ; à 2 ennemis, gardez la boucle normale.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Extra Glace}
+          - {gcd: Gel}
+          - {gcd: Extra Feu}
+          - {gcd: Brasier}
+          - {gcd: Brasier}
+          - {gcd: Astre flamboyant}
+          - {repete: "en boucle"}
+      - id: bouger
+        titre: "Un déplacement prévu"
+        note: >-
+          Triple sort rend les trois sorts suivants instantanés : la phase de feu continue pendant que vous courez.
+          Sinon, gardez Xénoglossie, Paradoxe ou Foudre pour ce moment.
+        source: game.jobs.mage-noir.a-garder
+        nature: composee
+        pas:
+          - {entre: [Triple sort]}
+          - {gcd: Giga Feu}
+          - {repete: "× 3, en courant"}
+  90:
+    phases:
+      - id: feu
+        titre: "Phase de feu"
+        note: >-
+          Méga Feu ouvre la phase, souvent instantané grâce à Pyromane. Paradoxe se place où vous voulez : gardez-le pour un déplacement.
+          Feu du désespoir vide les PM : toujours en dernier. Déduit de la boucle du niveau 100, sans Astre flamboyant.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Feu}
+          - {gcd: Giga Feu}
+          - {repete: "× 6"}
+          - {gcd: Paradoxe}
+          - {gcd: Feu du désespoir}
+          - {repete: "puis la glace"}
+      - id: glace
+        titre: "Phase de glace"
+        note: >-
+          Méga Glace fait passer en glace (instantanée avec Magie prompte ou Triple sort), Giga Glace donne les 3 Cœurs ombraux, Paradoxe est gratuit.
+          Foudre se relance quand son effet va finir, en glace comme en feu. Repartez au feu PM pleins.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Glace}
+          - {gcd: Giga Glace}
+          - {gcd: Paradoxe}
+          - {gcd: Foudre}
+          - {repete: "puis le feu"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Cercle posé et Amplificateur avant la phase de feu ; restez dans le cercle. PM vides, Vasque de mana rend tout : une seconde phase de feu.
+          Dépensez vos Polyglottes avec Xénoglossie pendant ce temps. Vasque revient en 100 s : lancez-la dès qu'elle est prête.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Manalignements, Amplificateur]}
+          - {repete: "phase de feu"}
+          - {gcd: Feu du désespoir, entre: [Vasque de mana]}
+          - {gcd: Giga Feu}
+          - {repete: "× 6"}
+          - {gcd: Paradoxe}
+          - {gcd: Feu du désespoir}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Gel donne les Cœurs ombraux qui permettent deux Brasier à la suite.
+          Extra Foudre en place, Infect pour dépenser le Polyglotte. Vasque de mana, PM vides : deux Brasier de plus.
+          Déduit du niveau 100, sans Astre flamboyant ; à 2 ennemis, gardez la boucle normale.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Glace}
+          - {gcd: Gel}
+          - {gcd: Extra Feu}
+          - {gcd: Brasier}
+          - {gcd: Brasier}
+          - {repete: "en boucle"}
+      - id: bouger
+        titre: "Un déplacement prévu"
+        note: >-
+          Triple sort rend les trois sorts suivants instantanés : la phase de feu continue pendant que vous courez.
+          Sinon, gardez Xénoglossie, Paradoxe ou Foudre pour ce moment.
+        source: game.jobs.mage-noir.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Triple sort]}
+          - {gcd: Giga Feu}
+          - {repete: "× 3, en courant"}
+  80:
+    phases:
+      - id: feu
+        titre: "Phase de feu"
+        note: >-
+          Méga Feu ouvre la phase. Giga Feu en boucle ; quand les PM ne suffisent plus, Feu du désespoir prend ce qui reste et termine la phase.
+          Déduit de la boucle du niveau 100 : ni Paradoxe ni Astre flamboyant à ce niveau.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Feu}
+          - {gcd: Giga Feu}
+          - {repete: "tant qu'il y a des PM"}
+          - {gcd: Feu du désespoir}
+          - {repete: "puis la glace"}
+      - id: glace
+        titre: "Phase de glace"
+        note: >-
+          Méga Glace fait passer en glace (instantanée avec Magie prompte ou Triple sort), Giga Glace donne les 3 Cœurs ombraux.
+          Foudre se relance quand son effet va finir, en glace comme en feu. Repartez au feu PM pleins.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Glace}
+          - {gcd: Giga Glace}
+          - {gcd: Foudre}
+          - {repete: "puis le feu"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Cercle posé avant la phase de feu ; restez dedans. PM vides, Vasque de mana rend tout : une seconde phase de feu.
+          Dépensez vos Polyglottes avec Xénoglossie pendant ce temps.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Manalignements]}
+          - {repete: "phase de feu"}
+          - {gcd: Feu du désespoir, entre: [Vasque de mana]}
+          - {gcd: Giga Feu}
+          - {repete: "tant qu'il y a des PM"}
+          - {gcd: Feu du désespoir}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Gel donne les Cœurs ombraux qui permettent deux Brasier à la suite.
+          Extra Foudre en place, Infect pour dépenser le Polyglotte. Vasque de mana, PM vides : deux Brasier de plus.
+          Déduit du niveau 100 ; à 2 ennemis, gardez la boucle normale.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Glace}
+          - {gcd: Gel}
+          - {gcd: Extra Feu}
+          - {gcd: Brasier}
+          - {gcd: Brasier}
+          - {repete: "en boucle"}
+      - id: bouger
+        titre: "Un déplacement prévu"
+        note: >-
+          Triple sort rend les trois sorts suivants instantanés : la phase de feu continue pendant que vous courez.
+          Sinon, gardez Xénoglossie ou Foudre pour ce moment.
+        source: game.jobs.mage-noir.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Triple sort]}
+          - {gcd: Giga Feu}
+          - {repete: "× 3, en courant"}
+  70:
+    phases:
+      - id: feu
+        titre: "Phase de feu"
+        note: >-
+          Méga Feu ouvre la phase. Giga Feu en boucle jusqu'à ce que les PM ne suffisent plus : pas encore de Feu du désespoir.
+          Déduit de la boucle du niveau 100.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Feu}
+          - {gcd: Giga Feu}
+          - {repete: "tant qu'il y a des PM"}
+          - {repete: "puis la glace"}
+      - id: glace
+        titre: "Phase de glace"
+        note: >-
+          Méga Glace fait passer en glace (instantanée avec Magie prompte ou Triple sort), Giga Glace donne les 3 Cœurs ombraux.
+          Foudre se relance quand son effet va finir, en glace comme en feu. Infect dès qu'un Polyglotte est là. Repartez au feu PM pleins.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Glace}
+          - {gcd: Giga Glace}
+          - {gcd: Foudre}
+          - {repete: "puis le feu"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Cercle posé avant la phase de feu ; restez dedans. PM vides, Vasque de mana rend tout : une seconde phase de feu.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Manalignements]}
+          - {repete: "phase de feu"}
+          - {gcd: Giga Feu, entre: [Vasque de mana]}
+          - {gcd: Giga Feu}
+          - {repete: "tant qu'il y a des PM"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Gel donne les Cœurs ombraux qui permettent deux Brasier à la suite.
+          Extra Foudre en place, Infect dès qu'un Polyglotte est là. Vasque de mana, PM vides : deux Brasier de plus.
+          Déduit du niveau 100 ; à 2 ennemis, gardez la boucle normale.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Glace}
+          - {gcd: Gel}
+          - {gcd: Extra Feu}
+          - {gcd: Brasier}
+          - {gcd: Brasier}
+          - {repete: "en boucle"}
+      - id: bouger
+        titre: "Un déplacement prévu"
+        note: >-
+          Triple sort rend les trois sorts suivants instantanés : la phase de feu continue pendant que vous courez.
+          Sinon, gardez Foudre pour ce moment.
+        source: game.jobs.mage-noir.a-garder
+        nature: derivee
+        pas:
+          - {entre: [Triple sort]}
+          - {gcd: Giga Feu}
+          - {repete: "× 3, en courant"}
+  60:
+    phases:
+      - id: feu
+        titre: "Phase de feu"
+        note: >-
+          Méga Feu ouvre la phase. Giga Feu en boucle jusqu'à ce que les PM ne suffisent plus.
+          Déduit de la boucle du niveau 100.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Feu}
+          - {gcd: Giga Feu}
+          - {repete: "tant qu'il y a des PM"}
+          - {repete: "puis la glace"}
+      - id: glace
+        titre: "Phase de glace"
+        note: >-
+          Méga Glace fait passer en glace (instantanée avec Magie prompte), Giga Glace donne les 3 Cœurs ombraux.
+          Foudre se relance quand son effet va finir, en glace comme en feu. Repartez au feu PM pleins.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Méga Glace}
+          - {gcd: Giga Glace}
+          - {gcd: Foudre}
+          - {repete: "puis le feu"}
+      - id: rafale
+        titre: "Toutes les 2 min"
+        note: >-
+          Cercle posé avant la phase de feu ; restez dedans. PM vides, Vasque de mana rend tout : une seconde phase de feu.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Manalignements]}
+          - {repete: "phase de feu"}
+          - {gcd: Giga Feu, entre: [Vasque de mana]}
+          - {gcd: Giga Feu}
+          - {repete: "tant qu'il y a des PM"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Gel donne les Cœurs ombraux qui permettent deux Brasier à la suite.
+          Extra Foudre en place. Vasque de mana, PM vides : deux Brasier de plus.
+          Déduit du niveau 100 ; à 2 ennemis, gardez la boucle normale.
+        source: game.jobs.mage-noir.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Extra Glace}
+          - {gcd: Gel}
+          - {gcd: Extra Feu}
+          - {gcd: Brasier}
+          - {gcd: Brasier}
+          - {repete: "en boucle"}
+  50:
+    phases:
+      - id: feu
+        titre: "Phase de feu"
+        note: >-
+          Méga Feu ouvre la phase, puis Feu en boucle tant que les PM suffisent. Quand Pyromane allume Méga Feu, lancez-le : instantané et gratuit.
+          Composé d'après la règle « avant le niveau 60, alterner feu et glace » et les infobulles.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Méga Feu}
+          - {gcd: Feu}
+          - {repete: "tant qu'il y a des PM"}
+          - {repete: "puis la glace"}
+      - id: glace
+        titre: "Phase de glace"
+        note: >-
+          Méga Glace fait passer en glace (instantanée avec Magie prompte). Si vos PM ne sont pas pleins, ajoutez une Glace avant de repartir au feu.
+          Foudre se relance quand son effet va finir, en glace comme en feu.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Méga Glace}
+          - {gcd: Foudre}
+          - {repete: "PM pleins, puis le feu"}
+      - id: rafale
+        titre: "Vasque de mana"
+        note: >-
+          PM vides en phase de feu, Vasque de mana rend tout : continuez le feu sans passer par la glace. Pas encore de cercle à ce niveau.
+        source: game.jobs.mage-noir.competences-1-50
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Feu, entre: [Vasque de mana]}
+          - {gcd: Feu}
+          - {repete: "tant qu'il y a des PM"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis. Extra Glace puis Gel refont les PM ; Extra Feu en boucle, et Brasier pour finir : il prend tous les PM restants.
+          Extra Foudre en place. Un ordre valable, composé d'après les infobulles ; à 2 ennemis, gardez la boucle normale.
+        source: game.jobs.mage-noir.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Extra Glace}
+          - {gcd: Gel}
+          - {gcd: Extra Feu}
+          - {repete: "tant qu'il y a des PM"}
+          - {gcd: Brasier}
+          - {repete: "en boucle"}
