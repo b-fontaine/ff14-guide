@@ -1,0 +1,673 @@
+# Fiche du Guerrier : partie éditoriale du guide du job (format : tools/jobs/README.md).
+# Brouillon : à relire par le propriétaire avant publication.
+# Les noms, niveaux, recharges et descriptions officielles viennent des données du jeu ;
+# chaque phrase `quand` et chaque texte du mode d'emploi s'appuient sur une note citée dans `sources`
+# ou sur l'infobulle officielle de l'action. Les gains et coûts de jauge (10, 20, 50) se lisent dans
+# les infobulles. Les infobulles lues sont celles du niveau 100 : aux paliers bas, la fiche retire
+# ce qu'un trait plus tardif apporte (niveaux des traits : sources/game/jobs-tanks.md#guerrier).
+brouillon: true
+sources:
+  - game.jobs.guerrier.rotation
+  - game.jobs.guerrier.a-lancer-des-que-possible
+  - game.jobs.guerrier.a-garder
+  - game.jobs.guerrier.competences
+  - game.jobs.guerrier.specificites
+  - game.jobs.guerrier.carrefour
+  - game.roles.tank.bien-jouer
+  - game.roles.tank.erreurs-frequentes
+  - game.roles.tank.actions-de-role
+  - game.roles.notions-de-combat.gcd-et-ogcd
+
+titres_familles:
+  rafale: "Rafale et coups à recharge"
+
+mode_d_emploi:
+  - titre: "À quoi sert le Guerrier"
+    texte: >-
+      C'est le tank à la hache : beaucoup de points de vie, et des soins qu'il se donne lui-même.
+      Il encaisse, tient les ennemis sur lui et frappe fort. C'est le tank le plus simple à prendre
+      en main : un seul bonus à entretenir et une jauge à dépenser.
+  - titre: "Le rythme : GCD et actions entre deux"
+    texte: >-
+      Le GCD est le rythme commun de 2,5 s : un coup, puis le suivant. Les aptitudes, qui ont
+      leur propre recharge, se glissent entre deux coups, deux au plus. Toutes vos défenses et
+      vos soins sont des aptitudes : ils ne vous font pas perdre de coup.
+  - titre: "Le combo et Vent de tempête : +10 % de dégâts"
+    texte: >-
+      Coup puissant, Mutilation, puis un troisième coup au choix. Œil de la tempête (niveau 50) donne
+      Vent de tempête pendant 30 s, 60 s au plus en cumulant : tant qu'il dure, vous frappez 10 % plus
+      fort. Couperet de justice vous soigne et remplit mieux la jauge. La règle : Œil de la tempête
+      quand il reste moins de 15 s à Vent de tempête, Couperet de justice le reste du temps.
+  - titre: "La jauge de la bête (niveau 35)"
+    texte: >-
+      Le combo la remplit : 10 avec Mutilation, 20 avec Couperet de justice, 10 avec Œil de la tempête.
+      Cri de guerre en donne 50 d'un coup. Sape-fendeur (une cible) et Décimation (plusieurs ennemis)
+      en coûtent 50 : ce sont vos gros coups. Ne laissez pas la jauge se remplir à ras bord, le surplus
+      est perdu.
+  - titre: "La rafale : Relâchement bestial, toutes les 60 s"
+    texte: >-
+      À partir du niveau 70, Relâchement bestial offre trois Sape-fendeur gratuits, qui frappent à coup
+      sûr au plus fort (coup « critique et net »). Lancez-le à chaque recharge, avec Vent de tempête actif
+      et 50 de jauge ou moins. Viennent ensuite Griffade primitive (niveau 90), Dévastateur (niveau 100)
+      et Trépidation bestiale (niveau 96). Avant le niveau 70, Berserk rend vos trois prochains coups
+      critiques et nets, mais pas gratuits.
+  - titre: "Se soigner soi-même"
+    texte: >-
+      C'est la force du job. Couperet de justice rend des PV à chaque combo. Intuition fougueuse
+      (Intuition pure avant le niveau 82) revient toutes les 25 s : pendant quelques secondes, vous
+      subissez moins de dégâts et chaque coup vous rend des PV. Équilibre est un gros soin toutes les 60 s.
+      Frisson de la bataille augmente vos PV de 20 % pendant 10 s.
+  - titre: "Se protéger : une défense par pull"
+    texte: >-
+      Les défenses ne suivent pas une rotation : on les place devant un gros pull ou un gros coup
+      annoncé. Alternez Rempart et Damnation (Représailles avant le niveau 92) au lieu de les empiler,
+      pour en avoir encore une au pull suivant. Intuition fougueuse, elle, se lance sans compter :
+      c'est une action de routine.
+  - titre: "Holmgang : l'invulnérabilité"
+    texte: >-
+      Pendant 10 s, la plupart des attaques ne peuvent pas faire descendre vos PV sous 1. Pas de
+      contrepartie, et c'est l'invulnérabilité de tank qui revient le plus vite (4 minutes). Mais
+      l'effet ne vous soigne pas : vous en sortez souvent avec 1 PV. Enchaînez sur Équilibre et
+      Intuition fougueuse, et prévenez le soigneur. Si vous ciblez un ennemi, il est entravé sur place.
+  - titre: "Tenir les ennemis"
+    texte: >-
+      Activez Défi avant le premier pull. Commencez par un seul groupe de monstres pour
+      voir si le soigneur suit, puis gardez les ennemis face à vous, dos au groupe. Un monstre part
+      sur un allié : Provocation.
+  - titre: "La version simple qui suffit en donjon"
+    texte: >-
+      Le combo en boucle, en finissant par Œil de la tempête quand Vent de tempête va tomber.
+      Sape-fendeur dès 50 de jauge. Relâchement bestial et Révolte à chaque recharge. Face à plusieurs
+      ennemis, Domination puis Tempête de mithril. Et la protection : Intuition fougueuse dès qu'elle
+      est prête, une grande défense par pull.
+  - titre: "Les erreurs fréquentes"
+    texte: >-
+      Oublier Défi : les monstres partent sur les autres. Laisser tomber Vent de tempête. Laisser la
+      jauge ou les charges de Cri de guerre pleines. Empiler toutes les défenses sur le même pull.
+      Lancer Débarrassage juste après une défense : il la retire. Lancer Holmgang sans soin derrière.
+
+actions:
+  # --- Dégâts : en continu
+  Coup puissant:
+    famille: degats
+    priorite: toujours
+    fait: "Premier coup du combo."
+    quand: "En boucle : Coup puissant, Mutilation, puis Œil de la tempête ou Couperet de justice."
+  Mutilation:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Deuxième coup du combo ; donne 10 de jauge."
+    quand: "Juste après Coup puissant."
+  Œil de la tempête:
+    famille: degats
+    priorite: toujours
+    fait: "Troisième coup du combo ; donne Vent de tempête (+10 % de dégâts) pour 30 s, 60 s au plus, et 10 de jauge."
+    quand: "Après Mutilation, quand Vent de tempête est absent ou qu'il lui reste moins de 15 s."
+  Couperet de justice:
+    famille: degats
+    priorite: toujours
+    fait: "Troisième coup du combo ; vous rend des PV et donne 20 de jauge."
+    quand: "Après Mutilation, tant que Vent de tempête a encore plus de 15 s."
+  Sape-fendeur:
+    lignee: [Bête intérieure, Sape-fendeur]
+    famille: degats
+    priorite: toujours
+    pastille: "50 de jauge"
+    fait: "Très forte attaque ; coûte 50 de jauge de la bête. Gratuite sous Relâchement bestial."
+    quand: "Dès 50 de jauge ; trois fois de suite sous Relâchement bestial."
+    par_palier:
+      50: &sape-sans-relachement
+        fait: "Forte attaque ; coûte 50 de jauge de la bête."
+        quand: "Dès 50 de jauge ; de préférence sous Berserk."
+      60: *sape-sans-relachement
+  Domination:
+    famille: degats
+    priorite: toujours
+    fait: "Frappe les ennemis alentour et augmente l'inimitié ; se poursuit par Tempête de mithril."
+    quand: "À partir de 3 ennemis, à la place du combo."
+    par_palier:
+      50: &domination-groupe {quand: "Face à un groupe d'ennemis, à la place du combo."}
+      60: *domination-groupe
+      70: *domination-groupe
+      80: *domination-groupe
+      90: *domination-groupe
+  Tempête de mithril:
+    famille: degats
+    priorite: toujours
+    memo: false
+    fait: "Suite de Domination, sur les ennemis alentour ; donne Vent de tempête pour 30 s et 20 de jauge."
+    quand: "Juste après Domination."
+    par_palier:
+      50: &tempete-sans-jauge {fait: "Suite de Domination, sur les ennemis alentour ; donne Vent de tempête pour 30 s."}
+      60: *tempete-sans-jauge
+      70: *tempete-sans-jauge
+  Décimation:
+    lignee: [Cyclone de fer, Décimation]
+    famille: degats
+    priorite: toujours
+    pastille: "50 de jauge"
+    fait: "Frappe les ennemis alentour ; coûte 50 de jauge de la bête. Gratuite sous Relâchement bestial."
+    quand: "À partir de 4 ennemis, à la place de Sape-fendeur."
+    par_palier:
+      50:
+        fait: "Frappe les ennemis alentour ; coûte 50 de jauge de la bête."
+        quand: "Face à un groupe d'ennemis, à la place de Bête intérieure."
+      60:
+        fait: "Frappe les ennemis alentour ; coûte 50 de jauge de la bête."
+        quand: "Face à un groupe d'ennemis, à la place de Sape-fendeur."
+      70: &decimation-groupe {quand: "Face à un groupe d'ennemis, à la place de Sape-fendeur."}
+      80: *decimation-groupe
+      90: *decimation-groupe
+
+  # --- Dégâts : la rafale et les coups à recharge
+  Relâchement bestial:
+    lignee: [Berserk, Relâchement bestial]
+    famille: rafale
+    priorite: pret
+    fait: "Trois degrés pendant 15 s : trois Sape-fendeur ou Décimation gratuits, critiques et nets. Allonge Vent de tempête de 10 s et prépare Griffade primitive, puis Trépidation bestiale."
+    quand: "À chaque recharge, avec Vent de tempête actif et 50 de jauge ou moins."
+    par_palier:
+      50: &berserk
+        fait: "Trois degrés pendant 15 s : vos trois prochains coups d'arme sont critiques et nets."
+        quand: "À chaque recharge, avec la jauge bien remplie pour y placer vos gros coups."
+      60: *berserk
+      70: &relachement-seul {fait: "Trois degrés pendant 15 s : trois Sape-fendeur ou Décimation gratuits, critiques et nets. Allonge Vent de tempête de 10 s."}
+      80: *relachement-seul
+      90: {fait: "Trois degrés pendant 15 s : trois Sape-fendeur ou Décimation gratuits, critiques et nets. Allonge Vent de tempête de 10 s et prépare Griffade primitive."}
+  Trépidation bestiale:
+    famille: rafale
+    priorite: pret
+    pastille: "suite"
+    fait: "Forte attaque sur les ennemis alentour ; prend la place de Relâchement bestial après trois Sape-fendeur ou Décimation gratuits."
+    quand: "Dès que le bouton s'allume, entre deux coups ; dans les 30 s."
+  Griffade primitive:
+    famille: rafale
+    priorite: pret
+    pastille: "après Relâchement"
+    fait: "Bond sur la cible et très forte attaque, critique et nette, qui touche aussi les ennemis autour. Prépare Dévastateur."
+    quand: "Une fois par Relâchement bestial, dans les 30 s ; puis Dévastateur."
+    par_palier:
+      90:
+        fait: "Bond sur la cible et très forte attaque, critique et nette, qui touche aussi les ennemis autour."
+        quand: "Une fois par Relâchement bestial, dans les 30 s."
+  Dévastateur:
+    famille: rafale
+    priorite: pret
+    memo: false
+    pastille: "suite"
+    fait: "Prend la place de Griffade primitive : très forte attaque, critique et nette, sur la cible et les ennemis autour."
+    quand: "Dans les 20 s qui suivent Griffade primitive."
+  Cri de guerre:
+    famille: rafale
+    priorite: pret
+    pastille: "60 s ×2"
+    fait: "Remplit la jauge de 50 et donne Chaos naissant pour 30 s : le prochain Sape-fendeur devient Chaos intérieur. Deux charges."
+    quand: "Avant que les deux charges ne soient pleines, avec 50 de jauge ou moins ; de préférence dans la rafale."
+    par_palier:
+      50: &cri-sans-chaos
+        fait: "Remplit la jauge de 50. Deux charges."
+        quand: "Avant que les deux charges ne soient pleines, avec 50 de jauge ou moins."
+      60: *cri-sans-chaos
+      70: *cri-sans-chaos
+  Chaos intérieur:
+    famille: rafale
+    priorite: pret
+    pastille: "50 de jauge"
+    fait: "Prend la place de Sape-fendeur après Cri de guerre : attaque encore plus forte, critique et nette. Raccourcit de 5 s la recharge de Cri de guerre."
+    quand: "Dans les 30 s qui suivent Cri de guerre ; de préférence dans la rafale."
+  Cyclone chaotique:
+    famille: rafale
+    priorite: pret
+    memo: false
+    pastille: "50 de jauge"
+    fait: "Prend la place de Décimation après Cri de guerre : frappe les ennemis alentour, critique et net. Raccourcit de 5 s la recharge de Cri de guerre."
+    quand: "Face à un groupe d'ennemis, à la place de Chaos intérieur."
+  Révolte:
+    famille: rafale
+    priorite: pret
+    fait: "Forte attaque à glisser entre deux coups. Même recharge qu'Orogenèse."
+    quand: "À chaque recharge."
+    par_palier:
+      70: &revolte-seule {fait: "Forte attaque à glisser entre deux coups."}
+      80: *revolte-seule
+  Orogenèse:
+    famille: rafale
+    priorite: pret
+    fait: "Comme Révolte, mais sur les ennemis alentour. Même recharge que Révolte."
+    quand: "À partir de 3 ennemis, à la place de Révolte."
+    par_palier:
+      90: {quand: "Face à un groupe d'ennemis, à la place de Révolte."}
+  Assaut violent:
+    famille: rafale
+    priorite: pret
+    pastille: "30 s ×3"
+    fait: "Vous amène d'un bond sur la cible et la frappe ; trois charges."
+    quand: "Dans la rafale, et avant que les trois charges ne soient pleines. Sert aussi à rejoindre un ennemi."
+    par_palier:
+      70: &assaut-deux-charges
+        pastille: "30 s ×2"
+        fait: "Vous amène d'un bond sur la cible et la frappe ; deux charges."
+        quand: "Dans la rafale, et avant que les deux charges ne soient pleines. Sert aussi à rejoindre un ennemi."
+      80: *assaut-deux-charges
+
+  # --- Se protéger
+  Intuition fougueuse:
+    lignee: [Intuition pure, Intuition fougueuse]
+    famille: se-proteger
+    priorite: pret
+    fait: "Réduit de 10 % vos dégâts subis pendant 8 s ; chacun de vos coups vous rend des PV ; ajoute une barrière."
+    quand: "Sans compter : à chaque pull et avant chaque gros coup. C'est une action de routine."
+    par_palier:
+      60: &intuition-pure {fait: "Réduit de 10 % vos dégâts subis pendant 6 s ; chacun de vos coups vous rend des PV."}
+      70: *intuition-pure
+      80: *intuition-pure
+  Rempart:
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 20 % vos dégâts subis pendant 20 s."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Damnation, pas en même temps."
+    par_palier:
+      50: &rempart-represailles {quand: "Gros pull ou gros coup annoncé ; en alternance avec Représailles, pas en même temps."}
+      60: *rempart-represailles
+      70: *rempart-represailles
+      80: *rempart-represailles
+      90: *rempart-represailles
+  Damnation:
+    lignee: [Représailles, Damnation]
+    famille: se-proteger
+    priorite: moment
+    fait: "Réduit de 40 % vos dégâts subis pendant 15 s et riposte à chaque coup physique reçu ; vous rend ensuite des PV pendant 15 s."
+    quand: "Gros pull ou gros coup annoncé ; en alternance avec Rempart."
+    par_palier:
+      50: &represailles {fait: "Réduit de 30 % vos dégâts subis pendant 15 s et riposte à chaque coup physique reçu."}
+      60: *represailles
+      70: *represailles
+      80: *represailles
+      90: *represailles
+  Frisson de la bataille:
+    famille: se-proteger
+    priorite: moment
+    fait: "Augmente de 20 % vos PV maximums pendant 10 s et vous rend ce supplément ; les soins que vous recevez sont 20 % plus forts."
+    quand: "Juste avant un très gros coup, ou quand vos PV sont bas."
+    par_palier:
+      50: &frisson-simple {fait: "Augmente de 20 % vos PV maximums pendant 10 s et vous rend ce supplément."}
+      60: *frisson-simple
+      70: *frisson-simple
+  Équilibre:
+    famille: se-proteger
+    priorite: moment
+    fait: "Vous rend beaucoup de PV d'un coup, puis un peu pendant 15 s."
+    quand: "Quand vos PV sont bas ; juste après Holmgang."
+    par_palier:
+      60: &equilibre-simple {fait: "Vous rend beaucoup de PV d'un coup."}
+      70: *equilibre-simple
+      80: *equilibre-simple
+  Portée de bras:
+    famille: se-proteger
+    priorite: moment
+    fait: "Annule la plupart des projections et attractions pendant 6 s."
+    quand: "Juste avant une projection annoncée."
+  Holmgang:
+    famille: se-proteger
+    priorite: urgence
+    fait: "Pendant 10 s, la plupart des attaques ne peuvent pas faire descendre vos PV sous 1. Entrave l'ennemi ciblé."
+    quand: "Coup qui vous tuerait, ou dernier recours. Vous en sortez souvent à 1 PV : Équilibre et Intuition fougueuse tout de suite après."
+    par_palier:
+      50: {quand: "Coup qui vous tuerait, ou dernier recours. Vous en sortez souvent à 1 PV : il faut des soins tout de suite après."}
+      60: &holmgang-intuition-pure {quand: "Coup qui vous tuerait, ou dernier recours. Vous en sortez souvent à 1 PV : Équilibre et Intuition pure tout de suite après."}
+      70: *holmgang-intuition-pure
+      80: *holmgang-intuition-pure
+
+  # --- Protéger le groupe
+  Débarrassage:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Barrière sur vous et les équipiers alentour, égale à 15 % des PV, pendant 30 s ; plus un soin immédiat et un soin sur 15 s."
+    quand: "Avant des dégâts de zone, équipiers près de vous. Attention : il retire Frisson de la bataille, Damnation et Intuition fougueuse s'ils sont actifs."
+    par_palier:
+      70:
+        fait: "Barrière sur vous et les équipiers alentour."
+        quand: "Avant des dégâts de zone, avec les équipiers près de vous."
+      80: &debarrassage-avant-92 {quand: "Avant des dégâts de zone, avec les équipiers près de vous. Évitez de le lancer pendant une autre de vos défenses."}
+      90: *debarrassage-avant-92
+  Rétorsion:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant 15 s."
+    quand: "Dégâts de groupe ou gros coup, avec les ennemis à portée."
+    par_palier:
+      50: &retorsion-courte {fait: "Réduit de 10 % les dégâts infligés par les ennemis alentour pendant quelques secondes."}
+      60: *retorsion-courte
+      70: *retorsion-courte
+      80: *retorsion-courte
+      90: *retorsion-courte
+  Exaltation naissante:
+    famille: proteger-groupe
+    priorite: moment
+    fait: "Pendant 8 s, vos coups vous rendent des PV et l'équipier ciblé reçoit les mêmes soins ; il subit 10 % de dégâts en moins et gagne une barrière. Même recharge qu'Intuition fougueuse."
+    quand: "Sur un allié en danger, notamment l'autre tank ; à la place d'Intuition fougueuse."
+    par_palier:
+      80:
+        fait: "Pendant quelques secondes, vos coups vous rendent des PV et l'équipier ciblé reçoit les mêmes soins. Même recharge qu'Intuition pure."
+        quand: "Sur un allié en danger, notamment l'autre tank ; à la place d'Intuition pure."
+
+  # --- Tenir les ennemis
+  Défi:
+    famille: tenir-ennemis
+    priorite: toujours
+    pastille: "posture"
+    fait: "Posture de tank : augmente fortement l'inimitié que vous générez."
+    quand: "À activer avant le premier pull."
+  Tomahawk:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Attaque à distance qui augmente l'inimitié envers vous."
+    quand: "Pour attirer un ennemi éloigné, ou ouvrir le combat."
+  Provocation:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Vous place en tête de la liste d'inimitié de la cible."
+    quand: "Pour reprendre un ennemi parti sur un allié."
+  Interjection:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Interrompt l'incantation de la cible."
+    quand: "Sur une incantation dangereuse."
+  Coup bas:
+    famille: tenir-ennemis
+    priorite: moment
+    fait: "Étourdit la cible pendant 5 s."
+    quand: "Pour étourdir un ennemi dangereux."
+  Dérobade:
+    famille: tenir-ennemis
+    priorite: moment
+    memo: false
+    fait: "Transfère 25 % de votre inimitié à l'équipier ciblé."
+    quand: "En raid à deux tanks, après la Provocation de l'autre tank."
+
+paliers:
+  100:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Finissez le combo par Œil de la tempête quand il reste moins de 15 s à Vent de tempête, sinon par Couperet de justice.
+          Sape-fendeur dès 50 de jauge. Révolte à chaque recharge.
+        source: game.jobs.guerrier.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Œil de la tempête, entre: [Révolte]}
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Couperet de justice}
+          - {gcd: Sape-fendeur}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Entrez avec Vent de tempête actif et 50 de jauge ou moins : les trois Sape-fendeur sont gratuits.
+          Ordre conseillé, composé d'après les priorités de The Balance ; l'ouverture exacte du guide n'a pas été lue.
+          Les charges d'Assaut violent qui restent se glissent ici aussi.
+        source: game.jobs.guerrier.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {entre: [Relâchement bestial]}
+          - {gcd: Sape-fendeur, entre: [Révolte, Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Trépidation bestiale]}
+          - {gcd: Griffade primitive}
+          - {gcd: Dévastateur, entre: [Cri de guerre]}
+          - {gcd: Chaos intérieur}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          À partir de 3 ennemis ; à 2 ou moins, la boucle normale. Décimation à partir de 4 ; à 3, gardez Sape-fendeur.
+          Orogenèse remplace Révolte.
+        source: game.jobs.guerrier.rotation
+        nature: composee
+        memo: true
+        pas:
+          - {gcd: Domination}
+          - {gcd: Tempête de mithril, entre: [Orogenèse]}
+          - {gcd: Décimation}
+          - {repete: "en boucle"}
+  90:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Finissez le combo par Œil de la tempête quand il reste moins de 15 s à Vent de tempête, sinon par Couperet de justice.
+          Sape-fendeur dès 50 de jauge. Révolte à chaque recharge.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Œil de la tempête, entre: [Révolte]}
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Couperet de justice}
+          - {gcd: Sape-fendeur}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Entrez avec Vent de tempête actif et 50 de jauge ou moins : les trois Sape-fendeur sont gratuits.
+          Ordre conseillé, déduit de la rafale du niveau 100 : ni Trépidation bestiale ni Dévastateur à ce niveau.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Relâchement bestial]}
+          - {gcd: Sape-fendeur, entre: [Révolte, Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Assaut violent]}
+          - {gcd: Sape-fendeur}
+          - {gcd: Griffade primitive, entre: [Cri de guerre]}
+          - {gcd: Chaos intérieur}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Décimation dès 50 de jauge. Orogenèse remplace Révolte.
+          Sous Relâchement bestial, trois Décimation gratuites.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Domination}
+          - {gcd: Tempête de mithril, entre: [Orogenèse]}
+          - {gcd: Décimation}
+          - {repete: "en boucle"}
+  80:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Finissez le combo par Œil de la tempête quand il reste moins de 15 s à Vent de tempête, sinon par Couperet de justice.
+          Sape-fendeur dès 50 de jauge. Révolte à chaque recharge.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Œil de la tempête, entre: [Révolte]}
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Couperet de justice}
+          - {gcd: Sape-fendeur}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Entrez avec Vent de tempête actif et 50 de jauge ou moins : les trois Sape-fendeur sont gratuits.
+          Ordre conseillé, déduit de la rafale du niveau 100 : pas encore de Griffade primitive.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Relâchement bestial]}
+          - {gcd: Sape-fendeur, entre: [Révolte, Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Cri de guerre]}
+          - {gcd: Chaos intérieur}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Décimation dès 50 de jauge.
+          Sous Relâchement bestial, trois Décimation gratuites.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Domination}
+          - {gcd: Tempête de mithril}
+          - {gcd: Décimation}
+          - {repete: "en boucle"}
+  70:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Hors rafale. Finissez le combo par Œil de la tempête quand il reste moins de 15 s à Vent de tempête, sinon par Couperet de justice.
+          Sape-fendeur dès 50 de jauge. Révolte à chaque recharge.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Œil de la tempête, entre: [Révolte]}
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Couperet de justice}
+          - {gcd: Sape-fendeur}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Entrez avec Vent de tempête actif et 50 de jauge ou moins : les trois Sape-fendeur sont gratuits.
+          Ordre conseillé, déduit de la rafale du niveau 100 : Cri de guerre ne donne encore que de la jauge, pour un quatrième Sape-fendeur.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Relâchement bestial]}
+          - {gcd: Sape-fendeur, entre: [Révolte, Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Assaut violent]}
+          - {gcd: Sape-fendeur, entre: [Cri de guerre]}
+          - {gcd: Sape-fendeur}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Ce combo ne remplit pas encore la jauge (niveau 74) :
+          Décimation vient avec Cri de guerre, et gratuitement sous Relâchement bestial.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Domination}
+          - {gcd: Tempête de mithril, entre: [Cri de guerre]}
+          - {gcd: Décimation}
+          - {repete: "en boucle"}
+  60:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Finissez le combo par Œil de la tempête quand il reste moins de 15 s à Vent de tempête, sinon par Couperet de justice.
+          Sape-fendeur dès 50 de jauge.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Œil de la tempête}
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Couperet de justice}
+          - {gcd: Sape-fendeur}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Berserk rend vos trois prochains coups critiques et nets, mais pas gratuits : arrivez avec la jauge bien remplie
+          et un Cri de guerre prêt. Ordre conseillé, déduit des infobulles : sans jauge, les coups du combo en profitent aussi.
+        source: game.jobs.guerrier.competences
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Relâchement bestial]}
+          - {gcd: Sape-fendeur}
+          - {gcd: Sape-fendeur, entre: [Cri de guerre]}
+          - {gcd: Sape-fendeur}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Ce combo ne remplit pas encore la jauge (niveau 74) :
+          Décimation vient avec Cri de guerre.
+        source: game.jobs.guerrier.competences
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Domination}
+          - {gcd: Tempête de mithril, entre: [Cri de guerre]}
+          - {gcd: Décimation}
+          - {repete: "en boucle"}
+  50:
+    phases:
+      - id: boucle
+        titre: "Boucle"
+        note: >-
+          Finissez le combo par Œil de la tempête quand il reste moins de 15 s à Vent de tempête, sinon par Couperet de justice.
+          Bête intérieure dès 50 de jauge.
+        source: game.jobs.guerrier.rotation
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Œil de la tempête}
+          - {gcd: Coup puissant}
+          - {gcd: Mutilation}
+          - {gcd: Couperet de justice}
+          - {gcd: Sape-fendeur}
+          - {repete: "en boucle"}
+      - id: rafale
+        titre: "Toutes les 60 s"
+        note: >-
+          Berserk rend vos trois prochains coups critiques et nets, mais pas gratuits : arrivez avec la jauge bien remplie
+          et un Cri de guerre prêt. Ordre conseillé, déduit des infobulles : sans jauge, les coups du combo en profitent aussi.
+        source: game.jobs.guerrier.competences
+        nature: derivee
+        memo: true
+        pas:
+          - {entre: [Relâchement bestial]}
+          - {gcd: Sape-fendeur}
+          - {gcd: Sape-fendeur, entre: [Cri de guerre]}
+          - {gcd: Sape-fendeur}
+          - {repete: "puis la boucle"}
+      - id: zone
+        titre: "Plusieurs ennemis"
+        note: >-
+          Face à un groupe d'ennemis. Ce combo ne remplit pas encore la jauge (niveau 74) :
+          Cyclone de fer vient avec Cri de guerre.
+        source: game.jobs.guerrier.competences
+        nature: derivee
+        memo: true
+        pas:
+          - {gcd: Domination}
+          - {gcd: Tempête de mithril, entre: [Cri de guerre]}
+          - {gcd: Décimation}
+          - {repete: "en boucle"}
