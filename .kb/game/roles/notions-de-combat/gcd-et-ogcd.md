@@ -6,8 +6,9 @@ resume: Le GCD est le rythme de base (2,5 s) ; les aptitudes hors GCD se glissen
 tags: [gcd, ogcd, rythme]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#combat]
 liens: [game.roles.notions-de-combat.combos-et-rafales, game.glossaire.lexique.actions-et-jargon, game.roles.notions-de-combat.carrefour]
 ---

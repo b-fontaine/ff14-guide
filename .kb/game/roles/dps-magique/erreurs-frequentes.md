@@ -6,8 +6,9 @@ resume: Incantation annulée par un déplacement, mana vide, sorts lancés avant
 tags: [dps, magique, erreurs]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#dps-magique]
 liens: [game.roles.notions-de-combat.inimitie, game.glossaire.lexique.actions-et-jargon, game.roles.dps-magique.carrefour]
 ---

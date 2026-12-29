@@ -6,13 +6,14 @@ resume: Mage blanc, Érudit et Sage sont de bons départs ; Astromancien demande
 tags: [soigneur, débuter, choix du job]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: M
-sources: [sources/game/roles.md#soigneur]
+perime_apres: 2027-02-19
+sources: [sources/game/roles.md#soigneur, sources/game/audit-guides-roles.md#roles]
 liens: [game.jobs.mage-blanc.carrefour, game.jobs.erudit.carrefour, game.jobs.sage.carrefour, game.jobs.astromancien.carrefour, game.roles.entrainement.soutien-de-mission-et-escouades, game.roles.soigneur.carrefour]
 ---
 
-Quatre jobs de soigneur. Conseils généraux `[M]` :
+Quatre jobs de soigneur (liste des données du jeu `[O]`). Conseils généraux `[M]` :
 
 - **Mage blanc** : soins directs, très lisible, bon premier soigneur. [[game.jobs.mage-blanc.carrefour]]
 - **Érudit** : boucliers et fée, un peu plus de gestion. [[game.jobs.erudit.carrefour]]

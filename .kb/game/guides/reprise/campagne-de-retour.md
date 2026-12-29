@@ -6,12 +6,13 @@ resume: "Jusqu'au 2027-01-14, un joueur dont le temps de jeu est écoulé depuis
 tags: [campagne, retour, gratuit, connexion-gratuite]
 publics: [reprise]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-01-14
 sources:
   - sources/game/guides.md#reprise
   - https://na.finalfantasyxiv.com/lodestone/special/freelogincampaign/
+  - sources/game/audit-guides-roles.md#guides
 liens: [game.guides.reprise.carrefour, game.guides.essai-gratuit.carrefour, game.guides.reprise.verifier-etat-apres-pause, game.guides.reprise.premiere-session]
 ---
 # Campagne de retour (connexion gratuite)
@@ -29,7 +30,7 @@ Contexte : Square Enix organise des campagnes de connexion gratuite pour les jou
 
 ## Précautions
 - Le compte à rebours commence à la première connexion par le lanceur : se connecter le jour où l'on a vraiment le temps de jouer. `[O]`
-- La presse mentionne des cadeaux (plumes de chocobo doré, cadeaux emballés) pour les joueurs actifs et un « saut d'histoire » payant de l'épopée (*Winter's Prelude*) : non confirmés par la page officielle lue, prix inconnu. `[?]`
+- La presse mentionne des cadeaux (pennes de chocobo doré, *Gold Chocobo Feather* ; cadeaux emballés) pour les joueurs actifs et un « saut d'histoire » payant de l'épopée (*Winter's Prelude*) : non confirmés par la page officielle lue, prix inconnu. `[?]`
 - Pour un compte jamais acheté, la solution est l'essai : [[game.guides.essai-gratuit.carrefour]]. `[O]`
 
 Avant de se connecter : [[game.guides.reprise.verifier-etat-apres-pause]]. Planifier ses 30 jours : [[game.guides.reprise.premiere-session]].

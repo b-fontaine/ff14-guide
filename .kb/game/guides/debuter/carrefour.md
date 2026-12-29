@@ -11,10 +11,11 @@ publics:
 - essai
 - tous
 patch: '7.58'
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
 - sources/game/guides.md#debuter
+- sources/game/audit-guides-roles.md#guides
 liens:
 - game.extensions.a-realm-reborn.carrefour
 - game.glossaire.lexique.carrefour
@@ -45,5 +46,5 @@ Ordre conseillé :
 Vocabulaire : [[game.glossaire.lexique.carrefour]]. Premier chapitre de l'histoire : [[game.extensions.a-realm-reborn.carrefour]].
 
 - [[game.guides.debuter.gagner-des-gils]] : comment gagner des gils en jouant peu, et en dépenser moins.
-- [[game.guides.debuter.etherites-et-deplacements]] : éthérites, téléportation et son coût, Rapatriement, billets d'éthérite.
+- [[game.guides.debuter.etherites-et-deplacements]] : éthérites, téléportation et son coût, Rapatriement, billets de transport éthéré.
 - [[game.guides.debuter.changer-de-job]] : un personnage pour tous les jobs, cristal de job, tenues enregistrées, bonus d'arsenal.

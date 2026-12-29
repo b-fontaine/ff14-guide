@@ -6,20 +6,21 @@ resume: "L'épopée (quêtes de l'histoire principale) débloque tout le reste ;
 tags: [epopee, priorites, quetes, debuter]
 publics: [essai, tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: R
 sources:
   - sources/game/guides.md#debuter
   - sources/ffxiv-base-de-connaissances.md
+  - sources/game/audit-guides-roles.md#guides
 liens: [game.guides.debuter.carrefour, game.systemes.donjons.carrefour, game.systemes.roulettes.carrefour, game.guides.niveau-max.carrefour, game.extensions.a-realm-reborn.carrefour, game.guides.debuter.erreurs-classiques]
 ---
 # L'épopée d'abord
 
-Contexte : l'épopée (Main Scenario Quest, MSQ) est la quête principale, repérable à l'icône bleue sur la carte. Retour : [[game.guides.debuter.carrefour]].
+Contexte : l'épopée (*Main Scenario Quest*, MSQ) est la quête principale, repérable à l'icône bleue sur la carte. Retour : [[game.guides.debuter.carrefour]].
 
 ## Pourquoi en premier
 - Elle débloque donjons, défis, montures, vol, et l'accès aux extensions suivantes. `[R]`
-- Elle donne de l'expérience, des gils et l'équipement de leveling. `[R]` Dépenser des gils en équipement avant le niveau 80 est inutile : l'épopée en fournit. `[R]`
+- Elle donne de l'expérience, des gils et l'équipement de la montée en niveau. `[R]` Dépenser des gils en équipement avant le niveau 80 est inutile : l'épopée en fournit. `[R]`
 - Les donjons d'épopée peuvent se faire avec des PNJ (Renforts), sans file d'attente : [[game.systemes.donjons.carrefour]].
 
 ## Ordre de priorité (de 1 à 5)

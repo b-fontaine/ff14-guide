@@ -6,8 +6,9 @@ resume: Rester à portée, bouger entre deux actions, tenir ses buffs de groupe 
 tags: [dps, distance physique, bonnes pratiques]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
+perime_apres: 2027-02-19
 sources: [sources/game/roles.md#dps-distance-physique]
 liens: [game.roles.notions-de-combat.gcd-et-ogcd, game.roles.notions-de-combat.combos-et-rafales, game.roles.notions-de-combat.zones-et-marqueurs, game.roles.dps-distance-physique.carrefour]
 ---

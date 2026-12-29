@@ -6,9 +6,10 @@ resume: Ne jamais attaquer, gaspiller le mana, soigner en retard, ou se tuer pou
 tags: [soigneur, erreurs]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: R
-sources: [sources/game/roles.md#soigneur]
+perime_apres: 2027-02-19
+sources: [sources/game/roles.md#soigneur, sources/game/audit-guides-roles.md#roles]
 liens: [game.roles.soigneur.actions-de-role, game.glossaire.lexique.combat-et-roles, game.roles.soigneur.carrefour]
 ---
 
@@ -19,7 +20,7 @@ Erreurs courantes `[R]` (certaines `[M]`) :
 - **Vider le mana** avec des soins puissants sur de petits dégâts.
 - **Se faire tuer pour relever un allié** resté dans une zone `[R]`.
 - **Se placer trop loin ou derrière un mur** : le groupe sort de portée.
-- **Oublier la résurrection** en situation de wipe partiel.
+- **Oublier la résurrection** en situation de wipe partiel (une partie du groupe KO).
 - **Se déplacer pendant une incantation longue** : le sort est annulé ; voir Magie prompte et Stoïcisme dans [[game.roles.soigneur.actions-de-role]].
 - **Laisser le tank sans soin avant un gros pull** : prévenir ou anticiper.
 

@@ -6,13 +6,14 @@ resume: Le mode exploration permet de revoir un donjon en solo ou à votre rythm
 tags: [exploration, donjon, solo]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: 2026-12-29
 fiabilite: M
-sources: [sources/game/roles.md#entrainement]
+perime_apres: 2027-02-19
+sources: [sources/game/roles.md#entrainement, sources/game/audit-guides-roles.md#roles]
 liens: [game.roles.tank.transcendance, game.systemes.donjons.carrefour, game.roles.entrainement.carrefour]
 ---
 
-Le **mode exploration** (*Explorer Mode*) permet de refaire un contenu à son rythme `[M]`. La page Console Games Wiki précise que l'on peut tester toutes les transcendances en solo dans ce mode `[R]`.
+Le **mode exploration** (*Explorer Mode* ; nom français du jeu `[O]`) permet de refaire un contenu à son rythme `[M]`. La page Console Games Wiki précise que l'on peut tester toutes les transcendances en solo dans ce mode `[R]`.
 
 Ce qui n'est pas vérifié ici `[?]` : liste des donjons concernés, niveau requis, synchronisation, récompenses.
 
