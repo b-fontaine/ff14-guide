@@ -32,8 +32,8 @@ Fin décembre 2026, la base a été recoupée avec les données du jeu en franç
 | Île de Lunule | *Occult Crescent* | Occult Crescent | `ContentType` 38 |
 | Front sud de Bozja | *The Bozjan Southern Front* | Bozja | `ContentFinderCondition` 735 |
 | Tâches de servant ; Jeton de tâche | *Retainer Ventures* ; *Venture* | servants en tâche, ventures | `HowTo` 168 ; `Item` 21072 |
-| Bonus de rôle recherché | *Adventurer in Need* | rôle « en demande » | `Addon` 10997 |
-| Monde désigné | *Preferred World* | monde « Preferred » | `Status` 1411 |
+| Bonus de rôle recherché | *Adventurer in Need* | rôle « en demande » | `Addon` 10997 (« Bonus de rôle recherché : tank ») |
+| Monde désigné | *Preferred World* | monde « Preferred » | `Status` 1411 (« Bonus d'expérience de Monde désigné ») ; `LogMessage` 1415 |
 | Lieu de repos | *sanctuary* | sanctuaire | `Completion` 1209 |
 | chef instructeur | *the Smith* | Forgeron (PNJ de la Salle des novices) | `ENpcResident` 1017058 |
 | consigneur | *Calamity salvager* | Calamity Salvager | `ENpcResident` 1006004 |

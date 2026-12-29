@@ -13,7 +13,7 @@ sources: [sources/game/roles.md#dps-melee, sources/game/audit-guides-roles.md#ro
 liens: [game.jobs.rodeur-vipere.carrefour, game.jobs.moine.carrefour, game.jobs.chevalier-dragon.carrefour, game.jobs.ninja.carrefour, game.jobs.samourai.carrefour, game.jobs.faucheur.carrefour, game.guides.essai-gratuit.carrefour, game.roles.entrainement.mannequins-et-stone-sky-sea, game.roles.dps-melee.carrefour]
 ---
 
-Six jobs de mêlée (liste des données du jeu `[O]`). Conseils généraux `[M]` :
+Six jobs de mêlée (liste des données du jeu `[O]` ; elles rangent aussi dans ce rôle le Dresseur, *Beastmaster*, job restreint laissé de côté ici). Conseils généraux `[M]` :
 
 - **Rôdeur vipère** : moderne, combos clairs, bon pour commencer ; il démarre au niveau 80 `[O]`, donc pas comme tout premier job. [[game.jobs.rodeur-vipere.carrefour]]
 - **Moine** : jeu rapide, jauge à gérer. [[game.jobs.moine.carrefour]]

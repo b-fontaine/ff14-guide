@@ -12,7 +12,7 @@ sources: [sources/ffxiv-base-de-connaissances.md#8.4, sources/game/audit-guides-
 liens: [game.roles.notions-de-combat.zones-et-marqueurs, game.glossaire.lexique.carrefour]
 ---
 
-`[R]` pour les termes ; réponses détaillées `[M]` (dossier §8.4). Ce sont des mots de joueurs : le jeu n'emploie lui-même que « regard » (*gaze*) et « projection » (*knockback*) `[O]` (feuille `Completion` 3511 et 1473, lue le 2026-12-29).
+`[R]` pour les termes ; réponses détaillées `[M]` (dossier §8.4). Ce sont des mots de joueurs ; deux d'entre eux, « regard » (*gaze*) et « projection » (*knockback*), se lisent aussi dans le jeu `[O]` (feuille `Completion` 3511 et 1473, lue le 2026-12-29).
 
 | FR | EN | Sens | Réponse |
 |---|---|---|---|

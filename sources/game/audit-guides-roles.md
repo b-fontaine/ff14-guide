@@ -116,7 +116,7 @@ Toutes de la feuille `Action`, catégorie « Transcendance », lues ligne par li
 | DPS physique à distance | Gros calibre (*Big Shot*, #4238) | Desperado (#4239) | Flèche du sagittaire (*Sagittarius Arrow*, #4244), Rayon satellite (*Satellite Beam*, #4245), Lotus pourpre (*Crimson Lotus*, #17106) |
 | DPS magique | Éclat de ciel (*Skyshard*, #203) | Tempête d'étoiles (*Starstorm*, #204) | Météore (*Meteor*, #205), TéraBrasier (*Teraflare*, #4246), Fléau vermeil (*Vermilion Scourge*, #7862), Fantaisie chromatique (*Chromatic Fantasy*, #34867) |
 
-*World-swallower* a une seconde ligne, #39190 « Dévoreur des cieux », réservée au Rôdeur vipère : laquelle s'affiche en jeu n'est pas tranché `[?]`. Les multiplicateurs, pourcentages et durées des notes viennent du wiki et n'ont pas été relus.
+*World-swallower* a une seconde ligne, #39190 « Dévoreur des cieux » : `IsPvP` vrai, c'est la version JcJ ; #34866 (`IsPvP` faux) est l'action des donjons, défis et raids. Les multiplicateurs, pourcentages et durées des notes viennent du wiki et n'ont pas été relus.
 
 <a id="actions-de-role"></a>
 
@@ -126,7 +126,7 @@ Les 24 actions de rôle des cinq tableaux ont été relues (`Action`, lignes 753
 
 Traits de rôle (`Trait` 639 à 644, effets repris des notes `traits-par-niveau.md` de `main`) : Rempart amélioré (94), Rétorsion améliorée (98, 15 s), Restreinte améliorée (98, 15 s), Second souffle amélioré (94, puissance 800), Embrouillement amélioré (98, 15 s), Magie prompte améliorée (94, 40 s). Trois tableaux donnaient « 15 s » ou « puissance 800 » sans dire que c'est à partir du niveau 98 ou 94 : précisé. Le tableau du DPS de mêlée gagne le chiffre « puissance 800 » pour Second souffle, et celui du tank « +15 % de soins reçus » et « 15 s » : chiffres repris des notes `traits-par-niveau.md`, pas de la feuille `Trait` (qui n'a été lue que pour les noms). « Durée d'avant non donnée par le jeu » reprend aussi ces notes.
 
-Écart relevé : `dps-magique/jobs-pour-debuter.md` dit, d'après le wiki, que le Mage bleu n'a pas d'actions de rôle ; la colonne `ClassJobCategory` des cinq actions de rôle magiques contient le Mage bleu (MBU). Affirmation gardée, étiquetée `[?]`, avec ce constat.
+Écart corrigé : `dps-magique/jobs-pour-debuter.md` disait, d'après le wiki, que le Mage bleu n'a pas d'actions de rôle. Les cinq actions de rôle magiques ont `IsRoleAction` vrai et une catégorie de jobs qui contient le Mage bleu (`ClassJobCategory` 116 pour 7560 et 25880, 120 pour 7562, 7561 et 7559, colonne `BLU` vraie). Phrase réécrite en `[O]`. Les traits 643 et 644 (`ClassJobCategory` 198 et 199, colonne `BLU` fausse) l'excluent. L'absence de transcendance reste `[R]`.
 
 <a id="autres-noms"></a>
 
@@ -137,7 +137,7 @@ Traits de rôle (`Trait` 639 à 644, effets repris des notes `traits-par-niveau.
 | `entrainement/mannequins-et-stone-sky-sea.md` | Stone, Sky, Sea | Entraînement sur mannequin (*Stone, Sky, Sea*) ; lieu « Solitude » | Addon#10122 ; PlaceName#2089 |
 | idem | *A Striking Opportunity* | « Défilé de mannequins », niveau 60, Idyllée | Quest#67654 |
 | idem | Boisterous Bruiser ; Soft-faced Bloke ; Sharp-eyed Radiant | aventurier musclé ; ancien soldat au doux tempérament ; soldat au regard perçant | ENpcResident#1017083, 1030409, 1040741 |
-| idem | Idyllshire ; Palaka's Stand ; The Spire of Trial ; Heritage Found | Idyllée ; Écoute des Palaka ; Tour des Épreuves ; L'Hoirie recouvrée | PlaceName#2082, 3894, 4690, 4509 |
+| idem | Idyllshire ; Palaka's Stand ; Spire of Trial ; Heritage Found | Idyllée ; Écoute des Palaka ; Tour des Épreuves ; L'Hoirie recouvrée | PlaceName#2082, 3894, 4690, 4509 |
 | idem | quête *Endwalker* | « Arpenteur des finitudes » | Quest#70000 |
 | `entrainement/hall-of-the-novice.md` | PNJ non relu `[?]` | chef instructeur (*the Smith*) | ENpcResident#1017058 |
 | `entrainement/donjons-mode-exploration.md` | mode exploration `[M]` | nom `[O]` | Addon#13038 |
@@ -152,7 +152,9 @@ Traits de rôle (`Trait` 639 à 644, effets repris des notes `traits-par-niveau.
 | `dps-distance-physique/jobs-pour-debuter.md` | partenaire de danse ; jauge de chaleur et de batterie | Position rapprochée (*Closed Position*) ; Jauge de chaleur, Jauge de batterie | Action#16006 ; Completion#2926, 2941 |
 | `tank/transcendance.md` | trials | défis (*trials*) | ContentType#4 |
 
-Listes de jobs par rôle (quatre tanks, quatre soigneurs, six DPS de mêlée, trois DPS physiques à distance, quatre DPS magiques et le Mage bleu) : conformes à `ClassJob`. Niveaux de départ : Rôdeur vipère et Pictomancien 80.
+Aussi exacts, sans changement de nom : Limsa Lominsa - Le Tillac (PlaceName#28, *Limsa Lominsa Upper Decks*), Voile divin (*Divine Veil*, Action#3540), Clémence (*Clemency*, Action#3541) ; l'anglais de PlaceName#4690 est *Spire of Trial*, sans article. « Regard » et « projection » se lisent dans le jeu (Completion#3511, 1473) ; que les autres mots du lexique des mécaniques n'y figurent pas n'a pas été prouvé.
+
+Listes de jobs par rôle (quatre tanks, quatre soigneurs, six DPS de mêlée, trois DPS physiques à distance, quatre DPS magiques et le Mage bleu) : conformes à `ClassJob`. `ClassJob` range aussi le Dresseur (43, job restreint) dans le rôle 2, avec les DPS de mêlée. Niveaux de départ : Rôdeur vipère et Pictomancien 80.
 
 <a id="notes-m"></a>
 
@@ -190,7 +192,7 @@ Date en usage dans la base : `2027-02-19` (accès anticipé à la 8.0).
 ## Noms introuvables
 
 - Libellé français du menu d'éthérite *Travel to Instanced Area* : aucune ligne de `Addon` ne porte ce texte anglais. Laissé en anglais avec `[?]`.
-- Nom français des *Scions of the Seventh Dawn* : absent des feuilles lues ; la mention a été retirée de la ligne sur le billet de la Baie des Vêpres plutôt que traduite.
+- *Scions of the Seventh Dawn* : d'abord cru introuvable (recherche par l'anglais exact), le nom français est « Héritiers de la Septième Aube » (`Item` 28915 « Reproduction de “Héritiers de la Septième Aube” », `ENpcResident` 1003862, `Quest` 66045 « La Voie des Héritiers », `Addon` 9471 « Héritiers »). Mention remise dans `etherites-et-deplacements.md` : c'est le nom d'un groupe rencontré dès les premières heures, sans révélation d'histoire.
 - *Road to 90* : le jeu français n'a pas de nom propre (le message parle d'« un bonus de gain d'expérience »). Anglais gardé.
 - Noms des exercices de la Salle des novices et de ses bagues de récompense : non cherchés, les notes ne les nomment pas.
 - *Winter's Prelude* (campagne de retour) : hors des données du jeu, laissé `[?]`.

@@ -18,7 +18,7 @@ liens: [game.roles.notions-de-combat.combos-et-rafales, game.roles.entrainement.
 **Entraînement sur mannequin** (*Stone, Sky, Sea*) : défi de dégâts. Quête de déblocage « Défilé de mannequins » (*A Striking Opportunity*, niveau 60), auprès de l'aventurier musclé (*boisterous bruiser*), Idyllée (*Idyllshire*) X:7.3 Y:6.0 `[V]`. Un site par extension, dans la zone voisine de la cité secondaire :
 - niveau 80 : ancien soldat au doux tempérament (*soft-faced bloke*), Kholusia X:23.8 Y:37.8 ;
 - niveau 90 : soldat au regard perçant (*sharp-eyed Radiant*), Écoute des Palaka (*Palaka's Stand*), Thavnair (après la quête « Arpenteur des finitudes », *Endwalker*) ;
-- niveau 100 : Tour des Épreuves (*The Spire of Trial*), L'Hoirie recouvrée (*Heritage Found*) X:16.6 Y:8.8 `[V]`.
+- niveau 100 : Tour des Épreuves (*Spire of Trial*), L'Hoirie recouvrée (*Heritage Found*) X:16.6 Y:8.8 `[V]`.
 
 Noms français de la quête, des PNJ et des lieux : données du jeu `[O]` (2026-12-29). Le jeu nomme le contenu « Entraînement sur mannequin » et le lieu d'origine « Solitude ».
 

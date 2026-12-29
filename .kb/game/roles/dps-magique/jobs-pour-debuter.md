@@ -21,6 +21,6 @@ Jobs de DPS magique (liste des données du jeu `[O]`). Conseils généraux `[M]`
 - **Mage noir** : très puissant, gestion des éléments et du mana ; plus exigeant. [[game.jobs.mage-noir.carrefour]]
 - **Mage bleu** : job restreint (*Limited Job*, nom `[O]`), hors missions aléatoires ordinaires. [[game.jobs.mage-bleu.carrefour]]
 
-Le Mage bleu n'a pas d'actions de rôle ni de transcendance (*limit break*) `[R]`. Pour les actions de rôle, c'est douteux `[?]` : les données du jeu rangent le Mage bleu parmi les jobs qui reçoivent Embrouillement, Sommeil, Rêve lucide, Magie prompte et Stoïcisme `[O]` (feuille `Action`, colonne `ClassJobCategory`, lue le 2026-12-29).
+Le Mage bleu reçoit les cinq actions de rôle du DPS magique (Embrouillement, Sommeil, Rêve lucide, Magie prompte, Stoïcisme) `[O]` : dans la feuille `Action`, ces cinq lignes sont des actions de rôle dont la catégorie de jobs contient le Mage bleu (lue le 2026-12-29). Il ne profite pas, en revanche, des traits « Embrouillement amélioré » et « Magie prompte améliorée », dont la catégorie l'exclut `[O]`. Une ancienne version de cette note disait, d'après le wiki, qu'il n'avait pas d'actions de rôle : c'était faux. Il n'a pas de transcendance (*limit break*) `[R]`.
 
 Retour : [[game.roles.dps-magique.carrefour]].

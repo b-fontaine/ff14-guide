@@ -23,7 +23,7 @@ Contexte : le chat est le principal risque pour un enfant. Les chemins de menu e
 En essai, **Murmurer, Crier et Hurler sont désactivés**, les amis ne se font que sur invitation, il n'y a pas d'échange ni de compagnie libre : [[game.guides.essai-gratuit.limites]]. `[O]` Ce n'est pas un contrôle parental, mais cela limite de fait les contacts non sollicités.
 
 ## Pas à pas (jeu complet)
-1. Menu Système puis Configuration du personnage : régler la fenêtre de journal (onglet Général pour les bulles de chat) et cocher « Activer le filtre à grossièretés ». `[R]` (existence de l'option ; libellé `[O]` ; chemin exact `[M]`)
+1. Menu Système puis « Configuration personnage » (*Character Configuration*) : régler la fenêtre de journal (onglet Général pour les bulles de chat) et cocher « Activer le filtre à grossièretés ». `[R]` (existence de l'option ; libellé `[O]` ; chemin exact `[M]`)
 2. Dans le journal de discussion, retirer des onglets les canaux de discussion publics qui ne servent pas. `[M]`
 3. Ajouter à la Liste noire (*Blacklist*) ou à la Liste muette (*Mute List*) toute personne qui écrit des choses déplacées ; les bulles de chat des joueurs ignorés sont masquées. `[R]` ; noms des deux listes `[O]`
 4. Ne jamais rejoindre de linkshell ou de compagnie libre inconnue ; l'enfant n'a pas besoin de ces groupes. `[M]`

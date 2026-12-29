@@ -21,7 +21,7 @@ Version DPS mêlée de la jauge de transcendance (*limit break*) `[R]` (Console 
 | 2 | Danse de la lame (*Bladedance*) | ×2,2 Ardeur courageuse |
 | 3 | job : Paradis final (*Final Heaven*, Moine), Plongeon des dragons (*Dragonsong Dive*, Chevalier dragon), Chimatsuri (*Chimatsuri*, Ninja), Destin des vivants (*Doom of the Living*, Samouraï), Dernier voyage (*The End*, Faucheur), Dévoreur du monde (*World-swallower*, Rôdeur vipère) | Moine : ×3,5 Ardeur courageuse |
 
-Pour le Rôdeur vipère, le jeu a deux lignes nommées *World-swallower* : « Dévoreur du monde » (rangée avec les autres transcendances) et « Dévoreur des cieux » (propre au job) ; laquelle s'affiche en jeu n'a pas été vérifié `[?]`.
+Pour le Rôdeur vipère, « Dévoreur du monde » est la transcendance des donjons, défis et raids ; le jeu a aussi un « Dévoreur des cieux », de même nom anglais, qui est sa version JcJ `[O]`.
 
 Sert souvent à finir un boss à la limite du temps ou de la vie. Les dégâts dépendent de l'objet moyen du groupe. Dans la pratique on s'en sert rarement dans les donjons simples.
 
