@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cartes import nom_fichier, position  # noqa: E402
 from guide_perso import lire_lieux, norm, propre  # noqa: E402
 from maitrise import ErreurFiche, actions_du_job, charger_fiches, construire  # noqa: E402
+from montures_mascottes import ErreurCatalogue  # noqa: E402
+from montures_mascottes import construire as construire_collections  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
@@ -105,6 +107,23 @@ def champs_lieu(l):
     return {"pnj": pnj[:1].upper() + pnj[1:] or None, "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y"),
             "carte": l.get("carte") if sur_carte else None,
             "px": px if sur_carte else None, "py": py if sur_carte else None}
+
+
+LIGNE_MONTURE = re.compile(r"^\|\s*\*\*[^*|]+\*\*(?:\s*\([^)*|]*\))?\s*\(\*([^*|]+)\*\)")
+
+
+def montures_des_notes(dossier):
+    """Noms anglais normalisés des montures décrites par les tableaux des notes de `dossier`.
+
+    Une monture est une ligne de tableau `| **Nom** (*English*) …`, avec éventuellement « (2 places) » après le nom.
+    """
+    noms = set()
+    for chemin in sorted(Path(dossier).glob("*.md")):
+        for ligne in chemin.read_text(encoding="utf-8").splitlines():
+            m = LIGNE_MONTURE.match(ligne)
+            if m:
+                noms.add(norm(m.group(1)))
+    return noms
 
 
 def main():
@@ -403,6 +422,42 @@ def main():
                        "publics": meta.get("publics") or [],
                        "html": markdown.markdown(texte, extensions=["tables", "sane_lists"])})
 
+    # --- 7 bis. montures et mascottes : catalogue éditorial résolu contre les données du jeu
+    for nom in ("montures.json", "mascottes.json", "lieux-noms.json", "pnj-noms.json"):
+        if not (CACHE / nom).exists():
+            sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
+    cat_collections = yaml.safe_load((ROOT / "tools" / "collections_catalogue.yaml").read_text(encoding="utf-8"))
+    demandees = {n for e in cat_collections.get("entrees", []) + cat_collections.get("familles", [])
+                 for n in ([e["quete"]] if isinstance(e.get("quete"), str) else e.get("quete") or [])
+                 + ([e["ouvre_par"]] if e.get("ouvre_par") else [])}
+    choisies = {}   # nom anglais -> quête du jeu de plus bas niveau (les variantes par cité se partagent un nom)
+    for n in sorted(demandees):
+        trouvees = par_en.get(norm(n), [])
+        if trouvees:
+            choisies[norm(n)] = min(trouvees, key=lambda q: (q["niv"], q["id"]))
+    fiches_collections = {k: fiche(q) for k, q in choisies.items()}
+    lieux_collections = lire_lieux(sorted(f["id"] for f in fiches_collections.values()))
+
+    def quete_collection(nom_en):
+        f = fiches_collections.get(norm(nom_en))
+        if f is None:
+            return None
+        l = champs_lieu(lieux_collections.get(str(f["id"]), {}))
+        return {"id": f["id"], "fr": f["fr"], "en": f["en"], "niv": f["niv"], "chapitre": f["chapitre"],
+                "essai": (f["ext"] or 0) <= ESSAI_EXT_MAX, "pnj": l["pnj"], "lieu": l["lieu"], "x": l["x"], "y": l["y"]}
+
+    try:
+        collections_donnees, alertes_collections = construire_collections(
+            cat_collections, charger("montures.json"), charger("mascottes.json"), charger("lieux-noms.json"),
+            charger("pnj-noms.json"), quete_collection, lambda chemin: (KB / chemin).is_file())
+    except ErreurCatalogue as e:
+        sys.exit(f"collections : {e}")
+    avert.extend(f"collections : {a}" for a in alertes_collections)
+    catalogue_en = {norm(e["en"]) for e in cat_collections.get("entrees", [])}
+    absentes = montures_des_notes(KB / "game" / "systemes" / "montures") - catalogue_en
+    if absentes:
+        avert.append(f"collections : {len(absentes)} montures de la base absentes du catalogue")
+
     # --- cartes : seules celles que citent une quête ou une zone
     cartes = {}
     for z in vol:
@@ -433,6 +488,7 @@ def main():
     ecrire("vol.json", vol)
     ecrire("cartes.json", dict(sorted(cartes.items())))
     ecrire("guides.json", guides)
+    ecrire("collections.json", collections_donnees)
     ecrire("meta.json", {"patch": PATCH, "maj": MAJ, "extensions": EXTENSIONS, "essai": {"ext_max": ESSAI_EXT_MAX, "niv_max": ESSAI_NIV_MAX},
                          "compte": {"items": len(items), "quetes": sum(len(i["quetes"]) for i in items), "jobs": len(jobs),
                                     "zones": len(vol), "guides": len(guides)}})

@@ -84,7 +84,11 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
 
     familles = {}
     for famille in catalogue.get("familles", []):
-        fid = famille["id"]
+        fid = famille.get("id")
+        if not fid:
+            raise ErreurCatalogue(f"famille sans champ « id » (titre : {famille.get('titre')}).")
+        if fid in familles:
+            raise ErreurCatalogue(f"famille {fid} : identifiant en double.")
         if "palier" in famille and famille["palier"] not in PALIERS:
             raise ErreurCatalogue(f"famille {fid} : palier {famille['palier']} hors de 1 à 5.")
         if not famille.get("note") or not note_existe(famille["note"]):
@@ -93,7 +97,9 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
 
     entrees, vues = [], set()
     for entree in catalogue.get("entrees", []):
-        nom = entree.get("en", "?")
+        nom = entree.get("en")
+        if not nom:
+            raise ErreurCatalogue(f"entrée sans champ « en » (type : {entree.get('type')}, famille : {entree.get('famille')}).")
         type_ = entree.get("type")
         if type_ not in TYPES:
             raise ErreurCatalogue(f"{nom} : type « {type_} » inconnu (monture ou mascotte).")

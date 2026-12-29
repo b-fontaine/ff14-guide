@@ -252,3 +252,24 @@ def test_champs_facultatifs_par_defaut():
     assert e["spoiler"] is False and e["places"] is None
     e = _entree(_construire()[0], "c:m25")
     assert e["cout"] == {"n": 200000, "monnaie": "PGS"} and e["note"] == "game/gs.md"
+
+
+def test_entree_sans_nom_anglais():
+    cat = _catalogue()
+    del cat["entrees"][0]["en"]
+    with pytest.raises(ErreurCatalogue, match="sans champ « en »"):
+        _construire(cat)
+
+
+def test_famille_sans_id():
+    cat = _catalogue()
+    del cat["familles"][0]["id"]
+    with pytest.raises(ErreurCatalogue, match="sans champ « id »"):
+        _construire(cat)
+
+
+def test_famille_en_double():
+    cat = _catalogue()
+    cat["familles"][1]["id"] = "gold-saucer"
+    with pytest.raises(ErreurCatalogue, match="gold-saucer"):
+        _construire(cat)

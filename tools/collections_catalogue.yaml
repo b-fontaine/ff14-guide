@@ -1,0 +1,328 @@
+# Catalogue éditorial des montures et mascottes, pour la page /collections/.
+# tools/site_data.py le résout contre les données du jeu (data/cache/montures.json, mascottes.json, lieux-noms.json,
+# pnj-noms.json, quetes-jeu.json) et écrit site/src/data/collections.json. Rien ici n'est un nom français : ils viennent du jeu.
+#
+# familles : une par façon d'obtenir.
+#   id        identifiant stable (unique), repris par les entrées.
+#   titre     titre court affiché sur la carte de la famille.
+#   intro     une phrase éditoriale : n'y écrire que ce que la note confirme.
+#   note      note de la base qui justifie la famille, chemin relatif à .kb/ (comme `note:` de site_catalogue.yaml).
+#   palier    palier par défaut des entrées, d'après .kb/game/systemes/montures/realistes.md (avis du site, étiquette [M]) :
+#             1 En suivant le jeu | 2 Régulier, seul | 3 Long ou à plusieurs | 4 Peu réaliste en une heure par soir | 5 Payant ou fermé.
+#   comment   phrase d'obtention par défaut.
+#   ouvre_par nom ANGLAIS exact de la quête qui ouvre l'activité, seulement si une note de la base le donne ; sinon omis
+#             (l'entrée n'a alors pas d'exigence connue et n'est jamais proposée dans « À ma portée »).
+#
+# entrees : une par monture ou mascotte.
+#   type      monture | mascotte.
+#   en        nom anglais exact (insensible à la casse) ; le nom français vient du jeu.
+#   id        identifiant de ligne du jeu, seulement si deux lignes portent le même nom anglais.
+#   famille   identifiant d'une famille ci-dessus.
+#   note      note de la base d'où vient l'information, chemin relatif à .kb/.
+#   fiab      étiquette de fiabilité de cette note : O R V M ?. Une entrée M ou ? se formule au conditionnel.
+#   palier, comment   facultatifs : remplacent ceux de la famille.
+#   cout      facultatif : {n: nombre, monnaie: nom}. Une monnaie n'est nommée que si une note de la base donne son nom français.
+#   quete     facultatif : nom anglais de la quête qui donne l'entrée (ou liste, quand une variante existe par cité :
+#             la quête de plus bas niveau est retenue). Elle fournit niveau, chapitre, PNJ, lieu et coordonnées.
+#   ouvre_par facultatif : remplace celui de la famille.
+#   marchand_en, lieu_en   facultatifs : noms anglais d'un marchand et d'un lieu, traduits par les données du jeu.
+#   spoiler   true si la note marque le nom comme dévoilant l'histoire (nom masqué tant que le chapitre n'est pas atteint).
+#   places    facultatif : nombre de places de la monture.
+
+familles:
+  - id: epopee-et-quetes
+    titre: "L'épopée et les quêtes"
+    intro: "Des montures offertes par une quête : la plupart tombent d'elles-mêmes en suivant l'histoire."
+    note: game/systemes/montures/epopee-et-quetes.md
+    palier: 1
+    comment: "Offerte par une quête."
+  - id: gils
+    titre: "Contre des gils"
+    intro: "Quelques montures et mascottes s'achètent en gils, de 2 400 gils pour une mascotte à 50 millions pour les montures les plus chères."
+    note: game/systemes/montures/gil-et-divers.md
+    palier: 5
+    comment: "S'achète en gils."
+  - id: gold-saucer
+    titre: "Au Gold Saucer"
+    intro: "On y achète des montures avec des points du Gold Saucer (PGS), de 200 000 à 4 000 000 pour les montures."
+    note: game/systemes/montures/gold-saucer.md
+    palier: 2
+    comment: "S'achète au Gold Saucer avec des points du Gold Saucer (PGS)."
+    ouvre_par: "It Could Happen to You"
+  - id: peuples-allies
+    titre: "Les peuples alliés"
+    intro: "Chaque peuple allié vend une monture à son marchand une fois le rang de réputation demandé atteint, grâce à ses quêtes quotidiennes."
+    note: game/systemes/montures/quetes-tribales.md
+    palier: 2
+    comment: "S'achète chez le marchand d'un peuple allié, une fois le rang demandé atteint."
+  - id: grandes-compagnies
+    titre: "Les grandes compagnies"
+    intro: "Les trois grandes compagnies vendent des bébés chocobos contre des sceaux de compagnie."
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    palier: 2
+    comment: "S'achète contre des sceaux de compagnie chez le vendeur de sa grande compagnie."
+  - id: aventures-imaginaires
+    titre: "Les Aventures imaginaires"
+    intro: "Le carnet hebdomadaire de Khloe donne des certificats de mérite et des folioles irréelles, que l'on échange contre des montures."
+    note: game/systemes/montures/aventures-imaginaires.md
+    palier: 2
+    comment: "S'achète auprès de Khloe Aliapoh avec les récompenses de son carnet hebdomadaire."
+    ouvre_par: "Keeping Up with the Aliapohs"
+  - id: artisanat-recolte
+    titre: "Artisanat et récolte"
+    intro: "Pour un artisan ou un récolteur : des montures que l'on gagne en faisant son métier, sans groupe."
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    palier: 2
+    comment: "Se gagne en faisant son métier d'artisan ou de récolteur."
+  - id: felicite-insulaire
+    titre: "La Félicité insulaire"
+    intro: "Sur l'île privée, que l'on gère seul et à son rythme, les montures s'achètent avec des assignats insulaires azur."
+    note: game/systemes/montures/felicite-insulaire.md
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur, selon le rang de l'île."
+    ouvre_par: "Seeking Sanctuary"
+  - id: hauts-faits
+    titre: "Les hauts faits"
+    intro: "Certaines montures récompensent un haut fait ; beaucoup sont longues, avec des paliers de centaines de tâches."
+    note: game/systemes/montures/hauts-faits.md
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - id: chasse-et-cartes
+    titre: "La Chasse et les cartes aux trésors"
+    intro: "La Chasse demande d'abattre beaucoup de cibles pour des insignes ; les cartes aux trésors demandent plusieurs passages dans leurs instances."
+    note: game/systemes/montures/chasse.md
+    palier: 3
+    comment: "S'obtient avec des insignes de chasse ou dans une instance de carte aux trésors."
+  - id: aleas
+    titre: "Les aléas"
+    intro: "Des objets précis tombent en répétant un aléa, ou bien des bons de livraison de gemmes bicolores s'échangent chez un marchand."
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    palier: 3
+    comment: "S'obtient en faisant des aléas."
+  - id: donjons
+    titre: "Les donjons"
+    intro: "Un donjon classique, des donjons variants contre des pièces et des donjons sans fond où la monture tombe au hasard."
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    palier: 3
+    comment: "Se gagne en donjon : au hasard, ou contre des pièces ou des gemmes."
+  - id: defis-et-raids
+    titre: "Défis extrêmes et raids"
+    intro: "Des combats difficiles menés en groupe organisé, où la monture tombe au hasard ; les montures finales exigent toute une série de défis extrêmes."
+    note: game/systemes/montures/defis-extremes.md
+    palier: 4
+    comment: "Tombe au hasard dans un combat difficile, en groupe organisé."
+  - id: exploration
+    titre: "Les zones d'exploration"
+    intro: "Eurêka et Bozja demandent des groupes nombreux et des heures de jeu continues ; l'île de Lunule est à évaluer en jeu."
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    palier: 4
+    comment: "S'obtient dans une zone d'exploration, en grand groupe."
+  - id: jcj
+    titre: "Le JcJ"
+    intro: "Les montures viennent des séries JcJ, de marques de loup ou de cristaux-trophées ; celles des anciennes saisons ne sont plus gagnables."
+    note: game/systemes/montures/jcj.md
+    palier: 3
+    comment: "Se gagne en JcJ."
+  - id: evenements
+    titre: "Les événements"
+    intro: "Les montures d'événements saisonniers se gagnent lors de l'événement ; les collaborations sont terminées."
+    note: game/systemes/montures/evenements-saisonniers.md
+    palier: 5
+    comment: "À gagner lors de l'événement, s'il revient."
+  - id: boutique-et-editions
+    titre: "Boutique et éditions"
+    intro: "La boutique en ligne, les éditions collector, le parrainage et les campagnes : aucune de ces montures n'est nécessaire pour progresser."
+    note: game/systemes/montures/station-mog.md
+    palier: 5
+    comment: "S'obtient par un achat ou une offre limitée, non proposée ici."
+  - id: fermees
+    titre: "Les fermées"
+    intro: "Des montures liées à l'ancienne version du jeu, qui ne s'obtiennent plus aujourd'hui."
+    note: game/systemes/montures/gil-et-divers.md
+    palier: 5
+    comment: "Ne s'obtient plus aujourd'hui."
+
+entrees:
+  - type: monture
+    en: "Company Chocobo"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Votre première monture : la quête de votre grande compagnie, une fois la licence de chocobo achetée."
+    quete:
+      - "My Little Chocobo (Immortal Flames)"
+      - "My Little Chocobo (Maelstrom)"
+      - "My Little Chocobo (Twin Adder)"
+  - type: monture
+    en: "Magitek Armor"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée, de niveau 50."
+    quete: "The Ultimate Weapon"
+  - type: monture
+    en: "Unicorn"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête annexe de niveau 30."
+    quete: "Unicorn Power"
+  - type: monture
+    en: "Kirin"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "A Legend for a Legend"
+  - type: monture
+    en: "Midgardsormr"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "Fetters of Lament"
+    spoiler: true
+  - type: monture
+    en: "Manacutter"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "Into the Aery"
+  - type: monture
+    en: "Black Chocobo"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée, de niveau 50."
+    quete: "Divine Intervention"
+  - type: monture
+    en: "Firebird"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "Fiery Wings, Fiery Hearts"
+  - type: monture
+    en: "Yol"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "In the Footsteps of Bardam the Brave"
+  - type: monture
+    en: "Kamuy of the Nine Tails"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "A Lone Wolf No More"
+  - type: monture
+    en: "Ehll Tou"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête des commandes spéciales, une fois le rang 5 atteint avec ce client (niveau 70)."
+    quete: "On Ehll Tou's Wings"
+  - type: monture
+    en: "Magicked Card"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "The Adventurer with All the Cards"
+  - type: monture
+    en: "Landerwaffe"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "The Dragon Made"
+    places: 2
+  - type: monture
+    en: "Argos"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "Endwalker"
+    spoiler: true
+  - type: monture
+    en: "UFO"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "Gentlemen at Heart"
+  - type: monture
+    en: "Anden III"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "A Labor of Leaf"
+  - type: monture
+    en: "Apocryphal Bahamut"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "Wings of Hope"
+  - type: monture
+    en: "Alpaca"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "Dawntrail"
+    spoiler: true
+  - type: monture
+    en: "Seikret"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "The White Wanderer"
+  - type: monture
+    en: "Night Stallion"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "Clotted Crime"
+  - type: monture
+    en: "Wings of Legacy"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "The Wing Spirit Cometh"
+  - type: monture
+    en: "Cu Sith"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par la quête de job du Dresseur, de niveau 50."
+    quete: "Bonds Unbroken"

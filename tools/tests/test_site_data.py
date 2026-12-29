@@ -1,6 +1,6 @@
 import pytest
 
-from site_data import champs_lieu, notes_de_fiche
+from site_data import champs_lieu, montures_des_notes, notes_de_fiche
 
 
 def test_champs_lieu():
@@ -63,3 +63,13 @@ def test_notes_de_fiche_refuse_une_source_de_fiche_inconnue(tmp_path):
     with pytest.raises(SystemExit) as e:
         notes_de_fiche("ast", _fiche(["game.jobs.ast.absente"]), tmp_path)
     assert "game.jobs.ast.absente" in str(e.value)
+
+
+def test_montures_des_notes(tmp_path):
+    (tmp_path / "essai.md").write_text(
+        "---\nid: x\n---\nTexte.\n\n| Monture | Patch | Source |\n|---|---|---|\n"
+        "| **Chocobo destrier** (*Company Chocobo*) | 2.0 | quête |\n"
+        "| **Landerwaffe** (*Landerwaffe*) (2 places) | 5.5 | quête |\n"
+        "- **Pas un tableau** (*Not A Row*)\n",
+        encoding="utf-8")
+    assert montures_des_notes(tmp_path) == {"company chocobo", "landerwaffe"}
