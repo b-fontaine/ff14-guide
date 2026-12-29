@@ -2,13 +2,13 @@
 id: game.recolte.general.carrefour
 titre: 'Récolte : par où commencer'
 type: carrefour
-resume: 'Point d''entrée de la récolte (Mineur, Botaniste, Pêcheur) : comment ça marche, équipement, leveling, collectables.'
+resume: 'Point d''entrée de la récolte (Mineur, Botaniste, Pêcheur) : comment ça marche, équipement, leveling, objets collectionnables.'
 tags: [recolte, carrefour]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-29'
 fiabilite: R
-sources: [sources/game/recolte.md#general]
+sources: [sources/game/recolte.md#general, sources/game/audit-recolte.md#recolte]
 liens: [game.artisanat.general.carrefour, game.glossaire.lexique.carrefour, game.recolte.botaniste.carrefour, game.recolte.general.actions-communes, game.recolte.general.collectionnables-assignats, game.recolte.general.equipement, game.recolte.general.fonctionnement, game.recolte.general.leveling-rapide, game.recolte.general.outils-servants, game.recolte.general.statistiques-materias, game.recolte.general.tomes-folklore, game.recolte.mineur.carrefour, game.recolte.pecheur.carrefour, game.recolte.reduction-etheree.carrefour]
 ---
 Les Disciples de la terre (Mineur, Botaniste, Pêcheur) récoltent des matériaux et du poisson. Tout part d'ici.
@@ -23,5 +23,5 @@ Les Disciples de la terre (Mineur, Botaniste, Pêcheur) récoltent des matériau
 - [[game.recolte.general.outils-servants]] : minuteurs, outils et servants récolteurs.
 
 Par classe : [[game.recolte.mineur.carrefour]], [[game.recolte.botaniste.carrefour]], [[game.recolte.pecheur.carrefour]].
-Réduction éthérée : [[game.recolte.reduction-etheree.carrefour]]. Côté artisanat : [[game.artisanat.general.carrefour]].
+Éthérolyse (*Aetherial Reduction*, la « réduction éthérée ») : [[game.recolte.reduction-etheree.carrefour]]. Côté artisanat : [[game.artisanat.general.carrefour]].
 Mots inconnus : [[game.glossaire.lexique.carrefour]].

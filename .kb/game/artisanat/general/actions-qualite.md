@@ -6,13 +6,14 @@ resume: "Actions qui augmentent la qualité HQ, du Ouvrage de base (niveau 5) à
 tags: ["artisanat", "actions", "qualite", "calme-interieur"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/artisanat.md#actions
   - sources/game/artisanat.md#verification-xivapi-du-2026-12-06
   - sources/game/actions-xivapi/menuisier.csv
+  - sources/game/audit-artisanat.md#general
 liens: ["game.artisanat.general.actions-communes", "game.artisanat.general.rotations-par-palier"]
 ---
 Contexte : actions qui augmentent la qualité (HQ), communes aux huit métiers. Noms, niveaux et coûts lus dans les données du jeu (XIVAPI v2, 7.58x1, 2026-12-06) [O], recoupés avec les descriptions françaises du jeu ; identiques pour les huit métiers.
@@ -33,7 +34,7 @@ Mécanique clé : le **Calme intérieur** (*Inner Quiet*, trait niveau 11). Chaq
 | Véritable valeur (*Reflect*) | 69 | 6 | qualité 300, +1 degré ; premier tour seulement |
 | Ouvrage préparatoire (*Preparatory Touch*) | 71 | 40 | qualité 200, +1 degré, coûte 20 de solidité |
 | Travail minutieux (*Delicate Synthesis*) | 76 | 32 | progression 150 et qualité 100 |
-| Main preste (*Trained Eye*) | 80 | 250 | qualité à 100 % ; premier tour ; recette d'au moins 10 niveaux sous soi ; pas pour les recettes expert |
+| Main preste (*Trained Eye*) | 80 | 250 | qualité à 100 % ; premier tour ; recette d'au moins 10 niveaux sous soi ; pas pour les recettes avancées (*Expert Recipes*) |
 | Main divine (*Trained Finesse*) | 90 | 32 | qualité 100 sans perte de solidité ; exige 10 degrés de Calme intérieur |
 | Ouvrage raffiné (*Refined Touch*) | 92 | 24 | qualité 100 ; après Ouvrage de base ajoute 1 degré |
 | Ouvrage audacieux (*Daring Touch*) | 96 | 0 | qualité 150, 60 % de réussite ; seulement sous Opportunité experte (après un Ouvrage hâtif réussi, grâce au trait Opportunité experte du niveau 96) ; pas sur la barre de raccourcis |

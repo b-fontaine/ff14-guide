@@ -2,11 +2,11 @@
 id: game.artisanat.tanneur.elements-a-debloquer
 titre: "Tanneur — quêtes de classe, livres de maître et livraisons"
 type: fiche
-resume: "Chaîne de classe de Geva jusqu'à « La valeur de la Vie » (niveau 70), puis livraisons Crystarium, Studium et Wachumeqimeqi."
+resume: "Chaîne de classe de Geva jusqu'à « La valeur de la Vie » (niveau 70), puis livraisons de Cristarium, de l'académie de magie et de Wachumeqimeqi."
 tags: ["tanneur", "quetes-de-classe", "livraisons", "maitre"]
 publics: ["reprise", "extension"]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-29
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -16,6 +16,7 @@ sources:
   - sources/game/artisanat.md#verification-xivapi-du-2026-12-06
   - sources/game/actions-xivapi/quetes-de-classe.csv
   - sources/game/actions-xivapi/tanneur.csv
+  - sources/game/audit-artisanat.md#metiers
 liens: ["game.artisanat.tanneur.deblocage", "game.artisanat.general.actions-communes", "game.artisanat.general.assignats-artisan", "game.artisanat.general.recettes-de-maitre", "game.artisanat.general.specialisation"]
 ---
 Contexte : tout ce que le Tanneur peut débloquer au-delà du niveau 1. Noms, PNJ et coordonnées lus dans les données du jeu (XIVAPI v2, 7.58x1, 2026-12-06) [O] ; liste complète des quêtes de classe dans `sources/game/actions-xivapi/quetes-de-classe.csv`.
@@ -32,7 +33,7 @@ Vingt et une quêtes après l'entrée en guilde (voir [[game.artisanat.tanneur.d
 | 65 | *Pour ne jamais oublier* (*The Value of Life*) | Atelloune (Vieille Gridania X:12.8 Y:8.8) | débloque l'action Manipulation |
 | 70 | *La valeur de la Vie* (*True to Life*) | Atelloune (Vieille Gridania X:12.8 Y:8.8) | dernière quête de classe |
 
-- Il n'y a **aucune quête de classe au-dessus du niveau 70** dans le journal du jeu (catégorie « Leatherworker Quests ») [O]. Les trois quêtes « New Game Plus : Tanneur - Part 1, 2, 3 » citées par le wiki n'ont pas été retrouvées sous ce nom dans la feuille des quêtes [?].
+- Il n'y a **aucune quête de classe au-dessus du niveau 70** dans le journal du jeu (catégorie « Quêtes de tanneur », *Leatherworker Quests*) [O]. Les « New Game Plus : Leatherworker - Part 1, 2, 3 » du wiki ne sont pas des quêtes : ce sont les trois chapitres « Quêtes de tanneur - 1er chapitre », « 2e chapitre » et « 3e chapitre » du menu Nouvelle partie + (*New Game+*), lus dans la feuille `QuestRedoChapterUI` [O].
 - Les actions de synthèse, leurs niveaux et leurs coûts (identiques pour les huit métiers) : [[game.artisanat.general.actions-communes]] ; la liste des actions et traits du Tanneur est dans `sources/game/actions-xivapi/tanneur.csv`.
 
 ## Livraisons de fonction (Menuisier, Tanneur, Couturier)
@@ -40,11 +41,11 @@ Ordre du jeu : une quête d'ouverture par extension, puis des remises de plus en
 
 | Extension | Quête d'ouverture | PNJ du métier | Niveaux |
 |---|---|---|---|
-| Crystarium | *La halle du Juste* (*The Crystalline Mean*) (Katliss, Cristarium X:11.1 Y:8.5, niv. 70) | Thiuna, X:11.5 Y:8.5 | 70, 73, 75, 78, 80 |
-| Studium (Vieille Sharlayan) | *Les requêtes de l'académie de magie* (*The Faculty*) (Qih Aliapoh, X:4.1 Y:9.4, niv. 80) | Jude, X:4.2 Y:9.2 | 80, 83, 85, 88, 90 |
-| Wachumeqimeqi (Tuliyollal) | *Wachumeqimeqi, le bazar aux Mille Perles* (*Wrought in Wachumeqimeqi*) (Ropli, X:16.2 Y:11.2, niv. 90) | Pameka (*Epistles by Pameka*), X:16.7 Y:11.4 | 90, 93, 95, 98, 100 |
+| Cristarium (*The Crystarium*) | *La halle du Juste* (*The Crystalline Mean*) (Katliss, Cristarium X:11.1 Y:8.5, niv. 70) | Thiuna, X:11.5 Y:8.5 | 70, 73, 75, 78, 80 |
+| Académie de magie (*The Studium*, Vieille Sharlayan) | *Les requêtes de l'académie de magie* (*The Faculty*) (Qih Aliapoh, X:4.1 Y:9.4, niv. 80) | Jude, X:4.2 Y:9.2 | 80, 83, 85, 88, 90 |
+| Bazar aux Mille Perles (*Wachumeqimeqi*, Tuliyollal) | *Wachumeqimeqi, le bazar aux Mille Perles* (*Wrought in Wachumeqimeqi*) (Ropli, X:16.2 Y:11.2, niv. 90) | Pameka (scriptorium de Pameka, *Epistles by Pameka*), X:16.7 Y:11.4 | 90, 93, 95, 98, 100 |
 
-Facettes : Crafting (Crystarium), Astronomy (Studium) [R] (noms des facettes : wiki, non traduits). Chaque remise est unique ; les paliers à plusieurs objets (collectionnables à Studium et Wachumeqimeqi) alternent avec des remises d'un seul objet HQ (Crystarium 75 et 80, Studium 85 et 90, Wachumeqimeqi 95 et 100). [R] Niveaux 80, 83, 85, 88, 90 (Studium) et 90, 93, 95, 98, 100 (Wachumeqimeqi) confirmés par les quêtes du PNJ ; Crystarium : 70, 75 et 80 vus, les niveaux 73 et 78 restent du wiki [R]. Récompenses : XP, gils, assignats mauves : [[game.artisanat.general.assignats-artisan]].
+Groupes de métiers : « façonniers » (*Facet of Crafting*) à Cristarium, département d'astronomie (*Faculty of Astronomy*) à l'académie de magie (noms lus dans les catégories de quêtes du jeu, feuilles `JournalGenre` et `QuestRedoChapterUI` ; rattachement des métiers à chaque groupe lu dans la classe requise d'une quête du groupe, feuille `Quest`) [O]. Chaque remise est unique ; les paliers à plusieurs objets (collectionnables à l'académie de magie et à Wachumeqimeqi) alternent avec des remises d'un seul objet HQ (Cristarium 75 et 80, académie de magie 85 et 90, Wachumeqimeqi 95 et 100). [R] Niveaux 80, 83, 85, 88, 90 (académie de magie) et 90, 93, 95, 98, 100 (Wachumeqimeqi) confirmés par les quêtes du PNJ ; Cristarium : 70, 75 et 80 vus, les niveaux 73 et 78 restent du wiki [R]. Récompenses : XP, gils, assignats mauves : [[game.artisanat.general.assignats-artisan]].
 Prérequis : *La halle du Juste* exige *La résolution de Cristarium* (*The Crystarium's Resolve*, niveau 72) ; *Les requêtes de l'académie de magie* exige *Cours particulier* (*Sound the Bell, School's In*, niveau 82) ; *Wachumeqimeqi, le bazar aux Mille Perles* exige *L'épreuve du pot* (*The Feat of Pots*, niveau 92) [O].
 
 ## Livres de maître
