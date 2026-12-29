@@ -3,7 +3,9 @@
 
 Usage : python3 tools/cache_jeu.py [--force]
 Tables : quêtes (nom FR/EN, niveau, catégorie, prérequis, type d'icône, classes admises),
-catégories de journal, jobs, quêtes à vent éthéré par zone, actions des joueurs (sorts, techniques, aptitudes).
+catégories de journal, jobs, quêtes à vent éthéré par zone, actions des joueurs (sorts, techniques, aptitudes),
+montures et mascottes (montures.json, mascottes.json), noms de lieux et de PNJ (lieux-noms.json, pnj-noms.json :
+nom anglais normalisé -> noms français).
 Une requête par seconde. Voir .kb/api/donnees/xivapi/ pour la syntaxe.
 """
 import json
@@ -13,6 +15,9 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from guide_perso import norm  # noqa: E402  (bibliothèque standard seule : reste lançable par python3 nu)
 
 CACHE = Path(__file__).resolve().parent.parent / "data" / "cache"
 API = "https://v2.xivapi.com/api/sheet/"
@@ -108,6 +113,35 @@ def telecharger_actions():
     ecrire("actions.json", actions)
 
 
+def entree_collection(row_id, champs):
+    """Monture ou mascotte : identifiant et noms FR/EN. None sans nom français."""
+    fr = champs.get("Singular@fr")
+    if not fr:
+        return None
+    return {"id": row_id, "fr": fr, "en": champs.get("Singular@en")}
+
+
+def noms_par_anglais(lignes, champ_fr, champ_en):
+    """{nom anglais normalisé: [noms français distincts]} ; les lignes sans l'un des deux noms sont ignorées."""
+    res = {}
+    for r in lignes:
+        fr, en = r["fields"].get(champ_fr), norm(r["fields"].get(champ_en))
+        if fr and en and fr not in res.setdefault(en, []):
+            res[en].append(fr)
+    return res
+
+
+def telecharger_collections():
+    for nom, fichier in (("Mount", "montures.json"), ("Companion", "mascottes.json")):
+        lignes = feuille(nom, "Singular@fr,Singular@en")
+        ecrire(fichier, [e for r in lignes if (e := entree_collection(r["row_id"], r["fields"]))])
+        time.sleep(1)
+    ecrire("lieux-noms.json", noms_par_anglais(feuille("PlaceName", "Name@fr,Name@en"), "Name@fr", "Name@en"))
+    time.sleep(1)
+    ecrire("pnj-noms.json", noms_par_anglais(feuille("ENpcResident", "Singular@fr,Singular@en"),
+                                             "Singular@fr", "Singular@en"))
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     force = "--force" in sys.argv
@@ -117,6 +151,8 @@ def main():
         telecharger_tables()
     if force or not (CACHE / "actions.json").exists():
         telecharger_actions()
+    if force or not (CACHE / "montures.json").exists():
+        telecharger_collections()
 
 
 def telecharger_tables():
