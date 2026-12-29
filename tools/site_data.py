@@ -109,20 +109,20 @@ def champs_lieu(l):
             "px": px if sur_carte else None, "py": py if sur_carte else None}
 
 
-LIGNE_MONTURE = re.compile(r"^\|\s*\*\*[^*|]+\*\*(?:\s*\([^)*|]*\))?\s*\(\*([^*|]+)\*\)")
+CELLULE_MONTURE = re.compile(r"\*\*[^*|]+\*\*(?:\s*\([^)*|]*\))?\s*\(\*([^*|]+)\*\)")
 
 
 def montures_des_notes(dossier):
     """Noms anglais normalisés des montures décrites par les tableaux des notes de `dossier`.
 
-    Une monture est une ligne de tableau `| **Nom** (*English*) …`, avec éventuellement « (2 places) » après le nom.
+    Une monture est une cellule de ligne de tableau `**Nom** (*English*)`, dans n'importe quelle colonne, avec
+    éventuellement « (2 places) » après le nom.
     """
     noms = set()
     for chemin in sorted(Path(dossier).glob("*.md")):
         for ligne in chemin.read_text(encoding="utf-8").splitlines():
-            m = LIGNE_MONTURE.match(ligne)
-            if m:
-                noms.add(norm(m.group(1)))
+            if ligne.lstrip().startswith("|"):
+                noms.update(norm(m) for m in CELLULE_MONTURE.findall(ligne))
     return noms
 
 

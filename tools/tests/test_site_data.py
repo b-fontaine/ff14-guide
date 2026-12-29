@@ -70,6 +70,7 @@ def test_montures_des_notes(tmp_path):
         "---\nid: x\n---\nTexte.\n\n| Monture | Patch | Source |\n|---|---|---|\n"
         "| **Chocobo destrier** (*Company Chocobo*) | 2.0 | quête |\n"
         "| **Landerwaffe** (*Landerwaffe*) (2 places) | 5.5 | quête |\n"
+        "| Amalj'aa | **Draconide de cavalerie** (*Cavalry Drake*) | 2.1 | vendeur |\n"
         "- **Pas un tableau** (*Not A Row*)\n",
         encoding="utf-8")
-    assert montures_des_notes(tmp_path) == {"company chocobo", "landerwaffe"}
+    assert montures_des_notes(tmp_path) == {"company chocobo", "landerwaffe", "cavalry drake"}
