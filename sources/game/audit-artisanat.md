@@ -57,7 +57,7 @@ Les chiffres des notes (prix en assignats, coûts, plafonds, niveaux de livraiso
 | `forgeron, armurier, orfevre` | Archaeology | département d'archéologie (*Faculty of Archaeology*) | `JournalGenre#205` : Quêtes du département d'archéologie |
 | `menuisier, tanneur, couturier` | Astronomy | département d'astronomie (*Faculty of Astronomy*) | `JournalGenre#206` : Quêtes du département d'astronomie |
 | `alchimiste, cuisinier` | Medicine | département de médecine (*Faculty of Medicine*) | `JournalGenre#207` : Quêtes du département de médecine |
-| `forgeron, armurier, orfevre` | *Rral Soj Metalwares* | quincaillerie de Rral Soj (*XRral Soj Metalwares*) | `JournalGenre#211` : Quêtes de la quincaillerie de Rral Soj |
+| `forgeron, armurier, orfevre` | *Rral Soj Metalwares* | quincaillerie de Rral Soj (*Rral Soj Metalwares*) | `JournalGenre#211` : Quêtes de la quincaillerie de Rral Soj |
 | `menuisier, tanneur, couturier` | *Epistles by Pameka* | scriptorium de Pameka (*Epistles by Pameka*) | `JournalGenre#212` : Quêtes du scriptorium de Pameka |
 | `alchimiste, cuisinier` | Xeerol Ja (sans nom de boutique) | bar à jus de Xeerol Ja (*Xeerol Ja Juicecraft*) | `JournalGenre#213` : Quêtes du bar à jus de Xeerol Ja |
 | `menuisier/specificites.md, carrefour.md` | New Gridania | Nouvelle Gridania (*New Gridania*) | `PlaceName#52` : Nouvelle Gridania |
@@ -140,10 +140,10 @@ Bilan par note (affirmation → sort) :
 
 | Note | Confirmé par les recettes : passe en `[O]` | Reste `[M]` ou `[R]` |
 |---|---|---|
-| `menuisier/specificites.md` | bois, meubles, armes d'hast, d'archer et d'élémentaliste, boucliers, cannes à pêche, outil secondaire de l'Orfèvre et du Couturier ; scie et marteau fabriqués par le Forgeron | masques de mage `[R]` ; « utile pour décorer sa maison » `[M]` ; le bois brut vient du Botaniste `[M]` |
-| `forgeron/specificites.md` | armes de pugiliste, gladiateur, maraudeur ; ses outils et ceux d'autres métiers | le minerai vient du Mineur `[M]` |
-| `armurier/specificites.md` | pièces d'armure, boucliers, outils principaux de l'Alchimiste et du Cuisinier ; barde de spécialiste ; outils fabriqués par le Forgeron | armures « lourdes », « de tank » `[M]` ; minerai `[M]` |
-| `orfevre/specificites.md` | bijoux (quatre catégories), aiguilles du Couturier, deux recettes de spécialiste, outil secondaire venu du Menuisier | « meule » `[R]` ; minerai et gemmes `[M]` |
+| `menuisier/specificites.md` | bois, meubles, armes d'hast, d'archer et d'élémentaliste, boucliers, cannes à pêche, outil secondaire de l'Orfèvre et du Couturier ; scie et marteau fabriqués par le Forgeron | « utile pour décorer sa maison » `[M]` ; le bois brut vient du Botaniste `[M]` |
+| `forgeron/specificites.md` | armes de pugiliste, gladiateur, maraudeur ; ses outils et ceux d'autres métiers | le minerai vient du Mineur `[R]` (wiki, comme avant) |
+| `armurier/specificites.md` | pièces d'armure, boucliers, outils principaux de l'Alchimiste et du Cuisinier ; barde de spécialiste ; outils fabriqués par le Forgeron | armures « lourdes », « de tank » `[M]` ; minerai `[R]` |
+| `orfevre/specificites.md` | bijoux (quatre catégories), aiguilles du Couturier, deux recettes de spécialiste, outil secondaire venu du Menuisier | minerai et gemmes `[R]` |
 | `tanneur/specificites.md` | cuir (69 recettes sur 71), pieds, mains, torse, jambes | origine des peaux `[M]` ; « en cuir » pour l'équipement `[M]` |
 | `couturier/specificites.md` | tissu (86 sur 89), jambes, torse, tête ; aiguilles fabriquées par l'Orfèvre | utilité pour les mirages `[M]` ; origine des fibres `[M]` |
 | `alchimiste/specificites.md` | tous les « Médicament », réactifs, rouleaux, armes d'arcaniste et d'érudit ; recette de spécialiste ; alambics fabriqués par l'Armurier | « potions de combat » `[M]` ; origine des ingrédients `[M]` |
@@ -197,6 +197,13 @@ Niveaux d'objet relus dans `Item.LevelItem` : Ra'Kaznar et Prés fulgurants 690,
 
 Le bonus « Terre et eau » (`CompanyAction#2`) : « L'expérience obtenue en récoltant augmente de 5% pendant 24 heures » ; « Être en bonnes mains » (`CompanyAction#3`) : la même chose « en synthétisant ». Le wiki cite le premier dans une liste de bonus d'artisan : la note le signale.
 
+### Compléments du 2026-12-29 (seconde relecture)
+
+- Meule : `Item#2413` « Meule en grenat » (*Garnet Grinding Wheel*), catégorie « Outil secondaire d'orfèvre » ; les 37 recettes de cette catégorie en Menuiserie produisent toutes un objet dont le nom commence par « Meule ».
+- Masques du Menuisier : 14 recettes de Menuiserie dans la catégorie « Tête », dont « Masque d'incantateur en hêtre » (*Beech Mask of Casting*) et « Masque de soigneur en hêtre ».
+- Groupes de Cristarium, lecture directe de `Quest` : `Quest#68763` « Quêtes des métallurgistes », classes FRG ARM ORF ; `Quest#68766` « Quêtes des façonniers », MEN TAN COU ; `Quest#68769` « Quêtes des préparateurs », ALC CUI (niveau 70).
+- « Sertissage avancé » n'est lu que dans `Completion#1628` (dictionnaire de saisie automatique), pas dans un libellé de menu ; c'est aussi le terme de la famille `systemes/materias/`.
+
 ## Termes français maison remplacés par le terme du jeu
 <a id="termes-francais"></a>
 
@@ -224,15 +231,15 @@ S'y ajoutent les trois noms d'outils et « la Botaniste » de la section précé
 - Rubrique *Master Recipes* des marchands d'assignats : `Addon#14212` donne « Recettes expertes » pour l'onglet du carnet ; le libellé de la rubrique du marchand n'a pas été trouvé : `[?]` dans la note.
 - Ensembles *-soph's* et *-rise* : le wiki écrit *Soph's* et *Rise* ; dans le jeu les objets s'appellent *Millsoph's*, *Fieldsoph's*, *Millrise*, *Fieldrise*… selon le métier. La note donne le qualificatif français commun (« de sapiens », « d'éclairé ») et un exemple.
 - *Tools of the Stars* : aucun objet de ce nom ; les outils de niveau d'objet 780 s'appellent *Saw of Stars*, *Hatchet of Stars*… (« … des constellations »).
-- *XRral Soj Metalwares* : orthographe anglaise de la feuille (`JournalGenre#211`, `QuestRedoChapterUI#199`), reprise telle quelle ; le wiki écrit *Rral Soj Metalwares*.
+- *Rral Soj Metalwares* : les données anglaises écrivent « XRral Soj Metalwares » (`JournalGenre#211`, `QuestRedoChapterUI#199`, `Addon#14451`), sans doute une coquille ; les notes gardent la graphie du wiki et le signalent.
 - Noms des PNJ *Guiding Star*, *Redolent Rose*, *Serendipity* : identiques en français dans `ENpcResident` ; inchangés.
-- « meule » (outil secondaire de l'Orfèvre), « Points d'artisanat » (développé de PS), *FC buffs*, « tome de maître » : non cherchés ou non trouvés ; laissés tels quels.
+- « Points d'artisanat » (développé de PS), *FC buffs*, « tome de maître » : non cherchés ou non trouvés ; laissés tels quels.
 
 ## Limites
 <a id="limites"></a>
 
 - Non relus : prix en assignats, coûts, plafonds, coordonnées, niveaux des livraisons de fonction, règles hebdomadaires des commandes spéciales, numéros de patch.
 - La feuille `SatisfactionNpc` a été téléchargée mais le tableau des douze clients n'a pas été recoupé ligne à ligne (il l'avait été le 2026-12-06).
-- La répartition des métiers dans les trois groupes de Cristarium vient du wiki ; seuls les noms des groupes sont lus. Celle des départements de l'académie est lue pour une quête par département.
+- La répartition des métiers dans les groupes de Cristarium et les départements de l'académie est lue pour une quête par groupe, pas pour toutes.
 - Les comptes de recettes sont ceux du patch 7.58 ; une recette compte une fois par métier qui la fabrique.
 - Rien n'a été contrôlé en jeu : les libellés viennent des feuilles, pas d'une capture d'écran.

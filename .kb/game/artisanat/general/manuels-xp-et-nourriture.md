@@ -23,7 +23,8 @@ Contexte : avant de monter un métier, activer les bonus d'XP. [R] (liste du Con
 | Barrette à cheveux de l'amitié (*Friendship Circlet*) | 25 |
 | Manuel militaire d'ingénieur volume II (*Company-issue Engineering Manual II*) | 50 |
 | Manuel d'ingénieur révisé (*Revised Engineering Manual*) | 80 |
-| Repas (état « Repu », *Well Fed*), « Terre et eau » (*Earth and Water*), XP reposée (*Rested EXP*) | tous |
+| Repas (état « Repu », *Well Fed*), XP reposée (*Rested EXP*) | tous |
+| « Terre et eau » (*Earth and Water*), cité par le wiki | tous, mais pour la récolte seulement dans le jeu (voir plus bas) |
 
 Les boucles d'oreilles mhigoises (*Ala Mhigan Earrings*, jusqu'à 50) ne sont plus obtenables. Dans le jeu, le bonus de compagnie libre « Terre et eau » augmente de 5 % l'expérience de récolte ; celui de la synthèse s'appelle « Être en bonnes mains » (*Helping Hand*), +5 % pendant 24 heures [O] (feuille `CompanyAction`) : la liste du wiki est donc à lire avec cette réserve. **L'Exploration cosmique ignore tous ces bonus** : [[game.systemes.exploration-cosmique.carrefour]]. Les noms français des objets et des effets viennent des données du jeu [O] ; comment les obtenir (vendeur, prix) : non vérifié [?].
 

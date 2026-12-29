@@ -24,7 +24,7 @@ Des pièces d'armure (« Mains » 148 recettes, « Tête » 124, « Pieds » 121
 Armures de tank [M] et bardes de spécialiste dans les livres de maître, par exemple la Barde en électrope (*Electrope Barding*, recette de spécialiste de niveau 100) [O].
 
 ## Dépendances
-- Matières : le minerai vient du Mineur [M] ; le Forgeron fabrique ses outils [O]. Voir [[game.recolte.general.carrefour]].
+- Matières : le minerai vient du Mineur [R] ; le Forgeron fabrique ses outils [O]. Voir [[game.recolte.general.carrefour]].
 - Il partage ses livraisons de fonction avec Forgeron, Armurier, Orfèvre : [[game.artisanat.armurier.elements-a-debloquer]].
 - Il peut recycler des objets avec le système de recyclage : [[game.systemes.recyclage.carrefour]].
 

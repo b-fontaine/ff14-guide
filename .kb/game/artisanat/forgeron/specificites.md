@@ -24,7 +24,7 @@ Des armes pour plusieurs classes : « Arme de pugiliste » (Moine), « Arme de g
 Armes de combat de joueur et outils de métier [O].
 
 ## Dépendances
-- Matières : le minerai vient du Mineur [M] ; il fabrique ses propres outils et ceux d'autres métiers [O]. Voir [[game.recolte.general.carrefour]].
+- Matières : le minerai vient du Mineur [R] ; il fabrique ses propres outils et ceux d'autres métiers [O]. Voir [[game.recolte.general.carrefour]].
 - Il partage ses livraisons de fonction avec Forgeron, Armurier, Orfèvre : [[game.artisanat.forgeron.elements-a-debloquer]].
 - Il peut recycler des objets avec le système de recyclage : [[game.systemes.recyclage.carrefour]].
 

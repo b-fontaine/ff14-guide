@@ -116,7 +116,7 @@ Lecture directe de `Quest` le 2026-12-29 : `Quest#65539` La voie de la botanique
 | `general/equipement.md, statistiques-materias.md` | pentameld | sertissage avancé | `Completion#1628` : Sertissage avancé |
 | `pecheur/gros-poissons.md, comment-pecher.md (titre), carrefour.md` | mooch | pêche au vif | `Action#297` : Pêche au vif |
 
-L'ancien terme est gardé une fois entre parenthèses là où il sert à la recherche (« non répertoriés », « réduction éthérée », « livraisons personnalisées », *mooch*, « intégrité »). « Perception » reste employé à côté de « Savoir-faire » (`BaseParam#73`), comme les notes l'expliquaient déjà.
+L'ancien terme est gardé une fois entre parenthèses là où il sert à la recherche (« non répertoriés », « réduction éthérée », « livraisons personnalisées », *mooch*, « intégrité »). « Sertissage avancé » et « tâches de servant » ne sont lus que dans `Completion` (dictionnaire de saisie automatique), pas dans un menu. « Perception » reste employé à côté de « Savoir-faire » (`BaseParam#73`), comme les notes l'expliquaient déjà.
 
 ## Noms introuvables ou laissés tels quels
 <a id="introuvables"></a>

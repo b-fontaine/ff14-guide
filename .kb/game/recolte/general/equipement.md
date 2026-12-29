@@ -2,7 +2,7 @@
 id: game.recolte.general.equipement
 titre: Équipement de récolteur par palier
 type: reference
-resume: 'Au niveau 100, six ensembles du niveau d''objet 690 à 750, fabriqués ou achetés avec des assignats orange ; qualificatifs français lus dans le jeu.'
+resume: 'Au niveau 100, six ensembles de niveau d''objet 690, 700, 720 et 750, fabriqués ou achetés avec des assignats orange ; qualificatifs français lus dans le jeu.'
 tags: [recolte, equipement, assignats, niveau-100]
 publics: [niveau-max, reprise]
 patch: '7.58'

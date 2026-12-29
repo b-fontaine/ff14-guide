@@ -35,7 +35,7 @@ Trois matéria, jusqu'au niveau (*tier*) XII. Noms français et valeurs lus dans
 | Matéria de l'art magique (*Craftsman's Cunning*) | PS | +9 | +11 |
 | Matéria du contrôle (*Craftsman's Command*) | Contrôle | +15 | +23 |
 
-Les niveaux VI, VIII, X et XII ne vont que dans le premier emplacement de sertissage avancé (*Advanced Materia Melding*, « surfusion » ou *overmeld* en jargon) ; les niveaux VII, IX et XI sont prévus pour les emplacements suivants. Au niveau 100, les niveaux actuels sont XI (sertissage avancé libre) et XII (premier emplacement seulement) [R] (règle d'emplacement : Console Games Wiki, non relue dans les données). Les matéria s'achètent aussi contre assignats : [[game.artisanat.general.assignats-artisan]].
+Les niveaux VI, VIII, X et XII ne vont que dans le premier emplacement de sertissage avancé (*Advanced Materia Melding*, « surfusion » ou *overmeld* en jargon ; terme français lu dans le dictionnaire de saisie du jeu, pas dans un menu) ; les niveaux VII, IX et XI sont prévus pour les emplacements suivants. Au niveau 100, les niveaux actuels sont XI (sertissage avancé libre) et XII (premier emplacement seulement) [R] (règle d'emplacement : Console Games Wiki, non relue dans les données). Les matéria s'achètent aussi contre assignats : [[game.artisanat.general.assignats-artisan]].
 
 ## Que viser ?
 Pour un joueur occasionnel, des valeurs de départ « moyennes » suffisent : la synthèse rapide et les recettes courantes sont tolérantes. Les seuils précis de chaque rotation sont donnés par Teamcraft [R]. Pose et retrait des matéria : [[game.systemes.materias.carrefour]].
