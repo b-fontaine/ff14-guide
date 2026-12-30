@@ -21,7 +21,7 @@ Les Mille Gueules de Toto-Rak (*The Thousand Maws of Toto-Rak*) sont un donjon d
 - Boss : le flagellotyugh (*Coeurl o' Nine Tails*), rencontré deux fois, au Repos du démuni (*Confession Chamber*) puis au Repos du sot (*The Fool's Rest*), et Graffias, dans la Chambre de torture (*Abacination Chamber*) `[V]`.
 - Aucune source lue ne donne les coordonnées des boss : sur la carte du guide, les deux premières salles sont placées aux repères officiels des lieux, ce qui reste à confirmer en jeu `[?]`.
 
-Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/mille-gueules-de-toto-rak.yaml` et publiée sur la page `/instances/mille-gueules-de-toto-rak/` une fois relue (fiche en brouillon). Les faits et leurs sources sont dans `sources/game/instances-mille-gueules-de-toto-rak.md`.
+Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/mille-gueules-de-toto-rak.yaml` et publiée sur la page `/instances/mille-gueules-de-toto-rak/`. Les faits et leurs sources sont dans `sources/game/instances-mille-gueules-de-toto-rak.md`.
 
 Voir aussi :
 
