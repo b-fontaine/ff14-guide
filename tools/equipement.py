@@ -298,7 +298,10 @@ def _milliers(n):
     return f"{n:,}".replace(",", " ")
 
 
-def _texte_points(lieu, paliers, table, recoupe, texte):
+VITESSE_PAR_DEFAUT = "Vivacité"
+
+
+def _texte_points(lieu, paliers, table, recoupe, texte, vitesse=VITESSE_PAR_DEFAUT):
     """Phrase « points » d'une fiche de job, écrite d'après la table des marches.
 
     Sans palier (le guide n'en donne pas), la phrase vient du fichier, sans chiffre.
@@ -313,11 +316,11 @@ def _texte_points(lieu, paliers, table, recoupe, texte):
         _refuser(lieu, "paliers.texte refusé quand des délais sont donnés : la phrase est calculée")
     plus_rapides = [d for d in paliers if d < DELAI_PLUS_LENT]
     if not plus_rapides:
-        return "Aucun point de Vivacité à ajouter : 2,50 s est le délai de départ."
+        return f"Aucun point de {vitesse} à ajouter : 2,50 s est le délai de départ."
     if not recoupe:
         return "Viser " + " ou ".join(_secondes(d) for d in plus_rapides) + "."
     return " ; ".join(
-        f"{_secondes(d)} demande {_milliers(table[d])} points de Vivacité" for d in plus_rapides
+        f"{_secondes(d)} demande {_milliers(table[d])} points de {vitesse}" for d in plus_rapides
     ) + "."
 
 
@@ -340,7 +343,7 @@ def _texte_fiche(base, lieu, bloc, champ):
     return bloc["texte"], _verifier(base, lieu, {"source": bloc.get("source"), "a_relire": champ.get("a_relire")})
 
 
-def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
+def _job(base, lieu, job, ordre_du_role, table, recoupe, stats, vitesse=VITESSE_PAR_DEFAUT):
     ordre = job.get("ordre") or {}
     paliers = job.get("paliers") or {}
     etiq_ordre = _verifier(base, f"{lieu} / ordre", ordre)
@@ -379,7 +382,7 @@ def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
         "ordre": lignes,
         "ordre_note": ordre_note,
         "paliers": delais,
-        "points": _texte_points(f"{lieu} / paliers", delais, table, recoupe, paliers.get("texte")),
+        "points": _texte_points(f"{lieu} / paliers", delais, table, recoupe, paliers.get("texte"), vitesse),
         "pourquoi": pourquoi,
         "source": job.get("source", ""),
     }
@@ -398,7 +401,10 @@ def _role(base, ident, role, table, recoupe, stats, objets):
                       "rang": carte.get("rang", ""), "texte": carte.get("texte", ""),
                       "a_part": bool(carte.get("a_part")), "a_relire": bool(carte.get("a_relire"))})
     ordre_du_role = [{"nom": c["nom"], "note": ""} for c in ordre if not c["a_part"]]
-    jobs = [_job(base, f"{lieu} / jobs / {job.get('id')}", job, ordre_du_role, table, recoupe, stats)
+    # La statistique de vitesse du rôle : Vivacité (techniques d'arme) par défaut, Célérité (sorts) pour qui incante.
+    # Les seuils sont les mêmes : une seule formule pour les deux (note marches-de-statistiques).
+    vitesse = _nom_connu(f"{lieu} / vitesse", role.get("vitesse", VITESSE_PAR_DEFAUT), stats, "statistique")
+    jobs = [_job(base, f"{lieu} / jobs / {job.get('id')}", job, ordre_du_role, table, recoupe, stats, vitesse)
             for job in role.get("jobs") or []]
     jauge = [{"nom": _nom_connu(f"{lieu} / jauge[{i}]", j.get("nom"), stats, "statistique"),
               "base": j["base"], "max": j["max"]} for i, j in enumerate(role.get("jauge") or [])]
@@ -417,7 +423,7 @@ def _role(base, ident, role, table, recoupe, stats, objets):
                           "a_relire": bool(bloc.get("a_relire"))})
     essentiel = {cle: {"titre": b.get("titre", ""), "texte": b.get("texte", "")}
                  for cle, b in (role.get("essentiel") or {}).items()}
-    return {"titre": role.get("titre", ident), "brouillon": bool(role.get("brouillon")), "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
+    return {"titre": role.get("titre", ident), "brouillon": bool(role.get("brouillon")), "vitesse": vitesse, "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
             "jauge": jauge, "jauge_illustration": bool(role.get("jauge_illustration")),
             "jauge_texte": (_texte_source(base, f"{lieu} / jauge_texte", role["jauge_texte"])
                             if role.get("jauge_texte") else ""),
@@ -492,6 +498,12 @@ def construire(contenu: dict, kb: Path, parametres: list[dict], objets: list[dic
             _refuser(lieu, str(erreur))
         effets.append({"stat": effet["stat"], "nom": _nom_connu(lieu, effet.get("nom"), stats, "statistique"),
                        "min": bas, "max": haut, "texte": effet.get("texte", "")})
+        # roles: [tank] réserve l'effet aux pages de ces rôles (la Ténacité n'agit que pour un tank).
+        if effet.get("roles"):
+            for r in effet["roles"]:
+                if r not in (contenu.get("roles") or {}):
+                    _refuser(lieu, f"rôle inconnu dans roles : « {r} »")
+            effets[-1]["roles"] = list(effet["roles"])
     resultat_materia = {"nom": _nom_connu("materia", materia.get("nom"), noms_objets, "objet"),
                         "points": points, "effets": effets}
     if materia.get("vivacite"):

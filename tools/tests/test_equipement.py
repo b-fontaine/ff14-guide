@@ -34,7 +34,8 @@ RACINE = Path(__file__).resolve().parents[2]
 
 PARAMETRES = [{"id": 27, "fr": "Critique", "en": "Critical Hit"},
               {"id": 22, "fr": "Coups nets", "en": "Direct Hit Rate"},
-              {"id": 45, "fr": "Vivacité", "en": "Skill Speed"}]
+              {"id": 45, "fr": "Vivacité", "en": "Skill Speed"},
+              {"id": 46, "fr": "Célérité", "en": "Spell Speed"}]
 OBJETS = [{"id": 41772, "fr": "Matéria de la barbarie maîtrisée XII", "en": "Savage Aim Materia XII"},
           {"id": 49240, "fr": "Pop-corn au caramel", "en": "Caramel Popcorn"}]
 
@@ -221,7 +222,19 @@ def test_fichier_reel_se_construit():
     assert (coups_nets["nom"], coups_nets["min"], coups_nets["max"]) == ("Coups nets", 1.0, 1.1)
     assert tank["jauge_illustration"] is True
     assert "rouge" in tank["jauge_texte"]
-    assert len(resultat["provenance"]) == 4 and "xivgear" in resultat["provenance"][3]["texte"]
+    assert len(resultat["provenance"]) == 5 and "xivgear" in resultat["provenance"][3]["texte"]
+    assert "Célérité" in resultat["provenance"][4]["texte"]
+    tenacite = next(e for e in resultat["materia"]["effets"] if e["stat"] == "tenacite")
+    assert tenacite["roles"] == ["tank"] and "roles" not in coups_nets
+    soigneur = resultat["roles"]["soigneur"]
+    assert soigneur["brouillon"] is True and soigneur["vitesse"] == "Célérité" and tank["vitesse"] == "Vivacité"
+    assert [job["id"] for job in soigneur["jobs"]] == ["mage-blanc", "erudit", "astromancien", "sage"]
+    soins = {job["id"]: job for job in soigneur["jobs"]}
+    assert soins["erudit"]["points"] == "2,40 s demande 1 212 points de Célérité."
+    assert soins["astromancien"]["paliers"] == [2.43] and soins["astromancien"]["ordre_du_role"] is True
+    assert [l["nom"] for l in soins["astromancien"]["ordre"]] == ["Critique", "Coups nets", "Détermination"]
+    assert soins["mage-blanc"]["paliers"] == [] and soins["sage"]["paliers"] == []
+    assert [c["nom"] for c in soigneur["ordre"] if c["a_part"]] == ["Piété", "Célérité"]
     assert "13 ou 14 points" in resultat["vivacite"]["explications"][2]["texte"]
     assert tank["brouillon"] is True
     assert resultat["echelle_provenance"][0]["notes"] == ["game.guides.niveau-max.equipement-par-paliers"]
@@ -574,3 +587,38 @@ def test_extrait_a_cheval_sur_deux_lignes_de_tableau_introuvable(kb_tableau):
 
 def test_ligne_de_tableau_sous_un_titre_etiquete(kb_tableau):
     construire_essai(avec_source_de_tableau("2,49 s | 442"), kb_tableau)
+
+
+# --- Plusieurs rôles : statistique de vitesse du rôle, effets réservés à un rôle ----
+
+def avec_soigneur():
+    contenu = contenu_minimal()
+    soigneur = copy.deepcopy(contenu["roles"]["tank"])
+    soigneur.update({"titre": "Soigneur", "vitesse": "Célérité"})
+    contenu["roles"]["soigneur"] = soigneur
+    return contenu
+
+
+def test_vitesse_du_role_nommee_dans_les_points(kb):
+    roles = construire_essai(avec_soigneur(), kb)["roles"]
+    assert roles["tank"]["vitesse"] == "Vivacité"
+    assert "698 points de Vivacité" in roles["tank"]["jobs"][0]["points"]
+    assert roles["soigneur"]["vitesse"] == "Célérité"
+    assert "698 points de Célérité" in roles["soigneur"]["jobs"][0]["points"]
+
+
+def test_vitesse_du_role_absente_du_jeu_refusee(kb):
+    contenu = avec_soigneur()
+    contenu["roles"]["soigneur"]["vitesse"] = "Vitesse de sort"
+    with pytest.raises(ErreurEquipement, match="soigneur / vitesse.*Vitesse de sort"):
+        construire_essai(contenu, kb)
+
+
+def test_effet_reserve_a_un_role(kb):
+    contenu = avec_soigneur()
+    assert "roles" not in construire_essai(contenu, kb)["materia"]["effets"][0]
+    contenu["materia"]["effets"][0]["roles"] = ["tank"]
+    assert construire_essai(contenu, kb)["materia"]["effets"][0]["roles"] == ["tank"]
+    contenu["materia"]["effets"][0]["roles"] = ["mage"]
+    with pytest.raises(ErreurEquipement, match="effets.*mage"):
+        construire_essai(contenu, kb)

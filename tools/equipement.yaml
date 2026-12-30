@@ -37,6 +37,11 @@
 # est vrai, sans aucun nombre de points sinon. Sans délai (le guide n'en donne
 # pas), texte donne la phrase, sans chiffre.
 #
+# Rôles. vitesse: <nom> nomme la statistique de vitesse du rôle (Vivacité par
+# défaut, Célérité pour un rôle qui lance des sorts) : la page et la phrase
+# « points » des fiches l'emploient ; les seuils sont les mêmes pour les deux.
+# Sur un effet de la matéria, roles: [tank] le réserve aux pages de ces rôles.
+#
 # Mots refusés partout : GCD, BiS, overmeld, cap.
 #
 # brouillon: true sur un rôle : écrit dans les données avec son drapeau, mais
@@ -83,6 +88,11 @@ provenance:
     source:
       note: game.roles.notions-de-combat.marches-de-statistiques
       extrait: "recoupés le 2026-12-30 avec xivgear.app (page de calcul Skill Speed lue dans un navigateur, et code source de l'outil) : les dix valeurs concordent."
+  - texte: "La Célérité, la vitesse des sorts, suit la même formule que la Vivacité : les mêmes seuils valent pour les deux."
+    si_recoupe: true
+    source:
+      note: game.roles.notions-de-combat.marches-de-statistiques
+      extrait: "Ces seuils valent aussi pour la Célérité, la vitesse des sorts : les deux sources donnent une seule formule pour la Vivacité et la Célérité."
 
 echelle:
   - id: epopee
@@ -203,6 +213,7 @@ materia:
         extrait: "augmente un peu les dégâts et les soins de chaque coup ; moins fort par coup que Critique ou Coups nets, mais toujours actif"
     - stat: tenacite
       nom: Ténacité
+      roles: [tank]
       texte: "de dégâts infligés, et un peu moins de dégâts reçus."
       source:
         note: game.roles.notions-de-combat.statistiques
@@ -475,3 +486,238 @@ roles:
             extrait: "Pour un calcul exact : The Balance renvoie à XIVGear"
           - note: game.jobs.chevalier-noir.statistiques-materias
             extrait: "Calculateur recommandé : xivgear.app, vers lequel la page renvoie pour départager le bas de la liste"
+
+  soigneur:
+    titre: Soigneur
+    brouillon: true
+    vitesse: Célérité
+    essentiel:
+      comprendre:
+        titre: "L'arme et l'Esprit d'abord. Ensuite la Critique. Le reste est du détail."
+        texte: "Les dégâts de l'arme, puis l'Esprit, passent devant toutes les autres statistiques. Viennent ensuite la Critique, puis les Coups nets et la Détermination, à peu près à égalité."
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "Les dégâts de l'arme, puis l'Esprit, passent devant toutes les sous-statistiques."}
+          - {note: game.roles.soigneur.statistiques, extrait: "La Critique est la première sous-statistique de dégâts dans les trois guides qui en classent."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Coups nets et Détermination viennent ensuite, à peu près à égalité."}
+      regler:
+        titre: "De la Critique dans chaque case normale, sauf si la valeur passe au rouge."
+        texte: "Le sertissage avancé rate souvent, et une matéria ratée est perdue."
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "Pour sertir, Critique d'abord : le guide de l'Érudit donne le même ordre pour les matérias, celui du Sage la met partout où c'est possible."}
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "une valeur qui passe au rouge signale que tout ou partie de la matéria choisie n'aura aucun effet"
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "Une matéria ratée est perdue."
+
+    # L'ordre du rôle : ce que les guides de soigneur relus ont en commun ; la Piété
+    # et la Célérité, sur lesquelles ils divergent, sont mises à part.
+    ordre:
+      - nom: Critique
+        rang: "1 · en premier"
+        texte: "Des coups critiques plus fréquents, et plus forts, sur les dégâts comme sur les soins."
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "La Critique est la première sous-statistique de dégâts dans les trois guides qui en classent."}
+          - {note: game.roles.notions-de-combat.statistiques, extrait: "augmente à la fois les chances de coup critique et la force des critiques, sur les dégâts comme sur les soins"}
+      - nom: Coups nets
+        rang: "2 · ensuite"
+        texte: "Un bonus fixe de 25 % sur les dégâts. Aucun effet sur les soins."
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "Coups nets et Détermination viennent ensuite, à peu près à égalité."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Les Coups nets n'agissent que sur les dégâts, jamais sur les soins."}
+          - {note: game.roles.notions-de-combat.statistiques, extrait: "qui fait 25 % de dégâts en plus, un bonus fixe"}
+      - nom: Détermination
+        rang: "2 · à égalité"
+        texte: "Un petit plus sur les dégâts et les soins, toujours actif."
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "Coups nets et Détermination viennent ensuite, à peu près à égalité."}
+          - {note: game.roles.notions-de-combat.statistiques, extrait: "augmente un peu les dégâts et les soins de chaque coup ; moins fort par coup que Critique ou Coups nets, mais toujours actif"}
+      - nom: Piété
+        rang: "À part"
+        texte: "Elle régénère les PM en combat. Les guides ne s'accordent pas sur la dose : chaque job a la sienne."
+        a_part: true
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "La Piété augmente la régénération des PM en combat et n'agit que pour un soigneur."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Les guides ne s'accordent pas sur la dose : chaque job a la sienne."}
+      - nom: Célérité
+        rang: "À part"
+        texte: "Elle raccourcit les sorts. On la règle sur un délai voulu, ou on la laisse de côté : chaque job a sa fiche."
+        a_part: true
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "La Célérité raccourcit le délai et l'incantation des sorts ; on la règle sur un délai voulu"}
+          - {note: game.roles.soigneur.statistiques, extrait: "Mage blanc : aucun délai à viser, Célérité en dernier"}
+
+    jobs:
+      - id: mage-blanc
+        nom: Mage blanc
+        source: "Source : The Balance, guide du patch 7.3 (7 août 2025) et page d'équipement du patch 7.4 (25 décembre 2025), relus le 30 décembre 2026."
+        ordre:
+          source: &mb_ordre
+            note: game.jobs.mage-blanc.statistiques-materias
+            extrait: "Sous-statistiques : Piété jusqu'au niveau nécessaire > Critique > Coups nets et Détermination, sur le même rang > Célérité."
+          lignes:
+            - {nom: Piété, note: "jusqu'au niveau nécessaire", source: *mb_ordre}
+            - {nom: Critique, note: "ensuite", source: *mb_ordre}
+            - {nom: Coups nets, note: "sur le même rang que la Détermination", source: *mb_ordre}
+            - {nom: Détermination, note: "sur le même rang que les Coups nets", source: *mb_ordre}
+            - {nom: Célérité, note: "en dernier", source: *mb_ordre}
+          note:
+            texte: "Les dégâts magiques de l'arme, puis l'Esprit, passent avant tout le reste."
+            source: {note: game.jobs.mage-blanc.statistiques-materias, extrait: "Dégâts magiques de l'arme, très loin devant l'Esprit, lui-même loin devant le reste."}
+        # Ni le guide ni la page d'équipement ne donnent de délai : les nombres des titres
+        # d'ensembles (2,43, 2,46, 2,48) ne sont pas définis par la page, [M] dans la note.
+        paliers:
+          delais: []
+          texte: "Aucun délai à viser : la page d'équipement dit le Mage blanc assez indifférent à la vitesse."
+          source:
+            - {note: game.jobs.mage-blanc.statistiques-materias, extrait: "Le guide ne donne aucun délai à viser."}
+            - {note: game.jobs.mage-blanc.statistiques-materias, extrait: "La page d'équipement dit le Mage blanc assez indifférent au délai entre deux sorts."}
+        pourquoi:
+          texte: "Le guide déconseille de sertir de la Célérité à l'aveugle : elle n'agit que par marches."
+          source: {note: game.jobs.mage-blanc.statistiques-materias, extrait: "Il déconseille de sertir de la Célérité à l'aveugle, parce qu'elle n'agit que par marches."}
+
+      - id: erudit
+        nom: Érudit
+        source: "Source : The Balance, guide du patch 7.4 (27 décembre 2025) et page d'équipement du patch 7.55 (9 août 2026), relus le 30 décembre 2026."
+        ordre:
+          source: &er_ordre
+            note: game.jobs.erudit.statistiques-materias
+            extrait: "Dégâts de l'arme > Esprit > Critique > Coups nets = Détermination"
+          lignes:
+            - {nom: Critique, note: "d'abord", source: *er_ordre}
+            - {nom: Coups nets, note: "à égalité avec la Détermination", source: *er_ordre}
+            - {nom: Détermination, note: "à égalité avec les Coups nets", source: *er_ordre}
+          note:
+            texte: "Les dégâts de l'arme, puis l'Esprit, passent avant. Le guide ne classe ni la Célérité ni la Piété."
+            source:
+              - *er_ordre
+              - {note: game.jobs.erudit.statistiques-materias, extrait: "Le guide ne classe ni la Célérité ni la Piété : il n'en parle pas."}
+        paliers:
+          delais: [2.4]
+          source: {note: game.jobs.erudit.statistiques-materias, extrait: "Page d'équipement : ensembles conseillés à 2,40 s"}
+        # 2,31 s est hors de la table des marches (2,50 à 2,40 s) : cité dans la phrase, pas comme palier.
+        pourquoi:
+          texte: "La page d'équipement ne propose aucun ensemble à 2,50 s, pour des raisons de Piété. Des ensembles plus rapides, à 2,31 s, donnent plus en simulation, mais avec moins de Critique et de Coups nets."
+          source:
+            - {note: game.jobs.erudit.statistiques-materias, extrait: "La page dit ne proposer aucun ensemble à 2,50 s à ce palier, pour des raisons de Piété."}
+            - {note: game.jobs.erudit.statistiques-materias, extrait: "Des ensembles plus rapides, à 2,31 s, donnent plus en simulation que celui à 2,40 s, mais perdent beaucoup de Coups nets et de Critique."}
+
+      - id: astromancien
+        nom: Astromancien
+        source: "Source : The Balance, guide du patch 7.3 (7 août 2025) et page d'équipement du patch 7.4 (27 décembre 2025), relus le 30 décembre 2026. Fiche à relire avant publication."
+        # Le guide ne donne pas d'ordre : la base n'a qu'une analogie [M].
+        ordre:
+          a_relire: true
+          note:
+            texte: "Le guide de l'Astromancien ne donne pas d'ordre de statistiques : celui du rôle s'applique en attendant."
+            source: {note: game.jobs.astromancien.statistiques-materias, extrait: "Le guide ne donne aucun ordre de statistiques"}
+          source:
+            note: game.jobs.astromancien.statistiques-materias
+            extrait: "Par analogie avec les autres soigneurs, prendre la Critique d'abord"
+        paliers:
+          delais: [2.43]
+          source: {note: game.jobs.astromancien.statistiques-materias, extrait: "La page d'équipement retient deux vitesses principales : 2,43 s et 2,31 s."}
+        # 2,31 s est hors de la table des marches (2,50 à 2,40 s) : cité dans la phrase, pas comme palier.
+        pourquoi:
+          texte: "La page d'équipement retient deux vitesses, 2,43 s et 2,31 s, d'un écart qu'elle dit dans la marge d'erreur. La plus rapide s'accorde mieux avec un Érudit ou un Mage blanc dans le groupe."
+          source:
+            - {note: game.jobs.astromancien.statistiques-materias, extrait: "La page d'équipement retient deux vitesses principales : 2,43 s et 2,31 s."}
+            - {note: game.jobs.astromancien.statistiques-materias, extrait: "d'un écart de moins de 0,1 % que la page dit dans la marge d'erreur"}
+            - {note: game.jobs.astromancien.statistiques-materias, extrait: "2,31 s s'accorde mieux avec un Érudit ou un Mage blanc dans le groupe."}
+
+      - id: sage
+        nom: Sage
+        source: "Source : The Balance, guide du patch 7.3 (7 août 2025) et page d'équipement du patch 7.4 (26 décembre 2025), relus le 30 décembre 2026."
+        ordre:
+          source: &sg_ordre
+            note: game.jobs.sage.statistiques-materias
+            extrait: "Critique partout où c'est possible ; Détermination et Coups nets comme choix suivants."
+          lignes:
+            - {nom: Critique, note: "partout où c'est possible", source: *sg_ordre}
+            - {nom: Détermination, note: "ensuite", source: *sg_ordre}
+            - {nom: Coups nets, note: "ensuite", source: *sg_ordre}
+          note:
+            texte: "Piété : généralement inutile, le Sage gère bien ses PM. Le guide ne donne pas d'ordre complet."
+            source:
+              - {note: game.jobs.sage.statistiques-materias, extrait: "Le Sage gère bien ses PM : en ajouter est généralement inutile."}
+              - {note: game.jobs.sage.statistiques-materias, extrait: "Le guide ne donne pas d'ordre complet"}
+        # Les nombres des titres d'ensembles (2,44, 2,39, 2,45) ne sont pas définis par la page :
+        # [M] dans la note, donc pas de palier ici.
+        paliers:
+          delais: []
+          texte: "Aucun délai à viser : le guide dit que le Sage n'a pas à chercher une quantité précise de Célérité."
+          source: {note: game.jobs.sage.statistiques-materias, extrait: "Le guide dit qu'il n'a pas à chercher une quantité précise de Célérité, et ne donne aucun délai à viser."}
+        pourquoi:
+          texte: "Le Sage dépend moins de la Célérité que les autres soigneurs."
+          source: {note: game.jobs.sage.statistiques-materias, extrait: "Le Sage dépend moins de la Célérité que les autres soigneurs."}
+
+    # La jauge qui déborde : valeurs d'illustration, annoncées comme telles.
+    jauge_illustration: true
+    jauge_texte:
+      texte: "Chiffres d'illustration. Le vrai plafond se lit dans le jeu : dans la fenêtre de sertissage, la valeur s'affiche en rouge quand tout ou partie de la matéria n'aurait aucun effet."
+      source:
+        note: game.systemes.materias.plafond-par-piece
+        extrait: "Dans la fenêtre de sertissage, une valeur qui passe au rouge signale que tout ou partie de la matéria choisie n'aura aucun effet"
+    jauge:
+      - {nom: Critique, base: 270, max: 300}
+      - {nom: Coups nets, base: 0, max: 300}
+      - {nom: Détermination, base: 189, max: 300}
+
+    geste:
+      - titre: "Équipez d'abord la meilleure arme et les pièces les plus hautes"
+        texte: "L'arme et l'Esprit passent devant tout le reste ; les matérias n'améliorent l'équipement que par petites touches."
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "Les dégâts de l'arme, puis l'Esprit, passent devant toutes les sous-statistiques."}
+          - note: game.guides.niveau-max.equipement-par-paliers
+            extrait: "améliore l'équipement par petites touches, utile surtout au contenu difficile"
+      - titre: "Critique dans chaque case normale"
+        texte: "Matéria de la barbarie maîtrisée XII (+54), pour l'équipement de niveau d'objet 690 et plus."
+        objets: ["Matéria de la barbarie maîtrisée XII"]
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "Pour sertir, Critique d'abord"}
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "Les deux grades vont sur l'équipement de niveau 91 à 100 (niveau d'objet 690 et plus)"
+          - {note: game.roles.soigneur.statistiques, extrait: "Critique = « Matéria de la barbarie maîtrisée XII » (Savage Aim Materia XII)"}
+      - titre: "Valeur en rouge ? Passez aux Coups nets ou à la Détermination"
+        texte: "La pièce a atteint son maximum en Critique : sertissez une Matéria du regard divin XII (Coups nets) ou une Matéria de la barbarie percutante XII (Détermination). Les Coups nets n'agissent que sur les dégâts, jamais sur les soins."
+        objets: ["Matéria du regard divin XII", "Matéria de la barbarie percutante XII"]
+        source:
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "une valeur qui passe au rouge signale que tout ou partie de la matéria choisie n'aura aucun effet"
+          - {note: game.roles.soigneur.statistiques, extrait: "Coups nets et Détermination viennent ensuite, à peu près à égalité."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Les Coups nets n'agissent que sur les dégâts, jamais sur les soins."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Coups nets = « Matéria du regard divin XII » (Heavens' Eye Materia XII)"}
+          - {note: game.roles.soigneur.statistiques, extrait: "Détermination = « Matéria de la barbarie percutante XII » (Savage Might Materia XII)"}
+      - titre: "À court de PM ? Un peu de Piété"
+        texte: "La Piété régénère les PM en combat. Le guide du Mage blanc en prend jusqu'au niveau nécessaire ; celui du Sage la juge généralement inutile. Matéria de piété XII."
+        facultatif: true
+        conseil: true
+        objets: ["Matéria de piété XII"]
+        source:
+          - {note: game.roles.soigneur.statistiques, extrait: "La Piété augmente la régénération des PM en combat et n'agit que pour un soigneur."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Mage blanc : de la Piété jusqu'au niveau nécessaire, avant la Critique, sans chiffre."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Sage : généralement inutile, le job gère bien ses PM."}
+          - {note: game.roles.soigneur.statistiques, extrait: "Piété = « Matéria de piété XII » (Piety Materia XII)"}
+      - titre: "Faites sertir par un PNJ"
+        texte: "Un spécialiste ès matérias se tient près des hôtels des ventes des grandes villes. Comptez jusqu'à 2 000 gils pour une matéria de grade XII."
+        source:
+          note: game.systemes.materias.sertir
+          extrait: "un spécialiste ès matérias (materia melder) se trouve près des hôtels des ventes des grandes villes, ou en logement avec un permis. Frais de 50 gil (grade I) à 2 000 gil (grade XII)."
+      # Pas d'étape « repas » : aucune page relue ne nomme de plat pour un soigneur, et la base n'en a aucun nom.
+
+    plus_loin:
+      - titre: "Le sertissage avancé"
+        texte: "Il ajoute des cases, mais pour les grades hauts la réussite ne dépasse pas 17 %, et une matéria ratée est perdue. Les PNJ sertisseurs ne le font pas : il faut être soi-même artisan."
+        source:
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "grades hauts 17/10/7/5 %"
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "Une matéria ratée est perdue."
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "ne le font pas : il faut soi-même un artisan"
+      - titre: "Simuler tout un équipement"
+        texte: "Les pages d'équipement du Mage blanc, de l'Érudit et de l'Astromancien renvoient à xivgear.app, un outil de la communauté, pour le détail d'un équipement."
+        source:
+          - {note: game.jobs.mage-blanc.statistiques-materias, extrait: "Les ensembles conseillés sont hébergés sur xivgear.app, vers lequel la page d'équipement renvoie."}
+          - {note: game.jobs.erudit.statistiques-materias, extrait: "Les ensembles conseillés sont hébergés sur xivgear.app, vers lequel la page d'équipement renvoie."}
+          - {note: game.jobs.astromancien.statistiques-materias, extrait: "La page d'équipement renvoie à xivgear.app"}
+
