@@ -6,10 +6,10 @@ resume: 'Point d''entrée du rôle de soigneur : rôle attendu, façon de jouer,
 tags: [soigneur, rôle]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-30'
 fiabilite: R
-sources: [sources/game/roles.md#soigneur]
-liens: [game.roles.soigneur.attentes, game.roles.soigneur.bien-jouer, game.roles.soigneur.erreurs-frequentes, game.roles.soigneur.actions-de-role, game.roles.soigneur.jobs-pour-debuter, game.roles.soigneur.transcendance, game.roles.notions-de-combat.carrefour, game.glossaire.lexique.carrefour]
+sources: [sources/game/roles.md#soigneur, sources/game/equipement.md]
+liens: [game.roles.soigneur.attentes, game.roles.soigneur.bien-jouer, game.roles.soigneur.erreurs-frequentes, game.roles.soigneur.actions-de-role, game.roles.soigneur.jobs-pour-debuter, game.roles.soigneur.transcendance, game.roles.soigneur.statistiques, game.roles.notions-de-combat.carrefour, game.glossaire.lexique.carrefour]
 ---
 
 Le soigneur garde le groupe en vie, et fait des dégâts quand il peut. Notes du sujet :
@@ -20,5 +20,6 @@ Le soigneur garde le groupe en vie, et fait des dégâts quand il peut. Notes du
 - [[game.roles.soigneur.actions-de-role]] : Rêve lucide, Magie prompte, etc.
 - [[game.roles.soigneur.jobs-pour-debuter]] : quel job choisir.
 - [[game.roles.soigneur.transcendance]] : la jauge de transcendance du soigneur.
+- [[game.roles.soigneur.statistiques]] : les statistiques qui comptent pour un soigneur, la Piété et la Célérité job par job.
 
 Voir aussi : [[game.roles.notions-de-combat.carrefour]], [[game.glossaire.lexique.carrefour]].

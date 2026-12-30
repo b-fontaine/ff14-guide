@@ -1,49 +1,63 @@
 ---
 id: game.jobs.mage-blanc.statistiques-materias
-titre: Mage blanc — statistiques, materias, équipement, nourriture
+titre: "Mage blanc — statistiques, materias, équipement, nourriture"
 type: fiche
-resume: Dégâts magiques puis Esprit ; materias en Critique et Direct Hit ; éviter la Piété ; prendre l'équipement de niveau d'objet le plus haut.
-tags:
-- mage-blanc
-- statistiques
-- materias
-- équipement
-- nourriture
-publics:
-- reprise
-- niveau-max
-patch: '7.58'
-maj: 2026-12-06
-fiabilite: M
+resume: "Arme et Esprit d'abord, puis de la Piété jusqu'au niveau nécessaire, Critique, Coups nets ou Détermination, Célérité en dernier ; aucun délai visé."
+tags: [mage-blanc, soigneur, statistiques, materias, équipement, nourriture, palier de vitesse, célérité, piété]
+publics: [reprise, niveau-max]
+patch: "7.58"
+maj: 2026-12-30
+fiabilite: "R"
 perime_apres: 2027-02-19
 sources:
-- sources/game/jobs-soigneurs.md#mage-blanc
-- https://www.thebalanceffxiv.com/jobs/healers/white-mage/leveling-guide/
-- https://ffxiv.consolegameswiki.com/wiki/White_Mage
-liens:
-- game.jobs.mage-blanc.rotation
-- game.systemes.materias.carrefour
+  - sources/game/equipement.md#mage-blanc
+  - sources/game/equipement.md#celerite
+  - sources/game/equipement.md#piete
+  - sources/game/equipement.md#noms-des-materias
+  - sources/game/jobs-soigneurs.md#mage-blanc
+  - https://www.thebalanceffxiv.com/jobs/healers/white-mage/basic-guide/
+  - https://www.thebalanceffxiv.com/jobs/healers/white-mage/best-in-slot/
+  - https://www.thebalanceffxiv.com/jobs/healers/white-mage/leveling-guide/
+liens: [game.roles.soigneur.statistiques, game.jobs.mage-blanc.rotation, game.jobs.mage-blanc.carrefour, game.systemes.materias.carrefour]
 ---
 
-Contexte : conseils de statistiques du Mage blanc. Les ordres exacts changent à chaque palier ; ici le contenu connu au patch 7.5x. Aperçu général des materias : [[game.systemes.materias.carrefour]].
+Contexte : statistiques du Mage blanc, d'après le guide et la page d'équipement de The Balance relus le 2026-12-30 (guide du patch 7.3, mis à jour le 2025-08-07 ; page d'équipement du patch 7.4, du 2025-12-25 : aucune version plus récente n'était en ligne). Noms des statistiques : ceux du jeu ; « Célérité » est la *Spell Speed* des guides (« Vitesse de sort » dans d'anciennes notes), « Coups nets » leur *Direct Hit*.
 
-## Priorité `[R]`
-- Extraits Icy Veins (7.5x) : dégâts magiques de l'arme, Esprit, Critique, Vitesse de sort, Direct Hit, Détermination, Piété. Il faut éviter la Piété autant que possible, sauf si le mana est un souci.
-- The Balance (7.3) : dégâts magiques, puis Esprit, puis Piété jusqu'à ce que le mana suffise ; Direct Hit en meilleur de l'équipement le plus élevé.
-- Page Icy Veins complète illisible (403) : l'ordre précis est `[?]`.
+## Ordre des statistiques
 
-## Materias `[M]` `[R]`
-- Nom des materias : Critique = *Savage Aim*, Détermination = *Savage Might*, Direct Hit = *Heavens' Eye*, Vitesse de sort = *Quicktongue*, Piété = *Piety*. `[M]`
-- Ordre de sertissage au niveau max : Direct Hit en tête selon The Balance pour l'équipement le plus haut ; reste `[?]`.
-- À 80 (quête de job *Whence the Healing Springs*) : matérias de série VII offertes (Piété, Critique, Détermination). `[R]`
-- Série la plus haute : XII (patch 7.x) `[M]`.
+- Dégâts magiques de l'arme, très loin devant l'Esprit, lui-même loin devant le reste. `[R]` (The Balance, Basic Guide 7.3 du 2025-08-07, relu le 2026-12-30)
+- Sous-statistiques : Piété jusqu'au niveau nécessaire > Critique > Coups nets et Détermination, sur le même rang > Célérité. `[R]` (même page)
+- Coups nets ou Détermination : les Coups nets n'agissent pas sur les soins, mais donnent un peu plus de dégâts, et les ensembles conseillés les préfèrent presque toujours. `[R]` (même page)
+- Pendant la montée en niveau, le guide conseille de ne pas sertir et de ne pas trier les sous-statistiques. `[R]` (même page)
 
-## Équipement `[R]`
-- Tout le long : garder de l'Esprit et le meilleur niveau d'objet possible ; les donjons donnent l'équipement ; les ventes de la monnaie tomestone relancent à 50, 60, 70 et 80 (marchands à Mor Dhona, Idyllshire, Rhalgr's Reach, Eulmore).
-- Niveau max : tomestones et butin de donjon, puis raid normal. `[M]`
-- Quêtes de job : récompenses d'équipement (tenue de soigneur au niveau 45). `[R]`
+## Palier de vitesse
 
-## Nourriture `[M]`
-- Un plat de Critique et Direct Hit (ou Détermination) est le choix habituel. Valeurs exactes non vérifiées.
+- Le guide ne donne aucun délai à viser. `[R]` (The Balance, Basic Guide 7.3, relu le 2026-12-30)
+- Il déconseille de sertir de la Célérité à l'aveugle, parce qu'elle n'agit que par marches. `[R]` (même page)
+- La page d'équipement dit le Mage blanc assez indifférent au délai entre deux sorts. `[R]` (The Balance, Best in Slot 7.4 du 2025-12-25, relu le 2026-12-30)
+- Des titres d'ensembles de cette page portent 2,43, 2,46 et 2,48, et son texte 2,41, sans dire ce que ces nombres mesurent : les lire comme des délais en secondes est une déduction. `[M]`
+- Seuils en points, pour qui veut compter : [[game.roles.soigneur.statistiques]].
 
-Voir [[game.jobs.mage-blanc.rotation]] pour savoir pourquoi la Vitesse de sort compte.
+## Piété
+
+- Elle règle la régénération des PM en combat ; il en faut assez pour lancer des sorts sans s'arrêter, soins et résurrections compris. `[R]` (The Balance, Basic Guide 7.3, relu le 2026-12-30)
+- Le guide ne chiffre pas ce « assez » : il dépend du contenu et du joueur. `[R]` (même page)
+- En première semaine d'un raid, la page d'équipement propose une option qui garde plus de Piété, appréciée en découverte. `[R]` (The Balance, Best in Slot 7.4, relu le 2026-12-30)
+
+## Materias
+
+- Noms officiels des matérias de grade XII (table des objets du jeu, 2026-12-30) : Critique = « Matéria de la barbarie maîtrisée XII » (*Savage Aim Materia XII*) `[O]`, Coups nets = « Matéria du regard divin XII » (*Heavens' Eye Materia XII*) `[O]`, Détermination = « Matéria de la barbarie percutante XII » (*Savage Might Materia XII*) `[O]`, Célérité = « Matéria de la célérité XII » (*Quicktongue Materia XII*) `[O]`, Piété = « Matéria de piété XII » (*Piety Materia XII*) `[O]`.
+- Grades XI et XII pour l'équipement de niveau 91 à 100 : [[game.systemes.materias.carrefour]].
+- À 80, la quête de job *Whence the Healing Springs* offre des matérias de série VII (Piété, Critique, Détermination). `[R]` (lu le 2026-12-06, non relu)
+
+## Équipement et nourriture
+
+- Les ensembles conseillés sont hébergés sur xivgear.app, vers lequel la page d'équipement renvoie. `[R]` (The Balance, Best in Slot 7.4, relu le 2026-12-30)
+- Avant le niveau maximal : garder de l'Esprit et le meilleur niveau d'objet ; les donjons et les mémoquartz fournissent l'équipement. `[R]` (lu le 2026-12-06, non relu)
+- Nourriture : aucun repas n'est nommé par les pages relues. `[R]` Un plat de Critique serait le choix habituel. `[M]`
+
+## Lectures antérieures, non relues
+
+- Extraits d'Icy Veins (7.5x, page illisible en entier) : arme, Esprit, Critique, Célérité, Coups nets, Détermination, Piété ; ordre différent de celui de The Balance. `[?]`
+
+Voir [[game.jobs.mage-blanc.rotation]]. Rôle : [[game.roles.soigneur.statistiques]]. Retour : [[game.jobs.mage-blanc.carrefour]].

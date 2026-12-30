@@ -15,9 +15,10 @@ sources:
   - https://www.akhmorning.com/allagan-studies/stats/dh/
   - https://www.akhmorning.com/allagan-studies/how-to-be-a-math-wizard/shadowbringers/functions/
   - sources/game/equipement.md#recoupement-vivacite
+  - sources/game/equipement.md#celerite
   - https://math.xivgear.app/math/sks
   - https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivmath.ts
-liens: [game.roles.notions-de-combat.statistiques, game.roles.notions-de-combat.carrefour, game.roles.tank.statistiques, game.glossaire.lexique.carrefour]
+liens: [game.roles.notions-de-combat.statistiques, game.roles.notions-de-combat.carrefour, game.roles.tank.statistiques, game.roles.soigneur.statistiques, game.glossaire.lexique.carrefour]
 ---
 
 Contexte : les sous-statistiques (Critique, Coups nets, Détermination, Vivacité, Ténacité) se comptent en points ; ce qu'elles font est décrit dans [[game.roles.notions-de-combat.statistiques]].
@@ -35,6 +36,7 @@ Contexte : les sous-statistiques (Critique, Coups nets, Détermination, Vivacit�
 - 2,49 s à 442 points ; 2,48 s à 527 ; 2,47 s à 613 ; 2,46 s à 698 ; 2,45 s à 784. `[V]` (Allagan Studies et xivgear.app, 2026-12-30)
 - 2,44 s à 870 points ; 2,43 s à 955 ; 2,42 s à 1 041 ; 2,41 s à 1 126 ; 2,40 s à 1 212. `[V]` (Allagan Studies et xivgear.app, 2026-12-30)
 - De 420 points (la valeur de base au niveau 100) à 441, le délai reste à 2,50 s. `[V]` (mêmes sources)
+- Ces seuils valent aussi pour la Célérité, la vitesse des sorts : les deux sources donnent une seule formule pour la Vivacité et la Célérité. `[V]` (Allagan Studies, page *Functions*, et code source de xivgear.app, fonction `spsToGcd`, lus le 2026-12-30)
 
 Ces seuils valent pour le niveau 100 seulement : un chiffre calculé avec les constantes du niveau 90 tombe à côté (exemple : 532 points donnent 2,47 s au niveau 90, mais 2,48 s au niveau 100) `[V]`. Les deux sources sont communautaires ; l'éditeur ne publie pas ces formules `[R]`.
 
@@ -42,4 +44,4 @@ Ces seuils valent pour le niveau 100 seulement : un chiffre calculé avec les co
 
 **Prudence.** Ces formules ne viennent pas de l'éditeur : la communauté les a mesurées. L'auteur d'Allagan Studies se dit confiant qu'elles valent pour Dawntrail, mais ne l'a pas vérifié `[R]`. Valeurs du niveau 100 (SUB = 420, DIV = 2780) lues dans les exemples des pages *Critical Hit* et *Direct Hit*, la page *Parameters* n'en donnant aucune `[R]`.
 
-Rôle : [[game.roles.tank.statistiques]]. Sommaire : [[game.roles.notions-de-combat.carrefour]]. Mots : [[game.glossaire.lexique.carrefour]].
+Rôles : [[game.roles.tank.statistiques]], [[game.roles.soigneur.statistiques]]. Sommaire : [[game.roles.notions-de-combat.carrefour]]. Mots : [[game.glossaire.lexique.carrefour]].
