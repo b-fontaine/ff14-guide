@@ -251,7 +251,7 @@ def test_champs_facultatifs_par_defaut():
     assert e["cout"] is None and e["marchand"] is None and e["lieu"] is None
     assert e["spoiler"] is False and e["places"] is None
     e = _entree(_construire()[0], "c:m25")
-    assert e["cout"] == {"n": 200000, "monnaie": "PGS"} and e["note"] == "game/gs.md"
+    assert e["cout"] == {"n": 200000, "monnaie": "PGS"}
 
 
 def test_entree_sans_nom_anglais():
@@ -299,3 +299,49 @@ def test_sans_prerequis_ne_prime_pas_sur_l_ouvre_par_de_la_famille():
     cat = _catalogue()
     cat["entrees"][0]["sans_prerequis"] = True
     assert _entree(_construire(cat)[0], "c:m25")["exigence"] == {"niv": 15, "ch": 0, "essai": True}
+
+
+def test_cle_inconnue_d_entree_refusee():
+    cat = _catalogue()
+    cat["entrees"][0]["commment"] = "Faute de frappe."
+    with pytest.raises(ErreurCatalogue, match="Fat Chocobo.*commment"):
+        _construire(cat)
+
+
+def test_cle_inconnue_de_famille_refusee():
+    cat = _catalogue()
+    cat["familles"][0]["paliers"] = 3
+    with pytest.raises(ErreurCatalogue, match="gold-saucer.*paliers"):
+        _construire(cat)
+
+
+def test_toutes_les_cles_admises_passent():
+    cat = _catalogue()
+    cat["entrees"][0].update(palier=2, comment="X.", quete="Later", marchand_en="Gold Saucer Attendant",
+                             lieu_en="The Gold Saucer", spoiler=False, places=2)
+    cat["entrees"][1]["sans_prerequis"] = True
+    _construire(cat)
+
+
+@pytest.mark.parametrize("cout", [
+    200000, "200000 PGS", {"n": 0, "monnaie": "PGS"}, {"n": -5, "monnaie": "PGS"}, {"n": 2.5, "monnaie": "PGS"},
+    {"n": True, "monnaie": "PGS"}, {"n": 10, "monnaie": ""}, {"n": 10}, {"monnaie": "PGS"}, {"n": 10, "monnaie": 3},
+])
+def test_cout_mal_forme_refuse(cout):
+    cat = _catalogue()
+    cat["entrees"][0]["cout"] = cout
+    with pytest.raises(ErreurCatalogue, match="Fat Chocobo.*cout"):
+        _construire(cat)
+
+
+@pytest.mark.parametrize("cat", [None, {}, {"familles": []}, {"entrees": []}, {"familles": [], "entrees": []}])
+def test_catalogue_vide_refuse(cat):
+    with pytest.raises(ErreurCatalogue, match="catalogue"):
+        construire(cat, MONTURES, MASCOTTES, LIEUX, PNJ, _quete, _note)
+
+
+def test_note_absente_de_collections_json():
+    donnees, _ = _construire()
+    assert all("note" not in e for e in donnees["entrees"])
+    assert all("note" not in f for f in donnees["familles"])
+    assert donnees["familles"][0]["intro"] == "Intro."

@@ -131,15 +131,23 @@ def noms_par_anglais(lignes, champ_fr, champ_en):
     return res
 
 
+def exiger_lignes(feuille_nom, table):
+    """Arrête le téléchargement sur une table vide : une feuille XIVAPI vide ferait accuser le catalogue ensuite."""
+    if not table:
+        sys.exit(f"feuille {feuille_nom} : aucune ligne utilisable reçue de XIVAPI ; rien n'est écrit.")
+    return table
+
+
 def telecharger_collections():
     for nom, fichier in (("Mount", "montures.json"), ("Companion", "mascottes.json")):
         lignes = feuille(nom, "Singular@fr,Singular@en")
-        ecrire(fichier, [e for r in lignes if (e := entree_collection(r["row_id"], r["fields"]))])
+        ecrire(fichier, exiger_lignes(nom, [e for r in lignes if (e := entree_collection(r["row_id"], r["fields"]))]))
         time.sleep(1)
-    ecrire("lieux-noms.json", noms_par_anglais(feuille("PlaceName", "Name@fr,Name@en"), "Name@fr", "Name@en"))
+    ecrire("lieux-noms.json", exiger_lignes("PlaceName", noms_par_anglais(
+        feuille("PlaceName", "Name@fr,Name@en"), "Name@fr", "Name@en")))
     time.sleep(1)
-    ecrire("pnj-noms.json", noms_par_anglais(feuille("ENpcResident", "Singular@fr,Singular@en"),
-                                             "Singular@fr", "Singular@en"))
+    ecrire("pnj-noms.json", exiger_lignes("ENpcResident", noms_par_anglais(
+        feuille("ENpcResident", "Singular@fr,Singular@en"), "Singular@fr", "Singular@en")))
 
 
 def main():

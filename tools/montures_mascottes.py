@@ -15,6 +15,11 @@ PALIERS = {
 }
 FIABILITES = ["O", "R", "V", "M", "?"]
 TYPES = {"monture": "m", "mascotte": "p"}
+CLES_ENTREE = {
+    "type", "en", "id", "famille", "note", "fiab", "palier", "comment", "cout", "quete", "ouvre_par",
+    "marchand_en", "lieu_en", "spoiler", "places", "sans_prerequis",
+}
+CLES_FAMILLE = {"id", "titre", "intro", "palier", "comment", "note", "ouvre_par"}
 
 
 class ErreurCatalogue(Exception):
@@ -57,6 +62,21 @@ def _rechercher(nom, entree, quete, avertissements, deja):
     return trouvee
 
 
+def _cles_connues(element, admises, nom):
+    """Une clé mal orthographiée serait ignorée en silence : on la refuse."""
+    inconnues = sorted(set(element) - admises)
+    if inconnues:
+        raise ErreurCatalogue(f"{nom} : clé(s) inconnue(s) {', '.join(inconnues)}.")
+
+
+def _verifier_cout(cout, nom):
+    n = cout.get("n") if isinstance(cout, dict) else None
+    monnaie = cout.get("monnaie") if isinstance(cout, dict) else None
+    if (not isinstance(n, int) or isinstance(n, bool) or n <= 0
+            or not isinstance(monnaie, str) or not monnaie.strip() or set(cout) != {"n", "monnaie"}):
+        raise ErreurCatalogue(f"{nom} : cout mal formé ({cout!r}) ; attendu {{n: entier positif, monnaie: nom}}.")
+
+
 def _ligne_du_jeu(entree, nom, index, par_id):
     candidates = index.get(norm(entree["en"]), [])
     if "id" in entree:
@@ -76,6 +96,8 @@ def _ligne_du_jeu(entree, nom, index, par_id):
 
 def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
     """Renvoie `(donnees, avertissements)`. Lève `ErreurCatalogue` sur toute incohérence."""
+    if not isinstance(catalogue, dict) or not catalogue.get("familles") or not catalogue.get("entrees"):
+        raise ErreurCatalogue("catalogue vide, ou sans « familles » ou sans « entrees ».")
     avertissements = []
     deja = set()
     jeu = {"monture": montures, "mascotte": mascottes}
@@ -87,6 +109,7 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
         fid = famille.get("id")
         if not fid:
             raise ErreurCatalogue(f"famille sans champ « id » (titre : {famille.get('titre')}).")
+        _cles_connues(famille, CLES_FAMILLE, f"famille {fid}")
         if fid in familles:
             raise ErreurCatalogue(f"famille {fid} : identifiant en double.")
         if "palier" in famille and famille["palier"] not in PALIERS:
@@ -100,6 +123,9 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
         nom = entree.get("en")
         if not nom:
             raise ErreurCatalogue(f"entrée sans champ « en » (type : {entree.get('type')}, famille : {entree.get('famille')}).")
+        _cles_connues(entree, CLES_ENTREE, nom)
+        if "cout" in entree:
+            _verifier_cout(entree["cout"], nom)
         type_ = entree.get("type")
         if type_ not in TYPES:
             raise ErreurCatalogue(f"{nom} : type « {type_} » inconnu (monture ou mascotte).")
@@ -158,13 +184,13 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
             "famille": famille["id"], "palier": palier, "comment": comment,
             "fiab": entree["fiab"], "cout": entree.get("cout"), "marchand": marchand, "lieu": lieu,
             "quetes": quetes, "exigence": exigence, "spoiler": bool(entree.get("spoiler", False)),
-            "places": entree.get("places"), "note": note,
+            "places": entree.get("places"),
         })
 
     donnees = {
         "paliers": {str(n): libelle for n, libelle in PALIERS.items()},
         "familles": [
-            {k: f.get(k) for k in ("id", "titre", "intro", "palier", "note")} for f in familles.values()
+            {k: f.get(k) for k in ("id", "titre", "intro", "palier")} for f in familles.values()
         ],
         "entrees": entrees,
     }
