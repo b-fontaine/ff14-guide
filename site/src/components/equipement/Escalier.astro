@@ -1,0 +1,209 @@
+---
+// L'escalier de la vivacité (temps 2). Sans JavaScript : un tableau des marches (délai, seuil s'il existe, jobs qui
+// le conseillent). Le script de la page le remplace par l'image manipulable.
+// Sans seuil dans les données (vivacite.recoupe faux) : ni curseur chiffré, ni points manquants, seulement les
+// délais et les paliers conseillés.
+import { equipement } from '../../lib/site';
+import { nombreFr } from '../../lib/equipement';
+
+interface Props {
+  /** Fiches de job du rôle : leurs paliers conseillés sont marqués sur l'escalier. */
+  jobs: { id: string; nom: string; paliers: number[] }[];
+}
+const { jobs } = Astro.props;
+const marches = equipement.vivacite.marches as { delai: number; seuil?: number }[];
+// Chiffré seulement si chaque marche porte son seuil.
+const chiffre = equipement.vivacite.recoupe && marches.every((m) => typeof m.seuil === 'number');
+const nomStat = equipement.materia.vivacite.nom;
+const delai = (d: number) => `${nombreFr(d, 2)} s`;
+const conseillePour = (d: number) => jobs.filter((j) => j.paliers.includes(d)).map((j) => j.nom);
+
+// Bornes du curseur : du premier seuil à une marche après le dernier, pour que la dernière marche ait une largeur.
+const seuils = chiffre ? marches.map((m) => m.seuil as number) : [];
+const pas = seuils.length > 1 ? seuils[seuils.length - 1] - seuils[seuils.length - 2] : 0;
+const borneMax = seuils.length ? seuils[seuils.length - 1] + pas : 0;
+const largeur = (i: number) => (chiffre ? (seuils[i + 1] ?? borneMax) - seuils[i] : 1);
+---
+<div class="escalier" data-escalier data-chiffre={chiffre ? '1' : '0'} data-par-materia={equipement.materia.points}>
+  <div class="table-defile" data-escalier-table>
+    <table>
+      <caption class="visuellement-cache">Les marches de {nomStat}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Délai entre deux actions</th>
+          {chiffre && <th scope="col">{nomStat} à partir de</th>}
+          <th scope="col">Palier conseillé pour</th>
+        </tr>
+      </thead>
+      <tbody>
+        {marches.map((m) => (
+          <tr>
+            <td>{delai(m.delai)}</td>
+            {chiffre && <td>{nombreFr(m.seuil as number)} points</td>}
+            <td>{conseillePour(m.delai).join(', ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="escalier-image carte" data-escalier-image hidden>
+    {chiffre && (
+      <div class="escalier-curseur">
+        <label for="eq-vivacite">Votre {nomStat}</label>
+        <input id="eq-vivacite" type="range" min={seuils[0]} max={borneMax} step="1" value={seuils[0]} data-vivacite />
+        <output for="eq-vivacite" data-vivacite-valeur>{nombreFr(seuils[0])}</output>
+      </div>
+    )}
+    <div class="marches" role="img" aria-label={`Escalier de ${nomStat} : ${marches.map((m) => delai(m.delai)).join(', ')}.`} data-escalier-alt>
+      {marches.map((m, i) => (
+        <div class="marche-esc" style={`flex-grow: ${largeur(i)}; --rang: ${i}`} data-delai={m.delai} data-seuil={chiffre ? m.seuil : undefined}>
+          <span>{nombreFr(m.delai, 2)}</span>
+        </div>
+      ))}
+    </div>
+    {chiffre && (
+      <div class="escalier-resultats" aria-live="polite">
+        <div class="resultat">
+          <p class="resultat-cle">Délai entre deux actions</p>
+          <p class="resultat-val" data-res-delai></p>
+        </div>
+        <div class="resultat">
+          <p class="resultat-cle">Prochaine marche dans</p>
+          <p class="resultat-val" data-res-manque></p>
+          <p class="resultat-note" data-res-materias></p>
+        </div>
+        <div class="resultat">
+          <p class="resultat-cle">En cinq minutes de combat</p>
+          <p class="resultat-val" data-res-actions></p>
+          <p class="resultat-note" data-res-gain></p>
+        </div>
+      </div>
+    )}
+    <p class="escalier-legende">
+      <span class="legende-cible" aria-hidden="true"></span>
+      <span data-escalier-legende>Contour doré : les paliers conseillés pour le job choisi.</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .escalier {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .escalier .table-defile {
+    margin: 0;
+  }
+  .escalier-image {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem;
+  }
+  .escalier-curseur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+  .escalier-curseur label {
+    font-weight: 700;
+  }
+  .escalier-curseur input {
+    flex: 1 1 14rem;
+    min-height: 2.75rem;
+  }
+  .escalier-curseur output {
+    min-width: 3.5rem;
+    text-align: right;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .marches {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 9.5rem;
+    border-bottom: 1px solid var(--ligne);
+    overflow: hidden;
+  }
+  .marche-esc {
+    flex-basis: 0;
+    flex-shrink: 1;
+    min-width: 0;
+    height: calc(2.6rem + var(--rang) * 0.62rem);
+    display: flex;
+    justify-content: center;
+    padding-top: 0.3rem;
+    border: 2px solid transparent;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: var(--surface-2);
+    color: var(--texte-2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    box-sizing: border-box;
+    transition: background var(--duree);
+  }
+  .marche-esc span {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  @media (min-width: 40rem) {
+    .marche-esc {
+      font-size: 0.85rem;
+    }
+    .marche-esc span {
+      writing-mode: initial;
+      transform: none;
+    }
+  }
+  .marche-esc[data-passee] {
+    background: var(--surface-3);
+  }
+  .marche-esc[data-ici] {
+    background: var(--cristal);
+    color: var(--cristal-encre);
+  }
+  .marche-esc[data-cible] {
+    border-color: var(--or);
+  }
+  .escalier-resultats {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .resultat {
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--rayon-petit);
+    background: var(--surface-2);
+  }
+  .resultat p {
+    margin: 0;
+  }
+  .resultat-cle {
+    color: var(--discret);
+    font-size: 0.88rem;
+  }
+  .resultat-val {
+    font-size: 1.5rem;
+  }
+  .resultat-note {
+    color: var(--texte-2);
+    font-size: 0.92rem;
+  }
+  .escalier-legende {
+    margin: 0;
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .legende-cible {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border: 2px solid var(--or);
+    border-radius: 3px;
+    vertical-align: -0.1rem;
+  }
+</style>

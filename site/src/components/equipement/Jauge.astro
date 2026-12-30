@@ -1,0 +1,136 @@
+---
+// La jauge qui déborde (temps 3) : une pièce, une matéria par statistique, part gagnée et part perdue.
+// Sans JavaScript : les trois cas figés, les uns sous les autres. Le script n'en montre qu'un, choisi par boutons.
+import { partMateria, nombreFr } from '../../lib/equipement';
+
+interface Props {
+  cas: { nom: string; base: number; max: number }[];
+  /** Points d'une matéria (equipement.materia.points). */
+  points: number;
+  /** Vrai quand les valeurs sont une illustration (roles.<r>.jauge_illustration). */
+  illustration: boolean;
+}
+const { cas, points, illustration } = Astro.props;
+// Largeur de la jauge : le maximum de la pièce plus une matéria, pour que le débordement se voie.
+const pc = (n: number, total: number) => `${Math.round((n / total) * 1000) / 10}%`;
+const rendus = cas.map((c) => {
+  const { gagne, perdu } = partMateria(c.base, c.max, points);
+  const total = c.max + points;
+  return { ...c, gagne, perdu, total };
+});
+---
+<div class="jauge carte" data-jauge>
+  <div class="puces jauge-choix" role="group" aria-label="Choisir la statistique de la matéria" data-jauge-choix hidden>
+    {rendus.map((c, i) => (
+      <button type="button" class="puce" aria-pressed={i === 0 ? 'true' : 'false'} data-jauge-bouton={i}>{c.nom}</button>
+    ))}
+  </div>
+
+  {rendus.map((c, i) => (
+    <figure class="jauge-cas" data-jauge-cas={i}>
+      <figcaption class="jauge-tete">
+        <span><strong>Une matéria de {c.nom}</strong> (+{nombreFr(points)})</span>
+        <span class="jauge-max">{nombreFr(c.base)} déjà sur la pièce, {nombreFr(c.max)} au maximum</span>
+      </figcaption>
+      <div
+        class="jauge-barre"
+        role="img"
+        aria-label={`${c.nom} : ${nombreFr(c.base)} déjà sur la pièce, ${nombreFr(c.gagne)} points gagnés, ${nombreFr(c.perdu)} perdus.`}
+      >
+        <span class="jauge-base" style={`width: ${pc(c.base, c.total)}`}></span>
+        <span class="jauge-gagne" style={`width: ${pc(c.gagne, c.total)}`}></span>
+        <span class="jauge-perdu" style={`width: ${pc(c.perdu, c.total)}`}></span>
+        <span class="jauge-plafond" style={`left: ${pc(c.max, c.total)}`} aria-hidden="true"></span>
+      </div>
+      <p class="jauge-legende" aria-hidden="true">
+        <span><span class="pastille-j jauge-base"></span>Déjà sur la pièce</span>
+        <span><span class="pastille-j jauge-gagne"></span>Gagné : {nombreFr(c.gagne)}</span>
+        <span><span class="pastille-j jauge-perdu"></span>Perdu : {nombreFr(c.perdu)}</span>
+      </p>
+      <p class="jauge-verdict">
+        {c.perdu > 0
+          ? `${nombreFr(c.perdu)} points sur ${nombreFr(points)} seraient perdus : la pièce a atteint son maximum en ${c.nom}.`
+          : `Les ${nombreFr(points)} points comptent.`}
+      </p>
+    </figure>
+  ))}
+
+  {illustration && <p class="jauge-note"><span class="etiquette">Illustration</span> Ces chiffres ne sont pas ceux d'une vraie pièce : ils montrent seulement le principe.</p>}
+</div>
+
+<style>
+  .jauge {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem;
+  }
+  .jauge-cas {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .jauge-cas + .jauge-cas {
+    border-top: 1px solid var(--ligne-douce);
+    padding-top: 1rem;
+  }
+  .jauge-tete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.3rem 1rem;
+  }
+  .jauge-max {
+    color: var(--discret);
+  }
+  .jauge-barre {
+    position: relative;
+    display: flex;
+    height: 1.75rem;
+    border-radius: var(--rayon-petit);
+    overflow: hidden;
+    border: 1px solid var(--ligne);
+    background: var(--fond);
+  }
+  .jauge-base {
+    background: var(--cristal-sombre);
+  }
+  .jauge-gagne {
+    background: var(--cristal-vif);
+  }
+  .jauge-perdu {
+    background: repeating-linear-gradient(45deg, var(--alerte) 0 6px, color-mix(in srgb, var(--alerte) 45%, var(--fond)) 6px 12px);
+  }
+  .jauge-plafond {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--texte);
+  }
+  .jauge-legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin: 0;
+    color: var(--texte-2);
+    font-size: 0.93rem;
+  }
+  .pastille-j {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border-radius: 3px;
+    vertical-align: -0.1rem;
+  }
+  .jauge-verdict {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .jauge-note {
+    margin: 0;
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+</style>

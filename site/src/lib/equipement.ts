@@ -5,8 +5,8 @@ import type { Stockage } from './coches.ts';
 
 export const CLE_EQUIPEMENT = 'ff14g:equipement';
 
-const IL_MIN = 690;
-const IL_MAX = 800;
+export const IL_MIN = 690;
+export const IL_MAX = 800;
 
 const ilValide = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= IL_MIN && v <= IL_MAX;
 
@@ -92,4 +92,9 @@ export function estPerime(perimeApres: string, aujourdHui: Date): boolean {
   const [a, m, j] = perimeApres.split('-').map(Number);
   const lendemain = new Date(a, m - 1, j + 1);
   return aujourdHui.getTime() >= lendemain.getTime();
+}
+
+/** Nombre écrit à la française, avec `decimales` chiffres après la virgule (2,50 ; 1 212). */
+export function nombreFr(n: number, decimales = 0): string {
+  return n.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
 }

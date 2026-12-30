@@ -9,6 +9,7 @@ import {
   marcheEchelle,
   marcheVivacite,
   materiasPour,
+  nombreFr,
   partMateria,
 } from '../src/lib/equipement.ts';
 
@@ -134,4 +135,12 @@ test('estPerime : vrai à partir du lendemain de la date', () => {
   assert.equal(estPerime('2027-02-19', new Date('2027-02-19T12:00:00')), false);
   assert.equal(estPerime('2027-02-19', new Date('2027-02-20T00:30:00')), true);
   assert.equal(estPerime('2027-02-19', new Date('2027-02-19T23:59:59')), false);
+});
+
+test('nombreFr écrit les délais et les points à la française', () => {
+  assert.equal(nombreFr(2.5, 2), '2,50');
+  assert.equal(nombreFr(2.46, 2), '2,46');
+  assert.equal(nombreFr(0.3, 1), '0,3');
+  assert.equal(nombreFr(1212).replace(/\s/g, ' '), '1 212');
+  assert.equal(nombreFr(54), '54');
 });

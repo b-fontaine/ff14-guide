@@ -4,7 +4,7 @@ import Frise from '../../components/Frise.astro';
 import Sort from '../../components/Sort.astro';
 import Paliers from '../../components/Paliers.astro';
 import Icone from '../../components/Icone.astro';
-import { jobs, meta, u, ROLES } from '../../lib/site';
+import { jobs, meta, u, ROLES, equipement } from '../../lib/site';
 import { adresseCourte, adressesExternes, aUnPasLibre, guidesJobs, LEGENDE_FRISE, LEGENDE_LIBRE, libelleSource, PALIERS, sortsParFamille, type Phase } from '../../lib/maitrise';
 
 export function getStaticPaths() {
@@ -16,6 +16,8 @@ const guide = guidesJobs[id];
 const fiche = jobs.find((j) => j.id === id);
 if (!fiche) throw new Error(`Fiche de job sans job du site : ${id}`);
 const role = fiche.role ? ROLES[fiche.role]?.titre : null;
+// Lien vers la rubrique Équipement seulement quand le rôle y est publié.
+const roleEquipe = fiche.role && fiche.role in equipement.roles ? fiche.role : null;
 
 const sources = guide.sources.map((s) => libelleSource(guide, s));
 // Adresses externes des notes d'origine (en-tête de chaque note), telles que la base les donne.
@@ -38,6 +40,7 @@ const mention = (p: Phase) => {
       <p class="surtitre">Apprendre à jouer</p>
       <h1>{fiche.nom}</h1>
       {role && <p class="chapeau">{role}</p>}
+      {roleEquipe && <p><a href={u(`equipement/${roleEquipe}/#comprendre`)}>Bien s'équiper : ce qui compte pour ce rôle</a></p>}
       {guide.brouillon && <p class="bandeau-brouillon" role="note"><strong>Brouillon, non relu.</strong> Les textes et les rotations de cette page n'ont pas encore été relus.</p>}
       <p>
         <a class="bouton bouton-plein" href={u(`jobs/${id}/aide-memoire/`)} target="_blank" rel="noopener">Aide-mémoire plein écran<span class="visuellement-cache"> (s'ouvre dans un nouvel onglet)</span></a>
@@ -150,25 +153,6 @@ const mention = (p: Phase) => {
 </Base>
 
 <style>
-  .fil ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.5rem;
-    margin: 0 0 1.25rem;
-    padding: 0;
-    list-style: none;
-    font-size: 0.9rem;
-    color: var(--discret);
-  }
-  .fil li + li::before {
-    content: '';
-    display: inline-block;
-    width: 0.35rem;
-    height: 0.35rem;
-    margin-right: 0.5rem;
-    transform: rotate(45deg) translateY(-2px);
-    background: var(--or);
-  }
   .bandeau-brouillon {
     padding: 0.6rem 0.9rem;
     border-radius: var(--rayon-petit);
