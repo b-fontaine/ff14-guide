@@ -1,0 +1,376 @@
+# Le Bivouac de Brayflox : donjon d'épopée (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-bivouac-de-brayflox.md (bivouac-de-brayflox-noms, -normal, -brutal).
+# Trajet et salles du normal : repères posés à l'œil sur la carte s1d2/00 (2048 × 2048, SizeFactor 200).
+# Seul Aiatar a des coordonnées dans les sources (CGW : 10, 6, salle ronde tout au nord). Le reste du tracé suit
+# le parcours écrit de Thonky et de Gamer Escape, calé sur les coffres des gobelins (CGW, Gamer Escape) :
+# entrée à l'est (le sentier qui quitte la carte), fureteur dans l'alcôve du nord, porte au nord-est, salle ronde
+# du premier boss, couloir vers le nord-ouest, salle du deuxième boss sous la butte du coffre 11.5, 9.9,
+# descente vers le lac, sortie au nord-ouest, porte secondaire, campement, salle ronde du nord.
+# Le ménopome n'est situé par aucune source : pas de salle ; son point est le bord du lac juste avant la porte
+# qui s'ouvre après lui (Thonky). Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: bivouac-de-brayflox
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 8
+    renforts: true
+    deblocage:
+      - {quete: 66368}
+    trajet:
+      points:
+        - [64.0, 56.2]   # 0 entrée (est)
+        - [61.5, 56.0]
+        - [59.0, 54.6]
+        - [57.4, 52.4]
+        - [56.6, 50.2]   # 4 alcôve du nord : fureteur gobelin (interprétation)
+        - [58.6, 51.6]
+        - [60.6, 51.3]   # 6 entrée de l'Arrêt (porte à clef)
+        - [61.3, 48.6]   # 7 grand pélican jaune
+        - [61.3, 46.4]
+        - [60.3, 44.6]
+        - [59.2, 42.8]
+        - [57.8, 41.2]   # 11 zone « Brayflox's Runstop » de la carte : gobelins à sauver autour (facultatif)
+        - [55.2, 41.0]
+        - [52.6, 41.2]
+        - [49.6, 41.5]   # 14 draconide des brasiers
+        - [47.9, 43.4]
+        - [47.9, 45.5]
+        - [48.8, 47.8]
+        - [50.0, 50.2]   # 18 arrivée au lac
+        - [48.6, 52.6]
+        - [44.0, 53.3]
+        - [40.2, 52.6]
+        - [39.6, 49.6]
+        - [38.6, 46.4]   # 23 ménopome (bord du lac, avant la porte : interprétation)
+        - [39.1, 44.3]   # 24 porte qui s'ouvre après le ménopome
+        - [39.7, 42.4]
+        - [40.7, 40.5]   # 26 porte secondaire du Bivouac
+        - [41.6, 38.5]
+        - [42.9, 37.5]
+        - [43.6, 35.8]
+        - [42.6, 33.8]
+        - [40.9, 32.4]
+        - [40.2, 31.3]
+        - [40.5, 29.2]
+        - [41.6, 27.3]
+        - [44.2, 26.4]
+        - [47.6, 26.6]   # 36 Aiatar
+      consignes:
+        tous: "Au départ, parlez au fureteur gobelin (Goblin Pathfinder) : il donne la clef de la première porte, l'entrée de l'Arrêt (Runstop Headgate) ; le premier boss attend juste derrière. Ensuite, d'autres gobelins sont attaqués quand vous approchez : en sauver un donne un coffre de plus, mais rien n'y oblige. Après le deuxième boss, un tunnel mène à un lac plein d'ennemis : longez la paroi de gauche pour en éviter la plupart. Après le troisième boss, attendez un instant que la porte s'ouvre ; au bout du tunnel, touchez la porte secondaire du Bivouac (Longstop Gutgate). Le dernier boss est tout au nord ; les culs-de-sac de la zone d'avant et le coeurl à l'écart du chemin ne rapportent rien."
+      fiab: R
+      source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    boss:
+      - id: pelican
+        nom: {fr: "grand pélican jaune", en: "Great Yellow Pelican"}
+        # Salle ronde juste derrière la première porte (Thonky, Gamer Escape) : x 59.5 à 62.8, y 46.8 à 50.3
+        # de l'image ; dans le recadrage, x 29 à 70, y 28 à 71. Aucune coordonnée dans les sources :
+        # la salle est lue sur la carte.
+        salle: {x: 61.2, y: 48.6, cote: 8}
+        point: 7
+        phases: [pelican-drontes, pelican-haleine]
+      - id: draconide
+        nom: {fr: "draconide des brasiers", en: "Inferno Drake"}
+        # Salle à l'ouest de l'Arrêt (Thonky), dominée par la butte du coffre 11.5, 9.9 (Gamer Escape) :
+        # x 47.3 à 51.3, y 40 à 43.2 de l'image ; dans le recadrage, x 24 à 74, y 30 à 70.
+        salle: {x: 49.4, y: 41.6, cote: 8}
+        point: 14
+        phases: [draconide-cyclone, draconide-biast, draconide-brayflox]
+      - id: menopome
+        nom: {fr: "ménopome", en: "Hellbender"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        point: 23
+        phases: [menopome-lumiere, menopome-eau, menopome-mousse, menopome-aiatar]
+      - id: aiatar
+        nom: {fr: "Aiatar", en: "Aiatar"}
+        # Salle ronde du nord (CGW : 10, 6 ; Thonky : zone la plus au nord) : centre 47.6, 26.6, rayon 1.7
+        # de l'image ; dans le recadrage, cercle de rayon 21 autour du centre.
+        salle: {x: 47.6, y: 26.6, cote: 8}
+        point: 36
+        phases: [aiatar-claquement, aiatar-souffle, aiatar-vomi, aiatar-vomi-double]
+
+  brutal:
+    mission: 20
+    autre_instance: true
+    deblocage:
+      - {quete: 66947}
+    # Pas de trajet : aucune source lue ne décrit le parcours ni ne situe les boss sur la carte s1d6/00.
+    boss:
+      - id: commandant
+        nom: {fr: "commandant de la Main indigo", en: "Illuminati Commander"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        phases: [commandant-snipers, commandant-bombes]
+      - id: gobavant-garde
+        nom: {fr: "gobavant-garde magitek G-III", en: "Magitek Vangob G-III"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        phases: [gobavant-ceruleum, gobavant-voltigeurs, gobavant-charge]
+      - id: gobtank
+        nom: {fr: "gobtank G-VI", en: "Gobmachine G-VI"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        phases: [gobtank-flammes, gobtank-tours, gobtank-bombes, gobtank-geante]
+
+phases:
+  # --- normal
+  pelican-drontes:
+    titre: "Les drontes"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tank: {long: "Le combat commence avec trois drontes échine-pourpre (Violet Back), et d'autres arrivent ensuite. Prenez-les sur vous et tournez-les dos au groupe : leur Haleine empoisonnée (Poison Breath) part devant eux. Un dronte échine-brune (Sable Back) lance Haleine soporifique (Slumber Breath), un cône qui endort : sortez-en.", court: "Drontes sur vous, dos au groupe"}
+      soin: {long: "Les drontes échine-pourpre (Violet Back) empoisonnent : retirez le Poison avec Guérison (Esuna). Le dronte échine-brune (Sable Back) lance Haleine soporifique (Slumber Breath), un cône qui endort : sortez-en.", court: "Poison : Guérison (Esuna)"}
+      dps: {long: "Tuez d'abord les drontes, à chaque fois qu'il en arrive, puis revenez sur le pélican. Le dronte échine-brune (Sable Back) lance Haleine soporifique (Slumber Breath), un cône qui endort : sortez-en.", court: "Les drontes d'abord, puis le boss"}
+
+  pelican-haleine:
+    titre: "Le cône qui paralyse"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 70, rayon: 20}
+      roles: {tank: [[50, 36]], soin: [[50, 66]], dps: [[40, 60], [60, 60]]}
+    consignes:
+      tank: {long: "Haleine engourdissante (Numbing Breath) part en cône du pélican vers vous et inflige Paralysie, qui fait parfois échouer vos actions. Gardez le pélican dos au groupe et sortez du cône quand il le prépare.", court: "Cône vers vous : sortez-en"}
+      soin: {long: "Haleine engourdissante (Numbing Breath) part en cône du pélican vers le tank et inflige Paralysie à qui est touché : ne restez pas devant le pélican.", court: "Pas devant le pélican : Paralysie"}
+      dps: {long: "Haleine engourdissante (Numbing Breath) part en cône du pélican vers le tank et inflige Paralysie à qui est touché : ne restez pas devant le pélican.", court: "Pas devant le pélican : Paralysie"}
+
+  draconide-cyclone:
+    titre: "Le souffle devant lui"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 18}
+      roles: {tank: [[50, 38]], soin: [[50, 64]], dps: [[40, 58], [60, 58]]}
+    consignes:
+      tank: {long: "Cyclone brûlant (Burning Cyclone) touche tout ce qui est devant le draconide. Tournez-le dos au groupe pour être le seul à le prendre.", court: "Draconide dos au groupe"}
+      soin: {long: "Cyclone brûlant (Burning Cyclone) touche tout ce qui est devant le draconide : restez derrière lui ou sur le côté.", court: "Jamais devant le draconide"}
+      dps: {long: "Cyclone brûlant (Burning Cyclone) touche tout ce qui est devant le draconide : restez derrière lui ou sur le côté.", court: "Jamais devant le draconide"}
+
+  draconide-biast:
+    titre: "Le biast des tempêtes"
+    quand: "Vers 75 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tank: {long: "Un biast des tempêtes (Tempest Biast) apparaît et poursuit Brayflox dans la salle. Prenez-le sur vous en plus du draconide, le temps que le groupe le tue.", court: "Prenez aussi le biast"}
+      soin: {long: "Un biast des tempêtes (Tempest Biast) apparaît et poursuit Brayflox dans la salle. Il vise Brayflox avec une attaque en cône : ne restez pas près d'elle.", court: "Biast : loin de Brayflox"}
+      dps: {long: "Un biast des tempêtes (Tempest Biast) apparaît et poursuit Brayflox dans la salle. Tuez-le en priorité, puis revenez sur le draconide. Il vise Brayflox avec une attaque en cône : ne restez pas près d'elle.", court: "Le biast d'abord"}
+
+  draconide-brayflox:
+    titre: "Brayflox attire le draconide"
+    quand: "Régulièrement (après la mort du biast, d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tous: {long: "Brayflox attire le draconide sur elle, puis court vers un joueur pris au hasard : le draconide lance alors Cyclone brûlant (Burning Cyclone) de ce côté. Si elle vient vers vous, écartez-vous d'elle. Le draconide reçoit aussi Pointes de feu (Blaze Spikes), qui renvoie de très légers dégâts à ceux qui le frappent : rien d'inquiétant.", court: "Brayflox vient à vous : écartez-vous"}
+
+  menopome-lumiere:
+    titre: "Le cercle autour du boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 22}
+    consignes:
+      tous: {long: "Lumière sinistre (Peculiar Light) : une zone en cercle autour du ménopome. Éloignez-vous de lui : elle inflige Vulnérabilité magique augmentée, qui fait subir plus de dégâts magiques.", court: "Cercle autour du boss : sortez"}
+
+  menopome-eau:
+    titre: "Le cône et le coup sur un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 70, rayon: 34}
+      roles: {tank: [[50, 28]], soin: [[50, 76]], dps: [[34, 64], [66, 64]]}
+    consignes:
+      tank: {long: "Eau stagnante (Stagnant Spray) part en cône du ménopome vers vous, avec un temps de préparation : gardez le ménopome dos au groupe et sortez du cône. Il frappe aussi un joueur pris au hasard d'une attaque en cercle, sans prévenir.", court: "Cône vers vous : sortez-en"}
+      soin: {long: "Eau stagnante (Stagnant Spray) part en cône du ménopome vers le tank : ne restez pas devant le boss. Il frappe aussi un joueur pris au hasard d'une attaque en cercle, sans prévenir : soignez ce joueur.", court: "Pas devant ; soignez le joueur visé"}
+      dps: {long: "Eau stagnante (Stagnant Spray) part en cône du ménopome vers le tank : ne restez pas devant le boss. Il frappe aussi un joueur pris au hasard d'une attaque en cercle, sans prévenir.", court: "Jamais devant le ménopome"}
+
+  menopome-mousse:
+    titre: "Le joueur enfermé"
+    quand: "Une fois le boss entamé (d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tous: {long: "Effluves (Effluvium) enferme un joueur pris au hasard dans une mousse suspecte (Queer Bubble). Ciblez la mousse et détruisez-la tout de suite pour le libérer.", court: "Joueur enfermé : cassez la mousse"}
+
+  menopome-aiatar:
+    titre: "Le dragon prend la place"
+    quand: "Quand la vie du ménopome est basse"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tank: {long: "Aiatar se pose dans l'arène et tue le ménopome : Atterrissage (Touchdown) repousse un peu, sans gravité. Prenez Aiatar sur vous. Son Souffle de dragon (Dragon Breath) part en ligne vers un joueur pris au hasard : sortez de la ligne. Il s'envole quand il a perdu un quart de sa vie environ, et le combat s'arrête.", court: "Prenez Aiatar ; sortez de la ligne"}
+      soin: {long: "Aiatar se pose dans l'arène et tue le ménopome : Atterrissage (Touchdown) repousse un peu, sans gravité. Son Souffle de dragon (Dragon Breath) part en ligne vers un joueur pris au hasard : sortez de la ligne. Ses attaques empoisonnent : retirez le Poison avec Guérison (Esuna). Il s'envole quand il a perdu un quart de sa vie environ.", court: "Sortez de la ligne ; Poison : Guérison"}
+      dps: {long: "Aiatar se pose dans l'arène et tue le ménopome : Atterrissage (Touchdown) repousse un peu, sans gravité. Frappez Aiatar. Son Souffle de dragon (Dragon Breath) part en ligne vers un joueur pris au hasard : sortez de la ligne. Il s'envole quand il a perdu un quart de sa vie environ, et le combat s'arrête.", court: "Frappez Aiatar ; sortez de la ligne"}
+
+  aiatar-claquement:
+    titre: "Le coup appuyé sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tank: {long: "Claquement baveux (Salivous Snap) est un coup appuyé sur vous, qui vous empoisonne. Un guide conseille d'utiliser une action défensive ; le soigneur retire le Poison.", court: "Coup appuyé : action défensive"}
+      soin: {long: "Claquement baveux (Salivous Snap) est un coup appuyé sur le tank, qui l'empoisonne : soignez-le et retirez le Poison avec Guérison (Esuna).", court: "Tank empoisonné : Guérison (Esuna)"}
+      dps: {long: "Claquement baveux (Salivous Snap) est un coup appuyé sur le tank, qui l'empoisonne. Rien à faire pour vous : continuez de frapper.", court: "Coup sur le tank : rien pour vous"}
+
+  aiatar-souffle:
+    titre: "Le souffle en ligne"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 64, y2: 66, largeur: 8}
+    consignes:
+      tank: {long: "Souffle de dragon (Dragon Breath) part en ligne d'Aiatar vers un joueur pris au hasard, avec une marque au sol : sortez de la ligne. Qui est touché est empoisonné.", court: "Ligne au sol : sortez-en"}
+      soin: {long: "Souffle de dragon (Dragon Breath) part en ligne d'Aiatar vers un joueur pris au hasard, avec une marque au sol : sortez de la ligne. Qui est touché est empoisonné : retirez le Poison avec Guérison (Esuna).", court: "Sortez de la ligne ; Poison : Guérison"}
+      dps: {long: "Souffle de dragon (Dragon Breath) part en ligne d'Aiatar vers un joueur pris au hasard, avec une marque au sol : sortez de la ligne. Qui est touché est empoisonné.", court: "Ligne au sol : sortez-en"}
+
+  aiatar-vomi:
+    titre: "Les boules de poison"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 37, y: 37, r: 8}
+        - {forme: cercle, x: 63, y: 37, r: 8}
+        - {forme: cercle, x: 37, y: 63, r: 8}
+        - {forme: cercle, x: 63, y: 63, r: 8}
+      objets:
+        - {x: 37, y: 37, etiquette: "boule"}
+        - {x: 63, y: 37, etiquette: "boule"}
+        - {x: 37, y: 63, etiquette: "boule"}
+        - {x: 63, y: 63, etiquette: "boule"}
+    consignes:
+      tous: {long: "Vomi toxique (Toxic Vomit) : des cercles apparaissent au sol, sortez-en. À leur place pousse une boule de poison qui grossit, puis explose dans une zone bien plus large : éloignez-vous franchement des boules. Qui est touché est empoisonné ; le soigneur retire le Poison avec Guérison (Esuna). Les emplacements du schéma sont un exemple.", court: "Loin des boules de poison"}
+
+  aiatar-vomi-double:
+    titre: "Deux séries de boules"
+    quand: "À partir du deuxième Vomi toxique"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-normal"
+    consignes:
+      tous: {long: "Vomi toxique (Toxic Vomit) pose maintenant deux séries de boules de poison, qui explosent l'une après l'autre. Éloignez-vous de la première série ; dès qu'elle a explosé, allez vous mettre là où elle était : c'est l'endroit sûr pour la seconde.", court: "1re explosion : allez à sa place"}
+
+  # --- brutal
+  commandant-snipers:
+    titre: "Les snipers et leur lien"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    consignes:
+      tank: {long: "Des snipers de la Main indigo (Illuminati Sniper) apparaissent. Chacun se relie à un joueur par un lien visible et lui tire dessus sans arrêt. Passez à travers le lien : le sniper vous prend pour cible à la place.", court: "Traversez les liens des snipers"}
+      soin: {long: "Des snipers de la Main indigo (Illuminati Sniper) apparaissent. Chacun se relie à un joueur par un lien visible et lui tire dessus sans arrêt : soignez le joueur relié, tant que le tank n'a pas repris le lien ou que le sniper n'est pas mort.", court: "Soignez le joueur relié"}
+      dps: {long: "Des snipers de la Main indigo (Illuminati Sniper) apparaissent. Chacun se relie à un joueur par un lien visible et lui tire dessus sans arrêt. Ils ont peu de vie : tuez-les vite, puis revenez sur le commandant.", court: "Tuez vite les snipers"}
+
+  commandant-bombes:
+    titre: "Les bombes en croix"
+    quand: "Pendant tout le combat, de plus en plus"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 5, y1: 40, x2: 95, y2: 40, largeur: 7}
+        - {forme: bande, x1: 35, y1: 5, x2: 35, y2: 95, largeur: 7}
+      objets:
+        - {x: 35, y: 40, etiquette: "bombe"}
+      surs: [{x: 68, y: 70, r: 12}]
+    consignes:
+      tank: {long: "Des bombes à pointes tombent au sol et explosent en croix : deux longues lignes fines, vers les quatre points cardinaux. Ne restez pas sur les lignes d'une bombe. Il en tombe de plus en plus : gardez de la place autour de vous. D'après un guide, Charge gobeline (Goblin Rush) est un coup appuyé sur vous.", court: "Hors des croix des bombes"}
+      soin: {long: "Des bombes à pointes tombent au sol et explosent en croix : deux longues lignes fines, vers les quatre points cardinaux. Ne restez pas sur les lignes d'une bombe. Il en tombe de plus en plus. Lancer de bombe (Bomb Toss) pose aussi un cercle sous un joueur : sortez-en.", court: "Hors des croix des bombes"}
+      dps: {long: "Des bombes à pointes tombent au sol et explosent en croix : deux longues lignes fines, vers les quatre points cardinaux. Ne restez pas sur les lignes d'une bombe. Il en tombe de plus en plus. Lancer de bombe (Bomb Toss) pose aussi un cercle sous un joueur : sortez-en.", court: "Hors des croix des bombes"}
+
+  gobavant-ceruleum:
+    titre: "Les flaques bleues"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    consignes:
+      tank: {long: "Le boss répand du céruleum : des flaques bleues qui couvrent peu à peu la salle. Quand il lance Surtension (Oversurge), les flaques explosent. Emmenez le boss hors des flaques, et n'y restez pas vous-même.", court: "Boss hors des flaques bleues"}
+      soin: {long: "Le boss répand du céruleum : des flaques bleues qui couvrent peu à peu la salle. Quand il lance Surtension (Oversurge), les flaques explosent : gros dégâts pour qui se tient dedans. Ne restez jamais dans une flaque.", court: "Jamais dans une flaque bleue"}
+      dps: {long: "Le boss répand du céruleum : des flaques bleues qui couvrent peu à peu la salle. Quand il lance Surtension (Oversurge), les flaques explosent : gros dégâts pour qui se tient dedans. Ne restez jamais dans une flaque.", court: "Jamais dans une flaque bleue"}
+
+  gobavant-voltigeurs:
+    titre: "Les voltigeurs"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    consignes:
+      tank: {long: "Des voltigeurs de la Main indigo (Illuminati Glider) arrivent sans cesse. Rafale d'épines (Needle Burst) frappe tout le groupe, d'autant plus fort qu'il reste de vie aux voltigeurs : le groupe doit les tuer vite.", court: "Voltigeurs : à tuer vite"}
+      soin: {long: "Rafale d'épines (Needle Burst) frappe tout le groupe, d'autant plus fort que les voltigeurs ont de vie : soignez tout le monde après. Les voltigeurs lancent Lancer de bombe (Bomb Toss), un cercle sous un joueur : sortez-en.", court: "Soignez le groupe après la rafale"}
+      dps: {long: "Des voltigeurs de la Main indigo (Illuminati Glider) arrivent sans cesse ; ils ont peu de vie. Tuez-les vite : Rafale d'épines (Needle Burst) frappe tout le groupe, d'autant plus fort qu'il leur reste de vie. Ils lancent Lancer de bombe (Bomb Toss), un cercle sous un joueur : sortez-en.", court: "Tuez vite les voltigeurs"}
+
+  gobavant-charge:
+    titre: "Le tir en ligne et la charge"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    consignes:
+      tous: {long: "Canon-foreur (Drill Cannons) est un tir en ligne : ne restez pas dans l'axe du boss. Affolement (Career) : le boss marque un joueur d'un réticule, puis lui fonce dessus, pour des dégâts modérés.", court: "Tir en ligne : écartez-vous"}
+
+  gobtank-flammes:
+    titre: "Les flammes devant lui"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    consignes:
+      tank: {long: "Crache-flammes (Flame Thrower) part en cône du gobtank vers vous, sans prévenir : personne ne doit rester près de vous. Un guide conseille de tenir le gobtank au milieu de la salle. Un cercle apparaît parfois sous un joueur : sortez-en.", court: "Cône sur vous : personne près de vous"}
+      soin: {long: "Crache-flammes (Flame Thrower) part en cône du gobtank vers le tank, sans prévenir : ne restez pas près du tank. Un cercle apparaît parfois sous un joueur : sortez-en.", court: "Pas près du tank"}
+      dps: {long: "Crache-flammes (Flame Thrower) part en cône du gobtank vers le tank, sans prévenir : ne restez pas près du tank. Un cercle apparaît parfois sous un joueur : sortez-en.", court: "Pas près du tank"}
+
+  gobtank-tours:
+    titre: "Il fait le tour de la salle"
+    quand: "Trois fois : vers 75 %, 50 %, puis quand sa vie est basse"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 32, r_ext: 46}
+      surs: [{x: 50, y: 50, r: 16}]
+    consignes:
+      tank: {long: "Le gobtank ne peut plus être ciblé et roule le long du bord de la salle : il blesse et repousse ceux qui sont sur sa route. Restez au milieu. Deux ennemis arrivent (trois la dernière fois, d'après un guide) : prenez-les sur vous.", court: "Au milieu ; prenez les ennemis"}
+      soin: {long: "Le gobtank ne peut plus être ciblé et roule le long du bord de la salle : il blesse et repousse ceux qui sont sur sa route. Restez au milieu. Un sniper peut se relier à un joueur et lui tirer dessus : soignez ce joueur.", court: "Restez au milieu de la salle"}
+      dps: {long: "Le gobtank ne peut plus être ciblé et roule le long du bord de la salle : il blesse et repousse ceux qui sont sur sa route. Restez au milieu et tuez les ennemis qui arrivent.", court: "Au milieu ; tuez les ennemis"}
+
+  gobtank-bombes:
+    titre: "La salle couverte de bombes"
+    quand: "À chaque tour de salle, pendant ou juste après"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    schema:
+      objets:
+        - {x: 30, y: 30, etiquette: "bombe"}
+        - {x: 70, y: 30, etiquette: "bombe"}
+        - {x: 30, y: 70, etiquette: "bombe"}
+        - {x: 70, y: 70, etiquette: "bombe"}
+      fleches: [[34, 34, 18, 18], [66, 34, 82, 18], [34, 66, 18, 82], [66, 66, 82, 82]]
+      roles: {tank: [[50, 44]], soin: [[50, 56]], dps: [[44, 50], [56, 50]]}
+    consignes:
+      tous: {long: "Le gobtank largue des bombes partout dans la salle. Une bombe frappée recule : regroupez-vous au milieu et utilisez vos attaques de zone pour chasser les bombes vers les bords avant qu'elles explosent. Trop près, elles font très mal (tout le groupe K.-O., d'après un guide). Les emplacements du schéma sont un exemple.", court: "Au milieu : repoussez les bombes"}
+
+  gobtank-geante:
+    titre: "La bombe géante"
+    quand: "Après le troisième tour de salle"
+    fiab: V
+    source: "sources/game/instances-bivouac-de-brayflox.md#bivouac-de-brayflox-brutal"
+    consignes:
+      tank: {long: "Une bombe géante (Giant Bomb) apparaît : si elle explose, tout le groupe est K.-O. Frappez-la avec le groupe. Pendant ce temps, le gobtank fonce à travers le milieu de la salle, blesse et repousse ceux qu'il touche : gardez un œil sur lui et sortez de sa route.", court: "Bombe géante : tous dessus"}
+      soin: {long: "Une bombe géante (Giant Bomb) apparaît : si elle explose, tout le groupe est K.-O. Pendant que le groupe la détruit, le gobtank fonce à travers le milieu de la salle, blesse et repousse ceux qu'il touche : sortez de sa route et soignez ceux qu'il a touchés.", court: "Hors de la route du gobtank"}
+      dps: {long: "Une bombe géante (Giant Bomb) apparaît : détruisez-la le plus vite possible, sinon son explosion met tout le groupe K.-O. Pendant ce temps, le gobtank fonce à travers le milieu de la salle, blesse et repousse ceux qu'il touche : gardez un œil sur lui et sortez de sa route.", court: "Bombe géante : tout dessus, vite"}
