@@ -823,7 +823,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
   const PAR_ID = new Map(RDV.map((r) => [r.id, r]));
   const { plafonds: PLAFONDS, paliers: PALIERS } = cesoir.tuiles.niveau;
   const CHAPITRES = new Map(chapitres.map((c) => [c.id, c]));
-  const CLE_CHOIX = 'ff14g:ce-soir-lignes';
+  const CLE_CHOIX = 'ff14g:lignes-ce-soir';
 
   const $ = <T extends Element = HTMLElement>(sel: string, racine: ParentNode = document) => racine.querySelector<T>(sel)!;
   const $$ = <T extends Element = HTMLElement>(sel: string, racine: ParentNode = document) => [...racine.querySelectorAll<T>(sel)];
@@ -973,7 +973,8 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     const fiches = new Map<string, Etape>(
       [...lis].map(([id, li]) => [id, { id, niv: Number(li.dataset.niv), ch: Number(li.dataset.ch), essai: li.dataset.essai !== '0' }]),
     );
-    const r = etapes(ids, fiches, faits, portee);
+    // Une étape qu'une ligne affichée au carnet ouvre n'est pas montrée deux fois : cocher la ligne la coche.
+    const r = etapes(ids.filter((id) => !ecartees.has(id)), fiches, faits, portee);
     for (const li of lis.values()) li.hidden = true;
     const liste = $('[data-etapes]', tuile);
     for (const id of r.visibles) {
@@ -985,6 +986,8 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     if (fin) liste.append(fin);
     return r;
   }
+  /** Déblocages des lignes affichées au carnet : écartés des tuiles. */
+  let ecartees = new Set<string>();
   function barre(tuile: HTMLElement, part: number) {
     $('[data-barre]', tuile).style.width = `${Math.round(100 * Math.max(0, Math.min(1, part)))}%`;
   }
@@ -1015,14 +1018,16 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
       r.visibles.length || !ajout.hidden
         ? null
         : pal
-          ? 'Toutes les étapes de ce palier sont cochées.'
+          ? r.aPortee > 0
+            ? 'Toutes les étapes de ce palier sont cochées.'
+            : phraseVide(0)
           : `Le guide n'a pas d'étape à proposer pour le niveau ${p.niveau}.`,
     );
     return r.visibles[0] ? $(`li[data-etape="${CSS.escape(r.visibles[0])}"]`, t).dataset.titre! : null;
   }
 
   function rendreListe(t: HTMLElement, faits: Set<string>, portee: Portee) {
-    const ids = $$('li[data-etape]', t).map((li) => li.dataset.etape!);
+    const ids = $$('li[data-etape]', t).map((li) => li.dataset.etape!).filter((id) => !ecartees.has(id));
     const r = montrerEtapes(t, ids, faits, portee);
     vide(t, r.visibles.length ? null : phraseVide(r.aPortee));
     return { r, ids };
@@ -1136,6 +1141,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     rendreIndicateurs(p, j, affichees, jour, semaine);
     $('[data-sans-profil]').hidden = p.regle;
     $('[data-tuiles]').hidden = !p.regle;
+    ecartees = new Set(affichees.flatMap((r) => r.ouvre));
     if (p.regle) rendreTuiles(p, j, faits, portee, prop, affichees, jour);
     rendreDialogue(prop, affichees);
   }
@@ -1166,10 +1172,11 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     if (!p.regle) return;
     const niveau = Math.min(p.essai ? ESSAI.niv_max : 100, p.niveau + 1);
     if (niveau === p.niveau) return;
-    ecrireProfil({ ...p, niveau });
     const { jour } = temps();
+    // Marqueur du soir et ancien niveau d'abord, si c'est la première coche du jour.
+    soirJoue(jour);
+    ecrireProfil({ ...p, niveau });
     noter(entreeNiveau(jour, niveau), true);
-    if (!journal.faits().has(entreeSoir(jour))) noter(entreeSoir(jour), true);
   });
 
   // Dialogue « Choisir mes lignes », sur le modèle de celui du profil.

@@ -161,7 +161,7 @@ Le navigateur garde une copie des coches du compte (`ff14g:fait-compte`) pour le
 effacée à la déconnexion et à la suppression du compte, qui efface aussi les coches en ligne. La liste locale `ff14g:fait`
 n'est pas modifiée tant que le joueur est connecté. Il en va de même pour l'historique des soirs : liste locale `ff14g:journal`
 intouchée, copie du compte `ff14g:journal-compte`, document en ligne `journal/{uid}` (règles dans `firestore.rules`, tests dans
-`site/tests-regles/`). Le choix des lignes du carnet (`ff14g:ce-soir-lignes`) reste dans le navigateur.
+`site/tests-regles/`). Le choix des lignes du carnet (`ff14g:lignes-ce-soir`) reste dans le navigateur.
 
 Sécurité du lien par e-mail : le lien (à usage unique) est retiré de la barre d'adresse dès l'arrivée ; une action au retour
 (`?suite=supprimer`, reconnexion avant suppression) n'est suivie que si cet appareil l'a demandée (`ff14g:compte-suite`),
