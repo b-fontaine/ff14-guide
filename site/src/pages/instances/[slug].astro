@@ -141,7 +141,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                     <>
                       {p.titre && <h3 class="instance-partie">{p.titre}</h3>}
                       {p.phases.map(({ ph, n }) => (
-                        <article class:list={['instance-phase', { 'instance-phase--propre': ph.propre }]}>
+                        <article class:list={['instance-phase', { 'instance-phase--propre': ph.propre, 'instance-phase--sans-schema': !ph.schema }]}>
                           {ph.schema && (
                             <div class="instance-phase-schema">
                               <Schema schema={ph.schema} fond={salle} alt={altSchema(ph)} />
@@ -297,7 +297,10 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
   }
 
   if (page) {
-    new MutationObserver(ajusterTout).observe(page, { attributes: true, attributeFilter: ['data-d', 'data-vue'] });
+    const observateur = new MutationObserver(ajusterTout);
+    observateur.observe(page, { attributes: true, attributeFilter: ['data-d', 'data-vue'] });
+    // Le rôle change la consigne courte de chaque vignette, donc la place du texte.
+    observateur.observe(document.documentElement, { attributes: true, attributeFilter: ['data-role-choisi'] });
     addEventListener('resize', planifier);
     document.fonts?.ready.then(ajusterTout);
   }

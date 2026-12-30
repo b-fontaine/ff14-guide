@@ -17,9 +17,9 @@ export interface Schema {
 }
 
 const LETTRES: Record<Role, string> = { tank: 'T', soin: 'S', dps: 'D' };
-const R_BOSS = 13;
-const R_JETON = 9;
-const DEMI_OBJET = 7;
+const R_BOSS = 6.5;
+const R_JETON = 4.5;
+const DEMI_OBJET = 3.5;
 
 const n = (v: number): string => String(Number(v.toFixed(2)));
 
@@ -70,7 +70,7 @@ function dessinerDanger(d: Danger): string {
 /** Trait de (x1, y1) à (x2, y2) avec une pointe ouverte au bout. */
 function dessinerFleche([x1, y1, x2, y2]: [number, number, number, number]): string {
   const cap = (Math.atan2(x2 - x1, -(y2 - y1)) * 180) / Math.PI;
-  const tete = (a: number) => `L${point(x2, y2, a, 4)}`;
+  const tete = (a: number) => `L${point(x2, y2, a, 2.5)}`;
   return `<path class="schema-fleche" d="M${n(x1)} ${n(y1)} L${n(x2)} ${n(y2)} ${tete(cap + 155)} M${n(x2)} ${n(y2)} ${tete(cap - 155)}"/>`;
 }
 
@@ -85,8 +85,8 @@ export function svgSchema(s: Schema, o: { fond: string | null; alt: string }): s
   const objets = (s.objets ?? [])
     .map(
       (b) =>
-        `<rect class="schema-objet" x="${n(b.x - DEMI_OBJET)}" y="${n(b.y - DEMI_OBJET)}" width="${DEMI_OBJET * 2}" height="${DEMI_OBJET * 2}" rx="2"/>` +
-        `<text class="schema-etiquette" x="${n(b.x)}" y="${n(b.y + DEMI_OBJET + 4)}">${echapper(b.etiquette)}</text>`,
+        `<rect class="schema-objet" x="${n(b.x - DEMI_OBJET)}" y="${n(b.y - DEMI_OBJET)}" width="${DEMI_OBJET * 2}" height="${DEMI_OBJET * 2}" rx="1"/>` +
+        `<text class="schema-etiquette" x="${n(b.x)}" y="${n(b.y + DEMI_OBJET + 3)}">${echapper(b.etiquette)}</text>`,
     )
     .join('');
   const fleches = (s.fleches ?? []).map(dessinerFleche).join('');
