@@ -7,13 +7,25 @@ import vol from '../data/vol.json';
 import guides from '../data/guides.json';
 import cartes from '../data/cartes.json';
 import equipement from '../data/equipement.json';
+import { rolesVisibles } from './equipement';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 export { meta, chapitres, parcours, jobs, vol, guides, equipement };
 
-/** Le site de développement montre les rôles en brouillon (EQUIPEMENT_BROUILLONS=1). */
+/**
+ * Vrai quand la construction doit aussi produire les rôles de la rubrique Équipement en brouillon
+ * (EQUIPEMENT_BROUILLONS=1 : développement, contrôles, aperçus ; jamais la publication). Lu à la construction
+ * seulement, comme BROUILLONS (lib/maitrise.ts) pour les jobs.
+ */
 export const EQUIPEMENT_BROUILLONS: boolean = process.env.EQUIPEMENT_BROUILLONS === '1';
+
+export type RoleEquipement = (typeof equipement.roles)[keyof typeof equipement.roles];
+
+/** Les rôles de la rubrique Équipement que cette construction publie : la seule règle, pour toutes les pages. */
+export function rolesEquipement(): [string, RoleEquipement][] {
+  return rolesVisibles(equipement.roles as Record<string, RoleEquipement>, EQUIPEMENT_BROUILLONS);
+}
 
 export type Quete = (typeof parcours.items)[number]['quetes'][number] & { epopee?: boolean };
 export type Item = (typeof parcours.items)[number];

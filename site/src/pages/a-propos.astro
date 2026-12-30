@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { meta, u, dateFr, LIBELLE_FIAB, NOM_SITE } from '../lib/site';
+import { meta, u, dateFr, LIBELLE_FIAB, NOM_SITE, rolesEquipement } from '../lib/site';
 import { COMPTE_ACTIF } from '../lib/compte';
+
+// Les pages de rôle de la rubrique Équipement ne sont décrites que si cette construction en publie une.
+const rolesEquipementPublies = rolesEquipement().length > 0;
 
 const FIAB = [
   { k: 'O', t: 'Source officielle de Square Enix lue : guide des jobs en français, Lodestone, notes de mise à jour.' },
@@ -111,10 +114,15 @@ const FIAB = [
 
     <h2>La rubrique Équipement</h2>
     <p>
-      Les priorités de statistiques viennent de guides de joueurs tiers, nommés sur chaque fiche <span class="fiab" data-f="R">R</span>.
-      Les effets chiffrés et les paliers de Vivacité sont calculés avec des formules établies par la communauté (Allagan Studies) : l'éditeur ne les publie pas,
-      et leur auteur ne les a pas revérifiées pour Dawntrail <span class="fiab" data-f="R">R</span>.
-      Les paliers de Vivacité ont été recoupés avec xivgear.app <span class="fiab" data-f="V">V</span>.
+      Les marches d'équipement et leurs niveaux d'objet viennent d'une source tierce de référence, citée sous l'échelle <span class="fiab" data-f="R">R</span>.
+      {rolesEquipementPublies && (
+        <>
+          Pour chaque rôle publié, les priorités de statistiques viennent de guides de joueurs tiers, nommés sur la fiche de chaque job <span class="fiab" data-f="R">R</span>.
+          Les effets chiffrés et les paliers de Vivacité sont calculés avec des formules établies par la communauté (Allagan Studies) : l'éditeur ne les publie pas,
+          et leur auteur ne les a pas revérifiées pour Dawntrail <span class="fiab" data-f="R">R</span>.
+          Les paliers de Vivacité ont été recoupés avec xivgear.app <span class="fiab" data-f="V">V</span>.
+        </>
+      )}
     </p>
 
     <h2>Les limites du site</h2>

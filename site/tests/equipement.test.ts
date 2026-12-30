@@ -5,12 +5,14 @@ import {
   actionsEnCinqMinutes,
   ecrireIl,
   estPerime,
+  idDeAncre,
   lireIl,
   marcheEchelle,
   marcheVivacite,
   materiasPour,
   nombreFr,
   partMateria,
+  rolesVisibles,
 } from '../src/lib/equipement.ts';
 
 function memoire(initial: Record<string, string> = {}) {
@@ -143,4 +145,31 @@ test('nombreFr écrit les délais et les points à la française', () => {
   assert.equal(nombreFr(0.3, 1), '0,3');
   assert.equal(nombreFr(1212).replace(/\s/g, ' '), '1 212');
   assert.equal(nombreFr(54), '54');
+});
+
+test('rolesVisibles : un rôle en brouillon seulement avec les brouillons', () => {
+  const roles = {
+    tank: { titre: 'Tank', brouillon: true },
+    soigneur: { titre: 'Soigneur', brouillon: false },
+  };
+  assert.deepEqual(rolesVisibles(roles, false).map(([id]) => id), ['soigneur']);
+  assert.deepEqual(rolesVisibles(roles, true).map(([id]) => id), ['tank', 'soigneur']);
+  assert.deepEqual(rolesVisibles({}, true), []);
+});
+
+test('rolesVisibles : un drapeau absent vaut un rôle en brouillon', () => {
+  assert.deepEqual(rolesVisibles({ tank: { titre: 'Tank' } }, false), []);
+});
+
+test('idDeAncre : identifiant décodé, ou null', () => {
+  assert.equal(idDeAncre('#comprendre'), 'comprendre');
+  assert.equal(idDeAncre('#selon-votre-job'), 'selon-votre-job');
+  assert.equal(idDeAncre('#%C3%A9t%C3%A9'), 'été');
+  assert.equal(idDeAncre(''), null);
+  assert.equal(idDeAncre('#'), null);
+});
+
+test('idDeAncre : une ancre mal encodée ne lève pas', () => {
+  assert.equal(idDeAncre('#%E0'), null);
+  assert.equal(idDeAncre('#%'), null);
 });

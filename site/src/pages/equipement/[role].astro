@@ -6,30 +6,39 @@ import Echelle from '../../components/equipement/Echelle.astro';
 import Escalier from '../../components/equipement/Escalier.astro';
 import Jauge from '../../components/equipement/Jauge.astro';
 import FicheJob from '../../components/equipement/FicheJob.astro';
-import { equipement, meta, u, dateFr } from '../../lib/site';
-import { nombreFr } from '../../lib/equipement';
+import { equipement, meta, u, dateFr, rolesEquipement, type RoleEquipement } from '../../lib/site';
+import { estPerime, nombreFr } from '../../lib/equipement';
 
-type Role = (typeof equipement.roles)[keyof typeof equipement.roles];
+type Bloc = { titre: string; texte: string };
+// Clés que tools/equipement.py rend facultatives : absentes, les blocs correspondants ne s'affichent pas.
+type Role = Omit<RoleEquipement, 'essentiel'> & {
+  brouillon: boolean;
+  essentiel: { comprendre?: Bloc; regler?: Bloc };
+  jauge_texte?: string;
+};
 
+// Un rôle en brouillon n'est construit qu'avec EQUIPEMENT_BROUILLONS=1 (règle partagée : rolesEquipement).
 export function getStaticPaths() {
-  return Object.keys(equipement.roles).map((role) => ({ params: { role } }));
+  return rolesEquipement().map(([role]) => ({ params: { role } }));
 }
 
 const { role: id } = Astro.params as { role: string };
-const roles = equipement.roles as Record<string, Role>;
-const role = roles[id];
-const materia = equipement.materia;
-// Clés facultatives : absentes ou vides, les blocs correspondants ne s'affichent pas.
+const roles = rolesEquipement() as [string, Role][];
+const role = roles.find(([r]) => r === id)![1];
 const donnees = equipement as typeof equipement & {
   provenance?: { texte: string }[];
-  brouillons?: string[];
   vivacite: { explications?: { texte: string }[] };
+  materia: { vivacite?: { nom: string; titre: string; texte: string } };
 };
+const materia = donnees.materia;
+const vivacite = materia.vivacite;
 const provenance = donnees.provenance ?? [];
 const explications = donnees.vivacite.explications ?? [];
-// Seul un rôle listé dans `brouillons` porte le bandeau et le marqueur de brouillon.
-const enBrouillon = (donnees.brouillons ?? []).includes(id);
-const jaugeTexte = (role as Role & { jauge_texte?: string }).jauge_texte ?? '';
+// Le bandeau « Version de relecture » et le marqueur de brouillon suivent le drapeau du rôle.
+const enBrouillon = role.brouillon;
+// Déjà périmé à la construction : le bandeau est visible même sans JavaScript.
+const perimeALaConstruction = estPerime(equipement.perime_apres, new Date());
+const jaugeTexte = role.jauge_texte ?? '';
 const chiffre =
   equipement.vivacite.recoupe && (equipement.vivacite.marches as { seuil?: number }[]).every((m) => typeof m.seuil === 'number');
 const pourcent = (min: number, max: number) =>
@@ -65,7 +74,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
     <div class="roles">
       <span class="roles-cle" id="roles-cle">Vous lisez pour</span>
       <ul class="puces" role="list" aria-labelledby="roles-cle">
-        {Object.entries(roles).map(([r, v]) => (
+        {roles.map(([r, v]) => (
           <li><a class="puce" href={u(`equipement/${r}/`)} aria-current={r === id ? 'page' : undefined}>{v.titre}</a></li>
         ))}
       </ul>
@@ -77,7 +86,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
     )}
   </header>
 
-  <p class="encadre encadre--alerte perime" data-perime={equipement.perime_apres} hidden role="note">
+  <p class="encadre encadre--alerte perime" data-perime={equipement.perime_apres} hidden={!perimeALaConstruction} role="note">
     <strong>Cette rubrique décrit l'équipement d'avant Evercold.</strong> Elle date du patch {meta.patch} et n'a pas encore été revue.
   </p>
 
@@ -106,11 +115,13 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
   <section class="temps" id="comprendre" data-temps aria-labelledby="comprendre-titre">
     <h2 id="comprendre-titre" tabindex="-1"><span class="temps-num">{TEMPS[1].num}</span> {TEMPS[1].titre}</h2>
 
-    <div class="encadre">
-      <p class="essentiel-sur">L'essentiel</p>
-      <p class="essentiel-titre">{role.essentiel.comprendre.titre}</p>
-      <p class="essentiel-texte">{role.essentiel.comprendre.texte}</p>
-    </div>
+    {role.essentiel.comprendre && (
+      <div class="encadre">
+        <p class="essentiel-sur">L'essentiel</p>
+        <p class="essentiel-titre">{role.essentiel.comprendre.titre}</p>
+        <p class="essentiel-texte">{role.essentiel.comprendre.texte}</p>
+      </div>
+    )}
 
     <div class="bloc">
       <h3>L'ordre du rôle : {role.titre}</h3>
@@ -154,16 +165,18 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
             <p class="effet-texte">{e.texte}</p>
           </li>
         ))}
-        <li class="effet carte">
-          <p class="effet-nom">{materia.vivacite.nom}</p>
-          <p class="effet-val effet-val--alerte">{materia.vivacite.titre}</p>
-          <p class="effet-texte">{materia.vivacite.texte}</p>
-        </li>
+        {vivacite && (
+          <li class="effet carte">
+            <p class="effet-nom">{vivacite.nom}</p>
+            <p class="effet-val effet-val--alerte">{vivacite.titre}</p>
+            <p class="effet-texte">{vivacite.texte}</p>
+          </li>
+        )}
       </ul>
     </div>
 
     <div class="bloc" id="escalier">
-      <h3>L'escalier de {materia.vivacite.nom}</h3>
+      <h3>{vivacite ? `L'escalier de ${vivacite.nom}` : "L'escalier du délai entre deux actions"}</h3>
       <p class="bloc-intro">
         {chiffre
           ? 'Déplacez le curseur et regardez à quel moment le délai entre deux actions change.'
@@ -193,11 +206,13 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
   <section class="temps" id="regler" data-temps aria-labelledby="regler-titre">
     <h2 id="regler-titre" tabindex="-1"><span class="temps-num">{TEMPS[2].num}</span> {TEMPS[2].titre}</h2>
 
-    <div class="encadre">
-      <p class="essentiel-sur">L'essentiel</p>
-      <p class="essentiel-titre">{role.essentiel.regler.titre}</p>
-      <p class="essentiel-texte">{role.essentiel.regler.texte}</p>
-    </div>
+    {role.essentiel.regler && (
+      <div class="encadre">
+        <p class="essentiel-sur">L'essentiel</p>
+        <p class="essentiel-titre">{role.essentiel.regler.titre}</p>
+        <p class="essentiel-texte">{role.essentiel.regler.texte}</p>
+      </div>
+    )}
 
     <div class="bloc">
       <h3>La jauge qui déborde : le plafond d'une pièce</h3>
@@ -519,7 +534,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
 </style>
 
 <script>
-  import { estPerime, marcheVivacite, actionsEnCinqMinutes, materiasPour, nombreFr } from '../../lib/equipement';
+  import { estPerime, idDeAncre, marcheVivacite, actionsEnCinqMinutes, materiasPour, nombreFr } from '../../lib/equipement';
 
   // --- Bandeau de péremption : comparaison de dates, sans réseau.
   for (const b of document.querySelectorAll<HTMLElement>('[data-perime]')) {
@@ -532,8 +547,9 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
   const ids = temps.map((t) => t.id);
 
   // Temps qui contient la cible d'une ancre (le temps lui-même ou un bloc à l'intérieur).
+  // Une ancre vide ou mal encodée (« #%E0 ») ne vise aucun temps : idDeAncre rend null sans lever.
   function tempsDe(hash: string): string | null {
-    const id = decodeURIComponent(hash.replace(/^#/, ''));
+    const id = idDeAncre(hash);
     if (!id) return null;
     if (ids.includes(id)) return id;
     const cible = document.getElementById(id);
@@ -569,6 +585,11 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
   });
 
   window.addEventListener('hashchange', () => {
+    // Retour vers l'adresse sans ancre : le premier temps, comme à l'arrivée.
+    if (!location.hash.slice(1)) {
+      montrer(ids[0], false);
+      return;
+    }
     const id = tempsDe(location.hash);
     if (id) {
       montrer(id, false);

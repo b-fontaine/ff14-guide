@@ -2,26 +2,31 @@
 // /equipement/ : le temps 1, commun à tous les rôles, puis les rôles publiés pour les temps 2 et 3.
 import Base from '../../layouts/Base.astro';
 import Echelle from '../../components/equipement/Echelle.astro';
-import { equipement, meta, u, dateFr } from '../../lib/site';
+import { equipement, meta, u, dateFr, rolesEquipement } from '../../lib/site';
+import { estPerime } from '../../lib/equipement';
 
-const roles = Object.entries(equipement.roles) as [string, { titre: string }][];
+// Rôles que cette construction publie (sans EQUIPEMENT_BROUILLONS, jamais un brouillon).
+const roles = rolesEquipement();
+// Déjà périmé à la construction : le bandeau est visible même sans JavaScript.
+const perimeALaConstruction = estPerime(equipement.perime_apres, new Date());
 ---
 <Base titre="Équipement" page="equipement" description="Quoi viser ensuite pour son équipement au niveau maximum, sans se perdre.">
   <header class="tete-page">
     <p class="surtitre">Équipement · patch {meta.patch}</p>
     <h1>S'équiper sans se perdre</h1>
     <p class="chapeau">
-      D'abord savoir quoi viser. {roles.length > 0 ? 'Ensuite, pour votre rôle, comprendre ce qui compte puis régler son équipement. ' : ''}Vous
-      pouvez vous arrêter après le premier temps.
+      {roles.length > 0
+        ? "D'abord savoir quoi viser. Ensuite, pour votre rôle, comprendre ce qui compte puis régler son équipement. Vous pouvez vous arrêter après le premier temps."
+        : "Quoi viser ensuite pour son équipement au niveau maximum, marche par marche."}
     </p>
   </header>
 
-  <p class="encadre encadre--alerte perime" data-perime={equipement.perime_apres} hidden role="note">
+  <p class="encadre encadre--alerte perime" data-perime={equipement.perime_apres} hidden={!perimeALaConstruction} role="note">
     <strong>Cette rubrique décrit l'équipement d'avant Evercold.</strong> Elle date du patch {meta.patch} et n'a pas encore été revue.
   </p>
 
   <section class="temps" aria-labelledby="viser">
-    <h2 id="viser"><span class="temps-num">Temps 1</span> Quoi faire ensuite</h2>
+    <h2 id="viser">{roles.length > 0 && <span class="temps-num">Temps 1</span>} Quoi faire ensuite</h2>
     <Echelle />
   </section>
 

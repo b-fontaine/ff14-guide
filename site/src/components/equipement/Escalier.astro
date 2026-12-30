@@ -14,7 +14,8 @@ const { jobs } = Astro.props;
 const marches = equipement.vivacite.marches as { delai: number; seuil?: number }[];
 // Chiffré seulement si chaque marche porte son seuil.
 const chiffre = equipement.vivacite.recoupe && marches.every((m) => typeof m.seuil === 'number');
-const nomStat = equipement.materia.vivacite.nom;
+// Bloc facultatif du fichier éditorial : sans lui, le libellé générique.
+const nomStat = (equipement.materia as { vivacite?: { nom: string } }).vivacite?.nom ?? 'délai entre deux actions';
 const delai = (d: number) => `${nombreFr(d, 2)} s`;
 const conseillePour = (d: number) => jobs.filter((j) => j.paliers.includes(d)).map((j) => j.nom);
 
@@ -130,7 +131,9 @@ const largeur = (i: number) => (chiffre ? (seuils[i + 1] ?? borneMax) - seuils[i
   .marche-esc {
     flex-basis: 0;
     flex-shrink: 1;
-    min-width: 0;
+    /* Largeur proportionnelle aux points de la marche, mais jamais moins que son libellé : la première (2,50 s,
+       22 points) resterait sinon illisible. Les seuils ne changent pas. */
+    min-width: 1.5rem;
     height: calc(2.6rem + var(--rang) * 0.62rem);
     display: flex;
     justify-content: center;
@@ -151,6 +154,7 @@ const largeur = (i: number) => (chiffre ? (seuils[i + 1] ?? borneMax) - seuils[i
   }
   @media (min-width: 40rem) {
     .marche-esc {
+      min-width: 2.8rem;
       font-size: 0.85rem;
     }
     .marche-esc span {

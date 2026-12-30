@@ -98,3 +98,23 @@ export function estPerime(perimeApres: string, aujourdHui: Date): boolean {
 export function nombreFr(n: number, decimales = 0): string {
   return n.toLocaleString('fr-FR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
 }
+
+/**
+ * Rôles que la construction publie : ceux qui ne sont pas en brouillon, et tous si `brouillons` est vrai
+ * (EQUIPEMENT_BROUILLONS=1, comme JOBS_BROUILLONS pour les jobs). Un drapeau absent compte comme un brouillon.
+ */
+export function rolesVisibles<R extends { brouillon?: boolean }>(
+  roles: Record<string, R>,
+  brouillons: boolean,
+): [string, R][] {
+  return Object.entries(roles).filter(([, r]) => brouillons || r.brouillon === false);
+}
+
+/** Identifiant visé par une ancre (« #comprendre »), décodé ; null si l'ancre est vide ou mal encodée. */
+export function idDeAncre(hash: string): string | null {
+  try {
+    return decodeURIComponent(hash.replace(/^#/, '')) || null;
+  } catch {
+    return null;
+  }
+}

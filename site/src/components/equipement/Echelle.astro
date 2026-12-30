@@ -1,7 +1,8 @@
 ---
-// Temps 1, commun à tous les rôles : niveau d'objet saisi, « L'essentiel », l'échelle des paliers, bandeau Evercold.
+// Temps 1, commun à tous les rôles : niveau d'objet saisi, « L'essentiel », l'échelle des paliers et d'où viennent ses
+// chiffres, bandeau Evercold (omis si le fichier éditorial ne le donne plus).
 // Sans JavaScript : l'échelle entière, sans marche mise en avant, et les trois « essentiels » avec la marche à laquelle chacun répond.
-import { equipement } from '../../lib/site';
+import { equipement, guides, u } from '../../lib/site';
 import { IL_MIN, IL_MAX } from '../../lib/equipement';
 
 interface Props {
@@ -13,6 +14,19 @@ const echelle = equipement.echelle;
 const essentiels = Object.entries(equipement.essentiels) as [string, { titre: string; texte: string; conseil: boolean }][];
 const titreMarche = (id: string) => echelle.find((m) => m.id === id)?.titre ?? '';
 const idChamp = `${prefixe}-il`;
+// Clés facultatives du JSON : un bloc absent n'est pas affiché.
+const donnees = equipement as typeof equipement & {
+  evercold?: { texte: string };
+  echelle_provenance?: { texte: string; notes: string[] }[];
+};
+// Chaque phrase de provenance renvoie aux notes qu'elle cite, quand le site les publie sous /notes/.
+const provenance = (donnees.echelle_provenance ?? []).map((p) => ({
+  texte: p.texte,
+  liens: p.notes.flatMap((id) => {
+    const g = guides.find((x) => x.id === id);
+    return g ? [{ titre: g.titre, href: u(`notes/${g.chemin}/`) }] : [];
+  }),
+}));
 ---
 <div class="echelle-bloc" data-echelle>
   <div class="echelle-saisie">
@@ -53,7 +67,25 @@ const idChamp = `${prefixe}-il`;
   </ol>
   <p class="visuellement-cache" role="status" aria-live="polite" data-echelle-statut></p>
 
-  <p class="encadre encadre--alerte evercold">{equipement.evercold.texte}</p>
+  {provenance.length > 0 && (
+    <div class="echelle-sources">
+      <p class="echelle-sources-titre">D'où viennent ces chiffres</p>
+      {provenance.map((p) => (
+        <p>
+          {p.texte}
+          {p.liens.length > 0 && (
+            <>
+              {' '}
+              {p.liens.length > 1 ? 'Fiches' : 'Fiche'} du guide :{' '}
+              {p.liens.map((l, i) => <>{i > 0 && ', '}<a href={l.href}>{l.titre}</a></>)}.
+            </>
+          )}
+        </p>
+      ))}
+    </div>
+  )}
+
+  {donnees.evercold && <p class="encadre encadre--alerte evercold">{donnees.evercold.texte}</p>}
 </div>
 
 <style>
@@ -183,6 +215,21 @@ const idChamp = `${prefixe}-il`;
   }
   .evercold {
     margin: 0;
+  }
+  .echelle-sources {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--ligne-douce);
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .echelle-sources p {
+    margin: 0;
+  }
+  .echelle-sources-titre {
+    font-weight: 700;
   }
 </style>
 
