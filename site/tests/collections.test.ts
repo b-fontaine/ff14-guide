@@ -7,7 +7,7 @@ import {
 
 function e(id: string, o: Partial<Entree> = {}): Entree {
   return { id, type: 'monture', fr: id, en: id, famille: 'f1', palier: 1, cout: null,
-    exigence: { niv: 10, ch: 1, essai: false }, spoiler: false, ...o };
+    exigence: { niv: 10, ch: 1, essai: false }, spoiler: false, fiab: 'R', ...o };
 }
 const toutes = () => true;
 const aucune = () => false;
@@ -140,4 +140,15 @@ test('prix : séparateur de milliers et monnaie', () => {
 
 test('sansAccent : minuscules, sans diacritiques, bords nettoyés', () => {
   assert.equal(sansAccent('  Adamankhélone Ça '), 'adamankhelone ca');
+});
+
+test("aProposer : une entrée d'étiquette « ? » n'est jamais proposée", () => {
+  const l = [e('incertaine', { fiab: '?' }), e('sure', { fiab: 'M' })];
+  assert.deepEqual(ids(aProposer(l, new Set(), toutes, 'tous')), ['sure']);
+});
+
+test("prochaine : une entrée d'étiquette « ? » n'est jamais conseillée", () => {
+  assert.equal(prochaine([e('incertaine', { fiab: '?' })], new Set(), toutes, 'f1', 'tous'), null);
+  const r = prochaine([e('a', { fiab: '?' }), e('b')], new Set(), toutes, 'f1', 'tous');
+  assert.equal(r?.id, 'b');
 });

@@ -12,6 +12,8 @@ export type Entree = {
   cout: { n: number; monnaie: string } | null;
   exigence: Exigence | null;
   spoiler: boolean;
+  /** Étiquette de fiabilité de la note : une entrée « ? » n'est jamais proposée. */
+  fiab: string;
 };
 export type Type = 'tous' | 'monture' | 'mascotte';
 export type Filtre = { texte: string; manquantes: boolean; type: Type; famille: string; seul: boolean };
@@ -23,6 +25,7 @@ export function sansAccent(s: string): string {
 const duType = (e: Entree, type: Type) => type === 'tous' || e.type === type;
 const nom = (a: Entree, b: Entree) => a.fr.localeCompare(b.fr, 'fr');
 const cout = (e: Entree) => e.cout?.n ?? 0;
+const sure = (e: Entree) => e.fiab !== '?';
 
 export function aProposer(
   entrees: Entree[],
@@ -32,7 +35,7 @@ export function aProposer(
   max = 10,
 ): Entree[] {
   return entrees
-    .filter((e) => duType(e, type) && !faits.has(e.id) && e.palier <= 2 && e.exigence !== null && portee(e.exigence))
+    .filter((e) => duType(e, type) && !faits.has(e.id) && sure(e) && e.palier <= 2 && e.exigence !== null && portee(e.exigence))
     .sort((a, b) => a.palier - b.palier || cout(a) - cout(b) || nom(a, b))
     .slice(0, max);
 }
@@ -57,7 +60,7 @@ export function prochaine(
   type: Type,
 ): Entree | null {
   const l = entrees
-    .filter((e) => e.famille === famille && duType(e, type) && !faits.has(e.id) && e.exigence !== null && portee(e.exigence))
+    .filter((e) => e.famille === famille && duType(e, type) && !faits.has(e.id) && sure(e) && e.exigence !== null && portee(e.exigence))
     .sort((a, b) => cout(a) - cout(b) || nom(a, b));
   return l[0] ?? null;
 }

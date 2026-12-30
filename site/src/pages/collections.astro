@@ -4,6 +4,7 @@ import { collections, coords, u, LIBELLE_FIAB, type EntreeCollection, type Famil
 import { prix } from '../lib/collections';
 
 const MASQUE = "Monture de l'épopée (nom masqué)";
+const MASQUE_QUETE = "Quête de l'épopée (nom masqué)";
 const paliers = collections.paliers as Record<string, string>;
 const familles: FamilleCollection[] = collections.familles;
 const entrees: EntreeCollection[] = collections.entrees;
@@ -72,7 +73,7 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
   </div>
 
   <section class="coll-etage" aria-labelledby="portee-titre">
-    <h2 id="portee-titre">À ma portée</h2>
+    <h2 id="portee-titre" tabindex="-1">À ma portée</h2>
     <p class="coll-message" data-portee-message>Activez JavaScript pour voir ce qui est à votre portée.</p>
     <p class="coll-message" data-portee-regler hidden>
       Réglez votre niveau et votre avancée dans l'épopée pour voir ce qui est à votre portée.
@@ -178,6 +179,7 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
               data-ch={e.exigence ? e.exigence.ch : undefined}
               data-essai={e.exigence ? (e.exigence.essai ? '1' : '0') : undefined}
               data-spoiler={e.spoiler ? '' : undefined}
+              data-fiab={e.fiab}
               data-fait-cible={e.id}
             >
               <td class="col-case">
@@ -213,14 +215,20 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
                     <span class="meta-cle">{marchand ? 'Marchand' : 'Lieu'}</span> {[marchand, lieu].filter(Boolean).join(', ')}
                   </p>
                 )}
+                {quetes.length > 0 && (
+                  <details class="c-quetes" data-quetes>
+                    <summary>{quetes.length > 1 ? 'Voir les quêtes' : 'Voir la quête'}</summary>
                 {quetes.map((q) => {
                   const xy = coords(q.x, q.y);
                   const copie = xy ? `${q.lieu ? q.lieu + ' ' : ''}${xy}` : null;
                   return (
                     <div class="quete quete--compacte">
                       <p class="quete-nom">
-                        <span class="quete-fr">{q.fr}</span>
-                        {q.en && q.en !== q.fr && <span class="quete-en" lang="en">{q.en}</span>}
+                        <span data-quete-reelle hidden={e.spoiler}>
+                          <span class="quete-fr">{q.fr}</span>
+                          {q.en && q.en !== q.fr && <span class="quete-en" lang="en">{q.en}</span>}
+                        </span>
+                        {e.spoiler && <span class="quete-fr" data-quete-masquee>{MASQUE_QUETE}</span>}
                       </p>
                       <ul class="quete-meta" role="list">
                         <li><span class="meta-cle">Niv.</span> {q.niv}</li>
@@ -237,6 +245,8 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
                     </div>
                   );
                 })}
+                  </details>
+                )}
               </td>
               <td class="col-palier" data-libelle="Palier">{paliers[String(e.palier)]}</td>
             </tr>
@@ -531,7 +541,20 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
     font-size: 0.9rem;
     color: var(--texte-2);
   }
-  .col-comment .quete + .quete {
+  /* L'enveloppe du nom réel laisse le nom français et l'anglais dans la mise en page de .quete-nom. */
+  .quete-nom > [data-quete-reelle] {
+    display: contents;
+  }
+  .c-quetes > summary {
+    color: var(--cristal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .c-quetes[open] > summary {
+    margin-bottom: 0.4rem;
+  }
+  .c-quetes .quete + .quete {
     margin-top: 0.5rem;
   }
   [data-fait-cible][data-fait] .c-nom:not([hidden]) .c-fr {
@@ -620,6 +643,7 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
       cout: d.cout ? { n: Number(d.cout), monnaie: '' } : null,
       exigence: d.niv ? { niv: Number(d.niv), ch: Number(d.ch), essai: d.essai !== '0' } : null,
       spoiler: d.spoiler !== undefined,
+      fiab: d.fiab!,
     };
   });
 
@@ -675,6 +699,8 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
       l.querySelector<HTMLElement>('[data-nom-reel]')!.hidden = c;
       l.querySelector<HTMLElement>('[data-nom-masque]')!.hidden = !c;
       l.querySelector<HTMLElement>('[data-reveler]')!.hidden = !c;
+      for (const q of l.querySelectorAll<HTMLElement>('[data-quete-reelle]')) q.hidden = c;
+      for (const q of l.querySelectorAll<HTMLElement>('[data-quete-masquee]')) q.hidden = !c;
       l.querySelector<HTMLInputElement>('input[data-fait]')!.setAttribute('aria-label', `Obtenue : ${nomVu.get(e.id)}`);
     }
 
@@ -753,6 +779,8 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
     for (const sel of ['.col-nom', '.col-comment']) {
       for (const n of l.querySelector(sel)!.childNodes) corpsL.append(n.cloneNode(true));
     }
+    // Dans « À ma portée », le détail des quêtes reste déplié.
+    for (const d of corpsL.querySelectorAll<HTMLDetailsElement>('details[data-quetes]')) d.open = true;
     li.append(caseC, corpsL);
     return li;
   }
@@ -785,6 +813,10 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
     }
     const carte = t.closest<HTMLElement>('[data-filtrer-famille]');
     if (carte) {
+      // Les autres filtres sont remis à zéro : la famille choisie s'affiche en entier.
+      texte.value = '';
+      manquantes.checked = false;
+      seul.checked = false;
       famille.value = carte.dataset.filtrerFamille!;
       rendre();
       const titre = $('#catalogue-titre');
