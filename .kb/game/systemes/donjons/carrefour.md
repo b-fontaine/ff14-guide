@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#donjons
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour", "game.instances.sastasha.carrefour", "game.instances.hypogee-de-tam-tara.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour", "game.instances.sastasha.carrefour", "game.instances.mille-gueules-de-toto-rak.carrefour", "game.instances.hypogee-de-tam-tara.carrefour"]
 ---
 
 Un donjon est un contenu à 4 joueurs. Notes du sujet :
@@ -25,6 +25,7 @@ Un donjon est un contenu à 4 joueurs. Notes du sujet :
 - [[game.systemes.donjons.liste-dawntrail]] : niveaux 91 à 100.
 - [[game.systemes.donjons.variantes-et-criterion]] : donjons à embranchements et alternatifs.
 - [[game.instances.sastasha.carrefour]] : Sastasha, premier donjon avec un guide de combat sur le site.
+- [[game.instances.mille-gueules-de-toto-rak.carrefour]] : Les Mille Gueules de Toto-Rak, guide de combat sur le site.
 - [[game.instances.hypogee-de-tam-tara.carrefour]] : L'Hypogée de Tam-Tara, guide de combat du normal et du brutal.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.raids.carrefour]], [[game.glossaire.lexique.carrefour]].
