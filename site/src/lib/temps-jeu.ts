@@ -23,7 +23,7 @@ function debutJour(instant: Date, h: Horaires): number {
 /** Début (en ms) de la semaine de jeu qui contient l'instant. */
 function debutSemaine(instant: Date, h: Horaires): number {
   const decalage = h.semaine.jour * JOUR + h.semaine.heure_utc * HEURE;
-  // Le 1er janvier 1970 est un jeudi (4) : on recale sur le dimanche 4 janvier 1970.
+  // Le 1er janvier 1970 est un jeudi : le premier dimanche, le 4 janvier, tombe 3 jours après.
   const origine = 3 * JOUR;
   const semaine = 7 * JOUR;
   return Math.floor((instant.getTime() - origine - decalage) / semaine) * semaine + origine + decalage;
