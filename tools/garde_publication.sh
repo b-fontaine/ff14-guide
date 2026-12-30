@@ -25,9 +25,11 @@ if [ "${JOBS_BROUILLONS:-}" != "1" ]; then
 fi
 # Un rôle en brouillon de la rubrique Équipement vit dans les données générées (equipement.json, clé « brouillons »),
 # pas dans une page marquée : un fichier généré avec EQUIPEMENT_BROUILLONS=1 puis laissé sur disque est refusé ici.
-if [ "${EQUIPEMENT_BROUILLONS:-}" != "1" ] && [ -f site/src/data/equipement.json ]; then
-  if python3 -c 'import json,sys; sys.exit(0 if not json.load(open("site/src/data/equipement.json")).get("brouillons") else 1)'; then :; else
-    echo "Publication refusée : site/src/data/equipement.json contient un rôle en brouillon (Équipement), non relu." >&2
+if [ "${EQUIPEMENT_BROUILLONS:-}" != "1" ]; then
+  equipement="$(dirname "$dist")/src/data/equipement.json"
+  # Fichier introuvable, illisible ou sans clé « brouillons » (génération ancienne) : refusé comme un brouillon.
+  if ! python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("brouillons") == [] else 1)' "$equipement" 2>/dev/null; then
+    echo "Publication refusée : $equipement est absent, ancien, ou contient un rôle en brouillon (Équipement), non relu." >&2
     echo "Régénérez sans EQUIPEMENT_BROUILLONS : task data:force, puis task build, puis relancez la publication (ou task deploy)." >&2
     exit 1
   fi
