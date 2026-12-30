@@ -1,9 +1,10 @@
 import http.client
 import io
+import os
 
 import pytest
 from PIL import Image
-from cartes import nom_fichier, position, preparer
+from cartes import boite, nom_fichier, nom_recadrage, position, preparer, preparer_salles
 
 def test_position_zone_ouverte():          # Totonowa, Thanalan occidental
     assert position(23.2, 100) == 54.15
@@ -116,3 +117,61 @@ def test_preparer_refait_une_sortie_absente_sans_reseau(tmp_path):
     assert preparer(CARTES, cache, sortie, telecharger) == []
     assert len(telecharger.appels) == 1
     assert (sortie / "w1f1-00.webp").exists()
+
+
+def test_boite():
+    assert boite({"x": 50.0, "y": 50.0, "cote": 10.0}, 2048) == (922, 922, 1126, 1126)
+
+
+@pytest.mark.parametrize("salle", [{"x": 2.0, "y": 50.0, "cote": 10.0}, {"x": 50.0, "y": 50.0, "cote": 5.0}])
+def test_boite_refuse(salle):
+    with pytest.raises(ValueError):
+        boite(salle, 2048)
+
+
+def _salle(**changements):
+    salle = {"carte": "w1f1/00", "x": 50.0, "y": 50.0, "cote": 10.0}
+    salle.update(changements)
+    salle["fichier"] = "salles/" + nom_recadrage(salle["carte"], salle)
+    return salle
+
+
+def _original(cache):
+    cache.mkdir(parents=True, exist_ok=True)
+    (cache / "w1f1-00.jpg").write_bytes(_jpeg())
+
+
+def test_preparer_salles(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    _original(cache)
+    salle = _salle()
+    assert preparer_salles([salle], cache, sortie) == []
+    with Image.open(sortie / salle["fichier"]) as image:
+        assert image.format == "WEBP"
+        assert image.size == (640, 640)
+
+
+def test_preparer_salles_sans_original(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    salle = _salle()
+    assert preparer_salles([salle], cache, sortie) == [salle["fichier"]]
+    assert _fichiers(tmp_path) == []
+
+
+def test_preparer_salles_hors_image(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    _original(cache)
+    salle = _salle(x=2.0)
+    assert preparer_salles([salle], cache, sortie) == [salle["fichier"]]
+    assert _fichiers(sortie) == [] if sortie.exists() else True
+
+
+def test_preparer_salles_deja_la(tmp_path):
+    cache, sortie = tmp_path / "cache", tmp_path / "sortie"
+    _original(cache)
+    salle = _salle()
+    preparer_salles([salle], cache, sortie)
+    fichier = sortie / salle["fichier"]
+    os.utime(fichier, (1_000_000, 1_000_000))
+    assert preparer_salles([salle], cache, sortie) == []
+    assert fichier.stat().st_mtime == 1_000_000
