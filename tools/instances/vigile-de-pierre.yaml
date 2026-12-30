@@ -1,0 +1,442 @@
+# Le Vigile de Pierre : donjon d'épopée (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-vigile-de-pierre.md (vigile-noms, vigile-normal, vigile-brutal).
+# Trajet et salles du normal : repères posés à l'œil sur la carte r1d1/00 (2048 × 2048, SizeFactor 200).
+# Aucun guide lu ne donne les coordonnées des boss. Le sens du parcours (du sud au nord) vient des trois coffres,
+# dont CGW et Gamer Escape donnent les coordonnées et qu'Icy Veins situe par rapport aux boss. Les salles des deux
+# premiers boss sont celles que nomment les deux premiers objectifs du donjon (Barbacane, Cloison droite), lues
+# sur la carte (seule la première sert de fond de schéma) ; Isgebind est placé dans la dernière salle du plan : interprétation, à faire confirmer en jeu.
+# Dans le premier ensemble de salles, le tracé suit le seul couloir relié à l'entrée sur la carte (celui de l'est) ;
+# l'endroit du mur de feu est supposé à l'embranchement de la Cloison droite.
+# Brutal : ni trajet ni salle, aucune source lue ne situe les boss sur la carte r1d2/00.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle, ou d'un carré sans fond (Koshchei, brutal).
+brouillon: true
+slug: vigile-de-pierre
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 11
+    renforts: true
+    deblocage:
+      - {quete: 66488}
+      - {texte: "L'entrée est dans les Hautes terres du Coerthas central (Coerthas Central Highlands), au nord-ouest du Poste de L'Arête blanche (Whitebrim Front). La quête vous y envoie.", fiab: V, source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"}
+    trajet:
+      points:
+        - [50.0, 80.5]   # 0 entrée (extrémité sud du plan)
+        - [50.0, 75.6]
+        - [53.1, 75.6]   # 2 couloir de l'est, le seul relié à l'entrée sur la carte
+        - [53.1, 71.3]
+        - [53.1, 66.9]
+        - [52.6, 66.4]
+        - [50.0, 66.4]
+        - [50.0, 64.4]
+        - [50.0, 61.2]   # 8 Barbacane : Chudo-Yudo
+        - [50.0, 58.7]
+        - [50.0, 54.7]   # 10 embranchement : à l'est, la Cloison gauche (coffre 1)
+        - [45.3, 54.7]
+        - [45.3, 52.3]   # 12 grande salle de l'ouest
+        - [50.0, 52.3]
+        - [52.4, 52.3]
+        - [52.4, 48.4]   # 15 salle à l'ouest : coffre 2
+        - [52.4, 44.7]
+        - [49.9, 44.7]
+        - [49.9, 42.2]   # 18 embranchement de la Cloison droite
+        - [54.3, 42.2]   # 19 Cloison droite : Koshchei
+        - [49.9, 42.2]   # 20 retour à l'embranchement
+        - [49.9, 39.7]
+        - [52.4, 39.7]
+        - [52.4, 35.9]   # 23 salle à l'ouest : coffre 3
+        - [52.4, 32.2]
+        - [49.9, 32.2]
+        - [49.9, 28.8]
+        - [49.9, 25.8]   # 27 dernière salle : Isgebind
+      consignes:
+        tous: "On traverse la forteresse du sud au nord. Dans les couloirs, des dragons se posent et crachent du feu sur le passage, sans marque au sol : ne vous arrêtez pas pour combattre dans leur feu. Après le premier boss, des élémentaires de glace (Ice Sprites) apparaissent là où le vent s'engouffre : d'après un guide, ils font mal en groupe. Plus loin, un mur de feu barre la route : il disparaît quand le deuxième boss, dans une salle à l'écart, est vaincu, puis on revient sur ses pas. Les salles sur les côtés avant le premier boss ne contiennent aucun coffre : inutile d'y entrer ; trois coffres se trouvent dans des salles à l'écart, après le premier boss. Le tracé est posé d'après la carte du jeu : dans le premier ensemble de salles, le couloir à suivre n'est pas confirmé, et l'emplacement des boss est déduit des objectifs du donjon, pas vérifié en jeu."
+        tank: "Aucune porte ne sépare les groupes d'ennemis de la salle du boss qui suit : avancez groupe par groupe, sans en attirer plus que le soigneur ne peut suivre, surtout là où un dragon crache du feu."
+      fiab: R
+      source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    boss:
+      - id: chudo-yudo
+        nom: {fr: "Chudo-Yudo", en: "Chudo-Yudo"}
+        # Barbacane : x 48.0 à 52.0, y 59.1 à 63.3 de l'image ; dans le recadrage, x 26 à 75, y 24 à 76.
+        salle: {x: 50.0, y: 61.2, cote: 8}
+        point: 8
+        phases: [chudo-souffle, chudo-brutalite]
+      - id: koshchei
+        nom: {fr: "Koshchei", en: "Koshchei"}
+        # Cloison droite : x 53.0 à 55.7, y 41.1 à 43.2 de l'image, entrée à l'ouest. Pas de `salle` : la salle
+        # n'occuperait qu'un tiers du plus petit recadrage permis (cote 8) et les schémas y seraient illisibles.
+        # Schémas sans fond : un carré qui figure la salle, le fond (d'où partent les tornades) à droite.
+        point: 19
+        phases: [koshchei-queue, koshchei-tempete, koshchei-typhon-trois, koshchei-typhon-quatre]
+      - id: isgebind
+        nom: {fr: "Isgebind", en: "Isgebind"}
+        # Dernière salle, au nord : x 47.7 à 52.2, y 23.4 à 28.1 de l'image ; dans le recadrage, x 22 à 79, y 20 à 79.
+        salle: {x: 49.9, y: 25.8, cote: 8}
+        point: 27
+        phases: [isgebind-souffle, isgebind-givre, isgebind-couche, isgebind-cauterisation, isgebind-atterrissage, isgebind-envol-long]
+
+  brutal:
+    mission: 25
+    autre_instance: true
+    deblocage:
+      - {quete: 67061}
+      - {texte: "Même entrée que le donjon normal, dans les Hautes terres du Coerthas central (Coerthas Central Highlands), au nord-ouest du Poste de L'Arête blanche (Whitebrim Front).", fiab: R, source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"}
+    # Pas de trajet ni de salle : aucune source lue ne décrit le parcours ni ne situe les boss sur la carte r1d2/00.
+    boss:
+      - id: gorynich
+        nom: {fr: "Gorynich", en: "Gorynich"}
+        phases: [gorynich-souffle, gorynich-brutalite, gorynich-heritiers]
+      - id: cuca-fera
+        nom: {fr: "Cuca Fera", en: "Cuca Fera"}
+        phases: [cuca-gowrow, cuca-canons, cuca-pietinement, cuca-blindage, cuca-toupie, cuca-vagues]
+      - id: gilveganos
+        nom: {fr: "Gilvéganos", en: "Giruveganaus"}
+        phases: [gilveganos-clef, gilveganos-gestes, gilveganos-double, gilveganos-feu]
+
+phases:
+  # --- normal
+  chudo-souffle:
+    titre: "Le souffle de feu"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      boss: {x: 50, y: 45}
+      dangers:
+        - {forme: cone, x: 50, y: 45, angle: 0, ouverture: 70, rayon: 18}
+      roles: {tank: [[50, 35]], soin: [[50, 66]], dps: [[42, 55], [58, 55]]}
+    consignes:
+      tank: {long: "Pyrosouffle (the Lion's Breath) : Chudo-Yudo souffle du feu en cône devant lui, donc vers vous, et inflige Brûlure, une perte de vie continue. Tournez-le dos au groupe et gardez-le ainsi. Griffure (Rake) est un coup ordinaire sur vous.", court: "Boss dos au groupe"}
+      soin: {long: "Pyrosouffle (the Lion's Breath) : un souffle de feu en cône devant le boss, qui inflige Brûlure, une perte de vie continue. Restez derrière lui. Si la Brûlure du tank lui coûte trop de vie, retirez-la avec Guérison (Esuna).", court: "Derrière le boss ; Guérison au besoin"}
+      dps: {long: "Pyrosouffle (the Lion's Breath) : un souffle de feu en cône devant le boss, qui inflige Brûlure, une perte de vie continue. Restez derrière lui en permanence.", court: "Toujours derrière le boss"}
+
+  chudo-brutalite:
+    titre: "Le boss change de place"
+    quand: "Plusieurs fois, puis deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      boss: {x: 37, y: 50}
+      dangers:
+        - {forme: cone, x: 37, y: 50, angle: 90, ouverture: 120, rayon: 40}
+      fleches: [[60, 72, 38, 72]]
+      roles: {tank: [[28, 50]], soin: [[29, 62]], dps: [[29, 38], [34, 72]]}
+    consignes:
+      tank: {long: "Brutalité (Swinge) : Chudo-Yudo vous lâche, va se placer d'un côté de la salle et prépare une grande attaque en cône devant lui. Aucune marque n'apparaît au sol. Suivez-le et placez-vous derrière lui. Elle inflige Silence et Pacification, qui empêchent quelques secondes de lancer des sorts et des techniques d'arme. Plus tard, il la lance deux fois de suite.", court: "Il s'éloigne : passez derrière lui"}
+      soin: {long: "Brutalité (Swinge) : le boss quitte le tank, va d'un côté de la salle et prépare une grande attaque en cône, sans marque au sol. Courez vous placer derrière lui. Touché, vous subissez Silence : plus de sorts pendant quelques secondes. Plus tard, il la lance deux fois de suite : ne sortez de derrière lui qu'après la seconde.", court: "Il s'éloigne : passez derrière lui"}
+      dps: {long: "Brutalité (Swinge) : le boss quitte le tank, va d'un côté de la salle et prépare une grande attaque en cône, sans marque au sol. Courez vous placer derrière lui. Plus tard, il la lance deux fois de suite : ne sortez de derrière lui qu'après la seconde.", court: "Il s'éloigne : passez derrière lui"}
+
+  koshchei-queue:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 68, y: 50, r: 9}
+      roles: {tank: [[68, 50]], soin: [[26, 62]], dps: [[34, 38], [38, 68]]}
+    consignes:
+      tank: {long: "Queue barbelée (Spiked Tail) : Koshchei prépare un gros coup sur vous. Utilisez une action défensive pendant l'incantation et tenez-vous à l'écart des autres joueurs.", court: "Gros coup : défense, à l'écart"}
+      soin: {long: "Queue barbelée (Spiked Tail) : un gros coup sur le tank, annoncé par une incantation. Ne restez pas à côté de lui, et soignez-le aussitôt après.", court: "Loin du tank, puis soignez-le"}
+      dps: {long: "Queue barbelée (Spiked Tail) : un gros coup sur le tank, annoncé par une incantation. Ne restez pas à côté du tank.", court: "Pas à côté du tank"}
+
+  koshchei-tempete:
+    titre: "Le cercle sur un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 30, y: 68, r: 11}
+      fleches: [[30, 68, 30, 46]]
+      roles: {tank: [[68, 50]], soin: [[24, 28]], dps: [[30, 68], [50, 28]]}
+    consignes:
+      tous: {long: "Tempête sonique (Sonic Storm) : une zone en cercle s'allume au sol sous un joueur pris au hasard. Sortez-en avant la fin de l'incantation.", court: "Cercle au sol : sortez"}
+
+  koshchei-typhon-trois:
+    titre: "Les trois tornades"
+    quand: "La première fois que le boss lance Typhon"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 92, y1: 20, x2: 8, y2: 20, largeur: 18}
+        - {forme: bande, x1: 92, y1: 40, x2: 8, y2: 40, largeur: 18}
+        - {forme: bande, x1: 92, y1: 80, x2: 8, y2: 80, largeur: 18}
+      objets:
+        - {x: 88, y: 20, etiquette: "tornade"}
+        - {x: 88, y: 40, etiquette: "tornade"}
+        - {x: 88, y: 80, etiquette: "tornade"}
+      fleches: [[82, 20, 64, 20], [82, 40, 64, 40], [82, 80, 64, 80]]
+      roles: {tank: [[56, 60]], soin: [[20, 60]], dps: [[38, 60], [74, 60]]}
+    consignes:
+      tous: {long: "Typhon (Typhoon) : trois tornades apparaissent au fond de la salle, puis la traversent en ligne droite, d'un bout à l'autre. Elles blessent qui se trouve sur leur passage. Il reste un couloir sans tornade : placez-vous-y et attendez qu'elles soient passées. Elles avancent lentement, vous avez le temps. Le schéma montre un exemple : le couloir vide change.", court: "3 tornades : le couloir vide"}
+
+  koshchei-typhon-quatre:
+    titre: "Les quatre tornades"
+    quand: "Les fois suivantes"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 92, y1: 20, x2: 8, y2: 20, largeur: 18}
+        - {forme: bande, x1: 92, y1: 60, x2: 8, y2: 60, largeur: 18}
+      objets:
+        - {x: 88, y: 20, etiquette: "part"}
+        - {x: 88, y: 40, etiquette: "attend"}
+        - {x: 88, y: 60, etiquette: "part"}
+        - {x: 88, y: 80, etiquette: "attend"}
+      fleches: [[82, 20, 64, 20], [82, 60, 64, 60], [30, 40, 30, 24]]
+      roles: {tank: [[50, 40]], soin: [[16, 40]], dps: [[30, 40], [66, 40]]}
+    consignes:
+      tous: {long: "Typhon (Typhoon) : quatre tornades apparaissent au fond de la salle. Deux partent d'abord, lesquelles change à chaque fois. Regardez-les : placez-vous devant une tornade qui n'a pas bougé. Dès que les deux premières sont passées, décalez-vous dans le couloir qu'elles viennent de libérer : les deux autres partent à leur tour. Le schéma montre un exemple.", court: "4 tornades : devant une immobile"}
+
+  isgebind-souffle:
+    titre: "Le souffle glacé"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 90, rayon: 20}
+      roles: {tank: [[50, 31]], soin: [[50, 66]], dps: [[40, 52], [60, 52]]}
+    consignes:
+      tank: {long: "Souffle glacé (Frost Breath) : un large cône devant Isgebind, donc vers vous, qui fait très mal et n'est pas marqué au sol. Tournez le boss dos au groupe et gardez-le ainsi.", court: "Boss dos au groupe"}
+      soin: {long: "Souffle glacé (Frost Breath) : un large cône devant Isgebind, sans marque au sol, qui fait très mal. Ne passez jamais devant lui, et remontez la vie du tank après chaque souffle.", court: "Jamais devant le boss"}
+      dps: {long: "Souffle glacé (Frost Breath) : un large cône devant Isgebind, sans marque au sol, qui fait très mal. Restez derrière lui ou sur son flanc.", court: "Jamais devant le boss"}
+
+  isgebind-givre:
+    titre: "Le coup sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    consignes:
+      tank: {long: "Enveloppe de givre (Rime Wreath) blesse tous les joueurs, où qu'ils soient. Rien à esquiver.", court: "Coup sur tous : rien à esquiver"}
+      soin: {long: "Enveloppe de givre (Rime Wreath) blesse tous les joueurs, où qu'ils soient. Soignez tout le groupe juste après.", court: "Coup sur tous : soignez le groupe"}
+      dps: {long: "Enveloppe de givre (Rime Wreath) blesse tous les joueurs, où qu'ils soient. Rien à esquiver.", court: "Coup sur tous : rien à esquiver"}
+
+  isgebind-couche:
+    titre: "Le cercle de glace"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 62, y: 62, r: 7}
+      fleches: [[62, 62, 72, 50]]
+      roles: {tank: [[50, 31]], soin: [[40, 62]], dps: [[62, 62], [38, 50]]}
+    consignes:
+      tous: {long: "Couche de glace (Sheet of Ice) : une zone en cercle s'allume au sol sous un joueur pris au hasard. Sortez-en vite : elle blesse et inflige Gelure, une perte de vie continue.", court: "Cercle au sol : sortez vite"}
+
+  isgebind-cauterisation:
+    titre: "Le boss s'envole"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 20, x2: 50, y2: 79, largeur: 19}
+      fleches: [[46, 50, 32, 50], [54, 50, 68, 50]]
+      roles: {tank: [[30, 44]], soin: [[70, 56]], dps: [[30, 58], [70, 42]]}
+    consignes:
+      tous: {long: "Cautérisation (Cauterize) : Isgebind s'envole et on ne peut plus l'attaquer. Une bande d'environ un tiers de la salle s'éclaire en bleu glacé : quelques secondes plus tard, il la survole en soufflant. Sortez de la bande bleue : elle blesse beaucoup, inflige Gelure, et peut tuer d'un coup un joueur fragile. Tenez-vous vers le milieu de la salle quand il décolle, prêt à courir d'un côté ou de l'autre. Le schéma montre un exemple : la bande n'est pas toujours au même endroit, ni forcément dans ce sens.", court: "Il s'envole : hors de la bande bleue"}
+
+  isgebind-atterrissage:
+    titre: "Le boss retombe au centre"
+    quand: "Après son passage"
+    fiab: R
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12}
+      roles: {tank: [[50, 28]], soin: [[50, 72]], dps: [[30, 56], [70, 56]]}
+    consignes:
+      tank: {long: "Atterrissage (Touchdown) : Isgebind retombe au centre de la salle, blesse les joueurs proches et les repousse. Écartez-vous du centre avant son retour, puis reprenez-le aussitôt et tournez-le dos au groupe.", court: "Hors du centre, puis reprenez-le"}
+      soin: {long: "Atterrissage (Touchdown) : Isgebind retombe au centre de la salle, blesse les joueurs proches et les repousse. Écartez-vous du centre avant son retour.", court: "Il revient : hors du centre"}
+      dps: {long: "Atterrissage (Touchdown) : Isgebind retombe au centre de la salle, blesse les joueurs proches et les repousse. Écartez-vous du centre avant son retour.", court: "Il revient : hors du centre"}
+
+  isgebind-envol-long:
+    titre: "Le long envol"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 31, y1: 20, x2: 31, y2: 79, largeur: 19}
+        - {forme: cercle, x: 50, y: 30, r: 6}
+        - {forme: cercle, x: 72, y: 42, r: 6}
+        - {forme: cercle, x: 52, y: 68, r: 6}
+        - {forme: cercle, x: 72, y: 68, r: 6}
+      roles: {tank: [[50, 30]], soin: [[72, 68]], dps: [[72, 42], [52, 68]]}
+    consignes:
+      tank: {long: "Isgebind reste en l'air plus longtemps : plusieurs bandes bleues se suivent, et Couche de glace (Sheet of Ice) vise chaque joueur à la fois, deux fois de suite. Tenez-vous à l'écart des autres pour que vos cercles ne se recouvrent pas, sortez de votre cercle, restez hors des bandes bleues.", court: "Écartés ; hors des cercles et bandes"}
+      soin: {long: "Isgebind reste en l'air plus longtemps : plusieurs bandes bleues se suivent, et Couche de glace (Sheet of Ice) vise chaque joueur à la fois, deux fois de suite. Tenez-vous à l'écart des autres, sortez de votre cercle, restez hors des bandes bleues. Soignez ceux qui se sont fait toucher avant qu'il redescende.", court: "Écartés, hors des zones, puis soignez"}
+      dps: {long: "Isgebind reste en l'air plus longtemps : plusieurs bandes bleues se suivent, et Couche de glace (Sheet of Ice) vise chaque joueur à la fois, deux fois de suite. Tenez-vous à l'écart des autres pour que vos cercles ne se recouvrent pas, sortez de votre cercle, restez hors des bandes bleues.", court: "Écartés ; hors des cercles et bandes"}
+
+  # --- brutal
+  gorynich-souffle:
+    titre: "Le souffle et le gros coup"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tank: {long: "Le combat ressemble à celui du premier boss du donjon normal. Pyrosouffle (the Lion's Breath) frappe en cône court devant Gorynich : tournez-le dos au groupe. Griffure (Rake) est ici un gros coup sur vous : utilisez une action défensive pendant son incantation.", court: "Dos au groupe ; défense sur Griffure"}
+      soin: {long: "Pyrosouffle (the Lion's Breath) frappe en cône court devant Gorynich : ne restez pas devant lui. Griffure (Rake) est un gros coup sur le tank : ne restez pas collé à lui, et soignez-le aussitôt après.", court: "Pas devant ; soignez après Griffure"}
+      dps: {long: "Pyrosouffle (the Lion's Breath) frappe en cône court devant Gorynich : restez derrière lui ou sur son flanc, sans vous coller au tank.", court: "Pas devant le boss"}
+
+  gorynich-brutalite:
+    titre: "Le boss change de place"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: cone, x: 50, y: 16, angle: 180, ouverture: 120, rayon: 62}
+      fleches: [[30, 50, 36, 14]]
+      roles: {tank: [[50, 7]], soin: [[40, 9]], dps: [[60, 9], [34, 14]]}
+    consignes:
+      tous: {long: "Brutalité (Swinge) : un très grand cône devant Gorynich, sans marque au sol d'après un guide. Le plus souvent, il s'éloigne du tank, marche jusqu'à un bord ou un coin de la salle et se retourne avant de frapper. Dès qu'il s'en va, suivez-le et placez-vous derrière lui ou sur son flanc ; le soigneur peut aussi rester à distance, hors du cône.", court: "Il s'éloigne : passez derrière lui"}
+
+  gorynich-heritiers:
+    titre: "Les petits dragons"
+    quand: "Par vagues, tout le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    schema:
+      boss: {x: 18, y: 18}
+      dangers:
+        - {forme: cercle, x: 68, y: 66, r: 16}
+      objets:
+        - {x: 64, y: 62, etiquette: "héritier"}
+        - {x: 72, y: 70, etiquette: "héritier"}
+      roles: {tank: [[11, 11]], soin: [[88, 88]], dps: [[46, 82], [84, 44]]}
+    consignes:
+      tank: {long: "Des héritiers du Vigile (Vigil Heirs) arrivent par vagues et vont droit sur le soigneur. Ne les attirez pas sur vous : en mourant, chacun lance Agonie (Agony), un long cône ou un grand cercle, et si Gorynich est dedans il gagne Hâte et Bonus de dégâts, qui se cumulent. Tenez le boss dans un coin, loin du soigneur.", court: "Boss dans un coin, loin du soigneur"}
+      soin: {long: "Des héritiers du Vigile (Vigil Heirs) arrivent par vagues et viennent sur vous. Tenez-vous loin du boss, à l'autre bout de la salle : en mourant, chacun lance Agonie (Agony), un long cône ou un grand cercle, qui renforce Gorynich s'il est dedans. Sortez de la zone d'Agonie : elle blesse, ralentit et fait perdre de la vie peu à peu.", court: "Loin du boss ; sortez d'Agonie"}
+      dps: {long: "Des héritiers du Vigile (Vigil Heirs) arrivent par vagues et vont sur le soigneur. Tuez-les vite, là où ils sont, loin du boss : en mourant, chacun lance Agonie (Agony), un long cône ou un grand cercle. Si Gorynich est dedans, il gagne Hâte et Bonus de dégâts, qui se cumulent. Sortez de la zone d'Agonie.", court: "Tuez-les loin du boss"}
+
+  cuca-gowrow:
+    titre: "Le dragon dehors"
+    quand: "Dans les couloirs, avant Cuca Fera"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tous: {long: "Après le premier boss, on arrive devant trois canons anti-dragon (Bertha). Un dragon, Gowrow, se tient dehors, hors d'atteinte, et lance des boules de glace sur des joueurs au hasard. Utilisez le canon placé devant lui pour le toucher. Après chaque tir, une vague de draguêpes pisteurs (Dragonfly Hunters) arrive : éliminez-la, puis le dragon revient devant un autre canon. Trois tirs réussis en viennent à bout.", court: "Canon face au dragon, trois fois"}
+
+  cuca-canons:
+    titre: "Les canons"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      objets:
+        - {x: 12, y: 12, etiquette: "canon"}
+        - {x: 88, y: 12, etiquette: "canon"}
+        - {x: 12, y: 88, etiquette: "canon"}
+        - {x: 88, y: 88, etiquette: "canon"}
+        - {x: 50, y: 58, etiquette: "chevaliers"}
+      roles: {tank: [[25, 12]], soin: [[75, 88]], dps: [[75, 12], [25, 88]]}
+    consignes:
+      tous: {long: "Vos attaques habituelles ne font presque rien à Cuca Fera. Prenez chacun un des quatre canons anti-dragon (Bertha), aux coins de la salle. Le canon donne deux actions : Feu de canon (Iron Kiss), des dégâts dans un cercle que vous visez, et Boulet-torpille (Spindly Finger), qui étourdit et se recharge en 30 secondes. Des chevaliers des Durendaire occupent le boss : s'ils meurent tous, le boss tue tout le groupe.", court: "Tous aux canons, tirez sur le boss"}
+
+  cuca-pietinement:
+    titre: "Le piétinement à interrompre"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tous: {long: "Piétinement brutal (Hard Stomp) : une incantation qui blesse fortement toute la salle, chevaliers compris. Interrompez-la en étourdissant le boss avec Boulet-torpille (Spindly Finger), la seconde action du canon. Elle se recharge en 30 secondes : mettez-vous d'accord pour que deux joueurs la gardent pour ce moment et s'en chargent à tour de rôle.", court: "Piétinement : étourdissez au canon"}
+
+  cuca-blindage:
+    titre: "Le boss renvoie les tirs"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tous: {long: "Blindage (Diamondback) : pendant quelques secondes, Cuca Fera luit en rouge et renvoie les dégâts qu'il reçoit. Cessez de tirer sur lui tant qu'il est rouge.", court: "Boss rouge : ne tirez plus"}
+
+  cuca-toupie:
+    titre: "Le boss fonce sur un canon"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 84, y: 16, r: 13}
+      objets:
+        - {x: 12, y: 12, etiquette: "canon"}
+        - {x: 88, y: 12, etiquette: "canon"}
+        - {x: 12, y: 88, etiquette: "canon"}
+        - {x: 88, y: 88, etiquette: "canon"}
+      fleches: [[54, 42, 78, 20], [86, 24, 80, 44]]
+    consignes:
+      tous: {long: "Toupie giflante (Whipstream) : Cuca Fera s'enflamme et fonce en tournoyant vers un canon. Si c'est le vôtre, lâchez-le et écartez-vous à pied : il blesse et repousse ceux qu'il touche. Reprenez le canon quand il est passé.", court: "Il fonce sur vous : lâchez le canon"}
+
+  cuca-vagues:
+    titre: "Les ennemis en plus"
+    quand: "Par vagues pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tous: {long: "Des ptérozards (Sordes) et des paléoeibis (Paleoaevis) arrivent par vagues. Éliminez-les en priorité, avant de reprendre le boss : au canon, avec Feu de canon (Iron Kiss). Un canon ne peut pas viser un ennemi trop proche de lui : tirez sur ceux qui sont près des autres joueurs, de l'autre côté de la salle. Écartez-vous de leurs attaques en cercle.", court: "Ennemis en plus : d'abord, au canon"}
+
+  gilveganos-clef:
+    titre: "La clef"
+    quand: "Dans les couloirs, avant le boss"
+    fiab: R
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tous: {long: "Avant le dernier boss, le jeu demande d'obtenir la clef du fenil (main storage vault key). D'après un guide, c'est l'un des derniers ennemis du parcours qui la laisse : éliminez les groupes sur votre route au lieu de les contourner.", court: "Tuez tout : un ennemi a la clef"}
+
+  gilveganos-gestes:
+    titre: "Les gestes du boss"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 22}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 70, rayon: 24}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 8, largeur: 12}
+      surs: [{x: 27, y: 50, r: 9}, {x: 73, y: 50, r: 9}]
+      roles: {tank: [[27, 45]], soin: [[73, 55]], dps: [[27, 55], [73, 45]]}
+    consignes:
+      tank: {long: "Gilvéganos ne s'attache à personne : il attaque les joueurs au hasard et vous ne pouvez pas le garder sur vous. Rien n'est marqué au sol, tout se lit à ses gestes. Il baisse l'épaule : Charge sauvage (Wild Charge), il fonce droit devant lui et repousse. Il se dresse, une patte levée : Griffe éventreuse (Ripper Claw), un cône devant lui. Il lève la queue : Queue fracassante (Tail Smash), un cône derrière lui. Tenez-vous sur son flanc et replacez-vous chaque fois qu'il se tourne.", court: "Sur son flanc, regardez ses gestes"}
+      soin: {long: "Gilvéganos attaque les joueurs au hasard, sans marque au sol : tout se lit à ses gestes. Épaule baissée, il fonce droit devant lui ; patte levée, il frappe en cône devant lui ; queue levée, en cône derrière lui. Tenez-vous sur son flanc. Presque toutes ses attaques infligent Infirmité, qui réduit l'effet de vos soins : mieux vaut éviter les coups que les soigner.", court: "Sur son flanc ; esquivez d'abord"}
+      dps: {long: "Gilvéganos attaque les joueurs au hasard, sans marque au sol : tout se lit à ses gestes. Il baisse l'épaule : Charge sauvage (Wild Charge), il fonce droit devant lui et repousse. Il se dresse, une patte levée : Griffe éventreuse (Ripper Claw), un cône devant lui. Il lève la queue : Queue fracassante (Tail Smash), un cône derrière lui. Tenez-vous sur son flanc et replacez-vous chaque fois qu'il se tourne.", court: "Sur son flanc, regardez ses gestes"}
+
+  gilveganos-double:
+    titre: "Le second Gilvéganos"
+    quand: "Vers 60 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    consignes:
+      tous: {long: "Un second Gilvéganos apparaît, avec les mêmes attaques. Il faut les vaincre tous les deux, pas forcément en même temps : le plus simple est d'en attaquer un seul, tous ensemble, puis l'autre. Les guides ne s'accordent pas sur celui par lequel commencer. Surveillez les gestes des deux à la fois. D'après un guide, une fois le double vaincu, le boss restant se donne par moments un bonus de dégâts, Surexcitation (Bloodboil).", court: "Deux boss : un seul à la fois"}
+
+  gilveganos-feu:
+    titre: "La boule de feu et le souffle"
+    quand: "Après l'arrivée du second, d'après un guide"
+    fiab: V
+    source: "sources/game/instances-vigile-de-pierre.md#vigile-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 66, y: 68, r: 9}
+        - {forme: cone, x: 50, y: 40, angle: 0, ouverture: 70, rayon: 14}
+      fleches: [[66, 68, 80, 58]]
+      roles: {tank: [[30, 40]], soin: [[32, 60]], dps: [[66, 68], [70, 40]]}
+    consignes:
+      tank: {long: "Boule de feu (Fireball) : Gilvéganos se redresse, porte les mains à la gueule, se tourne vers un joueur et crache une boule de feu qui frappe en cercle là où se tenait ce joueur. S'il vous regarde, bougez. Souffle brûlant (Heat Breath) est un petit cône devant lui, sans aucun signe avant : ne restez jamais devant lui.", court: "Il vous regarde : bougez"}
+      soin: {long: "Boule de feu (Fireball) : Gilvéganos se redresse, se tourne vers un joueur et crache une boule de feu qui frappe en cercle là où il se tenait. S'il vous regarde, bougez ; sinon, préparez-vous à soigner le joueur visé. Souffle brûlant (Heat Breath) est un petit cône devant lui, sans aucun signe avant : ne restez jamais devant lui.", court: "Il vous regarde : bougez"}
+      dps: {long: "Boule de feu (Fireball) : Gilvéganos se redresse, porte les mains à la gueule, se tourne vers un joueur et crache une boule de feu qui frappe en cercle là où se tenait ce joueur. S'il vous regarde, bougez. Souffle brûlant (Heat Breath) est un petit cône devant lui, sans aucun signe avant : ne restez jamais devant lui.", court: "Il vous regarde : bougez"}
