@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from cartes import nom_recadrage
+from cartes import COTE_MIN, nom_recadrage
 from kb_check import anchors_of
 
 DIFFICULTES = ("normal", "brutal", "extreme", "irreel", "sadique")
@@ -16,7 +16,6 @@ DIFFICILES = {"extreme", "irreel", "sadique"}
 ROLES = ("tank", "soin", "dps")
 COURT_MAX = 40       # caractères d'une consigne courte
 VIGNETTES_MAX = 8    # phases d'une liste (boss ou partie)
-COTE_MIN = 8         # côté minimal du recadrage d'une salle, en %
 
 TYPES = ("donjon", "defi", "raid")
 FIABILITES = ("O", "R", "V", "M", "?")
@@ -271,6 +270,11 @@ def _boss(b, ou_diff, nb_points, phases, cites, ancre_existe, err):
             err.append(f"{ou} : salle cote = {cote}, {COTE_MIN} au moins")
         elif cote > 100:
             err.append(f"{ou} : salle cote = {cote} hors du cadre (100 au plus)")
+        elif _nombre(s.get("x")) and _nombre(s.get("y")):
+            moitie = cote / 2
+            if min(s["x"], s["y"]) - moitie < 0 or max(s["x"], s["y"]) + moitie > 100:
+                err.append(f"{ou} : salle (x {s['x']}, y {s['y']}, cote {cote}) sort de l'image : "
+                           "x et y doivent rester à cote/2 au moins des bords")
     if "point" in b:
         p = b["point"]
         if not _entier(p) or not 0 <= p < nb_points:

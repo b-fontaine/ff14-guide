@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { condition, ecrireRecherche, etatPastille, lireEtat, majuscule, nomAnglais } from '../src/lib/instances.ts';
+import { condition, ecrireRecherche, etatPastille, instancesVisibles, lireEtat, majuscule, nomAnglais } from '../src/lib/instances.ts';
 
 const D = ['normal', 'brutal', 'extreme'];
 test('adresse vide : première difficulté, vue Lire, tank', () =>
@@ -34,4 +34,12 @@ test('nom anglais affiché seulement s\'il diffère', () => {
   assert.equal(nomAnglais({ fr: 'faust', en: 'Faust' }), null);
   assert.equal(nomAnglais({ fr: '', en: '' }), null);
   assert.equal(nomAnglais({ fr: 'le Cratère des Tisons', en: 'The Bowl of Embers' }), 'The Bowl of Embers');
+});
+
+test('instances visibles : brouillons écartés sauf JOBS_BROUILLONS=1, comme les jobs', () => {
+  const liste = [{ slug: 'a', brouillon: false }, { slug: 'b', brouillon: true }];
+  assert.deepEqual(instancesVisibles(liste, undefined).map((i) => i.slug), ['a']);
+  for (const valeur of ['0', 'oui', 'true', ' 1']) assert.deepEqual(instancesVisibles(liste, valeur).map((i) => i.slug), ['a']);
+  assert.deepEqual(instancesVisibles(liste, '1').map((i) => i.slug), ['a', 'b']);
+  assert.deepEqual(instancesVisibles([{ slug: 'b', brouillon: true }], undefined), []);
 });

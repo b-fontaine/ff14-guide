@@ -11,7 +11,6 @@ Aucune donnée personnelle n'entre dans ces fichiers.
 """
 import collections
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -115,21 +114,30 @@ def champs_lieu(l):
             "px": px if sur_carte else None, "py": py if sur_carte else None}
 
 
-def instances_du_dossier(dossier, racine, brouillons, missions, quete, coche, epopee, ouvrant):
+def instances_du_dossier(dossier, racine, missions, quetes, coche, epopee, ouvrant):
     """Fiches d'instance de `dossier`, validées puis assemblées : (instances, avertissements).
 
-    Une fiche invalide arrête le programme. Une fiche en brouillon est écartée sauf si `brouillons`.
+    Une fiche invalide arrête le programme. Les fiches en brouillon sont gardées avec `brouillon` vrai : le site
+    les écarte à la construction (site/src/lib/instances.ts). `quetes(ids)` est appelé une fois, avec les quêtes
+    de déblocage de toutes les fiches, et rend {id: quête prête à afficher}.
     """
     ancre_existe = ancres_des_sources(racine)
-    sortie, avert = [], []
+    fiches = []
     for chemin in chemins_fiches(dossier):
-        fiche_ = lire(chemin)
+        try:
+            fiche_ = lire(chemin)
+        except ValueError as e:
+            sys.exit(f"fiche d'instance {chemin.name} : {e}")
         erreurs = valider(fiche_, chemin.stem, ancre_existe)
         if erreurs:
             sys.exit(f"fiche d'instance {chemin.name} : " + " ; ".join(erreurs))
-        if fiche_.get("brouillon") and not brouillons:
-            continue
-        inst, alertes = assembler(fiche_, missions, quete, coche, epopee, ouvrant)
+        fiches.append((chemin, fiche_))
+    ids = sorted({e["quete"] for _, f in fiches for d in f["difficultes"].values()
+                  for e in d.get("deblocage", []) if "quete" in e})
+    pretes = quetes(ids)
+    sortie, avert = [], []
+    for chemin, fiche_ in fiches:
+        inst, alertes = assembler(fiche_, missions, pretes.get, coche, epopee, ouvrant)
         avert.extend(f"instances {chemin.stem} : {a}" for a in alertes)
         if inst is None:
             continue
@@ -141,6 +149,26 @@ def instances_du_dossier(dossier, racine, brouillons, missions, quete, coche, ep
 
 
 CELLULE_MONTURE = re.compile(r"\*\*[^*|]+\*\*(?:\s*\([^)*|]*\))?\s*\(\*([^*|]+)\*\)")
+
+
+def cartes_des_instances(cartes, instances):
+    """Ajoute à `cartes` celles des instances et de leurs quêtes de déblocage.
+
+    Une carte que seules des instances en brouillon citent porte `brouillon` vrai : cartes.py ne la copie
+    qu'avec JOBS_BROUILLONS=1.
+    """
+    for brouillon in (False, True):
+        for inst in instances:
+            if bool(inst["brouillon"]) != brouillon:
+                continue
+            for d in inst["difficultes"]:
+                lieux = [(d["carte"], d["nom"]["fr"])]
+                lieux += [(e["quete"]["carte"], e["quete"]["lieu"]) for e in d["deblocage"] if "quete" in e]
+                for carte, lieu in lieux:
+                    if carte and carte not in cartes:
+                        cartes[carte] = {"fichier": nom_fichier(carte), "lieu": lieu}
+                        if brouillon:
+                            cartes[carte]["brouillon"] = True
 
 
 def montures_des_notes(dossier):
@@ -518,12 +546,11 @@ def main():
         avert.append(f"vol : pas de carte pour le départ de « {VOL_ARR} »")
 
     # --- 8. instances : donjons, défis et raids décrits par tools/instances/*.yaml
-    def quete_instance(qid):
-        q = par_id.get(qid)
-        if not q:
-            return None
-        return {**fiche(q), **champs_lieu(lire_lieux([qid]).get(str(qid), {})),
-                "epopee": q["genre"] if est_epopee(q) else None}
+    def quetes_instances(ids):
+        connues = [qid for qid in ids if qid in par_id]
+        lieux_instances = lire_lieux(connues)
+        return {qid: {**fiche(par_id[qid]), **champs_lieu(lieux_instances.get(str(qid), {})),
+                      "epopee": par_id[qid]["genre"] if est_epopee(par_id[qid]) else None} for qid in connues}
 
     coches = {}
     for it in items:
@@ -535,7 +562,7 @@ def main():
             for d in q.get("missions") or []:
                 chapitre_exige[d["id"]] = max(chapitre_exige.get(d["id"], 0), q["genre"])
     instances, alertes_instances = instances_du_dossier(
-        ROOT / "tools" / "instances", ROOT, os.environ.get("JOBS_BROUILLONS") == "1", missions, quete_instance,
+        ROOT / "tools" / "instances", ROOT, missions, quetes_instances,
         coches.get, chapitre_exige.get,
         lambda contenu: [{"id": q["id"], "fr": propre(q["fr"])} for q in ouvre.get(contenu, [])])
     avert.extend(alertes_instances)
@@ -551,10 +578,7 @@ def main():
         if q["carte"]:
             cartes.setdefault(q["carte"], {"fichier": nom_fichier(q["carte"]), "lieu": q["lieu"]})
 
-    for inst in instances:
-        for d in inst["difficultes"]:
-            if d["carte"]:
-                cartes.setdefault(d["carte"], {"fichier": nom_fichier(d["carte"]), "lieu": d["nom"]["fr"]})
+    cartes_des_instances(cartes, instances)
 
     SORTIE.mkdir(parents=True, exist_ok=True)
 

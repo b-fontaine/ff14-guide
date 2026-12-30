@@ -34,10 +34,10 @@ tasks:
 
   dev:
     desc: 'Lance le site en développement (PORT=4321 ; arguments après -- transmis à Astro)'
-    deps: [install, cartes, 'icones:dev']
+    deps: [install, 'cartes:dev', 'icones:dev']
     dir: '{{.SITE}}'
     interactive: true
-    # Le site de développement montre les jobs en brouillon (icônes : voir icones:dev).
+    # Le site de développement montre les jobs et les instances en brouillon (cartes et icônes : voir icones:dev).
     env:
       JOBS_BROUILLONS: '1'
     cmds:
@@ -148,6 +148,14 @@ tasks:
       - uv run tools/icones.py --strict
 
   # Un env: posé sur dev n'atteint pas ses deps : la variable est donc posée ici, sur la tâche qui lance l'outil.
+  'cartes:dev':
+    desc: Comme cartes, y compris pour les instances en brouillon (utilisé par dev)
+    deps: [data]
+    env:
+      JOBS_BROUILLONS: '1'
+    cmds:
+      - uv run tools/cartes.py
+
   'icones:dev':
     desc: Comme icones, y compris pour les jobs en brouillon (utilisé par dev)
     deps: [data]

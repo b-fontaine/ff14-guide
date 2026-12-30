@@ -214,6 +214,18 @@ def test_salle_trop_petite():
     assert any("8" in e and "ifrit" in e for e in erreurs(f))
 
 
+@pytest.mark.parametrize("salle", [{"x": 3.0, "y": 50.0, "cote": 10.0}, {"x": 50.0, "y": 96.0, "cote": 10.0},
+                                   {"x": 50.0, "y": 30.0, "cote": 80.0}])
+def test_salle_dont_le_carre_sort_de_l_image(salle):
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"] = salle
+    assert any("ifrit" in e and "sort de l'image" in e for e in erreurs(f))
+
+
+def test_salle_au_bord_de_l_image():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"] = {"x": 5.0, "y": 95.0, "cote": 10.0}
+    assert erreurs(f) == []
+
+
 def test_etape_deblocage_ni_quete_ni_texte():
     f = fiche_valide(); f["difficultes"]["normal"]["deblocage"].append({"autre": 1})
     assert any("deblocage" in e for e in erreurs(f))

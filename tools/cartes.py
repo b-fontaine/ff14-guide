@@ -8,6 +8,9 @@
 Pillow n'est importé que par les fonctions qui traitent les images : ce module
 reste importable sans Pillow (par exemple depuis site_data.py).
 
+Les cartes et salles que seules des instances en brouillon citent ne sont copiées
+que si JOBS_BROUILLONS vaut 1 (même règle que le site, site/src/lib/instances.ts).
+
 Usage : uv run tools/cartes.py [--strict]
 """
 import http.client
@@ -28,6 +31,7 @@ ADRESSE = "https://v2.xivapi.com/api/asset/map/"
 TAILLE = (1024, 1024)
 QUALITE = 80
 TAILLE_SALLE = 640
+COTE_MIN = 8  # côté minimal du recadrage d'une salle, en % (contrôlé aussi par tools/instances.py)
 INSTANCES_JSON = RACINE / "site" / "src" / "data" / "instances.json"
 PAUSE = 1.0
 
@@ -121,9 +125,9 @@ def boite(salle, taille):
     """Boîte de recadrage (gauche, haut, droite, bas) en pixels d'une image carrée de côté taille.
 
     x, y et cote sont des pourcentages de l'image : le carré est centré sur (x, y).
-    Lève ValueError si la boîte sort de l'image ou si le côté est inférieur à 8 %.
+    Lève ValueError si la boîte sort de l'image ou si le côté est inférieur à COTE_MIN %.
     """
-    if salle["cote"] < 8:
+    if salle["cote"] < COTE_MIN:
         raise ValueError(f"côté de salle trop petit : {salle['cote']}")
     moitie = salle["cote"] / 2
     gauche, droite = salle["x"] - moitie, salle["x"] + moitie
@@ -156,10 +160,12 @@ def preparer_salles(salles, cache, sortie):
     return manquantes
 
 
-def _salles(instances):
-    """Salles distinctes citées par les boss des instances (sans carte : ignorées)."""
+def _salles(instances, brouillons):
+    """Salles distinctes citées par les boss des instances (sans carte : ignorées ; brouillons : si `brouillons`)."""
     vues = {}
     for instance in instances:
+        if instance.get("brouillon") and not brouillons:
+            continue
         for difficulte in instance["difficultes"]:
             for boss in difficulte["boss"]:
                 salle = boss.get("salle")
@@ -170,7 +176,9 @@ def _salles(instances):
 
 def main(argv):
     strict = "--strict" in argv
-    cartes = json.loads(CARTES_JSON.read_text(encoding="utf-8"))
+    brouillons = os.environ.get("JOBS_BROUILLONS") == "1"
+    cartes = {carte: v for carte, v in json.loads(CARTES_JSON.read_text(encoding="utf-8")).items()
+              if brouillons or not v.get("brouillon")}
     manquantes = preparer(cartes, CACHE, SORTIE, telecharger_xivapi)
     prêtes = len(cartes) - len(manquantes)
     poids = sum(p.stat().st_size for p in SORTIE.glob("*.webp")) if SORTIE.exists() else 0
@@ -180,7 +188,7 @@ def main(argv):
     salles_manquantes = []
     if INSTANCES_JSON.exists():
         instances = json.loads(INSTANCES_JSON.read_text(encoding="utf-8"))
-        salles_manquantes = preparer_salles(_salles(instances), CACHE, SORTIE)
+        salles_manquantes = preparer_salles(_salles(instances, brouillons), CACHE, SORTIE)
         for fichier in salles_manquantes:
             print(f"AVERT salle manquante : {fichier}")
     return 1 if strict and (manquantes or salles_manquantes) else 0

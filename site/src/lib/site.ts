@@ -8,12 +8,13 @@ import guides from '../data/guides.json';
 import collections from '../data/collections.json';
 import cartes from '../data/cartes.json';
 import donneesInstances from '../data/instances.json';
-import type { Instance } from './instances';
+import { instancesVisibles, type Instance } from './instances';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Typé à la main : tant que instances.json est vide, le type déduit du fichier serait `never`.
-const instances = donneesInstances as unknown as Instance[];
+// Les fiches en brouillon ne sont construites qu'avec JOBS_BROUILLONS=1 (jamais envoyé au navigateur).
+const instances = instancesVisibles(donneesInstances as unknown as Instance[], process.env.JOBS_BROUILLONS);
 
 export { meta, chapitres, parcours, jobs, vol, guides, collections, instances };
 export type { Instance };

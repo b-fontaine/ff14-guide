@@ -1,9 +1,11 @@
 import http.client
 import io
+import json
 import os
 
 import pytest
 from PIL import Image
+import cartes
 from cartes import _salles, boite, nom_fichier, nom_recadrage, position, preparer, preparer_salles
 
 def test_position_zone_ouverte():          # Totonowa, Thanalan occidental
@@ -181,4 +183,61 @@ def test_salles_ignore_boss_sans_salle_ou_sans_carte():
     avec = _salle()
     sans_carte = {**_salle(x=40.0), "carte": None, "fichier": None}
     instances = [{"difficultes": [{"boss": [{"salle": avec}, {"salle": None}, {"salle": sans_carte}]}]}]
-    assert _salles(instances) == [avec]
+    assert _salles(instances, brouillons=False) == [avec]
+
+
+def test_salles_ecarte_les_instances_en_brouillon_sauf_demande():
+    publiee, brouillon = _salle(), _salle(x=40.0)
+    instances = [{"brouillon": False, "difficultes": [{"boss": [{"salle": publiee}]}]},
+                 {"brouillon": True, "difficultes": [{"boss": [{"salle": brouillon}]}]}]
+    assert _salles(instances, brouillons=False) == [publiee]
+    assert _salles(instances, brouillons=True) == [publiee, brouillon]
+
+
+def _main(tmp_path, monkeypatch, cartes_json, instances, telecharger):
+    (tmp_path / "cartes.json").write_text(json.dumps(cartes_json), encoding="utf-8")
+    (tmp_path / "instances.json").write_text(json.dumps(instances), encoding="utf-8")
+    monkeypatch.setattr(cartes, "CARTES_JSON", tmp_path / "cartes.json")
+    monkeypatch.setattr(cartes, "INSTANCES_JSON", tmp_path / "instances.json")
+    monkeypatch.setattr(cartes, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(cartes, "SORTIE", tmp_path / "sortie")
+    monkeypatch.setattr(cartes, "telecharger_xivapi", telecharger)
+
+
+def test_main_strict_echoue_s_il_manque_une_salle(tmp_path, monkeypatch, capsys):
+    salle = _salle(carte="w1fa/00")  # pas d'original en cache pour w1fa/00 : la salle ne peut être recadrée
+    _main(tmp_path, monkeypatch, CARTES, [{"brouillon": False, "difficultes": [{"boss": [{"salle": salle}]}]}],
+          _Telechargeur(reponse=_jpeg()))
+    monkeypatch.delenv("JOBS_BROUILLONS", raising=False)
+    assert cartes.main(["--strict"]) == 1
+    sortie = capsys.readouterr().out
+    assert f"AVERT salle manquante : {salle['fichier']}" in sortie
+    assert "AVERT carte manquante" not in sortie
+    assert cartes.main([]) == 0
+
+
+def test_main_strict_echoue_s_il_manque_une_carte(tmp_path, monkeypatch, capsys):
+    _main(tmp_path, monkeypatch, CARTES, [], _Telechargeur(erreur=OSError("coupé")))
+    assert cartes.main(["--strict"]) == 1
+    assert "AVERT carte manquante : w1f1/00" in capsys.readouterr().out
+    assert cartes.main([]) == 0
+
+
+def test_main_lit_jobs_brouillons(tmp_path, monkeypatch, capsys):
+    """Cartes et salles des seules instances en brouillon : copiées si JOBS_BROUILLONS vaut 1, et seulement « 1 »."""
+    salle = _salle()
+    _main(tmp_path, monkeypatch, {"w1f1/00": {**CARTES["w1f1/00"], "brouillon": True}},
+          [{"brouillon": True, "difficultes": [{"boss": [{"salle": salle}]}]}], telecharger := _Telechargeur(reponse=_jpeg()))
+    for valeur in (None, "0", "oui", " 1"):
+        if valeur is None:
+            monkeypatch.delenv("JOBS_BROUILLONS", raising=False)
+        else:
+            monkeypatch.setenv("JOBS_BROUILLONS", valeur)
+        assert cartes.main(["--strict"]) == 0
+    assert telecharger.appels == []
+    assert not (tmp_path / "sortie").exists()
+    monkeypatch.setenv("JOBS_BROUILLONS", "1")
+    assert cartes.main(["--strict"]) == 0
+    assert telecharger.appels == ["w1f1/00"]
+    assert (tmp_path / "sortie" / "w1f1-00.webp").exists() and (tmp_path / "sortie" / salle["fichier"]).exists()
+    assert "1 carte(s) prête(s)" in capsys.readouterr().out

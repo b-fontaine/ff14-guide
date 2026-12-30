@@ -69,6 +69,14 @@ export const LIBELLE_DIFFICULTE: Record<string, string> = {
   sadique: 'Sadique',
 };
 
+/**
+ * Instances à construire : celles en brouillon seulement si `brouillons` (process.env.JOBS_BROUILLONS) vaut « 1 ».
+ * Même règle que les jobs (maitrise.ts) ; instances.json contient toujours toutes les fiches.
+ */
+export function instancesVisibles<T extends { brouillon: boolean }>(liste: T[], brouillons: string | undefined): T[] {
+  return liste.filter((i) => !i.brouillon || brouillons === '1');
+}
+
 export type Vue = 'lire' | 'rappel';
 export type EtatPage = { d: string; vue: Vue; role: Role };
 
