@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from cartes import nom_recadrage
 from kb_check import anchors_of
 
 DIFFICULTES = ("normal", "brutal", "extreme", "irreel", "sadique")
@@ -346,3 +347,78 @@ def valider(fiche: dict, nom: str, ancre_existe) -> list[str]:
         if pid not in cites:
             err.append(f"phase {pid} : phase orpheline, aucun boss ne la cite")
     return err
+
+
+def _phases_exportees(liste, phases, premiere, propre_ici):
+    return [{"id": pid, "titre": phases[pid]["titre"], "quand": phases[pid]["quand"], "fiab": phases[pid]["fiab"],
+             "propre": propre_ici and pid not in premiere,
+             "schema": phases[pid].get("schema"), "consignes": phases[pid]["consignes"]} for pid in liste]
+
+
+def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
+    """Joint une fiche validée aux données du jeu : l'instance pour le site et des avertissements.
+
+    `missions` : mission (row_id) -> enregistrement de missions.json ; `quete(id)` : quête prête à afficher
+    ou None ; `coche(id_quete)` : coche du parcours ou None ; `epopee(contenu)` : chapitre de la quête
+    d'épopée qui exige cette mission ; `ouvrant(contenu)` (facultatif) : quêtes du jeu `{id, fr}` qui
+    ouvrent cette mission. Rend `(None, avertissements)` si aucune difficulté n'est connue du jeu.
+    """
+    avert: list[str] = []
+    phases = fiche.get("phases") or {}
+    premiere: set = set()
+    difficultes = []
+    for cle, d in fiche["difficultes"].items():
+        m = missions.get(d["mission"])
+        if m is None:
+            avert.append(f"{cle} : mission {d['mission']} inconnue du jeu, difficulté omise")
+            continue
+        if not difficultes:
+            ext = m["ext"]
+            premiere = {pid for b in d["boss"] for liste in phases_de(b) for pid in liste}
+        propre_ici = bool(difficultes) and not d.get("autre_instance", False)
+        etapes, nb_quetes, derniere_coche, chapitre = [], 0, None, 0
+        for e in d.get("deblocage", []):
+            if "texte" in e:
+                etapes.append({"texte": e["texte"], "fiab": e["fiab"]})
+                continue
+            nb_quetes += 1
+            q = quete(e["quete"])
+            if q is None:
+                avert.append(f"{cle} : quête {e['quete']} inconnue du jeu")
+                continue
+            etapes.append({"quete": q})
+            chapitre = max(chapitre, q.get("chapitre") or 0)
+            derniere_coche = coche(e["quete"]) or derniere_coche
+        listees = {e["quete"] for e in d.get("deblocage", []) if "quete" in e}
+        for o in (ouvrant(m["contenu"]) if ouvrant else []):
+            if o["id"] not in listees:
+                avert.append(f"{cle} : la quête {o['id']} ({o['fr']}) ouvre la mission « {m['fr']} » "
+                             "mais n'est pas dans le déblocage")
+        chap_epopee = epopee(m["contenu"])
+        trajet = d.get("trajet")
+        boss = []
+        for b in d["boss"]:
+            salle = {"carte": m["carte"], "x": b["salle"]["x"], "y": b["salle"]["y"], "cote": b["salle"]["cote"],
+                     "fichier": "salles/" + nom_recadrage(m["carte"], b["salle"]) if m["carte"] else None}
+            parties = ([{"titre": p.get("titre"), "phases": p["phases"]} for p in b["parties"]]
+                       if "parties" in b else [{"titre": None, "phases": b["phases"]}])
+            boss.append({"id": b["id"], "nom": b["nom"], "point": b.get("point"), "salle": salle,
+                         "parties": [{"titre": p["titre"],
+                                      "phases": _phases_exportees(p["phases"], phases, premiere, propre_ici)}
+                                     for p in parties]})
+        difficultes.append({
+            "cle": cle, "difficile": cle in DIFFICILES, "autre_instance": bool(d.get("autre_instance", False)),
+            "renforts": bool(d.get("renforts", False)), "nom": {"fr": m["fr"], "en": m["en"]},
+            "niv": m["niv"], "niv_sync": m["niv_sync"], "il": m["il"], "joueurs": m["joueurs"], "carte": m["carte"],
+            "ouverture": {"niv": m["niv"], "chapitre": max(chapitre, chap_epopee or 0), "epopee": chap_epopee,
+                          "coche": derniere_coche, "quetes": nb_quetes},
+            "deblocage": etapes,
+            "trajet": ({"points": trajet["points"], "consignes": trajet.get("consignes") or {},
+                        "fiab": trajet["fiab"]} if trajet else None),
+            "boss": boss,
+        })
+    if not difficultes:
+        return None, avert
+    t = difficultes[0]
+    return ({"slug": fiche["slug"], "type": fiche["type"], "nom": t["nom"], "ext": ext, "niv": t["niv"],
+             "patch": fiche["patch"], "maj": str(fiche["maj"]), "difficultes": difficultes}, avert)

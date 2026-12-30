@@ -53,6 +53,11 @@ def nom_fichier(carte):
     return carte.replace("/", "-") + ".webp"
 
 
+def nom_recadrage(carte, salle):
+    """Nom du fichier d'un recadrage de salle : une décimale pour le centre et le côté."""
+    return nom_fichier(carte)[:-len(".webp")] + f"_x{salle['x']:.1f}_y{salle['y']:.1f}_c{salle['cote']:.1f}.webp"
+
+
 def _ecrire(destination, ecrire):
     """Écrit via un fichier temporaire du même dossier, puis remplace atomiquement."""
     destination.parent.mkdir(parents=True, exist_ok=True)

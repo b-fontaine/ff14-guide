@@ -1,6 +1,7 @@
 import pytest
 
-from site_data import champs_lieu, depart_sur_carte, montures_des_notes, notes_de_fiche
+import site_data
+from site_data import champs_lieu, depart_sur_carte, instances_du_dossier, montures_des_notes, notes_de_fiche
 
 
 def test_champs_lieu():
@@ -88,3 +89,56 @@ def test_depart_sur_carte_prend_la_carte_d_une_quete_du_meme_lieu():
 def test_depart_sur_carte_sans_quete_dans_le_lieu():
     d = depart_sur_carte({"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0}, {})
     assert (champs_lieu(d)["carte"], champs_lieu(d)["px"]) == (None, None)
+
+
+def test_main_sans_missions_json(tmp_path, monkeypatch):
+    monkeypatch.setattr(site_data, "CACHE", tmp_path)
+    with pytest.raises(SystemExit) as e:
+        site_data.main()
+    assert "cache ancien" in str(e.value)
+
+
+FICHE_ESSAI = """\
+brouillon: {brouillon}
+slug: essai
+type: defi
+patch: "7.58"
+maj: 2026-12-30
+difficultes:
+  normal:
+    mission: 56
+    boss:
+      - {{id: b, nom: {{fr: B, en: B}}, salle: {{x: 50, y: 50, cote: 10}}, phases: [p]}}
+phases:
+  p:
+    titre: P
+    quand: Q
+    fiab: R
+    source: sources/s.md#a
+    consignes: {{tous: {{long: Long, court: Court}}}}
+"""
+MISSION = {56: {"id": 56, "fr": "Essai", "en": "Test", "niv": 20, "niv_sync": 20, "il": 0, "joueurs": 4,
+                "carte": "w1fa/00", "ext": 0, "contenu": 1}}
+
+
+def _instances(tmp_path, texte, brouillons=False, nom="essai"):
+    (tmp_path / "sources").mkdir(exist_ok=True)
+    (tmp_path / "sources" / "s.md").write_text("# A\n", encoding="utf-8")
+    (tmp_path / "fiches").mkdir(exist_ok=True)
+    (tmp_path / "fiches" / f"{nom}.yaml").write_text(texte, encoding="utf-8")
+    return instances_du_dossier(tmp_path / "fiches", tmp_path, brouillons, MISSION,
+                                lambda i: None, lambda i: None, lambda c: None, lambda c: [])
+
+
+def test_instances_fiche_invalide_arrete(tmp_path):
+    with pytest.raises(SystemExit) as e:
+        _instances(tmp_path, FICHE_ESSAI.format(brouillon="false").replace("type: defi", "type: nimporte"))
+    assert "fiche d'instance" in str(e.value) and "essai.yaml" in str(e.value)
+
+
+def test_instances_brouillon_ecarte_sauf_demande(tmp_path):
+    assert _instances(tmp_path, FICHE_ESSAI.format(brouillon="true"))[0] == []
+    liste, avert = _instances(tmp_path, FICHE_ESSAI.format(brouillon="true"), brouillons=True)
+    assert [(i["slug"], i["brouillon"], i["extension"]) for i in liste] == [("essai", True, "A Realm Reborn")]
+    assert avert == []
+    assert _instances(tmp_path, FICHE_ESSAI.format(brouillon="false"))[0][0]["brouillon"] is False

@@ -4,8 +4,9 @@ import pytest
 
 from instances import (
     COTE_MIN, COURT_MAX, DIFFICILES, DIFFICULTES, ROLES, VIGNETTES_MAX,
-    ancres_des_sources, chemins_fiches, lire, phases_de, valider,
+    ancres_des_sources, assembler, chemins_fiches, lire, phases_de, valider,
 )
+from cartes import nom_recadrage
 
 OK = lambda s: True
 NOM = "cratere-des-tisons"
@@ -279,3 +280,127 @@ def test_ancres_des_sources(tmp_path):
     assert not ok("sources/absent.md#x1")
     assert not ok("sources/t.md")
     assert not ok("../t.md#x1")
+
+
+# --- assembler
+
+def fiche_trois():
+    f = fiche_valide()
+    d = f["difficultes"]
+    d["brutal"] = {"mission": 59, "deblocage": [{"quete": 66584}],
+                   "boss": [{"id": "ifrit", "nom": {"fr": "Ifrit", "en": "Ifrit"},
+                             "salle": {"x": 50.0, "y": 50.0, "cote": 9.3}, "phases": ["souffle"]}]}
+    d["extreme"] = {"mission": 63, "boss": [{"id": "ifrit", "nom": {"fr": "Ifrit", "en": "Ifrit"},
+                                              "salle": {"x": 7.94, "y": 81.6, "cote": 13.2},
+                                              "phases": ["souffle", "clou4"]}]}
+    f["phases"]["clou4"] = f["phases"]["clou"]
+    return f
+
+
+MISSIONS = {
+    56: {"id": 56, "fr": "le Cratère des Tisons", "en": "The Bowl of Embers", "niv": 20, "niv_sync": 22, "il": 0,
+         "joueurs": 4, "carte": "w1fa/00", "ext": 0, "contenu": 20001},
+    59: {"id": 59, "fr": "le Cratère des Tisons (brutal)", "en": "The Bowl of Embers (Hard)", "niv": 50,
+         "niv_sync": 50, "il": 0, "joueurs": 8, "carte": "w1fa/00", "ext": 0, "contenu": 20004},
+    63: {"id": 63, "fr": "le Cratère des Tisons (extrême)", "en": "The Bowl of Embers (Extreme)", "niv": 50,
+         "niv_sync": 50, "il": 0, "joueurs": 8, "carte": "w1fa/00", "ext": 0, "contenu": 20009},
+}
+QUETE_66584 = {"id": 66584, "fr": "Un feu sacré", "en": "A Sacred Fire", "niv": 50, "chapitre": 1, "pnj": "Totonowa"}
+
+
+def assembler_trois(fiche=None, **kw):
+    args = dict(
+        quete=lambda i: QUETE_66584 if i == 66584 else None,
+        coche=lambda i: "p:mission-20004" if i == 66584 else None,
+        epopee=lambda c: 2 if c == 20001 else None,
+    )
+    args.update(kw)
+    return assembler(fiche or fiche_trois(), MISSIONS, **args)
+
+
+def test_assembler_noms_et_ordre():
+    inst, _ = assembler_trois()
+    assert inst["nom"] == {"fr": "le Cratère des Tisons", "en": "The Bowl of Embers"}
+    assert (inst["slug"], inst["type"], inst["ext"], inst["niv"]) == (NOM, "defi", 0, 20)
+    assert [d["cle"] for d in inst["difficultes"]] == ["normal", "brutal", "extreme"]
+    assert inst["difficultes"][0]["niv_sync"] == 22 and inst["difficultes"][0]["renforts"] is True
+
+
+def test_assembler_difficile():
+    inst, _ = assembler_trois()
+    assert [d["difficile"] for d in inst["difficultes"]] == [False, False, True]
+
+
+def test_assembler_phase_propre():
+    inst, _ = assembler_trois()
+    propres = [{p["id"] for b in d["boss"] for pa in b["parties"] for p in pa["phases"] if p["propre"]}
+               for d in inst["difficultes"]]
+    assert propres == [set(), set(), {"clou4"}]
+
+
+def test_assembler_autre_instance():
+    f = fiche_trois()
+    f["difficultes"]["extreme"]["autre_instance"] = True
+    inst, _ = assembler_trois(f)
+    ext = inst["difficultes"][2]
+    assert ext["autre_instance"] is True
+    assert not any(p["propre"] for b in ext["boss"] for pa in b["parties"] for p in pa["phases"])
+
+
+def test_assembler_ouverture():
+    inst, _ = assembler_trois()
+    o = inst["difficultes"][1]["ouverture"]
+    assert (o["coche"], o["quetes"], o["niv"]) == ("p:mission-20004", 1, 50)
+    assert inst["difficultes"][1]["deblocage"] == [{"quete": QUETE_66584}]
+    n = inst["difficultes"][0]["deblocage"]
+    assert n[0] == {"texte": "Parlez au PNJ.", "fiab": "R"}
+
+
+def test_assembler_epopee():
+    inst, _ = assembler_trois()
+    o = inst["difficultes"][0]["ouverture"]
+    assert o["epopee"] == 2 and o["chapitre"] == 2
+    assert inst["difficultes"][1]["ouverture"]["epopee"] is None
+    assert inst["difficultes"][1]["ouverture"]["chapitre"] == 1
+
+
+def test_assembler_avert_quete_oubliee():
+    f = fiche_trois()
+    del f["difficultes"]["brutal"]["deblocage"]
+    _, avert = assembler_trois(f, ouvrant=lambda c: [{"id": 66584, "fr": "Un feu sacré"}] if c == 20004 else [])
+    assert any("66584" in a and "Un feu sacré" in a for a in avert)
+    _, avert = assembler_trois(ouvrant=lambda c: [{"id": 66584, "fr": "Un feu sacré"}] if c == 20004 else [])
+    assert avert == []
+
+
+def test_assembler_mission_inconnue():
+    f = fiche_trois()
+    f["difficultes"]["extreme"]["mission"] = 9999
+    inst, avert = assembler_trois(f)
+    assert [d["cle"] for d in inst["difficultes"]] == ["normal", "brutal"]
+    assert any("9999" in a for a in avert)
+
+
+def test_assembler_quete_inconnue():
+    inst, avert = assembler_trois(quete=lambda i: None)
+    assert any("66584" in a for a in avert)
+    assert inst["difficultes"][1]["deblocage"] == []
+
+
+def test_assembler_trajet_boss_salle():
+    inst, _ = assembler_trois()
+    d = inst["difficultes"]
+    assert d[0]["trajet"] == {"points": [[90.0, 15.5], [77.9, 19.3]],
+                              "consignes": {"tank": "Avancez.", "tous": "Suivez."}, "fiab": "R"}
+    assert d[1]["trajet"] is None
+    b = d[2]["boss"][0]
+    assert b["salle"] == {"carte": "w1fa/00", "x": 7.94, "y": 81.6, "cote": 13.2,
+                          "fichier": "salles/w1fa-00_x7.9_y81.6_c13.2.webp"}
+    assert b["point"] is None and d[0]["boss"][0]["point"] == 1
+    ph = d[0]["boss"][0]["parties"][0]["phases"][0]
+    assert "source" not in ph and ph["id"] == "souffle" and "schema" in ph and "consignes" in ph
+    assert b["parties"][0]["titre"] is None
+
+
+def test_nom_recadrage():
+    assert nom_recadrage("s1d1/00", {"x": 7.94, "y": 81.6, "cote": 13.2}) == "s1d1-00_x7.9_y81.6_c13.2.webp"
