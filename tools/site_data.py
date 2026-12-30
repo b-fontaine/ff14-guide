@@ -45,6 +45,10 @@ ARTISANS = {"MEN", "FRG", "ARM", "ORF", "TAN", "COU", "ALC", "CUI"}
 RECOLTEURS = {"MIN", "BTN", "PÊC"}
 SLUG_JOB = {"dresseur": "beastmaster"}
 PREMIER_CHAPITRE = [0, 3, 6, 8, 11, 13]  # premier chapitre d'épopée de chaque extension
+VOL_ARR = "The Ultimate Weapon"  # quête d'épopée qui ouvre le vol dans A Realm Reborn
+# Le jeu ne donne pas le point de départ de cette quête : PNJ, lieu et coordonnées viennent de
+# .kb/game/vol/a-realm-reborn/deblocage.md, où ils sont étiquetés [V].
+VOL_ARR_DEPART = {"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0}
 
 
 def charger(nom):
@@ -124,6 +128,16 @@ def montures_des_notes(dossier):
             if ligne.lstrip().startswith("|"):
                 noms.update(norm(m) for m in CELLULE_MONTURE.findall(ligne))
     return noms
+
+
+def depart_sur_carte(depart, lieux):
+    """Complète un point de départ connu de la base (pnj, lieu, x, y) avec la carte de son lieu.
+
+    lieux est le cache des lieux de quête : la carte et son facteur sont ceux d'une quête qui part du même lieu.
+    Sans quête dans ce lieu, la carte reste inconnue et champs_lieu rendra carte, px et py à None.
+    """
+    meme_lieu = next((l for l in lieux.values() if l.get("lieu") == depart["lieu"] and l.get("carte")), {})
+    return {**depart, "carte": meme_lieu.get("carte"), "facteur": meme_lieu.get("facteur")}
 
 
 def main():
@@ -444,7 +458,7 @@ def main():
             return None
         l = champs_lieu(lieux_collections.get(str(f["id"]), {}))
         return {"id": f["id"], "fr": f["fr"], "en": f["en"], "niv": f["niv"], "chapitre": f["chapitre"],
-                "essai": (f["ext"] or 0) <= ESSAI_EXT_MAX, "pnj": l["pnj"], "lieu": l["lieu"], "x": l["x"], "y": l["y"]}
+                "essai": (f["ext"] or 0) <= ESSAI_EXT_MAX, **l}
 
     try:
         collections_donnees, alertes_collections = construire_collections(
@@ -458,12 +472,26 @@ def main():
     if absentes:
         avert.append(f"collections : {len(absentes)} montures de la base absentes du catalogue")
 
+    # --- quête d'épopée qui ouvre le vol dans A Realm Reborn
+    arr = min(par_en.get(norm(VOL_ARR), []), key=lambda q: (q["niv"], q["id"]), default=None)
+    if arr is None:
+        sys.exit(f"vol : quête « {VOL_ARR} » inconnue du jeu")
+    vol_arr = fiche(arr)
+    lieux_connus = lire_lieux([arr["id"]])
+    depart = lieux_connus.get(str(arr["id"]), {})
+    if depart.get("x") is None:
+        depart = depart_sur_carte(VOL_ARR_DEPART, lieux_connus)
+    vol_arr.update(champs_lieu(depart))
+    if not vol_arr["carte"]:
+        avert.append(f"vol : pas de carte pour le départ de « {VOL_ARR} »")
+
     # --- cartes : seules celles que citent une quête ou une zone
     cartes = {}
     for z in vol:
         if z["carte"]:
             cartes[z["carte"]] = {"fichier": nom_fichier(z["carte"]), "lieu": z["zone"]}
     toutes = [q for it in items for q in it["quetes"]] + [q for j in jobs for q in j["quetes"]] + [q for z in vol for q in z["quetes"]]
+    toutes += [q for e in collections_donnees["entrees"] for q in e["quetes"]] + [vol_arr]
     for q in toutes:
         if q["carte"]:
             cartes.setdefault(q["carte"], {"fichier": nom_fichier(q["carte"]), "lieu": q["lieu"]})
@@ -490,6 +518,7 @@ def main():
     ecrire("guides.json", guides)
     ecrire("collections.json", collections_donnees)
     ecrire("meta.json", {"patch": PATCH, "maj": MAJ, "extensions": EXTENSIONS, "essai": {"ext_max": ESSAI_EXT_MAX, "niv_max": ESSAI_NIV_MAX},
+                         "vol_arr": {k: vol_arr.get(k) for k in ("id", "fr", "en", "niv", "pnj", "lieu", "x", "y", "carte", "px", "py")},
                          "compte": {"items": len(items), "quetes": sum(len(i["quetes"]) for i in items), "jobs": len(jobs),
                                     "zones": len(vol), "guides": len(guides)}})
     print(json.dumps({"items": collections.Counter(i["cat"] for i in items), "jobs": len(jobs), "zones": len(vol),
