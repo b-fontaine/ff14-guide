@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cesoir, parcours, vol, meta, u } from '../lib/site';
+import { cesoir, parcours, vol, meta, guides, u } from '../lib/site';
 import { cibleDeblocage } from '../lib/ce-soir';
 
 // Tout est rendu ici : toutes les lignes possibles, toutes les étapes candidates. Le script masque et ordonne.
@@ -24,6 +24,8 @@ const TUILES = [
   { id: 'confort', titre: 'Qualité de vie', ids: uniques(cesoir.tuiles.confort), lien: 'parcours/', libelle: 'Tout le parcours' },
   { id: 'gold-saucer', titre: 'Soirée Gold Saucer', ids: uniques(cesoir.tuiles.gold_saucer), lien: 'parcours/', libelle: 'Tout le parcours' },
 ];
+// Au niveau maximum, la tuile « Monter en niveau » renvoie vers les autres jobs et vers la note du guide sur le sujet.
+const guideAutresJobs = guides.find((g) => g.id === 'game.guides.niveau-max.monter-ses-autres-jobs');
 const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
 const zones = vol.map((z) => ({
   id: z.id,
@@ -208,6 +210,24 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
                     </li>
                   );
                 })}
+                {t.id === 'niveau' && (
+                  <li class="cs-etape cs-etape--lien" data-niveau-max hidden>
+                    <span class="cs-puce-lien" aria-hidden="true"></span>
+                    <span class="cs-etape-texte">
+                      <a href={u('jobs/')}>Monter un autre job</a>
+                      <span class="cs-detail">Sur la page Jobs</span>
+                    </span>
+                  </li>
+                )}
+                {t.id === 'niveau' && guideAutresJobs && (
+                  <li class="cs-etape cs-etape--lien" data-niveau-max hidden>
+                    <span class="cs-puce-lien" aria-hidden="true"></span>
+                    <span class="cs-etape-texte">
+                      <a href={u(`notes/${guideAutresJobs.chemin}/`)}>{guideAutresJobs.titre}</a>
+                      <span class="cs-detail">Guide</span>
+                    </span>
+                  </li>
+                )}
                 {t.id === 'niveau' && (
                   <li class="cs-etape cs-etape--lien" data-ajout-carnet hidden>
                     <span class="cs-puce-lien" aria-hidden="true"></span>
@@ -1065,9 +1085,12 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     $('[data-tuile-compte]', t).textContent = haut === null ? `niveau ${p.niveau}` : `${p.niveau} → ${haut}`;
     barre(t, haut === null ? 1 : (p.niveau - bas) / (haut - bas));
     $('[data-plus-un]', t).hidden = haut === null;
+    // Plus de niveau à gagner sur ce job (niveau maximum, ou plafond de l'essai gratuit) : la tuile propose les autres jobs.
+    const auMax = haut === null;
+    for (const li of $$('[data-niveau-max]', t)) li.hidden = !auMax;
     vide(
       t,
-      r.visibles.length || !ajout.hidden
+      r.visibles.length || !ajout.hidden || auMax
         ? null
         : r.carnet.length
           ? phraseCarnet(r.carnet)
