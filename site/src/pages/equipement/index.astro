@@ -1,0 +1,82 @@
+---
+// /equipement/ : le temps 1, commun à tous les rôles, puis les rôles publiés pour les temps 2 et 3.
+import Base from '../../layouts/Base.astro';
+import Echelle from '../../components/equipement/Echelle.astro';
+import { equipement, meta, u, dateFr, rolesEquipement } from '../../lib/site';
+import { estPerime } from '../../lib/equipement';
+
+// Rôles que cette construction publie (sans EQUIPEMENT_BROUILLONS, jamais un brouillon).
+const roles = rolesEquipement();
+// Déjà périmé à la construction : le bandeau est visible même sans JavaScript.
+const perimeALaConstruction = estPerime(equipement.perime_apres, new Date());
+---
+<Base titre="Équipement" page="equipement" description="Quoi viser ensuite pour son équipement au niveau maximum, sans se perdre.">
+  <header class="tete-page">
+    <p class="surtitre">Équipement · patch {meta.patch}</p>
+    <h1>S'équiper sans se perdre</h1>
+    <p class="chapeau">
+      {roles.length > 0
+        ? "D'abord savoir quoi viser. Ensuite, pour votre rôle, comprendre ce qui compte puis régler son équipement. Vous pouvez vous arrêter après le premier temps."
+        : "Quoi viser ensuite pour son équipement au niveau maximum, marche par marche."}
+    </p>
+  </header>
+
+  <p class="encadre encadre--alerte perime" data-perime={equipement.perime_apres} hidden={!perimeALaConstruction} role="note">
+    <strong>Cette rubrique décrit l'équipement d'avant Evercold.</strong> Elle date du patch {meta.patch} et n'a pas encore été revue.
+  </p>
+
+  <section class="temps" aria-labelledby="viser">
+    <h2 id="viser">{roles.length > 0 && <span class="temps-num">Temps 1</span>} Quoi faire ensuite</h2>
+    <Echelle />
+  </section>
+
+  {roles.length > 0 && (
+    <section class="temps" aria-labelledby="pour-votre-role">
+      <h2 id="pour-votre-role"><span class="temps-num">Temps 2 et 3</span> Pour votre rôle</h2>
+      <p>Ce qui compte, pourquoi, et comment le régler : choisissez votre rôle.</p>
+      <ul class="puces" role="list">
+        {roles.map(([id, r]) => (
+          <li><a class="puce" href={u(`equipement/${id}/`)}>{r.titre}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <p class="eq-date">Données du patch {meta.patch}, au {dateFr(meta.maj)}.</p>
+</Base>
+
+<style>
+  .temps {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .temps h2 {
+    display: grid;
+    margin: 0;
+  }
+  .temps-num {
+    font-family: var(--police);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cristal);
+  }
+  .temps .puce {
+    text-decoration: none;
+  }
+  .perime {
+    margin-bottom: 1.5rem;
+  }
+  .eq-date {
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+</style>
+
+<script>
+  import { estPerime } from '../../lib/equipement';
+  // Bandeau de péremption : simple comparaison de dates, sans réseau.
+  for (const b of document.querySelectorAll<HTMLElement>('[data-perime]')) {
+    b.hidden = !estPerime(b.dataset.perime!, new Date());
+  }
+</script>

@@ -30,3 +30,21 @@ def test_nettoyer_description():
     assert nettoyer_description("<span>Soin</span> de <b>zone</b>") == "Soin de zone"
     assert nettoyer_description("") is None and nettoyer_description(None) is None
     assert nettoyer_description("<a><b></b></a>") is None
+
+
+def test_entree_mission_aleatoire_garde_les_missions_et_le_challenge():
+    from cache_jeu import entree_mission_aleatoire
+    gain = {"Name@fr": "Mission aléatoire : gain de niveaux", "Name@en": "Duty Roulette: Leveling", "IsInDutyFinder": True}
+    front = {"Name@fr": "Challenge quotidien : Front", "Name@en": "Daily Challenge: Frontline", "IsInDutyFinder": True}
+    assert entree_mission_aleatoire(1, gain) == {"id": 1, "fr": "Mission aléatoire : gain de niveaux",
+                                                 "en": "Duty Roulette: Leveling"}
+    assert entree_mission_aleatoire(7, front)["en"] == "Daily Challenge: Frontline"
+
+
+def test_entree_mission_aleatoire_ecarte_courses_jcj_et_lignes_vides():
+    from cache_jeu import entree_mission_aleatoire
+    course = {"Name@fr": "Course de chocobos : aléatoire", "Name@en": "Chocobo Race: Random", "IsInDutyFinder": True}
+    cachee = {"Name@fr": "Mission aléatoire : x", "Name@en": "Duty Roulette: X", "IsInDutyFinder": False}
+    assert entree_mission_aleatoire(21, course) is None
+    assert entree_mission_aleatoire(99, cachee) is None
+    assert entree_mission_aleatoire(0, {"Name@fr": "", "Name@en": "", "IsInDutyFinder": False}) is None

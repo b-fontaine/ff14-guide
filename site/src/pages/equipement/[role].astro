@@ -1,0 +1,717 @@
+---
+// /equipement/<rôle>/ : les trois temps pour un rôle publié. Sans JavaScript, les trois temps sont empilés et
+// tout est lisible ; le script les présente en onglets, une fiche de job à la fois, avec le curseur de l'escalier.
+import Base from '../../layouts/Base.astro';
+import Echelle from '../../components/equipement/Echelle.astro';
+import Escalier from '../../components/equipement/Escalier.astro';
+import Jauge from '../../components/equipement/Jauge.astro';
+import FicheJob from '../../components/equipement/FicheJob.astro';
+import { equipement, meta, u, dateFr, rolesEquipement, type RoleEquipement } from '../../lib/site';
+import { effetsDuRole, estPerime, nombreFr } from '../../lib/equipement';
+
+type Bloc = { titre: string; texte: string };
+// Clés que tools/equipement.py rend facultatives : absentes, les blocs correspondants ne s'affichent pas.
+type Role = Omit<RoleEquipement, 'essentiel'> & {
+  brouillon: boolean;
+  essentiel: { comprendre?: Bloc; regler?: Bloc };
+  jauge_texte?: string;
+  /** Statistique de vitesse du rôle : Vivacité, ou Célérité pour un rôle qui lance des sorts. */
+  vitesse?: string;
+};
+
+// Un rôle en brouillon n'est construit qu'avec EQUIPEMENT_BROUILLONS=1 (règle partagée : rolesEquipement).
+export function getStaticPaths() {
+  return rolesEquipement().map(([role]) => ({ params: { role } }));
+}
+
+const { role: id } = Astro.params as { role: string };
+const roles = rolesEquipement() as [string, Role][];
+const role = roles.find(([r]) => r === id)![1];
+const donnees = equipement as typeof equipement & {
+  provenance?: { texte: string }[];
+  vivacite: { explications?: { texte: string }[] };
+  materia: { vivacite?: { nom: string; titre: string; texte: string }; effets: { roles?: string[] }[] };
+};
+const materia = donnees.materia;
+// La carte et l'escalier portent le nom de la statistique de vitesse du rôle, pas toujours « Vivacité ».
+const vivacite = materia.vivacite && { ...materia.vivacite, nom: role.vitesse ?? materia.vivacite.nom };
+const effets = effetsDuRole(materia.effets, id);
+const provenance = donnees.provenance ?? [];
+const explications = donnees.vivacite.explications ?? [];
+// Le bandeau « Version de relecture » et le marqueur de brouillon suivent le drapeau du rôle.
+const enBrouillon = role.brouillon;
+// Déjà périmé à la construction : le bandeau est visible même sans JavaScript.
+const perimeALaConstruction = estPerime(equipement.perime_apres, new Date());
+const jaugeTexte = role.jauge_texte ?? '';
+const chiffre =
+  equipement.vivacite.recoupe && (equipement.vivacite.marches as { seuil?: number }[]).every((m) => typeof m.seuil === 'number');
+const pourcent = (min: number, max: number) =>
+  min === max ? `+${nombreFr(min, 1)} %` : `+${nombreFr(min, 1)} à ${nombreFr(max, 1)} %`;
+
+const TEMPS = [
+  { id: 'viser', num: 'Temps 1', titre: 'Quoi faire ensuite', sous: 'Votre prochaine marche', suite: 'Comprendre ce qui compte' },
+  { id: 'comprendre', num: 'Temps 2', titre: 'Ce qui compte, et pourquoi', sous: 'Les statistiques, en images', suite: 'Passer à la pratique' },
+  { id: 'regler', num: 'Temps 3', titre: 'Comment optimiser', sous: 'Les matérias, pas à pas', suite: 'Revenir au début' },
+];
+const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
+---
+<Base
+  titre={`Équipement : ${role.titre}`}
+  page="equipement"
+  brouillon={enBrouillon}
+  description={`S'équiper en ${role.titre} : quoi viser, quelles statistiques comptent et pourquoi, comment les régler.`}
+>
+  <nav class="fil" aria-label="Fil d'Ariane">
+    <ol role="list">
+      <li><a href={u('equipement/')}>Équipement</a></li>
+      <li aria-current="page">{role.titre}</li>
+    </ol>
+  </nav>
+
+  <header class="tete-page">
+    <p class="surtitre">Équipement · patch {meta.patch}</p>
+    <h1>S'équiper sans se perdre</h1>
+    <p class="chapeau">
+      Trois temps, dans l'ordre : savoir quoi viser, comprendre ce qui compte, puis régler son équipement. Vous pouvez
+      vous arrêter après le premier.
+    </p>
+    <div class="roles">
+      <span class="roles-cle" id="roles-cle">Vous lisez pour</span>
+      <ul class="puces" role="list" aria-labelledby="roles-cle">
+        {roles.map(([r, v]) => (
+          <li><a class="puce" href={u(`equipement/${r}/`)} aria-current={r === id ? 'page' : undefined}>{v.titre}</a></li>
+        ))}
+      </ul>
+    </div>
+    {enBrouillon && (
+      <p class="encadre encadre--alerte" role="note">
+        <strong>Version de relecture.</strong> Ce rôle est en brouillon : les textes de cette page n'ont pas encore été relus.
+      </p>
+    )}
+  </header>
+
+  <p class="encadre encadre--alerte perime" data-perime={equipement.perime_apres} hidden={!perimeALaConstruction} role="note">
+    <strong>Cette rubrique décrit l'équipement d'avant Evercold.</strong> Elle date du patch {meta.patch} et n'a pas encore été revue.
+  </p>
+
+  <nav class="temps-nav" aria-label="Les trois temps">
+    <ol role="list">
+      {TEMPS.map((t) => (
+        <li>
+          <a href={`#${t.id}`} data-onglet={t.id}>
+            <span class="temps-num">{t.num}</span>
+            <span class="temps-titre">{t.titre}</span>
+            <span class="temps-sous">{t.sous}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <!-- Temps 1 -->
+  <section class="temps" id="viser" data-temps aria-labelledby="viser-titre">
+    <h2 id="viser-titre" tabindex="-1"><span class="temps-num">{TEMPS[0].num}</span> {TEMPS[0].titre}</h2>
+    <Echelle />
+    <p class="temps-suite"><a class="bouton bouton-plein" href={`#${suivant(0).id}`} data-suite>{TEMPS[0].suite}</a></p>
+  </section>
+
+  <!-- Temps 2 -->
+  <section class="temps" id="comprendre" data-temps aria-labelledby="comprendre-titre">
+    <h2 id="comprendre-titre" tabindex="-1"><span class="temps-num">{TEMPS[1].num}</span> {TEMPS[1].titre}</h2>
+
+    {role.essentiel.comprendre && (
+      <div class="encadre">
+        <p class="essentiel-sur">L'essentiel</p>
+        <p class="essentiel-titre">{role.essentiel.comprendre.titre}</p>
+        <p class="essentiel-texte">{role.essentiel.comprendre.texte}</p>
+      </div>
+    )}
+
+    <div class="bloc">
+      <h3>L'ordre du rôle : {role.titre}</h3>
+      <ol class="ordre" role="list">
+        {role.ordre.map((c, i) => (
+          <li class:list={['ordre-carte', { 'ordre-tete': i === 0, 'ordre-a-part': c.a_part }]}>
+            <p class="ordre-rang">{c.rang}</p>
+            <p class="ordre-nom">{c.nom}</p>
+            <p class="ordre-texte">{c.texte}</p>
+            {c.a_relire && <p><span class="etiquette etiquette--alerte">À relire</span></p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="bloc" id="selon-votre-job">
+      <h3>Selon votre job : l'ordre et le palier de vitesse</h3>
+      <p class="bloc-intro">
+        Deux plafonds sont à distinguer. Le <strong>palier de vitesse</strong> est propre à chaque job : c'est le délai entre
+        deux actions que sa fiche conseille d'atteindre. Le <strong>plafond par pièce</strong> est expliqué au{' '}
+        <a href="#regler" data-vers-temps="regler">temps 3</a>.
+      </p>
+      <div class="puces" role="group" aria-label="Choisir un job" data-choix-job hidden>
+        {role.jobs.map((j, i) => (
+          <button type="button" class="puce" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`fiche-${j.id}`} data-job-bouton={j.id}>{j.nom}</button>
+        ))}
+      </div>
+      <div class="fiches">
+        {role.jobs.map((j) => <FicheJob job={j} chiffre={chiffre} />)}
+      </div>
+    </div>
+
+    <div class="bloc">
+      <h3>Pourquoi : ce qu'une seule matéria vous donne</h3>
+      <p class="bloc-intro">Une {materia.nom} ajoute {nombreFr(materia.points)} points. Voici ce qu'ils changent, selon la statistique choisie.</p>
+      <ul class="effets" role="list">
+        {effets.map((e) => (
+          <li class="effet carte">
+            <p class="effet-nom">{e.nom}</p>
+            <p class="effet-val">{pourcent(e.min, e.max)}</p>
+            <p class="effet-texte">{e.texte}</p>
+          </li>
+        ))}
+        {vivacite && (
+          <li class="effet carte">
+            <p class="effet-nom">{vivacite.nom}</p>
+            <p class="effet-val effet-val--alerte">{vivacite.titre}</p>
+            <p class="effet-texte">{vivacite.texte}</p>
+          </li>
+        )}
+      </ul>
+    </div>
+
+    <div class="bloc" id="escalier">
+      <h3>{vivacite ? `L'escalier de ${vivacite.nom}` : "L'escalier du délai entre deux actions"}</h3>
+      <p class="bloc-intro">
+        {chiffre
+          ? 'Déplacez le curseur et regardez à quel moment le délai entre deux actions change.'
+          : 'Les délais entre deux actions, marche par marche, et les paliers conseillés pour chaque job.'}
+      </p>
+      {explications.length > 0 && (
+        <ul class="explications" role="list">
+          {explications.map((e) => <li>{e.texte}</li>)}
+        </ul>
+      )}
+      <Escalier jobs={role.jobs} nomStat={vivacite?.nom} />
+    </div>
+
+    <div class="bloc sources">
+      <h3>D'où viennent ces chiffres</h3>
+      {provenance.map((p) => <p>{p.texte}</p>)}
+      <p>
+        Chaque fiche de job cite sa source, sa date et son étiquette de fiabilité. La rubrique décrit le patch {meta.patch}{' '}
+        (données du {dateFr(meta.maj)}) et sera à revoir après le {dateFr(equipement.perime_apres)}.
+      </p>
+    </div>
+
+    <p class="temps-suite"><a class="bouton bouton-plein" href={`#${suivant(1).id}`} data-suite>{TEMPS[1].suite}</a></p>
+  </section>
+
+  <!-- Temps 3 -->
+  <section class="temps" id="regler" data-temps aria-labelledby="regler-titre">
+    <h2 id="regler-titre" tabindex="-1"><span class="temps-num">{TEMPS[2].num}</span> {TEMPS[2].titre}</h2>
+
+    {role.essentiel.regler && (
+      <div class="encadre">
+        <p class="essentiel-sur">L'essentiel</p>
+        <p class="essentiel-titre">{role.essentiel.regler.titre}</p>
+        <p class="essentiel-texte">{role.essentiel.regler.texte}</p>
+      </div>
+    )}
+
+    <div class="bloc">
+      <h3>La jauge qui déborde : le plafond d'une pièce</h3>
+      <p class="bloc-intro">Choisissez une statistique pour voir la part de la matéria qui compte, et celle qui est perdue.</p>
+      <Jauge cas={role.jauge} points={materia.points} illustration={role.jauge_illustration} texte={jaugeTexte} />
+    </div>
+
+    <div class="bloc">
+      <h3>Le geste, pas à pas</h3>
+      <ol class="geste" role="list">
+        {role.geste.map((g, i) => (
+          <li class:list={['geste-pas', { 'geste-facultatif': g.facultatif }]}>
+            <span class="geste-num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <p class="geste-titre">{g.titre}</p>
+              <p class="geste-texte">{g.texte}</p>
+              {(g.conseil || g.a_relire) && (
+                <p class="geste-etiquettes">
+                  {g.conseil && <span class="etiquette etiquette--or">Notre conseil</span>}
+                  {g.a_relire && <span class="etiquette etiquette--alerte">À relire</span>}
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <ul class="plus-loin" role="list">
+      {role.plus_loin.map((p) => (
+        <li class="plus-loin-carte">
+          <p class="plus-loin-sur">Pour aller plus loin</p>
+          <p class="plus-loin-titre">{p.titre}</p>
+          <p class="plus-loin-texte">{p.texte}</p>
+          {p.a_relire && <p><span class="etiquette etiquette--alerte">À relire</span></p>}
+        </li>
+      ))}
+    </ul>
+
+    <p class="temps-suite"><a class="bouton bouton-plein" href={`#${suivant(2).id}`} data-suite>{TEMPS[2].suite}</a></p>
+  </section>
+</Base>
+
+<style>
+  .roles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.8rem;
+    margin-top: 1rem;
+  }
+  .roles-cle {
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .roles .puce {
+    text-decoration: none;
+  }
+  .roles .puce[aria-current='page'] {
+    background: var(--cristal);
+    border-color: var(--cristal);
+    color: var(--cristal-encre);
+  }
+  .perime {
+    margin-bottom: 1.5rem;
+  }
+  .temps-nav ol {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .temps-nav a {
+    display: grid;
+    gap: 0.15rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.85rem 1rem;
+    border-radius: var(--rayon);
+    border: 1px solid var(--ligne);
+    background: var(--surface);
+    color: var(--texte);
+    text-decoration: none;
+    transition: border-color var(--duree), background var(--duree);
+  }
+  .temps-nav a:hover {
+    border-color: var(--cristal);
+  }
+  .temps-nav a[aria-current='true'] {
+    border: 2px solid var(--cristal);
+    background: var(--surface-2);
+  }
+  .temps-num {
+    font-family: var(--police);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--cristal);
+  }
+  .temps-titre {
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+  .temps-sous {
+    color: var(--texte-2);
+    font-size: 0.93rem;
+  }
+  .temps {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .temps > h2 {
+    display: grid;
+    margin: 0;
+  }
+  .temps > h2:focus {
+    outline: none;
+  }
+  .temps-suite {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ligne-douce);
+  }
+  .essentiel-sur {
+    margin: 0;
+    color: var(--cristal);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .essentiel-titre {
+    margin: 0.25rem 0 0;
+    font-family: var(--police-titre);
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    line-height: 1.25;
+  }
+  .essentiel-texte {
+    margin: 0.4rem 0 0;
+    color: var(--texte-2);
+  }
+  .bloc {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .bloc > h3 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .bloc-intro {
+    margin: 0;
+    color: var(--texte-2);
+    max-width: 48rem;
+  }
+  .ordre,
+  .effets,
+  .plus-loin {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ordre {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  }
+  .ordre-carte {
+    padding: 0.85rem 1rem;
+    border-radius: var(--rayon);
+    background: var(--surface);
+    border: 1px solid var(--ligne);
+  }
+  .ordre-carte p {
+    margin: 0;
+  }
+  .ordre-tete {
+    border-color: var(--cristal);
+  }
+  .ordre-tete .ordre-rang {
+    color: var(--cristal);
+  }
+  .ordre-a-part {
+    border-style: dashed;
+  }
+  .ordre-rang {
+    color: var(--discret);
+    font-size: 0.88rem;
+  }
+  .ordre-nom {
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .ordre-texte {
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+  .fiches {
+    display: grid;
+    gap: 1rem;
+  }
+  .effets {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .effet {
+    padding: 0.85rem 1rem;
+  }
+  .effet p {
+    margin: 0;
+  }
+  .effet-nom {
+    font-weight: 700;
+  }
+  .effet-val {
+    margin: 0.2rem 0 !important;
+    font-size: 1.5rem;
+    color: var(--cristal);
+  }
+  .effet-val--alerte {
+    color: var(--alerte);
+  }
+  .effet-texte {
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+  .sources {
+    padding: 0.85rem 1rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--ligne-douce);
+    color: var(--discret);
+  }
+  .sources > h3 {
+    font-size: 1.15rem;
+  }
+  .explications {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 48rem;
+  }
+  .explications li {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--cristal);
+    color: var(--texte-2);
+  }
+  .sources p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .geste {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .geste-pas {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 0.85rem 1rem;
+    border-radius: var(--rayon);
+    background: var(--surface);
+    border: 1px solid var(--ligne-douce);
+  }
+  .geste-facultatif {
+    border-style: dashed;
+    border-color: var(--ligne);
+  }
+  .geste-num {
+    min-width: 1.4rem;
+    font-family: var(--police-titre);
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--or);
+  }
+  .geste-facultatif .geste-num {
+    color: var(--discret);
+  }
+  .geste-pas p {
+    margin: 0;
+  }
+  .geste-titre {
+    font-weight: 700;
+  }
+  .geste-texte {
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+  .geste-etiquettes {
+    margin-top: 0.35rem !important;
+  }
+  .plus-loin {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+  .plus-loin-carte {
+    padding: 1rem 1.1rem;
+    border-radius: var(--rayon);
+    background: var(--fond-2);
+    border: 1px solid var(--ligne-douce);
+  }
+  .plus-loin-carte p {
+    margin: 0;
+  }
+  .plus-loin-sur {
+    color: var(--or);
+    font-size: 0.88rem;
+  }
+  .plus-loin-titre {
+    margin: 0.2rem 0 !important;
+    font-weight: 700;
+  }
+  .plus-loin-texte {
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+</style>
+
+<script>
+  import { estPerime, idDeAncre, marcheVivacite, actionsEnCinqMinutes, materiasPour, nombreFr } from '../../lib/equipement';
+
+  // --- Bandeau de péremption : comparaison de dates, sans réseau.
+  for (const b of document.querySelectorAll<HTMLElement>('[data-perime]')) {
+    b.hidden = !estPerime(b.dataset.perime!, new Date());
+  }
+
+  // --- Onglets : un seul temps visible, l'ancre d'arrivée est honorée.
+  const temps = [...document.querySelectorAll<HTMLElement>('[data-temps]')];
+  const onglets = [...document.querySelectorAll<HTMLAnchorElement>('[data-onglet]')];
+  const ids = temps.map((t) => t.id);
+
+  // Temps qui contient la cible d'une ancre (le temps lui-même ou un bloc à l'intérieur).
+  // Une ancre vide ou mal encodée (« #%E0 ») ne vise aucun temps : idDeAncre rend null sans lever.
+  function tempsDe(hash: string): string | null {
+    const id = idDeAncre(hash);
+    if (!id) return null;
+    if (ids.includes(id)) return id;
+    const cible = document.getElementById(id);
+    return cible?.closest<HTMLElement>('[data-temps]')?.id ?? null;
+  }
+
+  function montrer(id: string, focus: boolean) {
+    for (const t of temps) t.hidden = t.id !== id;
+    for (const o of onglets) {
+      if (o.dataset.onglet === id) o.setAttribute('aria-current', 'true');
+      else o.removeAttribute('aria-current');
+    }
+    if (focus) {
+      const titre = document.getElementById(`${id}-titre`);
+      document.querySelector('.temps-nav')?.scrollIntoView({ block: 'start' });
+      titre?.focus({ preventScroll: true });
+    }
+  }
+
+  function aller(id: string) {
+    history.pushState(null, '', `#${id}`);
+    montrer(id, true);
+  }
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!a) return;
+    const id = tempsDe(a.getAttribute('href')!);
+    // Seuls les liens vers un temps entier changent d'onglet ; une ancre interne au temps visible reste un lien ordinaire.
+    if (!id || !ids.includes(a.getAttribute('href')!.slice(1))) return;
+    e.preventDefault();
+    aller(id);
+  });
+
+  window.addEventListener('hashchange', () => {
+    // Retour vers l'adresse sans ancre : le premier temps, comme à l'arrivée.
+    if (!location.hash.slice(1)) {
+      montrer(ids[0], false);
+      return;
+    }
+    const id = tempsDe(location.hash);
+    if (id) {
+      montrer(id, false);
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  });
+
+  const arrivee = tempsDe(location.hash);
+  montrer(arrivee ?? ids[0], false);
+  if (arrivee && location.hash.slice(1) !== arrivee) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+  // --- Fiches de job : une à la fois, choisie par boutons aria-pressed.
+  const choixJob = document.querySelector<HTMLElement>('[data-choix-job]');
+  const boutonsJob = [...document.querySelectorAll<HTMLButtonElement>('[data-job-bouton]')];
+  const fiches = [...document.querySelectorAll<HTMLElement>('[data-fiche]')];
+
+  // --- Escalier
+  const escalier = document.querySelector<HTMLElement>('[data-escalier]');
+  const marchesEsc = escalier ? [...escalier.querySelectorAll<HTMLElement>('.marche-esc')] : [];
+  const chiffre = escalier?.dataset.chiffre === '1';
+  const parMateria = Number(escalier?.dataset.parMateria ?? 0);
+  const curseur = escalier?.querySelector<HTMLInputElement>('[data-vivacite]') ?? null;
+  // Table des marches lue dans le rendu (délai, et seuil s'il existe).
+  const marches = marchesEsc.map((m) => ({
+    delai: Number(m.dataset.delai),
+    ...(m.dataset.seuil ? { seuil: Number(m.dataset.seuil) } : {}),
+  }));
+  const delaiFr = (d: number) => `${nombreFr(d, 2)} s`;
+  const pluriel = (n: number, mot: string) => `${nombreFr(n)} ${mot}${n > 1 ? 's' : ''}`;
+
+  function rendreEscalier() {
+    if (!escalier || !chiffre || !curseur) return;
+    const viv = Number(curseur.value);
+    const { rang, delai, manque } = marcheVivacite(marches, viv);
+    marchesEsc.forEach((m, i) => {
+      m.toggleAttribute('data-ici', i === rang);
+      m.toggleAttribute('data-passee', i < rang);
+    });
+    const q = (s: string) => escalier.querySelector<HTMLElement>(s)!;
+    q('[data-vivacite-valeur]').textContent = nombreFr(viv);
+    q('[data-res-delai]').textContent = delaiFr(delai);
+    if (manque === null) {
+      q('[data-res-manque]').textContent = 'Dernière marche';
+      q('[data-res-materias]').textContent = '';
+    } else {
+      // Compté depuis la valeur du curseur, jamais depuis zéro.
+      const n = materiasPour(manque, parMateria);
+      q('[data-res-manque]').textContent = pluriel(manque, 'point');
+      q('[data-res-materias]').textContent = `Il vous manque ${pluriel(manque, 'point')}, soit ${pluriel(n, 'matéria')} de +${nombreFr(parMateria)}.`;
+    }
+    const actions = actionsEnCinqMinutes(delai);
+    const depart = actionsEnCinqMinutes(marches[0].delai);
+    q('[data-res-actions]').textContent = pluriel(actions, 'action');
+    q('[data-res-gain]').textContent =
+      actions === depart ? `Autant qu'au départ (${delaiFr(marches[0].delai)}).` : `${pluriel(actions - depart, 'action')} de plus qu'à ${delaiFr(marches[0].delai)}.`;
+    q('[data-escalier-alt]').setAttribute('aria-label', `Escalier : marche de ${delaiFr(delai)} atteinte, sur ${marches.length} marches.`);
+  }
+
+  function marquerPaliers(fiche: HTMLElement | undefined) {
+    if (!escalier) return;
+    const paliers = (fiche?.dataset.paliers ?? '').split(' ').filter(Boolean).map(Number);
+    for (const m of marchesEsc) m.toggleAttribute('data-cible', paliers.includes(Number(m.dataset.delai)));
+    const legende = escalier.querySelector<HTMLElement>('[data-escalier-legende]')!;
+    escalier.querySelector<HTMLElement>('.legende-cible')!.hidden = paliers.length === 0;
+    const nom = fiche?.dataset.nom ?? '';
+    legende.textContent = paliers.length
+      ? `Contour doré : les paliers conseillés pour ${nom}.`
+      : `Aucun palier de vitesse à marquer pour ${nom}.`;
+  }
+
+  function choisirJob(id: string) {
+    for (const b of boutonsJob) b.setAttribute('aria-pressed', String(b.dataset.jobBouton === id));
+    for (const f of fiches) f.hidden = f.dataset.fiche !== id;
+    marquerPaliers(fiches.find((f) => f.dataset.fiche === id));
+  }
+
+  if (choixJob && boutonsJob.length) {
+    choixJob.hidden = false;
+    for (const b of boutonsJob) b.addEventListener('click', () => choisirJob(b.dataset.jobBouton!));
+    choisirJob(boutonsJob[0].dataset.jobBouton!);
+  }
+
+  if (escalier) {
+    // L'image manipulable remplace le tableau.
+    escalier.querySelector<HTMLElement>('[data-escalier-table]')!.hidden = true;
+    escalier.querySelector<HTMLElement>('[data-escalier-image]')!.hidden = false;
+    curseur?.addEventListener('input', rendreEscalier);
+    rendreEscalier();
+  }
+
+  // « Voir sur l'escalier » : place le curseur sur le seuil du délai choisi.
+  for (const p of document.querySelectorAll<HTMLElement>('[data-fiche-voir]')) {
+    if (!curseur) continue;
+    p.hidden = false;
+    for (const b of p.querySelectorAll<HTMLButtonElement>('[data-aller-delai]')) {
+      b.addEventListener('click', () => {
+        const m = marches.find((x) => x.delai === Number(b.dataset.allerDelai));
+        if (!m || m.seuil === undefined) return;
+        curseur.value = String(m.seuil);
+        rendreEscalier();
+        document.getElementById('escalier')?.scrollIntoView({ block: 'start' });
+        curseur.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  // --- Jauge : un cas visible, choisi par boutons aria-pressed.
+  const jauge = document.querySelector<HTMLElement>('[data-jauge]');
+  if (jauge) {
+    const choix = jauge.querySelector<HTMLElement>('[data-jauge-choix]')!;
+    const boutons = [...jauge.querySelectorAll<HTMLButtonElement>('[data-jauge-bouton]')];
+    const cas = [...jauge.querySelectorAll<HTMLElement>('[data-jauge-cas]')];
+    const prendre = (i: string) => {
+      for (const b of boutons) b.setAttribute('aria-pressed', String(b.dataset.jaugeBouton === i));
+      for (const c of cas) c.hidden = c.dataset.jaugeCas !== i;
+    };
+    choix.hidden = false;
+    for (const b of boutons) b.addEventListener('click', () => prendre(b.dataset.jaugeBouton!));
+    prendre('0');
+  }
+</script>

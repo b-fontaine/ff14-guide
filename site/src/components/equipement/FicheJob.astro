@@ -1,0 +1,198 @@
+---
+// Fiche d'un job (temps 2, « Selon votre job ») : son ordre, son palier de vitesse, la raison, la source, la fiabilité
+// par champ. Toutes les fiches sont rendues ; le script de la page n'en montre qu'une.
+// Aucun équivalent en matérias ici : il se compte sur l'escalier, depuis la valeur du curseur.
+import { u } from '../../lib/site';
+import { guidesJobs } from '../../lib/maitrise';
+import { nombreFr } from '../../lib/equipement';
+
+type Etiquette = 'officielle' | 'tierce' | 'a-relire';
+interface Props {
+  job: {
+    id: string;
+    nom: string;
+    etiquette: string;
+    etiquettes: { ordre: string; paliers: string };
+    ordre_du_role: boolean;
+    ordre: { nom: string; note: string }[];
+    ordre_note: string;
+    paliers: number[];
+    points: string;
+    pourquoi: string;
+    source: string;
+  };
+  /** Vrai quand les délais ont leur seuil : la fiche propose d'aller voir l'escalier. */
+  chiffre: boolean;
+}
+const { job, chiffre } = Astro.props;
+const LIBELLE: Record<Etiquette, string> = {
+  officielle: 'Source officielle',
+  tierce: 'Source tierce relue',
+  'a-relire': 'À relire',
+};
+const CLASSE: Record<Etiquette, string> = {
+  officielle: 'etiquette--cristal',
+  tierce: 'etiquette--or',
+  'a-relire': 'etiquette--alerte',
+};
+const lib = (e: string) => LIBELLE[e as Etiquette] ?? LIBELLE['a-relire'];
+const cls = (e: string) => CLASSE[e as Etiquette] ?? CLASSE['a-relire'];
+const delai = (d: number) => `${nombreFr(d, 2)} s`;
+const palier =
+  job.paliers.length === 0
+    ? ''
+    : job.paliers.length === 1
+      ? delai(job.paliers[0])
+      : `${job.paliers.slice(0, -1).map(delai).join(', ')} ou ${delai(job.paliers[job.paliers.length - 1])}`;
+const aUnePage = Boolean(guidesJobs[job.id]);
+---
+<article class="fiche carte" id={`fiche-${job.id}`} data-fiche={job.id} data-paliers={job.paliers.join(' ')} data-nom={job.nom} aria-labelledby={`fiche-${job.id}-titre`}>
+  <header class="fiche-tete">
+    <h4 id={`fiche-${job.id}-titre`}>{job.nom}</h4>
+    <span class={`etiquette ${cls(job.etiquette)}`}>{lib(job.etiquette)}</span>
+  </header>
+
+  <div class="fiche-grille">
+    <div class="fiche-bloc">
+      <p class="fiche-cle">
+        L'ordre des statistiques
+        <span class={`etiquette ${cls(job.etiquettes.ordre)}`}>{lib(job.etiquettes.ordre)}</span>
+        {job.ordre_du_role && <span class="etiquette">Ordre du rôle</span>}
+      </p>
+      <ol class="fiche-ordre" role="list">
+        {job.ordre.map((o, i) => (
+          <li>
+            <span class="fiche-rang" aria-hidden="true">{i + 1}</span>
+            <span class="fiche-stat">{o.nom}</span>
+            {o.note && <span class="fiche-note">{o.note}</span>}
+          </li>
+        ))}
+      </ol>
+      {job.ordre_note && <p class="fiche-texte">{job.ordre_note}</p>}
+    </div>
+
+    <div class="fiche-bloc">
+      <p class="fiche-cle">
+        Le palier de vitesse à viser
+        <span class={`etiquette ${cls(job.etiquettes.paliers)}`}>{lib(job.etiquettes.paliers)}</span>
+      </p>
+      {palier && <p class="fiche-palier">{palier}</p>}
+      <p class="fiche-points">{job.points}</p>
+      <p class="fiche-texte">{job.pourquoi}</p>
+      {chiffre && job.paliers.length > 0 && (
+        <p class="fiche-voir" data-fiche-voir hidden>
+          <span>Voir sur l'escalier</span>
+          {job.paliers.map((d) => (
+            <button type="button" class="bouton fiche-cible" data-aller-delai={d}>{delai(d)}</button>
+          ))}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <footer class="fiche-pied">
+    <p>{job.source}</p>
+    {aUnePage && <p><a href={u(`jobs/${job.id}/`)}>Apprendre à jouer {job.nom}</a></p>}
+  </footer>
+</article>
+
+<style>
+  .fiche {
+    display: grid;
+    gap: 1rem;
+    padding: 1.1rem;
+  }
+  .fiche-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+  }
+  .fiche-tete h4 {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+  .fiche-grille {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .fiche-bloc {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+  }
+  .fiche-bloc p {
+    margin: 0;
+  }
+  .fiche-cle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    color: var(--discret);
+    font-size: 0.9rem;
+  }
+  .fiche-ordre {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fiche-ordre li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.6rem;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--rayon-petit);
+    background: var(--surface-2);
+  }
+  .fiche-rang {
+    min-width: 1.1rem;
+    color: var(--or);
+    font-weight: 700;
+  }
+  .fiche-stat {
+    font-weight: 700;
+  }
+  .fiche-note,
+  .fiche-texte {
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+  .fiche-palier {
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--or);
+  }
+  .fiche-points {
+    font-weight: 700;
+  }
+  .fiche-voir {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .fiche-cible {
+    border-color: var(--or);
+    background: transparent;
+    color: var(--or);
+  }
+  .fiche-pied {
+    display: grid;
+    gap: 0.3rem;
+    border-top: 1px solid var(--ligne-douce);
+    padding-top: 0.75rem;
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .fiche-pied p {
+    margin: 0;
+  }
+</style>

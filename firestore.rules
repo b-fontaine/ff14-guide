@@ -1,6 +1,7 @@
 rules_version = '2';
 
-// Un seul document par joueur : coches/{uid}, lisible et modifiable par lui seul.
+// Deux documents par joueur, lisibles et modifiables par lui seul :
+// coches/{uid} (cases cochées) et journal/{uid} (historique des soirs).
 service cloud.firestore {
   match /databases/{database}/documents {
     match /coches/{uid} {
@@ -9,6 +10,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['ids', 'maj'])
         && request.resource.data.ids is list
         && request.resource.data.ids.size() <= 5000
+        && request.resource.data.maj == request.time;
+    }
+    match /journal/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['ids', 'maj'])
+        && request.resource.data.ids is list
+        && request.resource.data.ids.size() <= 8000
         && request.resource.data.maj == request.time;
     }
   }

@@ -29,8 +29,8 @@ import { u, NOM_SITE } from '../../lib/site';
             <li data-oui><strong>Il vous connecte</strong> au site avec votre adresse e-mail, par Google ou par un lien reçu par e-mail.</li>
             <li data-oui><strong>Pas de mot de passe</strong> à retenir : le site n'en gère aucun.</li>
             <li data-oui>
-              <strong>Il garde vos cases cochées</strong>, pour les retrouver sur un autre appareil. Votre niveau et votre chapitre restent dans
-              ce navigateur.
+              <strong>Il garde vos cases cochées</strong> et l'historique de vos soirs, pour les retrouver sur un autre appareil. Votre niveau
+              et votre chapitre restent dans ce navigateur.
             </li>
             <li data-oui><strong>Vous pouvez le supprimer</strong> ici à tout moment, en deux clics.</li>
           </ul>
@@ -120,7 +120,9 @@ import { u, NOM_SITE } from '../../lib/site';
           <div><dt>Compte créé le</dt><dd data-info-cree></dd></div>
           <div><dt>Dernière connexion</dt><dd data-info-derniere></dd></div>
         </dl>
-        <p class="compte-note">Vos cases cochées sont gardées avec votre compte. Votre profil (niveau, chapitre) reste dans ce navigateur.</p>
+        <p class="compte-note">
+          Vos cases cochées et l'historique de vos soirs sont gardés avec votre compte. Votre profil (niveau, chapitre) reste dans ce navigateur.
+        </p>
         <button type="button" class="bouton" data-deconnexion>Se déconnecter</button>
       </div>
 
@@ -136,9 +138,9 @@ import { u, NOM_SITE } from '../../lib/site';
       <div class="compte-danger compte-etroit">
         <h2>Supprimer mon compte</h2>
         <p>
-          La suppression est définitive. Vos cases cochées en ligne sont effacées tout de suite. Firebase retire votre adresse e-mail et votre
-          identifiant de ses systèmes, sauvegardes comprises, sous 180 jours au plus. Votre profil et les cases cochées sans compte, gardés
-          dans ce navigateur, ne sont pas touchés.
+          La suppression est définitive. Vos cases cochées et votre historique en ligne sont effacés tout de suite. Firebase retire votre
+          adresse e-mail et votre identifiant de ses systèmes, sauvegardes comprises, sous 180 jours au plus. Votre profil, les cases cochées
+          et l'historique sans compte, gardés dans ce navigateur, ne sont pas touchés.
         </p>
         <button type="button" class="bouton bouton-danger" data-ouvrir-suppression>Supprimer mon compte…</button>
       </div>
@@ -189,6 +191,8 @@ import { u, NOM_SITE } from '../../lib/site';
   import { CLE_MARQUEUR, CLE_SUITE_LIEN } from '../../lib/compte';
   import { MSG_ECRITURE, MSG_LECTURE } from '../../lib/coches';
   import { coches, EVT_FAIT, EVT_MESSAGE } from '../../lib/profil';
+  import { lireJournal } from '../../lib/journal';
+  import { EVT_JOURNAL, journal, MSG_ECRITURE_JOURNAL } from '../../lib/suivi';
 
   type Vue = 'chargement' | 'deconnecte' | 'envoye' | 'confirmer' | 'connecte' | 'supprime';
   type Module = typeof import('../firebase');
@@ -214,7 +218,8 @@ import { u, NOM_SITE } from '../../lib/site';
     b.setAttribute('aria-busy', String(oui));
   }
 
-  // --- Vos coches : lues dans la base à l'affichage de la vue « connecté », redessinées à chaque changement.
+  // --- Vos coches : coches et historique des soirs, lus dans la base à l'affichage de la vue « connecté », redessinés à
+  // chaque changement.
   const cochesCompte = $('[data-coches-compte]');
   const cochesLocales = $('[data-coches-locales]');
   const reprendre = $<HTMLButtonElement>('[data-reprendre]');
@@ -228,15 +233,25 @@ import { u, NOM_SITE } from '../../lib/site';
       cochesCompte.textContent = lectureEchouee ? "Vos coches n'ont pas pu être lues. Rechargez la page." : 'Lecture de vos coches…';
     }
     const k = coches.aReprendre().length;
-    cochesLocales.hidden = reprendre.hidden = k === 0;
-    if (k > 0) cochesLocales.textContent = `Ce navigateur en contient ${k === 1 ? '1 autre, cochée' : `${k} autres, cochées`} sans compte.`;
+    // Soirs joués notés dans l'historique de ce navigateur et absents de celui du compte.
+    const soirs = lireJournal(journal.aReprendre()).soirs.size;
+    const phrases: string[] = [];
+    if (k > 0) phrases.push(`Ce navigateur en contient ${k === 1 ? '1 autre, cochée' : `${k} autres, cochées`} sans compte.`);
+    if (soirs > 0) {
+      const n = soirs === 1 ? '1 soir joué' : `${soirs} soirs joués`;
+      phrases.push(k > 0 ? `Son historique note aussi ${n} sans compte.` : `L'historique de ce navigateur note ${n} sans compte.`);
+    }
+    cochesLocales.hidden = reprendre.hidden = phrases.length === 0;
+    if (phrases.length > 0) cochesLocales.textContent = phrases.join(' ');
   }
   function synchroniserCoches() {
     lectureEchouee = false;
     dessinerCoches();
     coches.synchroniser().then(dessinerCoches, dessinerCoches);
+    journal.synchroniser().then(dessinerCoches, dessinerCoches);
   }
   addEventListener(EVT_FAIT, dessinerCoches);
+  addEventListener(EVT_JOURNAL, dessinerCoches);
   // Connexion ou déconnexion dans cette page. Cet écouteur est posé après celui de profil.ts (importé plus haut) : la source est
   // déjà passée au compte. Si la vue « connecté » est déjà là, la lecture est relancée ; sinon `montrer` s'en charge à son affichage.
   addEventListener('ff14g:compte', (e) => {
@@ -251,10 +266,9 @@ import { u, NOM_SITE } from '../../lib/site';
   reprendre.addEventListener('click', async () => {
     occupe(reprendre, true);
     try {
-      await coches.reprendre();
-      signaler('');
-    } catch {
-      signaler(MSG_ECRITURE);
+      // Les deux listes sont reprises même si l'une échoue.
+      const [c, j] = await Promise.allSettled([coches.reprendre(), journal.reprendre()]);
+      signaler(c.status === 'rejected' ? MSG_ECRITURE : j.status === 'rejected' ? MSG_ECRITURE_JOURNAL : '');
     } finally {
       occupe(reprendre, false);
       dessinerCoches();

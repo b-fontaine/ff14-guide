@@ -7,6 +7,9 @@ import vol from '../data/vol.json';
 import guides from '../data/guides.json';
 import collections from '../data/collections.json';
 import cartes from '../data/cartes.json';
+import cesoir from '../data/cesoir.json';
+import equipement from '../data/equipement.json';
+import { rolesVisibles } from './equipement';
 import donneesInstances from '../data/instances.json';
 import { instancesVisibles, type Instance } from './instances';
 import { existsSync } from 'node:fs';
@@ -16,8 +19,22 @@ import { join } from 'node:path';
 // Les fiches en brouillon ne sont construites qu'avec JOBS_BROUILLONS=1 (jamais envoyé au navigateur).
 const instances = instancesVisibles(donneesInstances as unknown as Instance[], process.env.JOBS_BROUILLONS);
 
-export { meta, chapitres, parcours, jobs, vol, guides, collections, instances };
+export { meta, chapitres, parcours, jobs, vol, guides, collections, cesoir, equipement, instances };
 export type { Instance };
+
+/**
+ * Vrai quand la construction doit aussi produire les rôles de la rubrique Équipement en brouillon
+ * (EQUIPEMENT_BROUILLONS=1 : développement, contrôles, aperçus ; jamais la publication). Lu à la construction
+ * seulement, comme BROUILLONS (lib/maitrise.ts) pour les jobs.
+ */
+export const EQUIPEMENT_BROUILLONS: boolean = process.env.EQUIPEMENT_BROUILLONS === '1';
+
+export type RoleEquipement = (typeof equipement.roles)[keyof typeof equipement.roles];
+
+/** Les rôles de la rubrique Équipement que cette construction publie : la seule règle, pour toutes les pages. */
+export function rolesEquipement(): [string, RoleEquipement][] {
+  return rolesVisibles(equipement.roles as Record<string, RoleEquipement>, EQUIPEMENT_BROUILLONS);
+}
 
 export type Quete = (typeof parcours.items)[number]['quetes'][number] & { epopee?: boolean };
 export type Item = (typeof parcours.items)[number];
