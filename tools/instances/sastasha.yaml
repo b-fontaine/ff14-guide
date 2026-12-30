@@ -1,0 +1,253 @@
+# Sastasha : donjon d'épopée (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-lot-1.md (sastasha-noms, sastasha-normal, sastasha-brutal).
+# Trajet et salles : repères posés à l'œil sur les cartes s1d1/00 et s1d7/00 (2048 × 2048, SizeFactor 200).
+# Le sens du parcours et la salle de chaque boss du normal viennent des coordonnées du Console Games Wiki
+# (Trancheur 12.6, 10.3 ; Madison 10, 12 puis 7, 16 ; Denn 4, 17 ; mémo du cul-de-sac 17.6, 8.5) :
+# entrée au nord-est, fin au sud-ouest. Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: sastasha
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 4
+    renforts: true
+    deblocage:
+      - {quete: 65781}
+    trajet:
+      points:
+        - [86.0, 28.3]   # 0 entrée (nord-est), avant l'embranchement
+        - [81.5, 29.0]
+        - [79.5, 31.0]   # 2 embranchement : le cul-de-sac du mémo est au sud
+        - [72.5, 31.3]
+        - [71.5, 34.0]
+        - [71.0, 37.5]
+        - [68.0, 39.5]
+        - [65.5, 39.0]
+        - [64.0, 43.0]
+        - [61.0, 44.8]
+        - [57.3, 45.5]   # 10 Trancheur
+        - [53.0, 47.5]
+        - [51.0, 50.0]
+        - [50.8, 52.8]
+        - [48.5, 54.8]   # 14 capitaine Madison, première rencontre
+        - [45.0, 57.0]
+        - [43.5, 59.0]
+        - [43.0, 62.5]   # 17 grande salle aux salles latérales
+        - [40.8, 65.5]
+        - [40.8, 68.0]   # 19 quartiers du capitaine (salle du sud), clé de la porte suivante
+        - [37.0, 65.2]
+        - [34.2, 65.5]   # 21 porte du sud-ouest
+        - [34.0, 70.5]
+        - [31.5, 73.5]
+        - [29.0, 74.5]   # 24 capitaine Madison, seconde rencontre
+        - [25.0, 76.0]
+        - [21.0, 76.0]
+        - [18.5, 80.5]   # 27 Denn dent-d'orque
+      consignes:
+        tous: "Peu après l'entrée, le cul-de-sac au sud cache un mémo qui donne la couleur du bon corail ; on peut aussi essayer les trois coraux, un mauvais fait venir un monstre. Le bon fait apparaître un interrupteur : il appelle le premier boss, puis ouvre la porte. Plus loin, dans la grande salle, un pirate au sud lâche une clé : elle ouvre la salle du sud, où l'on trouve la clé de la porte du sud-ouest."
+      fiab: V
+      source: "sources/game/instances-lot-1.md#sastasha-normal"
+    boss:
+      - id: trancheur
+        nom: {fr: "Trancheur", en: "Chopper"}
+        # Salle de Trancheur : x 55.5 à 59.5, y 43.5 à 47.5 de l'image ; dans le recadrage, x 27 à 77, y 25 à 75.
+        salle: {x: 57.3, y: 45.5, cote: 8}
+        point: 10
+        phases: [trancheur-poil]
+      - id: madison
+        nom: {fr: "capitaine Madison", en: "Captain Madison"}
+        # Salle de la première rencontre (coordonnées arrondies à l'unité : 10, 12) :
+        # x 46.5 à 50, y 52.5 à 56.5 de l'image ; dans le recadrage, x 30 à 69, y 28 à 72.
+        # La seconde rencontre (7, 16) est au point 24 du trajet, sans recadrage propre.
+        salle: {x: 48.3, y: 54.5, cote: 9}
+        point: 14
+        parties:
+          - titre: "Première rencontre"
+            phases: [madison-pirates]
+          - titre: "Seconde rencontre"
+            phases: [madison-sable, madison-chiens]
+      - id: denn
+        nom: {fr: "Denn dent-d'orque", en: "Denn the Orcatoothed"}
+        # Salle de Denn : x 15 à 22.5, y 77 à 86.5 de l'image ; dans le recadrage, x 16 à 85, y 6 à 93.
+        salle: {x: 18.7, y: 81.8, cote: 11}
+        point: 27
+        phases: [denn-hydroballe, denn-ondulations]
+
+  brutal:
+    mission: 28
+    autre_instance: true
+    deblocage:
+      - {quete: 65630}
+    # Pas de trajet : aucune source lue ne situe l'entrée ni les boss sur la carte s1d7/00.
+    boss:
+      - id: karlabos
+        nom: {fr: "Karlabos", en: "Karlabos"}
+        # Salle non située par les sources : le recadrage montre tout le donjon (x 15 à 88, y 25 à 85).
+        salle: {x: 51.5, y: 55.0, cote: 74}
+        phases: [karlabos-mucus, karlabos-marquage, karlabos-queue]
+      - id: madison
+        nom: {fr: "ancien capitaine Madison", en: "Captain Madison"}
+        # Salle non située par les sources : le recadrage montre tout le donjon.
+        salle: {x: 51.5, y: 55.0, cote: 74}
+        phases: [madison-h-charge, madison-h-tirs, madison-h-renforts]
+      - id: kraken
+        nom: {fr: "Kraken", en: "Kraken"}
+        # Dernier boss (ordre des objectifs) ; salle du sud-ouest, la dernière si le parcours va du nord-est
+        # au sud-ouest comme dans le normal, et la seule à trous (les « crevasses » des sources).
+        # Salle : x 15.5 à 21.8, y 77 à 85 de l'image ; dans le recadrage, x 14 à 84, y 6 à 94.
+        salle: {x: 18.7, y: 81.0, cote: 9}
+        phases: [kraken-bras, kraken-encre, kraken-vague]
+
+phases:
+  # --- normal
+  trancheur-poil:
+    titre: "Le cercle autour du boss"
+    quand: "Régulièrement"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14}
+      roles: {tank: [[50, 32]], soin: [[46, 69]], dps: [[32, 52], [68, 52]]}
+    consignes:
+      tous: {long: "Poil survolté (Charged Whisker) : une zone en cercle s'allume autour de Trancheur. Sortez-en : elle inflige Paralysie, qui fait parfois échouer vos actions.", court: "Cercle autour du boss : sortez"}
+
+  madison-pirates:
+    titre: "Madison et ses deux pirates"
+    quand: "Première rencontre"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-normal"
+    consignes:
+      tous: {long: "Madison arrive avec deux pirates : éliminez-les d'abord, puis frappez Madison. Quand sa vie baisse, il s'enfuit : vous le retrouverez plus loin.", court: "Les 2 pirates d'abord, puis Madison"}
+
+  madison-sable:
+    titre: "Le jet de sable"
+    quand: "Seconde rencontre"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-normal"
+    consignes:
+      tous: {long: "Madison revient avec deux pirates. Son Jet de sable (Sandslinger) baisse la précision de sa cible (Malus de précision, Accuracy Down) : le soigneur peut l'en débarrasser avec Guérison (Esuna).", court: "Précision baissée : Guérison (Esuna)"}
+
+  madison-chiens:
+    titre: "Les chiens"
+    quand: "Seconde rencontre, à 50 % de sa vie"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-normal"
+    consignes:
+      tous: {long: "Des chiens scorbutiques (Scurvy Dog) rejoignent le combat : éliminez-les, puis revenez sur Madison. Quand sa vie baisse, il s'enfuit de nouveau.", court: "Les chiens d'abord, puis Madison"}
+
+  denn-hydroballe:
+    titre: "Le cône d'eau"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 34}
+      roles: {tank: [[50, 28]], soin: [[50, 76]], dps: [[34, 64], [66, 64]]}
+    consignes:
+      tank: {long: "Hydroballe (Hydroball) part en cône de Denn vers vous, sa cible, et inflige Silence : plus aucun sort possible pendant l'effet.", court: "Cône vers vous : Silence"}
+      soin: {long: "Hydroballe (Hydroball) part en cône de Denn vers le tank : ne restez pas dans ce cône, il inflige Silence (plus aucun sort possible).", court: "Pas dans le cône vers le tank"}
+      dps: {long: "Hydroballe (Hydroball) part en cône de Denn vers le tank : ne restez pas dans ce cône, il inflige Silence (plus aucun sort possible).", court: "Pas dans le cône vers le tank"}
+
+  denn-ondulations:
+    titre: "Les coins qui bouillonnent"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#sastasha-normal"
+    schema:
+      objets:
+        - {x: 20, y: 12, etiquette: "eau"}
+        - {x: 81, y: 12, etiquette: "eau"}
+        - {x: 24, y: 86, etiquette: "eau"}
+        - {x: 74, y: 86, etiquette: "eau"}
+    consignes:
+      tous: {long: "Aux quatre coins de la salle, l'eau se met à bouillonner (ondulation suspecte, unnatural ripples) et des monstres en sortent. Touchez un coin qui bouillonne (interagir) pour empêcher son monstre d'apparaître.", court: "Coin qui bouillonne : touchez-le"}
+
+  # --- brutal
+  karlabos-mucus:
+    titre: "Le mucus"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tank: {long: "Boule aqueuse (Aqua Ball) peut vous poser Mucus (Slime), des dégâts sur la durée : le soigneur doit vous le retirer au plus vite.", court: "Mucus : le soigneur le retire"}
+      soin: {long: "Retirez Mucus (Slime) au plus vite avec Guérison (Esuna) : un joueur qui le porte encore quand arrive Queue forante (Tail Screw) meurt.", court: "Mucus : Guérison tout de suite"}
+      dps: {long: "Boule aqueuse (Aqua Ball) peut vous poser Mucus (Slime), des dégâts sur la durée : le soigneur doit vous le retirer au plus vite.", court: "Mucus : le soigneur le retire"}
+
+  karlabos-marquage:
+    titre: "Le marquage"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tank: {long: "Marquage (Prey) vous étourdit à la fin d'un compte à rebours. Avant la fin, passez-le à un DPS proche en marchant sur lui : vous restez libre d'étourdir Queue forante (Tail Screw).", court: "Marquage : passez-le à un DPS"}
+      soin: {long: "Un joueur qui porte Marquage (Prey) et vous touche vous passe la marque : c'est vous qui serez étourdi à la fin du compte à rebours.", court: "Marqué qui vous touche : marque passée"}
+      dps: {long: "Le tank peut venir sur vous pour vous passer Marquage (Prey) : c'est vous qui serez étourdi à la fin du compte à rebours.", court: "Le tank peut vous passer la marque"}
+
+  karlabos-queue:
+    titre: "La queue forante"
+    quand: "Après Marquage"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tank: {long: "Queue forante (Tail Screw) laisse un joueur à 1 PV, ou le tue s'il porte Mucus (Slime). Étourdissez Karlabos pour l'empêcher.", court: "Étourdissez Queue forante"}
+      soin: {long: "Queue forante (Tail Screw) laisse un joueur à 1 PV, et le tue s'il porte encore Mucus (Slime) : retirez le Mucus avant.", court: "Mucus retiré avant la queue forante"}
+      dps: {long: "Queue forante (Tail Screw) vous laisse à 1 PV, et vous tue si vous portez encore Mucus (Slime). Un étourdissement sur Karlabos l'empêche.", court: "1 PV, ou K.-O. avec Mucus"}
+
+  madison-h-charge:
+    titre: "La charge"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tous: {long: "Madison charge un joueur, en général le plus éloigné, et le repousse. À distance, ne restez pas trop loin de lui.", court: "À distance : pas trop loin de lui"}
+
+  madison-h-tirs:
+    titre: "Les tirs"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tank: {long: "Madison vise un joueur, vous compris, et lui tire dessus jusqu'à avoir subi assez de dégâts : frappez-le avec le groupe pour l'arrêter.", court: "Il tire : tout le monde sur lui"}
+      soin: {long: "Tant que Madison n'est pas arrêté, ses tirs sur le joueur visé sont de plus en plus forts : gardez ce joueur en vie.", court: "Gardez en vie le joueur visé"}
+      dps: {long: "Quand Madison vise un joueur et tire, frappez Madison de toutes vos forces : il ne s'arrête qu'après assez de dégâts, et chaque tir le rend plus fort.", court: "Il tire : tout sur Madison !"}
+
+  madison-h-renforts:
+    titre: "Les renforts"
+    quand: "Plusieurs fois, puis quand sa vie est très basse"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tous: {long: "Des renforts arrivent plusieurs fois : éliminez-les vite, avec vos attaques de zone. À la fin, Madison s'enfuit en laissant une grosse vague : regroupez-vous au centre de la salle pour la finir.", court: "Renforts : vite, en zone, au centre"}
+
+  kraken-bras:
+    titre: "Les bras et les tentacules"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tous: {long: "Des bras du Kraken et des tentacules sortent du sol. Détruisez les bras, qui reviennent, et ignorez les tentacules : un bras laissé trop longtemps fait de lourds dégâts.", court: "Les bras oui, les tentacules non"}
+
+  kraken-encre:
+    titre: "L'encre"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tank: {long: "Tir d'encre (Ink Jet) frappe une large zone devant le Kraken et inflige Cécité (précision réduite). Les tentacules peuvent attraper un joueur et le projeter devant le Kraken.", court: "Devant le Kraken : Cécité"}
+      soin: {long: "Tir d'encre (Ink Jet) inflige Cécité (précision réduite) à ceux qui sont devant le Kraken : retirez-la avec Guérison (Esuna).", court: "Cécité : Guérison (Esuna)"}
+      dps: {long: "Tir d'encre (Ink Jet) frappe une large zone devant le Kraken et inflige Cécité (précision réduite). Les tentacules peuvent attraper un joueur et le projeter devant le Kraken.", court: "Devant le Kraken : Cécité"}
+
+  kraken-vague:
+    titre: "La vague de bras"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#sastasha-brutal"
+    consignes:
+      tous: {long: "Beaucoup de bras du Kraken sortent à la fois : il s'agit surtout de tenir bon.", court: "Plein de bras : tenez bon"}

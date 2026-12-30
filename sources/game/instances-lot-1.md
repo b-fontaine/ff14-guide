@@ -1,4 +1,4 @@
-# Sources — fiches d'instance, lot 1 (le Cratère des tisons)
+# Sources — fiches d'instance, lot 1 (le Cratère des tisons, Sastasha)
 
 Compilé le 2026-12-30, état du jeu : patch 7.58 (Dawntrail). Faits reformulés ; étiquettes de fiabilité selon `.kb/CONVENTIONS.md`.
 Les stratégies lues datent pour la plupart d'A Realm Reborn (patchs 2.0 à 2.1) : le combat n'a pas été refait depuis d'après ces pages, mais aucune ne dit avoir été revérifiée au patch 7.58. Les conseils datés (étourdir Ifrit, Transcendance d'un mage noir sur les pals) ne sont pas repris dans la fiche.
@@ -19,6 +19,23 @@ Les stratégies lues datent pour la plupart d'A Realm Reborn (patchs 2.0 à 2.1)
 | Cache du jeu du dépôt : missions.json, quetes-jeu.json | data/cache/ (tiré de XIVAPI) | 2026-12-30 | 7.58 | Missions 56, 59, 63 ; prérequis des quêtes |
 
 Illisibles ou non lus : GuideStrats (pages brutal et extrême en 404), Prima Games et GameSkinny (403), guildwork.com (page vide), Icy Veins (pas de page sur ces versions).
+
+Sources lues pour Sastasha (le 2026-12-30) :
+
+| Source | URL | Consultée | Patch | Remarque |
+|---|---|---|---|---|
+| CGW — Sastasha | https://ffxiv.consolegameswiki.com/wiki/Sastasha (`action=raw`) | 2026-12-30 | non daté (page actuelle : Renforts, galerie « as of patch 7.5 ») | Parcours, trois boss |
+| CGW — pages des boss du normal | https://ffxiv.consolegameswiki.com/wiki/Chopper , `…/Captain_Madison` , `…/Denn_the_Orcatoothed` (`action=raw`) | 2026-12-30 | 2.0 (infobox) | Actions, coordonnées des boss |
+| CGW — Sastasha (Hard) | https://ffxiv.consolegameswiki.com/wiki/Sastasha_(Hard) (`action=raw`) | 2026-12-30 | 2.4 (infobox) | Objectifs, trois boss |
+| CGW — pages des boss du brutal | https://ffxiv.consolegameswiki.com/wiki/Karlabos_(Boss) , `…/Captain_Madison_(Hard)` , `…/Kraken_(Sastasha_(Hard))` (`action=raw`) | 2026-12-30 | 2.4 | Fiches sans stratégie ni coordonnées |
+| Thonky — Sastasha Guide | https://thonky.com/final-fantasy-xiv/duties/sastasha | 2026-12-30 | page non datée (cite les Pistosabreurs et les Renforts) | Parcours pas à pas, trois boss ; pas de page brutal (404) |
+| FFXIV Info — Sastasha Seagrot (Hard) | https://www.ffxivinfo.com/sastasha-seagrot-hard | 2026-12-30 | non daté (écrit pour 2.4) | Déblocage, trois boss |
+| GameSkinny — Sastasha (Hard) Dungeon Guide | https://www.gameskinny.com/kwn05/ffxiv-sastasha-hard-dungeon-guide | 2026-12-30 | publié le 2014-10-31 (2.4) | Capacités des trois boss |
+| Millenium — Donjon : Sastasha (HM), pages 1 à 4 | https://www.millenium.org/guide/181223.html (et `?page=2`, `3`, `4`) | 2026-12-30 | non daté (écrit pour 2.4) | Guide en français, un boss par page |
+| XIVAPI v2, feuilles BNpcName, Action, Status, EObjName, Map (en, fr) | https://v2.xivapi.com/api/search , https://v2.xivapi.com/api/sheet/… | 2026-12-30 | version de données a6763f1ad063eb10 | Noms français ; SizeFactor des cartes |
+| Cache du jeu du dépôt : missions.json, quetes-jeu.json | data/cache/ | 2026-12-30 | 7.58 | Missions 4 et 28 ; quêtes 65781 et 65630 |
+
+Illisibles pour Sastasha : Gamer Escape (403, protection Cloudflare), Final Fantasy Wiki sur Fandom (402), Thonky brutal (404).
 
 ## tisons-noms
 
@@ -96,3 +113,105 @@ Le Cratère des tisons (extrême) (*The Bowl of Embers (Extreme)*), mission 63 :
 - Éruption sur le tank secondaire : il garde ses distances avec les DPS, « but close enough to perform a tank-swap if needed » `[R]` (CGW).
 - Cyclone écarlate : se placer près de l'Ifrit le plus à gauche, puis « move into the newly opened spaces » pour éviter les autres `[R]` (CGW, phase 2).
 - Qui détruit les pals : FFXIV Guild, « All dps should focus on the nail opposite from Ifrit », puis mêlée et distance se répartissent les pals proches des soigneurs `[R]` ; CGW parle de chaque vague de pals comme d'un « DPS check » (une course aux dégâts) `[R]`.
+
+## sastasha-noms
+
+Noms officiels lus dans XIVAPI v2 `[O]` :
+
+| Anglais | Français | Feuille, ligne |
+|---|---|---|
+| Chopper | Trancheur | BNpcName 1204 |
+| Captain Madison (normal) | capitaine Madison | BNpcName 1382 |
+| Denn the Orcatoothed | Denn dent-d'orque | BNpcName 1206 |
+| scurvy dog | chien scorbutique | BNpcName 1205 |
+| unnatural ripples | ondulation suspecte | EObjName 2000405 à 2000408 |
+| inconspicuous switch | interrupteur | EObjName 2000216 |
+| Karlabos | Karlabos | BNpcName 3014 |
+| Captain Madison (brutal) | ancien capitaine Madison | BNpcName 3015 |
+| First Mate Haerstymm | Haerstymm le second | BNpcName 3013 |
+| kraken | Kraken | BNpcName 2904 (même nom français à la ligne 14071) |
+| kraken's arm | bras du Kraken | BNpcName 2905 |
+| tentacle | tentacule du Kraken | BNpcName 2906 |
+| Charged Whisker | Poil survolté | Action 351 |
+| Sandslinger | Jet de sable | Action 496 |
+| Hydroball | Hydroballe | Action 556 |
+| Aqua Ball | Boule aqueuse | Action 3059 |
+| Tail Screw | Queue forante | Action 3060 |
+| Ink Jet | Tir d'encre | Action 3069 |
+| Slime | Mucus | Status 569 (« Viscous discharge is hampering movement and inflicting damage over time ») |
+| Prey | Marquage | Status 420 (« Any party members you wander near will become marked in your stead ») et 562 |
+| Paralysis | Paralysie | Status 17 (« empêche parfois d'effectuer des actions ») |
+| Silence | Silence | Status 7 (« Le lancement de sorts est impossible ») |
+| Accuracy Down | Malus de précision | Status 28 |
+| Blind | Cécité | Status 15 (« diminue la précision ») |
+| Esuna | Guérison | Action 126 |
+
+Non trouvés : l'attaque de tir de Madison en brutal, que les guides appellent *In the Line of Fire* (aucune action de ce nom), et l'attaque des bras appelée *At World's End* (seul « World's End », Fin du monde, existe, sans lien prouvé avec ce combat) : non nommés dans la fiche.
+
+Quêtes `[O]` (cache du jeu) :
+
+- 65781 « Les tréfonds de Sastasha » (*It's Probably Pirates*), niveau 15, épopée (genre « Chroniques de la 7e ère ombrale »), Limsa Lominsa. Son champ `missions` est vide ; le lien avec le donjon vient des guides (ci-dessous). Une copie 66211 du même nom, sans catégorie, l'exclut : non retenue.
+- 65630 « Les oubliés de Sastasha » (*It's Definitely Pirates*), niveau 50, Mor Dhona, prérequis 70058 « L'ultime passe d'armes » (*The Ultimate Weapon*, épopée). Champ `ouvre_mission` vide ; le lien avec le brutal vient des guides.
+
+Cartes `[O]` (XIVAPI Map) : `s1d1/00` (normal) et `s1d7/00` (brutal), SizeFactor 200 toutes deux. Une coordonnée du jeu *c* tombe à (c − 1) × 200 / 100 / 41 × 100 % de l'image, la formule de `tools/cartes.py`.
+
+## sastasha-normal
+
+Sastasha, mission 4 : niveau 15, synchronisé au 18, 4 joueurs `[O]` (cache du jeu).
+
+- Déblocage : quête d'épopée *It's Probably Pirates* (« Les tréfonds de Sastasha ») `[V]` (CGW `req-quest`, Thonky « unlocked during the level 15 Main Scenario Quest »).
+- Renforts (*Duty Support*) possibles `[V]` (CGW `modes = duty support` et tableau des quatre PNJ ; Thonky : « You can re-enter this dungeon later with the Duty Support system »).
+- Trois boss : Chopper (Trancheur), Captain Madison (capitaine Madison), rencontré deux fois, et Denn the Orcatoothed (Denn dent-d'orque), le dernier `[V]` (CGW objectifs et section Bosses, Thonky).
+
+Parcours :
+
+- Après les ennemis proches de l'entrée, le chemin se sépare ; au sud, un cul-de-sac contient un mémo (*Bloody Memo*) qui donne la couleur du bon corail ; beaucoup de joueurs l'évitent ; on continue par l'ouest `[V]` (Thonky ; CGW : salle à l'écart du chemin, mémo en 17.6, 8.5).
+- Une zone ouverte avec des palourdes géantes (*Giant Clam*) ; CGW dit qu'elles ne sont pas à tuer `[R]`.
+- Pour faire venir le premier boss : toucher le bon des trois coraux (rouge, bleu, vert), qui fait apparaître un interrupteur (*Inconspicuous Switch*) ; un mauvais corail fait apparaître une méduse (*Cave Aurelia*) ; beaucoup de groupes essaient les coraux au hasard `[V]` (CGW, Thonky). Thonky ajoute qu'un mauvais corail empoisonne le joueur `[R]`. Après le boss, toucher l'interrupteur de nouveau ouvre la porte suivante `[V]` (CGW, Thonky).
+- Après la porte, Madison et deux pirates ; il s'enfuit quand sa vie baisse `[V]` (CGW, Thonky).
+- Une zone ouverte avec des salles à l'écart, que la plupart des groupes évitent `[V]`. Un pirate au sud lâche la clé des quartiers du capitaine (la salle du sud) ; dedans, un pirate lâche la clé de la porte *Waverider Gate* ; revenir et sortir au sud-ouest par cette porte `[V]` (CGW, Thonky).
+- Seconde rencontre avec Madison, qui s'enfuit encore ; puis une dernière salle d'ennemis ; Thonky conseille de longer la gauche pour éviter les ennemis du côté nord, CGW de n'attirer que ceux du chemin `[R]` chacun. Au sud-ouest, une cinématique, puis Denn `[V]` (CGW : « confront the last boss » ; Thonky : « To the southwest »).
+- Positions `[R]` (CGW, pages des boss, coordonnées arrondies à l'unité) : Chopper 12.6, 10.3 ; Madison 10, 12 puis 7, 16 ; Denn 4, 17. Soit, sur l'image de la carte : Chopper vers 56.6 %, 45.4 % ; Madison vers 43.9 %, 53.7 % puis 29.3 %, 73.2 % ; Denn vers 14.6 %, 78.0 %. Le mémo (17.6, 8.5) tombe vers 81.0 %, 36.6 %, dans la salle en cul-de-sac au sud de l'embranchement : l'entrée est donc au nord-est, la fin au sud-ouest.
+
+Chopper (Trancheur) :
+
+- Poil survolté (*Charged Whisker*) : zone circulaire autour du boss `[V]` (CGW, Thonky : « circle attack centered on itself », il l'utilise « periodically »). Thonky : ne pas rester dans la marque `[R]`. Paralysie pour qui est touché `[R]` (CGW, page du boss sur le même wiki). CGW : pas de dégâts `[R]`.
+
+Captain Madison (capitaine Madison) :
+
+- Première rencontre : deux pirates l'accompagnent `[V]` (CGW, Thonky : deux *Shallowtail Reavers*). Thonky : tuer les deux pirates d'abord, puis Madison `[R]`. Il s'enfuit quand sa vie baisse `[V]`.
+- Seconde rencontre : deux pirates l'accompagnent ; Jet de sable (*Sandslinger*) inflige à sa cible principale un Malus de précision (*Accuracy Down*) qu'on peut dissiper `[R]` (CGW). À 50 % de sa vie (CGW) ou « when his health gets low » (Thonky), des chiens scorbutiques (*Scurvy Dog*) arrivent `[V]` pour les chiens. Thonky : s'occuper des chiens, puis revenir sur Madison `[R]`. Il s'enfuit de nouveau `[V]` (Thonky : « As before » ; CGW : on le combat de nouveau, puis le dernier boss).
+
+Denn the Orcatoothed (Denn dent-d'orque) :
+
+- Hydroballe (*Hydroball*) : zone en cône dirigée vers la cible principale ; Silence pour qui est touché `[R]` (CGW, page du donjon et page du boss sur le même wiki ; Thonky n'en parle pas).
+- Aux quatre coins de la salle, de l'eau bouillonne : des monstres en sortent pendant le combat ; toucher (interagir avec) un point qui bouillonne empêche le monstre d'apparaître `[V]` (CGW : « 4 grates with bubbling water at each corner » ; Thonky : « Unnatural Ripples in the corners », « players can interact with them to stop them »). CGW ajoute : les DPS à distance peuvent se placer pour frapper tout en restant près des grilles ; un lanceur de sorts pris pour cible par un monstre court vers le tank ; dans la plupart des groupes, on ignore grilles et monstres et on frappe seulement le boss `[R]`.
+- La mort de Denn termine le donjon `[R]` (Thonky).
+
+## sastasha-brutal
+
+Sastasha (brutal) (*Sastasha (Hard)*), mission 28 : niveau 50, IL 80, 4 joueurs `[O]` (cache du jeu). Donjon différent du normal : autres boss, autre carte (`s1d7/00`) `[O]` (cache du jeu, CGW).
+
+- Déblocage : quête *It's Definitely Pirates* (« Les oubliés de Sastasha »), donnée par Bloezoeng à Mor Dhona `[V]` (CGW `req-quest`, FFXIV Info « given by Bloezoeng – Mor Dhona (X:22, Y:8) »). FFXIV Info : après « The Ultimate Weapon » et Sastasha normal `[R]` ; le prérequis 70058 est confirmé par les données `[O]` (voir sastasha-noms).
+- Trois boss, dans cet ordre : Karlabos, Captain Madison (ancien capitaine Madison), Kraken `[V]` (CGW objectifs : Karlabos, « Clear the Pull », Madison, First Mate Haerstymm, Kraken ; Millenium : premier, deuxième, dernier boss ; FFXIV Info).
+- Emplacement des boss : aucune source lue ne donne de coordonnées ni ne situe Karlabos et Madison sur la carte. Millenium : couloirs entre les boss, portes fermées tant que les ennemis ne sont pas vaincus `[R]`. Kraken : Millenium décrit « de nombreuses crevasses » d'où sortent ses bras ; CGW conseille aux DPS à distance de se cacher « near the hole » `[R]`. Le seul coffre situé (CGW, 7.5, 16.3, soit vers 31.7 %, 74.6 % de l'image) n'est rattaché à aucun boss.
+
+Karlabos :
+
+- Boule aqueuse (*Aqua Ball*) lancée sur un ou plusieurs joueurs (jusqu'à trois d'après FFXIV Info et GameSkinny), qui pose Mucus (*Slime*), des dégâts sur la durée ; à retirer au plus vite par le soigneur avec Guérison (*Esuna*) `[V]` (CGW, FFXIV Info, Millenium). Les zones peuvent se chevaucher et donner plusieurs Mucus : ne pas se tenir trop près des autres `[R]` (CGW).
+- Marquage (*Prey*) sur le joueur qui a le plus d'inimitié, le tank `[V]` (CGW, GameSkinny, FFXIV Info) ; à la fin d'un compte à rebours, il est étourdi `[V]` (CGW, GameSkinny, FFXIV Info). On passe Marquage à un autre joueur en le touchant (en courant sur lui), qui est étourdi à la place `[V]` (CGW ; description du Status 420 dans les données du jeu `[O]`). CGW : le tank passe Marquage à un DPS proche avant d'être étourdi, pour pouvoir étourdir Queue forante aussitôt `[R]`. GameSkinny : pas de moyen connu d'éviter l'étourdissement `[R]`.
+- Queue forante (*Tail Screw*) après Marquage `[V]` (CGW « His next attack is Tail Screw », GameSkinny « Every subsequent Tail Screw follows Prey ») : laisse le joueur visé à 1 % de sa vie (1 PV), sans le tuer, sauf s'il porte Mucus `[V]` (CGW, FFXIV Info, GameSkinny, Millenium). Cible : un joueur autre que le tank (CGW), au hasard (GameSkinny), un joueur marqué par le Mucus (Millenium) `[?]`, non repris. Elle peut être empêchée par un étourdissement `[V]` (CGW, FFXIV Info, GameSkinny, Millenium) ; le tank étourdit (CGW, GameSkinny) `[V]`. Soigner aussitôt le joueur touché `[R]` (GameSkinny). Priorités du soigneur selon CGW : retirer Mucus avant Queue forante, puis la vie du tank, puis celle des autres `[R]`.
+
+Captain Madison (ancien capitaine Madison) :
+
+- Des renforts arrivent plusieurs fois ; les éliminer vite, avec des attaques de zone `[V]` (CGW : tuer les gardes dès leur apparition ; FFXIV Info : « kill the adds as fast as possible using AoEs »). Millenium place Madison avant les renforts quand il tire `[R]`. Certains renforts s'accrochent à un joueur et l'immobilisent `[V]` (GameSkinny, Millenium).
+- Charge : il charge un joueur et le repousse `[V]` (CGW, Millenium) ; Millenium : il choisit en général le joueur le plus éloigné, ne pas rester trop loin de lui `[R]`.
+- Tirs : il prend un joueur pour cible (le tank compris d'après Millenium) et lui tire dessus ; il ne s'arrête qu'après avoir subi assez de dégâts `[V]` (CGW, FFXIV Info, GameSkinny, Millenium) ; chaque tir réussi augmente ses dégâts `[V]` (GameSkinny, Millenium). CGW : les tirs suivent la charge ; il ne peut pas être étourdi pendant qu'il tire `[R]`. FFXIV Info : s'il y a des renforts, on n'arrive pas toujours à l'arrêter, le soigneur doit rester attentif `[R]`. GameSkinny : il recommence plusieurs fois `[R]`.
+- Vie très basse : il fait venir beaucoup de renforts et s'enfuit `[V]` (CGW, FFXIV Info : quatrième vague sans le boss, Millenium). CGW : se regrouper au centre de la salle pour les troisième et quatrième vagues et les éliminer avec des attaques de zone `[R]`.
+
+Kraken :
+
+- Des bras du Kraken (*Kraken's Arms*) et des tentacules sortent du sol ; détruire les bras, ignorer les tentacules `[V]` (CGW, FFXIV Info, Millenium). Les bras détruits reviennent `[V]` (FFXIV Info, Millenium). Un bras laissé trop longtemps fait de lourds dégâts (FFXIV Info : à sa cible et autour ; GameSkinny : a mené à un échec) ; Millenium : sinon le Kraken crée des tornades qui blessent tout le groupe `[R]` pour le détail. CGW : quand seuls le Kraken et les tentacules sont là, frapper le Kraken `[R]`.
+- Les tentacules attrapent un joueur et le projettent devant le Kraken `[V]` (GameSkinny, FFXIV Info, Millenium).
+- Tir d'encre (*Ink Jet*) : large zone devant le Kraken, qui inflige Cécité `[V]` (CGW, FFXIV Info, GameSkinny). Le soigneur retire la Cécité (Guérison) `[V]` (CGW, FFXIV Info). CGW : pas la peine de l'esquiver `[R]`.
+- Plus tard, beaucoup de bras sortent à la fois (six d'après CGW) et enchaînent leurs attaques : tenir bon, le soigneur doit être prêt `[V]` (CGW : « just try to survive » ; Millenium : « en grand nombre après un certain stade du combat »).
