@@ -1,0 +1,450 @@
+# Hurlœil (the Howling Eye) : Garuda en normal, brutal et extrême.
+# Sources : sources/game/instances-hurloeil.md. Les schémas sont indicatifs : la mécanique est sourcée,
+# les positions traduisent le texte des sources (arène : disque centré en 50, 50, rayon d'environ 41 ;
+# les quatre piliers sont dessinés par la carte du jeu, vers 38-38, 61-39, 41-59 et 64-62 du recadrage).
+# Quand Garuda reparaît « sur un côté », le schéma prend un côté en exemple : les abris sont toujours
+# à l'opposé d'elle, derrière les piliers. La carte ne montre ni l'anneau de vent ni les tornades.
+brouillon: true
+slug: hurloeil
+type: defi
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 58
+    renforts: true
+    deblocage:
+      - {quete: 66055}
+    boss:
+      - id: garuda
+        nom: {fr: "Garuda", en: "Garuda"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        phases: [normal-piliers, normal-sillage, normal-abri, normal-plumes, normal-rafale, normal-oeil, normal-fin]
+
+  brutal:
+    mission: 61
+    deblocage:
+      - texte: "Être niveau 50 et avoir fini l'épopée de A Realm Reborn jusqu'à « L'ultime passe d'armes » (The Ultimate Weapon). Les trois quêtes qui suivent s'enchaînent : elles font d'abord affronter Ifrit en brutal."
+        fiab: V
+        source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+      - {quete: 66583}
+      - {quete: 66584}
+      - {quete: 66693}
+    boss:
+      - id: garuda
+        nom: {fr: "Garuda", en: "Garuda"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Tant que les piliers servent d'abri"
+            phases: [brutal-piliers, brutal-abri-nord, brutal-abri-centre, brutal-plumes, brutal-rafale]
+          - titre: "Les tornades et l'anneau de vent"
+            phases: [brutal-tourbillons, brutal-soeurs, brutal-soyeuse, brutal-oeil]
+
+  extreme:
+    mission: 65
+    deblocage:
+      - texte: "La première quête demande d'avoir vaincu Titan en brutal, dans le Nombril (brutal)."
+        fiab: O
+        source: "sources/game/instances-hurloeil.md#hurloeil-noms"
+      - {quete: 66730}
+      - {quete: 66731}
+    boss:
+      - id: garuda
+        nom: {fr: "Garuda", en: "Garuda"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Tant que les piliers tiennent"
+            phases: [extreme-piliers, extreme-pluie, extreme-abri, extreme-plumes, extreme-soeurs, extreme-rafale]
+          - titre: "Sans les piliers"
+            phases: [extreme-perforante, extreme-bulle, extreme-tornades]
+
+phases:
+  # --- normal
+  normal-piliers:
+    titre: "Protéger les piliers"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 18}
+      dangers:
+        - {forme: cone, x: 50, y: 18, angle: 0, ouverture: 90, rayon: 10}
+        - {forme: cercle, x: 22, y: 52, r: 7}
+      roles: {tank: [[50, 12]], soin: [[22, 52]], dps: [[57, 25], [78, 52]]}
+    consignes:
+      tank: {long: "Les quatre piliers de pierre du milieu serviront d'abri plus tard : il faut les garder debout. Emmenez Garuda au bord de l'arène, loin des piliers ; un guide la tourne vers le nord, dos au groupe : Rafale descendante (Downburst) frappe en cône devant elle, et Roue mauvaise (Wicked Wheel) tout autour d'elle, piliers compris.", court: "Garuda au bord, loin des piliers"}
+      soin: {long: "Ne restez ni près des piliers ni près d'un autre joueur : Lame de vent (Friction) vise un joueur au hasard et blesse aussi tout ce qui est près de lui, piliers compris. Les piliers serviront d'abri plus tard : il faut les garder debout.", court: "Loin des piliers et des autres"}
+      dps: {long: "Ne restez ni près des piliers ni devant Garuda. Lame de vent (Friction) vise un joueur au hasard et blesse tout ce qui est près de lui, piliers compris : si vous attaquez de loin, écartez-vous des autres. Les piliers serviront d'abri plus tard : il faut les garder debout.", court: "Loin des piliers, pas devant Garuda"}
+
+  normal-sillage:
+    titre: "Le souffle en ligne droite"
+    quand: "De temps en temps, tout le combat"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 20}
+      dangers:
+        - {forme: bande, x1: 50, y1: 20, x2: 50, y2: 9, largeur: 8}
+      fleches: [[50, 13, 61, 16]]
+      roles: {tank: [[50, 13]], soin: [[22, 52]], dps: [[57, 27], [78, 52]]}
+    consignes:
+      tous: {long: "Sillage (Slipstream) : Garuda prépare un souffle en ligne droite devant elle, qui fait très mal et étourdit. Rien ne s'allume au sol : regardez sa barre d'incantation, et faites un pas de côté. Si votre job a une action qui interrompt une incantation, elle marche ici.", court: "Sillage : un pas de côté"}
+
+  normal-abri:
+    titre: "S'abriter derrière un pilier"
+    quand: "Vers 75 % de sa vie, puis au moins une autre fois"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 10}
+      dangers:
+        - {forme: cone, x: 50, y: 10, angle: 180, ouverture: 150, rayon: 82}
+      surs:
+        - {x: 35, y: 45, r: 5}
+        - {x: 64, y: 46, r: 5}
+        - {x: 40, y: 67, r: 5}
+        - {x: 66, y: 70, r: 5}
+      roles: {tank: [[35, 45]], soin: [[64, 46]], dps: [[40, 67], [66, 70]]}
+    consignes:
+      tous: {long: "Garuda disparaît quelques secondes, reparaît sur un côté de l'arène et lance Chant du mistral (Mistral Song) : un souffle qui traverse toute la salle et blesse très lourdement tous ceux qu'elle voit. Dès qu'elle disparaît, courez derrière un pilier ; quand elle reparaît, placez-vous de façon que le pilier soit entre elle et vous. Elle recommence au moins une fois avant la grande rafale, d'un autre côté : regardez où elle reparaît. Le schéma la montre au nord, en exemple.", court: "Un pilier entre Garuda et vous"}
+
+  normal-plumes:
+    titre: "Les plumes qui attaquent les piliers"
+    quand: "Après chaque Chant du mistral"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 18}
+      objets:
+        - {x: 32, y: 33, etiquette: "plume"}
+        - {x: 67, y: 34, etiquette: "plume"}
+        - {x: 35, y: 65, etiquette: "plume"}
+        - {x: 70, y: 67, etiquette: "plume"}
+      roles: {tank: [[50, 12]], soin: [[18, 52]], dps: [[22, 37], [78, 39]]}
+    consignes:
+      tank: {long: "Garuda fait apparaître des plumes lacérantes (Razor Plumes), qui s'en prennent aux piliers. Gardez Garuda au bord, loin des piliers, pendant que les DPS s'occupent des plumes.", court: "Garuda toujours loin des piliers"}
+      soin: {long: "Des plumes lacérantes (Razor Plumes) apparaissent et s'en prennent aux piliers. Éloignez-vous des piliers dès que le souffle est passé : ce sont les DPS qui s'occupent des plumes.", court: "Écartez-vous des piliers"}
+      dps: {long: "Laissez Garuda et tuez tout de suite les plumes lacérantes (Razor Plumes) : laissées en vie, elles abîment les piliers. Le second groupe arrive dispersé sur les côtés de la salle : tuez-les une par une.", court: "Les plumes d'abord, avant Garuda"}
+
+  normal-rafale:
+    titre: "La grande rafale"
+    quand: "Vers la moitié de sa vie"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 30]], soin: [[30, 62]], dps: [[70, 62], [50, 74]]}
+    consignes:
+      tank: {long: "Garuda se place au centre et lance Rafale aérienne (Aerial Blast) sur tout le groupe. Ce qui compte, c'est l'état des piliers : plus ils sont abîmés, plus elle fait mal. Continuez de tenir Garuda.", court: "Tenez Garuda : les piliers comptent"}
+      soin: {long: "Rafale aérienne (Aerial Blast) blesse lourdement tout le groupe, d'autant plus que les piliers sont abîmés. Remontez la vie de tout le monde avant, et soignez tout le groupe juste après.", court: "Tout le monde soigné, avant et après"}
+      dps: {long: "Rafale aérienne (Aerial Blast) frappe tout le groupe : ce sont les piliers gardés debout qui la rendent supportable. Continuez d'attaquer Garuda.", court: "Ce sont les piliers qui protègent"}
+
+  normal-oeil:
+    titre: "L'anneau de vent"
+    quand: "Juste après la Rafale aérienne, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+      roles: {tank: [[50, 37]], soin: [[42, 58]], dps: [[57, 50], [58, 60]]}
+    consignes:
+      tank: {long: "Œil du cyclone (Eye of the Storm) : un anneau de vent couvre le pourtour de l'arène jusqu'à la fin et blesse très lourdement quiconque y entre. Déplacez Garuda le moins possible : il reste peu de place pour esquiver Sillage (Slipstream).", court: "Bougez Garuda le moins possible"}
+      soin: {long: "Œil du cyclone (Eye of the Storm) : un anneau de vent couvre le pourtour de l'arène jusqu'à la fin et blesse très lourdement quiconque y entre. Restez au centre, sans vous coller aux autres.", court: "Restez au centre de l'arène"}
+      dps: {long: "Œil du cyclone (Eye of the Storm) : un anneau de vent couvre le pourtour de l'arène jusqu'à la fin et blesse très lourdement quiconque y entre. Restez au centre.", court: "Restez au centre de l'arène"}
+
+  normal-fin:
+    titre: "Garuda se déplace encore"
+    quand: "Dans l'anneau de vent, jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-hurloeil.md#hurloeil-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 120, rayon: 24}
+      fleches: [[44, 62, 38, 44], [58, 62, 62, 44]]
+      roles: {tank: [[50, 40]], soin: [[38, 44]], dps: [[62, 44], [56, 38]]}
+    consignes:
+      tous: {long: "Les piliers ne servent plus d'abri, et ces deux attaques font très mal. Quand Garuda se téléporte au centre, elle lance Chant du mistral (Mistral Song) devant elle : passez derrière elle ou sur ses côtés. Quand elle se téléporte vers un bord, elle lance Cri du mistral (Mistral Shriek) tout autour d'elle : éloignez-vous d'elle aussitôt, sans entrer dans l'anneau. Vers le quart de sa vie, des plumes lacérantes (Razor Plumes) attaquent les joueurs : tuez-les vite.", court: "Au centre : derrière. Au bord : loin"}
+
+  # --- brutal
+  brutal-piliers:
+    titre: "Protéger les piliers"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 18}
+      dangers:
+        - {forme: cone, x: 50, y: 18, angle: 0, ouverture: 90, rayon: 10}
+        - {forme: cercle, x: 20, y: 44, r: 7}
+      roles: {tank: [[50, 12], [62, 22]], soin: [[20, 44], [80, 44]], dps: [[44, 25], [55, 26], [20, 64], [80, 64]]}
+    consignes:
+      tank: {long: "Les quatre piliers de pierre doivent rester debout : ils servent d'abri, puis décident des dégâts de la grande rafale. Tenez Garuda au bord nord de l'arène, loin des piliers. Sillage (Slipstream), son souffle en ligne droite, étourdit : il ne doit toucher que vous, et vous pouvez l'éviter en sortant de devant elle le temps du souffle.", court: "Garuda au bord nord, loin des piliers"}
+      soin: {long: "Écartez-vous des piliers et des autres joueurs : Lame de vent (Friction) vise un joueur au hasard et blesse tout ce qui est près de lui, piliers compris. Les piliers doivent rester debout.", court: "Loin des piliers et des autres"}
+      dps: {long: "Écartez-vous des piliers et les uns des autres : Lame de vent (Friction) vise un joueur au hasard et blesse tout ce qui est près de lui, piliers compris ; Roue mauvaise (Wicked Wheel) frappe tout autour de Garuda. Ne passez jamais devant elle : Sillage (Slipstream) étourdit.", court: "Écartés, loin des piliers"}
+
+  brutal-abri-nord:
+    titre: "Premier souffle : au sud des piliers"
+    quand: "À la première disparition de Garuda"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 10}
+      dangers:
+        - {forme: cone, x: 50, y: 10, angle: 180, ouverture: 150, rayon: 82}
+      surs:
+        - {x: 35, y: 45, r: 5}
+        - {x: 64, y: 46, r: 5}
+        - {x: 40, y: 67, r: 5}
+        - {x: 66, y: 70, r: 5}
+      roles: {tank: [[35, 45], [64, 46]], soin: [[40, 67], [66, 70]], dps: [[32, 52], [67, 53], [39, 75], [68, 78]]}
+    consignes:
+      tous: {long: "Garuda disparaît, puis reparaît au bord nord et lance Chant du mistral (Mistral Song) : un souffle qui traverse toute l'arène. Dès qu'elle disparaît, courez vous placer juste au sud d'un pilier, pour qu'il soit entre elle et vous. D'après un guide, un joueur touché qui n'est pas tank est mis K.-O. d'un coup. Elle recommence à peu près toutes les minutes.", court: "Au sud d'un pilier dès qu'elle disparaît"}
+
+  brutal-abri-centre:
+    titre: "Deuxième souffle : depuis le centre"
+    quand: "À la deuxième disparition de Garuda"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 41}
+      surs:
+        - {x: 31, y: 31, r: 5}
+        - {x: 68, y: 32, r: 5}
+        - {x: 34, y: 66, r: 5}
+        - {x: 71, y: 68, r: 5}
+      roles: {tank: [[31, 31], [68, 32]], soin: [[34, 66], [71, 68]], dps: [[25, 25], [74, 26], [28, 72], [77, 73]]}
+    consignes:
+      tous: {long: "Cette fois Garuda reparaît au centre, entre les quatre piliers, et son souffle, Cri du mistral (Mistral Shriek), part dans toutes les directions. Placez-vous à l'extérieur d'un pilier, pour qu'il soit entre elle et vous. D'après un guide, si elle n'est pas encore tombée à la moitié de sa vie, un troisième souffle vient de l'est.", court: "À l'extérieur d'un pilier"}
+
+  brutal-plumes:
+    titre: "Les plumes qui attaquent les piliers"
+    quand: "Après chaque souffle"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 18}
+      objets:
+        - {x: 32, y: 33, etiquette: "plume"}
+        - {x: 67, y: 34, etiquette: "plume"}
+        - {x: 35, y: 65, etiquette: "plume"}
+        - {x: 70, y: 67, etiquette: "plume"}
+      roles: {tank: [[50, 11], [64, 17]], soin: [[16, 50], [84, 50]], dps: [[22, 37], [78, 39], [25, 72], [80, 70]]}
+    consignes:
+      tank: {long: "Dès que le souffle est passé, le tank principal ramène Garuda au bord nord, loin des piliers. Des plumes lacérantes (Razor Plumes) apparaissent et attaquent les piliers : les DPS s'en occupent.", court: "Garuda de retour au bord nord"}
+      soin: {long: "Dès que le souffle est passé, écartez-vous des piliers : Lame de vent (Friction) suit de près. Des plumes lacérantes (Razor Plumes) attaquent les piliers : les DPS s'en occupent.", court: "Écartez-vous des piliers"}
+      dps: {long: "Tuez tout de suite les plumes lacérantes (Razor Plumes), avec vos attaques de zone : laissées en vie, elles abîment les piliers. Juste avant la grande rafale, d'autres apparaissent sur le pourtour : tuez-les aussi.", court: "Attaques de zone sur les plumes"}
+
+  brutal-rafale:
+    titre: "La grande rafale"
+    quand: "Vers la moitié de sa vie"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[40, 20], [30, 28]], soin: [[16, 46], [17, 55]], dps: [[22, 38], [24, 62], [34, 32], [27, 44]]}
+    consignes:
+      tank: {long: "Garuda va au centre et lance Rafale aérienne (Aerial Blast) sur tout le groupe : moins il reste de piliers debout, plus elle fait mal. Inutile de se cacher. Placez-vous déjà au nord-ouest : c'est là que vous tiendrez Garuda ensuite.", court: "Placez-vous déjà au nord-ouest"}
+      soin: {long: "Rafale aérienne (Aerial Blast) fait de très gros dégâts à tout le groupe, d'autant plus qu'il reste peu de piliers. Tout le monde doit avoir toute sa vie avant, et un soin de groupe doit partir juste après. Placez-vous déjà à l'ouest.", court: "Vie pleine avant, soin de groupe après"}
+      dps: {long: "Rafale aérienne (Aerial Blast) frappe tout le groupe et ne s'esquive pas : inutile de se cacher, ce sont les piliers encore debout qui la rendent supportable. Un guide estime qu'il faut en avoir gardé la moitié pour y survivre. Placez-vous déjà à l'ouest de l'arène pour la suite.", court: "Inutile de se cacher : à l'ouest"}
+
+  brutal-tourbillons:
+    titre: "Les tornades"
+    quand: "Après la Rafale aérienne, puis en alternance"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 32, y: 27}
+      fleches: [[36, 19, 66, 17], [13, 44, 19, 28]]
+      roles: {tank: [[27, 20], [43, 26]], soin: [[12, 48], [13, 57]], dps: [[38, 34], [29, 36], [17, 39], [17, 66]]}
+    consignes:
+      tank: {long: "Grand tourbillon (Great Whirlwind) : trois tornades apparaissent, signalées par des cercles verts ; y entrer, c'est subir des dégâts énormes. Tenez Garuda au nord-ouest. Plus tard les tornades se mettent à tourner : avancez alors le long du bord, dans le sens des aiguilles d'une montre, à pas réguliers, en emmenant Garuda.", court: "Garuda au nord-ouest, hors des tornades"}
+      soin: {long: "Grand tourbillon (Great Whirlwind) : trois tornades, signalées par des cercles verts. N'y entrez jamais : les dégâts sont énormes. Tenez-vous contre le bord ouest, puis suivez le groupe le long du bord, dans le sens des aiguilles d'une montre, quand les tornades se mettent à tourner.", court: "Jamais dans les cercles verts"}
+      dps: {long: "Grand tourbillon (Great Whirlwind) : trois tornades, signalées par des cercles verts. N'y entrez jamais. Si vous attaquez de loin, tenez-vous contre le bord ouest ; quand les tornades se mettent à tourner, tout le monde avance le long du bord, dans le sens des aiguilles d'une montre.", court: "Jamais dans les cercles verts"}
+
+  brutal-soeurs:
+    titre: "Suparna et Chirada : le trait vert d'abord"
+    quand: "Quand Garuda disparaît, pendant les tornades"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 82}
+      objets:
+        - {x: 33, y: 71, etiquette: "vert"}
+        - {x: 70, y: 66, etiquette: "rouge"}
+      roles: {tank: [[50, 89], [77, 62]], soin: [[18, 50], [27, 56]], dps: [[24, 65], [42, 64], [25, 78], [41, 79]]}
+    consignes:
+      tank: {long: "Garuda reparaît au sud avec Suparna et Chirada, qui ont des attaques semblables aux siennes. L'une est reliée à Garuda par un trait rouge et augmente ses dégâts : le second tank la prend aussitôt et la tourne dos au groupe. Le tank principal garde Garuda : c'est le moment où elle frappe le plus fort, gardez pour cet instant vos actions qui réduisent les dégâts.", court: "Second tank sur le trait rouge"}
+      soin: {long: "Garuda revient avec deux ennemies, Suparna et Chirada. C'est le moment du combat où les dégâts sont les plus forts : un soigneur s'occupe du tank principal, l'autre du groupe, que Lame de vent (Friction) et Roue mauvaise (Wicked Wheel) touchent souvent.", court: "Un sur le tank, un sur le groupe"}
+      dps: {long: "Garuda revient avec deux ennemies, Suparna et Chirada. Regardez la couleur du trait, pas le nom : traits et noms sont répartis au hasard. Tuez d'abord celle qui est reliée à Garuda par un trait vert, car elle la soigne ; puis celle au trait rouge. Si elles vivent trop longtemps, elles lancent Cri du mistral (Mistral Shriek).", court: "Trait vert d'abord, puis le rouge"}
+
+  brutal-soyeuse:
+    titre: "La plume qui endort"
+    quand: "Quand les tornades tournent"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    consignes:
+      tous: {long: "Pendant que le groupe avance le long du bord, des plumes lacérantes (Razor Plumes) et une seule plume soyeuse (Satin Plume), violette, apparaissent. Tuez la plume soyeuse au plus vite : sinon elle endort tout le groupe. Laissez les plumes lacérantes, peu dangereuses à ce moment, et revenez sur Garuda.", court: "Tuez la plume violette, vite"}
+
+  brutal-oeil:
+    titre: "L'anneau de vent"
+    quand: "Quand les tornades s'effacent, puis en alternance"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-brutal"
+    schema:
+      boss: {x: 50, y: 68}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+      objets:
+        - {x: 30, y: 52, etiquette: "vert"}
+        - {x: 71, y: 52, etiquette: "rouge"}
+      roles: {tank: [[50, 60], [63, 46]], soin: [[50, 45], [54, 35]], dps: [[37, 42], [38, 60], [41, 51], [33, 45]]}
+    consignes:
+      tank: {long: "Dès que les tornades s'effacent, courez au milieu : Œil du cyclone (Eye of the Storm) couvre le pourtour d'un anneau de vent. Garuda disparaît et revient au sud, Suparna et Chirada à l'est et à l'ouest : le second tank prend celle au trait rouge, du côté où elle arrive.", court: "Au milieu ; second tank sur le rouge"}
+      soin: {long: "Dès que les tornades s'effacent, courez au milieu de la salle et restez-y : l'anneau de vent blesse très lourdement. Placez-vous au milieu ou côté nord, d'où vous pouvez soigner tout le monde.", court: "Au milieu dès que les tornades cessent"}
+      dps: {long: "Dès que les tornades s'effacent, courez au milieu de la salle : l'anneau de vent blesse très lourdement. Suparna et Chirada reviennent : trait vert d'abord, comme avant. Ensuite l'anneau s'efface, les tornades reprennent, et le combat alterne ainsi jusqu'à la fin.", court: "Au milieu, puis trait vert d'abord"}
+
+  # --- extrême
+  extreme-piliers:
+    titre: "Protéger les piliers"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cone, x: 50, y: 24, angle: 0, ouverture: 90, rayon: 10}
+      roles: {tank: [[50, 16], [63, 20]], soin: [[45, 50], [55, 50]], dps: [[42, 31], [58, 32], [50, 44], [50, 57]]}
+    consignes:
+      tank: {long: "Comme dans les autres versions, les piliers doivent rester debout : sans eux, la grande rafale met toute l'équipe K.-O. Tenez Garuda côté nord ; un guide la place entre les deux piliers du haut. Sillage (Slipstream), son souffle frontal, étourdit et fait très mal : évitez-le.", court: "Garuda côté nord ; évitez Sillage"}
+      soin: {long: "Un guide place tous ceux qui ne se battent pas au corps à corps au centre exact de l'arène, entre les quatre piliers : Lame de vent (Friction), qui vous vise, ne touche alors aucune pierre.", court: "Au centre exact, entre les piliers"}
+      dps: {long: "Si vous attaquez de loin, placez-vous au centre exact de l'arène, entre les quatre piliers, pour que Lame de vent (Friction) ne touche aucune pierre. Au corps à corps, restez sur Garuda, jamais devant elle.", court: "À distance : centre exact"}
+
+  extreme-pluie:
+    titre: "Les cercles quand Garuda s'envole"
+    quand: "Chaque fois que Garuda disparaît"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 24, r: 8}
+        - {forme: cercle, x: 40, y: 32, r: 7}
+        - {forme: cercle, x: 60, y: 32, r: 7}
+      fleches: [[50, 16, 30, 19], [42, 31, 27, 42], [58, 32, 73, 43]]
+      roles: {tank: [[50, 16], [66, 17]], soin: [[45, 50], [55, 50]], dps: [[42, 31], [58, 32], [50, 44], [50, 57]]}
+    consignes:
+      tank: {long: "Pluie de plumes (Feather Rain) : dès que Garuda s'envole, des cercles apparaissent au sol, là où elle se trouvait. Ils frappent vite : écartez-vous aussitôt, puis filez derrière un pilier.", court: "Elle s'envole : écartez-vous"}
+      soin: {long: "Pluie de plumes (Feather Rain) pose Brûlure du vent (Windburn), des dégâts qui durent. Un guide, ancien, dit que l'effet se cumule et conseille de le retirer avec Guérison (Esuna).", court: "Soignez la Brûlure du vent"}
+      dps: {long: "Pluie de plumes (Feather Rain) : dès que Garuda s'envole, éloignez-vous de l'endroit où elle était. Les cercles frappent vite et laissent Brûlure du vent (Windburn), des dégâts qui durent.", court: "Elle s'envole : écartez-vous"}
+
+  extreme-abri:
+    titre: "S'abriter derrière un pilier"
+    quand: "Quand Garuda reparaît"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      boss: {x: 90, y: 50}
+      dangers:
+        - {forme: cone, x: 90, y: 50, angle: 270, ouverture: 150, rayon: 82}
+      surs:
+        - {x: 30, y: 36, r: 5}
+        - {x: 53, y: 36, r: 5}
+        - {x: 33, y: 60, r: 5}
+        - {x: 57, y: 65, r: 5}
+      roles: {tank: [[30, 36], [53, 36]], soin: [[33, 60], [57, 65]], dps: [[22, 34], [45, 33], [25, 62], [49, 69]]}
+    consignes:
+      tous: {long: "Garuda reparaît et lance Chant du mistral (Mistral Song) : placez-vous derrière un pilier, pour qu'il soit entre elle et vous. Un guide la fait reparaître chaque fois à un autre endroit du bord, en tournant dans le sens des aiguilles d'une montre : regardez où elle se pose avant de choisir votre pilier. Le schéma la montre à l'est, en exemple.", court: "Un pilier entre Garuda et vous"}
+
+  extreme-plumes:
+    titre: "La plume soyeuse, puis les autres"
+    quand: "Après chaque Chant du mistral"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    consignes:
+      tous: {long: "Garuda fait apparaître des plumes lacérantes (Razor Plumes) et une plume soyeuse (Satin Plume). Tuez d'abord la plume soyeuse : sinon elle endort tout le groupe. Tuez ensuite toutes les plumes lacérantes, qui s'en prennent aux piliers : sans piliers, l'équipe ne survit pas à la grande rafale.", court: "Plume soyeuse d'abord, puis les autres"}
+
+  extreme-soeurs:
+    titre: "Séparer Suparna et Chirada"
+    quand: "Vers 75 % de la vie de Garuda"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      boss: {x: 50, y: 20}
+      objets:
+        - {x: 63, y: 23, etiquette: "Suparna"}
+        - {x: 50, y: 76, etiquette: "Chirada"}
+      roles: {tank: [[50, 12], [50, 88]], soin: [[45, 50], [55, 50]], dps: [[38, 72], [62, 72], [50, 43], [50, 57]]}
+    consignes:
+      tank: {long: "Suparna et Chirada apparaissent. Proches l'une de l'autre, elles deviennent bien plus résistantes : le tank principal garde Garuda et Suparna, le second emmène Chirada à l'autre bout de l'arène. Roue mauvaise (Wicked Wheel), autour de Garuda et autour de Suparna, fait très mal : écartez-vous quand elle part, et gardez pour ce moment vos actions qui réduisent les dégâts.", court: "Chirada à l'autre bout de l'arène"}
+      soin: {long: "Le tank principal subit Garuda et Suparna à la fois, le second tank la Rafale descendante (Downburst) de Chirada, un cône très puissant. Restez là où Lame de vent (Friction) ne touchera pas les piliers.", court: "Deux tanks à soigner, éloignés"}
+      dps: {long: "Tuez-les l'une après l'autre, toutes sur la même : la plupart des guides lus commencent par Chirada. Tant que l'une des deux vit, un guide dit Garuda insensible aux coups. Près de Suparna ou de Garuda, écartez-vous de Roue mauvaise (Wicked Wheel) : elle peut mettre K.-O. d'un coup. Un guide prévient qu'il faut les avoir tuées toutes les deux avant la grande rafale.", court: "L'une après l'autre, avant la rafale"}
+
+  extreme-rafale:
+    titre: "La grande rafale"
+    quand: "À la fin de la partie avec Suparna et Chirada"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 40], [41, 45]], soin: [[59, 45], [50, 60]], dps: [[42, 56], [58, 56], [36, 50], [64, 50]]}
+    consignes:
+      tous: {long: "Garuda va au centre et lance Rafale aérienne (Aerial Blast) sur tout le groupe. Impossible de l'esquiver : regroupez-vous au centre pour être soignés ensemble. S'il reste trop peu de piliers, toute l'équipe est mise K.-O. ; un guide ajoute qu'il en va de même si Suparna ou Chirada est encore en vie à ce moment.", court: "Groupés au centre pour la rafale"}
+
+  extreme-perforante:
+    titre: "La plume à garder en vie"
+    quand: "Après la grande rafale, dans l'anneau de vent"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      boss: {x: 50, y: 38}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+      objets:
+        - {x: 60, y: 59, etiquette: "perforante"}
+      roles: {tank: [[50, 30], [67, 54]], soin: [[36, 56], [44, 65]], dps: [[41, 43], [59, 43], [33, 47], [53, 69]]}
+    consignes:
+      tank: {long: "Les piliers sont détruits et un anneau de vent couvre le pourtour : restez au milieu. Une plume perforante (Spiny Plume) arrive : elle pose sur sa cible Basse pression (Thermal Low), qui se cumule. À trois cumuls, Super cyclone (Super Cyclone) frappe tout le groupe, assez fort pour mettre l'équipe K.-O. : dès que l'un de vous en a deux, l'autre reprend la plume avec Provocation (Provoke).", court: "Échange de la plume à 2 cumuls"}
+      soin: {long: "Un anneau de vent couvre le pourtour : restez au milieu. Le tank qui tient la plume perforante (Spiny Plume) porte Basse pression (Thermal Low), des dégâts de vent qui durent : surveillez-le.", court: "Au milieu ; surveillez le tank"}
+      dps: {long: "Restez au milieu, hors de l'anneau de vent. Tuez les plumes lacérantes (Razor Plumes), mais pas la plume perforante (Spiny Plume) : elle servira d'abri. Un guide conseille de l'amener à peu de vie, sans la tuer, puis de revenir sur Garuda.", court: "Ne tuez pas la plume perforante"}
+
+  extreme-bulle:
+    titre: "Tuer la plume et entrer dans la bulle"
+    quand: "Quand Garuda disparaît"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+      surs:
+        - {x: 59, y: 56, r: 9}
+      objets:
+        - {x: 59, y: 56, etiquette: "bulle"}
+      fleches: [[40, 44, 54, 53], [50, 34, 57, 49]]
+    consignes:
+      tous: {long: "Dès que Garuda disparaît, tuez la plume perforante (Spiny Plume), ni plus tôt ni plus tard. Elle explose en mourant : écartez-vous de l'explosion, puis entrez tous dans la bulle qu'elle laisse au sol. Dedans, l'attaque de Garuda qui suit devient supportable ; dehors, elle met K.-O.", court: "Garuda disparaît : plume, puis bulle"}
+
+  extreme-tornades:
+    titre: "Les tornades et les quatre coins sûrs"
+    quand: "En alternance avec l'anneau de vent, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-hurloeil.md#hurloeil-extreme"
+    schema:
+      surs:
+        - {x: 36, y: 36, r: 8}
+        - {x: 63, y: 37, r: 8}
+        - {x: 39, y: 61, r: 8}
+        - {x: 66, y: 64, r: 8}
+      objets:
+        - {x: 27, y: 29, etiquette: "Suparna"}
+        - {x: 75, y: 71, etiquette: "Chirada"}
+      roles: {tank: [[34, 31], [68, 70]], soin: [[41, 34], [61, 67]], dps: [[33, 40], [41, 42], [61, 59], [69, 61]]}
+    consignes:
+      tank: {long: "De grandes tornades fixes couvrent l'arène : il reste quatre zones sûres, au nord-ouest, au nord-est, au sud-ouest et au sud-est ; un guide les situe près de l'emplacement des anciens piliers, comme sur le schéma. Suparna, Chirada et une plume perforante (Spiny Plume) reviennent : mêmes consignes. Tenez Suparna et Chirada dans deux zones opposées, et échangez-vous la plume à deux cumuls.", court: "Suparna et Chirada à l'opposé"}
+      soin: {long: "Placez-vous dans une des quatre zones sûres, au nord-ouest, au nord-est, au sud-ouest ou au sud-est. Si le groupe se répartit sur deux zones, il faut un soigneur dans chacune.", court: "Un soigneur par groupe"}
+      dps: {long: "Restez dans une zone sûre. Tuez Suparna et Chirada l'une après l'autre : un guide compte un peu plus d'une minute avant la prochaine grande rafale. Gardez la plume perforante (Spiny Plume) en vie jusqu'à ce que Garuda disparaisse, puis tuez-la et entrez dans la bulle. Le combat alterne ensuite anneau de vent et tornades jusqu'à la fin.", court: "Zone sûre, puis la bulle"}
