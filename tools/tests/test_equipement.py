@@ -227,7 +227,7 @@ def test_fichier_reel_se_construit():
     tenacite = next(e for e in resultat["materia"]["effets"] if e["stat"] == "tenacite")
     assert tenacite["roles"] == ["tank"] and "roles" not in coups_nets
     soigneur = resultat["roles"]["soigneur"]
-    assert soigneur["brouillon"] is True and soigneur["vitesse"] == "Célérité" and tank["vitesse"] == "Vivacité"
+    assert soigneur["brouillon"] is False and soigneur["vitesse"] == "Célérité" and tank["vitesse"] == "Vivacité"
     assert [job["id"] for job in soigneur["jobs"]] == ["mage-blanc", "erudit", "astromancien", "sage"]
     soins = {job["id"]: job for job in soigneur["jobs"]}
     assert soins["erudit"]["points"] == "2,40 s demande 1 212 points de Célérité."
@@ -236,7 +236,7 @@ def test_fichier_reel_se_construit():
     assert soins["mage-blanc"]["paliers"] == [] and soins["sage"]["paliers"] == []
     assert [c["nom"] for c in soigneur["ordre"] if c["a_part"]] == ["Piété", "Célérité"]
     assert "13 ou 14 points" in resultat["vivacite"]["explications"][2]["texte"]
-    assert tank["brouillon"] is True
+    assert tank["brouillon"] is False
     assert resultat["echelle_provenance"][0]["notes"] == ["game.guides.niveau-max.equipement-par-paliers"]
     plus_loin = {bloc["titre"]: bloc for bloc in tank["plus_loin"]}
     assert plus_loin["Simuler tout un équipement"]["a_relire"] is False
