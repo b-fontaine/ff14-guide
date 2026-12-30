@@ -140,23 +140,30 @@ def _unites(corps):
     return unites
 
 
+# Du plus fiable au moins fiable : l'étiquette retenue pour un extrait est la pire de celles qui le régissent.
+_RANG_ETIQUETTE = {"O": 0, "R": 1, "V": 1, "M": 2, "?": 3}
+
+
 def _etiquette_de(unite, titre, extrait):
     """Étiquette qui régit `extrait` dans l'unité, ou None si l'extrait n'y est pas.
 
-    C'est la première étiquette qui suit l'extrait ; à défaut, la dernière qui le
-    précède (« Palier de vitesse `[R]` (…) : 2,50 s ») ; à défaut, celle du titre.
+    Sont prises en compte, quand elles existent, la dernière étiquette qui
+    précède l'extrait (« Palier de vitesse `[R]` (…) : 2,50 s »), la première
+    qui le suit (« 2,50 s, déduction `[M]` ») et celles qu'il contient ; on
+    retient la moins fiable. Sans aucune d'elles, celle du titre de section.
     """
     debut = unite.find(extrait)
     if debut < 0:
         return None
     fin = debut + len(extrait)
-    apres = [m.group(1) for m in _ETIQUETTE.finditer(unite) if m.start() >= fin]
-    if apres:
-        return apres[0]
-    avant = [m.group(1) for m in _ETIQUETTE.finditer(unite) if m.end() <= debut]
-    if avant:
-        return avant[-1]
-    return titre or "?"
+    marques = list(_ETIQUETTE.finditer(unite))
+    avant = [m.group(1) for m in marques if m.end() <= debut]
+    apres = [m.group(1) for m in marques if m.start() >= fin]
+    dedans = [m.group(1) for m in marques if m.end() > debut and m.start() < fin]
+    regissent = avant[-1:] + apres[:1] + dedans
+    if not regissent:
+        return titre or "?"
+    return max(regissent, key=_RANG_ETIQUETTE.__getitem__)
 
 
 class _Base:
@@ -226,6 +233,12 @@ def _verifier(base, lieu, entree, obligatoire=True):
             )
         etiquettes.append(etiquette)
     return etiquettes
+
+
+def _sans_a_relire(lieu, entree):
+    """Bloc que la page n'affiche pas « À relire » : il doit être sourcé sur du fiable."""
+    if entree.get("a_relire"):
+        _refuser(lieu, "a_relire refusé ici : la page ne peut pas l'afficher ; sourcer sur du fiable ou retirer le bloc")
 
 
 def _textes(valeur, lieu):
@@ -324,6 +337,7 @@ def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
 def _role(base, ident, role, table, recoupe, stats, objets):
     lieu = f"roles / {ident}"
     for cle, bloc in (role.get("essentiel") or {}).items():
+        _sans_a_relire(f"{lieu} / essentiel / {cle}", bloc)
         _verifier(base, f"{lieu} / essentiel / {cle}", bloc, obligatoire=False)
     ordre = []
     for i, carte in enumerate(role.get("ordre") or []):
@@ -368,6 +382,7 @@ def construire(
 
     vivacite = contenu.get("vivacite") or {}
     recoupe = bool(vivacite.get("recoupe"))
+    _sans_a_relire("vivacite", vivacite)
     _verifier(base, "vivacite", vivacite, obligatoire=recoupe)
     calcul = marches_vivacite()
     table = {m["delai"]: m["seuil"] for m in calcul}
@@ -385,21 +400,25 @@ def construire(
     for cle, bloc in (contenu.get("essentiels") or {}).items():
         if cle not in ids:
             _refuser(f"essentiels / {cle}", "marche inconnue de l'échelle")
+        _sans_a_relire(f"essentiels / {cle}", bloc)
         _verifier(base, f"essentiels / {cle}", bloc, obligatoire=False)
         essentiels[cle] = {"titre": bloc.get("titre", ""), "texte": bloc.get("texte", ""),
                            "conseil": bool(bloc.get("conseil"))}
 
     evercold = contenu.get("evercold")
     if evercold:
+        _sans_a_relire("evercold", evercold)
         _verifier(base, "evercold", evercold)
         evercold = {"texte": evercold.get("texte", "")}
 
     materia = contenu.get("materia") or {}
+    _sans_a_relire("materia", materia)
     _verifier(base, "materia", materia)
     points = materia.get("points", POINTS_PAR_DEFAUT)
     effets = []
     for i, effet in enumerate(materia.get("effets") or []):
         lieu = f"materia / effets[{i}]"
+        _sans_a_relire(lieu, effet)
         _verifier(base, lieu, effet, obligatoire=False)
         try:
             bas, haut = effet_points(effet.get("stat"), points)
@@ -411,6 +430,7 @@ def construire(
                         "points": points, "effets": effets}
     if materia.get("vivacite"):
         viv = materia["vivacite"]
+        _sans_a_relire("materia / vivacite", viv)
         _verifier(base, "materia / vivacite", viv)
         resultat_materia["vivacite"] = {"nom": _nom_connu("materia / vivacite", viv.get("nom"), stats, "statistique"),
                                         "titre": viv.get("titre", ""), "texte": viv.get("texte", "")}

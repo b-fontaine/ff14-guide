@@ -217,3 +217,87 @@ def test_fichier_reel_se_construit():
     assert (coups_nets["nom"], coups_nets["min"], coups_nets["max"]) == ("Coups nets", 1.0, 1.1)
     assert tank["jauge_illustration"] is True
     assert "tank" not in construire(contenu, RACINE / ".kb", parametres, objets)["roles"]
+
+
+# --- Attribution de l'étiquette qui régit un extrait --------------------------
+
+NOTE_ATTRIBUTION = """---
+id: game.essai.attribution
+perime_apres: 2027-02-19
+---
+- Le guide conseille d'éviter la Vivacité `[R]` ; d'où le délai de base de 2,50 s, déduction `[M]` (voir plus bas).
+
+**Équipement sans raid** `[?]` : guide illisible. Vu : des objets 770 `[R]`.
+
+**Palier de vitesse** `[R]` (guide relu) : 2,50 s par défaut.
+
+Les Coups nets reviennent `[O]` ; le bonus reste fixe `[O]`.
+
+## Paliers `[R]`
+1. **Mathématique** : objets 750-760.
+"""
+
+
+@pytest.fixture
+def kb_attribution(kb):
+    (kb / "game" / "essai" / "attribution.md").write_text(NOTE_ATTRIBUTION, encoding="utf-8")
+    return kb
+
+
+def avec_source_de_geste(extrait, a_relire=False):
+    contenu = contenu_minimal()
+    etape = contenu["roles"]["tank"]["geste"][0]
+    etape["source"] = {"note": "game.essai.attribution", "extrait": extrait}
+    if a_relire:
+        etape["a_relire"] = True
+    return contenu
+
+
+def test_ligne_r_puis_m_refuse_ce_qui_suit_le_r(kb_attribution):
+    construire_essai(avec_source_de_geste("Le guide conseille d'éviter la Vivacité"), kb_attribution)
+    with pytest.raises(ErreurEquipement, match=r"\[M\]"):
+        construire_essai(avec_source_de_geste("d'où le délai de base de 2,50 s"), kb_attribution)
+
+
+def test_extrait_qui_contient_une_etiquette_douteuse_est_refuse(kb_attribution):
+    with pytest.raises(ErreurEquipement, match=r"\[M\]"):
+        construire_essai(avec_source_de_geste("d'où le délai de base de 2,50 s, déduction [M] ("),
+                         kb_attribution)
+
+
+def test_etiquette_douteuse_en_tete_de_paragraphe_regit_la_suite(kb_attribution):
+    with pytest.raises(ErreurEquipement, match=r"\[\?\]"):
+        construire_essai(avec_source_de_geste("guide illisible"), kb_attribution)
+
+
+def test_etiquette_fiable_en_tete_de_paragraphe(kb_attribution):
+    construire_essai(avec_source_de_geste("2,50 s par défaut"), kb_attribution)
+
+
+def test_repli_sur_l_etiquette_du_titre(kb_attribution):
+    construire_essai(avec_source_de_geste("Mathématique : objets 750-760"), kb_attribution)
+
+
+def test_etiquette_officielle_par_champ(kb_attribution):
+    contenu = contenu_minimal()
+    officielle = {"note": "game.essai.attribution", "extrait": "le bonus reste fixe"}
+    contenu["roles"]["tank"]["jobs"][0]["ordre"]["source"] = officielle
+    contenu["roles"]["tank"]["jobs"][0]["paliers"]["source"] = officielle
+    assert construire_essai(contenu, kb_attribution)["roles"]["tank"]["jobs"][0]["etiquette"] == "officielle"
+
+
+@pytest.mark.parametrize("bloc", [
+    lambda c: c["essentiels"]["mathematics"],
+    lambda c: c.setdefault("evercold", {"texte": "Evercold.", "source": FIABLE}),
+    lambda c: c["materia"],
+    lambda c: c["materia"]["effets"][0],
+    lambda c: c["materia"].setdefault("vivacite", {"nom": "Vivacité", "titre": "Rien", "texte": "x", "source": FIABLE}),
+    lambda c: c["roles"]["tank"]["essentiel"]["comprendre"],
+])
+def test_a_relire_refuse_la_ou_la_page_ne_l_affiche_pas(kb, bloc):
+    contenu = contenu_minimal()
+    entree = bloc(contenu)
+    entree["source"] = DOUTEUSE
+    entree["a_relire"] = True
+    with pytest.raises(ErreurEquipement, match="a_relire"):
+        construire_essai(contenu, kb)
