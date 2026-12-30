@@ -1,6 +1,7 @@
-# Sources — équipement : statistiques, marches, plafond par pièce, paliers de vitesse des tanks
+# Sources — équipement : statistiques, marches, plafond par pièce, paliers de vitesse des tanks et des soigneurs
 
 Consulté le 2026-12-30. État du jeu : patch 7.58. Pages relues pour la rubrique Équipement (lot 1, rôle de tank), en reprenant une à une les adresses de l'annexe « Relevés du 2026-12-30 » de `docs/superpowers/specs/2026-12-30-rubrique-equipement-design.md`.
+Lot 2 (rôle de soigneur), même jour : les guides et pages d'équipement The Balance des quatre soigneurs, deux pages d'Allagan Studies (*Functions* relue, *Piety*) et la fonction de vitesse des sorts du code de xivgear ; sections « mage-blanc », « erudit », « astromancien », « sage », « celerite », « piete ».
 Mode de lecture : The Balance et Allagan Studies par un outil de résumé (WebFetch, pas de HTML brut : chiffres relus par question ciblée) ; Console Games Wiki en HTML brut par `curl`, converti en texte. Faits reformulés, sans recopier les guides ; citations limitées à quelques mots.
 
 ## Sources lues
@@ -24,6 +25,16 @@ Mode de lecture : The Balance et Allagan Studies par un outil de résumé (WebFe
 | Console Games Wiki, Materia | https://ffxiv.consolegameswiki.com/wiki/Materia | page modifiée le 2026-04-26 | lue en entier (`curl`) |
 | Console Games Wiki, Attributes | https://ffxiv.consolegameswiki.com/wiki/Attributes | page modifiée le 2026-10-13 | lue en entier (`curl`) |
 | XIVAPI v2, feuille `BaseParam` | https://v2.xivapi.com/api/sheet/BaseParam?rows=22,27,44,45,46,19&language=fr&fields=Name | version de données `a6763f1ad063eb10` | lue |
+| The Balance, White Mage Basic Guide | https://www.thebalanceffxiv.com/jobs/healers/white-mage/basic-guide/ | 7.3, mis à jour le 2025-08-07 (le journal de la page cite pourtant une retouche du 2025-09-15) | lue |
+| The Balance, White Mage Best in Slot | https://www.thebalanceffxiv.com/jobs/healers/white-mage/best-in-slot/ | 7.4, 2025-12-25 | lue ; ensembles sur xivgear.app, titres et phrases d'accompagnement lisibles, aucun chiffre de statistique |
+| The Balance, Scholar Basic Guide | https://www.thebalanceffxiv.com/jobs/healers/scholar/basic-guide/ | 7.4, 2025-12-27 | lue |
+| The Balance, Scholar Best in Slot | https://www.thebalanceffxiv.com/jobs/healers/scholar/best-in-slot/ | 7.55, 2026-08-09 | lue ; titres et texte lisibles, contenu des ensembles non lisible |
+| The Balance, Astrologian Basic Guide | https://www.thebalanceffxiv.com/jobs/healers/astrologian/basic-guide/ | 7.3, 2025-08-07 | lue ; ne traite ni des statistiques ni des matérias |
+| The Balance, Astrologian Best in Slot | https://www.thebalanceffxiv.com/jobs/healers/astrologian/best-in-slot/ | 7.4, 2025-12-27 | lue ; titres et texte lisibles, contenu des ensembles non lisible |
+| The Balance, Sage Basic Guide | https://www.thebalanceffxiv.com/jobs/healers/sage/basic-guide/ | 7.3, 2025-08-07 (journal de la page arrêté en 2022) | lue |
+| The Balance, Sage Best in Slot | https://www.thebalanceffxiv.com/jobs/healers/sage/best-in-slot/ | 7.4, 2025-12-26 | lue ; seuls les titres des ensembles et deux phrases sont lisibles |
+| Allagan Studies, Piety | https://www.akhmorning.com/allagan-studies/stats/piety/ | section « 7.0 », sans date | lue |
+| xivgear, code source, fonction `spsToGcd` | https://github.com/xiv-gear-planner/gear-planner — fichier `packages/xivmath/src/xivmath.ts` | branche `main`, commit `bbb59d0` du 2026-12-22 | lu le 2026-12-30 par `gh api` |
 | Icy Veins | — | — | non relue : l'annexe la dit illisible (HTTP 403), rien n'en est repris |
 | xivgear.app, page de calcul *Skill Speed* | https://math.xivgear.app/math/sks | lue le 2026-12-30 | ouverte dans un navigateur, sans compte ; table « Show By Tier », job WAR, niveaux 100 puis 90 |
 | xivgear, code source (dépôt `xiv-gear-planner/gear-planner`) | https://github.com/xiv-gear-planner/gear-planner — fichiers `packages/xivmath/src/xivmath.ts` et `packages/xivmath/src/xivconstants.ts` | branche `main`, commit `bbb59d0` du 2026-12-22 | lus le 2026-12-30 par `gh api` |
@@ -66,6 +77,69 @@ The Balance, Basic Guide 7.4 (2025-12-17) [R] :
 - Une latence élevée allonge le temps de blocage après chaque action.
 
 The Balance, Best in Slot 7.4 (2025-12-17) [R] : trois ensembles intitulés 2,50, 2,45 et 2,40 ; contenu non lisible dans la page.
+
+## mage-blanc
+
+The Balance, Basic Guide 7.3 (2025-08-07) [R] :
+- Ordre : dégâts magiques de l'arme, très loin devant l'Esprit, lui-même loin devant le reste ; puis Piété « jusqu'au niveau nécessaire » > Critique > Coups nets et Détermination (mis sur le même rang) > Célérité.
+- Piété : elle règle la régénération des PM en combat ; il en faut assez pour lancer des sorts sans interruption tout en soignant et en ressuscitant. La page dit que ce « assez » dépend du contenu et du joueur, et ne donne aucun chiffre.
+- Critique : augmente les dégâts, effets périodiques compris. Détermination : multiplicateur sur les soins et les dégâts, gain moindre que la Critique. Coups nets : aucun effet sur les soins ; un peu plus de dégâts que la Détermination, et les ensembles conseillés sertissent presque toujours des Coups nets plutôt que de la Détermination.
+- Célérité : raccourcit l'incantation et le délai des sorts, augmente un peu les effets périodiques ; la page déconseille d'en sertir à l'aveugle, parce que ses marches ne sont pas évidentes. Aucun délai visé : les seules durées citées sont le délai de base de 2,5 s et l'incantation de 1,5 s du sort de dégâts.
+- Pendant la montée en niveau : ne pas optimiser les sous-statistiques, ne pas sertir.
+- Aucun repas nommé ; une potion d'Esprit paraît dans l'ouverture. Aucun lien vers un calculateur.
+
+The Balance, Best in Slot 7.4 (2025-12-25) [R] :
+- Ensembles hébergés sur xivgear.app. La page dit le Mage blanc assez indifférent au délai entre deux sorts ; qui joue souvent un autre soigneur peut reprendre les ensembles de celui-ci. L'ensemble le plus rapide donne des dégâts plus réguliers, les plus lents plus de variance.
+- Première semaine : une option garde plus de Piété, appréciée en découverte d'un combat ; l'autre donne un peu plus de dégâts.
+- Des titres d'ensembles portent les nombres 2,43, 2,46 et 2,48, et le texte cite 2,41, sans que la page dise ce qu'ils mesurent. Aucun nombre de points de Célérité ou de Piété n'est lisible.
+
+## erudit
+
+The Balance, Basic Guide 7.4 (2025-12-27) [R] :
+- Ordre des statistiques, donné aussi comme ordre de sertissage : dégâts de l'arme > Esprit > Critique > Coups nets = Détermination. Aucune raison donnée.
+- Ni la Célérité ni la Piété ne sont mentionnées. Aucun délai visé (seul le délai de base d'environ 2,5 s est cité), aucun repas, aucun lien vers un calculateur.
+
+The Balance, Best in Slot 7.55 (2026-08-09) [R] :
+- Les ensembles conseillés sont à 2,40 s (arme de raid sadique ou arme relique). La page dit ne pas proposer d'ensemble à 2,50 s à ce palier, pour des raisons de Piété ; des ensembles à 2,31 s donnent plus en simulation que celui à 2,40 s, mais perdent beaucoup de Coups nets et de Critique.
+- Piété : en raid sadique, deux anneaux d'un même type servent à l'éviter ; pour le raid fatal le plus récent, la page juge au contraire qu'en avoir plus est un avantage ; une option de première semaine en garde davantage, utile en découverte. Aucun nombre de points.
+- Un passage dit qu'un délai affiché de 2,50 s peut se comporter comme un délai un peu plus long selon la machine, et qu'un sort périodique de l'ouverture ne tient dans un bonus de groupe qu'en dessous de 2,47 s avec une bonne connexion : détail de raid, non repris dans les notes.
+- Ensembles sur xivgear.app ; la page renvoie aussi à un calculateur de délai tiers.
+
+## astromancien
+
+The Balance, Basic Guide 7.3 (2025-08-07) [R] : la page décrit l'ouverture, les cartes et les sorts ; elle ne donne aucun ordre de statistiques, ne parle ni de Célérité, ni de Piété, ni de matérias, ni de repas, et ne renvoie à aucun calculateur.
+
+The Balance, Best in Slot 7.4 (2025-12-27) [R] :
+- Deux vitesses principales à ce palier : 2,43 s et 2,31 s. La première donne un peu plus de dégâts, d'un écart de moins de 0,1 % que la page dit dans la marge d'erreur ; la seconde s'accorde mieux avec un Érudit ou un Mage blanc dans le groupe.
+- Des ensembles « niveau d'objet maximal » sont proposés pour la Piété et la Vitalité qu'ils ajoutent ; en première semaine, les ensembles à l'anneau donnent plus de PM, ceux à la boucle d'oreille plus de dégâts.
+- Un lien vers xivgear.app ; la page dit que l'outil sait calculer les matérias. Aucun nombre de points lisible.
+- Non retrouvé : l'ancienne note citait une « page 7.55 » disant qu'un délai plus court dépense plus vite les PM. La page lue affiche 7.4 et le résumé obtenu ne contient pas cette phrase.
+
+## sage
+
+The Balance, Basic Guide 7.3 (2025-08-07) [R] :
+- Pas d'ordre complet. Section sur l'équipement et les matérias : Critique partout où c'est possible, Détermination et Coups nets comme choix suivants, parce que le Sage dépend moins de la Célérité que les autres soigneurs.
+- Célérité : le Sage n'a pas à chercher une quantité précise. Aucun délai visé.
+- Piété : le Sage gère bien ses PM, en ajouter est généralement inutile.
+- Aucun repas nommé, aucun lien vers un calculateur.
+
+The Balance, Best in Slot 7.4 (2025-12-26) [R] :
+- Seuls les titres sont lisibles : ils portent les nombres 2,44, 2,39 et 2,45, que la page ne définit pas. Deux phrases : aller moins vite ne convient pas aux ensembles de première semaine, à cause de la Célérité que portent certaines pièces ; les ensembles « 2,39 » donnent plus en simulation à ce palier, pour une question de marches.
+- Aucun hébergeur d'ensembles ni nombre de points lisible dans la page.
+
+## celerite
+
+La statistique de vitesse des sorts s'appelle « Célérité » dans le jeu (`data/cache/parametres.json`, ligne 46 de `BaseParam`, *Spell Speed*) [O] ; les anciennes notes des soigneurs écrivaient « Vitesse de sort ».
+- Allagan Studies, page *Functions*, relue le 2026-12-30 [R] : la fonction de vitesse f(SPD) = ⌊130 × (SPD − SUB) / DIV + 1000⌋ est décrite comme le bonus donné par la Vivacité ou par la Célérité. Une seule formule pour les deux. La page *Speed* ne le redit pas : elle parle seulement du délai « selon la vivacité ou la célérité ».
+- xivgear, `packages/xivmath/src/xivmath.ts`, commit `bbb59d0` [R] : la fonction `spsToGcd` (Célérité) a exactement le même corps que `sksToGcd` (Vivacité), lu le 2026-12-30.
+- Conséquence : à délai de base égal (2,5 s), les seuils en points recoupés pour la Vivacité (section « recoupement-vivacite ») valent pour la Célérité ; deux sources communautaires distinctes le disent, d'où `[V]` dans la note `marches-de-statistiques`. Réserve : la page de calcul de xivgear n'a été lue dans un navigateur que pour la Vivacité ; pour la Célérité, c'est le code qui a été lu.
+- La table du site va de 2,50 à 2,40 s : les dix seuils recoupés. Les délais de 2,39 s et 2,31 s cités par les pages d'équipement sont hors de cette table ; leurs seuils n'ont pas été recoupés.
+
+## piete
+
+- Console Games Wiki, *Attributes* (section « attributs ») [R] : la Piété augmente la régénération des PM en combat et ne s'applique qu'aux soigneurs.
+- Allagan Studies, page *Piety* (section « 7.0 », sans date), lue le 2026-12-30 [R] : fonction f(PIE) = ⌊150 × (PIE − MAIN) / DIV⌋ ; chaque marche ajoute 1 PM au battement de régénération ; sans effet hors soigneur. L'exemple du niveau 100 utilise 440 comme valeur de départ. L'auteur attend que ces valeurs tiennent pour Dawntrail, sans l'avoir vérifié.
+- Les guides relus divergent sur la dose : voir « mage-blanc », « erudit », « astromancien », « sage ».
 
 ## formules
 
@@ -135,6 +209,10 @@ Console Games Wiki, *Attributes* (modifiée le 2026-10-13, lue en entier le 2026
 - Célérité (*Spell Speed*) : raccourcit le délai et l'incantation des sorts, pas des aptitudes ni des techniques d'arme ; même logique de palier que la Vivacité.
 - Piété (*Piety*) : augmente la régénération des PM en combat ; ne s'applique que si le rôle est soigneur.
 - Ténacité : dégâts infligés, soins et dégâts reçus ; ne s'applique que si le rôle est tank. Jugée peu souhaitable, évitée par les matérias et les ensembles conseillés.
+
+## noms-des-materias
+
+`data/cache/objets-equipement.json` (table des objets du jeu téléchargée depuis XIVAPI v2, `language=fr`), lu le 2026-12-30 [O] : Critique = « Matéria de la barbarie maîtrisée XII » (*Savage Aim Materia XII*) ; Coups nets = « Matéria du regard divin XII » (*Heavens' Eye Materia XII*) ; Détermination = « Matéria de la barbarie percutante XII » (*Savage Might Materia XII*) ; Célérité = « Matéria de la célérité XII » (*Quicktongue Materia XII*) ; Piété = « Matéria de piété XII » (*Piety Materia XII*).
 
 ## noms-du-jeu
 

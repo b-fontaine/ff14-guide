@@ -13,6 +13,7 @@ import {
   nombreFr,
   partMateria,
   rolesVisibles,
+  effetsDuRole,
 } from '../src/lib/equipement.ts';
 
 function memoire(initial: Record<string, string> = {}) {
@@ -172,4 +173,10 @@ test('idDeAncre : identifiant décodé, ou null', () => {
 test('idDeAncre : une ancre mal encodée ne lève pas', () => {
   assert.equal(idDeAncre('#%E0'), null);
   assert.equal(idDeAncre('#%'), null);
+});
+
+test('effetsDuRole : un effet réservé ne paraît que sur la page de son rôle', () => {
+  const effets = [{ stat: 'critique' }, { stat: 'tenacite', roles: ['tank'] }];
+  assert.deepEqual(effetsDuRole(effets, 'tank').map((e) => e.stat), ['critique', 'tenacite']);
+  assert.deepEqual(effetsDuRole(effets, 'soigneur').map((e) => e.stat), ['critique']);
 });

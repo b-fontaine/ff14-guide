@@ -7,7 +7,7 @@ import Escalier from '../../components/equipement/Escalier.astro';
 import Jauge from '../../components/equipement/Jauge.astro';
 import FicheJob from '../../components/equipement/FicheJob.astro';
 import { equipement, meta, u, dateFr, rolesEquipement, type RoleEquipement } from '../../lib/site';
-import { estPerime, nombreFr } from '../../lib/equipement';
+import { effetsDuRole, estPerime, nombreFr } from '../../lib/equipement';
 
 type Bloc = { titre: string; texte: string };
 // Clés que tools/equipement.py rend facultatives : absentes, les blocs correspondants ne s'affichent pas.
@@ -15,6 +15,8 @@ type Role = Omit<RoleEquipement, 'essentiel'> & {
   brouillon: boolean;
   essentiel: { comprendre?: Bloc; regler?: Bloc };
   jauge_texte?: string;
+  /** Statistique de vitesse du rôle : Vivacité, ou Célérité pour un rôle qui lance des sorts. */
+  vitesse?: string;
 };
 
 // Un rôle en brouillon n'est construit qu'avec EQUIPEMENT_BROUILLONS=1 (règle partagée : rolesEquipement).
@@ -28,10 +30,12 @@ const role = roles.find(([r]) => r === id)![1];
 const donnees = equipement as typeof equipement & {
   provenance?: { texte: string }[];
   vivacite: { explications?: { texte: string }[] };
-  materia: { vivacite?: { nom: string; titre: string; texte: string } };
+  materia: { vivacite?: { nom: string; titre: string; texte: string }; effets: { roles?: string[] }[] };
 };
 const materia = donnees.materia;
-const vivacite = materia.vivacite;
+// La carte et l'escalier portent le nom de la statistique de vitesse du rôle, pas toujours « Vivacité ».
+const vivacite = materia.vivacite && { ...materia.vivacite, nom: role.vitesse ?? materia.vivacite.nom };
+const effets = effetsDuRole(materia.effets, id);
 const provenance = donnees.provenance ?? [];
 const explications = donnees.vivacite.explications ?? [];
 // Le bandeau « Version de relecture » et le marqueur de brouillon suivent le drapeau du rôle.
@@ -47,7 +51,7 @@ const pourcent = (min: number, max: number) =>
 const TEMPS = [
   { id: 'viser', num: 'Temps 1', titre: 'Quoi faire ensuite', sous: 'Votre prochaine marche', suite: 'Comprendre ce qui compte' },
   { id: 'comprendre', num: 'Temps 2', titre: 'Ce qui compte, et pourquoi', sous: 'Les statistiques, en images', suite: 'Passer à la pratique' },
-  { id: 'regler', num: 'Temps 3', titre: 'Comment optimiser', sous: 'Matérias et repas, pas à pas', suite: 'Revenir au début' },
+  { id: 'regler', num: 'Temps 3', titre: 'Comment optimiser', sous: 'Les matérias, pas à pas', suite: 'Revenir au début' },
 ];
 const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
 ---
@@ -158,7 +162,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
       <h3>Pourquoi : ce qu'une seule matéria vous donne</h3>
       <p class="bloc-intro">Une {materia.nom} ajoute {nombreFr(materia.points)} points. Voici ce qu'ils changent, selon la statistique choisie.</p>
       <ul class="effets" role="list">
-        {materia.effets.map((e) => (
+        {effets.map((e) => (
           <li class="effet carte">
             <p class="effet-nom">{e.nom}</p>
             <p class="effet-val">{pourcent(e.min, e.max)}</p>
@@ -187,7 +191,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
           {explications.map((e) => <li>{e.texte}</li>)}
         </ul>
       )}
-      <Escalier jobs={role.jobs} />
+      <Escalier jobs={role.jobs} nomStat={vivacite?.nom} />
     </div>
 
     <div class="bloc sources">

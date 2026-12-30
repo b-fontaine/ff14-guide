@@ -92,6 +92,7 @@ MOTS_INTERDITS = ["GCD", "BiS", "overmeld", "cap"]
 _ETIQUETTE = re.compile(r"\[(O|R|V|M|\?)\]")
 _LISTE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 _ESPACES = re.compile(r"\s+")
+_SEPARATEUR_TABLEAU = re.compile(r"^\s*\|[\s:|-]+$")
 
 
 class ErreurEquipement(Exception):
@@ -121,8 +122,9 @@ def _cle_nom(nom):
 def _unites(corps):
     """Paragraphes et lignes de liste du corps d'une note, avec l'étiquette du titre qui les couvre.
 
-    Une ligne de liste est une unité ; des lignes ordinaires consécutives forment
-    un paragraphe ; un titre (`#`) termine l'unité en cours et fixe l'étiquette
+    Une ligne de liste est une unité, une ligne de tableau aussi (sans ses barres
+    de bord ; la ligne de tirets est ignorée) ; des lignes ordinaires consécutives
+    forment un paragraphe ; un titre (`#`) termine l'unité en cours et fixe l'étiquette
     de repli des unités qui le suivent (« ## Paliers `[R]` »).
     """
     unites, courant, titre = [], [], None
@@ -139,6 +141,10 @@ def _unites(corps):
             fermer()
             etiquettes = _ETIQUETTE.findall(ligne)
             titre = etiquettes[-1] if etiquettes else None
+        elif ligne.lstrip().startswith("|"):
+            fermer()
+            if not _SEPARATEUR_TABLEAU.match(ligne):
+                unites.append((_normaliser(ligne.strip().strip("|")), titre))
         elif _LISTE.match(ligne):
             fermer()
             unites.append((_normaliser(_LISTE.sub("", ligne)), titre))
@@ -292,7 +298,10 @@ def _milliers(n):
     return f"{n:,}".replace(",", " ")
 
 
-def _texte_points(lieu, paliers, table, recoupe, texte):
+VITESSE_PAR_DEFAUT = "Vivacité"
+
+
+def _texte_points(lieu, paliers, table, recoupe, texte, vitesse=VITESSE_PAR_DEFAUT):
     """Phrase « points » d'une fiche de job, écrite d'après la table des marches.
 
     Sans palier (le guide n'en donne pas), la phrase vient du fichier, sans chiffre.
@@ -307,11 +316,11 @@ def _texte_points(lieu, paliers, table, recoupe, texte):
         _refuser(lieu, "paliers.texte refusé quand des délais sont donnés : la phrase est calculée")
     plus_rapides = [d for d in paliers if d < DELAI_PLUS_LENT]
     if not plus_rapides:
-        return "Aucun point de Vivacité à ajouter : 2,50 s est le délai de départ."
+        return f"Aucun point de {vitesse} à ajouter : 2,50 s est le délai de départ."
     if not recoupe:
         return "Viser " + " ou ".join(_secondes(d) for d in plus_rapides) + "."
     return " ; ".join(
-        f"{_secondes(d)} demande {_milliers(table[d])} points de Vivacité" for d in plus_rapides
+        f"{_secondes(d)} demande {_milliers(table[d])} points de {vitesse}" for d in plus_rapides
     ) + "."
 
 
@@ -321,16 +330,38 @@ def _etiquette_job(etiquettes, a_relire):
     return "officielle" if etiquettes and all(e == "O" for e in etiquettes) else "tierce"
 
 
-def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
+def _texte_fiche(base, lieu, bloc, champ):
+    """Texte libre d'une fiche de job ({texte, source}) ; rend le texte et les étiquettes de ses extraits.
+
+    Un extrait douteux n'est accepté que si le champ dont le texte dépend (ordre
+    ou paliers) porte a_relire, que la fiche affiche.
+    """
+    if not bloc:
+        return "", []
+    if not isinstance(bloc, dict) or not bloc.get("texte"):
+        _refuser(lieu, "texte et source attendus ({texte: \"…\", source: {note, extrait}})")
+    return bloc["texte"], _verifier(base, lieu, {"source": bloc.get("source"), "a_relire": champ.get("a_relire")})
+
+
+def _job(base, lieu, job, ordre_du_role, table, recoupe, stats, vitesse=VITESSE_PAR_DEFAUT):
     ordre = job.get("ordre") or {}
     paliers = job.get("paliers") or {}
     etiq_ordre = _verifier(base, f"{lieu} / ordre", ordre)
     etiq_paliers = _verifier(base, f"{lieu} / paliers", paliers)
+    ordre_note, etiq = _texte_fiche(base, f"{lieu} / ordre / note", ordre.get("note"), ordre)
+    etiq_ordre += etiq
+    pourquoi, etiq = _texte_fiche(base, f"{lieu} / pourquoi", job.get("pourquoi"), paliers)
+    etiq_paliers += etiq
     if ordre.get("a_relire"):
         lignes = ordre_du_role
     else:
-        lignes = [{"nom": _nom_connu(f"{lieu} / ordre", l.get("nom"), stats, "statistique"),
-                   "note": l.get("note", "")} for l in ordre.get("lignes") or []]
+        lignes = []
+        for i, l in enumerate(ordre.get("lignes") or []):
+            ici = f"{lieu} / ordre / lignes[{i}]"
+            # Une ligne qui ajoute une note cite l'extrait qui la confirme ; le nom seul suit la source de l'ordre.
+            if l.get("note"):
+                etiq_ordre += _verifier(base, ici, l)
+            lignes.append({"nom": _nom_connu(ici, l.get("nom"), stats, "statistique"), "note": l.get("note", "")})
         if not lignes:
             _refuser(f"{lieu} / ordre", "lignes manquantes")
     delais = [float(d) for d in paliers.get("delais") or []]
@@ -349,10 +380,10 @@ def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
         "etiquettes": etiquettes,
         "ordre_du_role": bool(ordre.get("a_relire")),
         "ordre": lignes,
-        "ordre_note": ordre.get("note", ""),
+        "ordre_note": ordre_note,
         "paliers": delais,
-        "points": _texte_points(f"{lieu} / paliers", delais, table, recoupe, paliers.get("texte")),
-        "pourquoi": job.get("pourquoi", ""),
+        "points": _texte_points(f"{lieu} / paliers", delais, table, recoupe, paliers.get("texte"), vitesse),
+        "pourquoi": pourquoi,
         "source": job.get("source", ""),
     }
 
@@ -370,7 +401,10 @@ def _role(base, ident, role, table, recoupe, stats, objets):
                       "rang": carte.get("rang", ""), "texte": carte.get("texte", ""),
                       "a_part": bool(carte.get("a_part")), "a_relire": bool(carte.get("a_relire"))})
     ordre_du_role = [{"nom": c["nom"], "note": ""} for c in ordre if not c["a_part"]]
-    jobs = [_job(base, f"{lieu} / jobs / {job.get('id')}", job, ordre_du_role, table, recoupe, stats)
+    # La statistique de vitesse du rôle : Vivacité (techniques d'arme) par défaut, Célérité (sorts) pour qui incante.
+    # Les seuils sont les mêmes : une seule formule pour les deux (note marches-de-statistiques).
+    vitesse = _nom_connu(f"{lieu} / vitesse", role.get("vitesse", VITESSE_PAR_DEFAUT), stats, "statistique")
+    jobs = [_job(base, f"{lieu} / jobs / {job.get('id')}", job, ordre_du_role, table, recoupe, stats, vitesse)
             for job in role.get("jobs") or []]
     jauge = [{"nom": _nom_connu(f"{lieu} / jauge[{i}]", j.get("nom"), stats, "statistique"),
               "base": j["base"], "max": j["max"]} for i, j in enumerate(role.get("jauge") or [])]
@@ -389,7 +423,7 @@ def _role(base, ident, role, table, recoupe, stats, objets):
                           "a_relire": bool(bloc.get("a_relire"))})
     essentiel = {cle: {"titre": b.get("titre", ""), "texte": b.get("texte", "")}
                  for cle, b in (role.get("essentiel") or {}).items()}
-    return {"titre": role.get("titre", ident), "brouillon": bool(role.get("brouillon")), "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
+    return {"titre": role.get("titre", ident), "brouillon": bool(role.get("brouillon")), "vitesse": vitesse, "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
             "jauge": jauge, "jauge_illustration": bool(role.get("jauge_illustration")),
             "jauge_texte": (_texte_source(base, f"{lieu} / jauge_texte", role["jauge_texte"])
                             if role.get("jauge_texte") else ""),
@@ -464,6 +498,12 @@ def construire(contenu: dict, kb: Path, parametres: list[dict], objets: list[dic
             _refuser(lieu, str(erreur))
         effets.append({"stat": effet["stat"], "nom": _nom_connu(lieu, effet.get("nom"), stats, "statistique"),
                        "min": bas, "max": haut, "texte": effet.get("texte", "")})
+        # roles: [tank] réserve l'effet aux pages de ces rôles (la Ténacité n'agit que pour un tank).
+        if effet.get("roles"):
+            for r in effet["roles"]:
+                if r not in (contenu.get("roles") or {}):
+                    _refuser(lieu, f"rôle inconnu dans roles : « {r} »")
+            effets[-1]["roles"] = list(effet["roles"])
     resultat_materia = {"nom": _nom_connu("materia", materia.get("nom"), noms_objets, "objet"),
                         "points": points, "effets": effets}
     if materia.get("vivacite"):

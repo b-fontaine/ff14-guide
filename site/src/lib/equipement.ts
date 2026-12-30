@@ -110,6 +110,11 @@ export function rolesVisibles<R extends { brouillon?: boolean }>(
   return Object.entries(roles).filter(([, r]) => brouillons || r.brouillon === false);
 }
 
+/** Effets de la matéria à montrer sur la page d'un rôle : ceux sans réserve, et ceux réservés à ce rôle (`roles`). */
+export function effetsDuRole<E extends { roles?: string[] }>(effets: E[], role: string): E[] {
+  return effets.filter((e) => !e.roles || e.roles.includes(role));
+}
+
 /** Identifiant visé par une ancre (« #comprendre »), décodé ; null si l'ancre est vide ou mal encodée. */
 export function idDeAncre(hash: string): string | null {
   try {

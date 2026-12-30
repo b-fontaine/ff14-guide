@@ -1,5 +1,5 @@
 ---
-// L'escalier de la vivacité (temps 2). Sans JavaScript : un tableau des marches (délai, seuil s'il existe, jobs qui
+// L'escalier de la statistique de vitesse du rôle (temps 2). Sans JavaScript : un tableau des marches (délai, seuil s'il existe, jobs qui
 // le conseillent). Le script de la page le remplace par l'image manipulable.
 // Sans seuil dans les données (vivacite.recoupe faux) : ni curseur chiffré, ni points manquants, seulement les
 // délais et les paliers conseillés.
@@ -9,13 +9,13 @@ import { nombreFr } from '../../lib/equipement';
 interface Props {
   /** Fiches de job du rôle : leurs paliers conseillés sont marqués sur l'escalier. */
   jobs: { id: string; nom: string; paliers: number[] }[];
+  /** Nom de la statistique de vitesse du rôle (Vivacité, Célérité) ; sans lui, le libellé générique. */
+  nomStat?: string;
 }
-const { jobs } = Astro.props;
+const { jobs, nomStat = 'délai entre deux actions' } = Astro.props;
 const marches = equipement.vivacite.marches as { delai: number; seuil?: number }[];
 // Chiffré seulement si chaque marche porte son seuil.
 const chiffre = equipement.vivacite.recoupe && marches.every((m) => typeof m.seuil === 'number');
-// Bloc facultatif du fichier éditorial : sans lui, le libellé générique.
-const nomStat = (equipement.materia as { vivacite?: { nom: string } }).vivacite?.nom ?? 'délai entre deux actions';
 const delai = (d: number) => `${nombreFr(d, 2)} s`;
 const conseillePour = (d: number) => jobs.filter((j) => j.paliers.includes(d)).map((j) => j.nom);
 
