@@ -1,0 +1,361 @@
+# Le Manoir des Haukke : donjon d'épopée (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-manoir-des-haukke.md (haukke-noms, haukke-normal, haukke-brutal).
+#
+# Limite du format : le manoir a trois niveaux (rez-de-chaussée f1d2/01, 1er étage f1d2/02, sous-sol f1d2/03)
+# et une fiche n'a qu'une carte par difficulté, celle que désigne la mission (le rez-de-chaussée). Donc :
+# - le trajet tracé ne couvre que le rez-de-chaussée, de l'entrée à la porte du Gui ; la suite est dans le texte ;
+# - seul le premier boss du normal (rez-de-chaussée) a une `salle` et un `point` ; le deuxième combat (sous-sol)
+#   et le dernier (1er étage) n'en ont pas, faute de pouvoir citer une autre carte.
+#
+# Trajet et salle : repères posés à l'œil sur la carte f1d2/01 (2048 × 2048, SizeFactor 200), d'après les
+# parcours de CGW, Thonky et Icy Veins et les libellés de la carte (« Foyer », « Red Hall », « Ivy Door »).
+# Seule coordonnée lue : la sentinelle « devant la salle du premier boss » (CGW, 10.6, 11.3, soit 46.8 %, 50.2 %).
+# L'entrée exacte dans le Foyer et l'emplacement des portes des salles sont approximatifs.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle (clavière) ou d'un cadre vide (autres boss).
+brouillon: true
+slug: manoir-des-haukke
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 6
+    renforts: true
+    deblocage:
+      - {quete: 66337}
+    trajet:
+      points:
+        - [57.6, 50.0]   # 0 entrée (Foyer, à l'est), face à l'escalier fermé
+        - [54.2, 50.0]   # 1 couloir, à gauche (au sud) en entrant
+        - [54.2, 53.6]
+        - [55.9, 53.6]   # 3 première salle à gauche : petite clef
+        - [54.2, 53.6]
+        - [54.2, 57.5]   # 5 angle du couloir
+        - [51.8, 57.5]
+        - [51.8, 55.7]   # 7 salle de droite : porte verrouillée à l'intérieur
+        - [48.4, 55.7]   # 8 salle suivante : petite clef
+        - [48.4, 57.5]   # 9 retour dans le couloir par l'autre porte (le couloir est coupé entre les deux salles)
+        - [46.0, 57.5]
+        - [46.0, 50.3]   # 11 devant la porte du Gui ; la salle du boss est à droite (à l'est)
+        - [50.1, 50.0]   # 12 clavière du manoir (Hall de la Rose)
+        - [46.0, 50.3]
+        - [44.9, 50.3]   # 14 porte du Gui, vers le sous-sol
+      consignes:
+        tous: "Le manoir a trois niveaux et la carte ne montre que le rez-de-chaussée : le trajet tracé s'arrête à la porte du Gui (Ivy Door), la suite est décrite ici. 1. Laissez l'escalier fermé par une barrière magique (Sealed Barrier) et prenez le couloir de gauche ; dans la première salle à gauche, ramassez une petite clef (Tiny Key). 2. À l'angle du couloir, la salle de droite a une porte verrouillée (Locked Door) : ouvrez-la avec la clef, prenez la petite clef de la salle suivante et ressortez dans le couloir de ce côté. 3. Suivez le couloir sans vous occuper des autres portes jusqu'à la porte du Gui : la salle du premier boss est à droite. 4. Après le boss, ramassez la clef du Gui (Green Key). Une porte s'ouvre derrière lui : ne la prenez pas, ressortez par où vous êtes entrés et ouvrez la porte du Gui. 5. Au sous-sol, ramassez au passage la petite clef au pied de l'escalier, partez à gauche et faites le tour sans entrer dans les salles, jusqu'à la salle du sud, juste avant une pente de gravats : une petite clef l'ouvre, la clef de l'Œillet (Yellow Key) est dedans. 6. Montez la pente, revenez à la porte de l'Œillet (Carnation Door) et ouvrez-la : c'est le deuxième combat. 7. Ramassez le parchemin ensanglanté (Bloody Parchment), puis touchez la décharge éthérée (Aetherial Flow) : elle vous ramène à l'entrée. 8. Montez l'escalier et touchez la barrière magique. En haut, frappez la sentinelle du manoir (Manor Sentry) jusqu'à ce qu'elle s'enfuie : la porte du dernier boss s'ouvre. Partout, les soubrettes du manoir (Manor Maidservant) lancent Brume funèbre (Dark Mist), un cercle autour d'elles : sortez-en, il inflige Terreur (Terror), qui empêche d'agir."
+      fiab: V
+      source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    boss:
+      - id: claviere
+        nom: {fr: "clavière du manoir", en: "Manor Claviger"}
+        # Hall de la Rose (« Red Hall ») : x 47.8 à 52.4, y 48.5 à 51.6 de l'image ;
+        # dans le recadrage, x 21 à 79, y 31 à 70.
+        salle: {x: 50.1, y: 50.0, cote: 8}
+        point: 12
+        phases: [claviere-fer, claviere-feu, claviere-brume]
+      - id: bouffon-intendant
+        nom: {fr: "bouffon et intendant du manoir", en: "Manor Jester and Manor Steward"}
+        # Au sous-sol (carte f1d2/03) : ni salle ni point, la fiche ne peut citer que la carte du rez-de-chaussée.
+        phases: [duo-ordre, duo-aspiration, duo-pointes]
+      - id: amandine
+        nom: {fr: "dame Amandine", en: "Lady Amandine"}
+        # Au 1er étage (carte f1d2/02) : ni salle ni point, même limite.
+        phases: [amandine-oeil, amandine-servante, amandine-seduction, amandine-sorts, amandine-brume]
+
+  brutal:
+    mission: 19
+    autre_instance: true
+    deblocage:
+      - {quete: 66751}
+    # Pas de trajet ni de salle : aucune source lue ne situe l'entrée, le chemin ni les boss sur les cartes f1d4.
+    boss:
+      - id: bouffon
+        nom: {fr: "bouffon du manoir", en: "Manor Jester"}
+        phases: [bouffon-h-glace, bouffon-h-flaques, bouffon-h-cercle]
+      - id: astaroth
+        nom: {fr: "Astaroth", en: "Ash"}
+        phases: [astaroth-fauchage, astaroth-paralysie, astaroth-lignes, astaroth-missile, astaroth-portail]
+      - id: halicarnasse
+        nom: {fr: "Halicarnasse", en: "Halicarnassus"}
+        parties:
+          - titre: "Les renforts qu'elle absorbe"
+            phases: [hali-absorption, hali-sentry, hali-soubrettes, hali-amandine]
+          - titre: "Ses sorts et la fin du combat"
+            phases: [hali-sorts, hali-brume]
+
+phases:
+  # --- normal
+  claviere-fer:
+    titre: "Le coup devant elle"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 70, rayon: 20}
+      roles: {tank: [[64, 50]], soin: [[30, 50]], dps: [[38, 42], [38, 58]]}
+    consignes:
+      tank: {long: "Douceur du fer (Sweet Steel) frappe en cône devant la clavière, sans marque au sol. Tournez-la dos au groupe et restez seul devant elle.", court: "Tournez-la dos au groupe"}
+      soin: {long: "Douceur du fer (Sweet Steel) frappe en cône devant la clavière, sans marque au sol : ne vous tenez jamais devant elle.", court: "Jamais devant elle"}
+      dps: {long: "Douceur du fer (Sweet Steel) frappe en cône devant la clavière, sans marque au sol : restez sur ses côtés ou dans son dos.", court: "Sur ses côtés ou dans son dos"}
+
+  claviere-feu:
+    titre: "Le cercle de feu sous un joueur"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 30, y: 50, r: 8}
+      fleches: [[30, 50, 30, 36]]
+      roles: {soin: [[30, 50]]}
+    consignes:
+      tous: {long: "Extra Feu du néant (Void Fire II) pose une zone ronde sous un joueur, souvent un joueur éloigné d'elle : sortez de la marque avant l'explosion. C'est un sort qu'on peut interrompre.", court: "Marque ronde au sol : sortez-en"}
+
+  claviere-brume:
+    titre: "Le grand cercle autour d'elle"
+    quand: "À partir de la moitié de sa vie"
+    fiab: R
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 17}
+      fleches: [[60, 50, 74, 50], [40, 46, 26, 42], [40, 54, 26, 58]]
+    consignes:
+      tank: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour de la clavière et inflige Terreur (Terror), qui empêche d'agir. Un étourdissement (une action qui assomme brièvement l'ennemi) annule le sort ; sinon écartez-vous d'elle le temps qu'il parte.", court: "Étourdissez-la, ou écartez-vous"}
+      soin: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour de la clavière et inflige Terreur (Terror), qui empêche d'agir : restez à distance d'elle.", court: "Restez loin d'elle"}
+      dps: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour de la clavière et inflige Terreur (Terror), qui empêche d'agir. Écartez-vous d'elle quand elle l'incante ; un étourdissement annule le sort.", court: "Elle incante : écartez-vous"}
+
+  duo-ordre:
+    titre: "Deux ennemis à la fois"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    consignes:
+      tank: {long: "Le bouffon lance des sorts, l'intendant frappe au corps à corps : prenez les deux sur vous. Le groupe élimine d'abord le bouffon, qui a moins de vie, puis l'intendant.", court: "Les deux sur vous ; bouffon d'abord"}
+      soin: {long: "Le tank prend le bouffon et l'intendant en même temps : surveillez sa vie. Le groupe élimine d'abord le bouffon.", court: "Le tank a deux ennemis sur lui"}
+      dps: {long: "Éliminez d'abord le bouffon (Manor Jester), qui a moins de vie, puis l'intendant (Manor Steward) : c'est l'ordre que donnent la plupart des guides, un seul conseille l'inverse.", court: "Le bouffon d'abord, puis l'intendant"}
+
+  duo-aspiration:
+    titre: "Le cercle autour de l'intendant"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 22}
+      objets: [{x: 50, y: 38, etiquette: "intendant"}]
+      fleches: [[62, 50, 80, 50], [38, 50, 20, 50]]
+    consignes:
+      tank: {long: "Aspiration d'âme (Soul Drain) frappe un grand cercle autour de l'intendant. Un étourdissement (une action qui assomme brièvement l'ennemi) annule le sort ; sinon sortez du cercle.", court: "Étourdissez-le, ou sortez du cercle"}
+      soin: {long: "Aspiration d'âme (Soul Drain) frappe un grand cercle autour de l'intendant : restez à distance de lui.", court: "Restez loin de l'intendant"}
+      dps: {long: "Aspiration d'âme (Soul Drain) frappe un grand cercle autour de l'intendant : éloignez-vous de lui quand il l'incante. Un étourdissement annule le sort.", court: "Il incante : éloignez-vous de lui"}
+
+  duo-pointes:
+    titre: "Les pointes de glace du bouffon"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    consignes:
+      tank: {long: "Pointes de glace (Ice Spikes) est un sort du bouffon qu'on peut interrompre, par exemple avec Interjection (Interject). S'il aboutit, ceux qui frappent le bouffon prennent des dégâts de glace et subissent parfois Lenteur (Slow).", court: "Interrompez Pointes de glace"}
+      soin: {long: "Si Pointes de glace (Ice Spikes) aboutit, ceux qui frappent le bouffon prennent des dégâts de glace à chaque coup et subissent parfois Lenteur (Slow) : surveillez leur vie.", court: "Ceux qui le frappent se blessent"}
+      dps: {long: "Pointes de glace (Ice Spikes) est un sort du bouffon qu'on peut interrompre ; un DPS à distance physique a Écorche-tête (Head Graze) pour cela. S'il aboutit, chaque coup porté au bouffon vous blesse et peut vous ralentir (Lenteur, Slow).", court: "Interrompez Pointes de glace"}
+
+  amandine-oeil:
+    titre: "L'œil pétrifiant de la sentinelle"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    consignes:
+      tous: {long: "Avec Appel du néant (Void Call), Amandine fait venir une sentinelle du manoir (Manor Sentry) qu'on ne peut pas cibler. La sentinelle incante Œil pétrifiant (Petrifying Eye), une attaque de regard signalée par un grand œil violet : tournez votre personnage dos à la sentinelle avant la fin de l'incantation, sinon vous êtes pétrifié. Elle disparaît ensuite.", court: "Œil violet : dos à la sentinelle"}
+
+  amandine-servante:
+    titre: "La servante"
+    quand: "Après la première sentinelle"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    consignes:
+      tank: {long: "Appel du néant (Void Call) fait venir une servante de la Dame (Lady's Handmaiden), qu'on peut cibler. Elle incante Cuirasse (Stoneskin) sur Amandine, une protection qui absorbe des dégâts : le groupe la tue avant tout le reste. Gardez Amandine sur vous pendant ce temps.", court: "Gardez Amandine ; servante d'abord"}
+      soin: {long: "Une servante de la Dame (Lady's Handmaiden) arrive et incante Cuirasse (Stoneskin) sur Amandine, une protection qui absorbe des dégâts : le groupe la tue avant tout le reste.", court: "La servante d'abord"}
+      dps: {long: "Dès que la servante de la Dame (Lady's Handmaiden) arrive, frappez-la et tuez-la : elle incante Cuirasse (Stoneskin) sur Amandine, une protection qui absorbe des dégâts. Revenez ensuite sur Amandine.", court: "Tuez la servante tout de suite"}
+
+  amandine-seduction:
+    titre: "La séduction"
+    quand: "Après la servante, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    consignes:
+      tous: {long: "Amandine fait venir une sentinelle, se téléporte d'un côté de la salle et lance Brume lugubre (Beguiling Mist), qu'on ne peut pas éviter : sous l'effet Séduction (Seduced), votre personnage marche lentement vers elle sans que vous puissiez rien faire, pendant que la sentinelle incante Œil pétrifiant (Petrifying Eye). Dès que Séduction s'arrête, tournez-vous dos à la sentinelle : vous n'avez que quelques secondes.", court: "Séduction finie : dos à la sentinelle"}
+
+  amandine-sorts:
+    titre: "Les sorts à interrompre"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    consignes:
+      tank: {long: "Méga Foudre du néant (Void Thunder III) vous inflige de gros dégâts. Le sort s'interrompt avec Interjection (Interject) ; sinon, utilisez une action défensive pendant l'incantation. Méga Feu du néant (Void Fire III) s'interrompt aussi.", court: "Interrompez Méga Foudre du néant"}
+      soin: {long: "Méga Foudre du néant (Void Thunder III) inflige de gros dégâts au tank s'il n'est pas interrompu : soignez-le aussitôt après.", court: "Gros coup sur le tank : soignez"}
+      dps: {long: "Méga Foudre du néant (Void Thunder III), gros dégâts sur le tank, et Méga Feu du néant (Void Fire III) sont des sorts qu'on peut interrompre ; un DPS à distance physique a Écorche-tête (Head Graze) pour cela.", court: "Ses sorts : à interrompre si possible"}
+
+  amandine-brume:
+    titre: "Le grand cercle autour d'elle"
+    quand: "De temps en temps"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 22}
+      fleches: [[62, 50, 80, 50], [38, 50, 20, 50]]
+    consignes:
+      tous: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour d'Amandine : écartez-vous d'elle quand elle l'incante. Un étourdissement (une action qui assomme brièvement l'ennemi) annule le sort.", court: "Elle incante : écartez-vous d'elle"}
+
+  # --- brutal
+  bouffon-h-glace:
+    titre: "Le sort de glace"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "Méga Glace du néant (Void Blizzard III) inflige de gros dégâts à un joueur. Le sort peut être interrompu ou annulé par un étourdissement : faites-le dès que le bouffon l'incante.", court: "Interrompez le sort de glace"}
+      soin: {long: "Méga Glace du néant (Void Blizzard III) inflige de gros dégâts à un joueur. Le bouffon pose aussi Lenteur (Slow), qui allonge les incantations et les temps de recharge : retirez-la avec Guérison (Esuna).", court: "Lenteur : Guérison (Esuna)"}
+      dps: {long: "Méga Glace du néant (Void Blizzard III) inflige de gros dégâts à un joueur. Le sort peut être interrompu ou annulé par un étourdissement. Si vous subissez Lenteur (Slow), le soigneur peut la retirer.", court: "Sort de glace : à interrompre"}
+
+  bouffon-h-flaques:
+    titre: "Les flaques de glace"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tous: {long: "Le bouffon laisse des flaques de glace au sol : sortez-en aussitôt, elles blessent tant qu'on reste dedans.", court: "Flaque de glace : sortez-en"}
+
+  bouffon-h-cercle:
+    titre: "Les squelettes et le cercle violet"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "Deux squelettes, des majordomes du manoir (Manor Butler), sont là au début et d'autres arrivent. Le bouffon pose un grand cercle violet qui ne blesse pas mais relève les squelettes morts à l'intérieur ; relevés à plusieurs, ils forment un intendant du manoir (Manor Steward), bien plus dangereux. Déplacez-vous pour que les squelettes meurent loin les uns des autres. Si l'intendant apparaît, prenez-le sur vous.", court: "Squelettes tués loin les uns des autres"}
+      soin: {long: "Des squelettes arrivent tout au long du combat. Si plusieurs sont relevés ensemble par le grand cercle violet, ils forment un intendant du manoir (Manor Steward), un ennemi dangereux de plus : surveillez la vie de tout le groupe.", court: "Intendant : surveillez tout le groupe"}
+      dps: {long: "Tuez les squelettes (majordomes du manoir, Manor Butler) loin les uns des autres : le grand cercle violet relève ceux qui sont morts à l'intérieur, et relevés à plusieurs ils forment un intendant du manoir (Manor Steward), bien plus dangereux. S'il apparaît, le tank le prend sur lui.", court: "Squelettes tués loin les uns des autres"}
+
+  astaroth-fauchage:
+    titre: "Le coup devant lui"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 30}
+      roles: {tank: [[50, 30]], soin: [[50, 78]], dps: [[36, 64], [64, 64]]}
+    consignes:
+      tank: {long: "Fauchage abyssal (Abyssal Swing) est un coup large devant Astaroth, qui vous vise. Tenez-le dos au groupe.", court: "Tenez-le dos au groupe"}
+      soin: {long: "Fauchage abyssal (Abyssal Swing) est un coup large devant Astaroth : seul le tank se tient devant lui.", court: "Jamais devant Astaroth"}
+      dps: {long: "Fauchage abyssal (Abyssal Swing) est un coup large devant Astaroth : seul le tank se tient devant lui, restez sur ses côtés ou dans son dos.", court: "Jamais devant Astaroth"}
+
+  astaroth-paralysie:
+    titre: "La paralysie"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "Transfixion abyssale (Abyssal Transfixion) frappe un joueur au hasard et lui inflige Paralysie (Paralysis), qui fait parfois échouer ses actions : le soigneur la retire.", court: "Paralysie : le soigneur la retire"}
+      soin: {long: "Transfixion abyssale (Abyssal Transfixion) frappe un joueur au hasard et lui inflige Paralysie (Paralysis), qui fait parfois échouer ses actions : retirez-la au plus vite avec Guérison (Esuna).", court: "Paralysie : Guérison (Esuna)"}
+      dps: {long: "Transfixion abyssale (Abyssal Transfixion) frappe un joueur au hasard et lui inflige Paralysie (Paralysis), qui fait parfois échouer ses actions : le soigneur la retire.", court: "Paralysie : le soigneur la retire"}
+
+  astaroth-lignes:
+    titre: "Les lignes bleues"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: R
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tous: {long: "De nombreuses lignes bleues s'allument au sol, en motifs variés : placez-vous entre elles avant qu'elles ne partent. On les esquive plus facilement près du centre de la salle.", court: "Lignes bleues : placez-vous entre"}
+
+  astaroth-missile:
+    titre: "L'arme fantôme"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tous: {long: "Missile ténébreux (Tenebrous Missile) fait apparaître sur un joueur au hasard une arme fantôme qui tourne sur place : éloignez-vous-en et ne restez pas dedans.", court: "Arme qui tourne : éloignez-vous"}
+
+  astaroth-portail:
+    titre: "Le portail et ses renforts"
+    quand: "À la moitié de sa vie"
+    fiab: R
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "Un portail s'ouvre au fond de la salle : il tire sur des joueurs au hasard et fait venir des renforts, l'un après l'autre. Attirez chaque renfort sur vous dès qu'il arrive ; le groupe le tue au plus vite.", court: "Prenez chaque renfort sur vous"}
+      soin: {long: "Un portail s'ouvre au fond de la salle : il tire sur des joueurs au hasard et fait venir des renforts. Attendez-vous à des dégâts sur n'importe quel joueur jusqu'à la fin du combat.", court: "Dégâts sur des joueurs au hasard"}
+      dps: {long: "Un portail s'ouvre au fond de la salle : il tire sur des joueurs au hasard et fait venir des renforts, l'un après l'autre. Tuez chaque renfort dès qu'il arrive, puis revenez sur Astaroth.", court: "Tuez chaque renfort dès qu'il arrive"}
+
+  hali-absorption:
+    titre: "Le principe : elle absorbe ses renforts"
+    quand: "Trois fois, à 80 %, 60 % et 40 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "Halicarnasse fait venir un renfort, puis l'absorbe au bout d'un moment et lance Pluie de sang (Blood Rain) sur tout le groupe : plus le renfort avait de vie, plus elle fait mal, jusqu'à tuer tout le monde. Chaque renfort est donc une course : le groupe lui retire le plus de vie possible. Gardez Halicarnasse sur vous pendant ce temps.", court: "Gardez Halicarnasse sur vous"}
+      soin: {long: "Après chaque renfort absorbé, Pluie de sang (Blood Rain) frappe tout le groupe, d'autant plus fort que le renfort avait de vie : gardez tout le monde en bonne santé avant l'absorption et soignez le groupe juste après.", court: "Pluie de sang : soin de groupe"}
+      dps: {long: "Dès qu'un renfort arrive, laissez Halicarnasse et retirez au renfort le plus de vie possible : elle l'absorbe au bout d'un moment et lance Pluie de sang (Blood Rain), d'autant plus forte que le renfort avait de vie. Un renfort arrivé à zéro ne meurt pas : laissez-le.", court: "Renfort : tout sur lui, tout de suite"}
+
+  hali-sentry:
+    titre: "Premier renfort"
+    quand: "À 80 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "Le premier renfort (Manor Sentry) incante Cuirasse (Stoneskin) sur Halicarnasse, une protection qui absorbe des dégâts : un étourdissement l'en empêche. Une fois ce renfort absorbé, Halicarnasse ne peut plus être étourdie ni réduite au silence.", court: "Étourdissez-le quand il incante"}
+      soin: {long: "Le premier renfort (Manor Sentry) est absorbé au bout d'un moment : Pluie de sang (Blood Rain) suit, sur tout le groupe.", court: "Pluie de sang après l'absorption"}
+      dps: {long: "Retirez au premier renfort (Manor Sentry) le plus de vie possible. Il incante Cuirasse (Stoneskin) sur Halicarnasse, une protection qui absorbe des dégâts : un étourdissement l'en empêche.", court: "Tout sur le premier renfort"}
+
+  hali-soubrettes:
+    titre: "Deuxième vague : deux soubrettes"
+    quand: "À 60 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tous: {long: "Deux soubrettes du manoir (Manor Maidservant) arrivent. Frappez-les l'une après l'autre, jamais les deux à moitié : Halicarnasse absorbe aussitôt celle qui arrive à zéro, et la Pluie de sang (Blood Rain) qui suit reste faible. Si aucune n'est à zéro à temps, elle en absorbe une au hasard, et une soubrette intacte tue le groupe. Occupez-vous ensuite de la seconde.", court: "Une soubrette à zéro, puis l'autre"}
+
+  hali-amandine:
+    titre: "Troisième renfort : dame Amandine"
+    quand: "À 40 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    consignes:
+      tank: {long: "À 40 % de sa vie, Halicarnasse fait venir dame Amandine (Lady Amandine). Cessez de frapper Halicarnasse : si sa vie descend trop (vers 25 à 30 %), elle absorbe Amandine aussitôt, presque intacte, et tue le groupe. Ne reprenez qu'une fois Amandine à zéro.", court: "40 % : ne frappez plus Halicarnasse"}
+      soin: {long: "Quand dame Amandine (Lady Amandine) arrive, tout le groupe cesse de frapper Halicarnasse et s'occupe d'Amandine. Si elle est absorbée avec beaucoup de vie, la Pluie de sang (Blood Rain) tue le groupe.", court: "Tout le monde sur Amandine"}
+      dps: {long: "À 40 % de sa vie, Halicarnasse fait venir dame Amandine (Lady Amandine). Cessez de frapper Halicarnasse et retirez à Amandine toute sa vie : c'est le moment pour un DPS d'utiliser la Transcendance (Limit Break) sur elle. Le piège guette surtout les groupes très bien équipés : si Halicarnasse descend vers 25 à 30 % de sa vie, elle absorbe Amandine aussitôt et tue le groupe.", court: "Laissez Halicarnasse : tout sur Amandine"}
+
+  hali-sorts:
+    titre: "Ses sorts"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 24}
+        - {forme: cercle, x: 82, y: 70, r: 8}
+      fleches: [[64, 50, 82, 44], [36, 50, 18, 50]]
+    consignes:
+      tank: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour d'Halicarnasse et inflige Terreur (Terror), qui empêche d'agir quelques secondes : écartez-vous d'elle quand elle l'incante. Elle vous vise aussi avec un sort de foudre très fort : gardez une action défensive pour lui.", court: "Brume funèbre : écartez-vous"}
+      soin: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour d'Halicarnasse et inflige Terreur (Terror), qui empêche d'agir quelques secondes ; d'après un guide, Guérison (Esuna) ne la retire pas. Un sort de feu marque une zone sous un joueur au hasard : sortez-en. Son sort de foudre fait très mal au tank.", court: "Loin d'elle ; hors des marques"}
+      dps: {long: "Brume funèbre (Dark Mist) couvre un grand cercle autour d'Halicarnasse et inflige Terreur (Terror), qui empêche d'agir quelques secondes : écartez-vous d'elle quand elle l'incante. Un sort de feu marque une zone sous un joueur au hasard : sortez-en.", court: "Brume funèbre : écartez-vous"}
+
+  hali-brume:
+    titre: "La fin : séduction et feu"
+    quand: "Après le troisième renfort"
+    fiab: V
+    source: "sources/game/instances-manoir-des-haukke.md#haukke-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      fleches: [[50, 38, 50, 22], [62, 56, 76, 66], [38, 56, 24, 66], [50, 62, 50, 78]]
+      roles: {tank: [[50, 16]], soin: [[50, 84]], dps: [[18, 70], [82, 70]]}
+    consignes:
+      tous: {long: "Halicarnasse lance Brume lugubre (Beguiling Mist), qui couvre toute la salle : sous l'effet Séduction (Seduced), vous marchez vers elle quelques secondes, puis elle vise un joueur avec Giga Feu du néant (Void Fire IV). Dès qu'elle commence l'incantation, éloignez-vous d'elle et écartez-vous les uns des autres : un seul joueur sera touché et vous aurez le temps de sortir de la zone. Elle recommence jusqu'à sa défaite, et un guide prévient que si elle est encore en vie après la troisième, elle absorbe un joueur et tue le groupe : ne traînez pas.", court: "Brume lugubre : loin d'elle, écartés"}
