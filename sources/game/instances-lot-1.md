@@ -1,4 +1,4 @@
-# Sources — fiches d'instance, lot 1 (le Cratère des tisons, Sastasha)
+# Sources — fiches d'instance, lot 1 (le Cratère des tisons, Sastasha, Alexander - Le Poing du Père)
 
 Compilé le 2026-12-30, état du jeu : patch 7.58 (Dawntrail). Faits reformulés ; étiquettes de fiabilité selon `.kb/CONVENTIONS.md`.
 Les stratégies lues datent pour la plupart d'A Realm Reborn (patchs 2.0 à 2.1) : le combat n'a pas été refait depuis d'après ces pages, mais aucune ne dit avoir été revérifiée au patch 7.58. Les conseils datés (étourdir Ifrit, Transcendance d'un mage noir sur les pals) ne sont pas repris dans la fiche.
@@ -36,6 +36,23 @@ Sources lues pour Sastasha (le 2026-12-30) :
 | Cache du jeu du dépôt : missions.json, quetes-jeu.json | data/cache/ | 2026-12-30 | 7.58 | Missions 4 et 28 ; quêtes 65781 et 65630 |
 
 Illisibles pour Sastasha : Gamer Escape (403, protection Cloudflare), Final Fantasy Wiki sur Fandom (402), Thonky brutal (404).
+
+Sources lues pour Alexander - Le Poing du Père (le 2026-12-30) :
+
+| Source | URL | Consultée | Patch | Remarque |
+|---|---|---|---|---|
+| CGW — Alexander - The Fist of the Father | https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Fist_of_the_Father (`action=raw`) | 2026-12-30 | combat de 3.01 (infobox), stratégie non datée | Déblocage, Faust, Oppressor en deux phases |
+| CGW — Alexander - The Fist of the Father (Savage) | https://ffxiv.consolegameswiki.com/wiki/Alexander_-_The_Fist_of_the_Father_(Savage) (`action=raw`) | 2026-12-30 | combat de 3.05 (infobox), stratégie non datée | Déblocage, Faust, rotation complète de l'Oppressor |
+| CGW — pages Oppressor, Oppressor 0.5, Faust ; pages générales Area of Effect, Tankbuster, Tether (mechanic), Other Mechanics | https://ffxiv.consolegameswiki.com/wiki/Oppressor_0.5 , `…/Area_of_Effect` , `…/Tankbuster` , `…/Tether_(mechanic)` , `…/Other_Mechanics` (`action=raw`) | 2026-12-30 | 3.01 (boss) ; pages générales non datées | Coordonnées d'Oppressor 0.5 ; définitions des termes de raid |
+| FFXIV Guild — FFXIV Alexander (Normal): quick strategy guide | https://ffxivguild.com/ffxiv-alexander-normal-quick-strategy-guide/ | 2026-12-30 | publié le 2015-07-08 (3.0), modifié le 2018-04-16 | Guide court du normal, indépendant de CGW |
+| Raven's Reminders — Alexander – The Fist of the Father (A1) | https://ravensreminders.com/tldrguide/alexander-the-fist-of-the-father/ | 2026-12-30 | publié le 2022-02-11, modifié le 2022-03-07 | Aide-mémoire très court du normal, indépendant de CGW (il renvoie à CGW pour le détail) |
+| Millenium — Guide : Vidéo tuto le poing du père | https://www.millenium.org/news/206191.html | 2026-12-30 | publié le 2015-08-28 (3.05) | Résumé écrit d'un guide vidéo du sadique, en français |
+| Eorzean Tavern — A1N Oppressor Guide, A1S Oppressor Guide | https://eorzeantavern.com/a1n-oppressor/ , https://eorzeantavern.com/a1s-oppressor/ | 2026-12-30 | « Updated 23 October 2026 · Current for Patch 7.58 » (A1N), 2026-10-06 (A1S) | Réécriture de CGW (mêmes faits, même coquille « 3000-Onze ») : pas comptée comme source indépendante |
+| MMOGAH — FFXIV Heavensward Trail Strategy: Alexander- The Fist of the Father | https://www.mmogah.com/news/ffxiv/ffxiv-heavensward-trail-strategy-alexander-the-fist-of-the-father | 2026-12-30 | publié le 2015-09-25 | Stratégie recopiée mot pour mot de CGW : pas comptée comme source indépendante ; paragraphe de déblocage propre |
+| XIVAPI v2, feuilles Action, Status, BNpcName, Map (en, fr) | https://v2.xivapi.com/api/search , https://v2.xivapi.com/api/sheet/… | 2026-12-30 | version de données a6763f1ad063eb10 | Noms français ; SizeFactor de la carte |
+| Cache du jeu du dépôt : missions.json, quetes-jeu.json | data/cache/ | 2026-12-30 | 7.58 | Missions 112 et 116 ; quêtes 67626 à 67630 et 67644 |
+
+Illisibles pour Alexander : Gamer Escape (403), GameRevolution (403), Thonky (pas de page, 404).
 
 ## tisons-noms
 
@@ -218,3 +235,128 @@ Kraken :
 - Les tentacules attrapent un joueur et le projettent devant le Kraken `[V]` (GameSkinny, FFXIV Info, Millenium).
 - Tir d'encre (*Ink Jet*) : large zone devant le Kraken, qui inflige Cécité `[V]` (CGW, FFXIV Info, GameSkinny). Le soigneur retire la Cécité (Guérison) `[V]` (CGW, FFXIV Info). CGW : pas la peine de l'esquiver `[R]`.
 - Plus tard, beaucoup de bras sortent à la fois (six d'après CGW) et enchaînent leurs attaques : tenir bon, le soigneur doit être prêt `[V]` (CGW : « just try to survive » ; Millenium : « en grand nombre après un certain stade du combat »).
+
+## alexander-1-noms
+
+Les stratégies lues pour Alexander datent de Heavensward (patchs 3.0 à 3.05, 2015) ou les reprennent ; aucune ne dit avoir été revérifiée au patch 7.58, sauf l'en-tête d'Eorzean Tavern (« Current for Patch 7.58 »), qui réécrit CGW.
+
+Noms officiels lus dans XIVAPI v2 `[O]` :
+
+| Anglais | Français | Feuille, ligne |
+|---|---|---|
+| Faust | faust | BNpcName 3745 |
+| Sturm Doll | poupée sturm | BNpcName 3746 |
+| Oppressor | Oppresseur | BNpcName 3747 |
+| Oppressor 0.5 | Oppresseur 0.5 | BNpcName 3748 |
+| Alarum | alarum | BNpcName 3749 |
+| Kaltstrahl | Kaltstrahl | Action 3644, 3646, 4370, 4372 |
+| Pressure Increase | Hausse de pression (3645) ; Montée en pression (4371) | Action 3645, 4371 |
+| Royal Fount | Source royale | Action 3648, 4374 |
+| Gunnery Pod | Feu d'artillerie | Action 3649, 4375 |
+| Photon Spaser | Spaser à photons | Action 3650, 4376 |
+| Hydrothermal Missile | Missile hydrothermique | Action 3651, 3652, 4377, 4378 |
+| Emergency Deployment | Déploiement d'urgence | Action 3653, 4379 |
+| Resin Bomb | Bombe de résine | Action 3654, 3655, 3666, 4380, 4381 |
+| Distress Beacon | Fanal de détresse | Action 3656 |
+| Hypercompressed Plasma | Plasma hypercomprimé | Action 3658 |
+| 3000-tonze Missile | Missile de 3000 tonz | Action 3659, 3660, 4384 |
+| Emergency Liftoff | Décollage d'urgence | Action 3663, 4387 |
+| Quick Landing | Atterrissage rapide | Action 3665, 4389 |
+| Needle Spaser | Spaser à aiguille | Action 3667, 4390 |
+| Prey | Marquage | Status 420 |
+| Minimum | Mini | Status 438 (« Le nanisme réduit les dégâts infligés, la vitesse de déplacement, et augmente les dégâts subis. ») |
+| Nanoparticles | Nanoparticules | Status 673 (« Le cumul de l'effet inflige Mini. ») |
+| Resin | Résine | Status 674 (« réduisant la vitesse de déplacement ») |
+| Bleeding | Saignement | Status 273 |
+| Damage Up | Bonus de dégâts | Status 61 |
+| Damage Down | Malus de dégâts | Status 62 |
+| Infirmity | Infirmité | Status 172, 629 (« L'effet des sorts de restauration des PV est réduit. ») |
+
+Deux lignes de Pressure Increase existent, avec deux noms français : 3645 (« Hausse de pression ») voisine des actions du normal (3644 à 3668), 4371 (« Montée en pression ») voisine de celles du sadique (4370 à 4390) `[?]` pour l'attribution ; la fiche reprend le nom anglais avec « Montée en pression », la ligne du bloc du sadique. L'autodestruction des guides (*Self Destruct*) : la seule action voisine est 3657 / 4383 *Self-detonate* (« Auto-atomisation »), sans lien prouvé avec le nom des guides `[?]` : non nommée dans la fiche.
+
+Quêtes `[O]` (cache du jeu) :
+
+- 67626 « Un danger mécanique » (*Disarmed*), niveau 60, Idyllée, prérequis 67205 « Les yeux rivés au ciel » (*Heavensward*, épopée). Champ `ouvre_mission` vide. Suite de la série : 67627 « Une forteresse mobile » (*Steel and Steam*), 67628 « Le dernier élément » (*Tinker, Seeker, Soldier, Spy*), 67629 « Le cœur du géant » (*The Pulsing Heart*), 67630 « Le trésor de Roundrox » (*Enigma*), chacune prérequis de la suivante.
+- 67644 « La ballade du géant mécanique » (*A Song of Steam and Steel*), niveau 60, Mor Dhona, prérequis 67630 « Le trésor de Roundrox » (*Enigma*) ; ouvre la mission « Alexander - Le Poing du Père (sadique) » d'après les données.
+
+Carte `[O]` (XIVAPI Map, ligne 237) : `d2a1/00`, « Le Poing du Père », SizeFactor 200, la même pour les deux missions (cache du jeu).
+
+## alexander-1-normal
+
+Alexander - Le Poing du Père (*Alexander - The Fist of the Father*), mission 112 : niveau 60, IL 170, 8 joueurs `[O]` (cache du jeu ; Raven's Reminders « Party Size: 8 ») ; 2 tanks, 2 soigneurs, 4 DPS `[R]` (Eorzean Tavern). Premier des quatre combats d'Alexander : le Père (*Alexander: Gordias*) `[R]` (CGW).
+
+- Déblocage : quête *Disarmed* (« Un danger mécanique ») `[V]` (CGW `req-quest`, MMOGAH : « complete the level 60 quest Disarmed by talking to Slowfix in Idyllshire (x7, y6) », Eorzean Tavern « Unlock Requirement: Disarmed »). MMOGAH : l'épopée de Heavensward doit être finie `[R]` ; le prérequis 67205 le confirme `[O]` (voir alexander-1-noms).
+- Au début, un court labyrinthe de blocs de métal ; ils lâchent parfois de la vapeur qui fait de petits dégâts et repousse `[R]` (CGW ; repris par Eorzean Tavern).
+- Deux boss : Faust, puis l'Oppressor (Oppresseur) `[V]` (CGW objectifs et stratégie, FFXIV Guild « The first trash pile Faust », Raven's Reminders « Faust (mini-boss) », puis « Oppressor »).
+
+Faust :
+
+- Les DPS frappent Faust et ignorent les renforts ; le tank secondaire (*off tank*, OT) prend les renforts `[V]` (CGW : « All DPS should focus Faust down and ignore the adds. The off tank should pick up all the adds as they spawn » ; FFXIV Guild : « just burn it and have your OT pick up the adds »). Les renforts frappent en zone devant eux (*cleave*) : le tank secondaire les tient loin du groupe (CGW : « keep them away from the raid as they cleave ») ou tournés dos au groupe (Raven's Reminders : « OT should tank them facing away from group ») `[V]`.
+
+Oppressor (Oppresseur), deux phases (CGW) :
+
+- Placement : tenir l'Oppressor au sud de la salle, pour une mécanique plus tardive `[R]` (CGW : « You should tank Oppressor in the south side of the room »).
+- Phase 1, capacités (CGW) :
+  - Gunnery Pod (Feu d'artillerie) : dégâts de zone impossibles à éviter, à soigner `[V]` (CGW : « Unavoidable AoE, heal through » ; Raven's Reminders : « Group-wide AoE »).
+  - Photon Spaser (Spaser à photons) : grande zone en ligne, à éviter `[R]` (CGW).
+  - Hydrothermal Missile (Missile hydrothermique) : pose Marquage (*Prey*) sur un joueur au hasard et le bombarde de plusieurs missiles ; les soigneurs le soignent pendant ce temps ; le joueur marqué s'éloigne des autres pour ne pas leur faire prendre de dégâts `[R]` (CGW).
+  - Resin Bomb (Bombe de résine) : zones circulaires sous quatre joueurs `[R]` (CGW) ; « avoid any AoE as necessary » (éviter les zones) `[R]` (CGW).
+  - Emergency Deployment (Déploiement d'urgence) : deux alarums apparaissent à côté du boss `[R]` (CGW). Ils se lient au premier joueur qui les frappe et le suivent ; ce doit être un DPS, pas un tank ; les éloigner du boss et les tuer au plus vite ; ils frappent le joueur et lui ajoutent des cumuls de Nanoparticules, trop de cumuls le tuent `[R]` (CGW). Un alarum tué laisse une petite zone violette qui rend Mini qui s'y tient `[V]` (CGW ; FFXIV Guild : « ALARUM periodically spawn. Killing them leaves a field on the ground which minifies you if stepped on »).
+  - Faire le plus de dégâts possible pendant cette phase `[R]` (CGW).
+- Phase 2, après 90 secondes (peu après le premier Déploiement d'urgence) `[R]` (CGW) : une alarme sonne, un second boss, l'Oppressor 0.5 (Oppresseur 0.5), apparaît avec la même vie que le premier `[R]` (CGW). Le tank secondaire le prend au plus vite et le tient au nord de la salle : les deux boss proches l'un de l'autre gagnent vite des cumuls de Bonus de dégâts (*Damage Up*) `[R]` (CGW) ; Raven's Reminders, sous « Phase 2 » : « Oppressor 0.5 – OT should grab and tank away from original » `[V]` pour « le tank secondaire le prend et l'éloigne du premier ». Coordonnées de l'Oppressor 0.5 sur CGW : 11.2, 7.8 `[R]`, soit vers 49.8 %, 33.2 % de l'image de la carte (formule de `tools/cartes.py`, SizeFactor 200).
+  - Toutes les mécaniques de la phase 1 continuent `[R]` (CGW).
+  - 3000-tonze Missile (Missile de 3000 tonz), « 3000-Onze Missile » chez CGW : pas d'incantation ; deux lasers bleus apparaissent dans la salle et virent à l'orange ; un missile géant tombe, gros dégâts sur tout le groupe et un affaiblissement `[R]` (CGW). Tuer un alarum sous chaque laser : sa zone rapetisse le missile, qui fait alors très peu de dégâts et ne pose pas l'affaiblissement `[V]` (CGW ; FFXIV Guild : « LASERS FROM THE SKY signify a huge missle coming. Kill and leave the field on the laser target: minifying the missle » ; Raven's Reminders, sous « Phase 2 » : « Kill Alarum Add under the laser »). Avec deux Oppressors, quatre alarums `[R]` (CGW) ; rappel : ils se lient au premier joueur qui les frappe `[R]` (CGW).
+  - Quick Landing (Atterrissage rapide) : après chaque missile, les Oppressors sautent en l'air ; deux zones pulsantes apparaissent ; plus on est loin, moins on prend de dégâts ; aller de l'autre côté de la salle `[R]` (CGW). FFXIV Guild : « Avoiding the fly-up AoE: run furthest from its blast radius » `[V]` pour « s'éloigner le plus possible ». Ils retombent l'un à côté de l'autre : les tanks doivent vite les séparer de nouveau `[R]` (CGW).
+  - Recommencer jusqu'à la mort des Oppressors `[R]` (CGW).
+- Fin : tuer les deux Oppressors en même temps, sinon l'équipe est vaincue `[V]` (CGW : quand l'un meurt, l'autre lance l'autodestruction, *Self Destruct*, qui met l'équipe K.-O. si elle va au bout ; FFXIV Guild : « Oppressor 0.5 and original must die within 30(?)s of each other, else wipe » ; Raven's Reminders : « Kill both around the same time »). Délai : environ 10 secondes (CGW), « 30(?) » secondes (FFXIV Guild) `[?]`, non repris. CGW : les amener tous deux vers 10 % de vie, puis finir avec une Transcendance (*Limit Break*) `[R]` ; les deux peuvent aussi lancer l'autodestruction au bout d'un temps, c'est une limite de temps (*hard enrage*) `[R]`.
+
+Termes (CGW, pages générales) :
+
+- *Cleave* : zone non signalée au sol, devant le boss, visant le joueur qui a le plus d'inimitié, souvent un cône ; seul le tank se tient devant `[R]` (CGW Area of Effect).
+- *Tankbuster* : attaque très puissante sur le ou les joueurs qui ont le plus d'inimitié ; un joueur qui n'est pas tank y survit rarement ; les capacités de défense aident `[R]` (CGW Tankbuster).
+- *Chase tether* : lien d'un ennemi vers un joueur ; l'ennemi lié poursuit ce joueur sans tenir compte de l'inimitié `[R]` (CGW Tether (mechanic)).
+- *Proximity AoE* : zone dont les dégâts augmentent à mesure qu'on s'en approche ; s'en éloigner le plus possible `[R]` (CGW Other Mechanics).
+
+## alexander-1-sadique
+
+Alexander - Le Poing du Père (sadique) (*Alexander - The Fist of the Father (Savage)*), mission 116 : niveau 60, IL 190, 8 joueurs `[O]` (cache du jeu). Même carte que le normal `[O]`.
+
+- Déblocage : quête *A Song of Steam and Steel* (« La ballade du géant mécanique ») `[V]` (CGW `req-quest` ; données du jeu, qui la donnent comme ouvrant la mission `[O]`). Millenium : il faut avoir fini la quête qui demande de vaincre les quatre combats du mode normal, puis prendre la quête à Mor Dhona auprès du Ménestrel, dans la taverne `[R]` ; les données donnent Mor Dhona et le prérequis 67630 *Enigma* (« Le trésor de Roundrox ») `[O]`.
+- Deux boss, comme au normal : Faust, puis l'Oppressor `[V]` (CGW ; Eorzean Tavern ; Millenium ne parle que des Oppresseurs).
+
+Faust (CGW) :
+
+- Faust est un « contrôle de dégâts » (*DPS check*) : un combat qu'on gagne seulement en frappant assez fort `[R]` (CGW : « serves purely as a DPS check »).
+- Kaltstrahl : attaque de zone physique devant lui (*cleave*), lancée très souvent, par Faust et par les poupées sturm (*Sturm Dolls*) `[R]` (CGW).
+- Pressure Increase (Montée en pression, voir alexander-1-noms) : toutes les 20 secondes, Faust gagne un cumul de Bonus de dégâts ; la huitième fois, c'est la limite de temps (*Enrage*), qui le porte à 16 cumuls `[R]` (CGW). L'équipe a environ 160 secondes (2 min 40 s) pour le vaincre `[R]` (CGW).
+- Poupées sturm : petits ennemis qui apparaissent sans fin, la première après 10 secondes, puis toutes les 20 secondes ; environ 100 000 PV chacune ; les DPS les ignorent, elles ont trop de vie pour être tuées à temps ; le tank secondaire prend l'inimitié de chacune, les soigneurs gardent les tanks en vie ; tout le monde frappe Faust le plus vite possible avant que les deux tanks soient débordés par les dégâts qui montent `[R]` (CGW).
+
+Oppressor (CGW, sauf mention) :
+
+- Limite de temps : 8 min 30 s (*hard enrage*) `[V]` (CGW ; Millenium : « venir à bout en moins de 8min30, sous peine de subir l'enrage d'auto-destruction »).
+- Le combat commence avec un seul Oppressor. À 85 secondes, il appelle un double au nord de l'arène, l'Oppressor 0.5, qui prend sa vie à ce moment-là, mais pas ensuite `[R]` (CGW ; repris par Eorzean Tavern).
+- Les deux doivent mourir à peu près en même temps : quand l'un meurt, l'autre lance l'autodestruction, qui met l'équipe K.-O. si elle va au bout `[R]` (CGW). Garder les deux boss à 3 à 5 % de vie l'un de l'autre `[R]` (CGW).
+- Les deux doivent rester séparés en permanence : trop proches, ils gagnent un cumul permanent de Bonus de dégâts toutes les trois secondes `[R]` (CGW).
+- La suite des attaques est toujours la même, on peut s'en servir comme minuteur `[R]` (CGW).
+
+Capacités et rotation, phase 1 (un seul Oppressor) :
+
+- Royal Fount (Source royale) : attaque de zone magique devant le boss (*cleave*), lancée souvent ; le tank principal tire l'Oppressor vers l'entrée, tourné vers le mur sud ; le boss ne doit jamais faire face au groupe `[R]` (CGW).
+- Gunnery Pod (Feu d'artillerie) : dégâts magiques sur tout le groupe, impossibles à éviter ; les soigneurs s'y préparent `[R]` (CGW).
+- Hydrothermal Missile (Missile hydrothermique) : chaque Oppressor pose Marquage (*Prey*) sur un joueur au hasard ; quand Marquage prend fin, ce joueur est frappé six fois par des missiles ; les soigneurs le gardent en vie `[R]` (CGW). En phase 2, deux joueurs sont visés au lieu d'un : beaucoup de soins à prévoir `[R]` (CGW).
+- Photon Spaser (Spaser à photons) : grande zone en ligne vers un joueur au hasard ; gros dégâts magiques et fort repoussement ; ne pas rester dans la ligne `[R]` (CGW). En phase 2, deux lignes `[R]` (CGW).
+- Resin Bomb (Bombe de résine) : chaque Oppressor lâche quatre zones circulaires sur des joueurs au hasard ; gros dégâts à qui est dedans ; chacune laisse une flaque de résine qui pose Résine (*Resin*) aux joueurs et aux ennemis qui s'y trouvent (vitesse de déplacement très réduite), et Saignement (*Bleeding*) aux joueurs `[R]` (CGW). En phase 1, tout le monde court vers les bords de l'arène pour y poser les zones à l'écart `[R]` (CGW). Millenium : zone au pied des joueurs, à éviter absolument ; une zone de poison reste une trentaine de secondes là où elle est tombée, ralentit alliés et ennemis (boss compris) et fait de très lourds dégâts `[V]` pour « zones sous les joueurs, flaque qui ralentit joueurs et ennemis ».
+- Emergency Deployment (Déploiement d'urgence) : deux alarums par Oppressor ; chacun se lie au premier joueur qui le frappe et le poursuit (*chase tether*) `[R]` (CGW). En phase 1, pas de missiles de 3000 tonz : tuer les alarums au plus vite `[R]` (CGW).
+- Alarum : commence avec Mini et six cumuls de Nanoparticules ; son attaque, Needle Spaser (Spaser à aiguille), passe un cumul à sa cible ; à zéro cumul, il perd Mini et fait deux fois plus de dégâts ; six cumuls sur un joueur lui posent Mini (plus de dégâts subis, moins de dégâts infligés) ; tué, il laisse une flaque qui pose Mini à qui s'y tient ; laissé en vie environ 50 secondes, il explose en un tout petit cercle qui pose Mini, sans laisser de flaque `[R]` (CGW).
+- Distress Beacon (Fanal de détresse), à la fin de la phase 1 : l'Oppressor 0.5 apparaît au nord de l'arène ; le tank secondaire le prend et le tient tourné à l'opposé de l'Oppressor `[R]` (CGW).
+
+Phase 2 (deux Oppressors), dans l'ordre de CGW :
+
+- 3000-tonze Missile (Missile de 3000 tonz) : quatre lasers apparaissent autour de l'arène, ils marquent où tomberont quatre missiles géants, qui descendent lentement `[R]` (CGW). Repérer les deux lasers les plus proches de chaque Oppressor : les alarums y seront amenés `[R]` (CGW). Les missiles qui touchent le sol font de gros dégâts magiques à tout le groupe et posent Malus de dégâts (*Damage Down*) et Infirmité (*Infirmity*) ; une flaque de Mini sous chaque missile le rapetisse et annule dégâts et effets `[R]` (CGW). Millenium : placer les quatre adds sous les quatre missiles (deux seulement en normal) pour ne pas les encaisser ; sinon dégâts presque insurmontables, et le malus de l'explosion fait souvent perdre le combat faute de dégâts `[V]` pour « quatre missiles, un alarum tué sous chacun ».
+- Puis Feu d'artillerie, puis Déploiement d'urgence : chaque Oppressor appelle deux alarums ; les DPS en prennent un chacun et vont vers les bords, pour la Bombe de résine qui suit `[R]` (CGW).
+- Bombe de résine : la poser aux bords, pour que les alarums ne restent pas pris dans les flaques ; dès que les zones apparaissent, courir aux lasers et tuer un alarum sous chacun `[R]` (CGW).
+- Puis Source royale, Spaser à photons (deux lignes), Feu d'artillerie, Missile hydrothermique (deux joueurs) `[R]` (CGW).
+- Hypercompressed Plasma (Plasma hypercomprimé) : *tankbuster* magique qui frappe très fort les deux tanks ; les tanks utilisent de grosses réductions de dégâts, les soigneurs les soignent aussitôt ; une invulnérabilité convient aussi `[R]` (CGW). Millenium : après la gestion des adds, chaque Oppresseur lance un *tank buster* sur son tank, d'où une rotation organisée des capacités de défense pour y survivre `[V]` pour « après les alarums, une attaque très forte sur chacun des deux tanks, à encaisser avec des capacités de défense ». (Millenium chiffre les dégâts pour 2015 : non repris.)
+- Puis Spaser à photons, Feu d'artillerie, Source royale `[R]` (CGW).
+- Emergency Liftoff (Décollage d'urgence) : les deux Oppressors s'envolent au-dessus de l'arène, lancent huit Bombes de résine (quatre chacun, sur deux joueurs, l'une après l'autre), puis marquent leurs points d'atterrissage de deux zones à dégâts selon la distance (*proximity AoE*) `[R]` (CGW). CGW : se regrouper au centre et y tasser la résine, loin des bords, où tout le monde courra ensuite pour éviter les dégâts de l'atterrissage `[R]`. Millenium : courir vers un repère de l'arène (A ou C, voir sa vidéo) selon le point d'atterrissage, longer le mur pour poser les Bombes de résine sur le chemin sans se laisser piéger avant l'impact, qui fait d'assez lourds dégâts à soigner ensuite `[R]` (stratégie différente de celle de CGW).
+- Ensuite, la phase 2 se répète jusqu'à la limite de temps `[V]` (CGW : « Repeat until Enrage », « repeated until the hard enrage at 8 minutes and 30 seconds » ; Millenium : « répéter le cycle »).

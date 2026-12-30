@@ -1,0 +1,306 @@
+# Alexander - Le Poing du Père (Alexander - The Fist of the Father) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-lot-1.md (alexander-1-noms, alexander-1-normal, alexander-1-sadique).
+# Carte d2a1/00 (2048 × 2048, SizeFactor 200), la même pour les deux missions.
+# Salle de l'Oppresseur : la salle carrée du haut de la carte, x 48.1 à 52.0, y 32.1 à 36.7 de l'image.
+# Les coordonnées CGW de l'Oppresseur 0.5 (11.2, 7.8, soit 49.8 %, 33.2 %) y tombent. Avec le recadrage
+# (x 50, y 34.4, côté 8), l'arène occupe x 26 à 75, y 20 à 80 du recadrage ; le couloir du raid est au sud de la salle sur la carte.
+# Le faust n'est situé par aucune source : son recadrage montre tout le raid (x 35 à 65, y 31 à 61 de l'image).
+# Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: alexander-poing-du-pere
+type: raid
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 112
+    deblocage:
+      - texte: "La quête demande d'avoir fini la quête d'épopée « Les yeux rivés au ciel » (Heavensward)."
+        fiab: O
+        source: "sources/game/instances-lot-1.md#alexander-1-noms"
+      - {quete: 67626}
+    boss:
+      - id: faust
+        nom: {fr: "faust", en: "Faust"}
+        salle: {x: 50, y: 46, cote: 30}
+        phases: [n-faust]
+      - id: oppresseur
+        nom: {fr: "Oppresseur", en: "Oppressor"}
+        salle: {x: 50, y: 34.4, cote: 8}
+        parties:
+          - titre: "Première phase : un seul Oppresseur"
+            phases: [n-sud, n-artillerie, n-spaser, n-hydro, n-resine, n-alarums]
+          - titre: "Deuxième phase : deux Oppresseurs"
+            phases: [n-second, n-missile, n-atterrissage, n-ensemble]
+
+  sadique:
+    mission: 116
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Le trésor de Roundrox » (Enigma), cinquième quête de la suite ouverte par « Un danger mécanique » (Disarmed)."
+        fiab: O
+        source: "sources/game/instances-lot-1.md#alexander-1-noms"
+      - {quete: 67644}
+    boss:
+      - id: faust
+        nom: {fr: "faust", en: "Faust"}
+        salle: {x: 50, y: 46, cote: 30}
+        phases: [s-faust-temps, s-faust-poupees]
+      - id: oppresseur
+        nom: {fr: "Oppresseur", en: "Oppressor"}
+        salle: {x: 50, y: 34.4, cote: 8}
+        parties:
+          - titre: "Première phase : un seul Oppresseur"
+            phases: [s-limite, s-source, s-artillerie, s-hydro, s-spaser, s-resine, s-alarums, s-second]
+          - titre: "Deuxième phase : deux Oppresseurs"
+            phases: [s-missiles, s-plasma, s-decollage, s-ensemble]
+
+phases:
+  # --- normal
+  n-faust:
+    titre: "Le faust et ses renforts"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tank: {long: "Le tank secondaire (celui qui ne tient pas le boss) prend les renforts dès qu'ils arrivent et les tient loin du groupe et tournés dos à celui-ci : ils frappent en zone devant eux.", court: "2e tank : renforts, dos au groupe"}
+      soin: {long: "Les DPS frappent le faust et ignorent les renforts ; le tank secondaire (celui qui ne tient pas le boss) les tient loin du groupe.", court: "DPS sur le faust, renforts au 2e tank"}
+      dps: {long: "Frappez le faust et ignorez les renforts : le tank secondaire (celui qui ne tient pas le boss) s'en occupe.", court: "Tout sur le faust, pas les renforts"}
+
+  n-sud:
+    titre: "Le boss au sud"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    schema:
+      boss: {x: 50, y: 66}
+    consignes:
+      tank: {long: "Tank principal (celui qui tient le boss) : tenez l'Oppresseur au sud de la salle dès le début, une mécanique plus tardive en a besoin.", court: "Tank principal : boss au sud"}
+      soin: {long: "Le tank principal (celui qui tient le boss) tient l'Oppresseur au sud de la salle dès le début, pour une mécanique plus tardive.", court: "Le boss est tenu au sud"}
+      dps: {long: "Le tank principal tient l'Oppresseur au sud de la salle. Faites-lui le plus de dégâts possible pendant cette première phase : la suivante en sera plus facile.", court: "Un maximum de dégâts dès maintenant"}
+
+  n-artillerie:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tank: {long: "Feu d'artillerie (Gunnery Pod) : des dégâts sur tout le groupe, impossibles à éviter ; les soigneurs remontent la vie de chacun.", court: "Dégâts sur tous, inévitables"}
+      soin: {long: "Feu d'artillerie (Gunnery Pod) : des dégâts sur tout le groupe, impossibles à éviter. Soignez tout le monde.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Feu d'artillerie (Gunnery Pod) : des dégâts sur tout le groupe, impossibles à éviter ; les soigneurs remontent la vie de chacun.", court: "Dégâts sur tous, inévitables"}
+
+  n-spaser:
+    titre: "La grande ligne"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tous: {long: "Spaser à photons (Photon Spaser) : une grande zone en ligne. Évitez-la.", court: "Grande ligne : évitez-la"}
+
+  n-hydro:
+    titre: "Le joueur marqué"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tank: {long: "Missile hydrothermique (Hydrothermal Missile) pose Marquage (Prey) sur un joueur au hasard, que plusieurs missiles bombardent ensuite. Si c'est vous, éloignez-vous des autres pour ne pas leur faire prendre de dégâts.", court: "Marqué : éloignez-vous des autres"}
+      soin: {long: "Missile hydrothermique (Hydrothermal Missile) pose Marquage (Prey) sur un joueur au hasard, que plusieurs missiles bombardent ensuite : soignez-le pendant ce temps. Si c'est vous, éloignez-vous des autres.", court: "Soignez le marqué sous les missiles"}
+      dps: {long: "Missile hydrothermique (Hydrothermal Missile) pose Marquage (Prey) sur un joueur au hasard, que plusieurs missiles bombardent ensuite. Si c'est vous, éloignez-vous des autres pour ne pas leur faire prendre de dégâts.", court: "Marqué : éloignez-vous des autres"}
+
+  n-resine:
+    titre: "Les cercles"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tous: {long: "Bombe de résine (Resin Bomb) : une zone en cercle apparaît sous quatre joueurs. Évitez les zones.", court: "Cercles sous 4 joueurs : évitez-les"}
+
+  n-alarums:
+    titre: "Les alarums"
+    quand: "Première phase"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tank: {long: "Déploiement d'urgence (Emergency Deployment) : deux alarums apparaissent à côté du boss. Chacun se lie au premier joueur qui le frappe et le suit : ce doit être un DPS, pas un tank. Tué, un alarum laisse une petite zone violette qui rend Mini (Minimum) qui s'y tient.", court: "Alarums : un DPS frappe le premier"}
+      soin: {long: "Déploiement d'urgence (Emergency Deployment) : deux alarums apparaissent à côté du boss. Chacun suit le premier joueur qui le frappe, un DPS, et lui ajoute des cumuls de Nanoparticules (Nanoparticles) : trop de cumuls le tuent. Tué, un alarum laisse une petite zone violette qui rend Mini (Minimum) qui s'y tient.", court: "Alarums : trop de cumuls tuent"}
+      dps: {long: "Déploiement d'urgence (Emergency Deployment) : deux alarums apparaissent à côté du boss. Chacun se lie au premier joueur qui le frappe et le suit : c'est à un DPS de le faire. Éloignez-les du boss et tuez-les au plus vite : ils vous frappent et vous ajoutent des cumuls de Nanoparticules (Nanoparticles), et trop de cumuls tuent. Tué, un alarum laisse une petite zone violette qui rend Mini (Minimum) qui s'y tient : moins de dégâts infligés, plus de dégâts subis.", court: "Alarums : loin du boss, tuez-les vite"}
+
+  n-second:
+    titre: "Le second Oppresseur"
+    quand: "Après 90 secondes"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    schema:
+      boss: {x: 50, y: 66}
+      objets:
+        - {x: 47.5, y: 35, etiquette: "0.5"}
+    consignes:
+      tank: {long: "Une alarme sonne et l'Oppresseur 0.5 (Oppressor 0.5) apparaît, avec la même vie que le premier. Le tank secondaire le prend au plus vite et le tient au nord de la salle ; le tank principal garde le premier au sud : trop proches, les deux boss gagnent vite des cumuls de Bonus de dégâts (Damage Up). Les mécaniques de la première phase continuent.", court: "2e tank : le 0.5 au nord"}
+      soin: {long: "Une alarme sonne et l'Oppresseur 0.5 (Oppressor 0.5) apparaît, avec la même vie que le premier. Le tank secondaire le tient au nord de la salle, loin du premier, resté au sud : trop proches, les deux boss gagnent vite des cumuls de Bonus de dégâts (Damage Up). Les mécaniques de la première phase continuent.", court: "Un 2e boss, tenu au nord"}
+      dps: {long: "Une alarme sonne et l'Oppresseur 0.5 (Oppressor 0.5) apparaît, avec la même vie que le premier. Le tank secondaire le tient au nord de la salle, loin du premier, resté au sud : trop proches, les deux boss gagnent vite des cumuls de Bonus de dégâts (Damage Up). Les mécaniques de la première phase continuent.", court: "Un 2e boss, tenu au nord"}
+
+  n-missile:
+    titre: "Le missile géant"
+    quand: "Deuxième phase"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tank: {long: "Missile de 3000 tonz (3000-tonze Missile) : deux lasers bleus apparaissent dans la salle, puis virent à l'orange ; un missile géant y tombe, avec de gros dégâts sur tout le groupe et un affaiblissement. Un alarum tué sous un laser laisse une zone qui rapetisse le missile. Avec deux Oppresseurs, il y a quatre alarums ; ils suivent le premier joueur qui les frappe.", court: "Alarums tués sous les lasers"}
+      soin: {long: "Missile de 3000 tonz (3000-tonze Missile) : deux lasers bleus apparaissent dans la salle, puis virent à l'orange ; un missile géant y tombe. Un alarum tué sous un laser laisse une zone qui rapetisse le missile : il ne fait plus que très peu de dégâts et ne pose pas d'affaiblissement. Sinon, gros dégâts sur tout le groupe et un affaiblissement.", court: "Missile raté : gros dégâts sur tous"}
+      dps: {long: "Missile de 3000 tonz (3000-tonze Missile) : deux lasers bleus apparaissent dans la salle, puis virent à l'orange ; un missile géant y tombe, avec de gros dégâts sur tout le groupe et un affaiblissement. Tuez les alarums sous les lasers : leur zone rapetisse le missile, qui ne fait plus que très peu de dégâts et ne pose pas d'affaiblissement. Avec deux Oppresseurs, il y a quatre alarums ; chacun suit le premier joueur qui le frappe.", court: "Alarum : tuez-le sous un laser"}
+
+  n-atterrissage:
+    titre: "Le saut"
+    quand: "Après chaque missile"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tank: {long: "Atterrissage rapide (Quick Landing) : les Oppresseurs sautent en l'air et deux zones pulsantes apparaissent ; plus vous êtes loin, moins vous prenez de dégâts : allez de l'autre côté de la salle. Ils retombent l'un à côté de l'autre : les tanks les séparent aussitôt de nouveau.", court: "Loin, puis séparez les deux boss"}
+      soin: {long: "Atterrissage rapide (Quick Landing) : les Oppresseurs sautent en l'air et deux zones pulsantes apparaissent ; plus vous êtes loin, moins vous prenez de dégâts : allez de l'autre côté de la salle. Ils retombent l'un à côté de l'autre, et les tanks les séparent de nouveau.", court: "Allez de l'autre côté de la salle"}
+      dps: {long: "Atterrissage rapide (Quick Landing) : les Oppresseurs sautent en l'air et deux zones pulsantes apparaissent ; plus vous êtes loin, moins vous prenez de dégâts : allez de l'autre côté de la salle. Ils retombent l'un à côté de l'autre, et les tanks les séparent de nouveau.", court: "Allez de l'autre côté de la salle"}
+
+  n-ensemble:
+    titre: "Les tuer ensemble"
+    quand: "Fin du combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#alexander-1-normal"
+    consignes:
+      tous: {long: "Tuez les deux Oppresseurs à peu près en même temps : si l'un meurt trop longtemps avant l'autre, tout le groupe est vaincu.", court: "Les deux boss meurent ensemble"}
+
+  # --- sadique
+  s-faust-temps:
+    titre: "Une course contre la montre"
+    quand: "Toutes les 20 secondes"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tous: {long: "Le faust est un contrôle de dégâts (DPS check) : on le bat seulement en frappant assez fort. Toutes les 20 secondes, Montée en pression (Pressure Increase) lui donne un cumul de Bonus de dégâts (Damage Up) ; la huitième fois, il passe à 16 cumuls : c'est la limite de temps (Enrage). Vous avez environ 2 min 40 s : tout le monde frappe le faust le plus vite possible.", court: "2 min 40 s : tout sur le faust"}
+
+  s-faust-poupees:
+    titre: "Les poupées sturm"
+    quand: "Après 10 secondes, puis toutes les 20 secondes"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tank: {long: "Des poupées sturm (Sturm Dolls), environ 100 000 PV chacune, apparaissent sans fin. Le tank secondaire (celui qui ne tient pas le faust) prend l'inimitié de chacune. Le faust et les poupées lancent très souvent Kaltstrahl, une attaque de zone devant eux.", court: "2e tank : prenez chaque poupée"}
+      soin: {long: "Des poupées sturm (Sturm Dolls) apparaissent sans fin : les DPS les ignorent, le tank secondaire (celui qui ne tient pas le faust) les prend. Gardez les deux tanks en vie pendant que les dégâts montent.", court: "Gardez les deux tanks en vie"}
+      dps: {long: "Des poupées sturm (Sturm Dolls) apparaissent sans fin : ignorez-les, elles ont trop de vie pour être tuées à temps. Frappez le faust.", court: "Ignorez les poupées : le faust"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tous: {long: "Il faut vaincre les Oppresseurs en moins de 8 min 30 s : c'est la limite de temps (Enrage). Au-delà, ils s'autodétruisent et tout le groupe est vaincu.", court: "Moins de 8 min 30 s"}
+
+  s-source:
+    titre: "La source royale"
+    quand: "Souvent, tout le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    schema:
+      boss: {x: 50, y: 64}
+      dangers:
+        - {forme: cone, x: 50, y: 64, angle: 180, ouverture: 90, rayon: 15}
+      roles: {tank: [[50, 72]]}
+    consignes:
+      tank: {long: "Source royale (Royal Fount) : une attaque de zone magique devant le boss, lancée souvent ; seul le tank doit être devant. Tank principal (celui qui tient le boss) : tirez l'Oppresseur vers l'entrée, tourné vers le mur sud. Il ne doit jamais faire face au groupe.", court: "Boss tourné vers le mur sud"}
+      soin: {long: "Source royale (Royal Fount) : une attaque de zone magique devant le boss, lancée souvent. Le tank principal le tourne vers le mur sud : il ne doit jamais faire face au groupe.", court: "Jamais devant le boss"}
+      dps: {long: "Source royale (Royal Fount) : une attaque de zone magique devant le boss, lancée souvent. Le tank principal le tourne vers le mur sud : il ne doit jamais faire face au groupe.", court: "Jamais devant le boss"}
+
+  s-artillerie:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Souvent, tout le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tank: {long: "Feu d'artillerie (Gunnery Pod) : des dégâts magiques sur tout le groupe, impossibles à éviter ; les soigneurs s'y préparent.", court: "Dégâts sur tous, inévitables"}
+      soin: {long: "Feu d'artillerie (Gunnery Pod) : des dégâts magiques sur tout le groupe, impossibles à éviter. Soyez prêts à soigner tout le monde.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Feu d'artillerie (Gunnery Pod) : des dégâts magiques sur tout le groupe, impossibles à éviter ; les soigneurs s'y préparent.", court: "Dégâts sur tous, inévitables"}
+
+  s-hydro:
+    titre: "Les joueurs marqués"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tank: {long: "Missile hydrothermique (Hydrothermal Missile) : chaque Oppresseur pose Marquage (Prey) sur un joueur au hasard ; quand Marquage prend fin, ce joueur est frappé six fois par des missiles. En deuxième phase, deux joueurs sont donc visés.", court: "Marqué : six missiles sur vous"}
+      soin: {long: "Missile hydrothermique (Hydrothermal Missile) : chaque Oppresseur pose Marquage (Prey) sur un joueur au hasard ; quand Marquage prend fin, ce joueur est frappé six fois par des missiles : gardez-le en vie. En deuxième phase, deux joueurs sont visés : beaucoup de soins à prévoir.", court: "Gardez le marqué en vie"}
+      dps: {long: "Missile hydrothermique (Hydrothermal Missile) : chaque Oppresseur pose Marquage (Prey) sur un joueur au hasard ; quand Marquage prend fin, ce joueur est frappé six fois par des missiles. En deuxième phase, deux joueurs sont donc visés.", court: "Marqué : six missiles sur vous"}
+
+  s-spaser:
+    titre: "La grande ligne"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tous: {long: "Spaser à photons (Photon Spaser) : une grande zone en ligne vers un joueur au hasard, avec de gros dégâts magiques et un fort repoussement. Ne restez pas dans la ligne. En deuxième phase, il y a deux lignes.", court: "Hors de la ligne (repousse fort)"}
+
+  s-resine:
+    titre: "Les cercles de résine"
+    quand: "Première phase, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tous: {long: "Bombe de résine (Resin Bomb) : chaque Oppresseur lâche quatre cercles sur des joueurs au hasard, avec de gros dégâts à qui est dedans. Chacun laisse une flaque qui pose Résine (Resin), un fort ralentissement, aux joueurs et aux ennemis, et Saignement (Bleeding) aux joueurs. En première phase, courez tous vers les bords de l'arène pour y poser les zones, à l'écart.", court: "Cercles : posez-les au bord"}
+
+  s-alarums:
+    titre: "Les alarums"
+    quand: "Première phase"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tank: {long: "Déploiement d'urgence (Emergency Deployment) : deux alarums par Oppresseur ; chacun poursuit le premier joueur qui le frappe. En première phase, il n'y a pas encore de missiles : on les tue au plus vite. Tué, un alarum laisse une flaque qui rend Mini (Minimum) qui s'y tient.", court: "Alarums : tués au plus vite"}
+      soin: {long: "Déploiement d'urgence (Emergency Deployment) : deux alarums par Oppresseur ; chacun poursuit le premier joueur qui le frappe et lui passe des cumuls de Nanoparticules (Nanoparticles) ; à six cumuls, ce joueur est Mini (Minimum) : plus de dégâts subis, moins de dégâts infligés. En première phase, on les tue au plus vite.", court: "Alarums : tués au plus vite"}
+      dps: {long: "Déploiement d'urgence (Emergency Deployment) : deux alarums par Oppresseur ; chacun poursuit le premier joueur qui le frappe. En première phase, il n'y a pas encore de missiles : tuez-les au plus vite. Son attaque, Spaser à aiguille (Needle Spaser), vous passe un de ses six cumuls de Nanoparticules (Nanoparticles) ; à six cumuls, vous êtes Mini (Minimum) : plus de dégâts subis, moins de dégâts infligés. L'alarum qui n'a plus de cumul perd Mini et frappe deux fois plus fort. Tué, il laisse une flaque qui rend Mini qui s'y tient.", court: "Alarums : tuez-les vite"}
+
+  s-second:
+    titre: "Le second Oppresseur"
+    quand: "À 85 secondes"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    schema:
+      boss: {x: 50, y: 64}
+      objets:
+        - {x: 47.5, y: 35, etiquette: "0.5"}
+    consignes:
+      tank: {long: "Fanal de détresse (Distress Beacon) : l'Oppresseur 0.5 (Oppressor 0.5) apparaît au nord de l'arène, avec la vie qu'a alors le premier. Tank secondaire : prenez-le et tenez-le tourné à l'opposé de l'Oppresseur. Les deux boss doivent rester séparés en permanence : trop proches, ils gagnent un cumul permanent de Bonus de dégâts (Damage Up) toutes les trois secondes.", court: "2e tank : le 0.5, loin du premier"}
+      soin: {long: "Fanal de détresse (Distress Beacon) : l'Oppresseur 0.5 (Oppressor 0.5) apparaît au nord de l'arène, avec la vie qu'a alors le premier. Le tank secondaire le prend. Les deux boss doivent rester séparés en permanence : trop proches, ils gagnent un cumul permanent de Bonus de dégâts (Damage Up) toutes les trois secondes.", court: "Un 2e boss au nord, à l'écart"}
+      dps: {long: "Fanal de détresse (Distress Beacon) : l'Oppresseur 0.5 (Oppressor 0.5) apparaît au nord de l'arène, avec la vie qu'a alors le premier. Le tank secondaire le prend. Les deux boss doivent rester séparés en permanence : trop proches, ils gagnent un cumul permanent de Bonus de dégâts (Damage Up) toutes les trois secondes.", court: "Un 2e boss au nord, à l'écart"}
+
+  s-missiles:
+    titre: "Les missiles et les alarums"
+    quand: "Début de la deuxième phase"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tank: {long: "Missile de 3000 tonz (3000-tonze Missile) : quatre lasers apparaissent autour de l'arène ; ils marquent où tomberont quatre missiles géants, qui descendent lentement. Les DPS amènent un alarum sous chaque laser et l'y tuent : sa flaque rapetisse le missile et annule ses dégâts. Un missile qui touche le sol fait de gros dégâts à tout le groupe et pose Malus de dégâts (Damage Down) et Infirmité (Infirmity), qui réduit les soins reçus.", court: "DPS : un alarum sous chaque laser"}
+      soin: {long: "Missile de 3000 tonz (3000-tonze Missile) : quatre lasers apparaissent autour de l'arène ; ils marquent où tomberont quatre missiles géants, qui descendent lentement. Les DPS amènent un alarum sous chaque laser et l'y tuent : sa flaque rapetisse le missile et annule ses dégâts. Un missile qui touche le sol fait de gros dégâts à tout le groupe et pose Malus de dégâts (Damage Down) et Infirmité (Infirmity), qui réduit les soins reçus.", court: "DPS : un alarum sous chaque laser"}
+      dps: {long: "Missile de 3000 tonz (3000-tonze Missile) : quatre lasers apparaissent autour de l'arène ; ils marquent où tomberont quatre missiles géants. Repérez les deux lasers les plus proches de chaque Oppresseur. Au Déploiement d'urgence, chaque Oppresseur appelle deux alarums : prenez-en un chacun et allez vers un bord, pour y poser la Bombe de résine qui suit, afin que les alarums ne restent pas pris dans les flaques. Dès que ses cercles apparaissent, courez aux lasers et tuez un alarum sous chacun : sa flaque rapetisse le missile et annule ses dégâts.", court: "Votre alarum : tuez-le sous un laser"}
+
+  s-plasma:
+    titre: "Les deux tanks frappés fort"
+    quand: "Deuxième phase, après les alarums"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tank: {long: "Plasma hypercomprimé (Hypercompressed Plasma) : un tankbuster (une attaque très puissante, qu'un joueur autre qu'un tank encaisse rarement) qui frappe très fort les deux tanks. Utilisez vos grosses réductions de dégâts, ou une invulnérabilité, organisées à l'avance entre tanks.", court: "Tankbuster : grosses défenses"}
+      soin: {long: "Plasma hypercomprimé (Hypercompressed Plasma) : un tankbuster (une attaque très puissante, qu'un joueur autre qu'un tank encaisse rarement) qui frappe très fort les deux tanks. Soyez prêts à les soigner aussitôt.", court: "Tankbuster : soignez les tanks"}
+      dps: {long: "Plasma hypercomprimé (Hypercompressed Plasma) : un tankbuster (une attaque très puissante, qu'un joueur autre qu'un tank encaisse rarement) qui frappe très fort les deux tanks.", court: "Tankbuster sur les deux tanks"}
+
+  s-decollage:
+    titre: "L'envol"
+    quand: "À la fin de chaque cycle de la deuxième phase"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tous: {long: "Décollage d'urgence (Emergency Liftoff) : les deux Oppresseurs s'envolent et lancent huit Bombes de résine, quatre chacun, l'une après l'autre, sur deux joueurs ; puis ils marquent leurs points d'atterrissage de deux zones dont les dégâts augmentent à mesure qu'on s'en approche. Regroupez-vous au centre pour y tasser la résine, loin des bords : tout le monde y courra ensuite, pour éviter les dégâts de l'atterrissage. Puis la deuxième phase recommence, jusqu'à la limite de temps.", court: "Résine au centre, puis aux bords"}
+
+  s-ensemble:
+    titre: "Les tuer ensemble"
+    quand: "Toute la deuxième phase"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#alexander-1-sadique"
+    consignes:
+      tous: {long: "Les deux Oppresseurs doivent mourir à peu près en même temps : quand l'un meurt, l'autre lance une autodestruction qui met tout le groupe K.-O. si elle va au bout. Gardez-les à 3 à 5 % de vie l'un de l'autre.", court: "Leurs vies à 3 à 5 % l'une de l'autre"}
