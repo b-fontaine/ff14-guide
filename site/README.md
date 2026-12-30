@@ -41,6 +41,11 @@ python3 tools/cache_jeu.py     # met en cache les tables du jeu (XIVAPI v2), si 
 uv run tools/site_data.py      # écrit site/src/data/*.json
 ```
 
+La page `/collections/` demande en plus quatre tables du jeu dans `data/cache/` (`montures.json`, `mascottes.json`,
+`lieux-noms.json`, `pnj-noms.json`), que `cache_jeu.py` télécharge ; ses choix éditoriaux sont dans
+`tools/collections_catalogue.yaml`, résolus par `tools/montures_mascottes.py` dans `src/data/collections.json`, et les
+calculs (portée, prochaine, filtres) dans `src/lib/collections.ts`.
+
 (`npm run data` lance la seconde commande depuis `site/`.) Puis reconstruire le site.
 
 `task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
@@ -57,7 +62,7 @@ Tests : `task test:site` (JavaScript du site, `node --test`), `task test` (outil
 
 ## Organisation
 
-- `src/pages/` : accueil, parcours, épopée, jobs, vol, guides (`notes/`), à propos.
+- `src/pages/` : accueil, parcours, épopée, jobs, vol, collections (montures et mascottes), guides (`notes/`), à propos.
 - `src/components/` : quête, contenu du parcours, formulaire de profil, cristal SVG.
 - `src/compte/` : compte facultatif (pages, accès dans l'en-tête, module Firebase), voir plus bas.
 - `src/lib/site.ts` : données et libellés (construction) ; `src/lib/profil.ts` : profil, portée et cases cochées (navigateur).
@@ -151,7 +156,7 @@ Une configuration Firebase incomplète fait aussi échouer la construction, avec
 ### Quand Firebase est contacté
 
 **Un visiteur non connecté ne contacte jamais Firebase.** Pour un joueur connecté, Firebase (Authentication et Cloud
-Firestore) est contacté sur `/compte/` et sur les pages qui se servent des coches (accueil, parcours, vol, jobs), à
+Firestore) est contacté sur `/compte/` et sur les pages qui se servent des coches (accueil, parcours, vol, jobs, collections), à
 l'arrivée et à chaque coche ; pas sur les pages de guide. Le code Firebase est chargé par import dynamique. L'accès de
 l'en-tête affiche l'état à partir du seul marqueur local `ff14g:compte` (tenu à jour par la page de compte), sans charger
 Firebase. La fenêtre Google n'est préparée qu'au clic.
@@ -212,7 +217,7 @@ reconstruisent avec `site/.env`).
 
 Base créée et règles publiées d'abord, site ensuite. `PUBLICATION_AUTO` à `oui` publie le site à chaque fusion dans `main`.
 Si le site part avant la base et les règles, pour un joueur déjà connecté, toutes les cases apparaissent décochées sur le
-parcours, le vol, les jobs et l'accueil, avec un message d'échec, et la suppression du compte échoue (ses coches du
+parcours, le vol, les jobs, les collections et l'accueil, avec un message d'échec, et la suppression du compte échoue (ses coches du
 navigateur, `ff14g:fait`, ne sont pas touchées). Donc, **avant** la fusion dans `main` : base créée (étape 6), règles
 publiées (étape 7), clé d'API contrôlée (étape 4) et phrase du lieu de la base complétée dans la page Confidentialité
 (`src/compte/pages/confidentialite.astro`).

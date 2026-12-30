@@ -5,13 +5,14 @@ import parcours from '../data/parcours.json';
 import jobs from '../data/jobs.json';
 import vol from '../data/vol.json';
 import guides from '../data/guides.json';
+import collections from '../data/collections.json';
 import cartes from '../data/cartes.json';
 import equipement from '../data/equipement.json';
 import { rolesVisibles } from './equipement';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export { meta, chapitres, parcours, jobs, vol, guides, equipement };
+export { meta, chapitres, parcours, jobs, vol, guides, collections, equipement };
 
 /**
  * Vrai quand la construction doit aussi produire les rôles de la rubrique Équipement en brouillon
@@ -32,6 +33,8 @@ export type Item = (typeof parcours.items)[number];
 export type Job = (typeof jobs)[number];
 export type Zone = (typeof vol)[number];
 export type Guide = (typeof guides)[number];
+export type EntreeCollection = (typeof collections.entrees)[number];
+export type FamilleCollection = (typeof collections.familles)[number];
 
 export const NOM_SITE = 'Une heure en Éorzéa';
 
