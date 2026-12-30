@@ -2,8 +2,8 @@
 
 Guide de Final Fantasy XIV pour joueurs occasionnels. Site statique Astro, sans framework d'interface,
 sans appel réseau à l'exécution pour un visiteur non connecté (voir « Compte facultatif » plus bas).
-Sans compte, le profil et les cases cochées restent dans le `localStorage` du navigateur ; avec un compte, les cases
-cochées sont gardées dans Cloud Firestore, le profil restant dans le navigateur.
+Sans compte, le profil, les cases cochées et l'historique des soirs restent dans le `localStorage` du navigateur ; avec un compte, les cases
+cochées et l'historique sont gardés dans Cloud Firestore, le profil restant dans le navigateur.
 
 ## Installer et lancer
 
@@ -48,6 +48,8 @@ calculs (portée, prochaine, filtres) dans `src/lib/collections.ts`.
 
 (`npm run data` lance la seconde commande depuis `site/`.) Puis reconstruire le site.
 
+`cache_jeu.py` écrit aussi `data/cache/missions-aleatoires.json` (noms français des missions aléatoires, lus dans le jeu ; `data/` est ignoré par git) ; `site_data.py` s'en sert avec la section `ce_soir` de `tools/site_catalogue.yaml` pour écrire `src/data/cesoir.json`, qui alimente la page `/ce-soir/`.
+
 `task cartes` (ou `uv run tools/cartes.py`) copie les cartes des zones dans `public/cartes/`, dossier ignoré par git ; `task build` le fait aussi.
 
 `task icones` (ou `uv run tools/icones.py`) copie de la même façon les icônes des actions dans `public/icones/`, dossier ignoré par git, depuis le cache `data/cache/icones` ; `task build` le fait aussi, via `icones:strict` qui échoue s'il en manque une. `icones:dev`, utilisé par `task dev`, y ajoute les icônes des jobs en brouillon.
@@ -60,10 +62,11 @@ Tests : `task test:site` (JavaScript du site, `node --test`), `task test` (outil
 
 ## Organisation
 
-- `src/pages/` : accueil, parcours, épopée, jobs, vol, collections (montures et mascottes), guides (`notes/`), à propos.
+- `src/pages/` : Ce soir, accueil, parcours, épopée, jobs, vol, collections (montures et mascottes), guides (`notes/`), à propos.
 - `src/components/` : quête, contenu du parcours, formulaire de profil, cristal SVG.
 - `src/compte/` : compte facultatif (pages, accès dans l'en-tête, module Firebase), voir plus bas.
 - `src/lib/site.ts` : données et libellés (construction) ; `src/lib/profil.ts` : profil, portée et cases cochées (navigateur).
+- `src/lib/temps-jeu.ts` (jour et semaine de jeu), `journal.ts` (historique des soirs), `ce-soir.ts` (rendez-vous et tuiles), `suivi.ts` (liaison avec les coches) : modules de la page Ce soir, testés par `node --test`.
 - `src/styles/global.css` : palette (thèmes sombre et clair), typographie, composants communs.
 
 ## Publier sur Firebase Hosting
@@ -133,7 +136,7 @@ L'environnement `production` (Settings > Environments) permet d'exiger une appro
 
 Un compte Firebase Authentication, sans mot de passe : connexion par Google ou par lien reçu par e-mail, réservée aux
 16 ans et plus (case à cocher). Le compte garde l'adresse e-mail et les cases cochées (Cloud Firestore, document
-`coches/{uid}`, champs `ids` et `maj`) ; le profil reste dans le navigateur, ainsi que les cases cochées sans compte, que la
+`coches/{uid}`, champs `ids` et `maj`) et l'historique des soirs de la page Ce soir (document `journal/{uid}`, mêmes champs, 8 000 entrées au plus, 400 jours gardés, effacé avec le compte) ; le profil reste dans le navigateur, ainsi que les cases cochées sans compte, que la
 page Compte permet d'ajouter au compte sur demande. Pages `/compte/` et `/confidentialite/`, accès discret dans l'en-tête, lien dans le pied de page.
 
 **Rien ne change sans configuration.** Sans les quatre variables `PUBLIC_FIREBASE_*`, la construction ne produit ni les
@@ -154,14 +157,16 @@ Une configuration Firebase incomplète fait aussi échouer la construction, avec
 ### Quand Firebase est contacté
 
 **Un visiteur non connecté ne contacte jamais Firebase.** Pour un joueur connecté, Firebase (Authentication et Cloud
-Firestore) est contacté sur `/compte/` et sur les pages qui se servent des coches (accueil, parcours, vol, jobs, collections), à
+Firestore) est contacté sur `/compte/` et sur les pages qui se servent des coches (accueil, parcours, vol, jobs, collections, Ce soir), à
 l'arrivée et à chaque coche ; pas sur les pages de guide. Le code Firebase est chargé par import dynamique. L'accès de
 l'en-tête affiche l'état à partir du seul marqueur local `ff14g:compte` (tenu à jour par la page de compte), sans charger
 Firebase. La fenêtre Google n'est préparée qu'au clic.
 
 Le navigateur garde une copie des coches du compte (`ff14g:fait-compte`) pour les afficher sans attendre ; elle est
 effacée à la déconnexion et à la suppression du compte, qui efface aussi les coches en ligne. La liste locale `ff14g:fait`
-n'est pas modifiée tant que le joueur est connecté.
+n'est pas modifiée tant que le joueur est connecté. Il en va de même pour l'historique des soirs : liste locale `ff14g:journal`
+intouchée, copie du compte `ff14g:journal-compte`, document en ligne `journal/{uid}` (règles dans `firestore.rules`, tests dans
+`site/tests-regles/`). Le choix des lignes du carnet (`ff14g:lignes-ce-soir`) reste dans le navigateur.
 
 Sécurité du lien par e-mail : le lien (à usage unique) est retiré de la barre d'adresse dès l'arrivée ; une action au retour
 (`?suite=supprimer`, reconnexion avant suppression) n'est suivie que si cet appareil l'a demandée (`ff14g:compte-suite`),

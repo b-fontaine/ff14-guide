@@ -1,0 +1,1241 @@
+---
+import Base from '../layouts/Base.astro';
+import { cesoir, parcours, vol, meta, u } from '../lib/site';
+import { cibleDeblocage } from '../lib/ce-soir';
+
+// Tout est rendu ici : toutes les lignes possibles, toutes les étapes candidates. Le script masque et ordonne.
+const items = new Map(parcours.items.map((it) => [`p:${it.id}`, it]));
+const categories = new Map(parcours.categories.map((c) => [c.id, c.titre]));
+const uniques = (ids: string[]) => [...new Set(ids)].filter((id) => items.has(id));
+
+const rdvJour = cesoir.rendez_vous.filter((r) => r.rythme === 'jour');
+const rdvSemaine = cesoir.rendez_vous.filter((r) => r.rythme === 'semaine');
+// Un seul ouvreur : son entrée du Parcours ; plusieurs (l'un suffit) : leur catégorie.
+const lienDeblocage = (ouvre: string[]) => {
+  const cible = cibleDeblocage(ouvre, (id) => items.get(id)?.cat);
+  if (!cible) return null;
+  return cible.sorte === 'item' ? u(`parcours/#item-${cible.id.slice(2)}`) : u(`parcours/#cat-${cible.id}`);
+};
+
+const TUILES = [
+  { id: 'niveau', titre: 'Monter en niveau', ids: uniques(cesoir.tuiles.niveau.paliers.flatMap((p) => p.etapes)), lien: 'parcours/', libelle: 'Tout le parcours' },
+  { id: 'donjons', titre: 'Donjons et raids manquants', ids: uniques(cesoir.tuiles.donjons), lien: 'parcours/', libelle: 'Tout le parcours' },
+  { id: 'extension', titre: '', ids: [], lien: 'epopee/', libelle: "La frise de l'épopée" },
+  { id: 'confort', titre: 'Qualité de vie', ids: uniques(cesoir.tuiles.confort), lien: 'parcours/', libelle: 'Tout le parcours' },
+  { id: 'gold-saucer', titre: 'Soirée Gold Saucer', ids: uniques(cesoir.tuiles.gold_saucer), lien: 'parcours/', libelle: 'Tout le parcours' },
+];
+const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
+const zones = vol.map((z) => ({
+  id: z.id,
+  nom: z.zone,
+  ext: z.ext,
+  ch: z.chapitre,
+  niv: Math.min(...z.quetes.map((q) => q.niv)),
+  coches: [...z.terrain.map((t) => `v:${z.id}:t${t.n}`), ...z.quetes.map((q) => `v:q${q.id}`)],
+}));
+const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+---
+<Base titre="Ce soir" page="ce-soir" description="Ce soir dans Final Fantasy XIV : ce qui revient chaque jour et chaque semaine, et ce qui fait avancer, à votre niveau.">
+  <div class="cs-page" data-cs-page>
+    <div class="cs-titre">
+      <h1>Ce soir</h1>
+      <span class="cs-date" data-date></span>
+      <span class="cs-zero">
+        <span class="cs-puce cs-puce--jour" data-zero-jour></span>
+        <span class="cs-puce cs-puce--semaine" data-zero-semaine></span>
+      </span>
+    </div>
+
+    <div class="cs-plan">
+      <div class="cs-col">
+        <section class="cs-bandeau" aria-label="Votre régularité">
+          <div class="carte cs-indic">
+            <span class="cs-chiffre" data-ind-serie>0</span>
+            <span class="cs-indic-texte"><span data-ind-serie-libelle>soir de suite</span><span class="cs-indic-sous" data-ind-serie-sous></span></span>
+          </div>
+          <div class="carte cs-indic">
+            <span class="cs-chiffre" data-ind-mois>0</span>
+            <span class="cs-indic-texte"><span data-ind-mois-libelle></span><span class="cs-indic-sous" data-ind-mois-sous></span></span>
+          </div>
+          <div class="carte cs-indic">
+            <span class="cs-chiffre" data-ind-niv>+0</span>
+            <span class="cs-indic-texte"><span data-ind-niv-libelle></span><span class="cs-indic-sous" data-ind-niv-sous></span></span>
+          </div>
+          <div class="carte cs-indic">
+            <span class="cs-chiffre" data-ind-tenus>–</span>
+            <span class="cs-indic-texte"><span>rendez-vous tenus</span><span class="cs-indic-sous" data-ind-tenus-sous>la semaine passée</span></span>
+          </div>
+        </section>
+
+        <section class="carte cs-carnet" aria-labelledby="cs-carnet-titre">
+          <div class="cs-sous-titre">
+            <h2 id="cs-carnet-titre">Ce qui se répète</h2>
+            <button type="button" class="bouton-discret cs-lien-bouton" data-ouvrir-lignes aria-haspopup="dialog">Choisir mes lignes</button>
+          </div>
+          <p class="cs-vide" data-carnet-sans-profil hidden>Réglez votre profil pour voir les rendez-vous à votre portée.</p>
+          <p class="cs-vide" data-carnet-vide hidden>Aucune ligne choisie. « Choisir mes lignes » permet d'en ajouter.</p>
+          <table class="cs-table" data-carnet>
+            <caption class="visuellement-cache">Rendez-vous des sept derniers jours de jeu ; seule la colonne de ce soir se coche.</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visuellement-cache">Rendez-vous</span></th>
+                {Array.from({ length: 7 }, (_, i) => (
+                  <th scope="col" class:list={['cs-jour', { 'cs-soir': i === 6 }]} data-col={i}>
+                    <span data-jour-nom></span><b data-jour-num></b>
+                  </th>
+                ))}
+                <th scope="col" class="cs-reg-tete">Régularité</th>
+              </tr>
+            </thead>
+            {[
+              { rythme: 'jour', libelle: 'Chaque jour', liste: rdvJour },
+              { rythme: 'semaine', libelle: 'Chaque semaine', liste: rdvSemaine },
+            ].map((g) => (
+              <tbody data-groupe={g.rythme}>
+                <tr class="cs-section">
+                  <th scope="rowgroup" colspan="9"><span class:list={['cs-puce', g.rythme === 'jour' ? 'cs-puce--jour' : 'cs-puce--semaine']}>{g.libelle}</span></th>
+                </tr>
+                {g.liste.map((r) => {
+                  const lien = lienDeblocage(r.ouvre);
+                  return (
+                    <tr data-rdv={r.id} hidden>
+                      <th scope="row" class="cs-ligne">
+                        <span class="cs-ligne-nom">{r.titre}</span>
+                        {lien && <a class="etiquette etiquette--or cs-debloquer" href={lien} data-debloquer hidden>à débloquer</a>}
+                        {r.rythme === 'jour' ? (
+                          <span class="cs-points" role="img" data-points>
+                            {Array.from({ length: 7 }, () => <i data-point></i>)}
+                          </span>
+                        ) : (
+                          <span class="cs-points cs-points--texte" data-points-texte></span>
+                        )}
+                      </th>
+                      {r.rythme === 'jour' ? (
+                        Array.from({ length: 6 }, () => (
+                          <td class="cs-passe">
+                            <span class="cs-pt" data-passe><span class="visuellement-cache"></span></span>
+                          </td>
+                        ))
+                      ) : (
+                        <td class="cs-passe cs-passe--semaine" colspan="6" data-etat-semaine></td>
+                      )}
+                      <td class="cs-soir">
+                        <input type="checkbox" class="coche-seule" data-case />
+                      </td>
+                      <td class="cs-reg">
+                        {r.rythme === 'jour' ? (
+                          <span class="cs-reg-jour"><span class="cs-barre" aria-hidden="true"><span data-barre></span></span><span data-reg-texte></span></span>
+                        ) : (
+                          <span class="cs-reg-jour">
+                            <span class="cs-sem4" aria-hidden="true">{Array.from({ length: 4 }, () => <i data-sem></i>)}</span>
+                            <span data-reg-texte></span>
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            ))}
+          </table>
+        </section>
+      </div>
+
+      <section class="cs-col" aria-labelledby="cs-avance-titre">
+        <div class="cs-sous-titre">
+          <h2 id="cs-avance-titre">Ce qui avance</h2>
+          <span>une étape cochée laisse la place à la suivante</span>
+        </div>
+        <aside class="encadre encadre--or cs-sans-profil" data-sans-profil hidden>
+          <p class="encadre-titre">Votre profil n'est pas réglé</p>
+          <p>Indiquez votre niveau et votre chapitre de l'épopée : la page montrera ce qui est à votre portée ce soir.</p>
+          <p><button type="button" class="bouton bouton-plein" data-ouvrir-profil aria-haspopup="dialog">Régler mon profil</button></p>
+        </aside>
+        <div class="cs-tuiles" data-tuiles>
+          <section class="carte cs-tuile cs-tuile--debut" aria-labelledby="t-debut">
+            <header><h3 id="t-debut">Par quoi commencer</h3></header>
+            <p class="cs-debut-texte" data-debut-texte></p>
+            <p class="cs-pied" data-debut-pied></p>
+          </section>
+
+          {TUILES.map((t) => (
+            <section class="carte cs-tuile" data-tuile={t.id} aria-labelledby={`t-${t.id}`}>
+              <header>
+                <h3 id={`t-${t.id}`} tabindex="-1" data-tuile-titre>{t.titre}</h3>
+                <span class="cs-compte" data-tuile-compte></span>
+              </header>
+              <span class:list={['cs-barre', { 'cs-barre--or': t.id === 'niveau' }]} aria-hidden="true"><span data-barre></span></span>
+              <ul class="cs-etapes" role="list" data-etapes>
+                {t.id === 'extension' && (
+                  <li class="cs-etape cs-etape--lien" data-epopee>
+                    <span class="cs-puce-lien" aria-hidden="true"></span>
+                    <span class="cs-etape-texte">
+                      <a data-epopee-lien href={u('epopee/')}></a>
+                      <span class="cs-detail" data-epopee-detail></span>
+                    </span>
+                  </li>
+                )}
+                {t.id === 'extension' &&
+                  zones.map((z) => (
+                    <li
+                      class="cs-etape cs-etape--lien"
+                      data-zone={z.id}
+                      data-ext={z.ext}
+                      data-niv={z.niv}
+                      data-ch={z.ch}
+                      data-essai={essaiOk(z.ext) ? '1' : '0'}
+                      data-coches={JSON.stringify(z.coches)}
+                      hidden
+                    >
+                      <span class="cs-puce-lien" aria-hidden="true"></span>
+                      <span class="cs-etape-texte">
+                        <a href={u(`vol/#zone-${z.id}`)}>Vents éthérés : {z.nom}</a>
+                        <span class="cs-detail" data-zone-compte></span>
+                      </span>
+                    </li>
+                  ))}
+                {t.ids.map((id) => {
+                  const it = items.get(id)!;
+                  return (
+                    <li class="cs-etape" data-etape={id} data-niv={it.niv} data-ch={it.chapitre} data-essai={it.essai ? '1' : '0'} data-titre={it.titre} hidden>
+                      <input type="checkbox" class="coche-seule" data-fait={id} aria-label={`Fait : ${it.titre}`} />
+                      <span class="cs-etape-texte">
+                        <a href={u(`parcours/#item-${it.id}`)}>{it.titre}</a>
+                        <span class="cs-detail">{categories.get(it.cat)} · niv. {it.niv}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+                {t.id === 'niveau' && (
+                  <li class="cs-etape cs-etape--lien" data-ajout-carnet hidden>
+                    <span class="cs-puce-lien" aria-hidden="true"></span>
+                    <span class="cs-etape-texte">
+                      <button type="button" class="cs-lien-bouton" data-ouvrir-lignes aria-haspopup="dialog">Ajouter au carnet : <span data-ajout-nom></span></button>
+                      <span class="cs-detail">Choisir mes lignes</span>
+                    </span>
+                  </li>
+                )}
+              </ul>
+              <p class="cs-vide" data-tuile-vide hidden></p>
+              <p class="cs-pied">
+                {t.id === 'extension' ? (
+                  <>
+                    <a href={u(t.lien)}>{t.libelle}</a>
+                    <a href={u('vol/')}>Le vol, zone par zone</a>
+                  </>
+                ) : (
+                  <a href={u(t.lien)}>{t.libelle}</a>
+                )}
+                {t.id === 'niveau' && (
+                  <button type="button" class="bouton cs-plus-un" data-plus-un>+1 niveau</button>
+                )}
+              </p>
+            </section>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <dialog class="dialogue-profil" data-dialogue-lignes aria-labelledby="cs-lignes-titre">
+    <div class="dialogue-interieur">
+      <div class="dialogue-tete">
+        <h2 id="cs-lignes-titre">Choisir mes lignes</h2>
+        <button type="button" class="bouton-fermer" data-fermer-lignes aria-label="Fermer" set:html={fermer} />
+      </div>
+      <p class="profil-aide" aria-live="polite" data-lignes-compte></p>
+      <p class="cs-vide" data-lignes-vide hidden>Réglez votre profil pour voir les rendez-vous à votre portée.</p>
+      <ul class="cs-choix" role="list">
+        {cesoir.rendez_vous.map((r) => (
+          <li data-choix={r.id} hidden>
+            <label class="coche">
+              <input type="checkbox" value={r.id} />
+              <span>{r.titre} <span class="cs-choix-rythme">{r.rythme === 'jour' ? 'chaque jour' : 'chaque semaine'}</span></span>
+            </label>
+          </li>
+        ))}
+      </ul>
+      <div class="cs-choix-actions">
+        <button type="button" class="bouton" data-choix-site>Revenir au choix du site</button>
+        <button type="button" class="bouton bouton-plein" data-fermer-lignes>Voir le résultat</button>
+      </div>
+    </div>
+  </dialog>
+</Base>
+
+<style>
+  /* Au-dessus de 1250 px, la page prend la largeur de l'écran et sa taille de texte suit la largeur de la fenêtre,
+     pour garder la même composition, sans défilement, en 1080p et en 1440p. */
+  @media (min-width: 1250px) {
+    :global(html:has(.cs-page)) {
+      font-size: clamp(15px, 0.83vw, 22px);
+    }
+    :global(main:has(.cs-page)) {
+      max-width: 118rem;
+      padding: 0.7rem 1.5rem 0.8rem;
+    }
+    :global(body:has(.cs-page) .pied-interieur) {
+      max-width: 118rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.1rem 1rem;
+      padding: 0.45rem 1.5rem;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+    :global(body:has(.cs-page) .pied-interieur p) {
+      margin: 0;
+      max-width: none;
+    }
+    .cs-page {
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+  }
+
+  .cs-titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .cs-titre h1 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+  .cs-date {
+    color: var(--discret);
+    font-size: 0.92rem;
+  }
+  .cs-zero {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+  .cs-puce {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.08rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--ligne);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .cs-puce--jour {
+    color: var(--cristal-vif);
+    border-color: var(--cristal);
+    background: var(--cristal-fond);
+  }
+  .cs-puce--semaine {
+    color: var(--or-vif);
+    border-color: var(--or);
+    background: var(--or-fond);
+  }
+  [data-theme='clair'] .cs-puce--jour {
+    color: var(--cristal);
+  }
+  [data-theme='clair'] .cs-puce--semaine {
+    color: var(--or);
+  }
+
+  .cs-plan {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+  }
+  .cs-col {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+  .cs-sous-titre {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+  }
+  .cs-sous-titre h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .cs-sous-titre > span {
+    font-size: 0.8rem;
+    color: var(--discret);
+  }
+  .cs-lien-bouton {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cristal);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  .cs-lien-bouton:hover {
+    color: var(--cristal-vif);
+  }
+  .cs-vide {
+    margin: 0.3rem 0;
+    color: var(--texte-2);
+    font-size: 0.9rem;
+  }
+
+  /* Indicateurs */
+  .cs-bandeau {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .cs-indic {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.75rem;
+  }
+  .cs-chiffre {
+    font-family: var(--police-titre);
+    font-size: 1.65rem;
+    line-height: 1;
+    color: var(--or-vif);
+  }
+  [data-theme='clair'] .cs-chiffre {
+    color: var(--or);
+  }
+  .cs-indic-texte {
+    display: grid;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    color: var(--texte-2);
+  }
+  .cs-indic-sous {
+    color: var(--discret);
+  }
+
+  /* Carnet */
+  .cs-carnet {
+    padding: 0.65rem 0.85rem 0.55rem;
+  }
+  .cs-table {
+    width: 100%;
+    margin-top: 0.35rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.86rem;
+  }
+  .cs-table th,
+  .cs-table td {
+    padding: 0.22rem 0.2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--ligne-douce);
+    vertical-align: middle;
+  }
+  .cs-table th {
+    background: transparent;
+  }
+  .cs-jour {
+    white-space: nowrap;
+  }
+  .cs-table thead th {
+    font-weight: 400;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    color: var(--discret);
+  }
+  .cs-table thead b {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--texte);
+  }
+  .cs-table .cs-soir {
+    background: var(--cristal-fond);
+  }
+  .cs-table thead .cs-soir {
+    border-radius: var(--rayon-petit) var(--rayon-petit) 0 0;
+    color: var(--cristal);
+  }
+  .cs-table thead .cs-soir b {
+    color: var(--cristal);
+  }
+  .cs-section th {
+    padding-top: 0.45rem;
+    text-align: left;
+    border-bottom: 0;
+  }
+  .cs-ligne {
+    text-align: left !important;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .cs-ligne-nom {
+    margin-right: 0.35rem;
+  }
+  .cs-debloquer {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+  .cs-pt {
+    display: inline-block;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--ligne);
+    vertical-align: middle;
+  }
+  .cs-pt[data-etat='fait'] {
+    background: var(--cristal);
+    border-color: var(--cristal);
+  }
+  .cs-pt[data-etat='repos'] {
+    border-style: dashed;
+    opacity: 0.55;
+  }
+  .cs-passe--semaine {
+    text-align: left !important;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    color: var(--discret);
+  }
+  .cs-passe--semaine[data-fait] {
+    color: var(--cristal);
+    font-weight: 600;
+  }
+  .cs-table input.coche-seule {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0.3rem auto;
+  }
+  .cs-table input.coche-seule::after {
+    width: 0.3rem;
+    height: 0.55rem;
+    border-width: 0 2px 2px 0;
+  }
+  .cs-table input.coche-seule:disabled {
+    border-style: dashed;
+    border-color: var(--ligne);
+    opacity: 0.6;
+    cursor: default;
+  }
+  .cs-reg {
+    text-align: left !important;
+    padding-left: 0.4rem !important;
+  }
+  .cs-reg-tete {
+    text-align: left !important;
+    padding-left: 0.4rem !important;
+  }
+  .cs-reg-jour {
+    display: grid;
+    grid-template-columns: 3.4rem auto;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: var(--texte-2);
+    white-space: nowrap;
+  }
+  .cs-sem4 {
+    display: flex;
+    gap: 0.2rem;
+  }
+  .cs-sem4 i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 3px;
+    border: 1.5px solid var(--ligne);
+  }
+  .cs-sem4 i[data-fait] {
+    background: var(--or);
+    border-color: var(--or);
+  }
+  .cs-points {
+    display: none;
+  }
+
+  /* Barres d'avancement */
+  .cs-barre {
+    display: block;
+    height: 0.38rem;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .cs-barre > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cristal), var(--cristal-vif));
+    transition: width 300ms var(--courbe);
+  }
+  .cs-barre--or > span {
+    background: linear-gradient(90deg, var(--or), var(--or-vif));
+  }
+
+  /* Tuiles */
+  .cs-tuiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .cs-tuile {
+    display: flex;
+    flex-direction: column;
+    padding: 0.6rem 0.85rem 0.5rem;
+    min-width: 0;
+  }
+  .cs-tuile header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+  .cs-tuile h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .cs-compte {
+    font-size: 0.78rem;
+    color: var(--discret);
+    white-space: nowrap;
+  }
+  .cs-tuile--debut {
+    border-color: color-mix(in srgb, var(--or) 55%, var(--ligne-douce));
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  }
+  .cs-debut-texte {
+    margin: 0.1rem 0 0.4rem;
+    color: var(--texte-2);
+    font-size: 0.9rem;
+  }
+  .cs-etapes {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cs-etape {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    border-top: 1px solid var(--ligne-douce);
+  }
+  .cs-etape:first-child {
+    border-top: 0;
+  }
+  .cs-etape input.coche-seule {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0.3rem;
+  }
+  .cs-etape input.coche-seule::after {
+    width: 0.3rem;
+    height: 0.58rem;
+    border-width: 0 2px 2px 0;
+  }
+  .cs-puce-lien {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 0.6rem 0 0.5rem;
+    transform: rotate(45deg);
+    border: 1.5px solid var(--or);
+  }
+  .cs-etape-texte {
+    display: grid;
+    min-width: 0;
+    line-height: 1.25;
+  }
+  .cs-etape-texte a,
+  .cs-etape-texte .cs-lien-bouton {
+    justify-self: start;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-align: left;
+  }
+  .cs-etape-texte a {
+    color: var(--texte);
+    text-decoration-color: var(--ligne);
+  }
+  .cs-etape-texte a:hover {
+    color: var(--cristal);
+  }
+  .cs-detail {
+    font-size: 0.78rem;
+    color: var(--texte-2);
+  }
+  .cs-pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.9rem;
+    margin: auto 0 0;
+    padding-top: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--discret);
+  }
+  .cs-plus-un {
+    min-height: 0;
+    margin-left: auto;
+    padding: 0.2rem 0.8rem;
+    font-size: 0.82rem;
+    border-color: var(--or);
+    border-radius: 999px;
+  }
+  .cs-sans-profil {
+    max-width: 40rem;
+  }
+
+  /* Choisir mes lignes */
+  .cs-choix {
+    display: grid;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cs-choix .coche {
+    display: flex;
+    min-height: 2.4rem;
+    font-weight: 600;
+    color: var(--texte);
+  }
+  .cs-choix .coche:has(input:disabled) {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .cs-choix-rythme {
+    font-weight: 400;
+    color: var(--discret);
+  }
+  .cs-choix-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 1250px) {
+    .cs-plan {
+      grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    }
+    .cs-bandeau {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 1249px) {
+    .cs-zero {
+      margin-left: 0;
+    }
+  }
+  /* Écran étroit : seule la colonne du soir, et une rangée de points pour les soirs précédents. */
+  @media (max-width: 699px) {
+    .cs-tuiles {
+      grid-template-columns: 1fr;
+    }
+    .cs-table thead th:not(.cs-soir):not(:first-child),
+    .cs-passe,
+    .cs-reg {
+      display: none;
+    }
+    .cs-points {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.25rem;
+    }
+    .cs-points i {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      border: 1.5px solid var(--ligne);
+    }
+    .cs-points i[data-etat='fait'] {
+      background: var(--cristal);
+      border-color: var(--cristal);
+    }
+    .cs-points i[data-etat='repos'] {
+      border-style: dashed;
+      opacity: 0.55;
+    }
+    .cs-points--texte {
+      font-size: 0.78rem;
+      color: var(--discret);
+    }
+    .cs-section th {
+      padding-top: 0.6rem;
+    }
+  }
+</style>
+
+<script>
+  import cesoir from '../data/cesoir.json';
+  import chapitres from '../data/chapitres.json';
+  import meta from '../data/meta.json';
+  import { lireProfil, ecrireProfil, aPortee, lireFaits, marquerFait, ESSAI, EVT_PROFIL, EVT_FAIT, type Profil } from '../lib/profil';
+  import { libelleChapitre } from '../lib/chapitres';
+  import { journal, noter, purger, EVT_JOURNAL } from '../lib/suivi';
+  import {
+    jourDeJeu,
+    semaineDeJeu,
+    prochainJour,
+    prochaineSemaine,
+    joursJusqua,
+    semainesJusqua,
+    jourDeSemaine,
+    type Horaires,
+  } from '../lib/temps-jeu';
+  import {
+    entreeJour,
+    entreeSemaine,
+    entreeSoir,
+    entreeNiveau,
+    lireJournal,
+    serie,
+    soireesDuMois,
+    niveauxGagnes,
+    regulariteJour,
+    regulariteSemaine,
+    tenus,
+    type Journal,
+  } from '../lib/journal';
+  import {
+    proposees,
+    lignes,
+    aDebloquer,
+    deblocageACocher,
+    ouverte,
+    etapes,
+    palier,
+    plafond,
+    titreExtension,
+    parQuoiCommencer,
+    MAX_LIGNES,
+    MAX_ETAPES,
+    type RendezVous,
+    type Etape,
+    type Portee,
+  } from '../lib/ce-soir';
+
+  const HORAIRES = cesoir.horaires as Horaires;
+  const RDV = cesoir.rendez_vous as RendezVous[];
+  const PAR_ID = new Map(RDV.map((r) => [r.id, r]));
+  const { plafonds: PLAFONDS, paliers: PALIERS } = cesoir.tuiles.niveau;
+  const CHAPITRES = new Map(chapitres.map((c) => [c.id, c]));
+  const CLE_CHOIX = 'ff14g:lignes-ce-soir';
+  const NIVEAU_MAX = PLAFONDS[PLAFONDS.length - 1];
+
+  const $ = <T extends Element = HTMLElement>(sel: string, racine: ParentNode = document) => racine.querySelector<T>(sel)!;
+  const $$ = <T extends Element = HTMLElement>(sel: string, racine: ParentNode = document) => [...racine.querySelectorAll<T>(sel)];
+  const page = $('[data-cs-page]');
+  const dlg = $<HTMLDialogElement>('[data-dialogue-lignes]');
+
+  // --- Dates : jour de jeu affiché en UTC (c'est une date de jeu), remises à zéro à l'heure du navigateur.
+  const midi = (jour: string) => new Date(`${jour}T12:00:00Z`);
+  const fmtDate = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const fmtJourCourt = new Intl.DateTimeFormat('fr', { weekday: 'short', timeZone: 'UTC' });
+  const fmtMois = new Intl.DateTimeFormat('fr', { month: 'long', timeZone: 'UTC' });
+  const fmtZeroJour = new Intl.DateTimeFormat('fr', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+  const fmtZeroSemaine = new Intl.DateTimeFormat('fr', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+
+  function temps() {
+    const maintenant = new Date();
+    return { maintenant, jour: jourDeJeu(maintenant, HORAIRES), semaine: semaineDeJeu(maintenant, HORAIRES) };
+  }
+  function moisAvant(mois: string): string {
+    const d = new Date(`${mois}-15T12:00:00Z`);
+    d.setUTCMonth(d.getUTCMonth() - 1);
+    return d.toISOString().slice(0, 7);
+  }
+  const pluriel = (n: number, un: string, plusieurs: string) => (n > 1 ? plusieurs : un);
+
+  // --- Choix des lignes : gardé dans le navigateur, null = choix du site.
+  function lireChoix(): string[] | null {
+    try {
+      const v = JSON.parse(localStorage.getItem(CLE_CHOIX) ?? 'null');
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : null;
+    } catch {
+      return null;
+    }
+  }
+  function ecrireChoix(choix: string[] | null) {
+    try {
+      if (choix) localStorage.setItem(CLE_CHOIX, JSON.stringify(choix));
+      else localStorage.removeItem(CLE_CHOIX);
+    } catch {
+      /* stockage indisponible : le choix vaut pour la page */
+    }
+    rendre();
+  }
+
+  /** Première coche du jour sur cette page : le soir est joué, et on note le niveau. */
+  function soirJoue(jour: string) {
+    if (journal.faits().has(entreeSoir(jour))) return;
+    noter(entreeSoir(jour), true);
+    const p = lireProfil();
+    if (p.regle) noter(entreeNiveau(jour, p.niveau), true);
+  }
+
+  // --- Ligne du titre
+  function rendreTitre(maintenant: Date, jour: string) {
+    $('[data-date]').textContent = fmtDate.format(midi(jour));
+    $('[data-zero-jour]').textContent = `Chaque jour : revient ${fmtZeroJour.format(prochainJour(maintenant, HORAIRES))}`;
+    $('[data-zero-semaine]').textContent = `Chaque semaine : revient ${fmtZeroSemaine.format(prochaineSemaine(maintenant, HORAIRES))}`;
+  }
+
+  // --- Carnet
+  function rendreCarnet(p: Profil, j: Journal, affichees: RendezVous[], faits: Set<string>, jour: string, semaine: string) {
+    const jours7 = joursJusqua(jour, 7);
+    const jours30 = joursJusqua(jour, 30);
+    const sem4 = semainesJusqua(semaine, 4);
+    const jsem = jourDeSemaine(jour);
+    const dateSoir = fmtDate.format(midi(jour));
+    for (const th of $$('[data-col]')) {
+      const i = Number(th.dataset.col);
+      const d = midi(jours7[i]);
+      $('[data-jour-nom]', th).textContent = i === 6 ? 'ce soir' : fmtJourCourt.format(d);
+      $('[data-jour-num]', th).textContent = String(d.getUTCDate());
+    }
+    for (const tr of $$('tr[data-rdv]')) {
+      const r = PAR_ID.get(tr.dataset.rdv!)!;
+      tr.hidden = !affichees.includes(r);
+      if (tr.hidden) continue;
+      const lien = tr.querySelector<HTMLElement>('[data-debloquer]');
+      if (lien) lien.hidden = aDebloquer(r, faits) === null;
+      const caseSoir = $<HTMLInputElement>('input[data-case]', tr);
+      const ouvert = ouverte(r, jsem);
+      let fait: boolean;
+      if (r.rythme === 'jour') {
+        fait = j.jours.get(jour)?.has(r.id) ?? false;
+        const etats = jours7.map((d) => (j.jours.get(d)?.has(r.id) ? 'fait' : j.soirs.has(d) ? 'vide' : 'repos'));
+        $$('[data-passe]', tr).forEach((pt, i) => {
+          pt.dataset.etat = etats[i];
+          pt.firstElementChild!.textContent = etats[i] === 'fait' ? 'fait' : etats[i] === 'vide' ? 'pas fait' : 'pas joué';
+        });
+        const points = $$('[data-point]', tr);
+        points.forEach((pt, i) => (pt.dataset.etat = i === 6 ? (fait ? 'fait' : 'vide') : etats[i]));
+        const n = etats.slice(0, 6).filter((e) => e === 'fait').length;
+        $('[data-points]', tr).setAttribute('aria-label', `Fait ${n} ${pluriel(n, 'soir', 'soirs')} sur les six précédents`);
+        const reg = regulariteJour(j, r.id, jours30);
+        $('[data-barre]', tr).style.width = `${reg.soirs ? (100 * reg.faits) / reg.soirs : 0}%`;
+        $('[data-reg-texte]', tr).textContent = `${reg.faits} ${pluriel(reg.faits, 'soir', 'soirs')} sur ${reg.soirs}`;
+      } else {
+        fait = j.semaines.get(semaine)?.has(r.id) ?? false;
+        const etat = $('[data-etat-semaine]', tr);
+        etat.textContent = fait ? 'fait cette semaine' : r.phrase;
+        etat.toggleAttribute('data-fait', fait);
+        $('[data-points-texte]', tr).textContent = fait ? 'fait cette semaine' : '';
+        const reg = regulariteSemaine(j, r.id, sem4);
+        $$('[data-sem]', tr).forEach((i, k) => i.toggleAttribute('data-fait', reg[k]));
+        const n = reg.filter(Boolean).length;
+        $('[data-reg-texte]', tr).textContent = `${n} ${pluriel(n, 'semaine', 'semaines')} sur 4`;
+      }
+      caseSoir.checked = fait;
+      caseSoir.disabled = !ouvert && !fait;
+      const quand = r.rythme === 'jour' ? 'ce soir' : 'cette semaine';
+      caseSoir.setAttribute('aria-label', `${r.titre}, ${quand} (${dateSoir})${caseSoir.disabled ? ', pas ouvert ce soir' : ''}`);
+    }
+    for (const tb of $$('tbody[data-groupe]')) tb.hidden = !$$('tr[data-rdv]', tb).some((tr) => !tr.hidden);
+    $('[data-carnet]').hidden = !p.regle || affichees.length === 0;
+    $('[data-carnet-sans-profil]').hidden = p.regle;
+    $('[data-carnet-vide]').hidden = !p.regle || affichees.length > 0;
+    for (const b of $$('[data-ouvrir-lignes]')) b.hidden = !p.regle;
+  }
+
+  // --- Indicateurs
+  function rendreIndicateurs(p: Profil, j: Journal, affichees: RendezVous[], jour: string, semaine: string) {
+    const s = serie(j.soirs, jour);
+    $('[data-ind-serie]').textContent = String(s.courante);
+    $('[data-ind-serie-libelle]').textContent = pluriel(s.courante, 'soir de suite', 'soirs de suite');
+    $('[data-ind-serie-sous]').textContent = `record : ${s.record}`;
+
+    const mois = jour.slice(0, 7);
+    const avant = moisAvant(mois);
+    const nMois = soireesDuMois(j.soirs, mois);
+    $('[data-ind-mois]').textContent = String(nMois);
+    $('[data-ind-mois-libelle]').textContent = `${pluriel(nMois, 'soirée', 'soirées')} en ${fmtMois.format(midi(`${mois}-15`))}`;
+    $('[data-ind-mois-sous]').textContent = `${fmtMois.format(midi(`${avant}-15`))} : ${soireesDuMois(j.soirs, avant)}`;
+
+    const gagnes = niveauxGagnes(j.niveaux, `${mois}-01`, jour, j.niveauxBas);
+    $('[data-ind-niv]').textContent = `+${gagnes}`;
+    $('[data-ind-niv-libelle]').textContent = `${pluriel(gagnes, 'niveau', 'niveaux')} en ${fmtMois.format(midi(`${mois}-15`))}`;
+    $('[data-ind-niv-sous]').textContent = p.regle ? `niveau ${p.niveau}` : 'profil à régler';
+
+    const hebdo = affichees.filter((r) => r.rythme === 'semaine').map((r) => r.id);
+    const passee = semainesJusqua(semaine, 2)[0];
+    $('[data-ind-tenus]').textContent = hebdo.length ? `${tenus(j, hebdo, passee)}/${hebdo.length}` : '–';
+    $('[data-ind-tenus-sous]').textContent = hebdo.length ? 'la semaine passée' : 'aucune ligne de la semaine';
+  }
+
+  // --- Tuiles
+  function montrerEtapes(tuile: HTMLElement, ids: string[], faits: Set<string>, portee: Portee) {
+    const lis = new Map($$('li[data-etape]', tuile).map((li) => [li.dataset.etape!, li]));
+    const fiches = new Map<string, Etape>(
+      [...lis].map(([id, li]) => [id, { id, niv: Number(li.dataset.niv), ch: Number(li.dataset.ch), essai: li.dataset.essai !== '0' }]),
+    );
+    // Une étape qu'une ligne affichée au carnet ouvre n'est pas montrée deux fois : cocher la ligne la coche.
+    // Elle reste comptée dans l'avancement.
+    const r = etapes(ids, fiches, faits, portee, ecartees);
+    for (const [id, li] of lis) li.hidden = !r.visibles.includes(id);
+    // Ne déplacer que si l'ordre change : un élément déplacé perd le focus.
+    const liste = $('[data-etapes]', tuile);
+    const ordre = $$('li[data-etape]:not([hidden])', liste).map((li) => li.dataset.etape!);
+    if (ordre.join(' ') !== r.visibles.join(' ')) for (const id of r.visibles) liste.append(lis.get(id)!);
+    const fin = tuile.querySelector('[data-ajout-carnet]');
+    if (fin && liste.lastElementChild !== fin) liste.append(fin);
+    return r;
+  }
+  /** Déblocages des lignes affichées au carnet (identifiant → titre de la ligne) : pas montrés dans les tuiles. */
+  let ecartees = new Map<string, string>();
+  function barre(tuile: HTMLElement, part: number) {
+    $('[data-barre]', tuile).style.width = `${Math.round(100 * Math.max(0, Math.min(1, part)))}%`;
+  }
+  function vide(tuile: HTMLElement, texte: string | null) {
+    const v = $('[data-tuile-vide]', tuile);
+    v.hidden = texte === null;
+    v.textContent = texte ?? '';
+  }
+  const phraseVide = (aPorteeN: number) =>
+    aPorteeN === 0 ? "Aucune étape à votre portée pour l'instant." : 'Toutes les étapes à votre portée sont cochées.';
+  const phraseCarnet = (titres: string[]) => `Dans votre carnet : ${titres.join(', ')}`;
+
+  function rendreNiveau(t: HTMLElement, p: Profil, faits: Set<string>, portee: Portee, prop: RendezVous[], affichees: RendezVous[]) {
+    const pal = palier(PALIERS, p.niveau);
+    const r = montrerEtapes(t, pal?.etapes ?? [], faits, portee);
+    const rdv = pal?.rendez_vous ? PAR_ID.get(pal.rendez_vous) : undefined;
+    const ajout = $('[data-ajout-carnet]', t);
+    ajout.hidden = !(rdv && prop.includes(rdv) && !affichees.includes(rdv) && r.visibles.length < MAX_ETAPES);
+    if (rdv) $('[data-ajout-nom]', t).textContent = rdv.titre;
+
+    let haut = plafond(PLAFONDS, p.niveau);
+    if (p.essai && (haut === null || haut > ESSAI.niv_max)) haut = ESSAI.niv_max > p.niveau ? ESSAI.niv_max : null;
+    const bas = Math.max(1, ...PLAFONDS.filter((x) => x <= p.niveau));
+    $('[data-tuile-compte]', t).textContent = haut === null ? `niveau ${p.niveau}` : `${p.niveau} → ${haut}`;
+    barre(t, haut === null ? 1 : (p.niveau - bas) / (haut - bas));
+    $('[data-plus-un]', t).hidden = haut === null;
+    vide(
+      t,
+      r.visibles.length || !ajout.hidden
+        ? null
+        : r.carnet.length
+          ? phraseCarnet(r.carnet)
+          : pal
+          ? r.aPortee > 0
+            ? 'Toutes les étapes de ce palier sont cochées.'
+            : phraseVide(0)
+          : `Le guide n'a pas d'étape à proposer pour le niveau ${p.niveau}.`,
+    );
+    return r.visibles[0] ? $(`li[data-etape="${CSS.escape(r.visibles[0])}"]`, t).dataset.titre! : null;
+  }
+
+  function rendreListe(t: HTMLElement, faits: Set<string>, portee: Portee) {
+    const ids = $$('li[data-etape]', t).map((li) => li.dataset.etape!);
+    const r = montrerEtapes(t, ids, faits, portee);
+    vide(t, r.visibles.length ? null : r.carnet.length ? phraseCarnet(r.carnet) : phraseVide(r.aPortee));
+    return { r, ids };
+  }
+
+  function rendreExtension(t: HTMLElement, p: Profil, faits: Set<string>, portee: Portee) {
+    const chap = CHAPITRES.get(Math.max(1, p.chapitre))!;
+    const ext = chap.ext;
+    const finEssai = p.essai && ext >= meta.essai.ext_max;
+    const titre = finEssai ? { verbe: 'Terminer', nom: meta.extensions[ext] } : titreExtension(ext, meta.extensions);
+    $('[data-tuile-titre]', t).textContent = `${titre.verbe} ${titre.nom}`;
+
+    const duChapitre = chapitres.filter((c) => c.ext === ext);
+    const faitsCh = duChapitre.filter((c) => c.id < p.chapitre).length;
+    $('[data-tuile-compte]', t).textContent = `${faitsCh}/${duChapitre.length} ${pluriel(duChapitre.length, 'chapitre', 'chapitres')}`;
+    barre(t, faitsCh / duChapitre.length);
+
+    const auBout = p.essai && p.niveau >= ESSAI.niv_max && p.chapitre >= ESSAI.ch_max;
+    const epopee = $('[data-epopee]', t);
+    epopee.hidden = auBout;
+    const lien = $<HTMLAnchorElement>('[data-epopee-lien]', t);
+    lien.textContent = `Avancer l'épopée : ${libelleChapitre(chap.id)}`;
+    lien.href = `${lien.href.split('#')[0]}#chapitre-${chap.id}`;
+    $('[data-epopee-detail]', t).textContent = chap.nom;
+
+    let restantes = auBout ? 0 : MAX_ETAPES - 1;
+    for (const li of $$('li[data-zone]', t)) {
+      const ids: string[] = JSON.parse(li.dataset.coches!);
+      const n = ids.filter((id) => faits.has(id)).length;
+      const montrer =
+        restantes > 0 &&
+        Number(li.dataset.ext) === ext &&
+        n < ids.length &&
+        portee({ niv: Number(li.dataset.niv), ch: Number(li.dataset.ch), essai: li.dataset.essai !== '0' });
+      li.hidden = !montrer;
+      if (montrer) {
+        restantes--;
+        $('[data-zone-compte]', li).textContent = `${n}/${ids.length} vents éthérés cochés`;
+      }
+    }
+    vide(t, auBout ? `Votre essai gratuit va jusqu'à ${meta.extensions[meta.essai.ext_max]} : la suite demande le jeu complet.` : null);
+  }
+
+  function rendreTuiles(p: Profil, j: Journal, faits: Set<string>, portee: Portee, prop: RendezVous[], affichees: RendezVous[], jour: string) {
+    const niveau = rendreNiveau($('[data-tuile="niveau"]'), p, faits, portee, prop, affichees);
+
+    const donjons = $('[data-tuile="donjons"]');
+    const d = rendreListe(donjons, faits, portee).r;
+    $('[data-tuile-compte]', donjons).textContent = `${d.faites}/${d.aPortee} à portée${d.plusTard ? ` · ${d.plusTard} plus tard` : ''}`;
+    barre(donjons, d.aPortee ? d.faites / d.aPortee : 0);
+
+    rendreExtension($('[data-tuile="extension"]'), p, faits, portee);
+
+    const confort = $('[data-tuile="confort"]');
+    const c = rendreListe(confort, faits, portee).r;
+    $('[data-tuile-compte]', confort).textContent = `${c.aPortee - c.faites} à ouvrir`;
+    barre(confort, c.aPortee ? c.faites / c.aPortee : 0);
+
+    const gs = $('[data-tuile="gold-saucer"]');
+    const { ids } = rendreListe(gs, faits, portee);
+    const nGs = ids.filter((id) => faits.has(id)).length;
+    $('[data-tuile-compte]', gs).textContent = `${nGs}/${ids.length}`;
+    barre(gs, ids.length ? nGs / ids.length : 0);
+
+    // Par quoi commencer : gabarits fixes, titres tirés des données.
+    const jsem = jourDeSemaine(jour);
+    const duJour = affichees.filter((r) => r.rythme === 'jour' && ouverte(r, jsem));
+    const faitesCeSoir = j.jours.get(jour) ?? new Set<string>();
+    const texte = parQuoiCommencer({ duJour, faitesCeSoir, faits, etape: niveau, soirJoue: j.soirs.has(jour) });
+    $('[data-debut-texte]').textContent = texte;
+    const faitsSoir = duJour.filter((r) => faitesCeSoir.has(r.id)).length;
+    $('[data-debut-pied]').textContent = duJour.length
+      ? `Ce soir : ${faitsSoir} sur ${duJour.length} ${pluriel(duJour.length, 'rendez-vous du jour coché', 'rendez-vous du jour cochés')}`
+      : '';
+  }
+
+  // --- Choisir mes lignes
+  function rendreDialogue(prop: RendezVous[], affichees: RendezVous[]) {
+    const proposeesIds = new Set(prop.map((r) => r.id));
+    const choisies = new Set(affichees.map((r) => r.id));
+    const plein = choisies.size >= MAX_LIGNES;
+    for (const li of $$('li[data-choix]', dlg)) {
+      const id = li.dataset.choix!;
+      li.hidden = !proposeesIds.has(id);
+      const c = $<HTMLInputElement>('input', li);
+      c.checked = choisies.has(id);
+      c.disabled = plein && !c.checked;
+    }
+    $('[data-lignes-vide]', dlg).hidden = prop.length > 0;
+    $('[data-lignes-compte]', dlg).textContent = `${choisies.size} ${pluriel(choisies.size, 'ligne choisie', 'lignes choisies')}, ${MAX_LIGNES} au plus.`;
+  }
+
+  // --- Rendu complet
+  function rendre() {
+    // Focus clavier dans une tuile : une étape cochée disparaît, le focus doit rester dans la tuile.
+    const actif = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const tuileActive = actif?.closest<HTMLElement>('[data-tuile]') ?? null;
+    const p = lireProfil();
+    const { maintenant, jour, semaine } = temps();
+    const faits = lireFaits();
+    const j = lireJournal(journal.faits());
+    const portee: Portee = (e) => aPortee(e, p);
+    const prop = p.regle ? proposees(RDV, p.niveau, portee) : [];
+    const affichees = lignes(prop, lireChoix());
+    rendreTitre(maintenant, jour);
+    rendreCarnet(p, j, affichees, faits, jour, semaine);
+    rendreIndicateurs(p, j, affichees, jour, semaine);
+    $('[data-sans-profil]').hidden = p.regle;
+    $('[data-tuiles]').hidden = !p.regle;
+    ecartees = new Map(affichees.flatMap((r) => r.ouvre.map((id): [string, string] => [id, r.titre])));
+    if (p.regle) rendreTuiles(p, j, faits, portee, prop, affichees, jour);
+    rendreDialogue(prop, affichees);
+    if (actif && tuileActive) garderFocus(actif, tuileActive);
+    armerBascule(maintenant);
+  }
+
+  function garderFocus(actif: HTMLElement, tuile: HTMLElement) {
+    const visible = (el: HTMLElement) => el.isConnected && !el.closest('[hidden]');
+    if (document.activeElement === actif && visible(actif)) return;
+    if (!visible(tuile)) return;
+    const cible = visible(actif)
+      ? actif
+      : ($$<HTMLInputElement>('li:not([hidden]) input[data-fait]', tuile)[0] ?? $('[data-tuile-titre]', tuile));
+    cible.focus();
+  }
+
+  // Remise à zéro quotidienne ou hebdomadaire : la page se redessine seule, même laissée ouverte.
+  let bascule = 0;
+  function armerBascule(maintenant: Date) {
+    clearTimeout(bascule);
+    const prochaine = Math.min(prochainJour(maintenant, HORAIRES).getTime(), prochaineSemaine(maintenant, HORAIRES).getTime());
+    bascule = window.setTimeout(rendre, Math.max(0, prochaine - maintenant.getTime()) + 1000);
+  }
+
+  // Carnet : seule la colonne du soir se coche.
+  $('[data-carnet]').addEventListener('change', (e) => {
+    const c = e.target as HTMLInputElement;
+    if (!c.matches('input[data-case]')) return;
+    const r = PAR_ID.get(c.closest<HTMLElement>('tr[data-rdv]')!.dataset.rdv!)!;
+    // Lu avant tout : chaque écriture redessine la page, et la case avec.
+    const fait = c.checked;
+    const { jour, semaine } = temps();
+    if (fait) {
+      soirJoue(jour);
+      // On ne peut pas l'avoir fait sans l'avoir ouvert.
+      const deblocage = deblocageACocher(r, lireFaits());
+      if (deblocage) marquerFait(deblocage, true);
+    }
+    noter(r.rythme === 'jour' ? entreeJour(jour, r.id) : entreeSemaine(semaine, r.id), fait);
+  });
+  // Tuiles : la coche elle-même passe par Base.astro (input[data-fait]) ; ici, le soir compte comme joué.
+  $('[data-tuiles]').addEventListener('change', (e) => {
+    const c = e.target as HTMLInputElement;
+    if (c.matches('input[data-fait]') && c.checked) soirJoue(temps().jour);
+  });
+  $('[data-plus-un]').addEventListener('click', () => {
+    const p = lireProfil();
+    if (!p.regle) return;
+    const niveau = Math.min(p.essai ? ESSAI.niv_max : NIVEAU_MAX, p.niveau + 1);
+    if (niveau === p.niveau) return;
+    const { jour } = temps();
+    // Marqueur du soir et ancien niveau d'abord, si c'est la première coche du jour.
+    soirJoue(jour);
+    ecrireProfil({ ...p, niveau });
+    noter(entreeNiveau(jour, niveau), true);
+  });
+
+  // Dialogue « Choisir mes lignes », sur le modèle de celui du profil.
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-ouvrir-lignes]')) {
+      rendre();
+      dlg.showModal();
+      dlg.querySelector<HTMLInputElement>('li:not([hidden]) input')?.focus();
+    } else if (t.closest('[data-fermer-lignes]') || t === dlg) {
+      dlg.close();
+    } else if (t.closest('[data-choix-site]')) {
+      ecrireChoix(null);
+    }
+  });
+  dlg.addEventListener('change', () => {
+    ecrireChoix($$<HTMLInputElement>('li[data-choix]:not([hidden]) input:checked', dlg).map((c) => c.value).slice(0, MAX_LIGNES));
+  });
+
+  window.addEventListener(EVT_JOURNAL, rendre);
+  window.addEventListener(EVT_FAIT, rendre);
+  window.addEventListener(EVT_PROFIL, rendre);
+  window.addEventListener('storage', (e) => {
+    if (e.key === CLE_CHOIX) rendre();
+  });
+  // Retour sur l'onglet : le jour de jeu a pu changer.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) rendre();
+  });
+  window.addEventListener('focus', rendre);
+  window.addEventListener('pageshow', rendre);
+  rendre();
+  // À l'arrivée : l'historique du compte est lu, puis les entrées de plus de 400 jours sont retirées.
+  void (async () => {
+    await journal.synchroniser();
+    await purger(temps().jour);
+  })();
+</script>

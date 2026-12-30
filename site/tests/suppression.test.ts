@@ -2,23 +2,30 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { estConnexionRecente, supprimerCompteEtCoches, type Etapes } from '../src/lib/suppression.ts';
 
-function montage(opts: { recente?: boolean; lire?: Awaited<ReturnType<Etapes['distant']['lire']>>; echecCompte?: unknown; echecRemise?: boolean; echecDoc?: boolean } = {}) {
+type Lu = Awaited<ReturnType<Etapes['distants'][number]['lire']>>;
+type Doc = { nom: string; ids: string[]; lire?: Lu; echecSuppression?: boolean; echecRemise?: boolean };
+
+function montage(opts: { recente?: boolean; docs?: Doc[]; echecCompte?: unknown } = {}) {
   const journal: string[] = [];
+  const docs = opts.docs ?? [
+    { nom: 'coches', ids: ['a', 'b'] },
+    { nom: 'journal', ids: ['J2026-12-29|@soir'] },
+  ];
   const etapes: Etapes = {
-    distant: {
+    distants: docs.map((d) => ({
       async lire() {
-        journal.push('lire');
-        return opts.lire === undefined ? { uid: 'u', ids: ['a', 'b'] } : opts.lire;
+        journal.push(`lire:${d.nom}`);
+        return d.lire === undefined ? { uid: 'u', ids: d.ids } : d.lire;
       },
-      async ajouter(ids) {
-        journal.push(`ajouter:${ids.join(',')}`);
-        if (opts.echecRemise) throw new Error('réseau');
+      async ajouter(ids: string[]) {
+        journal.push(`ajouter:${d.nom}:${ids.join(',')}`);
+        if (d.echecRemise) throw new Error('réseau');
       },
       async supprimer() {
-        journal.push('supprimer-doc');
-        if (opts.echecDoc) throw Object.assign(new Error('doc'), { code: 'doc/echec' });
+        journal.push(`supprimer:${d.nom}`);
+        if (d.echecSuppression) throw Object.assign(new Error('doc'), { code: 'doc/echec' });
       },
-    },
+    })),
     connexionRecente: async () => opts.recente ?? true,
     supprimerCompte: async () => {
       journal.push('supprimer-compte');
@@ -34,35 +41,84 @@ test('connexion ancienne : rien n\'est lu ni supprimé, erreur de reconnexion', 
   assert.deepEqual(journal, []);
 });
 
-test('cas normal : document supprimé puis compte supprimé, dans cet ordre', async () => {
+test('cas normal : les deux documents sont lus, puis supprimés, puis le compte', async () => {
   const { journal, etapes } = montage();
   await supprimerCompteEtCoches(etapes);
-  assert.deepEqual(journal, ['lire', 'supprimer-doc', 'supprimer-compte']);
+  assert.deepEqual(journal, ['lire:coches', 'lire:journal', 'supprimer:coches', 'supprimer:journal', 'supprimer-compte']);
 });
 
-test('le compte refuse : les coches sont remises et l\'erreur d\'origine remonte', async () => {
+test('le compte refuse : les deux documents sont remis et l\'erreur d\'origine remonte', async () => {
   const origine = Object.assign(new Error('refus'), { code: 'auth/requires-recent-login' });
   const { journal, etapes } = montage({ echecCompte: origine });
   await assert.rejects(supprimerCompteEtCoches(etapes), (e) => e === origine);
-  assert.deepEqual(journal, ['lire', 'supprimer-doc', 'supprimer-compte', 'ajouter:a,b']);
+  assert.deepEqual(journal, [
+    'lire:coches',
+    'lire:journal',
+    'supprimer:coches',
+    'supprimer:journal',
+    'supprimer-compte',
+    'ajouter:coches:a,b',
+    'ajouter:journal:J2026-12-29|@soir',
+  ]);
 });
 
-test('le compte refuse et la remise échoue : l\'erreur d\'origine remonte quand même', async () => {
+test('le compte refuse et une remise échoue : l\'autre est remise, l\'erreur d\'origine remonte', async () => {
   const origine = Object.assign(new Error('refus'), { code: 'auth/requires-recent-login' });
-  const { etapes } = montage({ echecCompte: origine, echecRemise: true });
+  const { journal, etapes } = montage({
+    echecCompte: origine,
+    docs: [
+      { nom: 'coches', ids: ['a'], echecRemise: true },
+      { nom: 'journal', ids: ['j'] },
+    ],
+  });
   await assert.rejects(supprimerCompteEtCoches(etapes), (e) => e === origine);
+  assert.ok(journal.includes('ajouter:journal:j'));
 });
 
-test('la suppression du document échoue : le compte n\'est pas supprimé', async () => {
-  const { journal, etapes } = montage({ echecDoc: true });
+test('la suppression du premier document échoue : rien n\'est remis, le compte n\'est pas supprimé', async () => {
+  const { journal, etapes } = montage({
+    docs: [
+      { nom: 'coches', ids: ['a'], echecSuppression: true },
+      { nom: 'journal', ids: ['j'] },
+    ],
+  });
   await assert.rejects(supprimerCompteEtCoches(etapes), { code: 'doc/echec' });
-  assert.deepEqual(journal, ['lire', 'supprimer-doc']);
+  assert.deepEqual(journal, ['lire:coches', 'lire:journal', 'supprimer:coches']);
+});
+
+test('la suppression du second document échoue : le premier est remis, le compte n\'est pas supprimé', async () => {
+  const { journal, etapes } = montage({
+    docs: [
+      { nom: 'coches', ids: ['a', 'b'] },
+      { nom: 'journal', ids: ['j'], echecSuppression: true },
+    ],
+  });
+  await assert.rejects(supprimerCompteEtCoches(etapes), { code: 'doc/echec' });
+  assert.deepEqual(journal, ['lire:coches', 'lire:journal', 'supprimer:coches', 'supprimer:journal', 'ajouter:coches:a,b']);
+});
+
+test('document vide : la remise n\'écrit rien pour lui', async () => {
+  const origine = new Error('refus');
+  const { journal, etapes } = montage({
+    echecCompte: origine,
+    docs: [
+      { nom: 'coches', ids: ['a'] },
+      { nom: 'journal', ids: [] },
+    ],
+  });
+  await assert.rejects(supprimerCompteEtCoches(etapes), (e) => e === origine);
+  assert.deepEqual(journal.slice(-1), ['ajouter:coches:a']);
 });
 
 test('plus de session : erreur ff14g/non-connecte, rien n\'est supprimé', async () => {
-  const { journal, etapes } = montage({ lire: null });
+  const { journal, etapes } = montage({
+    docs: [
+      { nom: 'coches', ids: ['a'] },
+      { nom: 'journal', ids: [], lire: null },
+    ],
+  });
   await assert.rejects(supprimerCompteEtCoches(etapes), { code: 'ff14g/non-connecte' });
-  assert.deepEqual(journal, ['lire']);
+  assert.deepEqual(journal, ['lire:coches', 'lire:journal']);
 });
 
 const SEUIL = 4 * 60 * 1000;

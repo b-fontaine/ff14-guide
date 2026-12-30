@@ -331,3 +331,68 @@ test('compte vide : les coches locales restent à reprendre après la lecture', 
   assert.equal(t.coches.faits().size, 0);
   assert.deepEqual(t.coches.aReprendre(), ['a']);
 });
+
+// --- Seconde liste : le moteur accepte d'autres clés et d'autres messages ---
+
+const CLES_JOURNAL = { locale: 'ff14g:journal', compte: 'ff14g:journal-compte' };
+
+function monterDeux(stock: Record<string, string> = {}, avecCompte = false) {
+  const stockage = faussStockage(stock);
+  const d = faussDistant();
+  const messages: string[] = [];
+  const messagesJournal: string[] = [];
+  let changementsJournal = 0;
+  const charger = avecCompte ? async () => d.distant : null;
+  const defaut = creerCoches({ stockage, charger, changement: () => {}, message: (t) => void messages.push(t) });
+  const journal = creerCoches({
+    stockage,
+    charger,
+    changement: () => void changementsJournal++,
+    message: (t) => void messagesJournal.push(t),
+    cles: CLES_JOURNAL,
+    messages: { lecture: 'lecture journal', ecriture: 'écriture journal' },
+  });
+  return { stockage, d, defaut, journal, messages, messagesJournal, changementsJournal: () => changementsJournal };
+}
+
+test('autres clés : chaque instance écrit et lit sous ses propres clés', async () => {
+  const t = monterDeux();
+  await t.journal.marquer('a', true);
+  assert.equal(t.stockage.m.has(CLE_FAIT), false);
+  assert.deepEqual(JSON.parse(t.stockage.m.get('ff14g:journal')!), ['a']);
+  assert.equal(t.defaut.faits().size, 0);
+
+  await t.defaut.marquer('b', true);
+  assert.deepEqual(JSON.parse(t.stockage.m.get(CLE_FAIT)!), ['b']);
+  assert.deepEqual([...t.journal.faits()], ['a']);
+});
+
+test('autres clés : en mode compte, la copie locale est écrite sous la clé du compte de la seconde liste', async () => {
+  const t = monterDeux({ [CLE_MARQUEUR]: '1', 'ff14g:journal-compte': compte([], 'u') }, true);
+  const m = t.journal.marquer('a', true);
+  await laisser();
+  t.d.attentes[0].resoudre(undefined);
+  await m;
+  assert.deepEqual(JSON.parse(t.stockage.m.get('ff14g:journal-compte')!), { uid: 'u', ids: ['a'] });
+  assert.equal(t.stockage.m.has(CLE_FAIT_COMPTE), false);
+});
+
+test('autres clés : relire ne réagit qu’aux clés de l’instance', () => {
+  const t = monterDeux();
+  t.journal.faits();
+  const avant = t.changementsJournal();
+  t.journal.relire(CLE_FAIT);
+  assert.equal(t.changementsJournal(), avant);
+  t.journal.relire('ff14g:journal');
+  assert.equal(t.changementsJournal(), avant + 1);
+});
+
+test('autres messages : un refus d’écriture émet le message propre à l’instance', async () => {
+  const t = monterDeux({ [CLE_MARQUEUR]: '1', 'ff14g:journal-compte': compte([], 'u') }, true);
+  const m = t.journal.marquer('a', true);
+  await laisser();
+  t.d.attentes[0].rejeter(new Error('refus'));
+  await m;
+  assert.deepEqual(t.messagesJournal, ['écriture journal']);
+  assert.deepEqual(t.messages, []);
+});

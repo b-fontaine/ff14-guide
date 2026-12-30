@@ -1,6 +1,6 @@
 // Compte facultatif : connexion, déconnexion et suppression du compte (Firebase Authentication).
 // Ce module n'est chargé que par import dynamique, depuis la page /compte/. Les pages de coches ne chargent que
-// app.ts et coches-distant.ts ; l'en-tête ne lit que le marqueur local.
+// app.ts et l'accès à la base (coches-distant.ts, journal-distant.ts) ; l'en-tête ne lit que le marqueur local.
 
 import {
   browserPopupRedirectResolver,
@@ -17,7 +17,8 @@ import {
 } from 'firebase/auth';
 import { CLE_EMAIL_LIEN, CLE_SUITE_LIEN } from '../lib/compte';
 import { app, auth, EMULATEUR, marquer } from './app';
-import { distant } from './coches-distant';
+import { distant as coches } from './coches-distant';
+import { distant as journal } from './journal-distant';
 import { estConnexionRecente, supprimerCompteEtCoches } from '../lib/suppression';
 
 export { EMULATEUR };
@@ -124,12 +125,12 @@ export async function deconnexion(): Promise<void> {
 // Firebase exige une connexion de moins de 5 minutes pour supprimer un compte ; 4 minutes laissent une marge.
 const CONNEXION_RECENTE_MS = 4 * 60 * 1000;
 
-/** Supprime le compte et ses coches. Peut échouer avec auth/requires-recent-login : voir reconnecterGoogle. */
+/** Supprime le compte, ses coches et son historique. Peut échouer avec auth/requires-recent-login : voir reconnecterGoogle. */
 export async function supprimer(): Promise<void> {
   const u = auth.currentUser;
   if (!u) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
   await supprimerCompteEtCoches({
-    distant,
+    distants: [coches, journal],
     // Jeton rafraîchi : issuedAtTime est l'heure du serveur au moment présent.
     connexionRecente: async () => {
       const r = await u.getIdTokenResult(true);
