@@ -2,28 +2,34 @@
 id: game.jobs.pistosabreur.statistiques-materias
 titre: Pistosabreur — statistiques, materias, équipement
 type: fiche
-resume: Le guide de référence ne donne pas de priorité de statistiques ; on applique par défaut Critique puis Coup direct, à confirmer.
+resume: Le guide de référence ne donne pas de priorité de statistiques ; on applique par défaut Critique puis Coups nets, à confirmer ; palier de vitesse de 2,50, 2,45 ou 2,40 s.
 tags:
 - pistosabreur
 - tank
 - statistiques-materias
+- palier de vitesse
 publics:
 - tous
 patch: '7.58'
-maj: 2026-12-06
+maj: 2026-12-30
 fiabilite: '?'
 perime_apres: 2027-02-19
 sources:
+- sources/game/equipement.md#pistosabreur
+- https://www.thebalanceffxiv.com/jobs/tanks/gunbreaker/best-in-slot/
 - sources/game/jobs-tanks.md#pistosabreur
 - https://www.thebalanceffxiv.com/jobs/tanks/gunbreaker/basic-guide/
 - https://ffxiv.consolegameswiki.com/wiki/Materia
 liens:
+- game.roles.tank.statistiques
 - game.jobs.pistosabreur.carrefour
 - game.roles.tank.carrefour
 - game.systemes.materias.carrefour
 ---
 
-**Priorité de statistiques** : The Balance (Gunbreaker, 7.4) ne la donne pas `[?]`. Par analogie avec les autres tanks (Paladin, Chevalier noir : Critique d'abord, Coup direct ensuite, Vivacité seulement pour un palier), prendre Critique puis Coup direct `[M]`. Chercher la valeur exacte sur xivgear.app.
+**Priorité de statistiques** : The Balance (Gunbreaker, Basic Guide 7.4 du 2025-12-17, relu le 2026-12-30) ne la donne pas `[?]`. Par analogie avec les autres tanks (Paladin, Chevalier noir : Critique d'abord, Coup direct ensuite, Vivacité seulement pour un palier), prendre Critique puis Coup direct `[M]`. Chercher la valeur exacte sur xivgear.app.
+
+**Palier de vitesse** `[R]` (The Balance, Basic Guide et Best in Slot 7.4 du 2025-12-17, relus le 2026-12-30) : 2,50, 2,45 ou 2,40 s. À ces trois délais, Sans pitié (*No Mercy*) ne se décale pas ; à 2,45 s, seulement avec une connexion rapide (latence d'environ 50 ms au plus), sinon un léger décalage une fois sur deux. Les autres délais décalent Sans pitié par rapport aux bonus du groupe. Rôle : [[game.roles.tank.statistiques]].
 
 **Materias** `[R]` : niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Pour un joueur occasionnel : cases normales seulement. Noms français : non vérifiés `[?]`. Fonctionnement : [[game.systemes.materias.carrefour]].
 

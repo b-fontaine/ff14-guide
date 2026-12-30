@@ -6,10 +6,10 @@ resume: 'Point d''entrée du rôle de tank : rôle attendu, façon de jouer, err
 tags: [tank, rôle]
 publics: [tous]
 patch: '7.58'
-maj: '2026-12-06'
+maj: '2026-12-30'
 fiabilite: R
-sources: [sources/game/roles.md#tank]
-liens: [game.roles.tank.attentes, game.roles.tank.bien-jouer, game.roles.tank.erreurs-frequentes, game.roles.tank.actions-de-role, game.roles.tank.jobs-pour-debuter, game.roles.tank.transcendance, game.roles.notions-de-combat.carrefour, game.glossaire.lexique.carrefour]
+sources: [sources/game/roles.md#tank, sources/game/equipement.md]
+liens: [game.roles.tank.attentes, game.roles.tank.bien-jouer, game.roles.tank.erreurs-frequentes, game.roles.tank.actions-de-role, game.roles.tank.jobs-pour-debuter, game.roles.tank.transcendance, game.roles.tank.statistiques, game.roles.notions-de-combat.carrefour, game.glossaire.lexique.carrefour]
 ---
 
 Le tank encaisse les coups et guide le groupe. Notes du sujet :
@@ -20,5 +20,6 @@ Le tank encaisse les coups et guide le groupe. Notes du sujet :
 - [[game.roles.tank.actions-de-role]] : Rempart, Provocation, etc. (nom FR, nom EN, niveau).
 - [[game.roles.tank.jobs-pour-debuter]] : quel job tank choisir.
 - [[game.roles.tank.transcendance]] : la jauge de transcendance du tank.
+- [[game.roles.tank.statistiques]] : les statistiques qui comptent pour un tank et le palier de vitesse de chaque job.
 
 Voir aussi : [[game.roles.notions-de-combat.carrefour]], [[game.glossaire.lexique.carrefour]].

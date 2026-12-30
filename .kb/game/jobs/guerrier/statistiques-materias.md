@@ -2,21 +2,25 @@
 id: game.jobs.guerrier.statistiques-materias
 titre: "Guerrier — statistiques, materias, équipement"
 type: fiche
-resume: "Dégâts de l'arme puis caractéristique principale ; sertir Critique ; équipement sans raid sauvage encore à confirmer."
-tags: [guerrier, tank, statistiques-materias]
+resume: "Dégâts de l'arme puis caractéristique principale ; sertir Critique ; palier de vitesse de 2,50 s conseillé, jouable jusqu'à 2,30 s ; équipement sans raid sauvage encore à confirmer."
+tags: [guerrier, tank, statistiques-materias, palier de vitesse]
 publics: [tous]
 patch: "7.58"
-maj: 2026-12-06
+maj: 2026-12-30
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
+  - sources/game/equipement.md#guerrier
+  - https://www.thebalanceffxiv.com/jobs/tanks/warrior/best-in-slot/
   - sources/game/jobs-tanks.md#guerrier
   - https://www.thebalanceffxiv.com/jobs/tanks/warrior/basic-guide/
   - https://ffxiv.consolegameswiki.com/wiki/Materia
-liens: [game.jobs.guerrier.carrefour, game.roles.tank.carrefour, game.systemes.materias.carrefour]
+liens: [game.roles.tank.statistiques, game.jobs.guerrier.carrefour, game.roles.tank.carrefour, game.systemes.materias.carrefour]
 ---
 
-Priorité de statistiques du Guerrier (The Balance 7.4) `[R]` : Dégâts de l'arme, puis caractéristique principale, très loin devant les sous-statistiques. Sous-statistiques : **Critique** > Vivacité « de confort » > **Coup direct** >= **Détermination** > Ténacité. Le Coup direct est de nouveau utile depuis 6.2. La Vivacité n'est pas prioritaire au-delà du confort.
+Priorité de statistiques du Guerrier (The Balance, Basic Guide 7.4 du 2025-12-27, relu le 2026-12-30) `[R]` : Dégâts de l'arme, puis caractéristique principale, très loin devant les sous-statistiques. Sous-statistiques, matérias comprises : **Critique** > Vivacité « de confort » > **Coups nets** (*Direct Hit*, « Coup direct » dans le guide) >= **Détermination** > Ténacité. La Vivacité n'est pas évitée, mais jamais prioritaire au-delà du confort. Le Coup direct est de nouveau utile depuis 6.2 (lu le 2026-12-06, non relu le 2026-12-30).
+
+**Palier de vitesse** `[R]` (The Balance, Basic Guide 7.4 du 2025-12-27 et Best in Slot 7.55 du 2026-08-27, relus le 2026-12-30) : équipement conseillé à 2,50 s ; le délai reste jouable de 2,50 à 2,30 s, au confort. L'ouverture principale est donnée pour 2,50 s. Le guide cite aussi environ 532 de Vivacité pour 2,47 s : chiffre non recoupé `[?]`. Rôle : [[game.roles.tank.statistiques]].
 
 **Materias** `[R]` : niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Sertir Critique en priorité, puis Coup direct. Pour un joueur occasionnel : ne sertir que les cases normales. Noms français des matérias : non vérifiés `[?]`. Fonctionnement : [[game.systemes.materias.carrefour]].
 
