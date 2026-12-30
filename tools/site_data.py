@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cartes import nom_fichier, position  # noqa: E402
 from guide_perso import lire_lieux, norm, propre  # noqa: E402
 from maitrise import ErreurFiche, actions_du_job, charger_fiches, construire  # noqa: E402
+from montures_mascottes import ErreurCatalogue  # noqa: E402
+from montures_mascottes import construire as construire_collections  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache"
@@ -43,6 +45,10 @@ ARTISANS = {"MEN", "FRG", "ARM", "ORF", "TAN", "COU", "ALC", "CUI"}
 RECOLTEURS = {"MIN", "BTN", "PÊC"}
 SLUG_JOB = {"dresseur": "beastmaster"}
 PREMIER_CHAPITRE = [0, 3, 6, 8, 11, 13]  # premier chapitre d'épopée de chaque extension
+VOL_ARR = "The Ultimate Weapon"  # quête d'épopée qui ouvre le vol dans A Realm Reborn
+# Repli si aucune des quêtes de ce nom n'a de point de départ dans le jeu : PNJ, lieu et coordonnées de
+# .kb/game/vol/a-realm-reborn/deblocage.md, où ils sont étiquetés [V].
+VOL_ARR_DEPART = {"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0}
 
 
 def charger(nom):
@@ -213,6 +219,33 @@ def ce_soir(section, items, missions):
               "gold_saucer": [f"p:{i}" for i in gold_saucer],
               "donjons": [f"p:{i}" for i in donjons], "confort": [f"p:{i}" for i in confort]}
     return {"horaires": section["horaires"], "rendez_vous": rendez_vous, "tuiles": tuiles}, avert
+
+
+CELLULE_MONTURE = re.compile(r"\*\*[^*|]+\*\*(?:\s*\([^)*|]*\))?\s*\(\*([^*|]+)\*\)")
+
+
+def montures_des_notes(dossier):
+    """Noms anglais normalisés des montures décrites par les tableaux des notes de `dossier`.
+
+    Une monture est une cellule de ligne de tableau `**Nom** (*English*)`, dans n'importe quelle colonne, avec
+    éventuellement « (2 places) » après le nom.
+    """
+    noms = set()
+    for chemin in sorted(Path(dossier).glob("*.md")):
+        for ligne in chemin.read_text(encoding="utf-8").splitlines():
+            if ligne.lstrip().startswith("|"):
+                noms.update(norm(m) for m in CELLULE_MONTURE.findall(ligne))
+    return noms
+
+
+def depart_sur_carte(depart, lieux):
+    """Complète un point de départ connu de la base (pnj, lieu, x, y) avec la carte de son lieu.
+
+    lieux est le cache des lieux de quête : la carte et son facteur sont ceux d'une quête qui part du même lieu.
+    Sans quête dans ce lieu, la carte reste inconnue et champs_lieu rendra carte, px et py à None.
+    """
+    meme_lieu = next((l for l in lieux.values() if l.get("lieu") == depart["lieu"] and l.get("carte")), {})
+    return {**depart, "carte": meme_lieu.get("carte"), "facteur": meme_lieu.get("facteur")}
 
 
 def main():
@@ -511,12 +544,64 @@ def main():
                        "publics": meta.get("publics") or [],
                        "html": markdown.markdown(texte, extensions=["tables", "sane_lists"])})
 
+    # --- 7 bis. montures et mascottes : catalogue éditorial résolu contre les données du jeu
+    for nom in ("montures.json", "mascottes.json", "lieux-noms.json", "pnj-noms.json"):
+        if not (CACHE / nom).exists():
+            sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
+    cat_collections = yaml.safe_load((ROOT / "tools" / "collections_catalogue.yaml").read_text(encoding="utf-8"))
+    demandees = {n for e in cat_collections.get("entrees", []) + cat_collections.get("familles", [])
+                 for n in ([e["quete"]] if isinstance(e.get("quete"), str) else e.get("quete") or [])
+                 + ([e["ouvre_par"]] if e.get("ouvre_par") else [])}
+    choisies = {}   # nom anglais -> quête du jeu de plus bas niveau (les variantes par cité se partagent un nom)
+    for n in sorted(demandees):
+        trouvees = par_en.get(norm(n), [])
+        if trouvees:
+            choisies[norm(n)] = min(trouvees, key=lambda q: (q["niv"], q["id"]))
+    fiches_collections = {k: fiche(q) for k, q in choisies.items()}
+    lieux_collections = lire_lieux(sorted(f["id"] for f in fiches_collections.values()))
+
+    def quete_collection(nom_en):
+        f = fiches_collections.get(norm(nom_en))
+        if f is None:
+            return None
+        l = champs_lieu(lieux_collections.get(str(f["id"]), {}))
+        return {"id": f["id"], "fr": f["fr"], "en": f["en"], "niv": f["niv"], "chapitre": f["chapitre"],
+                "essai": (f["ext"] or 0) <= ESSAI_EXT_MAX, **l}
+
+    try:
+        collections_donnees, alertes_collections = construire_collections(
+            cat_collections, charger("montures.json"), charger("mascottes.json"), charger("lieux-noms.json"),
+            charger("pnj-noms.json"), quete_collection, lambda chemin: (KB / chemin).is_file())
+    except ErreurCatalogue as e:
+        sys.exit(f"collections : {e}")
+    avert.extend(f"collections : {a}" for a in alertes_collections)
+    catalogue_en = {norm(e["en"]) for e in cat_collections.get("entrees", [])}
+    absentes = montures_des_notes(KB / "game" / "systemes" / "montures") - catalogue_en
+    if absentes:
+        avert.append(f"collections : {len(absentes)} montures de la base absentes du catalogue")
+
+    # --- quête d'épopée qui ouvre le vol dans A Realm Reborn
+    # Le jeu a plusieurs quêtes de ce nom ; une seule porte le point de départ.
+    homonymes = sorted(par_en.get(norm(VOL_ARR), []), key=lambda q: (q["niv"], q["id"]))
+    if not homonymes:
+        sys.exit(f"vol : quête « {VOL_ARR} » inconnue du jeu")
+    lieux_connus = lire_lieux([q["id"] for q in homonymes])
+    arr = next((q for q in homonymes if lieux_connus.get(str(q["id"]), {}).get("x") is not None), homonymes[0])
+    vol_arr = fiche(arr)
+    depart = lieux_connus.get(str(arr["id"]), {})
+    if depart.get("x") is None:
+        depart = depart_sur_carte(VOL_ARR_DEPART, lieux_connus)
+    vol_arr.update(champs_lieu(depart))
+    if not vol_arr["carte"]:
+        avert.append(f"vol : pas de carte pour le départ de « {VOL_ARR} »")
+
     # --- cartes : seules celles que citent une quête ou une zone
     cartes = {}
     for z in vol:
         if z["carte"]:
             cartes[z["carte"]] = {"fichier": nom_fichier(z["carte"]), "lieu": z["zone"]}
     toutes = [q for it in items for q in it["quetes"]] + [q for j in jobs for q in j["quetes"]] + [q for z in vol for q in z["quetes"]]
+    toutes += [q for e in collections_donnees["entrees"] for q in e["quetes"]] + [vol_arr]
     for q in toutes:
         if q["carte"]:
             cartes.setdefault(q["carte"], {"fichier": nom_fichier(q["carte"]), "lieu": q["lieu"]})
@@ -546,7 +631,9 @@ def main():
     ecrire("vol.json", vol)
     ecrire("cartes.json", dict(sorted(cartes.items())))
     ecrire("guides.json", guides)
+    ecrire("collections.json", collections_donnees)
     ecrire("meta.json", {"patch": PATCH, "maj": MAJ, "extensions": EXTENSIONS, "essai": {"ext_max": ESSAI_EXT_MAX, "niv_max": ESSAI_NIV_MAX},
+                         "vol_arr": {k: vol_arr.get(k) for k in ("id", "fr", "en", "niv", "pnj", "lieu", "x", "y", "carte", "px", "py")},
                          "compte": {"items": len(items), "quetes": sum(len(i["quetes"]) for i in items), "jobs": len(jobs),
                                     "zones": len(vol), "guides": len(guides)}})
     print(json.dumps({"items": collections.Counter(i["cat"] for i in items), "jobs": len(jobs), "zones": len(vol),

@@ -1,0 +1,850 @@
+---
+import Base from '../layouts/Base.astro';
+import BoutonCarte from '../components/BoutonCarte.astro';
+import { collections, coords, u, LIBELLE_FIAB, type EntreeCollection, type FamilleCollection } from '../lib/site';
+import { prix } from '../lib/collections';
+
+const MASQUE = "Monture de l'épopée (nom masqué)";
+const MASQUE_QUETE = "Quête de l'épopée (nom masqué)";
+const paliers = collections.paliers as Record<string, string>;
+const familles: FamilleCollection[] = collections.familles;
+const entrees: EntreeCollection[] = collections.entrees;
+const titreFamille = new Map(familles.map((f) => [f.id, f.titre]));
+
+// Une carte par famille qui a au moins une entrée, les plus simples d'abord. Une carte se range d'après le plus
+// petit palier de ses entrées (« Contre des gils » : montures payantes, mais mascottes à petit prix) ; une famille
+// sans entrée garde son palier par défaut.
+const deFamille = (f: FamilleCollection) => entrees.filter((e) => e.famille === f.id);
+const cartes = familles
+  .map((f, i) => {
+    const l = deFamille(f);
+    return { f, i, n: l.length, palier: l.length ? Math.min(...l.map((e) => e.palier)) : f.palier };
+  })
+  .filter((c) => c.n > 0)
+  .sort((a, b) => a.palier - b.palier || a.i - b.i);
+const cartesSimples = cartes.filter((c) => c.palier <= 3);
+const cartesDures = cartes.filter((c) => c.palier >= 4);
+
+// Le tableau commence trié par palier puis par nom, comme le tri par défaut du script.
+const lignes = [...entrees].sort((a, b) => a.palier - b.palier || a.fr.localeCompare(b.fr, 'fr'));
+const cle = (id: string) => id.replace(':', '-');
+type Cout = { n: number; monnaie: string } | null;
+type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | null; lieu: string | null; x: number | null; y: number | null; carte?: string | null; px?: number | null; py?: number | null };
+---
+<Base
+  titre="Montures et mascottes"
+  page="collections"
+  description="Les montures et mascottes de Final Fantasy XIV : celles que vous avez, celles qui sont à votre portée, et comment obtenir les autres."
+>
+  <header class="tete-page">
+    <p class="surtitre">Collections</p>
+    <h1>Montures et mascottes</h1>
+    <p class="chapeau">
+      Cochez celles que vous avez. La page vous montre d'abord ce que vous pouvez obtenir maintenant, puis chaque activité, puis
+      toute la sélection.
+    </p>
+    <div class="coll-legende">
+      <p>
+        Le <strong>palier</strong> est l'avis du site sur l'effort demandé
+        <span class="fiab" data-f="M" title={LIBELLE_FIAB.M}><span aria-hidden="true">M</span><span class="visuellement-cache">(fiabilité : {LIBELLE_FIAB.M.toLowerCase()})</span></span>,
+        du plus simple au plus exigeant :
+      </p>
+      <ol class="coll-paliers" role="list">
+        {Object.values(paliers).map((p) => <li>{p}</li>)}
+      </ol>
+    </div>
+  </header>
+
+  <div class="coll-tete">
+    <dl class="coll-compteurs">
+      <div class="coll-compteur">
+        <dt>Montures obtenues</dt>
+        <dd data-compteur="monture">—</dd>
+      </div>
+      <div class="coll-compteur">
+        <dt>Mascottes obtenues</dt>
+        <dd data-compteur="mascotte">—</dd>
+      </div>
+      <div class="coll-compteur">
+        <dt>À ma portée</dt>
+        <dd data-compteur="portee">—</dd>
+      </div>
+    </dl>
+    <fieldset class="coll-type" data-avec-js hidden>
+      <legend class="visuellement-cache">Afficher</legend>
+      <label><input type="radio" name="coll-type" value="monture" /> Montures</label>
+      <label><input type="radio" name="coll-type" value="mascotte" /> Mascottes</label>
+      <label><input type="radio" name="coll-type" value="tous" checked /> Les deux</label>
+    </fieldset>
+  </div>
+
+  <section class="coll-etage" aria-labelledby="portee-titre">
+    <h2 id="portee-titre" tabindex="-1">À ma portée</h2>
+    <p class="coll-message" data-portee-message>Activez JavaScript pour voir ce qui est à votre portée.</p>
+    <p class="coll-message" data-portee-regler hidden>
+      Réglez votre niveau et votre avancée dans l'épopée pour voir ce qui est à votre portée.
+      <button type="button" class="bouton" data-ouvrir-profil aria-haspopup="dialog">Modifier mon profil</button>
+    </p>
+    <ul class="portee-liste" role="list" data-portee-liste></ul>
+    <button type="button" class="bouton" data-voir-plus hidden>En voir plus</button>
+  </section>
+
+  <section class="coll-etage" aria-labelledby="activites-titre">
+    <h2 id="activites-titre">Par activité</h2>
+    <p class="coll-message" data-cartes-vide hidden></p>
+    <ul class="coll-cartes" role="list">
+      {cartesSimples.map(({ f, n }) => (
+        <li data-carte-famille={f.id}>
+          <button type="button" class="coll-carte" data-filtrer-famille={f.id}>
+            <span class="coll-carte-titre">{f.titre}</span>
+            <span class="coll-carte-compte" data-carte-compte>{n} au total</span>
+            <span class="zone-jauge" aria-hidden="true"><span data-jauge></span></span>
+            <span class="coll-carte-prochaine" data-carte-prochaine></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    {cartesDures.length > 0 && (
+      <details class="coll-dures" data-cartes-dures>
+        <summary>En groupe, payant ou fermé</summary>
+        <ul class="coll-cartes" role="list">
+          {cartesDures.map(({ f, n }) => (
+            <li data-carte-famille={f.id}>
+              <button type="button" class="coll-carte" data-filtrer-famille={f.id}>
+                <span class="coll-carte-titre">{f.titre}</span>
+                <span class="coll-carte-compte" data-carte-compte>{n} au total</span>
+                <span class="zone-jauge" aria-hidden="true"><span data-jauge></span></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </section>
+
+  <section class="coll-etage" aria-labelledby="catalogue-titre">
+    <h2 id="catalogue-titre" tabindex="-1">Tout le catalogue</h2>
+    <div class="coll-outils" data-avec-js hidden>
+      <div class="champ coll-recherche">
+        <label for="coll-texte">Rechercher une monture ou une mascotte</label>
+        <input type="search" id="coll-texte" data-filtre-texte autocomplete="off" />
+      </div>
+      <div class="champ">
+        <label for="coll-famille">Activité</label>
+        <select id="coll-famille" data-filtre-famille>
+          <option value="">Toutes les activités</option>
+          {familles.map((f) => <option value={f.id}>{f.titre}</option>)}
+        </select>
+      </div>
+      <div class="champ">
+        <label for="coll-tri">Trier par</label>
+        <select id="coll-tri" data-tri>
+          <option value="palier" selected>Palier</option>
+          <option value="nom">Nom</option>
+          <option value="famille">Activité</option>
+        </select>
+      </div>
+      <div class="champ champ-bascule">
+        <input type="checkbox" id="coll-manquantes" class="bascule" data-filtre-manquantes />
+        <label for="coll-manquantes">Manquantes seulement</label>
+      </div>
+      <div class="champ champ-bascule">
+        <input type="checkbox" id="coll-seul" class="bascule" data-filtre-seul />
+        <label for="coll-seul">Seul et sans argent réel</label>
+      </div>
+    </div>
+    {familles.map((f) => (
+      <p class="coll-statut" data-intro-famille={f.id} hidden>{f.intro}</p>
+    ))}
+    <p class="coll-statut" role="status" aria-live="polite" data-statut></p>
+
+    <table class="coll-table">
+      <caption class="visuellement-cache">Montures et mascottes de la sélection</caption>
+      <thead>
+        <tr>
+          <th scope="col"><span class="visuellement-cache">Obtenue</span></th>
+          <th scope="col">Nom</th>
+          <th scope="col">Type</th>
+          <th scope="col">Comment l'obtenir</th>
+          <th scope="col">Palier</th>
+        </tr>
+      </thead>
+      <tbody data-corps>
+        {lignes.map((e) => {
+          const cout = e.cout as Cout;
+          const quetes = e.quetes as QueteC[];
+          const marchand = e.marchand as string | null;
+          const lieu = e.lieu as string | null;
+          const places = e.places as number | null;
+          return (
+            <tr
+              data-id={e.id}
+              data-type={e.type}
+              data-famille={e.famille}
+              data-palier={e.palier}
+              data-fr={e.fr}
+              data-en={e.en}
+              data-cout={cout ? cout.n : undefined}
+              data-niv={e.exigence ? e.exigence.niv : undefined}
+              data-ch={e.exigence ? e.exigence.ch : undefined}
+              data-essai={e.exigence ? (e.exigence.essai ? '1' : '0') : undefined}
+              data-spoiler={e.spoiler ? '' : undefined}
+              data-fiab={e.fiab}
+              data-fait-cible={e.id}
+            >
+              <td class="col-case">
+                <input
+                  type="checkbox"
+                  class="coche-seule"
+                  data-fait={e.id}
+                  id={`k-${cle(e.id)}`}
+                  aria-label={`Obtenue : ${e.spoiler ? MASQUE : e.fr}`}
+                />
+              </td>
+              <td class="col-nom" data-libelle="Nom">
+                <span class="c-nom" data-nom-reel hidden={e.spoiler}>
+                  <span class="c-fr">{e.fr}</span>
+                  {e.en !== e.fr && <span class="c-en" lang="en">{e.en}</span>}
+                </span>
+                {e.spoiler && (
+                  <span class="c-nom c-masque" data-nom-masque>
+                    <span class="c-fr">{MASQUE}</span>
+                    <button type="button" class="bouton-discret" data-reveler={e.id} hidden>Afficher le nom</button>
+                  </span>
+                )}
+              </td>
+              <td class="col-type" data-libelle="Type">
+                {e.type === 'monture' ? 'Monture' : 'Mascotte'}{places && places > 1 ? `, ${places} places` : ''}
+              </td>
+              <td class="col-comment" data-libelle="Comment l'obtenir">
+                <p class="c-phrase">
+                  {e.comment}{' '}
+                  <span class="fiab" data-f={e.fiab} title={LIBELLE_FIAB[e.fiab]}><span aria-hidden="true">{e.fiab}</span><span class="visuellement-cache">(fiabilité : {LIBELLE_FIAB[e.fiab].toLowerCase()})</span></span>
+                </p>
+                {cout && <p class="c-detail"><span class="meta-cle">Coût</span> {prix(cout)}</p>}
+                {(marchand || lieu) && (
+                  <p class="c-detail">
+                    <span class="meta-cle">{marchand ? 'Marchand' : 'Lieu'}</span> {[marchand, lieu].filter(Boolean).join(', ')}
+                  </p>
+                )}
+                {quetes.length > 0 && (
+                  <details class="c-quetes" data-quetes>
+                    <summary>{quetes.length > 1 ? 'Voir les quêtes' : 'Voir la quête'}</summary>
+                {quetes.map((q) => {
+                  const xy = coords(q.x, q.y);
+                  const copie = xy ? `${q.lieu ? q.lieu + ' ' : ''}${xy}` : null;
+                  return (
+                    <div class="quete quete--compacte">
+                      <p class="quete-nom">
+                        <span data-quete-reelle hidden={e.spoiler}>
+                          <span class="quete-fr">{q.fr}</span>
+                          {q.en && q.en !== q.fr && <span class="quete-en" lang="en">{q.en}</span>}
+                        </span>
+                        {e.spoiler && <span class="quete-fr" data-quete-masquee>{MASQUE_QUETE}</span>}
+                      </p>
+                      <ul class="quete-meta" role="list">
+                        <li><span class="meta-cle">Niv.</span> {q.niv}</li>
+                        {q.pnj && <li><span class="meta-cle">PNJ</span> {q.pnj}</li>}
+                        {q.lieu && <li class="quete-lieu"><span class="meta-cle">Lieu</span> {q.lieu}</li>}
+                      </ul>
+                      {xy && (
+                        <div class="quete-actions">
+                          <button type="button" class="coords" data-copie={copie} aria-label={`Copier : ${copie}`}>
+                            <span class="coords-xy"><span class="coords-axe">X:</span> {q.x!.toFixed(1)} <span class="coords-axe">Y:</span> {q.y!.toFixed(1)}</span>
+                          </button>
+                          {q.carte && q.px != null && q.py != null && (
+                            <BoutonCarte carte={q.carte} titre={q.lieu ?? (e.spoiler ? MASQUE_QUETE : q.fr)} points={[{ px: q.px, py: q.py, nom: q.pnj ?? (e.spoiler ? MASQUE_QUETE : q.fr), xy }]} />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+                  </details>
+                )}
+              </td>
+              <td class="col-palier" data-libelle="Palier">{paliers[String(e.palier)]}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </section>
+
+  <p class="coll-source">
+    Noms : données du jeu. Façons de les obtenir : notes de la base du site, avec leur étiquette de fiabilité.
+    Cette sélection n'est pas le catalogue complet du jeu. <a href={u('a-propos/')}>D'où viennent les données</a>.
+  </p>
+</Base>
+
+<style>
+  .coll-legende {
+    max-width: 46rem;
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+  .coll-legende p {
+    margin: 0 0 0.4rem;
+  }
+  .coll-paliers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: palier;
+  }
+  .coll-paliers li {
+    counter-increment: palier;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--ligne-douce);
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+  .coll-paliers li + li::before {
+    content: '→ ';
+    color: var(--discret);
+  }
+  .coll-tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .coll-compteurs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .coll-compteur {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 9rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--ligne-douce);
+    border-radius: var(--rayon);
+    background: var(--surface);
+  }
+  .coll-compteur dt {
+    font-size: 0.85rem;
+    color: var(--discret);
+  }
+  .coll-compteur dd {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 1.4rem;
+  }
+  .coll-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.25rem;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon);
+  }
+  .coll-type label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .coll-type input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .coll-type label:has(input:checked) {
+    background: var(--cristal);
+    color: var(--cristal-encre);
+  }
+  .coll-type label:has(input:checked)::before {
+    content: '✓';
+    margin-right: 0.4rem;
+  }
+  .coll-type label:has(input:focus-visible) {
+    outline: 3px solid var(--or);
+    outline-offset: 2px;
+  }
+  .coll-etage {
+    margin-bottom: 2.5rem;
+  }
+  .coll-etage h2:focus {
+    outline: none;
+  }
+  .coll-etage h2:focus-visible {
+    outline: 3px solid var(--or);
+  }
+  .coll-message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    max-width: 46rem;
+    color: var(--texte-2);
+  }
+  .portee-liste {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  /* Lignes créées par le script : hors de la portée des styles de la page, d'où :global. */
+  .portee-liste :global(.portee-ligne) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.75rem;
+    align-items: start;
+    padding: 0.7rem 0.9rem 0.7rem 0.5rem;
+    border: 1px solid var(--ligne-douce);
+    border-radius: var(--rayon-petit);
+    background: var(--surface);
+  }
+  .portee-liste :global(.portee-corps) {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .coll-cartes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .coll-carte {
+    display: grid;
+    gap: 0.45rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--ligne-douce);
+    border-radius: var(--rayon);
+    background: var(--surface);
+    box-shadow: var(--ombre);
+    color: var(--texte);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--duree);
+  }
+  .coll-carte:hover {
+    border-color: var(--cristal);
+  }
+  .coll-carte-titre {
+    font-family: var(--police-titre);
+    font-size: 1.15rem;
+  }
+  .coll-carte-compte {
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .coll-carte .zone-jauge {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+  .coll-carte .zone-jauge span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--cristal), var(--or));
+    transition: width 300ms var(--courbe);
+  }
+  .coll-carte-prochaine {
+    font-size: 0.88rem;
+    color: var(--texte-2);
+  }
+  .coll-carte-prochaine:empty {
+    display: none;
+  }
+  .coll-dures {
+    margin-top: 1rem;
+  }
+  .coll-dures > summary {
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .coll-outils {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    align-items: end;
+    gap: 0.9rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .coll-outils[hidden] {
+    display: none;
+  }
+  .coll-recherche {
+    grid-column: 1 / -1;
+    max-width: 30rem;
+  }
+  .coll-recherche input {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ligne);
+    border-radius: var(--rayon-petit);
+    background: var(--fond-2);
+    color: var(--texte);
+    font: inherit;
+  }
+  .coll-outils .champ-bascule {
+    display: grid;
+    align-self: center;
+  }
+  .coll-statut {
+    margin: 0 0 0.75rem;
+    color: var(--discret);
+    font-size: 0.92rem;
+  }
+  .coll-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    border: 1px solid var(--ligne-douce);
+  }
+  .coll-table .col-case {
+    width: 2.5rem;
+  }
+  .coll-table .col-type {
+    white-space: nowrap;
+  }
+  .coll-table .col-palier {
+    min-width: 9rem;
+  }
+  .c-nom {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .c-fr {
+    font-weight: 700;
+  }
+  .c-en {
+    font-size: 0.85rem;
+    color: var(--discret);
+  }
+  .c-masque .c-fr {
+    font-style: italic;
+  }
+  .c-masque .bouton-discret {
+    justify-self: start;
+    padding: 0;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .c-phrase,
+  .c-detail {
+    margin: 0 0 0.35rem;
+  }
+  .c-detail {
+    font-size: 0.9rem;
+    color: var(--texte-2);
+  }
+  /* L'enveloppe du nom réel laisse le nom français et l'anglais dans la mise en page de .quete-nom. */
+  .quete-nom > [data-quete-reelle] {
+    display: contents;
+  }
+  .c-quetes > summary {
+    color: var(--cristal);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .c-quetes[open] > summary {
+    margin-bottom: 0.4rem;
+  }
+  .c-quetes .quete + .quete {
+    margin-top: 0.5rem;
+  }
+  [data-fait-cible][data-fait] .c-nom:not([hidden]) .c-fr {
+    text-decoration: line-through;
+    text-decoration-color: var(--cristal);
+  }
+  .coll-source {
+    font-size: 0.9rem;
+    color: var(--discret);
+  }
+
+  /* Sous 700 px : chaque ligne devient un bloc empilé, sans défilement horizontal. */
+  @media (max-width: 43.75rem) {
+    .coll-table,
+    .coll-table tbody,
+    .coll-table tr,
+    .coll-table td {
+      display: block;
+      width: auto;
+    }
+    .coll-table {
+      border: 0;
+    }
+    .coll-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .coll-table tr {
+      position: relative;
+      margin-bottom: 0.6rem;
+      padding: 0.6rem 0.75rem 0.6rem 3rem;
+      border: 1px solid var(--ligne-douce);
+      border-radius: var(--rayon-petit);
+      background: var(--surface);
+    }
+    .coll-table td {
+      padding: 0.2rem 0;
+      border: 0;
+    }
+    .coll-table .col-case {
+      position: absolute;
+      left: 0.4rem;
+      top: 0.5rem;
+    }
+    .coll-table td[data-libelle]:not(.col-nom)::before {
+      content: attr(data-libelle) ' : ';
+      font-weight: 700;
+      color: var(--discret);
+      font-size: 0.85rem;
+    }
+    .coll-table .col-comment::before {
+      display: block;
+    }
+    .coll-table .col-type {
+      white-space: normal;
+    }
+    .coll-table .col-palier {
+      min-width: 0;
+    }
+  }
+</style>
+
+<script>
+  import { lireProfil, lireFaits, aPortee, EVT_PROFIL, EVT_FAIT } from '../lib/profil';
+  import { aProposer, comptes, prochaine, filtrer, trier, masquee, type Entree, type Type, type Filtre } from '../lib/collections';
+
+  const MASQUE = "Monture de l'épopée (nom masqué)";
+  const CLE_TYPE = 'ff14g:collections-type';
+  const PAS = 10;
+
+  const corps = document.querySelector<HTMLElement>('[data-corps]')!;
+  const lignes = [...corps.querySelectorAll<HTMLTableRowElement>('tr[data-id]')];
+  const ligneParId = new Map(lignes.map((l) => [l.dataset.id!, l]));
+  const entrees: Entree[] = lignes.map((l) => {
+    const d = l.dataset;
+    return {
+      id: d.id!,
+      type: d.type as Entree['type'],
+      fr: d.fr!,
+      en: d.en!,
+      famille: d.famille!,
+      palier: Number(d.palier),
+      cout: d.cout ? { n: Number(d.cout), monnaie: '' } : null,
+      exigence: d.niv ? { niv: Number(d.niv), ch: Number(d.ch), essai: d.essai !== '0' } : null,
+      spoiler: d.spoiler !== undefined,
+      fiab: d.fiab!,
+    };
+  });
+
+  const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="coll-type"]')];
+  const texte = $<HTMLInputElement>('[data-filtre-texte]');
+  const famille = $<HTMLSelectElement>('[data-filtre-famille]');
+  const tri = $<HTMLSelectElement>('[data-tri]');
+  const manquantes = $<HTMLInputElement>('[data-filtre-manquantes]');
+  const seul = $<HTMLInputElement>('[data-filtre-seul]');
+  const statut = $('[data-statut]');
+  const intros = [...document.querySelectorAll<HTMLElement>('[data-intro-famille]')];
+  const liste = $('[data-portee-liste]');
+  const voirPlus = $<HTMLButtonElement>('[data-voir-plus]');
+  const msgPortee = $('[data-portee-message]');
+  const msgRegler = $('[data-portee-regler]');
+  const msgCartes = $('[data-cartes-vide]');
+  const dures = document.querySelector<HTMLDetailsElement>('[data-cartes-dures]');
+
+  const reveles = new Set<string>();
+  let limite = PAS;
+
+  function lireType(): Type {
+    try {
+      const t = localStorage.getItem(CLE_TYPE);
+      if (t === 'monture' || t === 'mascotte' || t === 'tous') return t;
+    } catch {}
+    return 'tous';
+  }
+  const typeChoisi = (): Type => (radios.find((r) => r.checked)?.value as Type) ?? 'tous';
+  const nomType = (t: Type) => (t === 'monture' ? 'monture' : t === 'mascotte' ? 'mascotte' : 'entrée');
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-avec-js]')) el.hidden = false;
+  const initial = lireType();
+  for (const r of radios) r.checked = r.value === initial;
+
+  function rendre() {
+    const p = lireProfil();
+    const faits = lireFaits();
+    const type = typeChoisi();
+    const portee = (e: { niv: number; ch: number; essai: boolean }) => aPortee(e, p);
+    // Profil non réglé : on ne sait pas où en est le joueur, les noms d'épopée restent masqués.
+    const chapitre = p.regle ? p.chapitre : 0;
+    const cache = (e: Entree) => masquee(e, chapitre) && !reveles.has(e.id);
+    // Vue « telle qu'affichée » : une entrée masquée ne se trouve pas par son nom.
+    const vue = entrees.map((e) => (cache(e) ? { ...e, fr: MASQUE, en: '' } : e));
+    const nomVu = new Map(vue.map((e) => [e.id, e.fr]));
+
+    // Noms masqués ou révélés, dans le tableau
+    for (const e of entrees) {
+      if (!e.spoiler) continue;
+      const l = ligneParId.get(e.id)!;
+      const c = cache(e);
+      l.querySelector<HTMLElement>('[data-nom-reel]')!.hidden = c;
+      l.querySelector<HTMLElement>('[data-nom-masque]')!.hidden = !c;
+      l.querySelector<HTMLElement>('[data-reveler]')!.hidden = !c;
+      for (const q of l.querySelectorAll<HTMLElement>('[data-quete-reelle]')) q.hidden = c;
+      for (const q of l.querySelectorAll<HTMLElement>('[data-quete-masquee]')) q.hidden = !c;
+      l.querySelector<HTMLInputElement>('input[data-fait]')!.setAttribute('aria-label', `Obtenue : ${nomVu.get(e.id)}`);
+    }
+
+    // Compteurs
+    for (const t of ['monture', 'mascotte'] as const) {
+      const de = entrees.filter((e) => e.type === t);
+      const n = de.filter((e) => faits.has(e.id)).length;
+      $(`[data-compteur="${t}"]`).textContent = `${n} sur ${de.length}`;
+    }
+    const proposables = p.regle ? aProposer(entrees, faits, portee, type, Infinity) : [];
+    $('[data-compteur="portee"]').textContent = p.regle ? String(proposables.length) : 'profil à régler';
+
+    // À ma portée
+    const aucunDuType = !entrees.some((e) => type === 'tous' || e.type === type);
+    const focusDansListe = liste.contains(document.activeElement);
+    liste.replaceChildren();
+    msgRegler.hidden = p.regle;
+    voirPlus.hidden = true;
+    if (aucunDuType) {
+      msgPortee.hidden = false;
+      msgPortee.textContent = `La sélection ne contient encore aucune ${nomType(type)}.`;
+    } else if (!p.regle) {
+      msgPortee.hidden = true;
+    } else if (proposables.length === 0) {
+      msgPortee.hidden = false;
+      msgPortee.textContent = 'Rien de plus à votre portée pour l\'instant. Regardez les activités ci-dessous.';
+    } else {
+      msgPortee.hidden = true;
+      for (const e of proposables.slice(0, limite)) liste.append(cloner(e.id));
+      voirPlus.hidden = proposables.length <= limite;
+    }
+    if (focusDansListe) (liste.querySelector<HTMLElement>('input[data-fait]') ?? $('#portee-titre')).focus();
+
+    // Cartes d'activité
+    const parFamille = comptes(entrees, faits, type);
+    let visibles = 0;
+    for (const li of document.querySelectorAll<HTMLElement>('[data-carte-famille]')) {
+      const f = li.dataset.carteFamille!;
+      const c = parFamille.get(f);
+      li.hidden = !c;
+      if (!c) continue;
+      visibles++;
+      li.querySelector('[data-carte-compte]')!.textContent = `${c.fait} obtenue${c.fait > 1 ? 's' : ''} sur ${c.total}`;
+      li.querySelector<HTMLElement>('[data-jauge]')!.style.width = `${(100 * c.fait) / c.total}%`;
+      const pr = li.querySelector<HTMLElement>('[data-carte-prochaine]');
+      if (pr) {
+        const s = p.regle ? prochaine(entrees, faits, portee, f, type) : null;
+        pr.textContent = s ? `Prochaine conseillée : ${nomVu.get(s.id)}` : c.fait === c.total ? 'Toutes obtenues' : '';
+      }
+    }
+    if (dures) dures.hidden = ![...dures.querySelectorAll<HTMLElement>('[data-carte-famille]')].some((li) => !li.hidden);
+    msgCartes.hidden = visibles > 0;
+    msgCartes.textContent = visibles > 0 ? '' : `La sélection ne contient encore aucune ${nomType(type)}.`;
+
+    // Tableau : filtre, tri, ordre des lignes
+    const filtre: Filtre = { texte: texte.value, manquantes: manquantes.checked, type, famille: famille.value, seul: seul.checked };
+    const gardees = new Set(filtrer(vue, filtre, faits).map((e) => e.id));
+    const ordre = trier(vue, tri.value as 'palier' | 'nom' | 'famille');
+    for (const e of ordre) ligneParId.get(e.id)!.hidden = !gardees.has(e.id);
+    corps.append(...ordre.map((e) => ligneParId.get(e.id)!));
+    // Le lecteur d'écran n'annonce la zone d'état que si son texte change.
+    const message = gardees.size === 0 ? 'Aucune entrée ne correspond.' : `${gardees.size} entrée${gardees.size > 1 ? 's' : ''}`;
+    if (statut.textContent !== message) statut.textContent = message;
+    // Filtré sur une activité : sa phrase d'introduction au-dessus du tableau.
+    for (const para of intros) para.hidden = para.dataset.introFamille !== famille.value;
+  }
+
+  // Une ligne de « À ma portée » : copie de la case, du nom et du « comment » de la ligne du tableau.
+  function cloner(id: string): HTMLLIElement {
+    const l = ligneParId.get(id)!;
+    const li = document.createElement('li');
+    li.className = 'portee-ligne';
+    li.dataset.faitCible = id;
+    const caseL = l.querySelector<HTMLInputElement>('input[data-fait]')!;
+    const caseC = caseL.cloneNode(true) as HTMLInputElement;
+    caseC.removeAttribute('id');
+    caseC.checked = false;
+    const corpsL = document.createElement('div');
+    corpsL.className = 'portee-corps';
+    for (const sel of ['.col-nom', '.col-comment']) {
+      for (const n of l.querySelector(sel)!.childNodes) corpsL.append(n.cloneNode(true));
+    }
+    // Dans « À ma portée », le détail des quêtes reste déplié.
+    for (const d of corpsL.querySelectorAll<HTMLDetailsElement>('details[data-quetes]')) d.open = true;
+    li.append(caseC, corpsL);
+    return li;
+  }
+
+  for (const r of radios) {
+    r.addEventListener('change', () => {
+      try {
+        localStorage.setItem(CLE_TYPE, typeChoisi());
+      } catch {}
+      limite = PAS;
+      rendre();
+    });
+  }
+  texte.addEventListener('input', rendre);
+  for (const el of [famille, tri, manquantes, seul]) el.addEventListener('change', rendre);
+  voirPlus.addEventListener('click', () => {
+    const avant = liste.children.length;
+    limite += PAS;
+    rendre();
+    liste.children[avant]?.querySelector<HTMLElement>('input[data-fait]')?.focus();
+  });
+  document.addEventListener('click', (ev) => {
+    const t = ev.target as HTMLElement;
+    const rev = t.closest<HTMLElement>('[data-reveler]');
+    if (rev) {
+      reveles.add(rev.dataset.reveler!);
+      rendre();
+      ligneParId.get(rev.dataset.reveler!)?.querySelector<HTMLElement>('input[data-fait]')?.focus();
+      return;
+    }
+    const carte = t.closest<HTMLElement>('[data-filtrer-famille]');
+    if (carte) {
+      // Les autres filtres sont remis à zéro : la famille choisie s'affiche en entier.
+      texte.value = '';
+      manquantes.checked = false;
+      seul.checked = false;
+      famille.value = carte.dataset.filtrerFamille!;
+      rendre();
+      const titre = $('#catalogue-titre');
+      titre.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      titre.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener(EVT_PROFIL, rendre);
+  window.addEventListener(EVT_FAIT, rendre);
+  rendre();
+</script>

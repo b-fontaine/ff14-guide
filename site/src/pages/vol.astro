@@ -9,6 +9,8 @@ const groupes = meta.extensions
   .map((nom, i) => ({ nom, i, zones: vol.filter((z) => z.ext === i) }))
   .filter((g) => g.zones.length);
 const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
+const arr = meta.vol_arr;
+const arrXy = coords(arr.x, arr.y);
 ---
 <Base titre="Débloquer le vol" page="vol" description="Zone par zone, les vents éthérés et les quêtes qui débloquent le vol dans Final Fantasy XIV.">
   <header class="tete-page">
@@ -23,15 +25,20 @@ const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
   <aside class="encadre encadre--or vol-arr" aria-labelledby="arr-titre">
     <p class="encadre-titre" id="arr-titre">Et dans A Realm Reborn ?</p>
     <p>
-      Pas de vents éthérés : depuis le patch 5.3, terminer la quête d'épopée de niveau 50 <strong>« L'ultime passe d'armes »</strong>
-      <span lang="en" class="quete-en">The Ultimate Weapon</span> débloque le vol dans les 17 zones de terrain d'A Realm Reborn.
+      Pas de vents éthérés : depuis le patch 5.3, terminer la quête d'épopée de niveau {arr.niv} <strong>« {arr.fr} »</strong>
+      <span lang="en" class="quete-en">{arr.en}</span> débloque le vol dans les 17 zones de terrain d'A Realm Reborn.
       <span class="fiab" data-f="V" title="Recoupé par deux sources">V</span>
     </p>
-    <p class="vol-arr-detail">
-      Elle est donnée par Raubahn dans le Thanalan septentrional
-      <button type="button" class="coords" data-copie="Thanalan septentrional X: 15.6 Y: 17.0" aria-label="Copier : Thanalan septentrional X: 15.6 Y: 17.0"><span class="coords-xy"><span class="coords-axe">X:</span> 15.6 <span class="coords-axe">Y:</span> 17.0</span></button>
-      <span class="fiab" data-f="V" title="Recoupé par deux sources">V</span>
-    </p>
+    {arrXy && (
+      <p class="vol-arr-detail">
+        Elle est donnée par {arr.pnj} dans le {arr.lieu}
+        <button type="button" class="coords" data-copie={`${arr.lieu} ${arrXy}`} aria-label={`Copier : ${arr.lieu} ${arrXy}`}><span class="coords-xy"><span class="coords-axe">X:</span> {arr.x!.toFixed(1)} <span class="coords-axe">Y:</span> {arr.y!.toFixed(1)}</span></button>
+        {arr.carte && arr.px != null && arr.py != null && (
+          <BoutonCarte carte={arr.carte} titre={arr.lieu!} points={[{ px: arr.px, py: arr.py, nom: arr.pnj!, xy: arrXy }]} />
+        )}
+        <span class="fiab" data-f="V" title="Recoupé par deux sources">V</span>
+      </p>
+    )}
   </aside>
 
   <div class="vol-outils">

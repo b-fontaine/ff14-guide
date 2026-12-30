@@ -1,0 +1,3376 @@
+# Catalogue éditorial des montures et mascottes, pour la page /collections/.
+# tools/site_data.py le résout contre les données du jeu (data/cache/montures.json, mascottes.json, lieux-noms.json,
+# pnj-noms.json, quetes-jeu.json) et écrit site/src/data/collections.json. Rien ici n'est un nom français : ils viennent du jeu.
+# Seules les clés décrites ci-dessous sont admises : une clé inconnue (faute de frappe) arrête la génération.
+#
+# familles : une par façon d'obtenir.
+#   id        identifiant stable (unique), repris par les entrées.
+#   titre     titre court affiché sur la carte de la famille.
+#   intro     une phrase éditoriale : n'y écrire que ce que la note confirme.
+#   note      note de la base qui justifie la famille, chemin relatif à .kb/ (comme `note:` de site_catalogue.yaml).
+#   palier    palier par défaut des entrées, d'après .kb/game/systemes/montures/realistes.md (avis du site, étiquette [M]) :
+#             1 En suivant le jeu | 2 Régulier, seul | 3 Long ou à plusieurs | 4 Peu réaliste en une heure par soir | 5 Payant ou fermé.
+#   comment   phrase d'obtention par défaut.
+#   ouvre_par nom ANGLAIS exact de la quête qui ouvre l'activité, seulement si une note de la base le donne ; sinon omis
+#             (l'entrée n'a alors pas d'exigence connue et n'est jamais proposée dans « À ma portée »).
+#
+# entrees : une par monture ou mascotte.
+#   type      monture | mascotte.
+#   en        nom anglais exact (insensible à la casse) ; le nom français vient du jeu.
+#   id        identifiant de ligne du jeu, seulement si deux lignes portent le même nom anglais.
+#   famille   identifiant d'une famille ci-dessus.
+#   note      note de la base d'où vient l'information, chemin relatif à .kb/.
+#   fiab      étiquette de fiabilité de cette note : O R V M ?. Une entrée M ou ? se formule au conditionnel.
+#   palier, comment   facultatifs : remplacent ceux de la famille.
+#   cout      facultatif : {n: nombre, monnaie: nom}. Une monnaie n'est nommée que si une note de la base donne son nom français.
+#   quete     facultatif : nom anglais de la quête qui donne l'entrée (ou liste, quand une variante existe par cité :
+#             la quête de plus bas niveau est retenue). Elle fournit niveau, chapitre, PNJ, lieu et coordonnées.
+#   ouvre_par facultatif : remplace celui de la famille.
+#   marchand_en, lieu_en   facultatifs : noms anglais d'un marchand et d'un lieu, traduits par les données du jeu.
+#   spoiler   true si la note marque le nom comme dévoilant l'histoire (nom masqué tant que le chapitre n'est pas atteint).
+#   places    facultatif : nombre de places de la monture.
+#   sans_prerequis  facultatif, booléen, sur une entrée seulement : l'entrée est à la portée de tous (niveau 1, essai gratuit).
+#             À n'utiliser que pour un achat direct en gils auprès d'un PNJ, quand la note ne donne aucune condition.
+#             Interdit avec `quete` ou `ouvre_par` sur l'entrée.
+
+familles:
+  - id: epopee-et-quetes
+    titre: "L'épopée et les quêtes"
+    intro: "Des montures offertes par une quête : la plupart tombent d'elles-mêmes en suivant l'histoire."
+    note: game/systemes/montures/epopee-et-quetes.md
+    palier: 1
+    comment: "Offerte par une quête."
+  - id: gils
+    titre: "Contre des gils"
+    intro: "Quelques montures et mascottes s'achètent en gils, de 7,5 à 50 millions pour les montures."
+    note: game/systemes/montures/gil-et-divers.md
+    palier: 5
+    comment: "S'achète en gils."
+  - id: gold-saucer
+    titre: "Au Gold Saucer"
+    intro: "On y achète des montures avec des points du Gold Saucer (PGS), de 200 000 à 4 000 000 pour les montures."
+    note: game/systemes/montures/gold-saucer.md
+    palier: 2
+    comment: "S'achète au Gold Saucer avec des points du Gold Saucer (PGS)."
+    ouvre_par: "It Could Happen to You"
+  - id: peuples-allies
+    titre: "Les peuples alliés"
+    intro: "Chaque peuple allié vend une monture à son marchand une fois le rang de réputation demandé atteint, grâce à ses quêtes quotidiennes."
+    note: game/systemes/montures/quetes-tribales.md
+    palier: 2
+    comment: "S'achète chez le marchand d'un peuple allié, une fois le rang demandé atteint."
+  - id: grandes-compagnies
+    titre: "Les grandes compagnies"
+    intro: "Les trois grandes compagnies vendent des bébés chocobos contre des sceaux de compagnie."
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    palier: 2
+    comment: "S'achète contre des sceaux de compagnie chez le vendeur de sa grande compagnie."
+  - id: aventures-imaginaires
+    titre: "Les Aventures imaginaires"
+    intro: "Le carnet hebdomadaire de Khloe donne des certificats de mérite et des folioles irréelles, que l'on échange contre des montures."
+    note: game/systemes/montures/aventures-imaginaires.md
+    palier: 2
+    comment: "S'achète avec les récompenses du carnet hebdomadaire."
+    ouvre_par: "Keeping Up with the Aliapohs"
+  - id: artisanat-recolte
+    titre: "Artisanat et récolte"
+    intro: "Pour un artisan ou un récolteur : des montures que l'on gagne en faisant son métier, sans groupe."
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    palier: 2
+    comment: "Se gagne en faisant son métier d'artisan ou de récolteur."
+  - id: felicite-insulaire
+    titre: "La Félicité insulaire"
+    intro: "Sur l'île privée, que l'on gère seul et à son rythme, les montures s'achètent avec des assignats insulaires azur."
+    note: game/systemes/montures/felicite-insulaire.md
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur, selon le rang de l'île."
+    ouvre_par: "Seeking Sanctuary"
+  - id: hauts-faits
+    titre: "Les hauts faits"
+    intro: "Certaines montures récompensent un haut fait ; beaucoup sont longues, avec des paliers de centaines de tâches."
+    note: game/systemes/montures/hauts-faits.md
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - id: chasse-et-cartes
+    titre: "La Chasse et les cartes aux trésors"
+    intro: "D'après la base, la Chasse demande d'abattre beaucoup de cibles pour des insignes et les cartes aux trésors plusieurs passages ; à vérifier en jeu."
+    note: game/systemes/montures/chasse.md
+    palier: 3
+    comment: "S'obtient avec des insignes de chasse ou dans une instance de carte aux trésors."
+  - id: aleas
+    titre: "Les aléas"
+    intro: "Des objets précis tombent en répétant un aléa, ou bien des bons de livraison de gemmes bicolores s'échangent chez un marchand."
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    palier: 3
+    comment: "S'obtient en faisant des aléas."
+  - id: donjons
+    titre: "Les donjons"
+    intro: "Un donjon classique, des donjons variants contre des pièces et des donjons sans fond où la monture tombe au hasard."
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    palier: 3
+    comment: "Se gagne en donjon : au hasard, ou contre des pièces ou des gemmes."
+  - id: defis-et-raids
+    titre: "Défis extrêmes et raids"
+    intro: "Des combats difficiles menés en groupe organisé, où la monture tombe au hasard ; les montures finales exigent toute une série de défis extrêmes."
+    note: game/systemes/montures/defis-extremes.md
+    palier: 4
+    comment: "Tombe au hasard dans un combat difficile, en groupe organisé."
+  - id: exploration
+    titre: "Les zones d'exploration"
+    intro: "Eurêka et Bozja demandent des groupes nombreux et des heures de jeu continues."
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    palier: 4
+    comment: "S'obtient dans une zone d'exploration, en grand groupe."
+  - id: jcj
+    titre: "Le JcJ"
+    intro: "Les montures viennent des séries JcJ, de marques de loup ou de cristaux-trophées ; celles dont la seule source est une saison terminée ne sont plus gagnables."
+    note: game/systemes/montures/jcj.md
+    palier: 3
+    comment: "Se gagne en JcJ."
+  - id: evenements
+    titre: "Les événements"
+    intro: "Les montures d'événements saisonniers se gagnent lors de l'événement ; la plupart des collaborations ne sont plus gagnables."
+    note: game/systemes/montures/evenements-saisonniers.md
+    palier: 5
+    comment: "À gagner lors de l'événement, s'il revient."
+  - id: boutique-et-editions
+    titre: "Boutique et éditions"
+    intro: "La boutique en ligne, les éditions collector, le parrainage et les campagnes : aucune de ces montures n'est nécessaire pour progresser."
+    note: game/systemes/montures/station-mog.md
+    palier: 5
+    comment: "S'obtient par un achat ou une offre limitée, non proposée ici."
+  - id: fermees
+    titre: "Les fermées"
+    intro: "Des montures liées à l'ancienne version du jeu, qui ne s'obtiennent plus aujourd'hui."
+    note: game/systemes/montures/gil-et-divers.md
+    palier: 5
+    comment: "Ne s'obtient plus aujourd'hui."
+  - id: dirigeables
+    titre: "Les dirigeables de compagnie libre"
+    intro: "D'après la base, une monture s'échange contre une espoille d'expédition, qui viendrait du contenu des dirigeables de compagnie libre ; à vérifier en jeu."
+    note: game/systemes/montures/gil-et-divers.md
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : s'échangerait contre une espoille d'expédition."
+  - id: memoquartz-poetiques
+    titre: "Les mémoquartz poétiques"
+    intro: "Quelques mascottes s'échangent contre des mémoquartz allagois poétiques, chez un marchand de Mor Dhona."
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    palier: 2
+    comment: "S'échange contre des mémoquartz allagois poétiques."
+  - id: touche-tourne
+    titre: "Le mini-jeu Touché-tourné"
+    intro: "D'après la base, à vérifier en jeu : un mini-jeu d'Idyllée donne des pièces qui s'échangent contre des mascottes."
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec les pièces du mini-jeu."
+
+entrees:
+  - type: monture
+    en: "Company Chocobo"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/premier-chocobo.md
+    fiab: R
+    palier: 1
+    comment: "Votre première monture : la quête de votre grande compagnie, une fois la licence de chocobo achetée."
+    quete:
+      - "My Little Chocobo (Immortal Flames)"
+      - "My Little Chocobo (Maelstrom)"
+      - "My Little Chocobo (Twin Adder)"
+  - type: monture
+    en: "Magitek Armor"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée, de niveau 50."
+    quete: "The Ultimate Weapon"
+  - type: monture
+    en: "Unicorn"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête annexe de niveau 30."
+    quete: "Unicorn Power"
+  - type: monture
+    en: "Kirin"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "A Legend for a Legend"
+  - type: monture
+    en: "Midgardsormr"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête."
+    quete: "Fetters of Lament"
+    spoiler: true
+  - type: monture
+    en: "Manacutter"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "Into the Aery"
+  - type: monture
+    en: "Black Chocobo"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée, de niveau 50."
+    quete: "Divine Intervention"
+  - type: monture
+    en: "Firebird"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "Fiery Wings, Fiery Hearts"
+  - type: monture
+    en: "Yol"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "In the Footsteps of Bardam the Brave"
+  - type: monture
+    en: "Kamuy of the Nine Tails"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "A Lone Wolf No More"
+  - type: monture
+    en: "Ehll Tou"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 2
+    comment: "Offerte par une quête des commandes spéciales, une fois le rang 5 atteint avec ce client (niveau 70)."
+    quete: "On Ehll Tou's Wings"
+  - type: monture
+    en: "Magicked Card"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "The Adventurer with All the Cards"
+  - type: monture
+    en: "Landerwaffe"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "The Dragon Made"
+    places: 2
+  - type: monture
+    en: "Argos"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "Endwalker"
+    spoiler: true
+  - type: monture
+    en: "UFO"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "Gentlemen at Heart"
+  - type: monture
+    en: "Anden III"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "A Labor of Leaf"
+  - type: monture
+    en: "Apocryphal Bahamut"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "Wings of Hope"
+  - type: monture
+    en: "Alpaca"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "Dawntrail"
+    spoiler: true
+  - type: monture
+    en: "Seikret"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "The White Wanderer"
+  - type: monture
+    en: "Night Stallion"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: "?"
+    palier: 1
+    comment: "Offerte par une quête. Les prérequis ne sont pas vérifiés par la base : voir la quête en jeu."
+    quete: "Clotted Crime"
+  - type: monture
+    en: "Wings of Legacy"
+    famille: defis-et-raids
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 4
+    comment: "Offerte par une quête qui demande toutes les montures d'une série de défis extrêmes."
+    quete: "The Wing Spirit Cometh"
+  - type: monture
+    en: "Cu Sith"
+    famille: epopee-et-quetes
+    note: game/systemes/montures/epopee-et-quetes.md
+    fiab: R
+    palier: 2
+    comment: "Offerte par la quête de job du Dresseur, de niveau 50."
+    quete: "Bonds Unbroken"
+  - type: monture
+    en: "Cavalry Drake"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Amalj'aa, une fois le rang 4 atteint."
+    cout:
+      n: 120000
+      monnaie: "gils"
+    ouvre_par: "Peace for Thanalan"
+    marchand_en: "Amalj'aa Vendor"
+    lieu_en: "Ring of Ash"
+  - type: monture
+    en: "Laurel Goobbue"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Sylphes, une fois le rang 4 atteint."
+    cout:
+      n: 120000
+      monnaie: "gils"
+    ouvre_par: "Seeking Solace"
+    marchand_en: "Sylphic Vendor"
+    lieu_en: "Little Solace"
+  - type: monture
+    en: "Cavalry Elbst"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Sahuagins, une fois le rang 4 atteint."
+    cout:
+      n: 120000
+      monnaie: "gils"
+    ouvre_par: "They Came from the Deep"
+    marchand_en: "Sahagin Vendor"
+    lieu_en: "Novv's Nursery"
+  - type: monture
+    en: "Bomb Palanquin"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Kobolds, une fois le rang 4 atteint."
+    cout:
+      n: 120000
+      monnaie: "gils"
+    ouvre_par: "Highway Robbery"
+    marchand_en: "Kobold Vendor"
+    lieu_en: "789th Order Dig"
+  - type: monture
+    en: "Direwolf"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Ixali, une fois le rang 7 atteint."
+    cout:
+      n: 120000
+      monnaie: "gils"
+    marchand_en: "Ixali Vendor"
+    lieu_en: "Ehcatl"
+  - type: monture
+    en: "Sanuwa"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Vanu Vanu, une fois le rang 7 atteint."
+    cout:
+      n: 200000
+      monnaie: "gils"
+    ouvre_par: "Three Beaks to the Wind"
+    marchand_en: "Luna Vanu"
+    lieu_en: "Ok' Gundu Nakki"
+  - type: monture
+    en: "Kongamato"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Gnathes, une fois le rang 7 atteint."
+    cout:
+      n: 200000
+      monnaie: "gils"
+    ouvre_par: "The Naming of Vath"
+    marchand_en: "Vath Stickpeddler"
+    lieu_en: "Loth ast Vath"
+  - type: monture
+    en: "Cloud Mallow"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Mogs célestes, une fois le rang 7 atteint."
+    cout:
+      n: 200000
+      monnaie: "gils"
+    ouvre_par: "Tricks and Stones"
+    marchand_en: "Mogmul Mogbelly"
+    lieu_en: "Bahrr Lehs"
+  - type: monture
+    en: "Striped Ray"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Kojin verts, une fois le rang 8 atteint."
+    cout:
+      n: 12
+      monnaie: "sango kojin"
+    ouvre_par: "Heaven-sent"
+    marchand_en: "Shikitahe"
+    lieu_en: "Tamamizu"
+  - type: monture
+    en: "Marid"
+    id: 146
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Anantas, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "barrettes béatifiques anantas"
+    ouvre_par: "Brooding Broodmother"
+    marchand_en: "Madhura"
+    lieu_en: "Castellum Velodyna"
+  - type: monture
+    en: "True Griffin"
+    id: 148
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Anantas, une fois le rang 8 atteint."
+    cout:
+      n: 18
+      monnaie: "barrettes béatifiques anantas"
+    ouvre_par: "Brooding Broodmother"
+    marchand_en: "Madhura"
+    lieu_en: "Castellum Velodyna"
+  - type: monture
+    en: "Mikoshi"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Namazu, une fois le rang 8 atteint."
+    cout:
+      n: 20
+      monnaie: "koban namazu"
+    ouvre_par: "One Size Fits All"
+    marchand_en: "Gyosho"
+    lieu_en: "Dhoro Iloh"
+  - type: monture
+    en: "Portly Porxie"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Pixies, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "cristaux illusoires pixies"
+    ouvre_par: "Manic Pixie Dream Realm"
+    marchand_en: "Jul Oul"
+    lieu_en: "Lydha Lran"
+  - type: monture
+    en: "Great Vessel of Ronka"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Qitari, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "pièces-châtaignes qitari"
+    ouvre_par: "The Stewards of Note"
+    marchand_en: "Yuqurl Manl"
+    lieu_en: "Hopl's Stopple"
+  - type: monture
+    en: "Rolling Tankard"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Nains, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "médailles naines"
+    ouvre_par: "It's Dwarfin' Time"
+    marchand_en: "Mizutt"
+    lieu_en: "Watts's Anvil"
+  - type: monture
+    en: "Hippo Cart"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Arkasodaras, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "seiko arkasodaras"
+    ouvre_par: "Hippos Born to Run"
+    marchand_en: "Ghanta"
+    lieu_en: "Svarna"
+  - type: monture
+    en: "Miw Miisv"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Omicrons, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "omicoins"
+    ouvre_par: "The Café at the End of the Universe"
+    marchand_en: "N-0598"
+    lieu_en: "A-4 Research"
+  - type: monture
+    en: "Moon-hopper"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Loporrites, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "carotus"
+    ouvre_par: "Must Be Dreaming(way)"
+    marchand_en: "Coiningway"
+    lieu_en: "Hoper's Hold"
+  - type: monture
+    en: "Punutiy"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Pelupelu, une fois le rang 5 atteint."
+    cout:
+      n: 18
+      monnaie: "pluplumes pelupelu"
+    ouvre_par: "An Intrepid New Enterprise"
+    marchand_en: "Pavli"
+    lieu_en: "Dock Poga"
+  - type: monture
+    en: "Branchbearer"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Mamool Ja, une fois le rang 4 atteint."
+    cout:
+      n: 18
+      monnaie: "nanook mamool ja"
+    ouvre_par: "Cultivating Hope"
+    marchand_en: "Veerul Ja"
+    lieu_en: "Gok Golma"
+  - type: monture
+    en: "Vurgar the Loyal"
+    famille: peuples-allies
+    note: game/systemes/montures/quetes-tribales.md
+    fiab: R
+    palier: 2
+    comment: "S'achète chez le marchand des Yok Huy, une fois le rang 7 atteint."
+    cout:
+      n: 18
+      monnaie: "cuirasses yok huy"
+    ouvre_par: "Frosty Neighbors"
+    marchand_en: "Rarkorgor"
+    lieu_en: "Shelter"
+  - type: monture
+    en: "Incitatus"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 250 folioles irréelles et 2 certificats de mérite d'argent du carnet."
+    cout:
+      n: 250
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Construct VI-S"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 250 folioles irréelles et 2 certificats de mérite d'argent du carnet."
+    cout:
+      n: 250
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Calydontis"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles et un certificat de mérite d'or du carnet."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Troll"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles et un certificat de mérite d'or du carnet."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Wondrous Lanner"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles et un certificat de mérite d'or du carnet."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Magicked Children's Bed"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles et un certificat de mérite d'or du carnet."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Sabotender de la Luna"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles et un certificat de mérite d'or du carnet."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Venturous Kamuy"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles et un certificat de mérite d'or du carnet."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Alexandrian Axe Beak"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles du carnet hebdomadaire."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Eggeater"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles du carnet hebdomadaire."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Dynamite"
+    famille: aventures-imaginaires
+    note: game/systemes/montures/aventures-imaginaires.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 600 folioles irréelles du carnet hebdomadaire."
+    cout:
+      n: 600
+      monnaie: "folioles irréelles"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Adamantoise"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer contre des points du Gold Saucer."
+    cout:
+      n: 200000
+      monnaie: "PGS"
+  - type: monture
+    en: "Fenrir"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 3
+    comment: "S'achète au Gold Saucer contre 1 000 000 de points du Gold Saucer."
+    cout:
+      n: 1000000
+      monnaie: "PGS"
+  - type: monture
+    en: "Archon Throne"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer contre des points du Gold Saucer."
+    cout:
+      n: 750000
+      monnaie: "PGS"
+  - type: monture
+    en: "Korpokkur Kolossus"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer contre des points du Gold Saucer."
+    cout:
+      n: 750000
+      monnaie: "PGS"
+  - type: monture
+    en: "Typhon"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer contre des points du Gold Saucer."
+    cout:
+      n: 750000
+      monnaie: "PGS"
+  - type: monture
+    en: "Sabotender Emperador"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 3
+    comment: "S'achète au Gold Saucer contre 2 000 000 de points du Gold Saucer."
+    cout:
+      n: 2000000
+      monnaie: "PGS"
+  - type: monture
+    en: "Blackjack"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: R
+    palier: 3
+    comment: "S'achète au Gold Saucer contre 4 000 000 de points ; monture à 4 places."
+    cout:
+      n: 4000000
+      monnaie: "PGS"
+    places: 4
+  - type: monture
+    en: "Pod 602"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achète au Gold Saucer ; une quête est aussi citée comme source."
+    cout:
+      n: 300000
+      monnaie: "PGS"
+  - type: monture
+    en: "Magitek Scorpion"
+    famille: gold-saucer
+    note: game/systemes/montures/gold-saucer.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achète contre des devises du Gold Saucer ; leur nature exacte est incertaine."
+    cout:
+      n: 430
+      monnaie: "devises du Gold Saucer"
+    marchand_en: "MGC Trader"
+    lieu_en: "Keybound Square"
+  - type: monture
+    en: "Garlond GL-II"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur, une fois le rang de félicité 10 atteint."
+    cout:
+      n: 24000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Mandragora"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur."
+    cout:
+      n: 12000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Onion Prince"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur."
+    cout:
+      n: 12000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Eggplant Knight"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur."
+    cout:
+      n: 12000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Garlic Jester"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur."
+    cout:
+      n: 18000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Tomato King"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur."
+    cout:
+      n: 18000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Mandragora Queen"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur."
+    cout:
+      n: 18000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Alligator"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur, une fois le rang de félicité 12 atteint."
+    cout:
+      n: 35000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Island Buffalo"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur, une fois le rang de félicité 16 atteint."
+    cout:
+      n: 50000
+      monnaie: "assignats insulaires azur"
+  - type: monture
+    en: "Garlond GL-IIT"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'achète sur l'île privée avec des assignats insulaires azur, une fois le rang de félicité 20 atteint."
+    cout:
+      n: 100000
+      monnaie: "assignats insulaires azur"
+    places: 2
+  - type: monture
+    en: "Island Peerifool"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "Se gagne dans une malle-surprise insulaire, sur l'île privée."
+  - type: monture
+    en: "Island Adenium"
+    famille: felicite-insulaire
+    note: game/systemes/montures/felicite-insulaire.md
+    fiab: R
+    palier: 2
+    comment: "S'obtient avec 200 certificats végétaux, ou dans une malle-surprise insulaire."
+    cout:
+      n: 200
+      monnaie: "certificats végétaux"
+  - type: monture
+    en: "Pegasus"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 4 200 assignats d'Azurée."
+    cout:
+      n: 4200
+      monnaie: "assignats d'Azurée"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Flying Chair"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "Se fabrique avec le métier d'alchimiste."
+  - type: monture
+    en: "Magicked Bed"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "Se fabrique avec le métier de menuisier."
+  - type: monture
+    en: "Dhalmel"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "Se gagne avec un Kupo de la fortune."
+  - type: monture
+    en: "Albino Karakul"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 8 400 assignats d'Azurée, ou se gagne avec une relique archéologique (or)."
+    cout:
+      n: 8400
+      monnaie: "assignats d'Azurée"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Ufiti"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 8 400 assignats d'Azurée, ou se gagne avec une relique archéologique (or)."
+    cout:
+      n: 8400
+      monnaie: "assignats d'Azurée"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Megalotragus"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 8 400 assignats d'Azurée, ou se gagne avec une relique archéologique (or)."
+    cout:
+      n: 8400
+      monnaie: "assignats d'Azurée"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Big Shell"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 8 400 assignats d'Azurée, ou se gagne avec une relique archéologique (or)."
+    cout:
+      n: 8400
+      monnaie: "assignats d'Azurée"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Antelope Doe"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 8 400 assignats d'Azurée, ou se gagne avec une relique archéologique (or)."
+    cout:
+      n: 8400
+      monnaie: "assignats d'Azurée"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Antelope Stag"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "Se gagne dans une boîte à cadeaux de feste, ou s'achète avec 30 coupons de feste."
+    cout:
+      n: 30
+      monnaie: "coupons de feste"
+    marchand_en: "Enie"
+    lieu_en: "The Firmament"
+  - type: monture
+    en: "Rroneek"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 avoirs de cavalier, soit 100 000 assignats orange de récolteur."
+    cout:
+      n: 100
+      monnaie: "avoirs de cavalier"
+    marchand_en: "Splendors Vendor"
+    lieu_en: "Solution Nine"
+  - type: monture
+    en: "Barreltender"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 avoirs de cavalier, soit 100 000 assignats orange de récolteur."
+    cout:
+      n: 100
+      monnaie: "avoirs de cavalier"
+    marchand_en: "Splendors Vendor"
+    lieu_en: "Solution Nine"
+  - type: monture
+    en: "Vacuum Suit"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : se gagne à la roue de la fortune cosmique ; une autre source est citée."
+  - type: monture
+    en: "Warp Loader"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : se gagne à la roue de la fortune cosmique ; une autre source est citée."
+  - type: monture
+    en: "Interstellar Dhalmel"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 29 000 crédits cosmiques, gagnés à l'Exploration cosmique."
+    cout:
+      n: 29000
+      monnaie: "crédits cosmiques"
+  - type: monture
+    en: "Cosmoboard"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 60 attestations d'exploration de Phaenna."
+    cout:
+      n: 60
+      monnaie: "attestations d'exploration de Phaenna"
+  - type: monture
+    en: "Cosmic Countenance"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "Se gagne avec une relique archéologique (or)."
+  - type: monture
+    en: "Volatile Gravity Vacuum Suit"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : se gagne à la roue de la fortune cosmique ; une autre source est citée."
+  - type: monture
+    en: "Cosmic Armored Weapon"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 60 attestations d'exploration d'Oizys."
+    cout:
+      n: 60
+      monnaie: "attestations d'exploration d'Oizys"
+  - type: monture
+    en: "Rapid-fab Vacuum Suit"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 20 000 crédits cosmiques, gagnés à l'Exploration cosmique."
+    cout:
+      n: 20000
+      monnaie: "crédits cosmiques"
+  - type: monture
+    en: "Alert Red Warp Loader"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 20 000 crédits cosmiques, gagnés à l'Exploration cosmique."
+    cout:
+      n: 20000
+      monnaie: "crédits cosmiques"
+  - type: monture
+    en: "Excavating Vacuum Suit"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 20 000 crédits cosmiques, gagnés à l'Exploration cosmique."
+    cout:
+      n: 20000
+      monnaie: "crédits cosmiques"
+  - type: monture
+    en: "Carbide Grey Warp Loader"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 20 000 crédits cosmiques, gagnés à l'Exploration cosmique."
+    cout:
+      n: 20000
+      monnaie: "crédits cosmiques"
+  - type: monture
+    en: "Interstellar Leafkin"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "Se gagne avec une relique archéologique (or)."
+  - type: monture
+    en: "Cosmic Armored Weapon Beta"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : se gagne à la roue de la fortune cosmique ; une autre source est citée."
+  - type: monture
+    en: "Cosmic Predator"
+    famille: artisanat-recolte
+    note: game/systemes/montures/artisanat-recolte-assignats.md
+    fiab: R
+    palier: 2
+    comment: "S'achète avec 60 attestations d'exploration d'Auxesia."
+    cout:
+      n: 60
+      monnaie: "attestations d'exploration d'Auxesia"
+  - type: monture
+    en: "Ahriman"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 6 jetons de hauts faits."
+    cout:
+      n: 6
+      monnaie: "jetons de hauts faits"
+    marchand_en: "Jonathas"
+    lieu_en: "Old Gridania"
+  - type: monture
+    en: "Behemoth"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 6 jetons de hauts faits."
+    cout:
+      n: 6
+      monnaie: "jetons de hauts faits"
+    marchand_en: "Jonathas"
+    lieu_en: "Old Gridania"
+  - type: monture
+    en: "Magitek Death Claw"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 6 jetons de hauts faits."
+    cout:
+      n: 6
+      monnaie: "jetons de hauts faits"
+    marchand_en: "Jonathas"
+    lieu_en: "Old Gridania"
+  - type: monture
+    en: "Gilded Magitek Armor"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Warlion"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Warbear"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Storm Warsteed"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Serpent Warsteed"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Flame Warsteed"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Parade Chocobo"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Logistics System"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "War Panther"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Gloria-class Airship"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Astrope"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+    places: 2
+  - type: monture
+    en: "Aerodynamics System"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Goten"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Ginga"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Raigo"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Battle Lion"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Battle Bear"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Battle Panther"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Centurio Tiger"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Magitek Avenger"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Juedi"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Safeguard System"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "War Tiger"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Magitek Avenger A1"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Demi-Ozma"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Triceratops"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Amaro"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Battle Tiger"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Morbol"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Construct VII"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Pteranodon"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Hybodus"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait long, lié au Front ou à la pêche ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Cerberus"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+    places: 4
+  - type: monture
+    en: "Al-iklil"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+    places: 2
+  - type: monture
+    en: "Victor"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Silkie"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Aeturna"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Burabura Chochin"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Spectral Statice"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Outrunner"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: M
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : haut fait à paliers de centaines de tâches ; sa fiche donne la tâche exacte."
+  - type: monture
+    en: "Ullr"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Demon Haul"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "High Mobility Vacuum Suit"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Chandelier of First Light"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Turali Snowman"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Hydra"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "S'achète chez un marchand, une fois un haut fait de palier V atteint."
+    marchand_en: "Kornago Merchant"
+    lieu_en: "Bentbranch Meadows"
+  - type: monture
+    en: "Tourmaline Golem"
+    famille: hauts-faits
+    note: game/systemes/montures/hauts-faits.md
+    fiab: R
+    palier: 3
+    comment: "Récompense d'un haut fait : en ouvrir la fiche en jeu pour lire la tâche exacte."
+  - type: monture
+    en: "Wyvern"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/chasse.md
+    fiab: M
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 6 journaux de membre du clan."
+    cout:
+      n: 6
+      monnaie: "journaux de membre du clan"
+    marchand_en: "Bertana"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Forgiven Reticence"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/chasse.md
+    fiab: M
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 3 200 insignes de chasse."
+    cout:
+      n: 3200
+      monnaie: "insignes de chasse"
+    marchand_en: "Xylle"
+    lieu_en: "The Crystarium"
+  - type: monture
+    en: "Vinegaroon"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/chasse.md
+    fiab: M
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 3 200 insignes de chasse."
+    cout:
+      n: 3200
+      monnaie: "insignes de chasse"
+    marchand_en: "J'lakshai"
+    lieu_en: "Old Sharlayan"
+  - type: monture
+    en: "Automatoise"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/chasse.md
+    fiab: M
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 3 200 insignes de chasse."
+    cout:
+      n: 3200
+      monnaie: "insignes de chasse"
+    marchand_en: "Ryubool Ja"
+    lieu_en: "Tuliyollal"
+  - type: monture
+    en: "Brachiosaur"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/chasse.md
+    fiab: M
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 3 200 insignes de chasse."
+    cout:
+      n: 3200
+      monnaie: "insignes de chasse"
+    marchand_en: "Ryubool Ja"
+    lieu_en: "Tuliyollal"
+  - type: monture
+    en: "Alkonost"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/cartes-aux-tresors.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 3 plumes resplendissantes, trouvées dans les coffres d'une instance de carte au trésor."
+    cout:
+      n: 3
+      monnaie: "plumes resplendissantes"
+    marchand_en: "Nesvaaz"
+    lieu_en: "Radz-at-Han"
+  - type: monture
+    en: "Phaethon"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/cartes-aux-tresors.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 3 cornes ardentes, trouvées dans les coffres d'une instance de carte au trésor."
+    cout:
+      n: 3
+      monnaie: "cornes ardentes"
+    marchand_en: "Nesvaaz"
+    lieu_en: "Radz-at-Han"
+  - type: monture
+    en: "Pinky"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/cartes-aux-tresors.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 3 ludotoniques, trouvés dans les coffres d'une instance de carte au trésor."
+    cout:
+      n: 3
+      monnaie: "ludotoniques"
+    marchand_en: "Nesvaaz"
+    lieu_en: "Radz-at-Han"
+  - type: monture
+    en: "Qeziigural"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/cartes-aux-tresors.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 3 gemmes du crépuscule, trouvées dans les coffres d'une instance de carte au trésor."
+    cout:
+      n: 3
+      monnaie: "gemmes du crépuscule"
+    marchand_en: "Uah'shepya"
+    lieu_en: "Solution Nine"
+  - type: monture
+    en: "Yan"
+    famille: chasse-et-cartes
+    note: game/systemes/montures/cartes-aux-tresors.md
+    fiab: R
+    palier: 3
+    comment: "Se gagne dans le coffre d'une instance de carte au trésor."
+    lieu_en: "Vault Oneiron"
+  - type: monture
+    en: "Disembodied Head"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 10 tessons de poterie gelmorraine."
+    cout:
+      n: 10
+      monnaie: "tessons de poterie gelmorraine"
+    marchand_en: "E-Una-Kotor"
+    lieu_en: "Quarrymill"
+  - type: monture
+    en: "Black Pegasus"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "Tombe au hasard dans un trésor d'un donjon sans fond."
+    lieu_en: "The Palace of the Dead"
+  - type: monture
+    en: "Magitek Predator"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "Tombe dans un donjon classique de Stormblood."
+    lieu_en: "Ala Mhigo"
+  - type: monture
+    en: "Dodo"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "Tombe au hasard dans un trésor d'un donjon sans fond."
+    lieu_en: "Heaven-on-High"
+  - type: monture
+    en: "Orthos Craklaw"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "Tombe au hasard dans un trésor d'un donjon sans fond."
+    lieu_en: "Eureka Orthos"
+  - type: monture
+    en: "Sil'dihn Throne"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 pièces d'argent sildiennes, gagnées en jouant un donjon alternatif."
+    cout:
+      n: 100
+      monnaie: "pièces d'argent sildiennes"
+    marchand_en: "Trisassant"
+    lieu_en: "Old Sharlayan"
+  - type: monture
+    en: "Shishioji"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 tsûhô de Shishû, gagnés en jouant un donjon alternatif."
+    cout:
+      n: 100
+      monnaie: "tsûhô de Shishû"
+    marchand_en: "Trisassant"
+    lieu_en: "Old Sharlayan"
+  - type: monture
+    en: "Quaqua"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 pièces d'or de l'île d'Aloalo, gagnées en jouant un donjon alternatif."
+    cout:
+      n: 100
+      monnaie: "pièces d'or de l'île d'Aloalo"
+    marchand_en: "Trisassant"
+    lieu_en: "Old Sharlayan"
+  - type: monture
+    en: "Genie of the Lamp"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 écrits corvosiens, gagnés en jouant un donjon alternatif."
+    cout:
+      n: 100
+      monnaie: "écrits corvosiens"
+    marchand_en: "Trisassant"
+    lieu_en: "Old Sharlayan"
+  - type: monture
+    en: "Royal Magicked Carpet"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 100 pièces en laiton corvosiennes."
+    cout:
+      n: 100
+      monnaie: "pièces en laiton corvosiennes"
+    marchand_en: "Trisassant"
+    lieu_en: "Old Sharlayan"
+  - type: monture
+    en: "Forgiven Mimicry"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 99 gemmes des pèlerins ; un sac est aussi cité."
+    cout:
+      n: 99
+      monnaie: "gemmes des pèlerins"
+    lieu_en: "Pilgrim's Traverse"
+  - type: monture
+    en: "Pilgrim's Protector"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 99 gemmes des pèlerins, ou tombe dans un sac du donjon sans fond."
+    cout:
+      n: 99
+      monnaie: "gemmes des pèlerins"
+    lieu_en: "Pilgrim's Traverse"
+  - type: monture
+    en: "Ornamental Shrublet"
+    famille: donjons
+    note: game/systemes/montures/donjons-et-donjons-sans-fond.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : tomberait dans un sac du donjon sans fond."
+    lieu_en: "Pilgrim's Traverse"
+  - type: monture
+    en: "Ixion"
+    famille: aleas
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 12 cornes d'Ixion, qui tombent en répétant un aléa précis."
+    cout:
+      n: 12
+      monnaie: "cornes d'Ixion"
+    marchand_en: "Eschina"
+    lieu_en: "Rhalgr's Reach"
+  - type: monture
+    en: "Ironfrog Mover"
+    famille: aleas
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 12 rouages du Formidable, qui tombent en répétant un aléa précis."
+    cout:
+      n: 12
+      monnaie: "rouages du Formidable"
+    marchand_en: "Fathard"
+    lieu_en: "Eulmore"
+  - type: monture
+    en: "Level Checker"
+    famille: aleas
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 12 boulons de Khi, qui tombent en répétant un aléa précis."
+    cout:
+      n: 12
+      monnaie: "boulons de Khi"
+    marchand_en: "Nesvaaz"
+    lieu_en: "Radz-at-Han"
+  - type: monture
+    en: "Mehwapyarra"
+    famille: aleas
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 12 écailles de Ttokrrone, qui tombent en répétant un aléa précis."
+    cout:
+      n: 12
+      monnaie: "écailles de Ttokrrone"
+    marchand_en: "Uah'shepya"
+    lieu_en: "Solution Nine"
+  - type: monture
+    en: "Wivre"
+    famille: aleas
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 500 bons de livraison de gemmes bicolores."
+    cout:
+      n: 500
+      monnaie: "bons de livraison de gemmes bicolores"
+    marchand_en: "Edelina"
+    lieu_en: "Mor Dhona"
+  - type: monture
+    en: "Ty'aitya"
+    famille: aleas
+    note: game/systemes/montures/aleas-et-gemmes-bicolores.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : s'achète avec 500 bons de livraison de gemmes bicolores turaliens."
+    cout:
+      n: 500
+      monnaie: "bons de livraison de gemmes bicolores turaliens"
+    marchand_en: "Edelina"
+    lieu_en: "Mor Dhona"
+  - type: monture
+    en: "Lone Hellhound"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 3 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Pack Hellhound"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 3 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Pack Faehound"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 4 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Lone Faehound"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 4 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Magitek Conveyor"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 7 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Prototype Conveyor"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 8 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Magna Roader"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 11 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Maxima Roader"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 12 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Epimetheus"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 14 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Menoetius"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 15 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Magitek Hyperconveyor"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 16 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Prototype Roader"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 17 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Dreadnaught"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 5
+    comment: "Ne se gagne plus : elle récompensait la saison 20 d'un ancien mode JcJ, terminée."
+  - type: monture
+    en: "Logistics Node"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 15 de la série JcJ 3, ou 5 000 cristaux-trophées."
+    cout:
+      n: 5000
+      monnaie: "cristaux-trophées"
+  - type: monture
+    en: "Fylgja"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 25 de la série JcJ 2, ou 5 000 cristaux-trophées."
+    cout:
+      n: 5000
+      monnaie: "cristaux-trophées"
+  - type: monture
+    en: "Traveling Supporter"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 25 de la série JcJ 4, ou 5 000 cristaux-trophées."
+    cout:
+      n: 5000
+      monnaie: "cristaux-trophées"
+  - type: monture
+    en: "Magitek Sky Armor"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: R
+    palier: 3
+    comment: "S'achète avec 20 000 marques de loup, gagnées en JcJ."
+    cout:
+      n: 20000
+      monnaie: "marques de loup"
+  - type: monture
+    en: "Oppressor"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 25 de la série JcJ 6."
+  - type: monture
+    en: "Magitek Slasher"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 25 de la série JcJ 8."
+  - type: monture
+    en: "Wanyudo"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 25 de la série JcJ 10."
+  - type: monture
+    en: "Rocket Punch"
+    famille: jcj
+    note: game/systemes/montures/jcj.md
+    fiab: "?"
+    palier: 3
+    comment: "D'après la base, à vérifier en jeu : niveau 25 de la série JcJ 12."
+  - type: monture
+    en: "Gobwalker"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Arrhidaeus"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Alte Roite"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Air Force"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Model O"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Skyslipper"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+    places: 4
+  - type: monture
+    en: "Ramuh"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Eden"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Demi-Phoinix"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Sunforged"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Megaloambystoma"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Monowheel S1"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Shroud of Darkness"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+    comment: "Tombe dans le raid chaotique, en groupe organisé, ou s'achète contre des demi-matérias gagnées dans ce raid."
+    cout:
+      n: 99
+      monnaie: "demi-matérias de la nuée obscure"
+    lieu_en: "Solution Nine"
+  - type: monture
+    en: "Dais of Darkness"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+    comment: "Tombe dans le raid chaotique, en groupe organisé, ou s'achète contre des demi-matérias gagnées dans ce raid."
+    cout:
+      n: 75
+      monnaie: "demi-matérias du vortex obscur"
+    lieu_en: "Solution Nine"
+  - type: monture
+    en: "Air-wheeler C9"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+    places: 4
+  - type: monture
+    en: "Lowrider T1RANT"
+    famille: defis-et-raids
+    note: game/systemes/montures/raids-sadiques.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Aithon"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Xanthos"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Gullfaxi"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Enbarr"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Markab"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Boreas"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "White Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Rose Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Round Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Warring Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Dark Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Sophic Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Demonic Lanner"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Blissful Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Reveling Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Legendary Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Auspicious Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lunar Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Euphonious Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Hallowed Kamuy"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Fae Gwiber"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Innocent Gwiber"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Shadow Gwiber"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Ruby Gwiber"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Gwiber of Light"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Emerald Gwiber"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Diamond Gwiber"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lynx of Eternal Darkness"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lynx of Divine Light"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Bluefeather Lynx"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lynx of Imperious Wind"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lynx of Righteous Fire"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lynx of Fallen Shadow"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Lynx of Abyssal Grief"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of Ruin"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of Resolve"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of Eternity"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of the Knighthood"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of Death"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of Mist"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Wings of Nihility"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Tyrannosaur"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Eldthurs"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Eurekan Petrel"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Construct 14"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+    cout:
+      n: 180
+      monnaie: "cristaux bozjiens"
+  - type: monture
+    en: "Gabriel α"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Gabriel Mark III"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Deinonychus"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Ancient Airship"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: "?"
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 5 000 pièces d'argent des douze cités."
+    cout:
+      n: 5000
+      monnaie: "pièces d'argent des douze cités"
+    places: 4
+  - type: monture
+    en: "Petalodus"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: "?"
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : s'obtiendrait contre 99 gemmes mystiques de la Force, ou dans un coffre."
+    cout:
+      n: 99
+      monnaie: "gemmes mystiques de la Force"
+  - type: monture
+    en: "Colibri Callado"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: "?"
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : tomberait au hasard d'un coffre."
+  - type: monture
+    en: "Duck-billed Porter"
+    famille: exploration
+    note: game/systemes/montures/eureka-bozja-occult-crescent.md
+    fiab: "?"
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 500 talismans de la Magie, ou tomberait dans une instance."
+    cout:
+      n: 500
+      monnaie: "talismans de la Magie"
+  - type: monture
+    en: "Witch's Broom"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Whisper-go"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: M
+    palier: 5
+    comment: "D'après la base, à vérifier en jeu : collaboration terminée, ne serait plus gagnable."
+  - type: monture
+    en: "Whisper A-go-go"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: M
+    palier: 5
+    comment: "D'après la base, à vérifier en jeu : collaboration terminée, ne serait plus gagnable."
+  - type: monture
+    en: "Starlight Bear"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Eggshilaration System"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Regalia Type-G"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: M
+    palier: 5
+    comment: "D'après la base, à vérifier en jeu : collaboration terminée, ne serait plus gagnable."
+    places: 4
+  - type: monture
+    en: "Broken Heart (right)"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Broken Heart (left)"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Circus Ahriman"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Snowman"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Jibanyan Couch"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: M
+    palier: 5
+    comment: "D'après la base, à vérifier en jeu : collaboration terminée, ne serait plus gagnable."
+  - type: monture
+    en: "Polar Bear"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Starlight Steed"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Rising Phoenix"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Torgal"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: M
+    palier: 5
+    comment: "D'après la base, à vérifier en jeu : collaboration terminée, ne serait plus gagnable."
+  - type: monture
+    en: "Rhiyes"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: M
+    palier: 5
+    comment: "D'après la base, à vérifier en jeu : collaboration terminée, ne serait plus gagnable."
+    cout:
+      n: 410
+      monnaie: "points de Célébrité du Gold Saucer"
+  - type: monture
+    en: "Peatie"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Ambulario"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Uolon"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Inflatable Mograft"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Starlight Sleigh"
+    famille: evenements
+    note: game/systemes/montures/evenements-saisonniers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Sleipnir"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "White Devil"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Red Baron"
+    id: 69
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Bennu"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Fat Moogle"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+    places: 2
+  - type: monture
+    en: "Mystic Panda"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Nezha Chariot"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Aquamarine Carbuncle"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Citrine Carbuncle"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Red Hare"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Indigo Whale"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+    places: 2
+  - type: monture
+    en: "SDS Fenrir"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Fatter Cat"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Magicked Carpet"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Sunspun Cumulus"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Spriggan Stonecarrier"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Kingly Peacock"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Rubellite Carbuncle"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Chocobo Carriage"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+    places: 4
+  - type: monture
+    en: "Lunar Whale"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+    places: 8
+  - type: monture
+    en: "Cruise Chaser"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+    places: 2
+  - type: monture
+    en: "Papa Paissa"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Mechanical Lotus"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Megashiba"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Magicked Umbrella"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Magicked Parasol"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Set of Ceruleum Balloons"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Shadow Wolf"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Garlond GL-IS"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+    places: 2
+  - type: monture
+    en: "Crescent Moon"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Hovering Hot Pot"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "His Royal Headness on Parade"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Shagcoat Cat"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Hardy-Daytona"
+    famille: boutique-et-editions
+    note: game/systemes/montures/station-mog.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Coeurl"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Fat Chocobo"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Draught Chocobo"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+    places: 2
+  - type: monture
+    en: "Ceremony Chocobo"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+    places: 2
+  - type: monture
+    en: "Griffin"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Amber Draught Chocobo"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 8
+      monnaie: "pennes de chocobo doré"
+    marchand_en: "Calamity Salvager"
+    places: 2
+  - type: monture
+    en: "Twintania"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 15
+      monnaie: "pennes de chocobo doré"
+    marchand_en: "Calamity Salvager"
+  - type: monture
+    en: "Flying Cumulus"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Original Fat Chocobo"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Managarm"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 8
+      monnaie: "pennes de chocobo doré"
+    marchand_en: "Calamity Salvager"
+  - type: monture
+    en: "Syldra"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Falcon"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Grani"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Fat Black Chocobo"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Arion"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Chocorpokkur"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Porxie King"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Ark"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Alsvid"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Mountain Zu"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Snowstreamer"
+    famille: boutique-et-editions
+    note: game/systemes/montures/parrainage-et-collector.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Goobbue"
+    famille: fermees
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Legacy Chocobo"
+    famille: fermees
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+  - type: monture
+    en: "Zu"
+    famille: dirigeables
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: "?"
+    palier: 4
+    comment: "D'après la base, à vérifier en jeu : s'échangerait contre une espoille d'expédition en fonte, issue des dirigeables de compagnie libre."
+    cout:
+      n: 1
+      monnaie: "espoille d'expédition en fonte"
+    marchand_en: "Spoils Collector"
+  - type: monture
+    en: "Gilded Mikoshi"
+    famille: gils
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 50000000
+      monnaie: "gils"
+    marchand_en: "Edelina"
+    lieu_en: "Mor Dhona"
+  - type: monture
+    en: "Resplendent Vessel of Ronka"
+    famille: gils
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 25000000
+      monnaie: "gils"
+    marchand_en: "Tabeth"
+    lieu_en: "Eulmore"
+  - type: monture
+    en: "Magitek Avenger G1"
+    famille: gils
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 50000000
+      monnaie: "gils"
+    marchand_en: "Edelina"
+    lieu_en: "Mor Dhona"
+  - type: monture
+    en: "Chrysomallos"
+    famille: gils
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 50000000
+      monnaie: "gils"
+    marchand_en: "Edelina"
+    lieu_en: "Mor Dhona"
+  - type: monture
+    en: "Air-wheeler A9"
+    famille: gils
+    note: game/systemes/montures/gil-et-divers.md
+    fiab: R
+    palier: 5
+    cout:
+      n: 7500000
+      monnaie: "gils"
+    marchand_en: "Neon"
+    lieu_en: "Solution Nine"
+  - type: mascotte
+    en: "Wind-up Airship"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée, dans la cité de départ."
+    quete:
+      - "The Gridanian Envoy"
+      - "The Lominsan Envoy"
+      - "The Ul'dahn Envoy"
+  - type: mascotte
+    en: "Goobbue Sproutling"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "It Was a Very Good Year"
+  - type: mascotte
+    en: "Buffalo Calf"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête de l'épopée."
+    quete: "It's Possibly a Primal"
+  - type: mascotte
+    en: "Wolf Pup"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête annexe de niveau 15."
+    quete: "Man's Best Fiend"
+  - type: mascotte
+    en: "Coeurl Kitten"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête annexe de niveau 15."
+    quete: "Curiosity Killed the Coeurl"
+  - type: mascotte
+    en: "Mini Mole"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête annexe."
+    quete: "Thwack-a-Mole"
+  - type: mascotte
+    en: "Cactuar Cutting"
+    famille: epopee-et-quetes
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "Offerte par une quête annexe de niveau 47."
+    quete: "Zombies Are People Too"
+  - type: mascotte
+    en: "Baby Bat"
+    sans_prerequis: true
+    famille: gils
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "S'achète 2 400 gils auprès d'un marchand."
+    cout:
+      n: 2400
+      monnaie: "gils"
+    lieu_en: "Poor Maid's Mill"
+  - type: mascotte
+    en: "Cherry Bomb"
+    sans_prerequis: true
+    famille: gils
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "S'achète 2 400 gils auprès d'un marchand de mascottes."
+    cout:
+      n: 2400
+      monnaie: "gils"
+  - type: mascotte
+    en: "Mammet #001"
+    sans_prerequis: true
+    famille: gils
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "S'achète 2 400 gils auprès d'un marchand de mascottes."
+    cout:
+      n: 2400
+      monnaie: "gils"
+  - type: mascotte
+    en: "Wayward Hatchling"
+    sans_prerequis: true
+    famille: gils
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 1
+    comment: "S'achète 2 400 gils auprès d'un marchand de mascottes."
+    cout:
+      n: 2400
+      monnaie: "gils"
+  - type: mascotte
+    en: "Dust Bunny"
+    famille: memoquartz-poetiques
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 3 mémoquartz allagois poétiques auprès d'un marchand."
+    cout:
+      n: 3
+      monnaie: "mémoquartz allagois poétiques"
+    marchand_en: "Auriana"
+    lieu_en: "Revenant's Toll"
+  - type: mascotte
+    en: "Fledgling Dodo"
+    famille: memoquartz-poetiques
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 3 mémoquartz allagois poétiques auprès d'un marchand."
+    cout:
+      n: 3
+      monnaie: "mémoquartz allagois poétiques"
+    marchand_en: "Auriana"
+    lieu_en: "Revenant's Toll"
+  - type: mascotte
+    en: "Wide-eyed Fawn"
+    famille: memoquartz-poetiques
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 3 mémoquartz allagois poétiques auprès d'un marchand."
+    cout:
+      n: 3
+      monnaie: "mémoquartz allagois poétiques"
+    marchand_en: "Auriana"
+    lieu_en: "Revenant's Toll"
+  - type: mascotte
+    en: "Water Imp"
+    famille: gold-saucer
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer pour 10 000, 20 000 ou 30 000 PGS selon la mascotte."
+  - type: mascotte
+    en: "Zu Hatchling"
+    famille: gold-saucer
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer pour 10 000, 20 000 ou 30 000 PGS selon la mascotte."
+  - type: mascotte
+    en: "Black Coeurl"
+    famille: gold-saucer
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer pour 10 000, 20 000 ou 30 000 PGS selon la mascotte."
+  - type: mascotte
+    en: "Heavy Hatchling"
+    famille: gold-saucer
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer pour 10 000, 20 000 ou 30 000 PGS selon la mascotte."
+  - type: mascotte
+    en: "Piggy"
+    famille: gold-saucer
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer pour 10 000, 20 000 ou 30 000 PGS selon la mascotte."
+  - type: mascotte
+    en: "Unlucky Rabbit"
+    famille: gold-saucer
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète au Gold Saucer pour 10 000, 20 000 ou 30 000 PGS ; aussi chez une marchande de mascottes."
+  - type: mascotte
+    en: "Storm Hatchling"
+    famille: grandes-compagnies
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète 20 000 sceaux de compagnie chez le vendeur de la grande compagnie."
+    cout:
+      n: 20000
+      monnaie: "sceaux de compagnie"
+  - type: mascotte
+    en: "Serpent Hatchling"
+    famille: grandes-compagnies
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète 20 000 sceaux de compagnie chez le vendeur de la grande compagnie."
+    cout:
+      n: 20000
+      monnaie: "sceaux de compagnie"
+  - type: mascotte
+    en: "Flame Hatchling"
+    famille: grandes-compagnies
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'achète 20 000 sceaux de compagnie chez le vendeur de la grande compagnie."
+    cout:
+      n: 20000
+      monnaie: "sceaux de compagnie"
+  - type: mascotte
+    en: "Wind-up Khloe"
+    famille: aventures-imaginaires
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 1 certificat de mérite de bronze de Khloe du carnet hebdomadaire."
+    cout:
+      n: 1
+      monnaie: "certificat de mérite de bronze de Khloe"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: mascotte
+    en: "Wind-up Estinien"
+    famille: aventures-imaginaires
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: R
+    palier: 2
+    comment: "S'échange contre 1 certificat de mérite de bronze de Khloe du carnet hebdomadaire."
+    cout:
+      n: 1
+      monnaie: "certificat de mérite de bronze de Khloe"
+    marchand_en: "Khloe Aliapoh"
+    lieu_en: "Idyllshire"
+  - type: mascotte
+    en: "Corgi"
+    famille: touche-tourne
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 150 ou 400 pièces du mini-jeu."
+    marchand_en: "faux commander"
+    lieu_en: "Idyllshire"
+  - type: mascotte
+    en: "Chimpanzee"
+    famille: touche-tourne
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 150 ou 400 pièces du mini-jeu."
+    marchand_en: "faux commander"
+    lieu_en: "Idyllshire"
+  - type: mascotte
+    en: "Anteater"
+    famille: touche-tourne
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 150 ou 400 pièces du mini-jeu."
+    marchand_en: "faux commander"
+    lieu_en: "Idyllshire"
+  - type: mascotte
+    en: "Sand Fox"
+    famille: touche-tourne
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 150 ou 400 pièces du mini-jeu."
+    marchand_en: "faux commander"
+    lieu_en: "Idyllshire"
+  - type: mascotte
+    en: "Pterosquirrel"
+    famille: touche-tourne
+    note: game/systemes/mascottes/ou-en-obtenir-facilement.md
+    fiab: "?"
+    palier: 2
+    comment: "D'après la base, à vérifier en jeu : s'achèterait avec 150 ou 400 pièces du mini-jeu."
+    marchand_en: "faux commander"
+    lieu_en: "Idyllshire"
+  - type: monture
+    en: "Nightmare"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-arr-heavensward.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Rathalos"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-stormblood-shadowbringers.md
+    fiab: R
+    palier: 4
+  - type: monture
+    en: "Felyne Support Team Cart"
+    famille: defis-et-raids
+    note: game/systemes/montures/defis-extremes-endwalker-dawntrail.md
+    fiab: R
+    palier: 4
+    comment: "S'achète contre 99 certificats Gardien, gagnés en groupe à la Chasse à l'Arkveld Gardien, normale ou extrême."
+    cout:
+      n: 99
+      monnaie: "certificats Gardien"
+    lieu_en: "Tuliyollal"
