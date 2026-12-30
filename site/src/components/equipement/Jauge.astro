@@ -9,8 +9,10 @@ interface Props {
   points: number;
   /** Vrai quand les valeurs sont une illustration (roles.<r>.jauge_illustration). */
   illustration: boolean;
+  /** Phrase du rôle sur le vrai plafond (roles.<r>.jauge_texte) ; vide si le rôle n'en donne pas. */
+  texte?: string;
 }
-const { cas, points, illustration } = Astro.props;
+const { cas, points, illustration, texte = '' } = Astro.props;
 // Largeur de la jauge : le maximum de la pièce plus une matéria, pour que le débordement se voie.
 const pc = (n: number, total: number) => `${Math.round((n / total) * 1000) / 10}%`;
 const rendus = cas.map((c) => {
@@ -55,7 +57,12 @@ const rendus = cas.map((c) => {
     </figure>
   ))}
 
-  {illustration && <p class="jauge-note"><span class="etiquette">Illustration</span> Ces chiffres ne sont pas ceux d'une vraie pièce : ils montrent seulement le principe.</p>}
+  {(illustration || texte) && (
+    <p class="jauge-note">
+      {illustration && <span class="etiquette">Illustration</span>}{' '}
+      {texte || "Ces chiffres ne sont pas ceux d'une vraie pièce : ils montrent seulement le principe."}
+    </p>
+  )}
 </div>
 
 <style>

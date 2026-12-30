@@ -6,7 +6,7 @@ import Echelle from '../../components/equipement/Echelle.astro';
 import Escalier from '../../components/equipement/Escalier.astro';
 import Jauge from '../../components/equipement/Jauge.astro';
 import FicheJob from '../../components/equipement/FicheJob.astro';
-import { equipement, EQUIPEMENT_BROUILLONS, meta, u, dateFr } from '../../lib/site';
+import { equipement, meta, u, dateFr } from '../../lib/site';
 import { nombreFr } from '../../lib/equipement';
 
 type Role = (typeof equipement.roles)[keyof typeof equipement.roles];
@@ -19,6 +19,17 @@ const { role: id } = Astro.params as { role: string };
 const roles = equipement.roles as Record<string, Role>;
 const role = roles[id];
 const materia = equipement.materia;
+// Clés facultatives : absentes ou vides, les blocs correspondants ne s'affichent pas.
+const donnees = equipement as typeof equipement & {
+  provenance?: { texte: string }[];
+  brouillons?: string[];
+  vivacite: { explications?: { texte: string }[] };
+};
+const provenance = donnees.provenance ?? [];
+const explications = donnees.vivacite.explications ?? [];
+// Seul un rôle listé dans `brouillons` porte le bandeau et le marqueur de brouillon.
+const enBrouillon = (donnees.brouillons ?? []).includes(id);
+const jaugeTexte = (role as Role & { jauge_texte?: string }).jauge_texte ?? '';
 const chiffre =
   equipement.vivacite.recoupe && (equipement.vivacite.marches as { seuil?: number }[]).every((m) => typeof m.seuil === 'number');
 const pourcent = (min: number, max: number) =>
@@ -34,7 +45,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
 <Base
   titre={`Équipement : ${role.titre}`}
   page="equipement"
-  brouillon={EQUIPEMENT_BROUILLONS}
+  brouillon={enBrouillon}
   description={`S'équiper en ${role.titre} : quoi viser, quelles statistiques comptent et pourquoi, comment les régler.`}
 >
   <nav class="fil" aria-label="Fil d'Ariane">
@@ -59,9 +70,9 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
         ))}
       </ul>
     </div>
-    {EQUIPEMENT_BROUILLONS && (
+    {enBrouillon && (
       <p class="encadre encadre--alerte" role="note">
-        <strong>Version de relecture.</strong> Cette construction montre les rôles en brouillon : les textes de cette page n'ont peut-être pas encore été relus.
+        <strong>Version de relecture.</strong> Ce rôle est en brouillon : les textes de cette page n'ont pas encore été relus.
       </p>
     )}
   </header>
@@ -158,11 +169,17 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
           ? 'Déplacez le curseur et regardez à quel moment le délai entre deux actions change.'
           : 'Les délais entre deux actions, marche par marche, et les paliers conseillés pour chaque job.'}
       </p>
+      {explications.length > 0 && (
+        <ul class="explications" role="list">
+          {explications.map((e) => <li>{e.texte}</li>)}
+        </ul>
+      )}
       <Escalier jobs={role.jobs} />
     </div>
 
     <div class="bloc sources">
       <h3>D'où viennent ces chiffres</h3>
+      {provenance.map((p) => <p>{p.texte}</p>)}
       <p>
         Chaque fiche de job cite sa source, sa date et son étiquette de fiabilité. La rubrique décrit le patch {meta.patch}{' '}
         (données du {dateFr(meta.maj)}) et sera à revoir après le {dateFr(equipement.perime_apres)}.
@@ -185,7 +202,7 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
     <div class="bloc">
       <h3>La jauge qui déborde : le plafond d'une pièce</h3>
       <p class="bloc-intro">Choisissez une statistique pour voir la part de la matéria qui compte, et celle qui est perdue.</p>
-      <Jauge cas={role.jauge} points={materia.points} illustration={role.jauge_illustration} />
+      <Jauge cas={role.jauge} points={materia.points} illustration={role.jauge_illustration} texte={jaugeTexte} />
     </div>
 
     <div class="bloc">
@@ -414,6 +431,19 @@ const suivant = (i: number) => TEMPS[(i + 1) % TEMPS.length];
   }
   .sources > h3 {
     font-size: 1.15rem;
+  }
+  .explications {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 48rem;
+  }
+  .explications li {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--cristal);
+    color: var(--texte-2);
   }
   .sources p {
     margin: 0;
