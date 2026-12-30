@@ -28,7 +28,7 @@ difficultes:                      # ordre = ordre d'affichage ; la première est
     boss:
       - id: ifrit
         nom: {fr: "Ifrit", en: "Ifrit"}
-        salle: {x: 50.0, y: 50.0, cote: 9.3}   # centre et côté du recadrage carré ; cote ≥ 8
+        salle: {x: 50.0, y: 50.0, cote: 9.3}   # facultatif : centre et côté du recadrage carré ; cote ≥ 8
         point: 11                 # facultatif (donjons) : indice dans trajet.points
         phases: [souffle, eruption, clou]       # ou : parties: [{titre: "…", phases: […]}]
 phases:
@@ -65,8 +65,9 @@ Chaque message commence par l'endroit (`phase souffle : …`, `normal / boss ifr
 - Une étape de `deblocage` est soit `{quete}` (un entier), soit `{texte, fiab, source}`.
 - `fiab` vaut `O` (officiel), `R` (source tierce), `V` (recoupé), `M` (non revérifié) ou `?` (incertain). Une `source` est de la forme `sources/….md#ancre` et l'ancre doit exister, avec la même règle que `kb_check.py`.
 - Toutes les positions sont des nombres entre 0 et 100 inclus. Un danger porte les champs de sa forme ; une forme inconnue est refusée.
-- `salle.cote` vaut 8 au moins : en dessous, le recadrage est trop serré pour qu'on s'y reconnaisse.
+- `salle` est facultative : un boss qu'aucune source ne situe n'en a pas (pas de recadrage, schémas sans fond). Présente, elle est `{x, y, cote}` et `salle.cote` vaut 8 au moins : en dessous, le recadrage est trop serré pour qu'on s'y reconnaisse.
 - `point` d'un boss est un indice de `trajet.points`.
+- L'`id` d'un boss et chaque identifiant de phase cité sont des textes.
 - Un boss a soit `phases`, soit `parties`, jamais les deux. Une liste de phases (boss ou partie) en compte 8 au plus : au-delà, découper en `parties`.
 - Chaque phase citée est définie, et chaque phase définie est citée par un boss (pas de phase orpheline).
 - `consignes` : les trois rôles `tank`, `soin`, `dps`, ou `tous` seul. Chacun a un `long` et un `court` ; le `court` tient en 40 caractères (affichage de l'aide-mémoire).

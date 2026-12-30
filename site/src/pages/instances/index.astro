@@ -3,9 +3,8 @@
 // neutre) vient du script de la page d'instance, d'après le profil et les coches ; sans script, toutes sont neutres.
 import Base from '../../layouts/Base.astro';
 import { instances, meta, u, type Instance } from '../../lib/site';
-import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, condition, type Difficulte } from '../../lib/instances';
+import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, condition, majuscule, nomAnglais, type Difficulte } from '../../lib/instances';
 
-const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const FILTRES = [
   { id: '', libelle: 'Tout' },
   { id: 'donjon', libelle: 'Donjons' },
@@ -20,6 +19,7 @@ const lien = (i: Instance, d: Difficulte) => u(`instances/${i.slug}/`) + (d.cle 
 const groupes = meta.extensions
   .map((titre, ext) => ({
     titre,
+    id: `ext-${ext}`,
     liste: instances.filter((i) => i.ext === ext).sort((a, b) => a.niv - b.niv || a.nom.fr.localeCompare(b.nom.fr, 'fr')),
   }))
   .filter((g) => g.liste.length);
@@ -36,7 +36,7 @@ const brouillon = instances.some((i) => i.brouillon);
     <p class="chapeau">Les premières fiches arrivent.</p>
   ) : (
     <>
-      <div class="jobs-outils instances-outils">
+      <div class="instances-outils">
         <ul class="puces" role="list" aria-label="Filtrer par type">
           {FILTRES.map((f) => (
             <li><button type="button" class="puce" aria-pressed={f.id === '' ? 'true' : 'false'} data-filtre-type={f.id}>{f.libelle}</button></li>
@@ -46,12 +46,12 @@ const brouillon = instances.some((i) => i.brouillon);
           <input type="checkbox" id="instances-portee" class="bascule" data-seulement-portee />
           <label for="instances-portee">À ma portée</label>
         </div>
-        <p class="jobs-statut" role="status" aria-live="polite" data-statut></p>
+        <p class="instances-statut" role="status" aria-live="polite" data-statut></p>
       </div>
 
       {groupes.map((g) => (
-        <section class="instances-groupe" data-groupe aria-labelledby={`ext-${g.titre.replace(/\W+/g, '-')}`}>
-          <h2 class="instances-ext" id={`ext-${g.titre.replace(/\W+/g, '-')}`}>{g.titre}</h2>
+        <section class="instances-groupe" data-groupe aria-labelledby={g.id}>
+          <h2 class="instances-ext" id={g.id}>{g.titre}</h2>
           <ul class="instances-liste" role="list">
             {g.liste.map((i) => (
               <li class="instances-ligne" data-instance-ligne data-type={i.type}>
@@ -59,7 +59,7 @@ const brouillon = instances.some((i) => i.brouillon);
                 <div>
                   <h3>
                     <a href={u(`instances/${i.slug}/`)}>{majuscule(i.nom.fr)}</a>{' '}
-                    {i.nom.en && <span class="instance-en" lang="en">{i.nom.en}</span>}
+                    {nomAnglais(i.nom) && <span class="instance-en" lang="en">{nomAnglais(i.nom)}</span>}
                     {i.brouillon && <span class="instances-brouillon">brouillon</span>}
                   </h3>
                   <p>{LIBELLE_TYPE[i.type]} · {joueurs(i)}</p>

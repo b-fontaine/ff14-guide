@@ -25,8 +25,8 @@ export type Boss = {
   nom: { fr: string; en: string };
   /** Indice dans `trajet.points`, ou null. */
   point: number | null;
-  /** `fichier` : recadrage sous public/cartes/ (« salles/… »), null sans carte. */
-  salle: { carte: string | null; x: number; y: number; cote: number; fichier: string | null };
+  /** `fichier` : recadrage sous public/cartes/ (« salles/… »), null sans carte ; `salle` null si aucune source ne situe le boss. */
+  salle: { carte: string | null; x: number; y: number; cote: number; fichier: string | null } | null;
   /** Une seule partie sans titre quand la fiche donne `phases`. */
   parties: { titre: string | null; phases: PhaseInstance[] }[];
 };
@@ -118,4 +118,14 @@ export function condition(d: { niv: number; il: number; ouverture: Ouverture }):
   const n = d.ouverture.quetes;
   if (n) parts.push(`${n} quête${n > 1 ? 's' : ''}`);
   return parts.join(' · ');
+}
+
+/** Majuscule initiale, pour l'affichage (les données gardent la casse du jeu). */
+export function majuscule(t: string): string {
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+
+/** Le nom anglais à afficher à côté du français, ou null s'il est vide ou le même, à la casse près. */
+export function nomAnglais(nom: { fr: string; en: string }): string | null {
+  return nom.en && nom.en.localeCompare(nom.fr, 'fr', { sensitivity: 'accent' }) !== 0 ? nom.en : null;
 }

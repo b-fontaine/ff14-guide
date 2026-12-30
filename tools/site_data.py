@@ -520,7 +520,10 @@ def main():
     # --- 8. instances : donjons, défis et raids décrits par tools/instances/*.yaml
     def quete_instance(qid):
         q = par_id.get(qid)
-        return {**fiche(q), **champs_lieu(lire_lieux([qid]).get(str(qid), {}))} if q else None
+        if not q:
+            return None
+        return {**fiche(q), **champs_lieu(lire_lieux([qid]).get(str(qid), {})),
+                "epopee": q["genre"] if est_epopee(q) else None}
 
     coches = {}
     for it in items:

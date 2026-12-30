@@ -404,3 +404,82 @@ def test_assembler_trajet_boss_salle():
 
 def test_nom_recadrage():
     assert nom_recadrage("s1d1/00", {"x": 7.94, "y": 81.6, "cote": 13.2}) == "s1d1-00_x7.9_y81.6_c13.2.webp"
+
+
+# --- lot 11b
+
+def test_assembler_epopee_par_quete_du_deblocage():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["deblocage"] = [{"quete": 65879}]
+    q = {"id": 65879, "fr": "Q", "en": "Q", "niv": 20, "chapitre": 2, "epopee": 2}
+    inst, _ = assembler_trois(f, quete=lambda i: q if i == 65879 else None, epopee=lambda c: None)
+    assert inst["difficultes"][0]["ouverture"]["epopee"] == 2
+
+
+def test_assembler_epopee_garde_la_plus_grande():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["deblocage"] = [{"quete": 65879}]
+    q = {"id": 65879, "fr": "Q", "en": "Q", "niv": 20, "chapitre": 2, "epopee": 2}
+    inst, _ = assembler_trois(f, quete=lambda i: q if i == 65879 else None, epopee=lambda c: 3 if c == 20001 else None)
+    assert inst["difficultes"][0]["ouverture"]["epopee"] == 3
+    inst, _ = assembler_trois(f, quete=lambda i: {**q, "epopee": 4} if i == 65879 else None,
+                              epopee=lambda c: 3 if c == 20001 else None)
+    assert inst["difficultes"][0]["ouverture"]["epopee"] == 4
+
+
+def test_assembler_quete_annexe_sans_epopee():
+    inst, _ = assembler_trois()
+    assert inst["difficultes"][1]["ouverture"]["epopee"] is None
+
+
+def test_fiche_valide_sans_salle():
+    f = fiche_valide(); del f["difficultes"]["normal"]["boss"][0]["salle"]
+    assert erreurs(f) == []
+
+
+def test_salle_presente_toujours_validee():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"] = {"x": 50, "y": 120, "cote": 10}
+    assert any("salle y" in e for e in erreurs(f))
+    f["difficultes"]["normal"]["boss"][0]["salle"] = "partout"
+    assert any("salle" in e for e in erreurs(f))
+
+
+def test_assembler_sans_salle():
+    f = fiche_trois(); del f["difficultes"]["extreme"]["boss"][0]["salle"]
+    inst, _ = assembler_trois(f)
+    assert inst["difficultes"][2]["boss"][0]["salle"] is None
+    assert inst["difficultes"][0]["boss"][0]["salle"]["fichier"]
+
+
+@pytest.mark.parametrize("ident", [["a"], {"a": 1}])
+def test_id_de_boss_non_hachable(ident):
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["id"] = ident
+    assert any("boss" in e and "id" in e for e in erreurs(f))
+
+
+@pytest.mark.parametrize("ident", [["a"], {"a": 1}])
+def test_id_de_phase_non_hachable(ident):
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["phases"] = ["souffle", "eruption", "clou", ident]
+    assert any("phase" in e for e in erreurs(f))
+
+
+def test_assembler_quete_inconnue_non_comptee():
+    f = fiche_trois()
+    f["difficultes"]["brutal"]["deblocage"] = [{"quete": 66584}, {"quete": 1}]
+    inst, avert = assembler_trois(f)
+    assert inst["difficultes"][1]["ouverture"]["quetes"] == 1
+    inst, _ = assembler_trois(quete=lambda i: None)
+    assert inst["difficultes"][1]["ouverture"]["quetes"] == 0
+
+
+def test_assembler_premiere_difficulte_inconnue():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["mission"] = 9999
+    inst, avert = assembler_trois(f)
+    assert any("9999" in a for a in avert)
+    assert [d["cle"] for d in inst["difficultes"]] == ["brutal", "extreme"]
+    assert inst["nom"] == {"fr": "le Cratère des Tisons (brutal)", "en": "The Bowl of Embers (Hard)"}
+    assert (inst["niv"], inst["ext"]) == (50, 0)
+    propres = [{p["id"] for b in d["boss"] for pa in b["parties"] for p in pa["phases"] if p["propre"]}
+               for d in inst["difficultes"]]
+    assert propres == [set(), {"clou4"}]

@@ -2079,6 +2079,11 @@ html[data-role-choisi='dps'] .consigne-autre[data-role='dps'] {
 .instance-phase--sans-schema {
   grid-template-columns: minmax(0, 1fr);
 }
+@media (min-width: 60rem) {
+  .instance-phase:not(.instance-phase--sans-schema) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
 @media (max-width: 36rem) {
   .instance-phase {
     grid-template-columns: 1fr;
@@ -2188,6 +2193,16 @@ html[data-role-choisi='dps'] .consigne-autre[data-role='dps'] {
   line-height: 1.3;
   color: color-mix(in srgb, var(--c, var(--texte)) 70%, var(--texte));
 }
+/* Sans schéma, la consigne courte est la vignette : plus grosse, centrée dans la place restante. */
+.instance-vignette--sans-schema .instance-court {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  font-size: 1.6em;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
 .instance-legende {
   display: flex;
   flex-wrap: wrap;
@@ -2283,6 +2298,14 @@ body:has([data-instance][data-vue='rappel']) main {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: minmax(0, 1fr);
   }
+  /* Sans aucun schéma, les vignettes gardent la hauteur de leur texte au lieu de s'étirer sur toute la fenêtre. */
+  .instance-planche:not(:has(.instance-vignette-schema)) {
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+  .instance-planche:not(:has(.instance-vignette-schema)) .instance-vignette {
+    min-height: 9em;
+  }
   .instance-vignette {
     min-height: 0;
     overflow: hidden;
@@ -2302,7 +2325,23 @@ body:has([data-instance][data-vue='rappel']) main {
 
 /* --- Sommaire des instances --------------------------------------------------- */
 .instances-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
   margin-bottom: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ligne-douce);
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+}
+.instances-outils .champ-bascule {
+  align-items: center;
+}
+.instances-statut {
+  margin: 0 0 0 auto;
+  font-size: 0.85rem;
+  color: var(--discret);
 }
 .instances-ext {
   margin: 1.4rem 0 0.5rem;

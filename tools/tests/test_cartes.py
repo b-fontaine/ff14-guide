@@ -4,7 +4,7 @@ import os
 
 import pytest
 from PIL import Image
-from cartes import boite, nom_fichier, nom_recadrage, position, preparer, preparer_salles
+from cartes import _salles, boite, nom_fichier, nom_recadrage, position, preparer, preparer_salles
 
 def test_position_zone_ouverte():          # Totonowa, Thanalan occidental
     assert position(23.2, 100) == 54.15
@@ -87,8 +87,8 @@ def test_preparer_refuse_une_reponse_qui_n_est_pas_une_image(tmp_path):
     cache, sortie = tmp_path / "cache", tmp_path / "sortie"
     telecharger = _Telechargeur(reponse=b"<html>erreur</html>")
     assert preparer(CARTES, cache, sortie, telecharger) == ["w1f1/00"]
-    assert _fichiers(cache) == [] if cache.exists() else True
-    assert _fichiers(sortie) == [] if sortie.exists() else True
+    assert not cache.exists() or _fichiers(cache) == []
+    assert not sortie.exists() or _fichiers(sortie) == []
 
 
 def test_preparer_ne_laisse_pas_de_fichier_temporaire(tmp_path, monkeypatch):
@@ -163,7 +163,7 @@ def test_preparer_salles_hors_image(tmp_path):
     _original(cache)
     salle = _salle(x=2.0)
     assert preparer_salles([salle], cache, sortie) == [salle["fichier"]]
-    assert _fichiers(sortie) == [] if sortie.exists() else True
+    assert not sortie.exists() or _fichiers(sortie) == []
 
 
 def test_preparer_salles_deja_la(tmp_path):
@@ -175,3 +175,10 @@ def test_preparer_salles_deja_la(tmp_path):
     os.utime(fichier, (1_000_000, 1_000_000))
     assert preparer_salles([salle], cache, sortie) == []
     assert fichier.stat().st_mtime == 1_000_000
+
+
+def test_salles_ignore_boss_sans_salle_ou_sans_carte():
+    avec = _salle()
+    sans_carte = {**_salle(x=40.0), "carte": None, "fichier": None}
+    instances = [{"difficultes": [{"boss": [{"salle": avec}, {"salle": None}, {"salle": sans_carte}]}]}]
+    assert _salles(instances) == [avec]

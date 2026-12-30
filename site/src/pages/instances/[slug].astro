@@ -6,7 +6,7 @@ import Schema from '../../components/Schema.astro';
 import Deblocage from '../../components/Deblocage.astro';
 import CarteDonjon from '../../components/CarteDonjon.astro';
 import { instances, u, cartePrete, urlSalle, LIBELLE_FIAB, type Instance } from '../../lib/site';
-import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, type Boss, type Difficulte, type PhaseInstance } from '../../lib/instances';
+import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, majuscule, nomAnglais, type Boss, type Difficulte, type PhaseInstance } from '../../lib/instances';
 
 export function getStaticPaths() {
   return instances.map((instance) => ({ params: { slug: instance.slug }, props: { instance } }));
@@ -19,8 +19,8 @@ const ROLES = [
   { id: 'dps', nom: 'DPS' },
 ] as const;
 const premiere = instance.difficultes[0];
-const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 const nom = majuscule(instance.nom.fr);
+const nomEn = nomAnglais(instance.nom);
 
 const faits = (d: Difficulte) => {
   const f = [d.niv_sync > d.niv ? `Niveau ${d.niv} à ${d.niv_sync}` : `Niveau ${d.niv}`];
@@ -39,7 +39,7 @@ const onglets = (d: Difficulte) => [
   ...d.boss.flatMap((b, i) =>
     numeroter(b).map((p, k) => ({
       cle: `b${i}-${k}`,
-      libelle: k === 0 ? `${i + 1} · ${b.nom.fr}` : `${i + 1} · ${p.titre ?? `Partie ${k + 1}`}`,
+      libelle: k === 0 ? `${i + 1} · ${majuscule(b.nom.fr)}` : `${i + 1} · ${p.titre ?? `Partie ${k + 1}`}`,
       boss: b,
       partie: p,
     })),
@@ -58,7 +58,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
 
     <header class="tete-page instance-tete">
       <p class="surtitre">{LIBELLE_TYPE[instance.type]} · {instance.extension}</p>
-      <h1>{nom} {instance.nom.en && <span class="instance-en" lang="en">{instance.nom.en}</span>}</h1>
+      <h1>{nom} {nomEn && <span class="instance-en" lang="en">{nomEn}</span>}</h1>
       {instance.difficultes.map((d) => (
         <ul class="instance-faits" role="list" data-d-faits={d.cle}>
           {faits(d).map((f) => <li>{f}</li>)}
@@ -121,13 +121,13 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
           )}
 
           {d.boss.map((b, i) => {
-            const salle = b.salle.fichier ? urlSalle(b.salle.fichier) : null;
+            const salle = b.salle?.fichier ? urlSalle(b.salle.fichier) : null;
             const parties = numeroter(b);
             return (
               <section class="instance-bloc instance-boss" aria-labelledby={`${d.cle}-boss-${i}`}>
                 <h2 id={`${d.cle}-boss-${i}`}>
                   <span class="instance-num">{i + 1}</span>
-                  {b.nom.fr} {b.nom.en && b.nom.en !== b.nom.fr && <span class="instance-en" lang="en">{b.nom.en}</span>}
+                  {majuscule(b.nom.fr)} {nomAnglais(b.nom) && <span class="instance-en" lang="en">{nomAnglais(b.nom)}</span>}
                 </h2>
                 {salle && (
                   <div class="instance-salle">
@@ -195,7 +195,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                   ))}
                 </div>
                 {liste.map((o, k) => {
-                  const salle = o.boss?.salle.fichier ? urlSalle(o.boss.salle.fichier) : null;
+                  const salle = o.boss?.salle?.fichier ? urlSalle(o.boss.salle.fichier) : null;
                   return (
                     <div class="instance-panneau" role="tabpanel" id={`${d.cle}-panneau-${o.cle}`} aria-labelledby={`${d.cle}-onglet-${o.cle}`} hidden={k !== actif}>
                       {o.partie === null ? (
@@ -211,7 +211,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                       ) : (
                         <div class="instance-planche" data-planche>
                           {o.partie.phases.map(({ ph, n }) => (
-                            <div class:list={['boite', 'instance-vignette', { 'instance-vignette--propre': ph.propre }]}>
+                            <div class:list={['boite', 'instance-vignette', { 'instance-vignette--propre': ph.propre, 'instance-vignette--sans-schema': !ph.schema }]}>
                               <h3><span class="instance-num">{n}</span>{ph.titre}</h3>
                               {ph.schema && (
                                 <div class="instance-vignette-schema">

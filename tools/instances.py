@@ -238,6 +238,9 @@ def _liste_phases(liste, ou, phases, cites, err, parties):
             + ("" if parties else " : découper en `parties`")
         )
     for pid in liste:
+        if not _texte(pid):
+            err.append(f"{ou} : identifiant de phase {pid!r} invalide (texte attendu)")
+            continue
         cites.add(pid)
         if pid not in phases:
             err.append(f"{ou} : phase {pid} citée mais non définie")
@@ -250,14 +253,15 @@ def _boss(b, ou_diff, nb_points, phases, cites, ancre_existe, err):
     bid = b.get("id")
     ou = f"{ou_diff} / boss {bid}"
     if not _texte(bid):
-        err.append(f"{ou_diff} : boss sans id")
+        err.append(f"{ou_diff} : boss sans id (texte attendu, pas {bid!r})")
+        bid = None
     nom = b.get("nom")
     if not (isinstance(nom, dict) and _texte(nom.get("fr")) and _texte(nom.get("en"))):
         err.append(f"{ou} : nom {{fr, en}} manquant")
     s = b.get("salle")
-    if not isinstance(s, dict):
-        err.append(f"{ou} : salle {{x, y, cote}} manquante")
-    else:
+    if "salle" in b and not isinstance(s, dict):
+        err.append(f"{ou} : salle doit être {{x, y, cote}}")
+    elif isinstance(s, dict):
         _pourcent(s.get("x"), ou, "salle x", err)
         _pourcent(s.get("y"), ou, "salle y", err)
         cote = s.get("cote")
@@ -311,6 +315,8 @@ def _difficulte(nom, d, phases, cites, ancre_existe, err):
     ids = set()
     for b in boss:
         bid = _boss(b, nom, nb_points, phases, cites, ancre_existe, err)
+        if bid is None:
+            continue
         if bid in ids:
             err.append(f"{nom} : boss {bid} en double")
         ids.add(bid)
@@ -359,9 +365,10 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
     """Joint une fiche validée aux données du jeu : l'instance pour le site et des avertissements.
 
     `missions` : mission (row_id) -> enregistrement de missions.json ; `quete(id)` : quête prête à afficher
-    ou None ; `coche(id_quete)` : coche du parcours ou None ; `epopee(contenu)` : chapitre de la quête
-    d'épopée qui exige cette mission ; `ouvrant(contenu)` (facultatif) : quêtes du jeu `{id, fr}` qui
-    ouvrent cette mission. Rend `(None, avertissements)` si aucune difficulté n'est connue du jeu.
+    ou None, avec `epopee` = son chapitre si c'est une quête d'épopée ; `coche(id_quete)` : coche du parcours
+    ou None ; `epopee(contenu)` : chapitre de la quête d'épopée qui exige cette mission ; `ouvrant(contenu)`
+    (facultatif) : quêtes du jeu `{id, fr}` qui ouvrent cette mission. `ouverture.epopee` garde le plus grand
+    des chapitres venus d'`epopee` et des quêtes d'épopée du déblocage. Rend `(None, avertissements)` si aucune difficulté n'est connue du jeu.
     """
     avert: list[str] = []
     phases = fiche.get("phases") or {}
@@ -377,29 +384,32 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
             premiere = {pid for b in d["boss"] for liste in phases_de(b) for pid in liste}
         propre_ici = bool(difficultes) and not d.get("autre_instance", False)
         etapes, nb_quetes, derniere_coche, chapitre = [], 0, None, 0
+        chap_epopee = epopee(m["contenu"])
         for e in d.get("deblocage", []):
             if "texte" in e:
                 etapes.append({"texte": e["texte"], "fiab": e["fiab"]})
                 continue
-            nb_quetes += 1
             q = quete(e["quete"])
             if q is None:
                 avert.append(f"{cle} : quête {e['quete']} inconnue du jeu")
                 continue
+            nb_quetes += 1
             etapes.append({"quete": q})
             chapitre = max(chapitre, q.get("chapitre") or 0)
+            if q.get("epopee"):
+                chap_epopee = max(chap_epopee or 0, q["epopee"])
             derniere_coche = coche(e["quete"]) or derniere_coche
         listees = {e["quete"] for e in d.get("deblocage", []) if "quete" in e}
         for o in (ouvrant(m["contenu"]) if ouvrant else []):
             if o["id"] not in listees:
                 avert.append(f"{cle} : la quête {o['id']} ({o['fr']}) ouvre la mission « {m['fr']} » "
                              "mais n'est pas dans le déblocage")
-        chap_epopee = epopee(m["contenu"])
         trajet = d.get("trajet")
         boss = []
         for b in d["boss"]:
-            salle = {"carte": m["carte"], "x": b["salle"]["x"], "y": b["salle"]["y"], "cote": b["salle"]["cote"],
-                     "fichier": "salles/" + nom_recadrage(m["carte"], b["salle"]) if m["carte"] else None}
+            s = b.get("salle")
+            salle = ({"carte": m["carte"], "x": s["x"], "y": s["y"], "cote": s["cote"],
+                      "fichier": "salles/" + nom_recadrage(m["carte"], s) if m["carte"] else None} if s else None)
             parties = ([{"titre": p.get("titre"), "phases": p["phases"]} for p in b["parties"]]
                        if "parties" in b else [{"titre": None, "phases": b["phases"]}])
             boss.append({"id": b["id"], "nom": b["nom"], "point": b.get("point"), "salle": salle,

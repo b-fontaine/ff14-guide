@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { condition, ecrireRecherche, etatPastille, lireEtat } from '../src/lib/instances.ts';
+import { condition, ecrireRecherche, etatPastille, lireEtat, majuscule, nomAnglais } from '../src/lib/instances.ts';
 
 const D = ['normal', 'brutal', 'extreme'];
 test('adresse vide : première difficulté, vue Lire, tank', () =>
@@ -23,3 +23,15 @@ test('profil non réglé : jamais à débloquer', () => assert.equal(etatPastill
 test('condition', () => assert.equal(condition({ niv: 50, il: 70, ouverture: O }), 'niv. 50 · IL 70 · 1 quête'));
 test('condition sans IL ni quête', () => assert.equal(condition({ niv: 15, il: 0, ouverture: { ...O, quetes: 0 } }), 'niv. 15'));
 test('condition au pluriel', () => assert.equal(condition({ niv: 15, il: 0, ouverture: { ...O, quetes: 2 } }), 'niv. 15 · 2 quêtes'));
+test('majuscule initiale', () => {
+  assert.equal(majuscule('faust'), 'Faust');
+  assert.equal(majuscule('ancien capitaine Madison'), 'Ancien capitaine Madison');
+  assert.equal(majuscule('élégie'), 'Élégie');
+  assert.equal(majuscule(''), '');
+});
+test('nom anglais affiché seulement s\'il diffère', () => {
+  assert.equal(nomAnglais({ fr: 'Sastasha', en: 'Sastasha' }), null);
+  assert.equal(nomAnglais({ fr: 'faust', en: 'Faust' }), null);
+  assert.equal(nomAnglais({ fr: '', en: '' }), null);
+  assert.equal(nomAnglais({ fr: 'le Cratère des Tisons', en: 'The Bowl of Embers' }), 'The Bowl of Embers');
+});
