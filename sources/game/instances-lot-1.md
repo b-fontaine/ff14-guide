@@ -60,6 +60,7 @@ Le Cratère des tisons (*The Bowl of Embers*), mission 56 : niveau 20, synchroni
 - 75 % à 51 % : Éruption (*Eruption*), zone sous un joueur pris au hasard, signalée par des fissures rougeoyantes (CGW) ou un marqueur de feu (Thonky) ; s'en écarter `[V]`.
 - 50 % : un pal infernal (*Infernal Nail*) apparaît ; Thonky le place au milieu de l'arène. Tout le monde doit le détruire avant qu'Ifrit lance Flammes de l'enfer (*Hellfire*), sinon l'équipe est vaincue `[V]` (CGW, Thonky). Pal détruit à temps : Flammes de l'enfer fait seulement des dégâts modérés à tout le groupe `[R]` (CGW).
 - 25 % à 0 % (CGW) ou « à ce moment » après le pal (Thonky) : Panache radiant (*Radiant Plume*), grandes zones qui explosent au bout de quelques secondes, au centre (quatre, d'après CGW) ou au bord (huit, d'après CGW) ; sortir des marques `[V]` pour les deux emplacements, `[R]` pour les nombres. Thonky les décrit au centre puis au bord.
+- CGW, après chaque tranche : « All previous abilities will remain », les capacités déjà vues continuent ensuite `[R]`. Thonky ne donne pas de seuil pour Incinération ni pour Éruption.
 
 ## tisons-brutal
 
@@ -72,6 +73,7 @@ Le Cratère des tisons (brutal) (*The Bowl of Embers (Hard)*), mission 59 : nive
 - Phase 2, vers les trois quarts de la vie (CGW) : Panache radiant, cercles rouges au sol qui explosent ; d'abord au bord, puis au centre (CGW) ; « au bord ou au centre » (FFXIV Guild) `[V]`. Carbonisation (*Sear*), petit coup autour d'Ifrit `[R]` (CGW).
 - Phase 3, vers 50 % (CGW) : quatre pals infernaux, à détruire en priorité ; un pal encore debout quand Flammes de l'enfer part tue tout le groupe `[V]` (CGW, FFXIV Guild). Tous détruits : Flammes de l'enfer fait de gros dégâts à tous ; se regrouper pour être soigné, mais pas sur le tank principal `[R]` (CGW). Emplacement des pals : non donné.
 - Phase 4, après Flammes de l'enfer : bord, centre, Éruption, puis Panache radiant sur toute l'arène, avec un abri derrière Ifrit, puis les charges `[R]` (CGW). FFXIV Guild : troisième forme du panache, abris sûrs juste derrière et juste devant Ifrit ; les joueurs à distance ne doivent pas rester trop loin d'Ifrit pour l'atteindre à temps `[V]` pour l'abri derrière Ifrit.
+- Moments (relu le 2026-12-30) : Éruption de la phase 1 à la fin (FFXIV Guild : « from Phase 1 to end » ; CGW la cite en phases 1, 2 et 4) `[V]`. Cyclone écarlate dès la phase 1 puis dans les suivantes (CGW : capacité de la phase 1, « followed by Eruption then Cyclone » en phase 2, « Dashes » en phase 4 ; FFXIV Guild : capacité de la phase 1, deux clones « after a while », trois au plus en phase 2) `[V]`.
 
 ## tisons-extreme
 
@@ -89,3 +91,8 @@ Le Cratère des tisons (extrême) (*The Bowl of Embers (Extreme)*), mission 63 :
 - Cyclone écarlate après chaque Panache radiant : quatre Ifrit, charges plus larges `[V]` (CGW, FFXIV Guild) ; l'Ifrit le plus à gauche charge toujours le premier, se placer à côté de lui `[R]` (CGW).
 - Chaînes infernales (*Infernal Fetters*) à partir de la deuxième phase : relie deux joueurs, d'ordinaire le tank secondaire et un DPS ; plus ils sont loin l'un de l'autre, plus l'effet est fort (dégâts sur la durée, dégâts subis accrus, dégâts infligés réduits) ; rester proches `[V]` (CGW, FFXIV Guild).
 - Après les troisièmes Flammes de l'enfer, plus de pals : il faut vaincre Ifrit avant la quatrième, qui tue tout le monde (ce que les joueurs appellent un « enrage ») `[R]` (CGW) ; FFXIV Guild : « Ifrit should be defeated shortly after » la dernière Flammes de l'enfer `[R]`.
+- Découpage (relu le 2026-12-30) : chaque phase dure jusqu'à Flammes de l'enfer (CGW : « Each phase lasts until Ifrit casts Hellfire » ; « Phase 2 : After Hellfire ») ; FFXIV Guild place les Chaînes infernales dans la « 2nd Nail Phase », après les premières Flammes de l'enfer `[V]`.
+- Fournaise dès la première phase : CGW (« Phase 1 : … multiple Eruptions and Searing Wind ») ; FFXIV Guild la cite pendant la première vague de pals `[V]`.
+- Éruption sur le tank secondaire : il garde ses distances avec les DPS, « but close enough to perform a tank-swap if needed » `[R]` (CGW).
+- Cyclone écarlate : se placer près de l'Ifrit le plus à gauche, puis « move into the newly opened spaces » pour éviter les autres `[R]` (CGW, phase 2).
+- Qui détruit les pals : FFXIV Guild, « All dps should focus on the nail opposite from Ifrit », puis mêlée et distance se répartissent les pals proches des soigneurs `[R]` ; CGW parle de chaque vague de pals comme d'un « DPS check » (une course aux dégâts) `[R]`.
