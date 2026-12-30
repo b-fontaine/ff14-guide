@@ -74,6 +74,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
           </div>
           <p class="cs-vide" data-carnet-sans-profil hidden>Réglez votre profil pour voir les rendez-vous à votre portée.</p>
           <p class="cs-vide" data-carnet-vide hidden>Aucune ligne choisie. « Choisir mes lignes » permet d'en ajouter.</p>
+          <div class="cs-table-zone" data-carnet-zone>
           <table class="cs-table" data-carnet>
             <caption class="visuellement-cache">Rendez-vous des sept derniers jours de jeu ; seule la colonne de ce soir se coche.</caption>
             <thead>
@@ -138,6 +139,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
               </tbody>
             ))}
           </table>
+          </div>
         </section>
       </div>
 
@@ -753,8 +755,15 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
       display: flex;
       flex-direction: column;
     }
-    .cs-table {
+    /* Le carnet s'étire, mais pas au-delà d'une hauteur confortable par ligne : avec peu de lignes, elles ne
+       gonflent pas pour remplir la carte. Le nombre de lignes affichées est posé par le script. */
+    .cs-table-zone {
       flex: 1;
+      min-height: 0;
+      max-height: calc(var(--cs-lignes, 8) * 4.2rem + 7rem);
+    }
+    .cs-table {
+      height: 100%;
     }
     .cs-section {
       height: 1px;
@@ -927,6 +936,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
 
   // --- Carnet
   function rendreCarnet(p: Profil, j: Journal, affichees: RendezVous[], faits: Set<string>, jour: string, semaine: string) {
+    document.querySelector<HTMLElement>('[data-carnet-zone]')?.style.setProperty('--cs-lignes', String(affichees.length));
     const jours7 = joursJusqua(jour, 7);
     const jours30 = joursJusqua(jour, 30);
     const sem4 = semainesJusqua(semaine, 4);
