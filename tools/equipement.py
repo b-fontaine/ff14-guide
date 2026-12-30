@@ -1,8 +1,14 @@
-"""Calculs de la rubrique Équipement : paliers de vivacité et effet des points.
+"""Rubrique Équipement : calculs, validation du fichier éditorial, contenu du site.
 
-Aucun appel réseau ni lecture de fichier. Les valeurs par défaut sont celles
-du niveau 100 (voir l'annexe de la conception de la rubrique).
+Les calculs (paliers de vivacité, effet des points) ne lisent rien : leurs
+valeurs par défaut sont celles du niveau 100 (voir l'annexe de la conception
+de la rubrique). `charger` lit tools/equipement.yaml ; `construire` lit les
+notes de la base qu'il cite, les valide et produit le contenu d'equipement.json.
+Aucun appel réseau. Le format du fichier éditorial est décrit en tête de
+tools/equipement.yaml.
 """
+import re
+from pathlib import Path
 
 # Niveau 100 : valeur minimale d'une statistique secondaire, diviseur de niveau.
 SUB_NIVEAU_100 = 420
@@ -69,3 +75,358 @@ def effet_points(
         raise ValueError(f"statistique inconnue : {stat!r}")
     marches = COEFFICIENTS[stat] * points // div
     return round(marches / 10, 1), round((marches + 1) / 10, 1)
+
+
+# --- Fichier éditorial : validation et construction ---------------------------
+
+ETIQUETTES_FIABLES = {"O", "R", "V"}
+MOTS_INTERDITS = ["GCD", "BiS", "overmeld", "cap"]
+_ETIQUETTE = re.compile(r"\[(O|R|V|M|\?)\]")
+_LISTE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
+_ESPACES = re.compile(r"\s+")
+
+
+class ErreurEquipement(Exception):
+    """Fichier éditorial incohérent ; le message nomme l'entrée fautive et la cause."""
+
+
+def charger(chemin: Path) -> dict:
+    import yaml
+
+    return yaml.safe_load(Path(chemin).read_text(encoding="utf-8")) or {}
+
+
+def _refuser(lieu, cause):
+    raise ErreurEquipement(f"{lieu} : {cause}")
+
+
+def _normaliser(texte):
+    """Sans emphase markdown ni accent grave, apostrophes et espaces unifiées."""
+    texte = texte.replace("’", "'").replace("*", "").replace("`", "")
+    return _ESPACES.sub(" ", texte.replace(" ", " ").replace(" ", " ")).strip()
+
+
+def _cle_nom(nom):
+    return _normaliser(nom).lower()
+
+
+def _unites(corps):
+    """Paragraphes et lignes de liste du corps d'une note, avec l'étiquette du titre qui les couvre.
+
+    Une ligne de liste est une unité ; des lignes ordinaires consécutives forment
+    un paragraphe ; un titre (`#`) termine l'unité en cours et fixe l'étiquette
+    de repli des unités qui le suivent (« ## Paliers `[R]` »).
+    """
+    unites, courant, titre = [], [], None
+
+    def fermer():
+        if courant:
+            unites.append((_normaliser(" ".join(courant)), titre))
+            courant.clear()
+
+    for ligne in corps.splitlines():
+        if not ligne.strip():
+            fermer()
+        elif ligne.lstrip().startswith("#"):
+            fermer()
+            etiquettes = _ETIQUETTE.findall(ligne)
+            titre = etiquettes[-1] if etiquettes else None
+        elif _LISTE.match(ligne):
+            fermer()
+            unites.append((_normaliser(_LISTE.sub("", ligne)), titre))
+        else:
+            courant.append(ligne)
+    fermer()
+    return unites
+
+
+def _etiquette_de(unite, titre, extrait):
+    """Étiquette qui régit `extrait` dans l'unité, ou None si l'extrait n'y est pas.
+
+    C'est la première étiquette qui suit l'extrait ; à défaut, la dernière qui le
+    précède (« Palier de vitesse `[R]` (…) : 2,50 s ») ; à défaut, celle du titre.
+    """
+    debut = unite.find(extrait)
+    if debut < 0:
+        return None
+    fin = debut + len(extrait)
+    apres = [m.group(1) for m in _ETIQUETTE.finditer(unite) if m.start() >= fin]
+    if apres:
+        return apres[0]
+    avant = [m.group(1) for m in _ETIQUETTE.finditer(unite) if m.end() <= debut]
+    if avant:
+        return avant[-1]
+    return titre or "?"
+
+
+class _Base:
+    """Notes de la base lues à la demande ; retient la date de péremption de chaque note citée."""
+
+    def __init__(self, kb):
+        self.kb = Path(kb)
+        self.notes = {}
+        self.citees = set()
+
+    def note(self, lieu, ident):
+        if ident not in self.notes:
+            import yaml
+
+            if not isinstance(ident, str):
+                _refuser(lieu, f"identifiant de note mal formé : {ident!r}")
+            chemin = self.kb.joinpath(*ident.split(".")).with_suffix(".md")
+            if not chemin.is_file():
+                _refuser(lieu, f"note inconnue « {ident} » (cherchée en {chemin})")
+            texte = chemin.read_text(encoding="utf-8")
+            entete, corps = {}, texte
+            if texte.startswith("---"):
+                _, brut, corps = texte.split("---", 2)
+                entete = yaml.safe_load(brut) or {}
+            self.notes[ident] = (entete, _unites(corps))
+        self.citees.add(ident)
+        return self.notes[ident]
+
+    def perime_apres(self):
+        dates = [str(self.notes[i][0]["perime_apres"]) for i in self.citees
+                 if self.notes[i][0].get("perime_apres")]
+        return min(dates) if dates else None
+
+
+def _sources(lieu, entree, obligatoire):
+    source = entree.get("source")
+    if source is None:
+        if obligatoire:
+            _refuser(lieu, "champ source manquant (attendu : {note: <id>, extrait: \"…\"})")
+        return []
+    sources = source if isinstance(source, list) else [source]
+    for s in sources:
+        if not isinstance(s, dict) or not s.get("note") or not s.get("extrait"):
+            _refuser(lieu, "source mal formée (attendu : {note: <id>, extrait: \"…\"})")
+    return sources
+
+
+def _verifier(base, lieu, entree, obligatoire=True):
+    """Vérifie les sources de l'entrée ; rend les étiquettes qui régissent ses extraits.
+
+    Un extrait introuvable est refusé. Un extrait régi par `[M]` ou `[?]` n'est
+    accepté que si l'entrée porte `a_relire: true`.
+    """
+    etiquettes = []
+    for s in _sources(lieu, entree, obligatoire):
+        _, unites = base.note(lieu, s["note"])
+        extrait = _normaliser(s["extrait"])
+        trouvees = [e for u, t in unites if (e := _etiquette_de(u, t, extrait))]
+        if not trouvees:
+            _refuser(lieu, f"extrait introuvable dans {s['note']} : « {s['extrait']} »")
+        etiquette = next((e for e in trouvees if e in ETIQUETTES_FIABLES), trouvees[0])
+        if etiquette not in ETIQUETTES_FIABLES and not entree.get("a_relire"):
+            _refuser(
+                lieu,
+                f"extrait étiqueté [{etiquette}] dans {s['note']} : « {s['extrait']} » "
+                "(attendu [O], [R] ou [V], sinon a_relire: true)",
+            )
+        etiquettes.append(etiquette)
+    return etiquettes
+
+
+def _textes(valeur, lieu):
+    """Refuse partout les mots de jargon que la rubrique ne doit pas écrire."""
+    if isinstance(valeur, str):
+        for mot in MOTS_INTERDITS:
+            if re.search(rf"\b{mot}\b", valeur, flags=re.IGNORECASE):
+                _refuser(lieu, f"mot interdit « {mot} » dans « {valeur} »")
+    elif isinstance(valeur, dict):
+        for cle, v in valeur.items():
+            _textes(v, f"{lieu} / {cle}")
+    elif isinstance(valeur, list):
+        for i, v in enumerate(valeur):
+            _textes(v, f"{lieu}[{i}]")
+
+
+def _nom_connu(lieu, nom, connus, genre):
+    if _cle_nom(nom or "") not in connus:
+        _refuser(lieu, f"{genre} absent des données du jeu : « {nom} »")
+    return nom
+
+
+def _secondes(delai):
+    return f"{delai:.2f}".replace(".", ",") + " s"
+
+
+def _milliers(n):
+    return f"{n:,}".replace(",", " ")
+
+
+def _texte_points(lieu, paliers, table, recoupe, texte):
+    """Phrase « points » d'une fiche de job, écrite d'après la table des marches.
+
+    Sans palier (le guide n'en donne pas), la phrase vient du fichier, sans chiffre.
+    """
+    if not paliers:
+        if not texte:
+            _refuser(lieu, "paliers.texte manquant : sans délai visé, la phrase vient du fichier")
+        if re.search(r"\d", texte):
+            _refuser(lieu, f"paliers.texte ne doit contenir aucun nombre : « {texte} »")
+        return texte
+    if texte:
+        _refuser(lieu, "paliers.texte refusé quand des délais sont donnés : la phrase est calculée")
+    plus_rapides = [d for d in paliers if d < DELAI_PLUS_LENT]
+    if not plus_rapides:
+        return "Aucun point de Vivacité à ajouter : 2,50 s est le délai de départ."
+    if not recoupe:
+        return "Viser " + " ou ".join(_secondes(d) for d in plus_rapides) + "."
+    return " ; ".join(
+        f"{_secondes(d)} demande {_milliers(table[d])} points de Vivacité" for d in plus_rapides
+    ) + "."
+
+
+def _etiquette_job(etiquettes, a_relire):
+    if a_relire:
+        return "a-relire"
+    return "officielle" if etiquettes and all(e == "O" for e in etiquettes) else "tierce"
+
+
+def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
+    ordre = job.get("ordre") or {}
+    paliers = job.get("paliers") or {}
+    etiq_ordre = _verifier(base, f"{lieu} / ordre", ordre)
+    etiq_paliers = _verifier(base, f"{lieu} / paliers", paliers)
+    if ordre.get("a_relire"):
+        lignes = ordre_du_role
+    else:
+        lignes = [{"nom": _nom_connu(f"{lieu} / ordre", l.get("nom"), stats, "statistique"),
+                   "note": l.get("note", "")} for l in ordre.get("lignes") or []]
+        if not lignes:
+            _refuser(f"{lieu} / ordre", "lignes manquantes")
+    delais = [float(d) for d in paliers.get("delais") or []]
+    for d in delais:
+        if d not in table:
+            _refuser(f"{lieu} / paliers", f"délai {d} hors de la table des marches (2,50 à 2,40 s)")
+    etiquettes = {
+        "ordre": _etiquette_job(etiq_ordre, ordre.get("a_relire")),
+        "paliers": _etiquette_job(etiq_paliers, paliers.get("a_relire")),
+    }
+    a_relire = bool(ordre.get("a_relire") or paliers.get("a_relire"))
+    return {
+        "id": job["id"],
+        "nom": job["nom"],
+        "etiquette": _etiquette_job(etiq_ordre + etiq_paliers, a_relire),
+        "etiquettes": etiquettes,
+        "ordre_du_role": bool(ordre.get("a_relire")),
+        "ordre": lignes,
+        "ordre_note": ordre.get("note", ""),
+        "paliers": delais,
+        "points": _texte_points(f"{lieu} / paliers", delais, table, recoupe, paliers.get("texte")),
+        "pourquoi": job.get("pourquoi", ""),
+        "source": job.get("source", ""),
+    }
+
+
+def _role(base, ident, role, table, recoupe, stats, objets):
+    lieu = f"roles / {ident}"
+    for cle, bloc in (role.get("essentiel") or {}).items():
+        _verifier(base, f"{lieu} / essentiel / {cle}", bloc, obligatoire=False)
+    ordre = []
+    for i, carte in enumerate(role.get("ordre") or []):
+        ici = f"{lieu} / ordre[{i}]"
+        _verifier(base, ici, carte)
+        ordre.append({"nom": _nom_connu(ici, carte.get("nom"), stats, "statistique"),
+                      "rang": carte.get("rang", ""), "texte": carte.get("texte", ""),
+                      "a_part": bool(carte.get("a_part")), "a_relire": bool(carte.get("a_relire"))})
+    ordre_du_role = [{"nom": c["nom"], "note": ""} for c in ordre if not c["a_part"]]
+    jobs = [_job(base, f"{lieu} / jobs / {job.get('id')}", job, ordre_du_role, table, recoupe, stats)
+            for job in role.get("jobs") or []]
+    jauge = [{"nom": _nom_connu(f"{lieu} / jauge[{i}]", j.get("nom"), stats, "statistique"),
+              "base": j["base"], "max": j["max"]} for i, j in enumerate(role.get("jauge") or [])]
+    geste = []
+    for i, etape in enumerate(role.get("geste") or []):
+        ici = f"{lieu} / geste[{i}]"
+        _verifier(base, ici, etape)
+        geste.append({"titre": etape.get("titre", ""), "texte": etape.get("texte", ""),
+                      "facultatif": bool(etape.get("facultatif")), "conseil": bool(etape.get("conseil")),
+                      "a_relire": bool(etape.get("a_relire")),
+                      "objets": [_nom_connu(ici, o, objets, "objet") for o in etape.get("objets") or []]})
+    plus_loin = []
+    for i, bloc in enumerate(role.get("plus_loin") or []):
+        _verifier(base, f"{lieu} / plus_loin[{i}]", bloc, obligatoire=False)
+        plus_loin.append({"titre": bloc.get("titre", ""), "texte": bloc.get("texte", ""),
+                          "a_relire": bool(bloc.get("a_relire"))})
+    essentiel = {cle: {"titre": b.get("titre", ""), "texte": b.get("texte", "")}
+                 for cle, b in (role.get("essentiel") or {}).items()}
+    return {"titre": role.get("titre", ident), "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
+            "jauge": jauge, "jauge_illustration": bool(role.get("jauge_illustration")),
+            "geste": geste, "plus_loin": plus_loin}
+
+
+def construire(
+    contenu: dict, kb: Path, parametres: list[dict], objets: list[dict], brouillons: bool = False
+) -> dict:
+    """Valide le fichier éditorial contre la base et les données du jeu ; rend equipement.json."""
+    _textes(contenu, "equipement.yaml")
+    base = _Base(kb)
+    stats = {_cle_nom(p["fr"]) for p in parametres}
+    noms_objets = {_cle_nom(o["fr"]) for o in objets}
+
+    vivacite = contenu.get("vivacite") or {}
+    recoupe = bool(vivacite.get("recoupe"))
+    _verifier(base, "vivacite", vivacite, obligatoire=recoupe)
+    calcul = marches_vivacite()
+    table = {m["delai"]: m["seuil"] for m in calcul}
+    marches = calcul if recoupe else [{"delai": m["delai"]} for m in calcul]
+
+    echelle = []
+    for i, marche in enumerate(contenu.get("echelle") or []):
+        lieu = f"echelle[{i}] ({marche.get('id')})"
+        _verifier(base, lieu, marche)
+        echelle.append({"id": marche["id"], "titre": marche.get("titre", ""), "texte": marche.get("texte", ""),
+                        "min": marche.get("min"), "facultatif": bool(marche.get("facultatif")),
+                        "conseil": bool(marche.get("conseil")), "a_relire": bool(marche.get("a_relire"))})
+    ids = {m["id"] for m in echelle}
+    essentiels = {}
+    for cle, bloc in (contenu.get("essentiels") or {}).items():
+        if cle not in ids:
+            _refuser(f"essentiels / {cle}", "marche inconnue de l'échelle")
+        _verifier(base, f"essentiels / {cle}", bloc, obligatoire=False)
+        essentiels[cle] = {"titre": bloc.get("titre", ""), "texte": bloc.get("texte", ""),
+                           "conseil": bool(bloc.get("conseil"))}
+
+    evercold = contenu.get("evercold")
+    if evercold:
+        _verifier(base, "evercold", evercold)
+        evercold = {"texte": evercold.get("texte", "")}
+
+    materia = contenu.get("materia") or {}
+    _verifier(base, "materia", materia)
+    points = materia.get("points", POINTS_PAR_DEFAUT)
+    effets = []
+    for i, effet in enumerate(materia.get("effets") or []):
+        lieu = f"materia / effets[{i}]"
+        _verifier(base, lieu, effet, obligatoire=False)
+        try:
+            bas, haut = effet_points(effet.get("stat"), points)
+        except ValueError as erreur:
+            _refuser(lieu, str(erreur))
+        effets.append({"stat": effet["stat"], "nom": _nom_connu(lieu, effet.get("nom"), stats, "statistique"),
+                       "min": bas, "max": haut, "texte": effet.get("texte", "")})
+    resultat_materia = {"nom": _nom_connu("materia", materia.get("nom"), noms_objets, "objet"),
+                        "points": points, "effets": effets}
+    if materia.get("vivacite"):
+        viv = materia["vivacite"]
+        _verifier(base, "materia / vivacite", viv)
+        resultat_materia["vivacite"] = {"nom": _nom_connu("materia / vivacite", viv.get("nom"), stats, "statistique"),
+                                        "titre": viv.get("titre", ""), "texte": viv.get("texte", "")}
+
+    roles = {ident: _role(base, ident, role, table, recoupe, stats, noms_objets)
+             for ident, role in (contenu.get("roles") or {}).items()
+             if brouillons or not role.get("brouillon")}
+
+    resultat = {
+        "perime_apres": base.perime_apres(),
+        "echelle": echelle,
+        "essentiels": essentiels,
+        "vivacite": {"recoupe": recoupe, "marches": marches},
+        "materia": resultat_materia,
+        "roles": roles,
+    }
+    if evercold:
+        resultat["evercold"] = evercold
+    return resultat

@@ -20,3 +20,200 @@ def test_effet_de_54_points():
 def test_statistique_inconnue():
     with pytest.raises(ValueError):
         effet_points("vivacite")
+
+
+# --- Fichier éditorial : validation et construction ---------------------------
+
+import copy
+import json
+from pathlib import Path
+
+from equipement import ErreurEquipement, charger, construire
+
+RACINE = Path(__file__).resolve().parents[2]
+
+PARAMETRES = [{"id": 27, "fr": "Critique", "en": "Critical Hit"},
+              {"id": 22, "fr": "Coups nets", "en": "Direct Hit Rate"},
+              {"id": 45, "fr": "Vivacité", "en": "Skill Speed"}]
+OBJETS = [{"id": 41772, "fr": "Matéria de la barbarie maîtrisée XII", "en": "Savage Aim Materia XII"},
+          {"id": 49240, "fr": "Pop-corn au caramel", "en": "Caramel Popcorn"}]
+
+NOTE_FIABLE = """---
+id: game.essai.fiable
+perime_apres: 2027-02-19
+---
+La Critique compte d'abord `[R]`.
+
+Une affirmation douteuse `[M]`.
+
+## Paliers `[R]`
+1. **Première marche** : des objets 750.
+"""
+
+NOTE_PROCHE = """---
+id: game.essai.proche
+perime_apres: 2027-01-15
+---
+Les Coups nets ensuite `[O]`.
+"""
+
+FIABLE = {"note": "game.essai.fiable", "extrait": "La Critique compte d'abord"}
+DOUTEUSE = {"note": "game.essai.fiable", "extrait": "Une affirmation douteuse"}
+
+
+@pytest.fixture
+def kb(tmp_path):
+    dossier = tmp_path / "game" / "essai"
+    dossier.mkdir(parents=True)
+    (dossier / "fiable.md").write_text(NOTE_FIABLE, encoding="utf-8")
+    (dossier / "proche.md").write_text(NOTE_PROCHE, encoding="utf-8")
+    return tmp_path
+
+
+def contenu_minimal():
+    return copy.deepcopy({
+        "vivacite": {"recoupe": True, "source": FIABLE},
+        "echelle": [{"id": "mathematics", "titre": "Mathématique", "texte": "Des objets 750.",
+                     "min": 750, "source": {"note": "game.essai.fiable", "extrait": "Première marche : des objets 750"}}],
+        "essentiels": {"mathematics": {"titre": "Dépensez-les.", "texte": "Sans plafond."}},
+        "materia": {"nom": "Matéria de la barbarie maîtrisée XII", "points": 54, "source": FIABLE,
+                    "effets": [{"stat": "critique", "nom": "Critique", "texte": "de chances de critique."}]},
+        "roles": {"tank": {
+            "titre": "Tank",
+            "brouillon": False,
+            "essentiel": {"comprendre": {"titre": "Le niveau d'objet.", "texte": "Puis la Critique."},
+                          "regler": {"titre": "Critique partout.", "texte": "Sauf au rouge."}},
+            "ordre": [{"nom": "Critique", "rang": "1 · en premier", "texte": "Plus fort.", "source": FIABLE},
+                      {"nom": "Vivacité", "rang": "À part", "texte": "Pour un palier.", "a_part": True, "source": FIABLE}],
+            "jobs": [{"id": "paladin", "nom": "Paladin", "source": "Source : essai.",
+                      "ordre": {"lignes": [{"nom": "Critique", "note": "partout"}], "note": "Note.", "source": FIABLE},
+                      "paliers": {"delais": [2.5, 2.46], "source": FIABLE},
+                      "pourquoi": "Parce que."}],
+            "jauge": [{"nom": "Critique", "base": 270, "max": 300}],
+            "geste": [{"titre": "Sertir", "texte": "Critique.", "source": FIABLE,
+                       "objets": ["Matéria de la barbarie maîtrisée XII"]}],
+            "plus_loin": [{"titre": "Plus loin", "texte": "Simuler."}],
+        }},
+    })
+
+
+def construire_essai(contenu, kb, brouillons=False):
+    return construire(contenu, kb, PARAMETRES, OBJETS, brouillons=brouillons)
+
+
+def test_contenu_minimal_se_construit(kb):
+    resultat = construire_essai(contenu_minimal(), kb)
+    job = resultat["roles"]["tank"]["jobs"][0]
+    assert job["etiquette"] == "tierce" and job["ordre_du_role"] is False
+    assert job["paliers"] == [2.5, 2.46]
+    assert "698" in job["points"]
+    assert resultat["materia"]["effets"][0]["min"] == 0.3
+    assert resultat["vivacite"]["marches"][4] == {"delai": 2.46, "seuil": 698}
+
+
+def test_refuse_entree_sans_source(kb):
+    contenu = contenu_minimal()
+    del contenu["roles"]["tank"]["geste"][0]["source"]
+    with pytest.raises(ErreurEquipement, match="geste"):
+        construire_essai(contenu, kb)
+
+
+def test_refuse_note_inconnue(kb):
+    contenu = contenu_minimal()
+    contenu["echelle"][0]["source"] = {"note": "game.essai.absente", "extrait": "x"}
+    with pytest.raises(ErreurEquipement, match="game.essai.absente"):
+        construire_essai(contenu, kb)
+
+
+def test_refuse_extrait_non_fiable(kb):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["ordre"][0]["source"] = DOUTEUSE
+    with pytest.raises(ErreurEquipement, match="ordre"):
+        construire_essai(contenu, kb)
+    contenu["roles"]["tank"]["ordre"][0]["a_relire"] = True
+    carte = construire_essai(contenu, kb)["roles"]["tank"]["ordre"][0]
+    assert carte["a_relire"] is True
+
+
+def test_refuse_extrait_absent_de_la_note(kb):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["ordre"][0]["source"] = {"note": "game.essai.fiable", "extrait": "jamais écrit"}
+    with pytest.raises(ErreurEquipement, match="introuvable"):
+        construire_essai(contenu, kb)
+
+
+def test_job_a_relire_prend_l_ordre_du_role(kb):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["jobs"][0]["ordre"] = {"source": DOUTEUSE, "a_relire": True,
+                                                     "note": "Le guide ne donne pas d'ordre."}
+    job = construire_essai(contenu, kb)["roles"]["tank"]["jobs"][0]
+    assert job["ordre_du_role"] is True
+    assert job["etiquette"] == "a-relire"
+    assert [ligne["nom"] for ligne in job["ordre"]] == ["Critique"]
+
+
+def test_refuse_nom_absent_du_jeu(kb):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["ordre"][0]["nom"] = "Coup direct"
+    with pytest.raises(ErreurEquipement, match="Coup direct"):
+        construire_essai(contenu, kb)
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["geste"][0]["objets"] = ["Caramel Popcorn"]
+    with pytest.raises(ErreurEquipement, match="Caramel Popcorn"):
+        construire_essai(contenu, kb)
+
+
+def test_role_en_brouillon_absent(kb):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["brouillon"] = True
+    assert construire_essai(contenu, kb)["roles"] == {}
+    assert "tank" in construire_essai(contenu, kb, brouillons=True)["roles"]
+
+
+def test_perime_apres_est_la_date_la_plus_proche(kb):
+    contenu = contenu_minimal()
+    assert construire_essai(contenu, kb)["perime_apres"] == "2027-02-19"
+    contenu["roles"]["tank"]["geste"][0]["source"] = {"note": "game.essai.proche", "extrait": "Les Coups nets ensuite"}
+    assert construire_essai(contenu, kb)["perime_apres"] == "2027-01-15"
+
+
+def test_sans_recoupement_aucun_seuil(kb):
+    contenu = contenu_minimal()
+    contenu["vivacite"]["recoupe"] = False
+    resultat = construire_essai(contenu, kb)
+    assert resultat["vivacite"]["recoupe"] is False
+    assert all("seuil" not in marche for marche in resultat["vivacite"]["marches"])
+    for role in resultat["roles"].values():
+        for job in role["jobs"]:
+            assert "698" not in job["points"] and "point" not in job["points"]
+
+
+def test_refuse_mot_interdit(kb):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["plus_loin"][0]["texte"] = "Visez le bon GCD."
+    with pytest.raises(ErreurEquipement, match="GCD"):
+        construire_essai(contenu, kb)
+
+
+def test_fichier_reel_se_construit():
+    cache = RACINE / "data" / "cache"
+    if not (cache / "parametres.json").exists() or not (cache / "objets-equipement.json").exists():
+        pytest.skip("data/cache absent : lancer python3 tools/cache_jeu.py")
+    parametres = json.loads((cache / "parametres.json").read_text(encoding="utf-8"))
+    objets = json.loads((cache / "objets-equipement.json").read_text(encoding="utf-8"))
+    contenu = charger(RACINE / "tools" / "equipement.yaml")
+    resultat = construire(contenu, RACINE / ".kb", parametres, objets, brouillons=True)
+    assert resultat["perime_apres"] == "2027-02-19"
+    tank = resultat["roles"]["tank"]
+    assert [job["id"] for job in tank["jobs"]] == ["paladin", "guerrier", "chevalier-noir", "pistosabreur"]
+    jobs = {job["id"]: job for job in tank["jobs"]}
+    assert jobs["paladin"]["paliers"] == []
+    assert jobs["chevalier-noir"]["paliers"] == [2.5, 2.46]
+    assert "698" in jobs["chevalier-noir"]["points"] and "matéria" not in jobs["chevalier-noir"]["points"]
+    assert jobs["pistosabreur"]["ordre_du_role"] is True
+    assert jobs["pistosabreur"]["etiquette"] == "a-relire"
+    assert [m["min"] for m in resultat["echelle"] if m["min"] is not None] == [750, 780]
+    coups_nets = next(e for e in resultat["materia"]["effets"] if e["stat"] == "coup-direct")
+    assert (coups_nets["nom"], coups_nets["min"], coups_nets["max"]) == ("Coups nets", 1.0, 1.1)
+    assert tank["jauge_illustration"] is True
+    assert "tank" not in construire(contenu, RACINE / ".kb", parametres, objets)["roles"]
