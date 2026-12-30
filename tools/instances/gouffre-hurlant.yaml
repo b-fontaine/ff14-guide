@@ -1,0 +1,251 @@
+# Le Gouffre hurlant : donjon optionnel de niveau 38, une seule version (pas de brutal dans les données du jeu).
+# Sources : sources/game/instances-gouffre-hurlant.md (gouffre-hurlant-noms, gouffre-hurlant-normal).
+# Le donjon a trois cartes (w1r1/01 à /03), faites de salles que seuls des sables mouvants relient ; le jeu ne
+# rattache à la mission que la première. La fiche prend la carte de la dernière partie (`carte`, les Sables bleus),
+# la seule dont le tracé se déduit : un réseau de couloirs à quatre bouts, dont deux portent les coffres 3 et 4 et
+# un troisième l'Antre de l'Affamé. Les salles des deux premiers boss sont recadrées dans la première carte
+# (`salle.carte`). Trajet et salles : repères posés à l'œil sur ces cartes (2048 × 2048, SizeFactor 200).
+# Aucun guide lu ne donne les coordonnées du ver ni de la chimère : les trois boss sont situés aux repères officiels
+# des cartes (MapMarker), d'après l'ordre des objectifs du donjon. Interprétation, à faire confirmer en jeu.
+# Le patch 7.3 a ajusté les trois combats ; seul le CGW décrit l'état d'après. Pour le ver, aucune source ne dit ce
+# qui a changé : ses phases restent en R. Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: gouffre-hurlant
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 12
+    renforts: true
+    carte: "w1r1/03"
+    deblocage:
+      - {quete: 66457}
+    trajet:
+      points:
+        - [48.8, 39.8]   # 0 arrivée dans les Sables bleus (poche de l'est)
+        - [48.3, 38.2]
+        - [47.6, 36.6]
+        - [48.0, 35.0]
+        - [49.3, 33.8]
+        - [49.6, 32.4]
+        - [48.8, 31.2]   # 6 le couloir tourne vers l'ouest
+        - [47.2, 30.8]
+        - [45.4, 31.0]
+        - [44.0, 31.8]   # 9 embranchement : au nord-ouest, cul-de-sac du coffre 3 (38.0, 28.3)
+        - [43.3, 33.0]
+        - [44.4, 34.2]   # 11 le couloir descend vers le sud
+        - [44.6, 36.0]
+        - [45.0, 37.8]
+        - [45.3, 39.2]
+        - [44.6, 40.6]
+        - [43.4, 41.6]   # 16 le couloir longe le bas vers l'ouest
+        - [41.8, 42.4]
+        - [40.0, 42.6]
+        - [38.2, 43.0]
+        - [36.6, 42.4]
+        - [35.0, 42.2]
+        - [33.6, 41.8]   # 22 embranchement : à l'ouest, cul-de-sac du coffre 4 (26.8, 42.4)
+        - [33.1, 40.2]
+        - [32.9, 38.4]
+        - [32.8, 36.6]
+        - [33.0, 34.8]
+        - [32.8, 33.2]
+        - [32.7, 30.2]   # 28 Antre de l'Affamé : la chimère
+      consignes:
+        tous: "Le donjon est fait de salles séparées : on passe de l'une à l'autre en touchant un sable mouvant (Shifting Sands), qui n'apparaît qu'une fois des ennemis vaincus (tous dans les deux premières salles, une partie ensuite). Dans la troisième salle, d'après un guide, le chemin de gauche mène au premier boss. La carte ne montre que la dernière partie, les Sables bleus (le point « Entrée » est l'endroit où l'on y arrive, pas l'entrée du donjon) : un chemin mène à la chimère, et deux embranchements finissent chacun sur un coffre, facultatif. Ce tracé est déduit de la carte du jeu : à confirmer en jeu."
+      fiab: R
+      source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    boss:
+      - id: princesse
+        nom: {fr: "princesse myrmidone", en: "Myrmidon Princess"}
+        # Fosse de nourrissage : repère officiel de la carte w1r1/01 en 47.3, 69.9 ; grande salle ronde
+        # (x 43.5 à 51.3, y 65.8 à 73.7 de l'image ; dans le recadrage, x 11 à 89, y 10 à 89).
+        salle: {x: 47.4, y: 69.8, cote: 10, carte: "w1r1/01"}
+        phases: [princesse-morsure, princesse-terre, princesse-silence, princesse-myrmidons]
+      - id: ver
+        nom: {fr: "ver des tunnels géant", en: "Giant Tunnel Worm"}
+        # Antichambre engloutie : repère officiel de la carte w1r1/01 en 36.0, 65.4 ; salle ronde de l'ouest
+        # (x 33.5 à 38.6, y 62.5 à 67.8 de l'image ; dans le recadrage, x 19 à 82, y 16 à 82).
+        salle: {x: 36.0, y: 65.2, cote: 8, carte: "w1r1/01"}
+        phases: [ver-surface, ver-enfoui, ver-desert]
+      - id: chimere
+        nom: {fr: "chimère", en: "Chimera"}
+        # Antre de l'Affamé : repère officiel de la carte w1r1/03 en 32.6, 30.4 ; grande salle du nord-ouest
+        # (x 28.7 à 36.8, y 26 à 34.2 de l'image ; dans le recadrage, x 10 à 91, y 8 à 90).
+        salle: {x: 32.7, y: 30.2, cote: 10}
+        point: 28
+        phases: [chimere-souffles, chimere-belier, chimere-dragon, chimere-cacophonie, chimere-eclairs]
+
+phases:
+  princesse-morsure:
+    titre: "La morsure en cône"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 22}
+      fleches: [[50, 38, 66, 46]]
+      roles: {tank: [[50, 38]], soin: [[50, 74]], dps: [[40, 60], [60, 60]]}
+    consignes:
+      tank: {long: "Morsure mandibulaire (Mandible Bite) frappe en cône devant la princesse, vers vous. Le cône est annoncé au sol : sortez-en d'un pas de côté, puis reprenez votre place.", court: "Cône devant elle : pas de côté"}
+      soin: {long: "Morsure mandibulaire (Mandible Bite) frappe en cône devant la princesse. Le cône est annoncé au sol : ne restez pas devant elle.", court: "Jamais devant la princesse"}
+      dps: {long: "Morsure mandibulaire (Mandible Bite) frappe en cône devant la princesse. Le cône est annoncé au sol : ne restez pas devant elle.", court: "Jamais devant la princesse"}
+
+  princesse-terre:
+    titre: "Le cercle sous vos pieds"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 62, y: 68, r: 9}
+      fleches: [[62, 68, 44, 70]]
+      roles: {dps: [[62, 68]]}
+    consignes:
+      tous: {long: "Extra Terre (Stone II) vise un joueur : un cercle annoncé au sol apparaît sous ses pieds. Sortez du cercle.", court: "Cercle au sol : sortez-en"}
+
+  princesse-silence:
+    titre: "Le sort de silence"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    consignes:
+      tank: {long: "La princesse prépare Silence sur un joueur : touché, il ne peut plus lancer de sorts pendant un court moment. Cette incantation peut être interrompue : utilisez Interjection (Interject) pendant que la barre se remplit.", court: "Silence : interrompez-la"}
+      soin: {long: "La princesse prépare Silence sur un joueur : touché, il ne peut plus lancer de sorts pendant un court moment. Si un équipier est touché, Guérison (Esuna) retire l'effet.", court: "Silence : Guérison sur l'équipier"}
+      dps: {long: "La princesse prépare Silence sur un joueur : touché, il ne peut plus lancer de sorts pendant un court moment. Cette incantation peut être interrompue : archer, barde, machiniste ou danseur, utilisez Écorche-tête (Head Graze) pendant que la barre se remplit.", court: "Silence : interrompez si possible"}
+
+  princesse-myrmidons:
+    titre: "Les myrmidons appelés à l'aide"
+    quand: "À intervalles réguliers"
+    fiab: R
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    consignes:
+      tank: {long: "La princesse appelle des myrmidons : d'abord quatre soldats, puis un garde, puis un maréchal, d'après un guide. Les soldats n'ont qu'une attaque de base. Le garde et le maréchal frappent eux aussi en cône devant eux (Morsure mandibulaire, Mandible Bite) : sortez de leur cône comme de celui de la princesse. Le maréchal se relie à elle par un trait : d'après un guide, elle subit alors moins de dégâts.", court: "Garde, maréchal : cône devant eux"}
+      soin: {long: "La princesse appelle des myrmidons : d'abord quatre soldats, puis un garde, puis un maréchal, d'après un guide. Les soldats n'ont qu'une attaque de base. Le garde et le maréchal frappent eux aussi en cône devant eux (Morsure mandibulaire, Mandible Bite) : ne restez pas devant eux. Le maréchal se relie à la princesse par un trait : d'après un guide, elle subit alors moins de dégâts.", court: "Garde, maréchal : cône devant eux"}
+      dps: {long: "La princesse appelle des myrmidons : soldats, garde, puis maréchal. Le garde et le maréchal frappent en cône devant eux (Morsure mandibulaire, Mandible Bite) : ne restez pas devant eux. Le maréchal myrmidon (Myrmidon Marshal) se relie à la princesse par un trait : d'après un guide, elle subit alors moins de dégâts. Avant le patch 7.3, les guides étaient partagés : l'éliminer en premier, ou l'ignorer et ne frapper que la princesse ; aucun guide à jour ne tranche.", court: "Pas devant garde ni maréchal"}
+
+  ver-surface:
+    titre: "Le ver en surface"
+    quand: "Quand il est sorti du sable"
+    fiab: R
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cone, x: 50, y: 48, angle: 0, ouverture: 90, rayon: 20}
+      roles: {tank: [[50, 34]], soin: [[50, 72]], dps: [[40, 60], [60, 60]]}
+    consignes:
+      tank: {long: "Ce combat a été ajusté au patch 7.3 et aucun guide lu ne dit comment : ce qui suit peut dater. D'après les guides, Tempête de sable (Sandstorm) frappe devant le ver, d'un coup et sans marque au sol. Tenez-le tourné dos au groupe.", court: "Le ver dos au groupe"}
+      soin: {long: "Ce combat a été ajusté au patch 7.3 et aucun guide lu ne dit comment : ce qui suit peut dater. Cyclone de sable (Sand Cyclone) vise un joueur au hasard et lui laisse Emboué (Sludge), des dégâts qui durent : retirez-le avec Guérison (Esuna). Ne restez pas devant le ver.", court: "Emboué : Guérison"}
+      dps: {long: "Ce combat a été ajusté au patch 7.3 et aucun guide lu ne dit comment : ce qui suit peut dater. D'après les guides, Tempête de sable (Sandstorm) frappe devant le ver, d'un coup et sans marque au sol : ne restez pas devant lui. Cyclone de sable (Sand Cyclone) vise un joueur au hasard et lui laisse Emboué (Sludge), des dégâts qui durent, que le soigneur peut retirer.", court: "Jamais devant le ver"}
+
+  ver-enfoui:
+    titre: "Le ver sous le sable"
+    quand: "Plusieurs fois dans le combat"
+    fiab: R
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 42, y: 44, r: 13}
+      objets:
+        - {x: 42, y: 44, etiquette: "jets de sable"}
+      fleches: [[48, 54, 64, 66], [34, 50, 26, 60]]
+      roles: {tank: [[62, 36]], soin: [[66, 68]], dps: [[26, 62], [46, 72]]}
+    consignes:
+      tous: {long: "Le ver s'enfouit et se déplace sous le sable : des jets de sable montrent où il est et blessent ceux qui sont au-dessus (Pilier de sable, Sand Pillar). Puis il ressort avec Brisement de terre (Earthbreak), qui frappe fort autour de lui. Éloignez-vous des jets de sable et écartez-vous les uns des autres, jusqu'à ce qu'il soit ressorti.", court: "Loin des jets de sable, écartés"}
+
+  ver-desert:
+    titre: "Le tourbillon"
+    quand: "La deuxième fois qu'il s'enfouit, d'après un guide"
+    fiab: R
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 49, r: 15}
+      objets:
+        - {x: 50, y: 49, etiquette: "tourbillon"}
+      fleches: [[46, 44, 30, 34], [55, 45, 70, 36], [45, 54, 32, 66], [55, 54, 68, 66]]
+    consignes:
+      tous: {long: "Désert sans fond (Bottomless Desert) : un tourbillon de sable attire tout le groupe vers son centre, puis le ver ressort à cet endroit. Dès que vous avez été attiré, courez vers le bord de la salle.", court: "Attiré au centre : courez au bord"}
+
+  chimere-souffles:
+    titre: "Les trois souffles"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cone, x: 50, y: 48, angle: 0, ouverture: 80, rayon: 20}
+        - {forme: cone, x: 50, y: 48, angle: 60, ouverture: 100, rayon: 20}
+        - {forme: cone, x: 50, y: 48, angle: 300, ouverture: 100, rayon: 20}
+      surs: [{x: 50, y: 66, r: 8}]
+      roles: {tank: [[50, 34]], soin: [[50, 70]], dps: [[45, 63], [55, 63]]}
+    consignes:
+      tank: {long: "Pyrosouffle (the Lion's Breath) frappe devant la chimère, d'un coup et sans marque au sol : tenez-la tournée dos au groupe. Souffle du bélier (the Ram's Breath) part de son flanc droit (à votre gauche quand vous lui faites face), Souffle du dragon (the Dragon's Breath) de son flanc gauche : ces deux cônes, annoncés au sol d'après deux guides sur trois, s'évitent d'un pas de côté.", court: "Dos au groupe ; cônes : pas de côté"}
+      soin: {long: "Tenez-vous derrière la chimère. Devant, Pyrosouffle (the Lion's Breath) frappe sans prévenir ; sur ses flancs, Souffle du bélier (the Ram's Breath) ralentit (Pesanteur, Heavy) et Souffle du dragon (the Dragon's Breath) paralyse (Paralysie, Paralysis). D'après un guide, Guérison (Esuna) retire ces effets.", court: "Derrière elle ; Guérison sur les touchés"}
+      dps: {long: "Tenez-vous derrière la chimère. Devant, Pyrosouffle (the Lion's Breath) frappe sans prévenir ; sur ses flancs, Souffle du bélier (the Ram's Breath) ralentit (Pesanteur, Heavy) et Souffle du dragon (the Dragon's Breath) paralyse (Paralysie, Paralysis).", court: "Restez derrière la chimère"}
+
+  chimere-belier:
+    titre: "Les yeux bleus : s'éloigner"
+    quand: "Au message « Les yeux du bélier brillent d'une lueur bleue ! »"
+    fiab: V
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 49}
+      dangers:
+        - {forme: cercle, x: 50, y: 49, r: 12}
+      fleches: [[50, 38, 50, 22], [44, 58, 34, 70], [56, 58, 66, 70]]
+      roles: {tank: [[50, 20]], soin: [[50, 78]], dps: [[32, 72], [68, 72]]}
+    consignes:
+      tous: {long: "Voix du bélier (the Ram's Voice) frappe en cercle tout autour de la chimère et ralentit ceux qu'elle touche (Pesanteur, Heavy). Rien n'est annoncé au sol : seuls le message et la barre d'incantation préviennent. Éloignez-vous d'elle tout de suite.", court: "Yeux bleus : loin de la chimère"}
+
+  chimere-dragon:
+    titre: "Les yeux violets : se coller à elle"
+    quand: "Au message « Les yeux du dragon brillent d'une lueur violette ! »"
+    fiab: V
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 49}
+      dangers:
+        - {forme: anneau, x: 50, y: 49, r_int: 12, r_ext: 44}
+      surs: [{x: 50, y: 49, r: 12}]
+      fleches: [[50, 78, 50, 60], [30, 68, 43, 56], [70, 68, 57, 56]]
+    consignes:
+      tous: {long: "Voix du dragon (the Dragon's Voice) frappe toute la salle sauf les abords de la chimère, et paralyse ceux qu'elle touche (Paralysie, Paralysis). Rien n'est annoncé au sol : seuls le message et la barre d'incantation préviennent. Courez vous coller à elle.", court: "Yeux violets : collé à la chimère"}
+
+  chimere-cacophonie:
+    titre: "La boule qui vous suit"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 49}
+      dangers:
+        - {forme: cercle, x: 60, y: 62, r: 8}
+      objets:
+        - {x: 60, y: 62, etiquette: "boule"}
+      fleches: [[72, 74, 84, 84]]
+      roles: {tank: [[50, 36]], soin: [[36, 62]], dps: [[72, 74], [40, 50]]}
+    consignes:
+      tous: {long: "Cacophonie (Cacophony) : la chimère marque un joueur au-dessus de la tête (d'après le guide le plus récent, elle se replace d'abord au centre), puis une boule d'énergie violette part vers lui et le suit. Elle finit par exploser (Chœur chaotique, Chaotic Chorus) : dégâts et Paralysie (Paralysis) pour ceux qui sont près d'elle. Si vous êtes marqué, éloignez-vous du groupe et de la boule ; sinon, ne restez ni près du joueur marqué ni sur le chemin de la boule.", court: "Marqué : fuyez la boule, loin du groupe"}
+
+  chimere-eclairs:
+    titre: "Les cercles d'éclairs"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-gouffre-hurlant.md#gouffre-hurlant-normal"
+    schema:
+      boss: {x: 50, y: 49}
+      dangers:
+        - {forme: cercle, x: 36, y: 66, r: 9}
+        - {forme: cercle, x: 64, y: 66, r: 9}
+      fleches: [[36, 66, 22, 70], [64, 66, 78, 70]]
+      roles: {dps: [[36, 66], [64, 66]]}
+    consignes:
+      tous: {long: "Pluie d'éclairs (Lightning Storm) pose un cercle annoncé au sol sous deux joueurs. Sortez du cercle ; il ne laisse rien au sol ensuite.", court: "Cercles au sol : sortez-en"}
