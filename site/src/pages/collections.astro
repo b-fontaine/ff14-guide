@@ -10,14 +10,19 @@ const familles: FamilleCollection[] = collections.familles;
 const entrees: EntreeCollection[] = collections.entrees;
 const titreFamille = new Map(familles.map((f) => [f.id, f.titre]));
 
-// Une carte par famille qui a au moins une entrée, les plus simples d'abord.
-const total = (f: FamilleCollection) => entrees.filter((e) => e.famille === f.id).length;
+// Une carte par famille qui a au moins une entrée, les plus simples d'abord. Une carte se range d'après le plus
+// petit palier de ses entrées (« Contre des gils » : montures payantes, mais mascottes à petit prix) ; une famille
+// sans entrée garde son palier par défaut.
+const deFamille = (f: FamilleCollection) => entrees.filter((e) => e.famille === f.id);
 const cartes = familles
-  .map((f, i) => ({ f, i, n: total(f) }))
+  .map((f, i) => {
+    const l = deFamille(f);
+    return { f, i, n: l.length, palier: l.length ? Math.min(...l.map((e) => e.palier)) : f.palier };
+  })
   .filter((c) => c.n > 0)
-  .sort((a, b) => a.f.palier - b.f.palier || a.i - b.i);
-const cartesSimples = cartes.filter((c) => c.f.palier <= 3);
-const cartesDures = cartes.filter((c) => c.f.palier >= 4);
+  .sort((a, b) => a.palier - b.palier || a.i - b.i);
+const cartesSimples = cartes.filter((c) => c.palier <= 3);
+const cartesDures = cartes.filter((c) => c.palier >= 4);
 
 // Le tableau commence trié par palier puis par nom, comme le tri par défaut du script.
 const lignes = [...entrees].sort((a, b) => a.palier - b.palier || a.fr.localeCompare(b.fr, 'fr'));
@@ -147,6 +152,9 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
         <label for="coll-seul">Seul et sans argent réel</label>
       </div>
     </div>
+    {familles.map((f) => (
+      <p class="coll-statut" data-intro-famille={f.id} hidden>{f.intro}</p>
+    ))}
     <p class="coll-statut" role="status" aria-live="polite" data-statut></p>
 
     <table class="coll-table">
@@ -166,6 +174,7 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
           const quetes = e.quetes as QueteC[];
           const marchand = e.marchand as string | null;
           const lieu = e.lieu as string | null;
+          const places = e.places as number | null;
           return (
             <tr
               data-id={e.id}
@@ -203,7 +212,9 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
                   </span>
                 )}
               </td>
-              <td class="col-type" data-libelle="Type">{e.type === 'monture' ? 'Monture' : 'Mascotte'}</td>
+              <td class="col-type" data-libelle="Type">
+                {e.type === 'monture' ? 'Monture' : 'Mascotte'}{places && places > 1 ? `, ${places} places` : ''}
+              </td>
               <td class="col-comment" data-libelle="Comment l'obtenir">
                 <p class="c-phrase">
                   {e.comment}{' '}
@@ -655,6 +666,7 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
   const manquantes = $<HTMLInputElement>('[data-filtre-manquantes]');
   const seul = $<HTMLInputElement>('[data-filtre-seul]');
   const statut = $('[data-statut]');
+  const intros = [...document.querySelectorAll<HTMLElement>('[data-intro-famille]')];
   const liste = $('[data-portee-liste]');
   const voirPlus = $<HTMLButtonElement>('[data-voir-plus]');
   const msgPortee = $('[data-portee-message]');
@@ -761,7 +773,11 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
     const ordre = trier(vue, tri.value as 'palier' | 'nom' | 'famille');
     for (const e of ordre) ligneParId.get(e.id)!.hidden = !gardees.has(e.id);
     corps.append(...ordre.map((e) => ligneParId.get(e.id)!));
-    statut.textContent = gardees.size === 0 ? 'Aucune entrée ne correspond.' : `${gardees.size} entrée${gardees.size > 1 ? 's' : ''}`;
+    // Le lecteur d'écran n'annonce la zone d'état que si son texte change.
+    const message = gardees.size === 0 ? 'Aucune entrée ne correspond.' : `${gardees.size} entrée${gardees.size > 1 ? 's' : ''}`;
+    if (statut.textContent !== message) statut.textContent = message;
+    // Filtré sur une activité : sa phrase d'introduction au-dessus du tableau.
+    for (const para of intros) para.hidden = para.dataset.introFamille !== famille.value;
   }
 
   // Une ligne de « À ma portée » : copie de la case, du nom et du « comment » de la ligne du tableau.

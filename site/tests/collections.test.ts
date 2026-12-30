@@ -152,3 +152,16 @@ test("prochaine : une entrée d'étiquette « ? » n'est jamais conseillée", ()
   const r = prochaine([e('a', { fiab: '?' }), e('b')], new Set(), toutes, 'f1', 'tous');
   assert.equal(r?.id, 'b');
 });
+
+test('prochaine : jamais une entrée de palier supérieur à 3', () => {
+  assert.equal(prochaine([e('dure', { palier: 4 }), e('fermee', { palier: 5 })], new Set(), toutes, 'f1', 'tous'), null);
+  const l = [e('p5', { palier: 5 }), e('p3', { palier: 3, cout: { n: 900, monnaie: 'gils' } })];
+  assert.equal(prochaine(l, new Set(), toutes, 'f1', 'tous')?.id, 'p3');
+});
+
+test('sansAccent : ligatures œ et æ dépliées', () => {
+  assert.equal(sansAccent('Œuf de Pâques'), 'oeuf de paques');
+  assert.equal(sansAccent('Cæsar'), 'caesar');
+  const l = [e('1', { fr: 'Bébé œuf' })];
+  assert.deepEqual(ids(filtrer(l, { ...f0, texte: 'oeuf' }, new Set())), ['1']);
+});

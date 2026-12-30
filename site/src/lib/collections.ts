@@ -19,7 +19,13 @@ export type Type = 'tous' | 'monture' | 'mascotte';
 export type Filtre = { texte: string; manquantes: boolean; type: Type; famille: string; seul: boolean };
 
 export function sansAccent(s: string): string {
-  return s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
+  return s
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .replace(/œ/g, 'oe')
+    .replace(/æ/g, 'ae')
+    .trim();
 }
 
 const duType = (e: Entree, type: Type) => type === 'tous' || e.type === type;
@@ -60,7 +66,11 @@ export function prochaine(
   type: Type,
 ): Entree | null {
   const l = entrees
-    .filter((e) => e.famille === famille && duType(e, type) && !faits.has(e.id) && sure(e) && e.exigence !== null && portee(e.exigence))
+    .filter(
+      (e) =>
+        e.famille === famille && duType(e, type) && !faits.has(e.id) && sure(e) && e.palier <= 3 &&
+        e.exigence !== null && portee(e.exigence),
+    )
     .sort((a, b) => cout(a) - cout(b) || nom(a, b));
   return l[0] ?? null;
 }
