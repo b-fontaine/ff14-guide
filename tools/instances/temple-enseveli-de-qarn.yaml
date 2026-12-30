@@ -1,0 +1,422 @@
+# Le Temple enseveli de Qarn : donjon facultatif de niveau 35 (normal) et donjon de niveau 50 (brutal),
+# deux instances distinctes.
+# Sources : sources/game/instances-temple-enseveli-de-qarn.md (qarn-noms, qarn-normal, qarn-brutal).
+# Normal : le donjon a trois étages, donc trois cartes (w1d3/01 à /03) ; le jeu ne rattache à la mission que la
+# première, où il n'y a que la salle de départ. La fiche prend la carte du Sanctuaire intérieur (`carte`), où se
+# passe presque tout le donjon ; la salle du deuxième boss, à l'étage du dessous, est recadrée dans la carte de
+# cet étage (`salle.carte`).
+# Trajet et salles : repères posés à l'œil sur ces cartes (2048 × 2048, SizeFactor 200). L'ordre des lieux vient
+# du Console Games Wiki ; aucune source ne donne les coordonnées des boss. Les trois salles sont lues sur la carte
+# d'après les noms de salles du jeu et les objectifs du donjon : lecture étiquetée [?] dans les sources
+# (« Lecture de la carte »). Entre les points 19 et 20, le trajet passe à l'étage du dessous, que la carte ne
+# montre pas : le segment droit qui les relie est indicatif, et le deuxième boss n'a pas de repère sur la carte.
+# Brutal : ni trajet ni salle, aucune source lue ne situe les boss ni ne décrit le parcours.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle (ou d'un cadre vide pour le brutal).
+brouillon: true
+slug: temple-enseveli-de-qarn
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 9
+    renforts: true
+    carte: "w1d3/02"
+    deblocage:
+      - {quete: 66300}
+      - {texte: "Donjon facultatif, hors épopée. La quête envoie parler à Bibimu, devant l'entrée du temple, en Thanalan méridional ; le donjon lui-même demande le niveau 35.", fiab: V, source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"}
+    trajet:
+      points:
+        - [38.8, 53.7]   # 0 Entrée du sanctuaire : bas de l'escalier qui descend de la salle de départ (Terrasse du Soleil)
+        - [37.7, 56.1]
+        - [36.5, 56.1]
+        - [36.5, 53.6]
+        - [36.5, 50.0]
+        - [36.5, 46.4]
+        - [37.0, 43.9]
+        - [40.0, 43.9]
+        - [42.9, 43.9]   # 8 Oratoire de Tatamefu II : teratotaurus
+        - [43.9, 45.7]
+        - [43.9, 48.0]
+        - [43.9, 49.9]
+        - [47.0, 50.0]   # 12 salle carrée
+        - [49.1, 50.0]   # 13 première porte fermée
+        - [50.5, 50.0]   # 14 galerie aux deux Avoirdupois facultatifs
+        - [52.2, 48.3]
+        - [54.2, 47.6]
+        - [54.2, 44.9]
+        - [54.2, 41.8]
+        - [58.8, 42.0]   # 19 escalier du nord vers le Sanctuaire inférieur
+        - [58.8, 57.5]   # 20 escalier du sud, retour au Sanctuaire intérieur (entre 19 et 20 : la grotte du dessous)
+        - [54.2, 57.6]
+        - [54.2, 54.7]
+        - [54.2, 51.8]   # 23 grande cour (la carte y écrit « Roseraie de Lalafuto Ier »)
+        - [56.6, 50.3]
+        - [60.2, 50.0]
+        - [65.1, 50.1]   # 26 Roseraie de Lalafuto III : les quatre caveaux facultatifs
+        - [68.7, 50.1]   # 27 Salle de l'Inquisition : la balance de la justice
+        - [73.1, 50.0]   # 28 Chambre camérale : adjudicateur
+      consignes:
+        tous: "Le tracé commence au bas du premier escalier ; la salle de départ, à l'étage du dessus, n'est pas sur cette carte (longez-y le mur de droite pour éviter le premier groupe). Tuez d'abord les abeilles du temple (Temple Bee) : leur Dard final (Final Sting) retire d'un coup presque toute la vie de sa cible. Une porte fermée s'ouvre quand on tue l'Avoirdupois, une tête de pierre immobile posée sur une dalle lumineuse. Dans la galerie qui suit le premier boss, les deux Avoirdupois gardent des salles facultatives (celles de la statuette flamme et de la statuette raisin) : passez. Entre les deux escaliers marqués « Sanctuaire inférieur », on traverse une grotte à l'étage du dessous, où attend le deuxième boss : cette carte ne la montre pas, le trait droit entre les deux escaliers n'est qu'un raccourci du dessin, et le boss 2 n'y a pas de repère (sa salle est montrée plus bas). Les statuettes à ramasser (casque, diamant, flamme, raisin) et les quatre portes à piédestal ne servent qu'à ouvrir des salles à coffres : rien d'obligatoire. Devant le dernier boss, la balance de la justice (Scales of Judgment) : actionnez-la telle quelle, trois condamnés (The Condemned) apparaissent, et leur mort ouvre la porte. Pour la salle bonus et ses trois coffres, il faut avoir tué les deux Avoirdupois de la galerie, pris la flamme et le raisin, puis les poser sur la balance, flamme à gauche et raisin à droite, avant de l'actionner ; d'après un guide, la balance les consomme : ouvrez d'abord les portes à piédestal qui les demandent."
+      fiab: R
+      source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    boss:
+      - id: teratotaurus
+        nom: {fr: "teratotaurus", en: "Teratotaur"}
+        # Oratoire de Tatamefu II (lecture de la carte, [?]) : x 40.7 à 45.1, y 42.3 à 45.6 de l'image ;
+        # dans le recadrage, x 22 à 78, y 30 à 71.
+        salle: {x: 42.9, y: 43.9, cote: 8}
+        point: 8
+        phases: [tera-triclip, tera-fauche, tera-rugissement, tera-guepes, tera-glas]
+      - id: gardien-du-temple
+        nom: {fr: "gardien du temple", en: "Temple Guardian"}
+        # Adytum de Lalafuto IV, sur la carte du Sanctuaire inférieur (lecture de la carte, [?]) : chambre du milieu
+        # de la grotte, x 53.7 à 57.3, y 47.0 à 51.8 de l'image ; dans le recadrage, x 27 à 73, y 20 à 80.
+        # Pas de `point` : la carte du trajet ne montre pas cet étage.
+        salle: {x: 55.5, y: 49.4, cote: 8, carte: "w1d3/03"}
+        phases: [gardien-pierre, gardien-cones, gardien-eboulement, gardien-inevitables]
+      - id: adjudicateur
+        nom: {fr: "adjudicateur", en: "Adjudicator"}
+        # Chambre camérale (lecture de la carte, [?]) : salle ronde, centre 73.2, 50.0, rayon 2.9 de l'image ;
+        # dans le recadrage, centre 50, 50, rayon 36.
+        salle: {x: 73.2, y: 50.0, cote: 8}
+        point: 28
+        phases: [adj-coups, adj-sceptres, adj-chaines, adj-tenebres]
+
+  brutal:
+    mission: 26
+    autre_instance: true
+    deblocage:
+      - {texte: "Avoir terminé le donjon normal et la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon).", fiab: V, source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"}
+      - {quete: 65632}
+      - {texte: "La quête envoie parler à Seserukka, à la Guilde des mineurs d'Ul'dah, puis à Bibimu, devant l'entrée du temple, en Thanalan méridional : le donjon apparaît alors dans l'Outil de mission.", fiab: V, source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"}
+    # Pas de trajet ni de salle : aucune source lue ne décrit le parcours (trois pierres à trouver, un piège à
+    # résoudre) ni ne situe les boss, et les objectifs du donjon ne nomment pas de salle.
+    boss:
+      - id: adjudicateur-endommage
+        nom: {fr: "adjudicateur endommagé", en: "Damaged Adjudicator"}
+        phases: [endo-noyau, endo-araignees, endo-tourbillon, endo-boule, endo-cone]
+      - id: pampa-imperatrice
+        nom: {fr: "pampa impératrice", en: "Sabotender Emperatriz"}
+        phases: [pampa-vagues, pampa-cent-mille, pampa-champion, pampa-garde]
+      - id: adjoint-de-la-gardienne
+        nom: {fr: "adjoint de la Gardienne", en: "Vicegerent to the Warden"}
+        phases: [adjoint-malediction, adjoint-momies, adjoint-taillade, adjoint-lien]
+
+phases:
+  # --- normal : teratotaurus
+  tera-triclip:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    consignes:
+      tank: {long: "Triclip (Triclip) : un coup très fort pour vous seul, annoncé par une barre d'incantation et une marque rouge sur vous. Lancez une action défensive, par exemple Rempart (Rampart), avant la fin de l'incantation. Mieux vaut tenir le boss au milieu de la salle, entre les trois dalles carrées du sol, qui serviront plus tard.", court: "Triclip : action défensive"}
+      soin: {long: "Triclip (Triclip) frappe très fort le tank, et lui seul : remontez sa vie avant la fin de l'incantation, puis juste après.", court: "Triclip : soignez le tank"}
+      dps: {long: "Triclip (Triclip) ne vise que le tank : rien à faire pour vous. Repérez les trois dalles carrées du sol, elles serviront plus tard.", court: "Rien à esquiver, continuez"}
+
+  tera-fauche:
+    titre: "Le cône"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 16}
+      fleches: [[50, 40, 36, 46]]
+      roles: {tank: [[50, 40]], soin: [[50, 64]], dps: [[41, 56], [59, 56]]}
+    consignes:
+      tank: {long: "Fauche (Mow) : une zone en cône s'allume au sol devant le boss, donc vers vous. Sortez-en par le côté : elle inflige Poison, une perte de vie continue.", court: "Cône vers vous : sortez par le côté"}
+      soin: {long: "Fauche (Mow) : une zone en cône s'allume devant le boss. Ne restez pas devant lui. Un joueur touché reçoit Poison, une perte de vie continue : Guérison (Esuna) le retire.", court: "Poison : Guérison"}
+      dps: {long: "Fauche (Mow) : une zone en cône s'allume devant le boss. Restez derrière lui ou sur le côté : elle inflige Poison, une perte de vie continue.", court: "Pas devant le boss"}
+
+  tera-rugissement:
+    titre: "Le cercle autour du boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+      fleches: [[50, 40, 50, 33], [41, 56, 34, 61], [59, 56, 66, 61]]
+      roles: {tank: [[50, 40]], soin: [[50, 68]], dps: [[41, 56], [59, 56]]}
+    consignes:
+      tank: {long: "Rugissement effroyable (Frightful Roar) : une zone en cercle s'allume autour du boss. Reculez pour en sortir, puis revenez : elle inflige Vulnérabilité physique augmentée, qui vous fait subir plus de dégâts.", court: "Cercle autour du boss : reculez"}
+      soin: {long: "Rugissement effroyable (Frightful Roar) : une zone en cercle s'allume autour du boss. Restez à distance. Un joueur touché subit ensuite plus de dégâts (Vulnérabilité physique augmentée) : Guérison (Esuna) retire cette altération.", court: "Vulnérabilité : Guérison"}
+      dps: {long: "Rugissement effroyable (Frightful Roar) : une zone en cercle s'allume autour du boss. Écartez-vous, puis revenez : elle inflige Vulnérabilité physique augmentée, qui fait subir plus de dégâts.", court: "Cercle autour du boss : sortez"}
+
+  tera-guepes:
+    titre: "Les guêpes"
+    quand: "Plusieurs fois, annoncées par un message"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    consignes:
+      tank: {long: "Deux guêpes de fumier (Dung Wespe) arrivent, annoncées par un message à l'écran. Si on les laisse vivre, elles lancent Dard final (Final Sting), qui retire d'un coup une très grosse part de la vie de sa cible : deux Dards tuent. Gardez le boss sur vous pendant que les DPS les tuent. D'après un guide, elles arrivent par le côté est de la salle.", court: "Guêpes : laissez-les aux DPS"}
+      soin: {long: "Deux guêpes de fumier (Dung Wespe) arrivent. Si elles ont le temps de lancer Dard final (Final Sting), leur cible perd d'un coup une très grosse part de sa vie, et un deuxième Dard la tue : gardez tout le monde en bonne santé et soignez aussitôt le joueur touché.", court: "Dard final : soignez vite"}
+      dps: {long: "Deux guêpes de fumier (Dung Wespe) arrivent, annoncées par un message à l'écran. Lâchez le boss et tuez-les tout de suite : si elles ont le temps de lancer Dard final (Final Sting), leur cible perd d'un coup une très grosse part de sa vie, et un deuxième Dard la tue. D'après un guide, elles arrivent par le côté est de la salle.", court: "Guêpes d'abord, tout de suite"}
+
+  tera-glas:
+    titre: "Le compte à rebours mortel"
+    quand: "Plusieurs fois, annoncé par un message"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    consignes:
+      tank: {long: "Rayon mortel (Mortal Ray) frappe toute la salle et pose l'altération Glas (Doom), sur tout le groupe d'après les guides : regardez si son icône, avec un compte à rebours de 12 secondes, apparaît sur vous. À zéro, le joueur meurt, quelle que soit sa vie. Pour l'effacer, allez marcher sur la dalle carrée du sol qui brille en orange : il y en a trois, une seule est allumée à la fois. D'après un guide, étourdir le boss pendant l'incantation avec Coup bas (Low Blow) annule le sort.", court: "Glas : marchez sur la dalle orange"}
+      soin: {long: "Rayon mortel (Mortal Ray) frappe toute la salle et pose l'altération Glas (Doom), sur tout le groupe d'après les guides : regardez si son icône, avec un compte à rebours de 12 secondes, apparaît sur vous. À zéro, le joueur meurt, quelle que soit sa vie : les soins n'y changent rien et Guérison (Esuna) ne l'enlève pas. Allez marcher sur la dalle carrée du sol qui brille en orange (trois dalles, une seule allumée à la fois), puis reprenez les soins.", court: "Glas : marchez sur la dalle orange"}
+      dps: {long: "Rayon mortel (Mortal Ray) frappe toute la salle et pose l'altération Glas (Doom), sur tout le groupe d'après les guides : regardez si son icône, avec un compte à rebours de 12 secondes, apparaît sur vous. À zéro, le joueur meurt, quelle que soit sa vie. Pour l'effacer, allez marcher sur la dalle carrée du sol qui brille en orange : il y en a trois, une seule est allumée à la fois. Douze secondes suffisent largement : ne paniquez pas, mais n'attendez pas.", court: "Glas : marchez sur la dalle orange"}
+
+  # --- normal : gardien du temple
+  gardien-pierre:
+    titre: "La pierre sur sa poitrine"
+    quand: "Tout le combat, en boucle"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    consignes:
+      tank: {long: "Une pierre d'âme (Golem Soulstone) apparaît sur la poitrine du golem. Tant qu'elle est là, il ne perd presque pas de vie. Ciblez la pierre et détruisez-la : le golem est alors étourdi un moment, et c'est là qu'il faut le frapper. Puis la pierre revient et on recommence.", court: "Pierre d'abord, puis le golem"}
+      soin: {long: "Une pierre d'âme (Golem Soulstone) apparaît sur la poitrine du golem ; tant qu'elle est là, il ne perd presque pas de vie. Quand le groupe l'a détruite, le golem est étourdi et n'attaque plus un moment : profitez-en pour remonter tout le monde, et pour le frapper si la vie du groupe le permet.", court: "Golem étourdi : soufflez, frappez"}
+      dps: {long: "Une pierre d'âme (Golem Soulstone) apparaît sur la poitrine du golem. Tant qu'elle est là, il ne perd presque pas de vie : ciblez la pierre dès qu'elle apparaît. Une fois détruite, le golem est étourdi un moment : gardez vos actions les plus fortes pour cet instant. Puis la pierre revient et on recommence.", court: "Pierre d'abord, puis le golem"}
+
+  gardien-cones:
+    titre: "Les cônes"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 190, ouverture: 80, rayon: 26}
+      roles: {tank: [[50, 32]], soin: [[30, 50]], dps: [[38, 40], [62, 46]]}
+    consignes:
+      tous: {long: "Claquement de rochers (Boulder Clap) et Gravillonnage (True Grit) : une zone en cône s'allume au sol devant le golem. Il se tourne souvent vers un joueur au hasard, pas seulement vers le tank : regardez le sol et sortez de la zone. Gravillonnage inflige Cécité, qui fait rater des coups ; le soigneur la retire avec Guérison (Esuna).", court: "Cône au sol : sortez"}
+
+  gardien-eboulement:
+    titre: "La ligne"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 50, y1: 42, x2: 42, y2: 74, largeur: 12}
+      fleches: [[44, 64, 56, 66]]
+      roles: {tank: [[50, 32]], soin: [[44, 64]], dps: [[38, 46], [56, 56]]}
+    consignes:
+      tous: {long: "Éboulement (Rockslide) : une zone en ligne droite s'allume au sol devant le golem, souvent vers un joueur au hasard. Faites un pas de côté pour en sortir.", court: "Ligne au sol : pas de côté"}
+
+  gardien-inevitables:
+    titre: "Les coups qu'on ne peut pas éviter"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    consignes:
+      tank: {long: "Oblitération (Obliterate) blesse tout le groupe. Crâne de pierre (Stone Skull) : il frappe un joueur au hasard, le repousse et l'étourdit 3 secondes. Ni l'un ni l'autre ne s'esquive. Un vieux guide conseille de tenir le golem à l'écart du reste du groupe.", court: "Rien à esquiver : tenez le golem"}
+      soin: {long: "Oblitération (Obliterate) blesse tout le groupe : soignez tout le monde. Crâne de pierre (Stone Skull) frappe un joueur au hasard, le repousse et l'étourdit 3 secondes : surveillez la vie de tous, pas seulement celle du tank, car ce golem s'en prend à n'importe qui.", court: "Soignez tout le groupe"}
+      dps: {long: "Oblitération (Obliterate) blesse tout le groupe. Crâne de pierre (Stone Skull) frappe un joueur au hasard, le repousse et l'étourdit 3 secondes. Ni l'un ni l'autre ne s'esquive : si c'est vous, revenez simplement au combat.", court: "Repoussé : revenez au combat"}
+
+  # --- normal : adjudicateur (version du patch 7.2)
+  adj-coups:
+    titre: "Les coups annoncés"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    consignes:
+      tank: {long: "Obscurité juge (Looming Judgment) : un coup très fort pour vous seul, annoncé par une barre d'incantation. Lancez une action défensive avant la fin. Obscurité traîtresse (Creeping Darkness) blesse tout le groupe, on ne peut pas l'éviter.", court: "Obscurité juge : action défensive"}
+      soin: {long: "Obscurité juge (Looming Judgment) frappe très fort le tank : remontez sa vie avant la fin de l'incantation. Obscurité traîtresse (Creeping Darkness) blesse tout le groupe : soignez tout le monde.", court: "Tank, puis tout le groupe"}
+      dps: {long: "Obscurité juge (Looming Judgment) ne vise que le tank. Obscurité traîtresse (Creeping Darkness) blesse tout le groupe, on ne peut pas l'éviter : continuez à frapper.", court: "Rien à esquiver, continuez"}
+
+  adj-sceptres:
+    titre: "Les sceptres qui tirent"
+    quand: "Première invocation, annoncée par un message"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 38}
+      dangers:
+        - {forme: bande, x1: 30, y1: 56, x2: 72, y2: 70, largeur: 6}
+      objets:
+        - {x: 30, y: 56, etiquette: "sceptre"}
+        - {x: 70, y: 50, etiquette: "sceptre"}
+      fleches: [[58, 66, 54, 76]]
+      roles: {tank: [[50, 28]], soin: [[58, 66]], dps: [[38, 50], [62, 44]]}
+    consignes:
+      tank: {long: "Invocation (Summon) : deux sceptres de mithril (Mythril Verge) apparaissent au sol. Ils tirent sur des joueurs au hasard Ligne du sceptre (Verge Line), une zone bleue en ligne droite : sortez-en. Chaque tir les rend plus rapides, et au sixième ils explosent, Auto-destruction (Self-destruct), en blessant gravement tout le groupe. Gardez le boss sur vous pendant que les DPS les détruisent. D'après un guide, une invocation plus tardive en fait venir quatre de cette sorte.", court: "Sceptres : sortez des lignes bleues"}
+      soin: {long: "Invocation (Summon) : deux sceptres de mithril (Mythril Verge) apparaissent au sol et tirent sur des joueurs au hasard une zone bleue en ligne droite, Ligne du sceptre (Verge Line) : sortez-en et soignez ceux qui sont touchés. Si un sceptre survit à six tirs, il explose et blesse gravement tout le groupe. D'après un guide, une invocation plus tardive en fait venir quatre de cette sorte.", court: "Sceptres : sortez des lignes bleues"}
+      dps: {long: "Invocation (Summon) : deux sceptres de mithril (Mythril Verge) apparaissent au sol. Lâchez le boss et détruisez-les tout de suite, en sortant des lignes bleues qu'ils tirent, Ligne du sceptre (Verge Line). Chaque tir les rend plus rapides, et au sixième ils explosent, Auto-destruction (Self-destruct), en blessant gravement tout le groupe. D'après un guide, une invocation plus tardive en fait venir quatre de cette sorte.", court: "Sceptres : détruisez-les vite"}
+
+  adj-chaines:
+    titre: "Les chaînes"
+    quand: "Deuxième invocation"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 28, y: 30, etiquette: "sceptre"}
+        - {x: 72, y: 30, etiquette: "sceptre"}
+        - {x: 28, y: 70, etiquette: "sceptre"}
+        - {x: 72, y: 70, etiquette: "sceptre"}
+      roles: {tank: [[35, 36]], soin: [[65, 36]], dps: [[35, 64], [65, 64]]}
+    consignes:
+      tous: {long: "Quatre sceptres de mithril (Mythril Verge) apparaissent, un par coin, et chacun enchaîne un joueur : vous êtes étourdi un instant, tiré vers votre sceptre, puis incapable de vous déplacer. Chaque sceptre prépare alors Pouls du sceptre (Verge Pulse), une longue incantation d'une vingtaine de secondes dont la zone en ligne tue sur le coup le joueur enchaîné. Un seul moyen d'en sortir : détruisez le sceptre qui vous tient, quel que soit votre rôle, soigneur et tank compris. Une fois libre, sortez de la ligne et allez aider celui qui n'a pas fini.", court: "Enchaîné : détruisez votre sceptre"}
+
+  adj-tenebres:
+    titre: "Le grand cône et le cercle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 140, ouverture: 110, rayon: 40}
+        - {forme: cercle, x: 36, y: 56, r: 8}
+      fleches: [[58, 58, 44, 34]]
+      roles: {tank: [[50, 34]], soin: [[58, 58]], dps: [[40, 40], [36, 56]]}
+    consignes:
+      tous: {long: "Extra Ténèbres (Dark II) : une très grande zone en cône part du boss vers un joueur au hasard. Sortez-en, et ne restez pas trop loin du boss : d'après un guide, le cône s'esquive plus facilement de près. Obscurité (Dark) : une petite zone en cercle s'allume là où se tient un joueur ; sortez-en.", court: "Grand cône : sortez-en, restez près"}
+
+  # --- brutal : adjudicateur endommagé
+  endo-noyau:
+    titre: "Le membre qui brille en rouge"
+    quand: "Chaque fois que le boss se relève, trois fois"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Ce golem porte trois membres que l'on peut cibler : la tête, le bras et la queue de l'adjudicateur. Chaque fois qu'il se relève, l'un des trois brille d'une lueur rouge pendant quelques secondes : c'est celui-là, et lui seul, qu'il faut détruire. Frapper un autre membre ne fait pas avancer le combat. Après trois membres détruits, il n'en reste plus : on frappe alors le corps jusqu'à la fin.", court: "Détruisez le membre qui brille rouge"}
+      soin: {long: "Ce golem porte trois membres que l'on peut cibler : la tête, le bras et la queue de l'adjudicateur. Chaque fois qu'il se relève, l'un des trois brille en rouge quelques secondes : c'est celui que le groupe doit détruire. Si vous attaquez entre deux soins, visez le même.", court: "Visez le membre qui brille rouge"}
+      dps: {long: "Ce golem porte trois membres que l'on peut cibler : la tête, le bras et la queue de l'adjudicateur. Chaque fois qu'il se relève, regardez lequel brille d'une lueur rouge pendant quelques secondes : c'est celui-là, et lui seul, qu'il faut détruire. Frapper un autre membre ne fait pas avancer le combat. Après trois membres détruits, on frappe le corps jusqu'à la fin.", court: "Détruisez le membre qui brille rouge"}
+
+  endo-araignees:
+    titre: "Les ennemis qui sortent du boss"
+    quand: "Après chaque membre détruit"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Le bon membre détruit, le boss s'effondre et des ennemis apparaissent, des araignées des ruines (Ruins Crawler). Attirez-les sur vous : le boss ne se relève qu'une fois qu'ils sont morts.", court: "Boss à terre : prenez les ennemis"}
+      soin: {long: "Le bon membre détruit, le boss s'effondre et de petits ennemis apparaissent. Le groupe les tue, puis le boss se relève : surveillez surtout la vie du tank pendant ce temps.", court: "Boss à terre : soignez le tank"}
+      dps: {long: "Le bon membre détruit, le boss s'effondre et des ennemis apparaissent, des araignées des ruines (Ruins Crawler). Tuez-les vite : le boss ne se relève qu'ensuite.", court: "Boss à terre : tuez les ennemis"}
+
+  endo-tourbillon:
+    titre: "Le tourbillon de sable"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 55, r: 22}
+      fleches: [[50, 55, 82, 55]]
+      roles: {dps: [[50, 55]]}
+    consignes:
+      tous: {long: "Un grand tourbillon de sable (Shifting Sands dans les guides) se forme au sol, sous un joueur. Qui y reste s'enfonce peu à peu et finit par mourir, au bout d'une dizaine de secondes d'après un guide. Sortez-en tout de suite, quoi que vous soyez en train de faire.", court: "Tourbillon : sortez tout de suite"}
+
+  endo-boule:
+    titre: "Le joueur marqué d'une flèche"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 86, y: 72, r: 12}
+      fleches: [[56, 56, 82, 70]]
+      roles: {tank: [[50, 30]], soin: [[40, 58]], dps: [[44, 46], [56, 56]]}
+    consignes:
+      tank: {long: "Poussière redevient poussière (Dust to Dust) : un joueur au hasard reçoit une marque au-dessus de la tête (une flèche d'après les guides). Peu après, une boule de sable se pose là où il se trouve et y reste, en blessant régulièrement tout ce qui l'entoure. Si c'est vous, allez la déposer au bord de la salle, puis ramenez le boss au milieu.", court: "Marqué : allez au bord de la salle"}
+      soin: {long: "Poussière redevient poussière (Dust to Dust) : un joueur au hasard reçoit une marque au-dessus de la tête (une flèche d'après les guides). Peu après, une boule de sable se pose là où il se trouve et y reste, en blessant régulièrement tout ce qui l'entoure. Si c'est vous, courez au bord de la salle, attendez que la boule soit posée, puis revenez. Ne restez jamais près d'une boule.", court: "Marqué : allez au bord de la salle"}
+      dps: {long: "Poussière redevient poussière (Dust to Dust) : un joueur au hasard reçoit une marque au-dessus de la tête (une flèche d'après les guides). Peu après, une boule de sable se pose là où il se trouve et y reste, en blessant régulièrement tout ce qui l'entoure. Si c'est vous, courez au bord de la salle, attendez que la boule soit posée, puis revenez. Ne restez jamais près d'une boule.", court: "Marqué : allez au bord de la salle"}
+
+  endo-cone:
+    titre: "Le cône sans marque"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Explosion sableuse (Sandblast) frappe en cône devant le boss, sans marque au sol. Gardez le boss tourné vers le mur, à l'opposé du groupe. Les guides ne s'accordent pas sur sa cible, vous ou un joueur au hasard.", court: "Cône sans marque : boss vers le mur"}
+      soin: {long: "Explosion sableuse (Sandblast) frappe en cône devant le boss, sans marque au sol. Ne restez pas devant lui.", court: "Pas devant le boss"}
+      dps: {long: "Explosion sableuse (Sandblast) frappe en cône devant le boss, sans marque au sol. Restez derrière lui ou sur le côté.", court: "Pas devant le boss"}
+
+  # --- brutal : pampa impératrice
+  pampa-vagues:
+    titre: "Les petits pampas"
+    quand: "Par vagues, tout le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Des pampas soldats (Sabotender Soldado), de petits cactus, arrivent par vagues. Attirez-les sur vous et gardez-les groupés, pour que les DPS les frappent tous ensemble. 3000 aiguilles (3000 Needles) allume une zone en cercle au sol : sortez-en.", court: "Vagues : attirez-les près du boss"}
+      soin: {long: "Des pampas soldats (Sabotender Soldado), de petits cactus, arrivent par vagues. 3000 aiguilles (3000 Needles) allume une zone en cercle au sol : sortez-en et soignez ceux qui sont touchés.", court: "Cercles au sol : sortez"}
+      dps: {long: "Des pampas soldats (Sabotender Soldado), de petits cactus, arrivent par vagues. Tuez-les avec vos attaques de zone, regroupés autour du tank, et sortez de la zone en cercle de 3000 aiguilles (3000 Needles). Gardez un œil sur la barre d'incantation du boss.", court: "Vagues : attaques de zone"}
+
+  pampa-cent-mille:
+    titre: "L'incantation qu'il faut casser"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "100 000 aiguilles (100,000 Needles) : une très longue incantation, une vingtaine de secondes. Si elle va au bout, tout le groupe est vaincu. Aucune action d'interruption ne l'arrête : il faut infliger assez de dégâts au boss pendant l'incantation. Dès qu'elle commence, frappez le boss vous aussi, sans lâcher les pampas que vous tenez. D'après un guide, le jeu annonce l'avancée de l'incantation à 25, 50 et 75 % : à 50 %, tout le monde doit être sur le boss.", court: "100 000 aiguilles : frappez le boss"}
+      soin: {long: "100 000 aiguilles (100,000 Needles) : une très longue incantation, une vingtaine de secondes. Si elle va au bout, tout le groupe est vaincu. Seuls des dégâts suffisants sur le boss l'arrêtent : si la vie du groupe le permet, frappez-le vous aussi.", court: "100 000 aiguilles : frappez le boss"}
+      dps: {long: "100 000 aiguilles (100,000 Needles) : une très longue incantation, une vingtaine de secondes. Si elle va au bout, tout le groupe est vaincu. Aucune action d'interruption ne l'arrête : il faut infliger assez de dégâts au boss pendant l'incantation. Dès qu'elle commence, lâchez les petits pampas et frappez le boss avec tout ce que vous avez. D'après un guide, le jeu annonce l'avancée de l'incantation à 25, 50 et 75 % : à 50 %, tout le monde doit être sur le boss.", court: "100 000 aiguilles : tout sur le boss"}
+
+  pampa-champion:
+    titre: "Le gros pampa qui vise le soigneur"
+    quand: "Troisième vague"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Un pampa champion (Sabotender Campeador), plus gros que les autres, arrive avec la troisième vague et s'en prend au soigneur, quoi que vous fassiez d'après les guides. Quand le soigneur l'amène près de vous, frappez-le avec les autres.", court: "Gros pampa : frappez-le"}
+      soin: {long: "Un pampa champion (Sabotender Campeador), plus gros que les autres, arrive avec la troisième vague et vous suit. D'après un guide, il ne frappe pas fort : amenez-le près du tank et des DPS pour qu'ils le tuent avec le reste, et continuez à soigner.", court: "Gros pampa : amenez-le au groupe"}
+      dps: {long: "Un pampa champion (Sabotender Campeador), plus gros que les autres, arrive avec la troisième vague et s'en prend au soigneur. Tuez-le avec les autres.", court: "Gros pampa : tuez-le"}
+
+  pampa-garde:
+    titre: "Le garde qui protège le boss"
+    quand: "Quatrième vague"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tous: {long: "Un pampa garde (Sabotender Guardia) arrive seul et protège le boss avec Cactugarde (Cactguard) : tant qu'il vit, le groupe n'arrive pas à casser 100 000 aiguilles. Tuez-le en priorité, avant tout le reste, puis retournez tout de suite sur le boss, dont l'incantation a déjà commencé.", court: "Pampa garde d'abord, puis le boss"}
+
+  # --- brutal : adjoint de la Gardienne
+  adjoint-malediction:
+    titre: "La malédiction qui se cumule"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Presque tout ce que fait ce boss pose un cumul de Malédiction d'Azeyma (Curse of the Mummy). À quatre cumuls, vous perdez le contrôle de votre personnage : il court s'enfermer dans un sarcophage, puis traverse la salle avec les momies avant de vous revenir. Ce n'est pas mortel, mais pendant ce temps vous ne faites rien et le boss s'en prend à un autre joueur. Tout le combat consiste à éviter ces cumuls. Gardez une action défensive pour le cas où le soigneur serait momifié.", court: "4 cumuls : vous perdez la main"}
+      soin: {long: "Presque tout ce que fait ce boss pose un cumul de Malédiction d'Azeyma (Curse of the Mummy). À quatre cumuls, le joueur perd le contrôle de son personnage : il court s'enfermer dans un sarcophage, puis traverse la salle avec les momies avant de redevenir lui-même. Ce n'est pas mortel, mais un soigneur momifié ne soigne plus : évitez les cumuls avant tout. Un joueur momifié en donne aussi à ceux qu'il touche : écartez-vous de sa course.", court: "4 cumuls : vous perdez la main"}
+      dps: {long: "Presque tout ce que fait ce boss pose un cumul de Malédiction d'Azeyma (Curse of the Mummy). À quatre cumuls, vous perdez le contrôle de votre personnage : il court s'enfermer dans un sarcophage, puis traverse la salle avec les momies avant de vous revenir. Ce n'est pas mortel, mais vous ne faites rien pendant ce temps. Un joueur momifié donne aussi des cumuls à ceux qu'il touche : écartez-vous de sa course.", court: "4 cumuls : vous perdez la main"}
+
+  adjoint-momies:
+    titre: "Les momies qui traversent la salle"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tous: {long: "Des rangées de sarcophages apparaissent au bord de la salle, sur une flaque rouge sombre. Quelques secondes plus tard, des momies en sortent et traversent la salle en ligne droite. Chaque momie qui vous touche vous donne un cumul, et rester sur la flaque aussi. On ne peut pas les combattre. Tournez la caméra pour voir d'où elles vont partir, puis placez-vous hors de leurs couloirs ; un guide conseille de voir la salle comme une grille de trois cases sur trois et de chercher la case qu'aucune rangée ne vise.", court: "Momies : hors de leur couloir"}
+
+  adjoint-taillade:
+    titre: "La ligne devant le boss"
+    quand: "Pendant le combat, souvent plusieurs fois de suite"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: bande, x1: 50, y1: 40, x2: 78, y2: 88, largeur: 10}
+      fleches: [[64, 64, 50, 70]]
+      roles: {tank: [[50, 30]], soin: [[38, 62]], dps: [[40, 46], [64, 64]]}
+    consignes:
+      tank: {long: "Taillade de rancune (Light of Anathema) : le boss se tourne vers un joueur au hasard et frappe une longue zone en ligne droite devant lui, qui donne des cumuls. Sortez-en par le côté ; d'après un guide, on l'évite aussi en passant derrière lui pendant l'incantation. Poussée de colère (Flurry of Rage) est, d'après les guides, un coup en cône devant lui, vers un joueur au hasard selon l'un d'eux : ne restez pas devant lui.", court: "Ligne : sortez par le côté"}
+      soin: {long: "Taillade de rancune (Light of Anathema) : le boss se tourne vers un joueur au hasard et frappe une longue zone en ligne droite devant lui, qui donne des cumuls. Sortez-en par le côté, plusieurs fois de suite s'il recommence ; d'après un guide, on l'évite aussi en passant derrière lui pendant l'incantation. Ne restez pas non plus devant lui : Poussée de colère (Flurry of Rage) y frappe en cône d'après les guides.", court: "Ligne : sortez par le côté"}
+      dps: {long: "Taillade de rancune (Light of Anathema) : le boss se tourne vers un joueur au hasard et frappe une longue zone en ligne droite devant lui, qui donne des cumuls. Sortez-en par le côté, plusieurs fois de suite s'il recommence ; d'après un guide, on l'évite aussi en passant derrière lui pendant l'incantation. Ne restez pas non plus devant lui : Poussée de colère (Flurry of Rage) y frappe en cône d'après les guides.", court: "Ligne : sortez par le côté"}
+
+  adjoint-lien:
+    titre: "Le rayon qui relie un joueur au boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-temple-enseveli-de-qarn.md#qarn-brutal"
+    consignes:
+      tank: {long: "Le boss se relie à un joueur au hasard par un rayon : ce joueur reçoit un cumul toutes les trois secondes environ, donc quatre en peu de temps. Étourdir le boss coupe le rayon : utilisez Coup bas (Low Blow) dès que vous le voyez.", court: "Rayon : Coup bas sur le boss"}
+      soin: {long: "Le boss se relie à un joueur au hasard par un rayon : ce joueur reçoit un cumul toutes les trois secondes environ. Un étourdissement du boss coupe le rayon ; d'après un guide, le joueur relié peut aussi le rompre en s'éloignant du boss en courant, avec Sprint (Sprint).", court: "Relié : éloignez-vous, Sprint"}
+      dps: {long: "Le boss se relie à un joueur au hasard par un rayon : ce joueur reçoit un cumul toutes les trois secondes environ. Étourdir le boss coupe le rayon : si vous jouez au corps à corps, utilisez Fauchage de jambe (Leg Sweep). Si c'est vous qui êtes relié, un guide conseille de vous éloigner du boss en courant, avec Sprint (Sprint).", court: "Rayon : étourdissez le boss"}
