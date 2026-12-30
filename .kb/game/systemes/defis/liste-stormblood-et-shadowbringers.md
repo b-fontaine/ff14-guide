@@ -6,7 +6,7 @@ resume: "Tous les défis de Stormblood et Shadowbringers : niveaux 70 et 80, bru
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-29
+maj: 2026-12-30
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -33,7 +33,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Le Nid des Lamentations — Hells' Kier | 70 | 355 | 8 |
 | L'Îlot des Amertumes — the Wreath of Snakes | 70 | 365 | 8 |
 
-### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|
 | La Crique aux tributs (extrême) — the Pool of Tribute (Extreme) | 70 | 300 | 8 |
@@ -57,7 +57,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Castrum Marinum | 80 | 485 | 8 |
 | Le Tillac des Cirrus — the Cloud Deck | 80 | 495 | 8 |
 
-### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|
 | La Valse du Monarque (extrême) — the Dancing Plague (Extreme) | 80 | 430 | 8 |

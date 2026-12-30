@@ -20,7 +20,7 @@ Les raids sont les contenus de groupe les plus longs. Notes du sujet :
 - [[game.systemes.raids.liste-raids-a-8-recents]] : Éden, Pandæmonium, Arcadion (niveaux 80, 90, 100).
 - [[game.systemes.raids.raids-alliance]] : raids à 24 joueurs, comment ça marche.
 - [[game.systemes.raids.liste-raids-alliance]] : les six séries et le raid chaotique, avec quêtes de départ.
-- [[game.systemes.raids.sadique-et-fatal]] : les deux difficultés au-dessus, hors périmètre.
+- [[game.systemes.raids.sadique-et-fatal]] : les deux difficultés au-dessus ; le sadique, difficile et facultatif, est guidé sur le site, le fatal reste hors périmètre.
 - [[game.systemes.raids.butin-hebdomadaire]] : limites par semaine.
 - [[game.instances.alexander-poing-du-pere.carrefour]] : le guide d'Alexander - Le Poing du Père, normal et sadique.
 
