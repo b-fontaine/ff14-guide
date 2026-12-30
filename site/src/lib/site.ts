@@ -112,3 +112,8 @@ export function cartePrete(id: string | null | undefined): boolean {
 export function urlCarte(id: string): string {
   return u('cartes/' + CARTES[id].fichier);
 }
+
+/** Adresse du recadrage d'une salle, ou null si le fichier manque dans public/cartes/ à la construction. */
+export function urlSalle(fichier: string): string | null {
+  return existsSync(join(process.cwd(), 'public', 'cartes', fichier)) ? u('cartes/' + fichier) : null;
+}
