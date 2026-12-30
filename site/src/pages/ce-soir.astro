@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cesoir, parcours, vol, meta, u } from '../lib/site';
+import { cesoir, parcours, vol, meta, guides, u } from '../lib/site';
 import { cibleDeblocage } from '../lib/ce-soir';
 
 // Tout est rendu ici : toutes les lignes possibles, toutes les étapes candidates. Le script masque et ordonne.
@@ -24,6 +24,8 @@ const TUILES = [
   { id: 'confort', titre: 'Qualité de vie', ids: uniques(cesoir.tuiles.confort), lien: 'parcours/', libelle: 'Tout le parcours' },
   { id: 'gold-saucer', titre: 'Soirée Gold Saucer', ids: uniques(cesoir.tuiles.gold_saucer), lien: 'parcours/', libelle: 'Tout le parcours' },
 ];
+// Au niveau maximum, la tuile « Monter en niveau » renvoie vers les autres jobs et vers la note du guide sur le sujet.
+const guideAutresJobs = guides.find((g) => g.id === 'game.guides.niveau-max.monter-ses-autres-jobs');
 const essaiOk = (ext: number) => ext <= meta.essai.ext_max;
 const zones = vol.map((z) => ({
   id: z.id,
@@ -74,6 +76,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
           </div>
           <p class="cs-vide" data-carnet-sans-profil hidden>Réglez votre profil pour voir les rendez-vous à votre portée.</p>
           <p class="cs-vide" data-carnet-vide hidden>Aucune ligne choisie. « Choisir mes lignes » permet d'en ajouter.</p>
+          <div class="cs-table-zone" data-carnet-zone>
           <table class="cs-table" data-carnet>
             <caption class="visuellement-cache">Rendez-vous des sept derniers jours de jeu ; seule la colonne de ce soir se coche.</caption>
             <thead>
@@ -138,6 +141,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
               </tbody>
             ))}
           </table>
+          </div>
         </section>
       </div>
 
@@ -207,6 +211,24 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
                   );
                 })}
                 {t.id === 'niveau' && (
+                  <li class="cs-etape cs-etape--lien" data-niveau-max hidden>
+                    <span class="cs-puce-lien" aria-hidden="true"></span>
+                    <span class="cs-etape-texte">
+                      <a href={u('jobs/')}>Monter un autre job</a>
+                      <span class="cs-detail">Sur la page Jobs</span>
+                    </span>
+                  </li>
+                )}
+                {t.id === 'niveau' && guideAutresJobs && (
+                  <li class="cs-etape cs-etape--lien" data-niveau-max hidden>
+                    <span class="cs-puce-lien" aria-hidden="true"></span>
+                    <span class="cs-etape-texte">
+                      <a href={u(`notes/${guideAutresJobs.chemin}/`)}>{guideAutresJobs.titre}</a>
+                      <span class="cs-detail">Guide</span>
+                    </span>
+                  </li>
+                )}
+                {t.id === 'niveau' && (
                   <li class="cs-etape cs-etape--lien" data-ajout-carnet hidden>
                     <span class="cs-puce-lien" aria-hidden="true"></span>
                     <span class="cs-etape-texte">
@@ -264,15 +286,29 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
 </Base>
 
 <style>
-  /* Au-dessus de 1250 px, la page prend la largeur de l'écran et sa taille de texte suit la largeur de la fenêtre,
-     pour garder la même composition, sans défilement, en 1080p et en 1440p. */
+  /* Au-dessus de 1250 px, la page remplit l'écran : sa taille de texte suit la plus contraignante de la largeur et
+     de la hauteur de la fenêtre, et ses deux colonnes s'étirent jusqu'au pied de page. Même composition, sans
+     défilement, en 1080p et en 1440p, plein écran ou non. */
   @media (min-width: 1250px) {
     :global(html:has(.cs-page)) {
-      font-size: clamp(15px, 0.83vw, 22px);
+      font-size: clamp(15px, min(0.95vw, 1.85vh), 26px);
     }
     :global(main:has(.cs-page)) {
       max-width: 118rem;
       padding: 0.7rem 1.5rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+    }
+    /* L'en-tête s'aligne sur la page, qui est plus large que le reste du site. */
+    :global(body:has(.cs-page) .entete-ligne),
+    :global(body:has(.cs-page) .nav) {
+      max-width: 118rem;
+    }
+    :global(body:has(.cs-page) .entete-ligne) {
+      padding-inline: 1.5rem;
+    }
+    :global(body:has(.cs-page) .nav ul) {
+      padding-inline: 1.5rem;
     }
     :global(body:has(.cs-page) .pied-interieur) {
       max-width: 118rem;
@@ -291,6 +327,9 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     .cs-page {
       font-size: 1rem;
       line-height: 1.4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
   }
 
@@ -723,8 +762,34 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
   }
 
   @media (min-width: 1250px) {
+    /* Les deux colonnes prennent toute la hauteur restante ; le carnet et les tuiles se la partagent. */
     .cs-plan {
       grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+      flex: 1;
+      align-items: stretch;
+    }
+    .cs-col {
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .cs-carnet {
+      display: flex;
+      flex-direction: column;
+    }
+    /* Le carnet s'étire, mais pas au-delà d'une hauteur confortable par ligne : avec peu de lignes, elles ne
+       gonflent pas pour remplir la carte. Le nombre de lignes affichées est posé par le script. */
+    .cs-table-zone {
+      flex: 1;
+      min-height: 0;
+      max-height: calc(var(--cs-lignes, 8) * 4.2rem + 7rem);
+    }
+    .cs-table {
+      height: 100%;
+    }
+    .cs-section {
+      height: 1px;
+    }
+    .cs-tuiles {
+      grid-auto-rows: minmax(0, 1fr);
     }
     .cs-bandeau {
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -891,6 +956,7 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
 
   // --- Carnet
   function rendreCarnet(p: Profil, j: Journal, affichees: RendezVous[], faits: Set<string>, jour: string, semaine: string) {
+    document.querySelector<HTMLElement>('[data-carnet-zone]')?.style.setProperty('--cs-lignes', String(affichees.length));
     const jours7 = joursJusqua(jour, 7);
     const jours30 = joursJusqua(jour, 30);
     const sem4 = semainesJusqua(semaine, 4);
@@ -1019,9 +1085,12 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     $('[data-tuile-compte]', t).textContent = haut === null ? `niveau ${p.niveau}` : `${p.niveau} → ${haut}`;
     barre(t, haut === null ? 1 : (p.niveau - bas) / (haut - bas));
     $('[data-plus-un]', t).hidden = haut === null;
+    // Plus de niveau à gagner sur ce job (niveau maximum, ou plafond de l'essai gratuit) : la tuile propose les autres jobs.
+    const auMax = haut === null;
+    for (const li of $$('[data-niveau-max]', t)) li.hidden = !auMax;
     vide(
       t,
-      r.visibles.length || !ajout.hidden
+      r.visibles.length || !ajout.hidden || auMax
         ? null
         : r.carnet.length
           ? phraseCarnet(r.carnet)
