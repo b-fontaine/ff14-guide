@@ -21,7 +21,7 @@ Le Vigile de Pierre (*The Stone Vigil*) est un donjon de A Realm Reborn, une for
 - Le Vigile de Pierre (brutal) : niveau 50, IL 70, 4 joueurs `[O]`, ouvert par « La reprise du Vigile de Pierre » (*Blood for Stone*), auprès de Faillicie à Mor Dhona `[V]` ; pas de Renforts `[V]`. Boss : Gorynich, Cuca Fera et Gilvéganos (*Giruveganaus*) `[V]`. Cuca Fera ne craint presque que les canons anti-dragon (*Bertha*) de la salle `[V]` ; Gilvéganos attaque les joueurs au hasard, sans marque au sol `[V]`.
 - Aucune source lue ne donne les coordonnées des boss. Sur la carte du guide, les boss du normal sont placés dans les salles que nomment les objectifs du donjon (Barbacane, Cloison droite) et dans la dernière salle du plan, ce qui reste à confirmer en jeu `[?]`.
 
-Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/vigile-de-pierre.yaml` et publiée sur la page `/instances/vigile-de-pierre/` une fois relue (fiche en brouillon). Les faits et leurs sources sont dans `sources/game/instances-vigile-de-pierre.md`. Le trajet du brutal n'est pas tracé et ses boss ne sont pas situés sur la carte : aucune source lue ne le permet.
+Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/vigile-de-pierre.yaml` et publiée sur la page `/instances/vigile-de-pierre/`. Les faits et leurs sources sont dans `sources/game/instances-vigile-de-pierre.md`. Le trajet du brutal n'est pas tracé et ses boss ne sont pas situés sur la carte : aucune source lue ne le permet.
 
 Voir aussi :
 
