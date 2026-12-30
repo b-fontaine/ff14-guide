@@ -42,7 +42,7 @@ export function ecrireIl(stockage: Stockage, valeur: unknown): number | null {
 
 /** Indice de la prochaine marche à viser : la première dont le seuil dépasse `il`, sinon celle qui suit la dernière marche à seuil. */
 export function marcheEchelle(il: number | null, echelle: { min?: number | null }[]): number | null {
-  if (il === null) return null;
+  if (il === null || !ilValide(il)) return null;
   let derniere = -1;
   for (let i = 0; i < echelle.length; i++) {
     const min = echelle[i].min;

@@ -48,6 +48,13 @@ test('marcheEchelle : une marche sans seuil vaut null comme absent', () => {
   assert.equal(marcheEchelle(null, echelle), null);
 });
 
+test('marcheEchelle : un niveau d’objet hors bornes ne vise aucune marche', () => {
+  const echelle = [{}, { min: 750 }, { min: 780 }, {}, {}];
+  assert.equal(marcheEchelle(500, echelle), null);
+  assert.equal(marcheEchelle(801, echelle), null);
+  assert.equal(marcheEchelle(NaN, echelle), null);
+});
+
 test('ecrireIl : valeurs hors bornes ou illisibles', () => {
   for (const v of ['', 'abc', 689, 801, null]) assert.equal(ecrireIl(memoire(), v), null);
 });
