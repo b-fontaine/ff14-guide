@@ -46,7 +46,7 @@ RECOLTEURS = {"MIN", "BTN", "PÊC"}
 SLUG_JOB = {"dresseur": "beastmaster"}
 PREMIER_CHAPITRE = [0, 3, 6, 8, 11, 13]  # premier chapitre d'épopée de chaque extension
 VOL_ARR = "The Ultimate Weapon"  # quête d'épopée qui ouvre le vol dans A Realm Reborn
-# Le jeu ne donne pas le point de départ de cette quête : PNJ, lieu et coordonnées viennent de
+# Repli si aucune des quêtes de ce nom n'a de point de départ dans le jeu : PNJ, lieu et coordonnées de
 # .kb/game/vol/a-realm-reborn/deblocage.md, où ils sont étiquetés [V].
 VOL_ARR_DEPART = {"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0}
 
@@ -473,11 +473,13 @@ def main():
         avert.append(f"collections : {len(absentes)} montures de la base absentes du catalogue")
 
     # --- quête d'épopée qui ouvre le vol dans A Realm Reborn
-    arr = min(par_en.get(norm(VOL_ARR), []), key=lambda q: (q["niv"], q["id"]), default=None)
-    if arr is None:
+    # Le jeu a plusieurs quêtes de ce nom ; une seule porte le point de départ.
+    homonymes = sorted(par_en.get(norm(VOL_ARR), []), key=lambda q: (q["niv"], q["id"]))
+    if not homonymes:
         sys.exit(f"vol : quête « {VOL_ARR} » inconnue du jeu")
+    lieux_connus = lire_lieux([q["id"] for q in homonymes])
+    arr = next((q for q in homonymes if lieux_connus.get(str(q["id"]), {}).get("x") is not None), homonymes[0])
     vol_arr = fiche(arr)
-    lieux_connus = lire_lieux([arr["id"]])
     depart = lieux_connus.get(str(arr["id"]), {})
     if depart.get("x") is None:
         depart = depart_sur_carte(VOL_ARR_DEPART, lieux_connus)
