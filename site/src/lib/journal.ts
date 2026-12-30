@@ -79,9 +79,12 @@ export function lireJournal(ids: Iterable<string>): Journal {
   return j;
 }
 
-/** Série de soirs consécutifs : la courante tient si le dernier soir est aujourd'hui ou hier. */
+/**
+ * Série de soirs consécutifs : la courante tient si le dernier soir est aujourd'hui ou hier. Les soirs postérieurs à
+ * `aujourdhui` (horloge fausse) sont ignorés.
+ */
 export function serie(soirs: Set<string>, aujourdhui: string): { courante: number; record: number } {
-  const tries = [...soirs].sort();
+  const tries = [...soirs].filter((s) => s <= aujourdhui).sort();
   let record = 0;
   let longueur = 0;
   for (let i = 0; i < tries.length; i++) {

@@ -118,7 +118,7 @@ def test_ce_soir_reference_inconnue_avertit_et_n_ecrit_pas(rdv, mot):
     assert len(avert) == 1 and mot in avert[0] and rdv["id"] in avert[0]
 
 
-@pytest.mark.parametrize("ident", ["Majuscule", "avec|barre", "a@b", "", "é"])
+@pytest.mark.parametrize("ident", ["Majuscule", "avec|barre", "a@b", "", "é", "fin\n"])
 def test_ce_soir_identifiant_invalide(ident):
     donnees, avert = ce_soir(_section([{"id": ident, "rythme": "jour", "titre": "T", "phrase": "P"}]), [], MISSIONS)
     assert donnees["rendez_vous"] == [] and len(avert) == 1

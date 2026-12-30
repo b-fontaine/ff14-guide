@@ -4,10 +4,13 @@ import {
   MAX_ETAPES,
   MAX_LIGNES,
   aDebloquer,
+  cibleDeblocage,
+  deblocageACocher,
   etapes,
   lignes,
   ouverte,
   palier,
+  parQuoiCommencer,
   plafond,
   proposees,
   titreExtension,
@@ -93,10 +96,10 @@ test('etapes', () => {
   ]);
   const portee = (e: { niv: number }) => e.niv < 50;
   const r = etapes(['a', 'b', 'c', 'd', 'inconnu'], fiches, new Set(['a']), portee);
-  assert.deepEqual(r, { visibles: ['b', 'c'], faites: 1, aPortee: 3, plusTard: 1 });
+  assert.deepEqual(r, { visibles: ['b', 'c'], faites: 1, aPortee: 3, plusTard: 1, carnet: [] });
   const tout = etapes(['a', 'b', 'c'], fiches, new Set(['a', 'b', 'c']), portee);
   assert.deepEqual(tout.visibles, []);
-  assert.deepEqual(etapes([], fiches, new Set(), portee), { visibles: [], faites: 0, aPortee: 0, plusTard: 0 });
+  assert.deepEqual(etapes([], fiches, new Set(), portee), { visibles: [], faites: 0, aPortee: 0, plusTard: 0, carnet: [] });
 });
 
 test('palier et plafond', () => {
@@ -117,4 +120,61 @@ test('titreExtension', () => {
   assert.deepEqual(titreExtension(2, ext), { verbe: 'Préparer', nom: 'Shadowbringers' });
   assert.deepEqual(titreExtension(5, ext), { verbe: 'Terminer', nom: 'Dawntrail' });
   assert.deepEqual(titreExtension(0, ext), { verbe: 'Préparer', nom: 'Heavensward' });
+});
+
+test('deblocageACocher : un seul ouvreur, sinon rien', () => {
+  assert.equal(deblocageACocher(rdv('x', { ouvre: ['p:a'] }), new Set()), 'p:a');
+  assert.equal(deblocageACocher(rdv('x', { ouvre: ['p:a'] }), new Set(['p:a'])), null);
+  assert.equal(deblocageACocher(rdv('x', { ouvre: [] }), new Set()), null);
+  // Plusieurs ouvreurs (peuples alliés) : on ne sait pas lequel le joueur a ouvert.
+  assert.equal(deblocageACocher(rdv('x', { ouvre: ['p:a', 'p:b'] }), new Set()), null);
+});
+
+test("cibleDeblocage : l'entrée, ou la catégorie commune à plusieurs", () => {
+  const cat = (id: string) => ({ 'p:a': 'allies', 'p:b': 'allies', 'p:c': 'depart' } as Record<string, string>)[id];
+  assert.deepEqual(cibleDeblocage(['p:a'], cat), { sorte: 'item', id: 'p:a' });
+  assert.deepEqual(cibleDeblocage(['p:a', 'p:b'], cat), { sorte: 'categorie', id: 'allies' });
+  assert.equal(cibleDeblocage(['p:a', 'p:c'], cat), null);
+  assert.equal(cibleDeblocage(['p:inconnu'], cat), null);
+  assert.equal(cibleDeblocage(['p:a', 'p:inconnu'], cat), null);
+  assert.equal(cibleDeblocage([], cat), null);
+});
+
+test('etapes : les étapes au carnet ne sont pas montrées mais restent comptées', () => {
+  const fiches = new Map<string, Etape>([
+    ['a', { id: 'a', niv: 1, ch: 0, essai: false }],
+    ['b', { id: 'b', niv: 1, ch: 0, essai: false }],
+    ['c', { id: 'c', niv: 99, ch: 0, essai: false }],
+  ]);
+  const portee = (e: { niv: number }) => e.niv < 50;
+  const auCarnet = new Map([['a', 'Ligne A'], ['c', 'Ligne C']]);
+  assert.deepEqual(etapes(['a', 'b', 'c'], fiches, new Set(), portee, auCarnet), {
+    visibles: ['b'], faites: 0, aPortee: 2, plusTard: 1, carnet: ['Ligne A'],
+  });
+  // Cochée, l'étape au carnet compte parmi les faites et ne renvoie plus au carnet.
+  assert.deepEqual(etapes(['a', 'b'], fiches, new Set(['a', 'b']), portee, auCarnet), {
+    visibles: [], faites: 2, aPortee: 2, plusTard: 0, carnet: [],
+  });
+  // Deux étapes ouvertes par la même ligne : son titre une seule fois.
+  const meme = new Map([['a', 'Ligne'], ['b', 'Ligne']]);
+  assert.deepEqual(etapes(['a', 'b'], fiches, new Set(), portee, meme).carnet, ['Ligne']);
+});
+
+test('parQuoiCommencer', () => {
+  const ouverte1 = rdv('o1', { titre: 'Ouverte' });
+  const fermee = rdv('f', { titre: 'À débloquer', ouvre: ['p:f'] });
+  const base = { faitesCeSoir: new Set<string>(), faits: new Set<string>(), etape: null, soirJoue: false };
+  // Une ligne ouverte passe avant une ligne encore à débloquer.
+  assert.equal(parQuoiCommencer({ ...base, duJour: [fermee, ouverte1] }), 'Pour commencer : Ouverte.');
+  assert.equal(parQuoiCommencer({ ...base, duJour: [fermee] }), 'Pour commencer : À débloquer.');
+  assert.equal(parQuoiCommencer({ ...base, duJour: [fermee], faits: new Set(['p:f']) }), 'Pour commencer : À débloquer.');
+  assert.equal(
+    parQuoiCommencer({ ...base, duJour: [ouverte1], etape: 'Étape' }),
+    'Pour commencer : Ouverte. Ensuite : Étape.',
+  );
+  assert.equal(parQuoiCommencer({ ...base, duJour: [ouverte1], faitesCeSoir: new Set(['o1']), etape: 'Étape' }), 'Pour commencer : Étape.');
+  // Rien à proposer : « tout est fait » seulement si le joueur a coché quelque chose ce soir.
+  assert.equal(parQuoiCommencer({ ...base, duJour: [] }), "Rien à proposer ici pour l'instant.");
+  assert.equal(parQuoiCommencer({ ...base, duJour: [], soirJoue: true }), 'Tout est fait pour ce soir.');
+  assert.equal(parQuoiCommencer({ ...base, duJour: [ouverte1], faitesCeSoir: new Set(['o1']), soirJoue: true }), 'Tout est fait pour ce soir.');
 });

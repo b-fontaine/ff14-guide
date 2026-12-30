@@ -80,3 +80,9 @@ test('niveau hors de 1 à 999 : entrée ignorée', () => {
   assert.equal(j.niveaux.size, 0);
   assert.equal(j.niveauxBas.size, 0);
 });
+
+test('série : un soir postérieur à aujourd’hui (horloge fausse) est ignoré', () => {
+  const s = new Set(['2026-12-27', '2026-12-28', '2027-01-05']);
+  assert.deepEqual(serie(s, '2026-12-28'), { courante: 2, record: 2 });
+  assert.deepEqual(serie(new Set(['2027-01-05']), '2026-12-28'), { courante: 0, record: 0 });
+});

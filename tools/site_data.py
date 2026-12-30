@@ -124,7 +124,7 @@ def ce_soir(section, items, missions):
     rendez_vous, vus = [], set()
     for r in section.get("rendez_vous") or []:
         ident = str(r.get("id") or "")
-        if not ID_RENDEZ_VOUS.match(ident):
+        if not ID_RENDEZ_VOUS.fullmatch(ident):
             avert.append(f"ce soir : identifiant de rendez-vous invalide « {ident} »")
             continue
         if ident in vus:

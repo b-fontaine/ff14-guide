@@ -41,6 +41,28 @@ export function aDebloquer(r: RendezVous, faits: Set<string>): string | null {
   return r.ouvre[0];
 }
 
+/**
+ * Coche à poser quand la ligne est cochée : l'ouvreur s'il est unique et pas encore coché. Avec plusieurs ouvreurs
+ * (l'un suffit), on ne sait pas lequel le joueur a ouvert : rien.
+ */
+export function deblocageACocher(r: RendezVous, faits: Set<string>): string | null {
+  return r.ouvre.length === 1 ? aDebloquer(r, faits) : null;
+}
+
+/**
+ * Où mène « à débloquer » : l'entrée si l'ouvreur est unique, sinon la catégorie commune à tous les ouvreurs.
+ * `categorie` rend la catégorie d'une entrée connue, `undefined` sinon.
+ */
+export function cibleDeblocage(
+  ouvre: string[],
+  categorie: (id: string) => string | undefined,
+): { sorte: 'item' | 'categorie'; id: string } | null {
+  const cats = ouvre.map(categorie);
+  if (cats.length === 0 || cats.some((c) => c === undefined)) return null;
+  if (ouvre.length === 1) return { sorte: 'item', id: ouvre[0] };
+  return cats.every((c) => c === cats[0]) ? { sorte: 'categorie', id: cats[0]! } : null;
+}
+
 /** Le rendez-vous est-il ouvert ce jour de la semaine (0 = dimanche) ? */
 export function ouverte(r: RendezVous, jourSemaine: number): boolean {
   if (r.fenetre === null) return true;
@@ -48,20 +70,27 @@ export function ouverte(r: RendezVous, jourSemaine: number): boolean {
   return du <= au ? jourSemaine >= du && jourSemaine <= au : jourSemaine >= du || jourSemaine <= au;
 }
 
-/** Étapes à montrer : les `MAX_ETAPES` premières à portée et non cochées. */
+/**
+ * Étapes à montrer : les `MAX_ETAPES` premières à portée et non cochées, hors celles qu'ouvre une ligne du carnet
+ * (`auCarnet` : identifiant de l'étape → titre de la ligne). Les compteurs portent sur toutes les étapes ;
+ * `carnet` : titres des lignes dont une étape à portée et non cochée n'est pas montrée.
+ */
 export function etapes(
   ids: string[],
   fiches: Map<string, Etape>,
   faits: Set<string>,
   portee: Portee,
-): { visibles: string[]; faites: number; aPortee: number; plusTard: number } {
+  auCarnet: Map<string, string> = new Map(),
+): { visibles: string[]; faites: number; aPortee: number; plusTard: number; carnet: string[] } {
   const connues = ids.filter((id) => fiches.has(id));
   const accessibles = connues.filter((id) => portee(fiches.get(id)!));
+  const restantes = accessibles.filter((id) => !faits.has(id));
   return {
-    visibles: accessibles.filter((id) => !faits.has(id)).slice(0, MAX_ETAPES),
-    faites: accessibles.filter((id) => faits.has(id)).length,
+    visibles: restantes.filter((id) => !auCarnet.has(id)).slice(0, MAX_ETAPES),
+    faites: accessibles.length - restantes.length,
     aPortee: accessibles.length,
     plusTard: connues.length - accessibles.length,
+    carnet: [...new Set(restantes.filter((id) => auCarnet.has(id)).map((id) => auCarnet.get(id)!))],
   };
 }
 
@@ -83,4 +112,24 @@ export function titreExtension(
   return ext + 1 < extensions.length
     ? { verbe: 'Préparer', nom: extensions[ext + 1] }
     : { verbe: 'Terminer', nom: extensions[ext] };
+}
+
+/**
+ * Phrase de « Par quoi commencer » (gabarits fixes, titres tirés des données). `duJour` : lignes du jour affichées et
+ * ouvertes ce jour de la semaine ; une ligne déjà débloquée passe avant une ligne encore « à débloquer ».
+ * « Tout est fait » seulement si le soir est joué (quelque chose a été coché ce soir).
+ */
+export function parQuoiCommencer(o: {
+  duJour: RendezVous[];
+  faitesCeSoir: Set<string>;
+  faits: Set<string>;
+  etape: string | null;
+  soirJoue: boolean;
+}): string {
+  const restantes = o.duJour.filter((r) => !o.faitesCeSoir.has(r.id));
+  const premier = restantes.find((r) => aDebloquer(r, o.faits) === null) ?? restantes[0];
+  if (premier && o.etape) return `Pour commencer : ${premier.titre}. Ensuite : ${o.etape}.`;
+  if (premier) return `Pour commencer : ${premier.titre}.`;
+  if (o.etape) return `Pour commencer : ${o.etape}.`;
+  return o.soirJoue ? 'Tout est fait pour ce soir.' : "Rien à proposer ici pour l'instant.";
 }

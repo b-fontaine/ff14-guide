@@ -13,6 +13,10 @@ const groupes = (p: Priorite) =>
   parcours.categories
     .map((c) => ({ c, items: parPrio(p).filter((i) => i.cat === c.id) }))
     .filter((g) => g.items.length > 0);
+// Ancre d'une catégorie (#cat-…) : son premier groupe dans l'ordre des priorités.
+const ancres = new Map<string, string>();
+for (const p of ORDRE_PRIORITES) for (const { c } of groupes(p)) if (!ancres.has(c.id)) ancres.set(c.id, p);
+const ancre = (p: Priorite, cat: string) => (ancres.get(cat) === p ? `cat-${cat}` : undefined);
 ---
 <Base titre="Votre parcours" page="parcours" description="Tout ce qui est à votre portée dans Final Fantasy XIV et que vous n'avez pas encore débloqué, quelle que soit l'extension.">
   <header class="tete-page">
@@ -92,7 +96,7 @@ const groupes = (p: Priorite) =>
               </summary>
 <div class="groupes">
               {groupes(p).map(({ c, items }) => (
-                <details class="groupe-cat" data-groupe-cat={c.id} open={!REPLIES.has(c.id)}>
+                <details class="groupe-cat" id={ancre(p, c.id)} data-groupe-cat={c.id} open={!REPLIES.has(c.id)}>
                   <summary>
                     <h3 class="groupe-titre">{c.titre}</h3>
                     <span class="groupe-compte" data-compte-groupe>{items.length}</span>
@@ -114,7 +118,7 @@ const groupes = (p: Priorite) =>
             <p class="section-intro">{PRIORITES[p].intro}</p>
 <div class="groupes">
               {groupes(p).map(({ c, items }) => (
-                <details class="groupe-cat" data-groupe-cat={c.id} open={!REPLIES.has(c.id)}>
+                <details class="groupe-cat" id={ancre(p, c.id)} data-groupe-cat={c.id} open={!REPLIES.has(c.id)}>
                   <summary>
                     <h3 class="groupe-titre">{c.titre}</h3>
                     <span class="groupe-compte" data-compte-groupe>{items.length}</span>
@@ -579,10 +583,10 @@ const groupes = (p: Priorite) =>
     rendre();
   });
 
-  // Lien direct vers un item (#item-…) : l'afficher même s'il est replié ou filtré.
+  // Lien direct vers un item (#item-…) ou une catégorie (#cat-…) : l'afficher même s'il est replié ou filtré.
   function montrerCible() {
     const id = decodeURIComponent(location.hash.slice(1));
-    if (!id.startsWith('item-')) return;
+    if (!id.startsWith('item-') && !id.startsWith('cat-')) return;
     const el = document.getElementById(id);
     if (!el) return;
     if (el.hidden) majFiltres({ cat: '', prios: ['epopee', 'essentiel', 'utile', 'facultatif'], masquerFait: false });

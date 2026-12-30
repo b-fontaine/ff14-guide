@@ -27,8 +27,12 @@ export function noter(id: string, fait: boolean): void {
   void journal.marquer(id, fait);
 }
 
-/** Retire de l'historique les entrées de plus de 400 jours (au plus `PURGE_MAX` à la fois). */
+/**
+ * Retire de l'historique les entrées de plus de 400 jours (au plus `PURGE_MAX` à la fois). Connecté, rien tant que la
+ * base n'a pas été lue (hors ligne, chaque écriture serait refusée).
+ */
 export async function purger(aujourdhui: string): Promise<void> {
+  if (journal.source() === 'compte' && !journal.synchronise()) return;
   for (const id of perimees(journal.faits(), aujourdhui)) await journal.marquer(id, false);
 }
 
