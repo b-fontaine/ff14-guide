@@ -354,12 +354,16 @@ def main():
         if not (CACHE / nom).exists():
             sys.exit(f"cache manquant : {nom} : python3 tools/cache_jeu.py")
     try:
+        equipement_yaml = charger_equipement(ROOT / "tools" / "equipement.yaml")
         equipement = construire_equipement(
-            charger_equipement(ROOT / "tools" / "equipement.yaml"), KB,
+            equipement_yaml, KB,
             charger("parametres.json"), charger("objets-equipement.json"),
             brouillons=os.environ.get("EQUIPEMENT_BROUILLONS") == "1")
     except ErreurEquipement as e:
         sys.exit(str(e))
+    # Rôles en brouillon réellement présents dans le fichier : la garde de publication s'en sert.
+    equipement["brouillons"] = sorted(i for i in equipement["roles"]
+                                      if (equipement_yaml.get("roles") or {}).get(i, {}).get("brouillon"))
     if (alerte := alerte_peremption(equipement["perime_apres"], date.today())):
         avert.append(alerte)
 
