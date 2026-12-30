@@ -20,7 +20,7 @@ Alexander - Le Poing du Père (*Alexander - The Fist of the Father*) est le prem
 - Normal : niveau 60, IL 170, 8 joueurs, ouvert par la quête « Un danger mécanique » (*Disarmed*), à Idyllée `[V]`.
 - Sadique : niveau 60, IL 190, ouvert par « La ballade du géant mécanique » (*A Song of Steam and Steel*), à Mor Dhona, après « Le trésor de Roundrox » (*Enigma*) `[O]`.
 
-Dans les deux versions, on affronte d'abord le faust (*Faust*), puis l'Oppresseur (*Oppressor*), rejoint en cours de combat par un double, l'Oppresseur 0.5 ; les deux doivent mourir à peu près en même temps `[V]`. En sadique, une limite de temps de 8 min 30 s s'applique au combat contre les Oppresseurs `[V]`.
+Dans les deux versions, on affronte d'abord le faust (*Faust*), puis l'Oppresseur (*Oppressor*), rejoint en cours de combat par un double, l'Oppresseur 0.5 `[R]`. Les deux doivent mourir à peu près en même temps : `[V]` en normal, `[R]` en sadique. En sadique, une limite de temps de 8 min 30 s s'applique au combat contre les Oppresseurs `[V]`.
 
 Le guide du raid (déblocage, salle sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/alexander-poing-du-pere.yaml` et publiée sur la page `/instances/alexander-poing-du-pere/`. Les faits et leurs sources sont dans `sources/game/instances-lot-1.md` ; les stratégies lues datent pour la plupart de 2015.
 

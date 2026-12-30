@@ -272,7 +272,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Damage Down | Malus de dégâts | Status 62 |
 | Infirmity | Infirmité | Status 172, 629 (« L'effet des sorts de restauration des PV est réduit. ») |
 
-Deux lignes de Pressure Increase existent, avec deux noms français : 3645 (« Hausse de pression ») voisine des actions du normal (3644 à 3668), 4371 (« Montée en pression ») voisine de celles du sadique (4370 à 4390) `[?]` pour l'attribution ; la fiche reprend le nom anglais avec « Montée en pression », la ligne du bloc du sadique. L'autodestruction des guides (*Self Destruct*) : la seule action voisine est 3657 / 4383 *Self-detonate* (« Auto-atomisation »), sans lien prouvé avec le nom des guides `[?]` : non nommée dans la fiche.
+Deux lignes de Pressure Increase existent, avec deux noms français : 3645 (« Hausse de pression ») voisine des actions du normal (3644 à 3668), 4371 (« Montée en pression ») voisine de celles du sadique (4370 à 4390) `[?]` pour l'attribution ; la fiche garde le nom anglais seul. L'autodestruction des guides (*Self Destruct*) : la seule action voisine est 3657 / 4383 *Self-detonate* (« Auto-atomisation »), sans lien prouvé avec le nom des guides `[?]` : non nommée dans la fiche.
 
 Quêtes `[O]` (cache du jeu) :
 
@@ -295,7 +295,7 @@ Faust :
 
 Oppressor (Oppresseur), deux phases (CGW) :
 
-- Placement : tenir l'Oppressor au sud de la salle, pour une mécanique plus tardive `[R]` (CGW : « You should tank Oppressor in the south side of the room »).
+- Placement : tenir l'Oppressor au sud de la salle, pour une mécanique plus tardive `[R]` (CGW : « You should tank Oppressor in the south side of the room » ; relu le 2026-12-30 : CGW le répète en tête des mécaniques de la phase 1, « Tank the boss in the South side of the room »).
 - Phase 1, capacités (CGW) :
   - Gunnery Pod (Feu d'artillerie) : dégâts de zone impossibles à éviter, à soigner `[V]` (CGW : « Unavoidable AoE, heal through » ; Raven's Reminders : « Group-wide AoE »).
   - Photon Spaser (Spaser à photons) : grande zone en ligne, à éviter `[R]` (CGW).
@@ -322,13 +322,13 @@ Termes (CGW, pages générales) :
 Alexander - Le Poing du Père (sadique) (*Alexander - The Fist of the Father (Savage)*), mission 116 : niveau 60, IL 190, 8 joueurs `[O]` (cache du jeu). Même carte que le normal `[O]`.
 
 - Déblocage : quête *A Song of Steam and Steel* (« La ballade du géant mécanique ») `[V]` (CGW `req-quest` ; données du jeu, qui la donnent comme ouvrant la mission `[O]`). Millenium : il faut avoir fini la quête qui demande de vaincre les quatre combats du mode normal, puis prendre la quête à Mor Dhona auprès du Ménestrel, dans la taverne `[R]` ; les données donnent Mor Dhona et le prérequis 67630 *Enigma* (« Le trésor de Roundrox ») `[O]`.
-- Deux boss, comme au normal : Faust, puis l'Oppressor `[V]` (CGW ; Eorzean Tavern ; Millenium ne parle que des Oppresseurs).
+- Deux boss, comme au normal : Faust, puis l'Oppressor `[R]` (CGW ; Eorzean Tavern, qui réécrit CGW, le reprend ; Millenium ne parle que des Oppresseurs).
 
 Faust (CGW) :
 
 - Faust est un « contrôle de dégâts » (*DPS check*) : un combat qu'on gagne seulement en frappant assez fort `[R]` (CGW : « serves purely as a DPS check »).
 - Kaltstrahl : attaque de zone physique devant lui (*cleave*), lancée très souvent, par Faust et par les poupées sturm (*Sturm Dolls*) `[R]` (CGW).
-- Pressure Increase (Montée en pression, voir alexander-1-noms) : toutes les 20 secondes, Faust gagne un cumul de Bonus de dégâts ; la huitième fois, c'est la limite de temps (*Enrage*), qui le porte à 16 cumuls `[R]` (CGW). L'équipe a environ 160 secondes (2 min 40 s) pour le vaincre `[R]` (CGW).
+- Pressure Increase (nom français incertain, voir alexander-1-noms) : toutes les 20 secondes, Faust gagne un cumul de Bonus de dégâts ; la huitième fois, c'est la limite de temps (*Enrage*), qui le porte à 16 cumuls `[R]` (CGW). L'équipe a environ 160 secondes (2 min 40 s) pour le vaincre `[R]` (CGW).
 - Poupées sturm : petits ennemis qui apparaissent sans fin, la première après 10 secondes, puis toutes les 20 secondes ; environ 100 000 PV chacune ; les DPS les ignorent, elles ont trop de vie pour être tuées à temps ; le tank secondaire prend l'inimitié de chacune, les soigneurs gardent les tanks en vie ; tout le monde frappe Faust le plus vite possible avant que les deux tanks soient débordés par les dégâts qui montent `[R]` (CGW).
 
 Oppressor (CGW, sauf mention) :
