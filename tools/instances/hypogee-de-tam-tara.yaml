@@ -1,0 +1,351 @@
+# L'Hypogée de Tam-Tara : donjon d'épopée (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-hypogee-de-tam-tara.md (hypogee-noms, hypogee-normal, hypogee-brutal).
+# Trajet et salles : repères posés à l'œil sur les cartes f1d1/00 et f1d6/00 (2048 × 2048, SizeFactor 300).
+# Normal : le sens du parcours et les salles viennent des coordonnées du Console Games Wiki
+# (compteur d'âmes 7.7, 7.4 puis 7.3, 8.2 puis 5.9, 7.9 ; Galvanth 6.8, 7.5) et du pas-à-pas de Thonky :
+# entrée au nord, premier autel au nord-est, fin dans la salle ronde du centre-ouest.
+# Brutal : les salles sont celles que nomment les trois objectifs du donjon, lues sur la carte ; pas de trajet.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: hypogee-de-tam-tara
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 2
+    renforts: true
+    deblocage:
+      - {quete: 66213}
+    trajet:
+      points:
+        - [41.9, 26.4]   # 0 entrée (nord)
+        - [41.9, 30.2]
+        - [42.3, 33.6]
+        - [41.9, 37.7]   # 3 première grande salle
+        - [44.7, 38.4]
+        - [47.4, 39.6]
+        - [49.3, 40.5]
+        - [50.9, 37.7]
+        - [52.9, 36.5]
+        - [57.0, 36.7]
+        - [58.7, 38.1]   # 10 premier embranchement : la salle ronde à l'est est un cul-de-sac
+        - [59.1, 41.1]
+        - [59.8, 43.9]   # 12 Tombe d'Ak-Inik
+        - [57.4, 45.4]
+        - [54.6, 46.6]
+        - [51.9, 46.8]
+        - [49.6, 46.9]   # 16 Autel de Vertbosc : premier orbe, premier compteur d'âmes
+        - [51.7, 48.0]
+        - [51.2, 51.1]
+        - [50.5, 52.6]   # 19 deuxième embranchement : la salle à l'est n'a qu'un coffre
+        - [49.8, 54.6]
+        - [47.2, 53.3]   # 21 Autel de Grandbosc : deuxième orbe, deuxième compteur d'âmes
+        - [47.1, 55.4]
+        - [44.9, 56.4]
+        - [45.5, 59.3]
+        - [47.1, 61.4]
+        - [46.7, 63.1]
+        - [43.3, 63.4]
+        - [39.2, 62.9]
+        - [34.7, 62.2]
+        - [31.3, 62.4]   # 30 la salle du sud-ouest n'a qu'un coffre
+        - [30.6, 60.9]
+        - [32.3, 59.8]
+        - [35.1, 58.3]
+        - [36.5, 56.2]
+        - [35.1, 53.5]
+        - [34.2, 51.2]   # 36 devant l'Autel de Vieilbosc : la barrière magique
+        - [32.7, 49.4]
+        - [28.6, 49.6]
+        - [24.8, 49.2]   # 39 Tombe d'Ak-Mena : le rosaire de culte
+        - [28.6, 49.7]
+        - [32.7, 49.6]
+        - [35.9, 50.5]   # 42 Autel de Vieilbosc : les deux derniers orbes, troisième compteur d'âmes
+        - [38.2, 50.6]   # 43 Pont de pierre
+        - [39.9, 49.7]
+        - [42.3, 48.2]   # 45 Calme éternel : Galvanth le Tyran
+      consignes:
+        tous: "Le but : éteindre les quatre orbes de culte. Devant chaque autel, un groupe d'ennemis garde un orbe ; une fois le groupe vaincu, un compteur d'âmes du néant apparaît (le premier boss, trois fois en tout). Quand il est vaincu, touchez l'orbe : la barrière suivante s'abaisse. Au troisième autel, une barrière magique bloque le passage : le rosaire de culte qui l'ouvre est dans la salle à l'ouest, gardé par des ennemis. Ramassez-le, puis revenez toucher la barrière. Après les deux derniers orbes, le dernier boss attend dans la salle ronde. Les salles à l'écart du trajet ne contiennent que des coffres."
+      fiab: V
+      source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    boss:
+      - id: compteur
+        nom: {fr: "compteur d'âmes du néant", en: "Void Soulcounter"}
+        # Autel de Vertbosc : x 48 à 52.5, y 45.5 à 48.7 de l'image ; dans le recadrage, x 22 à 79, y 28 à 68.
+        # Les deux autres rencontres (Autel de Grandbosc, Autel de Vieilbosc) sont aux points 21 et 42 du trajet,
+        # sans recadrage propre.
+        salle: {x: 50.2, y: 47.3, cote: 8}
+        point: 16
+        phases: [compteur-gardes, compteur-endofoudre, compteur-condamnation]
+      - id: galvanth
+        nom: {fr: "Galvanth le Tyran", en: "Galvanth the Dominator"}
+        # Calme éternel : salle ronde, centre 42.3, 48.5, rayon 2.6 de l'image ; dans le recadrage, centre 50, 51, rayon 32.
+        salle: {x: 42.3, y: 48.4, cote: 8}
+        point: 45
+        phases: [galvanth-explosion, galvanth-imp, galvanth-renforts]
+
+  brutal:
+    mission: 24
+    autre_instance: true
+    deblocage:
+      - {quete: 67060}
+    # Pas de trajet : la carte f1d6/00 montre deux parties sans couloir entre elles, et aucune source lue
+    # ne dit par où l'on entre ni comment on passe de l'une à l'autre.
+    boss:
+      - id: liavinne
+        nom: {fr: "Liavinne la dame d'honneur", en: "Liavinne"}
+        # Colombarium (objectif « Clear the interring chamber ») : salle en losange, centre 54.6, 63.4,
+        # demi-diagonale 3.8 de l'image ; dans le recadrage, de 12 à 88.
+        salle: {x: 54.6, y: 63.4, cote: 10}
+        phases: [liavinne-salve, liavinne-horde, liavinne-fleche, liavinne-desespoir]
+      - id: corps-inusite
+        nom: {fr: "corps inusité", en: "Spare Body"}
+        # Tombe du roi Galvanth le Tyran (objectif du même nom) : salle ronde, centre 62.9, 43.9, rayon 2.9
+        # de l'image ; dans le recadrage, centre 50, 50, rayon 36.
+        salle: {x: 62.9, y: 43.9, cote: 8}
+        phases: [corps-esprits, corps-ames, corps-justice, corps-nuage]
+      - id: avere
+        nom: {fr: "Avere l'intrépide", en: "Avere Bravearm"}
+        # Calme éternel (objectif « Clear Eternal Calm » ; CGW : « 6, 7 ») : salle ronde, centre vers 42.5, 48,
+        # rayon 2.9 de l'image ; recadrage centré à l'œil sur la salle, rayon 36.
+        salle: {x: 42.3, y: 47.9, cote: 8}
+        phases: [avere-cercle, avere-regard, avere-maries, avere-zones]
+
+phases:
+  # --- normal
+  compteur-gardes:
+    titre: "Les gardiens de l'orbe"
+    quand: "Avant chaque compteur d'âmes"
+    fiab: R
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    consignes:
+      tank: {long: "L'orbe est gardé par 2 fossoyeurs (Gravedigger) et un prêtre de Dalamud (Dalamud Priest) la première fois, 3 fossoyeurs et un prêtre la deuxième, puis 4 fossoyeurs et Octavel le Rancunier (Octavel the Unforgiving). Quand le groupe est vaincu, le compteur d'âmes du néant apparaît devant l'orbe : prenez-le tout de suite, avant qu'il s'en prenne au soigneur.", court: "Groupe vaincu : prenez le compteur"}
+      soin: {long: "L'orbe est gardé par des fossoyeurs (Gravedigger), plus nombreux à chaque autel, et par un prêtre de Dalamud (Dalamud Priest) ou, au dernier autel, Octavel le Rancunier (Octavel the Unforgiving). Le compteur d'âmes du néant apparaît devant l'orbe dès que le groupe est vaincu : restez prêt.", court: "Le boss arrive après le groupe"}
+      dps: {long: "L'orbe est gardé par des fossoyeurs (Gravedigger), plus nombreux à chaque autel, et par un prêtre de Dalamud (Dalamud Priest) ou, au dernier autel, Octavel le Rancunier (Octavel the Unforgiving). Éliminez tout le groupe : le compteur d'âmes du néant n'apparaît qu'ensuite, devant l'orbe.", court: "Tout le groupe, puis le compteur"}
+
+  compteur-endofoudre:
+    titre: "Le sort de foudre"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    consignes:
+      tank: {long: "EndoFoudre (Enthunder) : le compteur prépare un sort qui ajoute des dégâts de foudre à ses coups. Cette incantation peut être interrompue : si vous avez déjà Interjection (Interject), apprise au niveau 18, utilisez-la.", court: "EndoFoudre : Interjection si possible"}
+      soin: {long: "EndoFoudre (Enthunder) : si l'incantation du compteur n'est pas interrompue, ses coups font ensuite des dégâts de foudre en plus. Le tank perdra sa vie plus vite.", court: "Sort lancé : le tank perd plus de vie"}
+      dps: {long: "EndoFoudre (Enthunder) : le compteur prépare un sort qui ajoute des dégâts de foudre à ses coups. Rien à esquiver : continuez à le frapper.", court: "Rien à esquiver, continuez"}
+
+  compteur-condamnation:
+    titre: "Le cône"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    schema:
+      boss: {x: 44, y: 47}
+      dangers:
+        - {forme: cone, x: 44, y: 47, angle: 270, ouverture: 70, rayon: 20}
+      roles: {tank: [[33, 47]], soin: [[68, 48]], dps: [[54, 42], [54, 53]]}
+    consignes:
+      tank: {long: "Condamnation (Condemnation) : une zone en cône s'allume au sol devant le compteur, donc vers vous. Sortez-en par le côté.", court: "Cône vers vous : sortez par le côté"}
+      soin: {long: "Condamnation (Condemnation) : une zone en cône s'allume au sol devant le compteur. Ne restez pas devant lui, et sortez de la zone si vous y êtes.", court: "Cône devant le boss : sortez"}
+      dps: {long: "Condamnation (Condemnation) : une zone en cône s'allume au sol devant le compteur. Ne restez pas devant lui, et sortez de la zone si vous y êtes.", court: "Cône devant le boss : sortez"}
+
+  galvanth-explosion:
+    titre: "Le cercle autour du boss"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 50, y: 46, r: 17}
+      roles: {tank: [[50, 25]], soin: [[50, 72]], dps: [[29, 58], [71, 58]]}
+    consignes:
+      tous: {long: "Explosion mentale (Mind Blast) : une zone en cercle s'allume autour de Galvanth. Sortez-en : elle inflige Paralysie, qui fait parfois échouer vos actions.", court: "Cercle autour du boss : sortez"}
+
+  galvanth-imp:
+    titre: "L'imp qui protège le boss"
+    quand: "À 75 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    consignes:
+      tous: {long: "Galvanth fait venir un imp discret (Inconspicuous Imp), relié à lui par un rayon. Tant que l'imp est en vie, Galvanth ne perd plus de vie : éliminez l'imp, puis revenez sur Galvanth.", court: "Imp relié au boss : tuez l'imp"}
+
+  galvanth-renforts:
+    titre: "Les renforts"
+    quand: "À 50 %, puis à 25 % de sa vie"
+    fiab: R
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-normal"
+    consignes:
+      tank: {long: "À 50 %, un imp discret (Inconspicuous Imp) revient avec des squelettes et d'autres petits ennemis ; à 25 %, deux imps et d'autres ennemis. Guettez leur arrivée et attirez ces ennemis sur vous, près de Galvanth, pendant que les DPS tuent les imps.", court: "Renforts : attirez-les sur vous"}
+      soin: {long: "À 50 % puis à 25 %, des renforts arrivent avec les imps. Restez près du tank pour qu'il reprenne vite un ennemi qui viendrait sur vous, et surveillez la vie du tank et des DPS proches du boss s'ils sont paralysés.", court: "Renforts : restez près du tank"}
+      dps: {long: "À 50 %, un imp discret (Inconspicuous Imp) revient avec des squelettes et d'autres petits ennemis ; à 25 %, deux imps et d'autres ennemis. Les imps d'abord : ils rendent Galvanth invulnérable. Ensuite les autres ennemis, regroupés près du boss, avec vos attaques de zone.", court: "Imps d'abord, puis le reste en zone"}
+
+  # --- brutal
+  liavinne-salve:
+    titre: "Le cône de flèches"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 0, ouverture: 70, rayon: 24}
+      roles: {tank: [[50, 36]], soin: [[50, 60]], dps: [[44, 55], [56, 55]]}
+    consignes:
+      tank: {long: "Salve fulgurante (Quick Nock) frappe en cône devant Liavinne. Tournez-la dos au groupe, sans vous éloigner des autres.", court: "Cône devant elle : dos au groupe"}
+      soin: {long: "Salve fulgurante (Quick Nock) frappe en cône devant Liavinne. Restez derrière elle ou sur le côté, près du groupe.", court: "Pas devant Liavinne"}
+      dps: {long: "Salve fulgurante (Quick Nock) frappe en cône devant Liavinne. Restez derrière elle ou sur le côté, près du groupe.", court: "Pas devant Liavinne"}
+
+  liavinne-horde:
+    titre: "La horde qui poursuit un joueur"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    consignes:
+      tank: {long: "Inhumanité (Inhumanity) : Liavinne marque un joueur autre que vous et fait venir une horde de morts-vivants, témoins humains (Best Man) et demoiselles d'honneur (Bridesmaid), qui le poursuit. Ne les attaquez pas, même avec une attaque de zone : chaque mort-vivant tué par un joueur fait subir plus de dégâts à tout le groupe, et cela se cumule. Gardez Liavinne au milieu, près des autres.", court: "Horde : n'y touchez pas"}
+      soin: {long: "Inhumanité (Inhumanity) : Liavinne marque un joueur, parfois vous, et une horde de morts-vivants le poursuit. Ne les attaquez pas : chaque mort-vivant tué par un joueur fait subir plus de dégâts à tout le groupe, et cela se cumule. Si la horde vous suit, restez près du groupe au lieu de fuir au loin.", court: "Horde : n'y touchez pas, restez groupés"}
+      dps: {long: "Inhumanité (Inhumanity) : Liavinne marque un joueur, parfois vous, et une horde de morts-vivants le poursuit. Ne les attaquez pas, même avec une attaque de zone : chaque mort-vivant tué par un joueur fait subir plus de dégâts à tout le groupe, et cela se cumule. Si la horde vous suit, restez près du groupe au lieu de fuir au loin.", court: "Horde : n'y touchez pas, restez groupés"}
+
+  liavinne-fleche:
+    titre: "Le joueur marqué d'une flèche"
+    quand: "Peu après l'arrivée de la horde"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 50, y: 58, r: 15}
+      objets:
+        - {x: 50, y: 72, etiquette: "horde"}
+      fleches: [[38, 50, 47, 57], [50, 70, 50, 62]]
+      roles: {tank: [[50, 33]], soin: [[52, 60]], dps: [[36, 48], [58, 50]]}
+    consignes:
+      tank: {long: "Flèche putride (Rotting Arrow) : un joueur autre que vous reçoit une marque au-dessus de la tête (une flèche rouge d'après les guides), puis une grande zone en cercle frappe autour de lui. C'est elle qui doit tuer la horde. Vous n'êtes pas visé : gardez Liavinne près du groupe.", court: "Pas pour vous : boss près du groupe"}
+      soin: {long: "Flèche putride (Rotting Arrow) : un joueur reçoit une marque au-dessus de la tête (une flèche rouge d'après les guides), puis une grande zone en cercle frappe autour de lui et tue les morts-vivants qui s'y trouvent. Si c'est vous, collez-vous au joueur que la horde poursuit ; si la horde vous poursuit, allez vers le joueur marqué. La zone blesse aussi les joueurs qui s'y trouvent : soignez-les.", court: "Marqué : rejoignez la horde"}
+      dps: {long: "Flèche putride (Rotting Arrow) : un joueur reçoit une marque au-dessus de la tête (une flèche rouge d'après les guides), puis une grande zone en cercle frappe autour de lui et tue les morts-vivants qui s'y trouvent. Si c'est vous, collez-vous au joueur que la horde poursuit ; si la horde vous poursuit, allez vers le joueur marqué.", court: "Marqué : rejoignez la horde"}
+
+  liavinne-desespoir:
+    titre: "Le coup sur tout le groupe"
+    quand: "Peu après la zone du joueur marqué"
+    fiab: R
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    consignes:
+      tank: {long: "Désespoir de cause (Tantrum) blesse tout le groupe. Les morts-vivants que la Flèche putride n'a pas tués explosent à ce moment-là, et le groupe subit ensuite plus de dégâts. Entre deux hordes, frappez Liavinne sans retenue.", court: "Coup sur tous, puis frappez fort"}
+      soin: {long: "Désespoir de cause (Tantrum) blesse tout le groupe : soignez tout le monde. Si des morts-vivants ont échappé à la Flèche putride, ils explosent à ce moment-là et le groupe subit ensuite plus de dégâts.", court: "Coup sur tous : soignez le groupe"}
+      dps: {long: "Désespoir de cause (Tantrum) blesse tout le groupe. Les morts-vivants que la Flèche putride n'a pas tués explosent à ce moment-là, et le groupe subit ensuite plus de dégâts. Entre deux hordes, frappez Liavinne sans retenue.", court: "Coup sur tous, puis frappez fort"}
+
+  corps-esprits:
+    titre: "Les boules violettes"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      boss: {x: 50, y: 24}
+      objets:
+        - {x: 50, y: 50, etiquette: "Paiyo Reiyo"}
+        - {x: 22, y: 64, etiquette: "esprit"}
+        - {x: 78, y: 64, etiquette: "esprit"}
+      fleches: [[25, 63, 41, 55], [75, 63, 59, 55]]
+      roles: {tank: [[50, 17]], soin: [[50, 68]], dps: [[34, 58], [66, 58]]}
+    consignes:
+      tank: {long: "Paiyo Reiyo, un allié, est immobilisé au centre de la salle : s'il meurt, le groupe est vaincu. Des portails au bord lâchent des boules violettes, les esprits anonymes (Nameless Spirit), qui avancent vers lui. Laissez-les aux trois autres et tenez le boss au bord de la salle, loin de Paiyo Reiyo.", court: "Boss au bord, loin de Paiyo Reiyo"}
+      soin: {long: "Paiyo Reiyo, un allié, est immobilisé au centre : s'il meurt, le groupe est vaincu. Des boules violettes, les esprits anonymes (Nameless Spirit), sortent des portails du bord et avancent vers lui. Passez dessus pour les faire exploser avant le centre ; l'explosion blesse, partagez-les avec les DPS. Vous pouvez aussi soigner Paiyo Reiyo.", court: "Boules : passez dessus avant le centre"}
+      dps: {long: "Paiyo Reiyo, un allié, est immobilisé au centre : s'il meurt, le groupe est vaincu. Des boules violettes, les esprits anonymes (Nameless Spirit), sortent des portails du bord et avancent vers lui. Passez dessus pour les faire exploser avant le centre ; l'explosion blesse, partagez-les à plusieurs. Chaque boule qui touche Paiyo Reiyo rend le boss plus gros et plus fort.", court: "Boules : passez dessus avant le centre"}
+
+  corps-ames:
+    titre: "Les deux grosses boules"
+    quand: "Vers la fin du combat"
+    fiab: R
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    consignes:
+      tous: {long: "Deux boules plus grosses, les âmes anonymes (Nameless Soul), remplacent les petites et frappent plus fort. Elles non plus ne doivent pas atteindre Paiyo Reiyo. Les guides ne disent pas clairement comment : un seul note qu'elles sont assez lentes pour être arrêtées à temps.", court: "Grosses boules : arrêtez-les"}
+
+  corps-justice:
+    titre: "Le cône devant le boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cone, x: 50, y: 24, angle: 0, ouverture: 80, rayon: 14}
+      objets:
+        - {x: 50, y: 50, etiquette: "Paiyo Reiyo"}
+      roles: {tank: [[50, 17]], soin: [[50, 66]], dps: [[40, 32], [60, 32]]}
+    consignes:
+      tank: {long: "Justice de fer (Iron Justice) frappe en cône devant le boss. Tournez-le dos au groupe : comme vous le tenez au bord de la salle, il regarde le mur.", court: "Cône : boss dos au groupe"}
+      soin: {long: "Justice de fer (Iron Justice) frappe en cône devant le boss. Ne passez pas devant lui.", court: "Pas devant le boss"}
+      dps: {long: "Justice de fer (Iron Justice) frappe en cône devant le boss. Restez derrière lui ou sur le côté.", court: "Pas devant le boss"}
+
+  corps-nuage:
+    titre: "La flaque"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cercle, x: 50, y: 20, r: 12}
+      objets:
+        - {x: 50, y: 50, etiquette: "Paiyo Reiyo"}
+      fleches: [[50, 17, 68, 24]]
+      roles: {tank: [[50, 17]]}
+    consignes:
+      tank: {long: "Couvre-nuage (Cloudcover) laisse au sol une flaque ronde : y rester fait perdre de la vie peu à peu. Sortez-en en longeant le bord de la salle, pour que les flaques ne touchent jamais Paiyo Reiyo.", court: "Flaque : sortez en longeant le bord"}
+      soin: {long: "Couvre-nuage (Cloudcover) laisse au sol une flaque ronde : y rester fait perdre de la vie peu à peu. Sortez-en, et soignez qui s'y attarde.", court: "Flaque au sol : sortez"}
+      dps: {long: "Couvre-nuage (Cloudcover) laisse au sol une flaque ronde : y rester fait perdre de la vie peu à peu. Sortez-en.", court: "Flaque au sol : sortez"}
+
+  avere-cercle:
+    titre: "Le cercle au centre"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10}
+      roles: {tank: [[50, 17]], soin: [[50, 72]], dps: [[40, 31], [60, 31]]}
+    consignes:
+      tous: {long: "Edda cœur-pur (Edda Pureheart) se tient au centre de la salle, dans un cercle qui inflige Saignement, une perte de vie continue : n'y entrez pas. Le boss à frapper est Avere.", court: "Cercle du centre : n'y entrez pas"}
+
+  avere-regard:
+    titre: "Le cône devant Avere"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    consignes:
+      tank: {long: "Regard languissant (Eyes for You) frappe en cône court devant Avere : tournez-le dos au groupe. Amour fou (Head over Heels) vous frappe et lui rend un peu de vie ; on ne peut pas l'éviter.", court: "Cône court : Avere dos au groupe"}
+      soin: {long: "Regard languissant (Eyes for You) frappe en cône court devant Avere : ne restez pas devant lui. Amour fou (Head over Heels) frappe le tank et rend un peu de vie à Avere.", court: "Pas devant Avere"}
+      dps: {long: "Regard languissant (Eyes for You) frappe en cône court devant Avere : restez derrière lui ou sur le côté.", court: "Pas devant Avere"}
+
+  avere-maries:
+    titre: "Les morts-vivants qui rampent"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10}
+      objets:
+        - {x: 18, y: 50, etiquette: "futur marié"}
+        - {x: 82, y: 50, etiquette: "futur marié"}
+        - {x: 50, y: 83, etiquette: "futur marié"}
+      fleches: [[23, 50, 38, 50], [77, 50, 62, 50], [50, 78, 50, 62]]
+    consignes:
+      tank: {long: "Des futurs mariés (Groom-to-be) sortent des portails du bord et rampent vers le centre. Chacun qui atteint le cercle d'Edda allume une rune au sol, et Noces pourpres (Red Wedding), qui frappe tout le groupe, fait plus mal à chaque rune allumée. Aidez à tuer ceux qui passent près de vous.", court: "Rampants : tuez-les avant le centre"}
+      soin: {long: "Des futurs mariés (Groom-to-be) rampent du bord vers le centre ; chacun qui y arrive allume une rune. Ensuite Noces pourpres (Red Wedding) frappe tout le groupe, plus fort à chaque rune allumée : soignez tout le monde, et aidez à tuer les rampants si la vie du groupe le permet.", court: "Noces pourpres : soignez le groupe"}
+      dps: {long: "Des futurs mariés (Groom-to-be) sortent des portails du bord et rampent vers le centre. Lâchez Avere et tuez-les tout de suite : chacun qui atteint le cercle d'Edda allume une rune, et Noces pourpres (Red Wedding), qui frappe tout le groupe, fait plus mal à chaque rune allumée.", court: "Rampants : tuez-les avant le centre"}
+
+  avere-zones:
+    titre: "Les lignes et les cercles"
+    quand: "De plus en plus souvent"
+    fiab: V
+    source: "sources/game/instances-hypogee-de-tam-tara.md#hypogee-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 16, y1: 34, x2: 84, y2: 66, largeur: 9}
+        - {forme: bande, x1: 30, y1: 82, x2: 70, y2: 18, largeur: 9}
+        - {forme: cercle, x: 28, y: 62, r: 9}
+    consignes:
+      tous: {long: "Des ennemis apparaissent aux portails, hors de la salle : on ne peut pas les cibler. Les uns lancent Affliction (Desolation), de longues zones en ligne, plusieurs à la fois ; les autres Œil de la terreur (Terror Eye), des zones en cercle. Sortez des marques au sol et cherchez l'abri entre les lignes. Plus le combat dure, plus il y en a.", court: "Lignes et cercles : sortez des marques"}

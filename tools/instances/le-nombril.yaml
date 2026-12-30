@@ -1,0 +1,350 @@
+# Le Nombril (the Navel) : Titan en normal, brutal et extrême.
+# Sources : sources/game/instances-le-nombril.md. Les schémas sont indicatifs : la mécanique est sourcée,
+# les positions traduisent le texte des sources (arène : disque centré en 50, 50, rayon d'environ 41 ;
+# la carte du jeu ne montre pas les rétrécissements successifs de la plateforme).
+brouillon: true
+slug: le-nombril
+type: defi
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 57
+    renforts: true
+    deblocage:
+      - {quete: 66393}
+    boss:
+      - id: titan
+        nom: {fr: "Titan", en: "Titan"}
+        salle: {x: 50, y: 50, cote: 12.8}
+        phases: [normal-coups, normal-saut, normal-glissement, normal-coeur, normal-geole, normal-poids, normal-fureur]
+
+  brutal:
+    mission: 60
+    deblocage:
+      - texte: "Être niveau 50 et avoir fini l'épopée de A Realm Reborn jusqu'à « L'ultime passe d'armes » (The Ultimate Weapon). Les quatre quêtes qui suivent s'enchaînent : elles font d'abord affronter Ifrit puis Garuda en brutal."
+        fiab: V
+        source: "sources/game/instances-le-nombril.md#nombril-brutal"
+      - {quete: 66583}
+      - {quete: 66584}
+      - {quete: 66693}
+      - {quete: 66694}
+    boss:
+      - id: titan
+        nom: {fr: "Titan", en: "Titan"}
+        salle: {x: 50, y: 50, cote: 12.8}
+        phases: [brutal-glissement, brutal-saut, brutal-poids, brutal-bombes, brutal-geole, brutal-coeur, brutal-fin]
+
+  extreme:
+    mission: 64
+    deblocage:
+      - texte: "La quête demande d'avoir fini « La furie de la Souffleuse de rafales » (Gale-force Warning), elle-même au bout d'une chaîne de quêtes qui demande d'avoir vaincu Titan en brutal."
+        fiab: O
+        source: "sources/game/instances-le-nombril.md#nombril-noms"
+      - {quete: 66732}
+    boss:
+      - id: titan
+        nom: {fr: "Titan", en: "Titan"}
+        salle: {x: 50, y: 50, cote: 12.8}
+        parties:
+          - titre: "Avant le cœur"
+            phases: [extreme-placement, extreme-saut, extreme-cumuls, extreme-poids, extreme-geoles, extreme-bouleversement, extreme-bombes]
+          - titre: "Le cœur et la fin"
+            phases: [extreme-coeur, extreme-fin]
+
+phases:
+  # --- normal
+  normal-coups:
+    titre: "Les coups et les secousses"
+    quand: "Dès le début, puis tout le combat"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      roles: {tank: [[50, 24]], soin: [[50, 72]], dps: [[40, 62], [60, 62]]}
+    consignes:
+      tank: {long: "Par précaution, tournez Titan dos au groupe : un guide décrit ses coups de poing, Casse-roc (Rock Buster), comme une attaque qui touche aussi ce qui se trouve devant lui.", court: "Titan tourné dos au groupe"}
+      soin: {long: "Tumulte (Tumult) : Titan piétine le sol et blesse tout le groupe, régulièrement. Soignez tout le monde après chaque secousse.", court: "Soignez après chaque secousse"}
+      dps: {long: "Par précaution, ne restez pas devant Titan. Tumulte (Tumult), son piétinement, blesse tout le groupe à chaque fois.", court: "Pas devant Titan, par précaution"}
+
+  normal-saut:
+    titre: "Le saut qui fait tomber le bord"
+    quand: "À 80 % de sa vie, puis une seconde fois"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 35, r_ext: 41}
+        - {forme: cercle, x: 50, y: 50, r: 12}
+      roles: {tank: [[50, 25]], soin: [[50, 75]], dps: [[25, 50], [75, 50]]}
+    consignes:
+      tous: {long: "Broie-terre (Geocrush) : Titan saute et disparaît, un anneau rouge s'allume tout autour du bord. Placez-vous juste devant l'anneau, sans marcher dessus : la partie rouge s'effondre, et qui tombe de l'arène meurt. Plus vous êtes loin du centre, moins l'atterrissage de Titan fait mal.", court: "Près de l'anneau rouge, jamais dessus"}
+
+  normal-glissement:
+    titre: "L'onde qui pousse dans le vide"
+    quand: "Après le premier saut, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 50, y1: 42, x2: 70, y2: 67, largeur: 14}
+      fleches: [[66, 62, 52, 74]]
+      roles: {tank: [[50, 24]], soin: [[36, 68]], dps: [[66, 62], [36, 52]]}
+    consignes:
+      tous: {long: "Glissement de terrain (Landslide) : une bande s'allume au sol, de Titan vers un joueur. Sortez-en par le côté : l'onde repousse très loin, et il n'y a plus de mur autour de l'arène : touché près du bord, on tombe, et la chute tue. Vous avez largement le temps de sortir de la bande.", court: "Sortez de la bande : la chute tue"}
+
+  normal-coeur:
+    titre: "Le cœur de Titan"
+    quand: "Vers 50 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    schema:
+      objets: [{x: 50, y: 48, etiquette: "cœur"}]
+      roles: {tank: [[50, 32]], soin: [[50, 76]], dps: [[36, 60], [64, 60]]}
+    consignes:
+      tous: {long: "Titan saute encore et retombe au centre, puis son cœur apparaît sur sa poitrine : tout le monde attaque le cœur de Titan (Titan's Heart), le plus vite possible. S'il n'est pas détruit à temps, l'attaque qui suit met toute l'équipe K.-O.", court: "Tout le monde sur le cœur !"}
+
+  normal-geole:
+    titre: "Le joueur enfermé"
+    quand: "À partir du cœur"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      objets: [{x: 64, y: 64, etiquette: "geôle"}]
+      roles: {tank: [[50, 24]], soin: [[36, 68]], dps: [[64, 64], [74, 52]]}
+    consignes:
+      tous: {long: "Titan enferme un joueur pris au hasard dans un rocher, la geôle de granite (Granite Gaol). Enfermé, on ne peut plus rien faire : les autres frappent la geôle pour le libérer, tout de suite.", court: "Cassez la geôle pour libérer l'allié"}
+
+  normal-poids:
+    titre: "Les cercles sous les pieds"
+    quand: "Dans la seconde moitié du combat"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 62, y: 64, r: 9}
+        - {forme: cercle, x: 36, y: 62, r: 9}
+      fleches: [[62, 64, 70, 50], [36, 62, 44, 74]]
+      roles: {tank: [[50, 24]], soin: [[36, 62]], dps: [[62, 64], [66, 40]]}
+    consignes:
+      tous: {long: "Poids de la terre (Weight of the Land) : un cercle tourbillonnant apparaît sous des joueurs pris au hasard. Sortez-en.", court: "Cercle sous vous : sortez-en"}
+
+  normal-fureur:
+    titre: "La colère de Titan"
+    quand: "Quand le cœur est détruit, puis jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-normal"
+    consignes:
+      tank: {long: "Titan lance Fureur tellurique (Earthen Fury), qui blesse tout le groupe, puis reprend tout ce qu'il a déjà fait. Tournez-le de nouveau dos au groupe.", court: "Reprenez Titan, dos au groupe"}
+      soin: {long: "Cœur détruit, Titan saute, devient un moment invulnérable et lance Fureur tellurique (Earthen Fury) : de gros dégâts sur tout le groupe. Préparez vos soins avant, soignez tout le monde après. Ensuite, Tumulte (Tumult) part deux fois de suite.", court: "Gros soins après Fureur tellurique"}
+      dps: {long: "Après Fureur tellurique (Earthen Fury), Titan reprend tout : sortez des bandes de Glissement de terrain (Landslide), libérez vite les joueurs enfermés, et finissez-le.", court: "Esquivez, libérez, finissez Titan"}
+
+  # --- brutal
+  brutal-glissement:
+    titre: "L'onde qui pousse dans le vide"
+    quand: "Dès le début, tout le combat"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    schema:
+      boss: {x: 50, y: 20}
+      dangers:
+        - {forme: bande, x1: 50, y1: 20, x2: 70, y2: 84, largeur: 14}
+      fleches: [[62, 58, 46, 62]]
+      roles: {tank: [[50, 12], [40, 28]], soin: [[36, 66], [44, 76]], dps: [[62, 58], [34, 44], [44, 50], [70, 34]]}
+    consignes:
+      tank: {long: "Glissement de terrain (Landslide) part de Titan en ligne droite et repousse : sortez-en vous aussi. Touché, on tombe de la plateforme, et la chute tue.", court: "Hors de la colonne : la chute tue"}
+      soin: {long: "Glissement de terrain (Landslide) : une colonne droite part de Titan et repousse. Touché, on tombe de la plateforme et on meurt : l'éviter passe avant tout soin.", court: "Hors de la colonne : la chute tue"}
+      dps: {long: "Glissement de terrain (Landslide) : une colonne droite part de Titan et repousse. Touché, on tombe de la plateforme et on meurt : sortez de la colonne avant de penser à vos dégâts.", court: "Hors de la colonne : la chute tue"}
+
+  brutal-saut:
+    titre: "Les sauts qui rétrécissent l'arène"
+    quand: "Entre les phases, avant le cœur"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 35, r_ext: 41}
+        - {forme: cercle, x: 50, y: 50, r: 12}
+      roles: {tank: [[45, 26], [55, 26]], soin: [[45, 74], [55, 74]], dps: [[25, 45], [25, 55], [75, 45], [75, 55]]}
+    consignes:
+      tank: {long: "Broie-terre (Geocrush) : Titan saute, un grand cercle rouge marque le pourtour, qui s'effondre quand il retombe au centre. Restez à l'intérieur du cercle rouge, juste devant la ligne : au-delà on tombe, et la chute tue ; près du centre, les dégâts sont plus forts.", court: "Dans le cercle, juste devant la ligne"}
+      soin: {long: "Broie-terre (Geocrush) : restez à l'intérieur du cercle rouge, juste devant la ligne, loin du centre : au-delà on tombe, et la chute tue. Tout le groupe est blessé à l'atterrissage : regroupez-vous ensuite pour soigner tout le monde d'un coup.", court: "Soin de groupe après le saut"}
+      dps: {long: "Broie-terre (Geocrush) : restez à l'intérieur du cercle rouge, juste devant la ligne. Au-delà, le sol s'effondre, et la chute tue ; près du centre, l'atterrissage fait très mal. La plateforme rétrécit à chaque saut.", court: "Dans le cercle, juste devant la ligne"}
+
+  brutal-poids:
+    titre: "Les cercles sous les pieds"
+    quand: "À partir du premier saut"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    schema:
+      boss: {x: 50, y: 27}
+      dangers:
+        - {forme: cercle, x: 36, y: 58, r: 8}
+        - {forme: cercle, x: 62, y: 62, r: 8}
+        - {forme: cercle, x: 62, y: 42, r: 8}
+        - {forme: cercle, x: 38, y: 40, r: 8}
+      fleches: [[36, 58, 26, 46], [62, 62, 50, 72], [62, 42, 74, 52], [38, 40, 50, 50]]
+      roles: {tank: [[50, 20], [42, 30]], soin: [[36, 58], [44, 70]], dps: [[62, 62], [62, 42], [38, 40], [54, 56]]}
+    consignes:
+      tous: {long: "Poids de la terre (Weight of the Land) : des cercles de sable apparaissent sous quatre joueurs pris au hasard, puis explosent. Repérez à l'avance où courir, et sortez-en.", court: "Cercle de sable : sortez-en"}
+
+  brutal-bombes:
+    titre: "Les rochers qui explosent"
+    quand: "À partir du deuxième saut"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    schema:
+      objets:
+        - {x: 50, y: 22, etiquette: "1"}
+        - {x: 74, y: 36, etiquette: "2"}
+        - {x: 74, y: 64, etiquette: "3"}
+        - {x: 50, y: 78, etiquette: "4"}
+        - {x: 26, y: 64, etiquette: "5"}
+        - {x: 26, y: 36, etiquette: "6"}
+    consignes:
+      tous: {long: "Des bombo rochers (Bomb Boulders) tombent dans la salle et explosent dans l'ordre où ils sont tombés. Regardez dans quel ordre ils tombent, et écartez-vous de chacun avant son tour. Après le cœur, ils tombent parfois en trois rangées, et celle du milieu explose la première : attendez du côté de la dernière rangée tombée, puis passez au milieu dès qu'il a explosé.", court: "Explosent dans l'ordre de leur chute"}
+
+  brutal-geole:
+    titre: "Le joueur enfermé"
+    quand: "À partir du deuxième saut"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    consignes:
+      tous: {long: "Jeté de rocs (Rock Throw) : une marque en forme d'horloge sous un joueur, qui se retrouve enfermé dans une geôle de granite (Granite Gaol) et ne peut plus rien faire. Les autres frappent la geôle pour le libérer ; si une colonne de Glissement de terrain (Landslide) le vise, attendez qu'elle soit passée. Libéré, il garde un affaiblissement, Malus de dégâts (Damage Down), que les soigneurs peuvent dissiper.", court: "Libérez l'allié enfermé"}
+
+  brutal-coeur:
+    titre: "Le cœur de Titan"
+    quand: "Vers 50 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    schema:
+      objets: [{x: 50, y: 48, etiquette: "cœur"}]
+    consignes:
+      tank: {long: "Le cœur de Titan (Titan's Heart) doit être détruit avant la fin de la phase. Pendant ce temps, Titan continue ses colonnes, ses cercles et ses geôles : esquivez comme avant.", court: "Titan continue : esquivez"}
+      soin: {long: "Si le cœur est détruit à temps, Fureur tellurique (Earthen Fury) ne fait que des dégâts modérés à tout le groupe : soignez tout le monde juste après.", court: "Soin de groupe après la Fureur"}
+      dps: {long: "Détruisez le cœur de Titan (Titan's Heart) avant la fin de la phase, sinon Fureur tellurique (Earthen Fury) met toute l'équipe K.-O. Libérez le premier joueur enfermé ; au second, finissez d'abord le cœur, puis libérez-le aussitôt.", court: "Le cœur avant tout !"}
+
+  brutal-fin:
+    titre: "Le coup de poing sur le tank"
+    quand: "Après le cœur, jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-brutal"
+    schema:
+      boss: {x: 50, y: 28}
+      dangers:
+        - {forme: cone, x: 50, y: 28, angle: 0, ouverture: 90, rayon: 11}
+      roles: {tank: [[50, 21], [38, 36]], soin: [[40, 64], [60, 64]], dps: [[44, 42], [56, 42], [46, 54], [54, 54]]}
+    consignes:
+      tank: {long: "Casse-montagnes (Mountain Buster) : un coup frontal très fort sur vous. Utilisez une protection juste avant. Tenez Titan près du bord, pour laisser au groupe la place de bouger derrière lui.", court: "Protection avant Casse-montagnes"}
+      soin: {long: "Remontez la vie du tank avant Casse-montagnes (Mountain Buster), puis soignez tout le groupe : Tumulte (Tumult) part plusieurs fois de suite, et de plus en plus quand Titan faiblit.", court: "Tank d'abord, puis tout le groupe"}
+      dps: {long: "Ne restez pas près du tank : Casse-montagnes (Mountain Buster) frappe devant Titan. Tout ce qui précède continue : colonnes, cercles, rochers, geôles.", court: "Jamais près du tank"}
+
+  # --- extrême
+  extreme-placement:
+    titre: "Le placement et les ondes"
+    quand: "Tout le combat"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    schema:
+      boss: {x: 50, y: 27}
+      roles: {tank: [[50, 20], [39, 34]], soin: [[46, 43], [54, 43]], dps: [[46, 36], [54, 36], [61, 35], [50, 50]]}
+    consignes:
+      tank: {long: "Tenez Titan au bord de l'arène, tourné vers l'extérieur, pour que Glissement de terrain (Landslide) ne touche pas le groupe. Il part d'abord dans une seule direction, puis trois, puis cinq à partir du cœur : à cinq, vous devez l'esquiver vous aussi.", court: "Titan au bord, tourné dehors"}
+      soin: {long: "Restez regroupé avec les autres juste derrière Titan, même si vous soignez de loin d'habitude. Glissement de terrain (Landslide) part dans une direction, puis trois, puis cinq : sortez des couloirs. Touché, on est repoussé, et une chute tue.", court: "Groupés derrière Titan"}
+      dps: {long: "Tout le monde se regroupe juste derrière Titan, joueurs à distance compris. Glissement de terrain (Landslide) part dans une direction, puis trois, puis cinq : sortez des couloirs. Touché, on est repoussé, et une chute tue.", court: "Groupés derrière Titan"}
+
+  extreme-saut:
+    titre: "Les sauts qui rétrécissent l'arène"
+    quand: "Vers 85 % de sa vie, puis juste avant le cœur"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 35, r_ext: 41}
+      roles: {tank: [[45, 26], [55, 26]], soin: [[45, 74], [55, 74]], dps: [[25, 45], [25, 55], [75, 45], [75, 55]]}
+    consignes:
+      tous: {long: "Broie-terre (Geocrush) : Titan saute et fait tomber le bord de l'arène, marqué en rouge. Quittez la partie rouge avant qu'il retombe : elle s'effondre, et la chute tue. La plateforme reste plus petite jusqu'à la fin.", court: "Quittez le bord rouge : la chute tue"}
+
+  extreme-cumuls:
+    titre: "L'échange de tanks"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    consignes:
+      tank: {long: "Casse-montagnes (Mountain Buster) pose sur vous un effet qui se cumule et augmente les dégâts que vous subissez. Tous les deux ou trois cumuls, l'autre tank reprend Titan.", court: "Échange de tank à 2 ou 3 cumuls"}
+      soin: {long: "Chaque Casse-montagnes (Mountain Buster) rend le tank qui tient Titan plus fragile : c'est pour cela que les deux tanks se le passent.", court: "Le tank se fragilise à chaque coup"}
+      dps: {long: "Les deux tanks s'échangent Titan régulièrement, à cause de Casse-montagnes (Mountain Buster). Vous restez regroupés derrière lui.", court: "Toujours derrière Titan"}
+
+  extreme-poids:
+    titre: "Les cercles sous tout le monde"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    schema:
+      boss: {x: 50, y: 27}
+      dangers:
+        - {forme: cercle, x: 50, y: 41, r: 12}
+      fleches: [[50, 50, 50, 68]]
+      roles: {tank: [[50, 20], [39, 34]], soin: [[46, 45], [54, 45]], dps: [[46, 37], [54, 37], [50, 41], [58, 41]]}
+    consignes:
+      tous: {long: "Poids de la terre (Weight of the Land) : un cercle apparaît sous chaque joueur. Restez serrés pour que les cercles se superposent et prennent peu de place, puis sortez-en ensemble. Après le cœur, il part deux fois de suite : sortez vers l'extérieur, puis revenez.", court: "Serrés, puis on sort ensemble"}
+
+  extreme-geoles:
+    titre: "Les deux joueurs enfermés"
+    quand: "À partir du premier saut"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    schema:
+      boss: {x: 50, y: 27}
+      objets:
+        - {x: 50, y: 35, etiquette: "DPS"}
+        - {x: 50, y: 76, etiquette: "soin"}
+      fleches: [[50, 46, 50, 70]]
+    consignes:
+      tank: {long: "Deux joueurs sont enfermés à la fois dans des geôles de granite (Granite Gaol). Le DPS visé vient se placer juste sous Titan ; Bouleversement (Upheaval) suit de près.", court: "Geôles, puis Bouleversement"}
+      soin: {long: "Les geôles de granite (Granite Gaol) visent de préférence un DPS et un soigneur. Si vous êtes visé, courez au bord opposé à Titan.", court: "Visé : courez au bord opposé"}
+      dps: {long: "Si vous êtes visé par une geôle de granite (Granite Gaol), placez-vous juste sous Titan. Sinon, libérez d'abord le DPS enfermé, puis le soigneur : une geôle qui n'est pas cassée à temps écrase le joueur.", court: "Visé : sous Titan. DPS libéré d'abord"}
+
+  extreme-bouleversement:
+    titre: "La poussée"
+    quand: "Après les geôles"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    schema:
+      boss: {x: 50, y: 27}
+      fleches: [[50, 48, 50, 72]]
+      roles: {tank: [[44, 35], [56, 35]], soin: [[44, 42], [56, 42]], dps: [[50, 35], [38, 39], [62, 39], [50, 42]]}
+    consignes:
+      tous: {long: "Bouleversement (Upheaval) repousse tout le monde à partir de Titan : mal placé, on tombe de la plateforme, et la chute tue. Titan est tenu près du bord ; avant la fin de son incantation, regroupez-vous tous juste derrière lui, tank compris, pour être poussés vers le milieu de l'arène.", court: "Tous derrière Titan avant la poussée"}
+
+  extreme-bombes:
+    titre: "Les rochers qui explosent"
+    quand: "À partir du premier saut"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    consignes:
+      tous: {long: "Bombo rochers (Bomb Boulders) : la première fois, ils couvrent les deux tiers de l'arène, allez tous dans la partie libre. Ensuite ils tombent en cercle : attendez que les premiers explosent, puis placez-vous là où ils viennent d'exploser. Après le cœur, d'autres dispositions tombent en plusieurs endroits à la fois ; un guide en décrit une sans aucun abri, où il faut détruire un rocher du bord pour se mettre à sa place.", court: "Partie libre, ou là où ça a explosé"}
+
+  extreme-coeur:
+    titre: "Le cœur de Titan"
+    quand: "À 55 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    schema:
+      objets: [{x: 50, y: 48, etiquette: "cœur"}]
+    consignes:
+      tous: {long: "Tout le groupe attaque le cœur de Titan (Titan's Heart), sans cesser d'esquiver les ondes, les cercles et les rochers ni de libérer les joueurs enfermés. Le cœur doit tomber avant le troisième Poids de la terre (Weight of the Land) de la phase, sinon Fureur tellurique (Earthen Fury) met toute l'équipe K.-O.", court: "Le cœur avant le 3e Poids de la terre"}
+
+  extreme-fin:
+    titre: "Les geôliers et la course finale"
+    quand: "Après le cœur"
+    fiab: R
+    source: "sources/game/instances-le-nombril.md#nombril-extreme"
+    consignes:
+      tank: {long: "Des geôliers de granite (Granite Gaolers) entrent dans le combat : trop près de Titan, ils le renforcent. Gardez-les à distance de lui.", court: "Geôliers loin de Titan"}
+      soin: {long: "Les geôliers de granite (Granite Gaolers) ont leur propre onde et une attaque sur tout le groupe. Vaincus, ils laissent une flaque qui ralentit et blesse : n'y marchez pas.", court: "Ne marchez pas dans les flaques"}
+      dps: {long: "Des geôliers de granite (Granite Gaolers) entrent dans le combat : une fois vaincus, ils laissent une flaque, n'y marchez pas. Dix minutes après le début, Titan enchaîne des Bouleversement (Upheaval) qui finissent par faire tomber tout le monde : il faut l'avoir vaincu avant.", court: "Titan vaincu avant 10 minutes"}
