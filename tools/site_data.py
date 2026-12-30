@@ -107,7 +107,6 @@ def champs_lieu(l):
             "px": px if sur_carte else None, "py": py if sur_carte else None}
 
 
-PLAFONDS = [50, 60, 70, 80, 90, 100]   # niveau maximum de chaque extension
 ORDRE_PRIORITES = {"epopee": 0, "essentiel": 1, "utile": 2, "facultatif": 3}
 ID_RENDEZ_VOUS = re.compile(r"^[a-z0-9-]+$")   # clé d'historique : « | » et « @ » y sont réservés
 
@@ -160,7 +159,11 @@ def ce_soir(section, items, missions):
             niv, ch = min(o["niv"] for o in ouvrants), min(o["chapitre"] for o in ouvrants)
             essai = any(o["essai"] for o in ouvrants)
         else:
-            niv, ch = int(r.get("niv") or 1), 0
+            niv, ch = 1, 0
+            essai = None
+        # un niveau ou un chapitre saisi l'emporte sur celui de ce qui ouvre
+        niv, ch = int(r.get("niv") or niv), int(r.get("ch") or ch)
+        if essai is None:
             essai = bool(r.get("essai", niv <= ESSAI_NIV_MAX))
         fenetre = r.get("fenetre")
         if fenetre is not None and not all(fenetre.get(k) in range(7) for k in ("du", "au")):
@@ -178,6 +181,11 @@ def ce_soir(section, items, missions):
                 avert.append(f"ce soir {ou} : entrée inconnue « {i} »")
         return [i for i in ids if i in par_id]
 
+    plafonds = section.get("plafonds")
+    if not (isinstance(plafonds, list) and plafonds and all(type(n) is int for n in plafonds)
+            and all(a < b for a, b in zip(plafonds, plafonds[1:]))):
+        avert.append(f"ce soir : plafonds {plafonds!r} (liste croissante d'entiers attendue)")
+        plafonds = []
     pris = set()
     paliers = []
     for p in section.get("paliers") or []:
@@ -201,7 +209,7 @@ def ce_soir(section, items, missions):
     confort = [it["id"] for it in tries(it for it in items
                                         if it["cat"] in ("depart", "equipement", "rendezvous", "metiers")
                                         and it["priorite"] in ("essentiel", "utile") and it["id"] not in pris)]
-    tuiles = {"niveau": {"plafonds": PLAFONDS, "paliers": paliers},
+    tuiles = {"niveau": {"plafonds": plafonds, "paliers": paliers},
               "gold_saucer": [f"p:{i}" for i in gold_saucer],
               "donjons": [f"p:{i}" for i in donjons], "confort": [f"p:{i}" for i in confort]}
     return {"horaires": section["horaires"], "rendez_vous": rendez_vous, "tuiles": tuiles}, avert

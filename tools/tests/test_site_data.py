@@ -75,8 +75,8 @@ def _item(ident, cat, niv=15, priorite="utile", chapitre=0, essai=True, titre=No
             "titre": titre or ident, "texte": texte}
 
 
-def _section(rendez_vous=(), paliers=(), gold_saucer=()):
-    return {"horaires": {"jour_utc": 15, "semaine": {"jour": 2, "heure_utc": 8}},
+def _section(rendez_vous=(), paliers=(), gold_saucer=(), plafonds=(50, 60, 70, 80, 90, 100)):
+    return {"horaires": {"jour_utc": 15, "semaine": {"jour": 2, "heure_utc": 8}}, "plafonds": list(plafonds),
             "rendez_vous": list(rendez_vous), "paliers": list(paliers), "gold_saucer": list(gold_saucer)}
 
 
@@ -189,3 +189,27 @@ def test_ce_soir_palier_qui_nomme_une_entree_ou_un_rendez_vous_inconnus():
                                                        "rendez_vous": None}]
     assert donnees["tuiles"]["gold_saucer"] == []
     assert len(avert) == 3
+
+
+def test_ce_soir_niveau_saisi_l_emporte_sur_ouvre_cat():
+    items = [_item("serie-48", "allies", niv=1, chapitre=1), _item("serie-44", "allies", niv=41, chapitre=1)]
+    rdv = {"id": "peuples-allies", "rythme": "jour", "titre": "T", "ouvre_cat": "allies", "niv": 41, "phrase": "P"}
+    donnees, avert = ce_soir(_section([rdv]), items, MISSIONS)
+    r = donnees["rendez_vous"][0]
+    assert avert == [] and (r["niv"], r["ch"], r["ouvre"]) == (41, 1, ["p:serie-48", "p:serie-44"])
+
+
+def test_ce_soir_plafonds_lus_dans_le_catalogue():
+    donnees, avert = ce_soir(_section(plafonds=[50, 60, 70, 80, 90, 100, 110]), [], MISSIONS)
+    assert avert == [] and donnees["tuiles"]["niveau"]["plafonds"] == [50, 60, 70, 80, 90, 100, 110]
+
+
+@pytest.mark.parametrize("plafonds", [None, [], [60, 50], [50, 50], [50, "60"], "50"])
+def test_ce_soir_plafonds_absents_ou_invalides(plafonds):
+    section = _section()
+    if plafonds is None:
+        del section["plafonds"]
+    else:
+        section["plafonds"] = plafonds
+    donnees, avert = ce_soir(section, [], MISSIONS)
+    assert donnees["tuiles"]["niveau"]["plafonds"] == [] and len(avert) == 1 and "plafonds" in avert[0]
