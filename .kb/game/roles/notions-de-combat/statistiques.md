@@ -19,9 +19,9 @@ Les noms sont ceux du jeu `[O]` (feuille `BaseParam`, lue le 2026-12-29 et relue
 - **Coups nets** (*Direct Hit Rate* ; « coup direct » dans d'anciennes notes) : augmente les chances de coup net, qui fait 25 % de dégâts en plus, un bonus fixe ; les soins ne sont jamais des coups nets. Un coup critique et net cumule les deux bonus. `[R]`
 - **Détermination** (*Determination*) : augmente un peu les dégâts et les soins de chaque coup ; moins fort par coup que Critique ou Coups nets, mais toujours actif. `[R]`
 - **Vivacité** (*Skill Speed*) : raccourcit le délai entre deux techniques d'arme et l'incantation, pas les aptitudes ni les sorts. On la monte jusqu'au délai voulu, puis on l'évite. `[R]`
-- **Célérité** (*Spell Speed*) : la même chose pour les sorts. `[R]`
+- **Célérité** (*Spell Speed*) : la même chose pour les sorts, pas pour les aptitudes ni les techniques d'arme. `[R]` (Console Games Wiki, *Attributes*, relu le 2026-12-30)
 - **Ténacité** (*Tenacity*) : augmente les dégâts infligés et les soins, réduit les dégâts reçus ; réservée au tank (sans effet dans un autre rôle). Jugée peu utile. `[R]`
-- **Piété** (*Piety*) : régénère les PM en combat, pour les soigneurs seulement. `[R]`
+- **Piété** (*Piety*) : augmente la régénération des PM en combat, pour les soigneurs seulement. `[R]` (Console Games Wiki, *Attributes*, relu le 2026-12-30)
 
 Ces effets avancent par marches, parce que le jeu arrondit vers le bas : [[game.roles.notions-de-combat.marches-de-statistiques]].
 

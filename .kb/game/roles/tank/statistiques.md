@@ -26,11 +26,11 @@ Contexte : ce que les guides de tank relus le 2026-12-30 (The Balance, Paladin 7
 
 **Pourquoi la Ténacité en dernier.** Elle n'agit que pour un tank et réduit un peu les dégâts reçus, mais ses gains de dégâts sont faibles ; les guides et le wiki l'évitent. `[R]` (The Balance ; Console Games Wiki, *Attributes*)
 
-**La Vivacité à part.** Elle raccourcit le délai entre deux techniques d'arme ; on la monte jusqu'au délai voulu, puis on l'évite. `[R]` (Console Games Wiki, *Attributes*). Chaque job vise son propre palier de vitesse `[R]` :
-- Paladin : 2,50 s, sans Vivacité ajoutée ([[game.jobs.paladin.statistiques-materias]]) ;
-- Guerrier : 2,50 s conseillé, jouable de 2,50 à 2,30 s ([[game.jobs.guerrier.statistiques-materias]]) ;
-- Chevalier noir : 2,50 s par défaut, 2,46 s en variante ([[game.jobs.chevalier-noir.statistiques-materias]]) ;
-- Pistosabreur : 2,50, 2,45 ou 2,40 s ([[game.jobs.pistosabreur.statistiques-materias]]).
+**La Vivacité à part.** Elle raccourcit le délai entre deux techniques d'arme ; on la monte jusqu'au délai voulu, puis on l'évite. `[R]` (Console Games Wiki, *Attributes*). Chaque job vise son propre palier de vitesse :
+- Paladin : le guide conseille d'éviter la Vivacité, sans chiffre `[R]` ; d'où le délai de base de 2,50 s, déduction de la base `[M]` ([[game.jobs.paladin.statistiques-materias]]) ;
+- Guerrier : 2,50 s conseillé, jouable de 2,50 à 2,30 s `[R]` ([[game.jobs.guerrier.statistiques-materias]]) ;
+- Chevalier noir : 2,50 s par défaut, 2,46 s en variante `[R]` ([[game.jobs.chevalier-noir.statistiques-materias]]) ;
+- Pistosabreur : 2,50, 2,45 ou 2,40 s `[R]` ([[game.jobs.pistosabreur.statistiques-materias]]).
 
 Le détail, la source et la date de chaque palier sont dans la note « statistiques, matérias » de chaque job (liens ci-dessus).
 

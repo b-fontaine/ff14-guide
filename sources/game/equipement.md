@@ -40,7 +40,7 @@ The Balance, Basic Guide 7.4 (2025-12-17) [R] :
 The Balance, Basic Guide 7.4 (2025-12-27) [R] :
 - Ordre : Dégâts de l'arme, très au-dessus de la caractéristique principale, très au-dessus des sous-statistiques. Sous-statistiques : Critique > Vivacité « de confort » > Coup direct >= Détermination > Ténacité ; la page dit que cet ordre vaut aussi pour les matérias.
 - Vivacité : pas évitée exprès, mais jamais prioritaire. Délai jugé souple, de 2,50 à 2,30 s. L'ouverture principale est donnée pour 2,50 s.
-- Les ouvertures supposent environ 532 de Vivacité, que la page traduit par un délai de 2,47 s (point à trancher : voir la conception, « Fiabilité affichée »).
+- Les ouvertures supposent environ 532 de Vivacité, que la page traduit par un délai de 2,47 s (relevé brut de la page, à trancher à la tâche 2 avec les seuils calculés ; non repris dans les notes : voir la conception, « Fiabilité affichée »).
 - Certains ensembles ont des matérias particulières qui s'écartent de l'ordre habituel.
 - Aucun repas nommé.
 
@@ -90,11 +90,13 @@ Console Games Wiki, *Materia* (modifiée le 2026-04-26) [R] :
 
 ## attributs
 
-Console Games Wiki, *Attributes* (modifiée le 2026-10-13) [R] :
+Console Games Wiki, *Attributes* (modifiée le 2026-10-13, lue en entier le 2026-12-30) [R] :
 - Critique : augmente à la fois la fréquence et la force des coups critiques ; minimum 5 % de chances et +40 % de dégâts ; souvent jugée la sous-statistique la plus importante pour les dégâts.
 - Coups nets (*Direct Hit Rate*) : augmente la fréquence des coups nets, qui font 25 % de dégâts en plus, pourcentage fixe. Un coup à la fois critique et net multiplie les deux bonus. Les soins ne sont jamais des coups nets.
 - Détermination : augmente dégâts et soins à chaque coup ; effet plus faible par coup que Critique ou Coups nets, mais toujours actif.
 - Vivacité : raccourcit le délai et l'incantation des techniques d'arme et des attaques automatiques, pas des aptitudes ni des sorts ; on la monte jusqu'au délai voulu puis on l'évite, parce qu'un délai plus court peut décaler la rotation par rapport aux bonus de 2 minutes.
+- Célérité (*Spell Speed*) : raccourcit le délai et l'incantation des sorts, pas des aptitudes ni des techniques d'arme ; même logique de palier que la Vivacité.
+- Piété (*Piety*) : augmente la régénération des PM en combat ; ne s'applique que si le rôle est soigneur.
 - Ténacité : dégâts infligés, soins et dégâts reçus ; ne s'applique que si le rôle est tank. Jugée peu souhaitable, évitée par les matérias et les ensembles conseillés.
 
 ## noms-du-jeu

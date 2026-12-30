@@ -2,7 +2,7 @@
 id: game.jobs.paladin.statistiques-materias
 titre: "Paladin — statistiques, materias, équipement"
 type: fiche
-resume: "Critique d'abord, puis Coups nets ; sertir Critique partout ; éviter la Vivacité : palier de vitesse de 2,50 s ; l'équipement sans raid sauvage reste à confirmer."
+resume: "Critique d'abord, puis Coups nets ; sertir Critique partout ; éviter la Vivacité (palier de vitesse : délai de base de 2,50 s, déduit) ; l'équipement sans raid sauvage reste à confirmer."
 tags: [paladin, tank, statistiques-materias, palier de vitesse]
 publics: [tous]
 patch: "7.58"
@@ -19,7 +19,9 @@ liens: [game.roles.tank.statistiques, game.jobs.paladin.carrefour, game.roles.ta
 
 Priorité de statistiques du Paladin (The Balance, Basic Guide 7.4 du 2025-12-17, relu le 2026-12-30) `[R]` : Dégâts de l'arme, puis Force, puis **Critique** (sertie partout sauf dépassement du plafond), **Coups nets** (*Direct Hit*, « Coup direct » dans le guide ; cases restantes), **Détermination** (parfois une case, pour une marche), Ténacité (rarement), Vivacité (à éviter).
 
-**Palier de vitesse** `[R]` (The Balance, Basic Guide 7.4 du 2025-12-17, relu le 2026-12-30) : le guide juge la Vivacité inefficace pour le Paladin et conseille de l'éviter autant que possible, sans donner de délai chiffré ; on reste donc au délai de base de 2,50 s. Rôle : [[game.roles.tank.statistiques]].
+**Palier de vitesse.** Le guide juge la Vivacité inefficace pour le Paladin et conseille de l'éviter autant que possible, sans donner de délai chiffré `[R]` (The Balance, Basic Guide 7.4 du 2025-12-17, relu le 2026-12-30).
+
+Déduction de la base, pas une phrase du guide : sans Vivacité ajoutée, le délai reste celui de base, 2,50 s `[M]`. Rôle : [[game.roles.tank.statistiques]].
 
 **Materias** `[R]` Console Games Wiki : pour les niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Sertir Critique sur chaque pièce sauf dépassement du plafond, puis Coup direct. Le grade XII ne va qu'en première case de surserti ; pour un joueur occasionnel : ne sertir que dans les cases normales. Noms français des matérias : non vérifiés `[?]`. Fonctionnement : [[game.systemes.materias.carrefour]].
 
