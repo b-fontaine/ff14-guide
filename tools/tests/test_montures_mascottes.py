@@ -273,3 +273,29 @@ def test_famille_en_double():
     cat["familles"][1]["id"] = "gold-saucer"
     with pytest.raises(ErreurCatalogue, match="gold-saucer"):
         _construire(cat)
+
+
+def test_sans_prerequis_donne_l_exigence_minimale():
+    cat = _catalogue()
+    cat["entrees"][1]["sans_prerequis"] = True
+    e = _entree(_construire(cat)[0], "c:p151")
+    assert e["exigence"] == {"niv": 1, "ch": 0, "essai": True}
+
+
+def test_sans_prerequis_absent_laisse_l_exigence_vide():
+    assert _entree(_construire()[0], "c:p151")["exigence"] is None
+
+
+@pytest.mark.parametrize("champ,valeur", [("quete", "Later"), ("ouvre_par", "Later")])
+def test_sans_prerequis_et_quete_ou_ouvre_par_refuse(champ, valeur):
+    cat = _catalogue()
+    cat["entrees"][1]["sans_prerequis"] = True
+    cat["entrees"][1][champ] = valeur
+    with pytest.raises(ErreurCatalogue, match="sans_prerequis"):
+        _construire(cat)
+
+
+def test_sans_prerequis_ne_prime_pas_sur_l_ouvre_par_de_la_famille():
+    cat = _catalogue()
+    cat["entrees"][0]["sans_prerequis"] = True
+    assert _entree(_construire(cat)[0], "c:m25")["exigence"] == {"niv": 15, "ch": 0, "essai": True}

@@ -127,6 +127,9 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
         if not comment:
             raise ErreurCatalogue(f"{nom} : aucun comment (ni sur l'entrée ni sur la famille).")
 
+        sans_prerequis = bool(entree.get("sans_prerequis", False))
+        if sans_prerequis and (entree.get("quete") or entree.get("ouvre_par")):
+            raise ErreurCatalogue(f"{nom} : sans_prerequis ne se cumule ni avec quete ni avec ouvre_par.")
         quetes = [
             q for q in (_rechercher(n, nom, quete, avertissements, deja) for n in _en_liste(entree.get("quete")))
             if q is not None
@@ -141,6 +144,8 @@ def construire(catalogue, montures, mascottes, lieux, pnj, quete, note_existe):
                 ouvrante = _rechercher(ouvre_par, nom, quete, avertissements, deja)
                 if ouvrante is not None:
                     exigence = _exigence(ouvrante)
+            elif sans_prerequis:
+                exigence = {"niv": 1, "ch": 0, "essai": True}
 
         marchand = lieu = None
         if entree.get("marchand_en"):
