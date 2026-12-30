@@ -35,7 +35,7 @@ Cas que la conception implique et qu'un joueur rencontrera ; chacun a son test d
 
 ---
 
-### Tâche 1 : la base d'abord
+### Task 1: la base d'abord
 
 **Fichiers :**
 - Créer : `sources/game/equipement.md`
@@ -53,7 +53,7 @@ Cas que la conception implique et qu'un joueur rencontrera ; chacun a son test d
 - [ ] **Étape 4 : vérifier.** `uv run tools/kb_index.py && uv run tools/kb_check.py` → `0 erreur(s)`. `uv run tools/kb_search.py "palier de vitesse"` renvoie les notes des tanks.
 - [ ] **Étape 5 : commit** (`sources/`, `.kb/`).
 
-### Tâche 2 : recouper les seuils de vivacité (point d'arrêt)
+### Task 2: recouper les seuils de vivacité (point d'arrêt)
 
 **Fichiers :** modifier `sources/game/equipement.md`, `.kb/game/roles/notions-de-combat/marches-de-statistiques.md`.
 
@@ -65,7 +65,7 @@ Cas que la conception implique et qu'un joueur rencontrera ; chacun a son test d
 - [ ] **Étape 4 :** `kb_index` et `kb_check` → `0 erreur(s)`. Commit.
 - [ ] **Étape 5 : s'arrêter et rendre compte au propriétaire** du résultat avant de poursuivre.
 
-### Tâche 3 : les calculs
+### Task 3: les calculs
 
 **Fichiers :**
 - Créer : `tools/equipement.py`
@@ -99,7 +99,7 @@ def test_statistique_inconnue():
 - [ ] **Étape 4 :** `task test` → tout passe.
 - [ ] **Étape 5 : commit.**
 
-### Tâche 4 : les noms français dans le cache
+### Task 4: les noms français dans le cache
 
 **Fichiers :**
 - Modifier : `tools/cache_jeu.py`
@@ -113,7 +113,7 @@ def test_statistique_inconnue():
 - [ ] **Étape 4 :** `task test` passe ; `python3 tools/cache_jeu.py` crée les deux fichiers ; y retrouver « Critique », la matéria de critique de grade XII et les deux repas cités par les guides (*Caramel Popcorn*, *Popoto Potage*). Reporter leurs noms français dans les notes des tanks, étiquetés `[O]`, puis `kb_index` et `kb_check`.
 - [ ] **Étape 5 : commit** (pas `data/`, ignoré par git).
 
-### Tâche 5 : le fichier éditorial et sa validation
+### Task 5: le fichier éditorial et sa validation
 
 **Fichiers :**
 - Créer : `tools/equipement.yaml`
@@ -159,7 +159,7 @@ def test_statistique_inconnue():
 - [ ] **Étape 4 : écrire `tools/equipement.yaml`** pour l'échelle et le tank, textes repris de la maquette et corrigés selon la conception : seuils de l'échelle 750 et 780 ; « notre conseil » pour les marches facultatives ; coup direct « +1,0 à 1,1 % » ; fiche du Chevalier noir sans équivalent en matérias ; Pistosabreur avec `a_relire: true` sur son ordre ; jauge marquée comme illustration ; `recoupe` selon la tâche 2 ; `brouillon: true` sur le tank.
 - [ ] **Étape 5 :** `task test` passe, et un test `test_fichier_reel_se_construit` charge le vrai fichier contre la vraie base (sauté proprement si `data/cache` est absent). Commit.
 
-### Tâche 6 : brancher la génération
+### Task 6: brancher la génération
 
 **Fichiers :** modifier `tools/site_data.py`, `Taskfile.yml`, `site/src/lib/site.ts` ; test dans `tools/tests/test_site_data.py`.
 
@@ -170,7 +170,7 @@ def test_statistique_inconnue():
 - [ ] **Étape 3 :** ajouter `tools/equipement.py`, `tools/equipement.yaml` et les deux caches aux `sources` de la tâche `data` du `Taskfile.yml`, et les deux caches à ce que `task cache` vérifie.
 - [ ] **Étape 4 :** `task test` passe. `EQUIPEMENT_BROUILLONS=1 task data:force` écrit un `equipement.json` avec `roles.tank` ; sans la variable, `roles` est vide. Commit.
 
-### Tâche 7 : les fonctions du navigateur
+### Task 7: les fonctions du navigateur
 
 **Fichiers :**
 - Créer : `site/src/lib/equipement.ts`
@@ -222,7 +222,7 @@ assert.equal(estPerime('2027-02-19', new Date('2027-02-20T00:30:00')), true);
 - [ ] **Étape 3 :** écrire le module.
 - [ ] **Étape 4 :** `task test:site` passe. Commit.
 
-### Tâche 8 : les pages et les trois images
+### Task 8: les pages et les trois images
 
 **Fichiers :**
 - Créer : `site/src/pages/equipement/index.astro`, `site/src/pages/equipement/[role].astro`
@@ -242,7 +242,7 @@ assert.equal(estPerime('2027-02-19', new Date('2027-02-20T00:30:00')), true);
 - [ ] **Étape 6 : contrôle de rendu** dans le navigateur, sur l'aperçu local : les trois temps du tank, les quatre jobs, le curseur, la jauge ; largeur de téléphone ; JavaScript désactivé (tout est lisible, empilé) ; aucune erreur en console ; aucune requête hors du site. Joindre une capture de chaque temps au compte rendu.
 - [ ] **Étape 7 : commit.**
 
-### Tâche 9 : documentation et contrôle complet
+### Task 9: documentation et contrôle complet
 
 **Fichiers :** modifier `CLAUDE.md` (tableau « Organisation » : `tools/equipement.yaml`, `tools/equipement.py` ; ligne sur `EQUIPEMENT_BROUILLONS`), `site/README.md`, `site/src/pages/a-propos.astro` (sources des formules et leurs limites).
 
