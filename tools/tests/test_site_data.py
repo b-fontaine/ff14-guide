@@ -1,6 +1,6 @@
 import pytest
 
-from site_data import champs_lieu, notes_de_fiche
+from site_data import ce_soir, champs_lieu, notes_de_fiche
 
 
 def test_champs_lieu():
@@ -63,3 +63,129 @@ def test_notes_de_fiche_refuse_une_source_de_fiche_inconnue(tmp_path):
     with pytest.raises(SystemExit) as e:
         notes_de_fiche("ast", _fiche(["game.jobs.ast.absente"]), tmp_path)
     assert "game.jobs.ast.absente" in str(e.value)
+
+
+# --- page « Ce soir »
+
+MISSIONS = [{"id": 1, "fr": "Mission aléatoire : gain de niveaux", "en": "Duty Roulette: Leveling"}]
+
+
+def _item(ident, cat, niv=15, priorite="utile", chapitre=0, essai=True, titre=None, texte="Pourquoi."):
+    return {"id": ident, "cat": cat, "niv": niv, "priorite": priorite, "chapitre": chapitre, "essai": essai,
+            "titre": titre or ident, "texte": texte}
+
+
+def _section(rendez_vous=(), paliers=(), gold_saucer=()):
+    return {"horaires": {"jour_utc": 15, "semaine": {"jour": 2, "heure_utc": 8}},
+            "rendez_vous": list(rendez_vous), "paliers": list(paliers), "gold_saucer": list(gold_saucer)}
+
+
+def test_ce_soir_rendez_vous_ouvert_par_une_entree_reprend_son_niveau_et_son_titre():
+    items = [_item("mini-cactpot", "rendezvous", niv=15, chapitre=2, titre="Le Mini Cactpot", texte="Trois tickets.")]
+    donnees, avert = ce_soir(_section([{"id": "mini-cactpot", "rythme": "jour", "ouvre": ["mini-cactpot"]}]), items, MISSIONS)
+    assert avert == []
+    assert donnees["horaires"] == {"jour_utc": 15, "semaine": {"jour": 2, "heure_utc": 8}}
+    assert donnees["rendez_vous"] == [{"id": "mini-cactpot", "titre": "Le Mini Cactpot", "rythme": "jour", "niv": 15,
+                                       "niv_max": None, "ch": 2, "essai": True, "ouvre": ["p:mini-cactpot"],
+                                       "fenetre": None, "phrase": "Trois tickets.", "note": None}]
+
+
+def test_ce_soir_mission_aleatoire_prend_son_nom_francais_du_jeu():
+    rdv = {"id": "ma-gain-de-niveaux", "rythme": "jour", "mission_aleatoire": "Duty Roulette: Leveling", "niv": 16,
+           "niv_max": 99, "phrase": "La plus rentable.", "note": "game/systemes/roulettes/lesquelles-faire-selon-niveau.md"}
+    donnees, avert = ce_soir(_section([rdv]), [], MISSIONS)
+    assert avert == []
+    r = donnees["rendez_vous"][0]
+    assert (r["titre"], r["niv"], r["niv_max"], r["ch"], r["essai"], r["ouvre"]) == (
+        "Mission aléatoire : gain de niveaux", 16, 99, 0, True, [])
+
+
+def test_ce_soir_fenetre_recopiee():
+    items = [_item("rapport-de-mode", "loisirs")]
+    rdv = {"id": "rapport-de-mode", "rythme": "semaine", "ouvre": ["rapport-de-mode"], "fenetre": {"du": 5, "au": 1}}
+    donnees, _ = ce_soir(_section([rdv]), items, MISSIONS)
+    assert donnees["rendez_vous"][0]["fenetre"] == {"du": 5, "au": 1}
+
+
+@pytest.mark.parametrize("rdv, mot", [
+    ({"id": "a", "rythme": "jour", "ouvre": ["inconnue"]}, "inconnue"),
+    ({"id": "b", "rythme": "jour", "ouvre_cat": "inconnue", "titre": "T", "phrase": "P"}, "inconnue"),
+    ({"id": "c", "rythme": "jour", "mission_aleatoire": "Duty Roulette: Nope", "niv": 1, "phrase": "P"}, "Duty Roulette: Nope"),
+])
+def test_ce_soir_reference_inconnue_avertit_et_n_ecrit_pas(rdv, mot):
+    donnees, avert = ce_soir(_section([rdv]), [_item("connue", "allies")], MISSIONS)
+    assert donnees["rendez_vous"] == []
+    assert len(avert) == 1 and mot in avert[0] and rdv["id"] in avert[0]
+
+
+@pytest.mark.parametrize("ident", ["Majuscule", "avec|barre", "a@b", "", "é"])
+def test_ce_soir_identifiant_invalide(ident):
+    donnees, avert = ce_soir(_section([{"id": ident, "rythme": "jour", "titre": "T", "phrase": "P"}]), [], MISSIONS)
+    assert donnees["rendez_vous"] == [] and len(avert) == 1
+
+
+def test_ce_soir_identifiant_en_double():
+    rdv = {"id": "x", "rythme": "jour", "titre": "T", "phrase": "P"}
+    donnees, avert = ce_soir(_section([rdv, dict(rdv)]), [], MISSIONS)
+    assert [r["id"] for r in donnees["rendez_vous"]] == ["x"]
+    assert len(avert) == 1 and "x" in avert[0]
+
+
+def test_ce_soir_rythme_ou_phrase_manquants():
+    donnees, avert = ce_soir(_section([{"id": "a", "rythme": "mois", "titre": "T", "phrase": "P"},
+                                       {"id": "b", "rythme": "jour", "titre": "T"}]), [], MISSIONS)
+    assert donnees["rendez_vous"] == [] and len(avert) == 2
+
+
+def test_ce_soir_peuples_allies_toutes_les_entrees_et_le_plus_bas():
+    items = [_item("serie-60", "allies", niv=41, chapitre=3), _item("serie-70", "allies", niv=20, chapitre=5, essai=False),
+             _item("autre", "loisirs", niv=1)]
+    rdv = {"id": "peuples-allies", "rythme": "jour", "titre": "Quêtes des peuples alliés", "ouvre_cat": "allies",
+           "phrase": "P"}
+    donnees, avert = ce_soir(_section([rdv]), items, MISSIONS)
+    r = donnees["rendez_vous"][0]
+    assert avert == []
+    assert (r["ouvre"], r["niv"], r["ch"], r["essai"], r["titre"]) == (
+        ["p:serie-60", "p:serie-70"], 20, 3, True, "Quêtes des peuples alliés")
+
+
+def test_ce_soir_partage_des_tuiles():
+    items = [
+        _item("pilier", "combat", niv=61),
+        _item("gold-saucer", "loisirs", niv=15),
+        _item("mini-cactpot", "rendezvous", niv=15),
+        _item("dans-les-deux", "rendezvous", niv=15),
+        _item("serie-18", "raids", niv=50, priorite="essentiel"),
+        _item("mission-2", "missions", niv=30, priorite="epopee"),
+        _item("donjon-3", "missions", niv=20, priorite="utile"),
+        _item("donjon-4", "missions", niv=10, priorite="utile"),
+        _item("chocobo", "depart", niv=20, priorite="essentiel"),
+        _item("teintures", "equipement", niv=15, priorite="utile"),
+        _item("servants", "depart", niv=17, priorite="essentiel"),
+        _item("estheticien", "equipement", niv=10, priorite="facultatif"),
+        _item("collectionnables", "metiers", niv=50, priorite="utile"),
+        _item("eureka", "exploration", niv=70, priorite="utile"),
+    ]
+    section = _section(paliers=[{"niv_min": 61, "niv_max": 70, "etapes": ["pilier", "dans-les-deux"], "rendez_vous": None}],
+                       gold_saucer=["gold-saucer", "mini-cactpot", "dans-les-deux"])
+    donnees, avert = ce_soir(section, items, MISSIONS)
+    assert avert == []
+    t = donnees["tuiles"]
+    assert t["niveau"]["plafonds"] == [50, 60, 70, 80, 90, 100]
+    assert t["niveau"]["paliers"] == [{"niv_min": 61, "niv_max": 70, "etapes": ["p:pilier", "p:dans-les-deux"],
+                                       "rendez_vous": None}]
+    assert t["gold_saucer"] == ["p:gold-saucer", "p:mini-cactpot"]
+    assert t["donjons"] == ["p:mission-2", "p:serie-18", "p:donjon-4", "p:donjon-3"]
+    assert t["confort"] == ["p:servants", "p:chocobo", "p:teintures", "p:collectionnables"]
+    toutes = [i for p in t["niveau"]["paliers"] for i in p["etapes"]] + t["gold_saucer"] + t["donjons"] + t["confort"]
+    assert len(toutes) == len(set(toutes))
+
+
+def test_ce_soir_palier_qui_nomme_une_entree_ou_un_rendez_vous_inconnus():
+    section = _section(paliers=[{"niv_min": 61, "niv_max": 70, "etapes": ["absente", "pilier"], "rendez_vous": "nulle-part"}],
+                       gold_saucer=["absente-aussi"])
+    donnees, avert = ce_soir(section, [_item("pilier", "combat")], MISSIONS)
+    assert donnees["tuiles"]["niveau"]["paliers"] == [{"niv_min": 61, "niv_max": 70, "etapes": ["p:pilier"],
+                                                       "rendez_vous": None}]
+    assert donnees["tuiles"]["gold_saucer"] == []
+    assert len(avert) == 3

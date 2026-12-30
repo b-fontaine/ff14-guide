@@ -6,10 +6,11 @@ import jobs from '../data/jobs.json';
 import vol from '../data/vol.json';
 import guides from '../data/guides.json';
 import cartes from '../data/cartes.json';
+import cesoir from '../data/cesoir.json';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export { meta, chapitres, parcours, jobs, vol, guides };
+export { meta, chapitres, parcours, jobs, vol, guides, cesoir };
 
 export type Quete = (typeof parcours.items)[number]['quetes'][number] & { epopee?: boolean };
 export type Item = (typeof parcours.items)[number];

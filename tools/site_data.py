@@ -107,6 +107,106 @@ def champs_lieu(l):
             "px": px if sur_carte else None, "py": py if sur_carte else None}
 
 
+PLAFONDS = [50, 60, 70, 80, 90, 100]   # niveau maximum de chaque extension
+ORDRE_PRIORITES = {"epopee": 0, "essentiel": 1, "utile": 2, "facultatif": 3}
+ID_RENDEZ_VOUS = re.compile(r"^[a-z0-9-]+$")   # clé d'historique : « | » et « @ » y sont réservés
+
+
+def ce_soir(section, items, missions):
+    """Données de la page « Ce soir » : rendez-vous du carnet et étapes des tuiles. Rend (données, avertissements).
+
+    `section` : la section `ce_soir` du catalogue ; `items` : entrées de parcours.json, déjà triées ;
+    `missions` : missions aléatoires du jeu ([{"id", "fr", "en"}]). Une référence inconnue avertit et n'est pas écrite.
+    Une entrée n'appartient qu'à une tuile : paliers, puis Gold Saucer, puis donjons et raids, puis qualité de vie.
+    """
+    avert = []
+    par_id = {it["id"]: it for it in items}
+    mission_par_en = {m["en"]: m for m in missions}
+    rendez_vous, vus = [], set()
+    for r in section.get("rendez_vous") or []:
+        ident = str(r.get("id") or "")
+        if not ID_RENDEZ_VOUS.match(ident):
+            avert.append(f"ce soir : identifiant de rendez-vous invalide « {ident} »")
+            continue
+        if ident in vus:
+            avert.append(f"ce soir : rendez-vous {ident} en double")
+            continue
+        if r.get("rythme") not in ("jour", "semaine"):
+            avert.append(f"ce soir {ident} : rythme « {r.get('rythme')} » (jour ou semaine)")
+            continue
+        if r.get("ouvre_cat"):
+            ouvrants = [it for it in items if it["cat"] == r["ouvre_cat"]]
+            if not ouvrants:
+                avert.append(f"ce soir {ident} : aucune entrée de la catégorie « {r['ouvre_cat']} »")
+                continue
+        else:
+            inconnues = [o for o in r.get("ouvre") or [] if o not in par_id]
+            if inconnues:
+                avert.append(f"ce soir {ident} : entrée inconnue « {', '.join(inconnues)} »")
+                continue
+            ouvrants = [par_id[o] for o in r.get("ouvre") or []]
+        mission = None
+        if r.get("mission_aleatoire"):
+            mission = mission_par_en.get(r["mission_aleatoire"])
+            if not mission:
+                avert.append(f"ce soir {ident} : mission aléatoire inconnue « {r['mission_aleatoire']} »")
+                continue
+        titre = r.get("titre") or (mission["fr"] if mission else ouvrants[0]["titre"] if ouvrants else None)
+        phrase = r.get("phrase") or (ouvrants[0].get("texte") if len(ouvrants) == 1 else None)
+        if not titre or not phrase:
+            avert.append(f"ce soir {ident} : {'titre' if not titre else 'phrase'} manquant")
+            continue
+        if ouvrants:
+            niv, ch = min(o["niv"] for o in ouvrants), min(o["chapitre"] for o in ouvrants)
+            essai = any(o["essai"] for o in ouvrants)
+        else:
+            niv, ch = int(r.get("niv") or 1), 0
+            essai = bool(r.get("essai", niv <= ESSAI_NIV_MAX))
+        fenetre = r.get("fenetre")
+        if fenetre is not None and not all(fenetre.get(k) in range(7) for k in ("du", "au")):
+            avert.append(f"ce soir {ident} : fenêtre {fenetre} (jours 0 à 6)")
+            continue
+        vus.add(ident)
+        rendez_vous.append({"id": ident, "titre": titre, "rythme": r["rythme"], "niv": niv, "niv_max": r.get("niv_max"),
+                            "ch": ch, "essai": essai, "ouvre": [f"p:{o['id']}" for o in ouvrants],
+                            "fenetre": {"du": fenetre["du"], "au": fenetre["au"]} if fenetre else None,
+                            "phrase": phrase, "note": r.get("note")})
+
+    def connues(ids, ou):
+        for i in ids:
+            if i not in par_id:
+                avert.append(f"ce soir {ou} : entrée inconnue « {i} »")
+        return [i for i in ids if i in par_id]
+
+    pris = set()
+    paliers = []
+    for p in section.get("paliers") or []:
+        ou = f"palier {p['niv_min']}-{p['niv_max']}"
+        etapes = connues(p.get("etapes") or [], ou)
+        rdv = p.get("rendez_vous")
+        if rdv is not None and rdv not in vus:
+            avert.append(f"ce soir {ou} : rendez-vous inconnu « {rdv} »")
+            rdv = None
+        pris.update(etapes)
+        paliers.append({"niv_min": p["niv_min"], "niv_max": p["niv_max"], "etapes": [f"p:{i}" for i in etapes],
+                        "rendez_vous": rdv})
+    gold_saucer = [i for i in connues(section.get("gold_saucer") or [], "gold_saucer") if i not in pris]
+    pris.update(gold_saucer)
+
+    def tries(choisis):
+        return sorted(choisis, key=lambda it: (ORDRE_PRIORITES.get(it["priorite"], 9), it["niv"]))
+
+    donjons = [it["id"] for it in tries(it for it in items if it["cat"] in ("missions", "raids") and it["id"] not in pris)]
+    pris.update(donjons)
+    confort = [it["id"] for it in tries(it for it in items
+                                        if it["cat"] in ("depart", "equipement", "rendezvous", "metiers")
+                                        and it["priorite"] in ("essentiel", "utile") and it["id"] not in pris)]
+    tuiles = {"niveau": {"plafonds": PLAFONDS, "paliers": paliers},
+              "gold_saucer": [f"p:{i}" for i in gold_saucer],
+              "donjons": [f"p:{i}" for i in donjons], "confort": [f"p:{i}" for i in confort]}
+    return {"horaires": section["horaires"], "rendez_vous": rendez_vous, "tuiles": tuiles}, avert
+
+
 def main():
     quetes = charger("quetes-jeu.json")
     genres = charger("genres.json")
@@ -418,8 +518,12 @@ def main():
     def ecrire(nom, v):
         (SORTIE / nom).write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    ordre = {"epopee": 0, "essentiel": 1, "utile": 2, "facultatif": 3}
-    items.sort(key=lambda it: (it["niv"], ordre.get(it["priorite"], 9), it["titre"]))
+    items.sort(key=lambda it: (it["niv"], ORDRE_PRIORITES.get(it["priorite"], 9), it["titre"]))
+    cesoir, alertes = ce_soir(cat["ce_soir"], items, charger("missions-aleatoires.json"))
+    avert.extend(alertes)
+    for r in cesoir["rendez_vous"]:
+        if r["note"] and not (KB / r["note"]).is_file():
+            avert.append(f"ce soir {r['id']} : note introuvable {r['note']}")
     categories = cat["categories"] + [
         {"id": "missions", "titre": "Donjons, défis et raids optionnels", "intro": "Des missions hors épopée, ouvertes par une quête annexe. Chacune s'ajoute ensuite à vos missions aléatoires."},
         {"id": "raids", "titre": "Raids et histoires annexes", "intro": "Les grandes séries hors épopée : raids à 8, raids en alliance à 24 et séries de défis."},
@@ -430,6 +534,7 @@ def main():
     ecrire("chapitres.json", chapitres)
     ecrire("jobs.json", jobs)
     ecrire("maitrise.json", maitrise)
+    ecrire("cesoir.json", cesoir)
     ecrire("vol.json", vol)
     ecrire("cartes.json", dict(sorted(cartes.items())))
     ecrire("guides.json", guides)
