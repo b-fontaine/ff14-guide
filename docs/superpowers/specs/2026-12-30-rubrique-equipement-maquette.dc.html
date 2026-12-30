@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rubrique Équipement, exemple du tank</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Marcellus&display=swap">
+<style>
+body{margin:0;background:#060b1a}
+a{color:#72d4ff}a:hover{color:#b5ebff}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #b5ebff;outline-offset:2px}
+input[type=range]{accent-color:#72d4ff}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #060b1a; color: #e9eefb; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+<div style="max-width: 1080px; margin: 0 auto; padding: 40px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; color: #dfc07d; font-size: 14px; letter-spacing: 0.08em">Équipement · patch 7.58</p>
+<h1 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 44px; line-height: 1.15">S'équiper sans se perdre</h1>
+<p style="margin: 0; color: #b7c4e0; max-width: 720px">Trois temps, dans l'ordre : savoir quoi viser, comprendre ce qui compte, puis régler son équipement. Vous pouvez vous arrêter après le premier.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px">
+<span style="color: #9aabcf; font-size: 15px">Vous lisez pour</span>
+<span style="padding: 6px 14px; border-radius: 999px; background: #72d4ff; color: #04203a; font-weight: 700; font-size: 15px">Tank</span>
+<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #26396a; color: #b7c4e0; font-size: 15px">Soigneur</span>
+<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #26396a; color: #b7c4e0; font-size: 15px">Mêlée</span>
+<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #26396a; color: #b7c4e0; font-size: 15px">Distance</span>
+<span style="padding: 6px 14px; border-radius: 999px; border: 1px solid #26396a; color: #b7c4e0; font-size: 15px">Magie</span>
+</div>
+</header>
+
+<nav aria-label="Les trois temps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<sc-for list="{{ etapes }}" as="e" hint-placeholder-count="3">
+<button type="button" onClick="{{ e.aller }}" aria-pressed="{{ e.actif }}" style="text-align: left; min-height: 92px; padding: 14px 16px; border-radius: 14px; border: {{ e.bord }}; background: {{ e.fond }}; color: #e9eefb; display: flex; flex-direction: column; gap: 4px">
+<span style="color: {{ e.ton }}; font-size: 14px">{{ e.num }}</span>
+<span style="font-family: Marcellus, Palatino, serif; font-size: 22px">{{ e.titre }}</span>
+<span style="color: #b7c4e0; font-size: 15px">{{ e.sous }}</span>
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{ e1 }}" hint-placeholder-val="{{ true }}">
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 16px 18px; border-radius: 14px; background: #0a1226; border: 1px solid #1a2a52; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<label for="il" style="font-weight: 700">Votre niveau d'objet moyen</label>
+<input id="il" type="number" min="690" max="800" value="{{ il }}" onChange="{{ setIl }}" style="width: 110px; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #26396a; background: #0e1932; color: #e9eefb; font: inherit; font-size: 20px">
+<span style="color: #9aabcf; font-size: 15px">Il se lit dans la fenêtre Personnage, en haut de l'équipement.</span>
+</div>
+<div style="padding: 18px 20px; border-radius: 14px; background: #142347; border: 1px solid #72d4ff">
+<p style="margin: 0; color: #72d4ff; font-size: 14px">L'essentiel</p>
+<p style="margin: 4px 0 0; font-family: Marcellus, Palatino, serif; font-size: 26px; line-height: 1.25">{{ conseilTitre }}</p>
+<p style="margin: 6px 0 0; color: #b7c4e0">{{ conseilTexte }}</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ paliers }}" as="p" hint-placeholder-count="5">
+<li style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: #0e1932; border: {{ p.bord }}">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; display: grid; place-items: center; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: {{ p.puce }}; color: #04203a; font-weight: 700; font-size: 15px">{{ p.rang }}</span>
+<div style="flex: 1 1 320px; min-width: 0">
+<p style="margin: 0; font-weight: 700">{{ p.titre }}</p>
+<p style="margin: 0; color: #b7c4e0; font-size: 15px">{{ p.texte }}</p>
+</div>
+<span style="padding: 3px 10px; border-radius: 4px; font-size: 14px; font-weight: 700; background: {{ p.etatFond }}; color: {{ p.etatTon }}">{{ p.etat }}</span>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; padding: 14px 16px; border-radius: 14px; background: rgba(255,170,90,0.1); color: #ffc58a">Evercold (8.0) sort le 23 février 2027 et refond l'équipement. N'achetez aucune pièce de niveau 100 avec des gils, et dépensez vos mémoquartz de poétique avant la maintenance.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ e2 }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="padding: 18px 20px; border-radius: 14px; background: #142347; border: 1px solid #72d4ff">
+<p style="margin: 0; color: #72d4ff; font-size: 14px">L'essentiel</p>
+<p style="margin: 4px 0 0; font-family: Marcellus, Palatino, serif; font-size: 26px; line-height: 1.25">Le niveau d'objet d'abord. Ensuite le critique. Le reste est du détail.</p>
+<p style="margin: 6px 0 0; color: #b7c4e0">Une pièce plus haute bat presque toujours une pièce mieux répartie : elle apporte plus de dégâts d'arme, de Force et de Vitalité que les matérias ne peuvent en rattraper.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 28px">L'ordre pour un tank</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px">
+<li style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #72d4ff"><p style="margin: 0; color: #72d4ff; font-size: 14px">1 · en premier</p><p style="margin: 2px 0; font-weight: 700; font-size: 19px">Critique</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Des coups plus forts, plus souvent</p></li>
+<li style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #26396a"><p style="margin: 0; color: #9aabcf; font-size: 14px">2 · ensuite</p><p style="margin: 2px 0; font-weight: 700; font-size: 19px">Coup direct</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Un bonus fixe de 25 %, de temps en temps</p></li>
+<li style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #26396a"><p style="margin: 0; color: #9aabcf; font-size: 14px">3 · à égalité ou presque</p><p style="margin: 2px 0; font-weight: 700; font-size: 19px">Détermination</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Un petit plus sur tout, tout le temps</p></li>
+<li style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px dashed #26396a"><p style="margin: 0; color: #9aabcf; font-size: 14px">4 · rarement</p><p style="margin: 2px 0; font-weight: 700; font-size: 19px">Ténacité</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Réservée au tank : frappe un peu plus, encaisse un peu mieux</p></li>
+<li style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px dashed #26396a"><p style="margin: 0; color: #9aabcf; font-size: 14px">À part</p><p style="margin: 2px 0; font-weight: 700; font-size: 19px">Vivacité</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Seulement pour atteindre une marche précise</p></li>
+</ol>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 28px">Selon votre job : l'ordre et le palier de vitesse</h2>
+<p style="margin: 0; color: #b7c4e0; max-width: 760px">Deux plafonds existent. Le palier de vitesse dépend du job : c'est le délai entre deux actions qu'il vaut la peine d'atteindre, et pas plus. Le plafond par pièce, lui, est le même pour tous : il est au temps 3.</p>
+<div role="group" aria-label="Choisir un job" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ jobs }}" as="jb" hint-placeholder-count="4">
+<button type="button" onClick="{{ jb.prendre }}" aria-pressed="{{ jb.actif }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ jb.bord }}; background: {{ jb.fond }}; color: {{ jb.ton }}; font-weight: 700">{{ jb.nom }}</button>
+</sc-for>
+</div>
+<div style="padding: 18px 20px; border-radius: 14px; background: #0e1932; border: 1px solid #26396a; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between">
+<h3 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 24px">{{ jobNom }}</h3>
+<span style="padding: 3px 10px; border-radius: 4px; font-size: 14px; font-weight: 700; background: {{ jobEtatFond }}; color: {{ jobEtatTon }}">{{ jobEtat }}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #9aabcf; font-size: 14px">L'ordre des statistiques</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ jobOrdre }}" as="o" hint-placeholder-count="5">
+<li style="display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: 8px; background: #142347"><span style="color: #dfc07d; font-weight: 700; min-width: 18px">{{ o.rang }}</span><span style="font-weight: 700">{{ o.nom }}</span><span style="color: #b7c4e0; font-size: 15px">{{ o.note }}</span></li>
+</sc-for>
+</ol>
+<p style="margin: 0; color: #b7c4e0; font-size: 15px">{{ jobOrdreNote }}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; color: #9aabcf; font-size: 14px">Le palier de vitesse à viser</p>
+<p style="margin: 0; font-size: 34px; line-height: 1.1; color: #dfc07d">{{ jobPalier }}</p>
+<p style="margin: 0; font-weight: 700">{{ jobPoints }}</p>
+<p style="margin: 0; color: #b7c4e0; font-size: 15px">{{ jobPourquoi }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="color: #9aabcf; font-size: 15px">Voir sur l'escalier</span>
+<sc-for list="{{ jobCibles }}" as="c" hint-placeholder-count="2">
+<button type="button" onClick="{{ c.aller }}" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #dfc07d; background: transparent; color: #dfc07d; font-weight: 700">{{ c.txt }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<p style="margin: 0; color: #9aabcf; font-size: 15px; border-top: 1px solid #1a2a52; padding-top: 12px">{{ jobSource }}</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 28px">Pourquoi : ce qu'une seule matéria vous donne</h2>
+<p style="margin: 0; color: #b7c4e0; max-width: 760px">Une matéria de grade XII ajoute 54 points. Voici ce que ces 54 points changent, selon la statistique choisie.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px">
+<div style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><p style="margin: 0; font-weight: 700">Critique</p><p style="margin: 4px 0; font-size: 26px; color: #72d4ff">+0,3 à 0,4 %</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">de chances de critique, et chaque critique frappe aussi un peu plus fort. La statistique agit deux fois.</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><p style="margin: 0; font-weight: 700">Coup direct</p><p style="margin: 4px 0; font-size: 26px; color: #72d4ff">+1 %</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">de chances de coup direct. Le bonus du coup, lui, reste à 25 % quoi qu'on fasse.</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><p style="margin: 0; font-weight: 700">Détermination</p><p style="margin: 4px 0; font-size: 26px; color: #72d4ff">+0,2 à 0,3 %</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">sur tous les dégâts et les soins, sans hasard.</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><p style="margin: 0; font-weight: 700">Ténacité</p><p style="margin: 4px 0; font-size: 26px; color: #72d4ff">+0,1 à 0,2 %</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">de dégâts infligés, et autant de dégâts reçus en moins.</p></div>
+<div style="padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><p style="margin: 0; font-weight: 700">Vivacité</p><p style="margin: 4px 0; font-size: 26px; color: #ffc58a">Souvent rien</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Une marche demande environ 85 points : une matéria seule ne suffit pas toujours à la franchir.</p></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 28px">L'escalier : les points ne comptent que par marches</h2>
+<p style="margin: 0; color: #b7c4e0; max-width: 760px">Le jeu arrondit toujours vers le bas. Entre deux marches, les points ajoutés ne changent rien. Essayez avec la vivacité, où les marches sont les plus larges.</p>
+<div style="padding: 18px 20px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<label for="viv" style="font-weight: 700">Votre vivacité</label>
+<input id="viv" type="range" min="420" max="1296" step="1" value="{{ viv }}" onChange="{{ setViv }}" style="flex: 1 1 260px; min-height: 44px">
+<span style="font-size: 22px; min-width: 56px; text-align: right">{{ viv }}</span>
+</div>
+<div role="img" aria-label="{{ escalierAlt }}" style="display: flex; align-items: flex-end; gap: 3px; height: 150px; border-bottom: 1px solid #26396a">
+<sc-for list="{{ marches }}" as="m" hint-placeholder-count="6">
+<div style="flex: {{ m.large }} 1 0; min-width: 40px; height: {{ m.haut }}px; background: {{ m.fond }}; border: {{ m.bord }}; border-bottom: none; border-radius: 4px 4px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; box-sizing: border-box; color: {{ m.ton }}; font-size: 14px; font-weight: 700">{{ m.gcd }}</div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px">
+<div style="padding: 12px 14px; border-radius: 8px; background: #142347"><p style="margin: 0; color: #9aabcf; font-size: 14px">Délai entre deux actions</p><p style="margin: 0; font-size: 26px">{{ gcd }} s</p></div>
+<div style="padding: 12px 14px; border-radius: 8px; background: #142347"><p style="margin: 0; color: #9aabcf; font-size: 14px">Prochaine marche dans</p><p style="margin: 0; font-size: 26px">{{ manque }}</p></div>
+<div style="padding: 12px 14px; border-radius: 8px; background: #142347"><p style="margin: 0; color: #9aabcf; font-size: 14px">En cinq minutes de combat</p><p style="margin: 0; font-size: 26px">{{ coups }} actions</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">{{ coupsNote }}</p></div>
+</div>
+<p style="margin: 0; color: #b7c4e0">{{ verdict }}</p>
+<p style="margin: 0; color: #9aabcf; font-size: 15px"><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border: 2px solid #dfc07d; border-radius: 3px; margin-right: 6px; vertical-align: -2px"></span>Contour doré : les paliers conseillés pour le {{ jobNom }}.</p>
+</div>
+<p style="margin: 0; color: #9aabcf; font-size: 15px">Le critique suit la même règle, avec des marches bien plus fines : environ 14 points pour 0,1 % de chances en plus. C'est pour cela qu'on peut le sertir sans compter.</p>
+</div>
+
+<p style="margin: 0; padding: 12px 14px; border-radius: 8px; border: 1px solid #1a2a52; color: #9aabcf; font-size: 15px">D'où viennent ces chiffres : l'ordre des statistiques vient des guides The Balance (7.4 et 7.5), une source tierce. Les effets chiffrés sont calculés avec des formules établies par la communauté, pas publiées par l'éditeur. Valables pour le patch 7.58.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ e3 }}" hint-placeholder-val="{{ false }}">
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="padding: 18px 20px; border-radius: 14px; background: #142347; border: 1px solid #72d4ff">
+<p style="margin: 0; color: #72d4ff; font-size: 14px">L'essentiel</p>
+<p style="margin: 4px 0 0; font-family: Marcellus, Palatino, serif; font-size: 26px; line-height: 1.25">Du critique dans chaque case normale, sauf si la valeur passe au rouge.</p>
+<p style="margin: 6px 0 0; color: #b7c4e0">Rien d'autre n'est nécessaire hors des raids difficiles. Le sertissage avancé rate souvent et détruit la matéria : laissez-le de côté.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 28px">La jauge qui déborde : le plafond d'une pièce</h2>
+<p style="margin: 0; color: #b7c4e0; max-width: 760px">Chaque pièce a un maximum par statistique. Si elle en est déjà proche, une partie de la matéria est perdue. Choisissez une matéria pour voir ce qui se passe.</p>
+<div style="padding: 18px 20px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-weight: 700; margin-right: 6px">Un plastron de tank</span>
+<sc-for list="{{ choix }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.prendre }}" aria-pressed="{{ c.actif }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ c.bord }}; background: {{ c.fond }}; color: {{ c.ton }}; font-weight: 700">{{ c.nom }}</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px"><span>{{ jaugeNom }} sur cette pièce</span><span style="color: #9aabcf">{{ jaugeBase }} sur {{ jaugeMax }} au maximum</span></div>
+<div role="img" aria-label="{{ jaugeAlt }}" style="display: flex; height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid #26396a; background: #060b1a">
+<div style="width: {{ jBase }}%; background: #2a8fd0"></div>
+<div style="width: {{ jGain }}%; background: #b5ebff"></div>
+<div style="width: {{ jPerdu }}%; background: repeating-linear-gradient(45deg, #ffc58a 0 6px, #7a4a1c 6px 12px)"></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 15px; color: #b7c4e0">
+<span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #2a8fd0; margin-right: 6px"></span>Déjà sur la pièce</span>
+<span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #b5ebff; margin-right: 6px"></span>Gagné : {{ gagne }}</span>
+<span><span aria-hidden="true" style="display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #ffc58a; margin-right: 6px"></span>Perdu : {{ perdu }}</span>
+</div>
+<p style="margin: 0; font-size: 19px">{{ jaugeVerdict }}</p>
+<p style="margin: 0; color: #9aabcf; font-size: 15px">Chiffres d'illustration. Le vrai plafond se lit dans le jeu : dans la fenêtre de sertissage, la valeur s'affiche en rouge dès qu'une partie de la matéria serait perdue.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Marcellus, Palatino, serif; font-weight: 400; font-size: 28px">Le geste, pas à pas</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><span aria-hidden="true" style="color: #dfc07d; font-family: Marcellus, serif; font-size: 26px; line-height: 1; min-width: 22px">1</span><div><p style="margin: 0; font-weight: 700">Équipez d'abord la pièce la plus haute</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Inutile de sertir une pièce que vous remplacerez la semaine prochaine.</p></div></li>
+<li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><span aria-hidden="true" style="color: #dfc07d; font-family: Marcellus, serif; font-size: 26px; line-height: 1; min-width: 22px">2</span><div><p style="margin: 0; font-weight: 700">Critique dans chaque case normale</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Matéria de grade XII (+54), ou XI (+18) si le budget est serré. Équipement de niveau d'objet 690 et plus.</p></div></li>
+<li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><span aria-hidden="true" style="color: #dfc07d; font-family: Marcellus, serif; font-size: 26px; line-height: 1; min-width: 22px">3</span><div><p style="margin: 0; font-weight: 700">Valeur en rouge ? Passez au coup direct</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">La pièce est pleine en critique : la statistique suivante de la liste prend la case.</p></div></li>
+<li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px solid #1a2a52"><span aria-hidden="true" style="color: #dfc07d; font-family: Marcellus, serif; font-size: 26px; line-height: 1; min-width: 22px">4</span><div><p style="margin: 0; font-weight: 700">Faites sertir par un PNJ</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Un sertisseur se tient près de l'hôtel des ventes des grandes villes. Comptez jusqu'à 2 000 gils par matéria de grade XII.</p></div></li>
+<li style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #0e1932; border: 1px dashed #26396a"><span aria-hidden="true" style="color: #9aabcf; font-family: Marcellus, serif; font-size: 26px; line-height: 1; min-width: 22px">5</span><div><p style="margin: 0; font-weight: 700">Un repas, si vous voulez</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Les guides citent <span lang="en">Caramel Popcorn</span> et <span lang="en">Popoto Potage</span>. Leurs noms français restent à relever dans les données du jeu.</p></div></li>
+</ol>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
+<div style="padding: 16px 18px; border-radius: 14px; background: #0a1226; border: 1px solid #1a2a52"><p style="margin: 0; color: #dfc07d; font-size: 14px">Pour aller plus loin</p><p style="margin: 4px 0; font-weight: 700">Le sertissage avancé</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Jusqu'à cinq matérias par pièce, mais 17 % de réussite au mieux pour les grades hauts, et la matéria ratée est perdue.</p></div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #0a1226; border: 1px solid #1a2a52"><p style="margin: 0; color: #dfc07d; font-size: 14px">Pour aller plus loin</p><p style="margin: 4px 0; font-weight: 700">Simuler tout un équipement</p><p style="margin: 0; color: #b7c4e0; font-size: 15px">Les guides renvoient à xivgear.app pour comparer deux équipements complets. C'est l'outil des joueurs de raid.</p></div>
+</div>
+</section>
+</sc-if>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid #1a2a52; padding-top: 18px">
+<button type="button" onClick="{{ suivant }}" style="min-height: 48px; padding: 0 22px; border-radius: 8px; border: none; background: #72d4ff; color: #04203a; font-weight: 700">{{ suivantTexte }}</button>
+<span style="color: #9aabcf; font-size: 15px">Maquette : exemple du rôle de tank. Les autres rôles ne sont pas remplis.</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const etape = s.etape || 1;
+    const il = s.il == null ? 742 : s.il;
+    const viv = s.viv == null ? 420 : s.viv;
+    const mat = s.mat || 'crit';
+    const fr = (n) => String(n).replace('.', ',');
+
+    const defs = [
+      { n: 1, titre: 'Quoi faire ensuite', sous: 'Votre prochaine marche' },
+      { n: 2, titre: 'Ce qui compte, et pourquoi', sous: 'Les statistiques, en images' },
+      { n: 3, titre: 'Comment optimiser', sous: 'Matérias et repas, pas à pas' },
+    ];
+    const etapes = defs.map((d) => ({
+      num: 'Temps ' + d.n, titre: d.titre, sous: d.sous,
+      actif: etape === d.n ? 'true' : 'false',
+      bord: etape === d.n ? '2px solid #72d4ff' : '1px solid #26396a',
+      fond: etape === d.n ? '#142347' : '#0e1932',
+      ton: etape === d.n ? '#72d4ff' : '#9aabcf',
+      aller: () => this.setState({ etape: d.n }),
+    }));
+
+    const pal = [
+      { titre: "Équipement d'épopée et de donjons", texte: "Suffit pour l'histoire et les missions aléatoires.", min: 0, max: 750 },
+      { titre: 'Mémoquartz Mathematics · niveau 750 à 760', texte: 'Sans plafond hebdomadaire : quelques soirées de missions aléatoires.', min: 750, max: 760 },
+      { titre: 'Mémoquartz Mnemonics · niveau 780 à 790', texte: '900 par semaine au plus : comptez plusieurs semaines, pièce par pièce.', min: 760, max: 790 },
+      { titre: 'Raids normaux', texte: 'Des pièces en récompense, sans difficulté particulière.', min: 790, max: 999, facultatif: true },
+      { titre: 'Matérias', texte: 'Le réglage fin. Utile surtout pour le contenu difficile.', min: 999, max: 999, facultatif: true },
+    ];
+    let cible = il < 750 ? 1 : il < 780 ? 2 : 3;
+    const paliers = pal.map((p, i) => {
+      const fait = i < cible, ici = i === cible;
+      return {
+        rang: i + 1, titre: p.titre, texte: p.texte,
+        bord: ici ? '2px solid #72d4ff' : (p.facultatif ? '1px dashed #26396a' : '1px solid #1a2a52'),
+        puce: fait ? '#dfc07d' : ici ? '#72d4ff' : '#26396a',
+        etat: fait ? 'Fait' : ici ? (p.facultatif ? 'Si vous voulez' : 'Prochaine marche') : p.facultatif ? 'Facultatif' : 'Ensuite',
+        etatFond: fait ? 'rgba(223,192,125,0.1)' : ici ? 'rgba(114,212,255,0.1)' : '#1b2d58',
+        etatTon: fait ? '#dfc07d' : ici ? '#72d4ff' : '#b7c4e0',
+      };
+    });
+    const conseils = {
+      1: ['Dépensez vos mémoquartz Mathematics.', "Ils n'ont pas de plafond : remplacez d'abord l'arme, puis les pièces les plus basses. Vous passerez à 750 ou 760 en quelques soirées."],
+      2: ['Passez aux mémoquartz Mnemonics.', "900 par semaine au plus. Commencez par l'arme, puis le plastron et les jambières, qui portent le plus de statistiques."],
+      3: ["Vous avez l'équipement qu'il faut.", "Au-delà, les raids normaux et les matérias n'apportent qu'un réglage fin. Le temps 2 explique lequel."],
+    };
+
+    const JOBS = {
+      pld: { nom: 'Paladin', ok: true, cibles: [2.5], palier: '2,50 s',
+        ordre: [['Critique', 'dans chaque case, sauf dépassement'], ['Coup direct', 'pour les cases restantes'], ['Détermination', "parfois une case, pour franchir une marche"], ['Ténacité', 'rarement']],
+        ordreNote: 'Vivacité : à éviter, elle rapporte peu au Paladin.',
+        points: 'Aucun point de vivacité à ajouter.',
+        pourquoi: "Le guide déconseille la vivacité, sans pour autant refuser une pièce plus haute qui en porte.",
+        source: 'Source : The Balance, patch 7.4, mis à jour le 17 décembre 2025.' },
+      war: { nom: 'Guerrier', ok: true, cibles: [2.5], palier: '2,50 s',
+        ordre: [['Critique', "d'abord"], ['Vivacité', 'seulement pour le confort de jeu'], ['Coup direct', 'ensuite'], ['Détermination', 'à égalité ou juste après'], ['Ténacité', 'en dernier']],
+        ordreNote: 'Le job reste jouable de 2,50 à 2,30 s : la vitesse est une affaire de goût.',
+        points: 'Aucun point de vivacité à ajouter.',
+        pourquoi: 'Un délai lent cale mieux les gros coups sur les bonus du groupe.',
+        source: "Source : The Balance, guide du patch 7.4 (27 décembre 2025), page d'équipement du patch 7.55 (27 août 2026)." },
+      drk: { nom: 'Chevalier noir', ok: true, cibles: [2.5, 2.46], palier: '2,50 s, ou 2,46 s',
+        ordre: [['Critique', 'dans chaque case, sauf dépassement'], ['Vivacité', "seulement jusqu'au palier choisi"], ['Coup direct', 'pour les cases restantes'], ['Détermination', 'quelques cases, pour une marche'], ['Ténacité', 'rarement']],
+        ordreNote: "Le niveau d'objet passe avant tout le reste.",
+        points: '2,46 s demande 698 de vivacité, soit environ 6 matérias de grade XII.',
+        pourquoi: 'En cas de doute, 2,50 s : plus tolérant, et un peu meilleur. 2,46 s est une variante de confort.',
+        source: 'Source : The Balance, patch 7.5, mis à jour le 14 août 2026.' },
+      gnb: { nom: 'Pistosabreur', ok: false, cibles: [2.5, 2.45, 2.4], palier: '2,50, 2,45 ou 2,40 s',
+        ordre: [['Critique', "ordre du rôle, faute de mieux"], ['Coup direct', ''], ['Détermination', ''], ['Ténacité', '']],
+        ordreNote: "Le guide du Pistosabreur ne donne pas d'ordre de statistiques : celui du rôle s'applique en attendant.",
+        points: '2,45 s demande 784 de vivacité, 2,40 s en demande 1 212.',
+        pourquoi: "Ces trois vitesses gardent Sans pitié (No Mercy) calé sur sa recharge d'une minute. 2,45 s réclame une connexion rapide.",
+        source: 'Source : The Balance, patch 7.4, mis à jour le 17 décembre 2025. Fiche à relire avant publication.' },
+    };
+    const job = s.job || 'pld';
+    const jd = JOBS[job];
+    const seuil = { 2.5: 420, 2.46: 698, 2.45: 784, 2.4: 1212 };
+    const jobs = Object.keys(JOBS).map((k) => ({
+      nom: JOBS[k].nom, actif: job === k ? 'true' : 'false',
+      bord: job === k ? '#72d4ff' : '#26396a', fond: job === k ? '#72d4ff' : 'transparent', ton: job === k ? '#04203a' : '#e9eefb',
+      prendre: () => this.setState({ job: k }),
+    }));
+
+    const bornes = [420, 442, 527, 613, 698, 784, 870, 955, 1041, 1126, 1212, 1297];
+    const gcds = [2.5, 2.49, 2.48, 2.47, 2.46, 2.45, 2.44, 2.43, 2.42, 2.41, 2.4];
+    let rang = 0;
+    for (let i = 0; i < 11; i++) if (viv >= bornes[i]) rang = i;
+    const marches = gcds.map((g, i) => ({
+      gcd: fr(g.toFixed(2)), large: bornes[i + 1] - bornes[i], haut: 44 + i * 10,
+      bord: jd.cibles.indexOf(g) >= 0 ? '2px solid #dfc07d' : '2px solid transparent',
+      fond: i === rang ? '#72d4ff' : i < rang ? '#1b2d58' : '#142347',
+      ton: i === rang ? '#04203a' : '#b7c4e0',
+    }));
+    const manque = rang < 10 ? (bornes[rang + 1] - viv) + ' points' : 'Dernière marche';
+    const coups = Math.floor(300 / gcds[rang]);
+    const mats = Math.ceil((viv - 420) / 54);
+    const coupsNote = coups === 120 ? "Autant qu'au départ" : (coups - 120) + ' de plus sur 120';
+    const verdict = viv === 420
+      ? 'Au départ : 2,50 s entre deux actions, soit 120 actions en cinq minutes.'
+      : mats + ' matéria' + (mats > 1 ? 's' : '') + ' de grade XII pour ' + (coups - 120) + ' action' + (coups - 120 > 1 ? 's' : '') + ' de plus en cinq minutes. Les mêmes cases en critique rapportent à chaque coup.';
+
+    const jauges = {
+      crit: { nom: 'Critique', base: 270, max: 300 },
+      dh: { nom: 'Coup direct', base: 0, max: 300 },
+      det: { nom: 'Détermination', base: 189, max: 300 },
+    };
+    const j = jauges[mat];
+    const gagne = Math.min(54, j.max - j.base), perdu = 54 - gagne;
+    const total = j.max + 30;
+    const pc = (n) => Math.round((n / total) * 1000) / 10;
+    const choix = Object.keys(jauges).map((k) => ({
+      nom: jauges[k].nom + ' XII', actif: mat === k ? 'true' : 'false',
+      bord: mat === k ? '#72d4ff' : '#26396a', fond: mat === k ? '#72d4ff' : 'transparent', ton: mat === k ? '#04203a' : '#e9eefb',
+      prendre: () => this.setState({ mat: k }),
+    }));
+
+    return {
+      e1: etape === 1, e2: etape === 2, e3: etape === 3, etapes,
+      il, setIl: (e) => { const v = parseInt(e.target.value, 10); this.setState({ il: isNaN(v) ? 742 : v }); },
+      paliers, conseilTitre: conseils[cible][0], conseilTexte: conseils[cible][1],
+      viv, setViv: (e) => this.setState({ viv: parseInt(e.target.value, 10) }),
+      marches, gcd: fr(gcds[rang].toFixed(2)), manque, coups, coupsNote, verdict,
+      escalierAlt: 'Escalier de la vivacité : vous êtes sur la marche ' + fr(gcds[rang].toFixed(2)) + ' secondes.',
+      jobs, jobNom: jd.nom, jobPalier: jd.palier, jobPoints: jd.points, jobPourquoi: jd.pourquoi, jobSource: jd.source, jobOrdreNote: jd.ordreNote,
+      jobEtat: jd.ok ? 'Source tierce relue' : 'À relire', jobEtatFond: jd.ok ? 'rgba(223,192,125,0.1)' : 'rgba(255,170,90,0.1)', jobEtatTon: jd.ok ? '#dfc07d' : '#ffc58a',
+      jobOrdre: jd.ordre.map((o, i) => ({ rang: i + 1, nom: o[0], note: o[1] })),
+      jobCibles: jd.cibles.map((g) => ({ txt: fr(g.toFixed(2)) + ' s', aller: () => this.setState({ viv: seuil[g] }) })),
+      choix, jaugeNom: j.nom, jaugeBase: j.base, jaugeMax: j.max,
+      jBase: pc(j.base), jGain: pc(gagne), jPerdu: pc(perdu), gagne, perdu,
+      jaugeAlt: j.nom + ' : ' + j.base + ' déjà sur la pièce, ' + gagne + ' gagnés, ' + perdu + ' perdus.',
+      jaugeVerdict: perdu > 0 ? 'Presque la moitié de cette matéria serait perdue. Sertissez plutôt du coup direct.' : 'Toute la matéria compte : ' + gagne + ' points gagnés.',
+      suivant: () => this.setState({ etape: etape === 3 ? 1 : etape + 1 }),
+      suivantTexte: etape === 1 ? 'Comprendre ce qui compte' : etape === 2 ? 'Passer à la pratique' : 'Revenir au début',
+    };
+  }
+}
+</script>
+</body>
+</html>

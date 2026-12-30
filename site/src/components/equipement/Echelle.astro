@@ -1,0 +1,289 @@
+---
+// Temps 1, commun à tous les rôles : niveau d'objet saisi, « L'essentiel », l'échelle des paliers et d'où viennent ses
+// chiffres, bandeau Evercold (omis si le fichier éditorial ne le donne plus).
+// Sans JavaScript : l'échelle entière, sans marche mise en avant, et les trois « essentiels » avec la marche à laquelle chacun répond.
+import { equipement, guides, u } from '../../lib/site';
+import { IL_MIN, IL_MAX } from '../../lib/equipement';
+
+interface Props {
+  /** Préfixe des identifiants (deux échelles ne coexistent pas, mais l'identifiant du champ doit rester unique). */
+  prefixe?: string;
+}
+const { prefixe = 'eq' } = Astro.props;
+const echelle = equipement.echelle;
+const essentiels = Object.entries(equipement.essentiels) as [string, { titre: string; texte: string; conseil: boolean }][];
+const titreMarche = (id: string) => echelle.find((m) => m.id === id)?.titre ?? '';
+const idChamp = `${prefixe}-il`;
+// Clés facultatives du JSON : un bloc absent n'est pas affiché.
+const donnees = equipement as typeof equipement & {
+  evercold?: { texte: string };
+  echelle_provenance?: { texte: string; notes: string[] }[];
+};
+// Chaque phrase de provenance renvoie aux notes qu'elle cite, quand le site les publie sous /notes/.
+const provenance = (donnees.echelle_provenance ?? []).map((p) => ({
+  texte: p.texte,
+  liens: p.notes.flatMap((id) => {
+    const g = guides.find((x) => x.id === id);
+    return g ? [{ titre: g.titre, href: u(`notes/${g.chemin}/`) }] : [];
+  }),
+}));
+---
+<div class="echelle-bloc" data-echelle>
+  <div class="echelle-saisie">
+    <label for={idChamp}>Votre niveau d'objet moyen</label>
+    <input id={idChamp} type="number" inputmode="numeric" min={IL_MIN} max={IL_MAX} step="1" data-il aria-describedby={`${idChamp}-aide`} />
+    <span class="champ-aide" id={`${idChamp}-aide`}>De {IL_MIN} à {IL_MAX}. Gardé dans ce navigateur seulement, jamais envoyé.</span>
+  </div>
+
+  <div class="essentiels">
+    {essentiels.map(([id, e]) => (
+      <div class="encadre essentiel" data-essentiel={id}>
+        <p class="essentiel-sur">
+          L'essentiel
+          <span class="essentiel-pour" data-essentiel-pour> · si votre prochaine marche est « {titreMarche(id)} »</span>
+          {e.conseil && <span class="etiquette etiquette--or">Notre conseil</span>}
+        </p>
+        <p class="essentiel-titre">{e.titre}</p>
+        <p class="essentiel-texte">{e.texte}</p>
+      </div>
+    ))}
+  </div>
+
+  <ol class="echelle" role="list" aria-label="L'échelle des paliers d'équipement">
+    {echelle.map((m, i) => (
+      <li class="marche" data-marche={i} data-id={m.id} data-min={m.min ?? undefined} data-facultatif={m.facultatif ? '1' : undefined}>
+        <span class="marche-puce" aria-hidden="true">{i + 1}</span>
+        <div class="marche-corps">
+          <p class="marche-titre">{m.titre}</p>
+          <p class="marche-texte">{m.texte}</p>
+        </div>
+        <p class="marche-etats">
+          <span class="etiquette" data-etat-marche>{m.facultatif ? 'Facultatif' : ''}</span>
+          {m.conseil && <span class="etiquette etiquette--or">Notre conseil</span>}
+          {m.a_relire && <span class="etiquette etiquette--alerte">À relire</span>}
+        </p>
+      </li>
+    ))}
+  </ol>
+  <p class="visuellement-cache" role="status" aria-live="polite" data-echelle-statut></p>
+
+  {provenance.length > 0 && (
+    <div class="echelle-sources">
+      <p class="echelle-sources-titre">D'où viennent ces chiffres</p>
+      {provenance.map((p) => (
+        <p>
+          {p.texte}
+          {p.liens.length > 0 && (
+            <>
+              {' '}
+              {p.liens.length > 1 ? 'Fiches' : 'Fiche'} du guide :{' '}
+              {p.liens.map((l, i) => <>{i > 0 && ', '}<a href={l.href}>{l.titre}</a></>)}.
+            </>
+          )}
+        </p>
+      ))}
+    </div>
+  )}
+
+  {donnees.evercold && <p class="encadre encadre--alerte evercold">{donnees.evercold.texte}</p>}
+</div>
+
+<style>
+  .echelle-bloc {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .echelle-saisie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--rayon);
+    background: var(--fond-2);
+    border: 1px solid var(--ligne-douce);
+  }
+  .echelle-saisie label {
+    font-weight: 700;
+  }
+  .echelle-saisie input {
+    width: 7rem;
+  }
+  .echelle-saisie .champ-aide {
+    flex: 1 1 16rem;
+  }
+  .essentiels {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .essentiel-sur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.5rem;
+    margin: 0;
+    color: var(--cristal);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .essentiel-pour {
+    color: var(--discret);
+    font-weight: 400;
+  }
+  .essentiel-titre {
+    margin: 0.25rem 0 0;
+    font-family: var(--police-titre);
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    line-height: 1.25;
+  }
+  .essentiel-texte {
+    margin: 0.4rem 0 0;
+    color: var(--texte-2);
+  }
+  .echelle {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .marche {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--rayon);
+    background: var(--surface);
+    border: 1px solid var(--ligne-douce);
+  }
+  .marche[data-facultatif] {
+    border-style: dashed;
+    border-color: var(--ligne);
+  }
+  .marche-puce {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: var(--ligne);
+    color: var(--cristal-encre);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .marche-corps {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+  .marche-titre {
+    margin: 0;
+    font-weight: 700;
+  }
+  .marche-texte {
+    margin: 0;
+    color: var(--texte-2);
+    font-size: 0.95rem;
+  }
+  .marche-etats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+  }
+  .marche-etats .etiquette:empty {
+    display: none;
+  }
+  .marche[data-etat='fait'] .marche-puce {
+    background: var(--or);
+    color: var(--or-encre);
+  }
+  .marche[data-etat='fait'] [data-etat-marche] {
+    background: var(--or-fond);
+    color: var(--or);
+  }
+  .marche[data-etat='ici'] {
+    border: 2px solid var(--cristal);
+  }
+  .marche[data-etat='ici'] .marche-puce {
+    background: var(--cristal);
+  }
+  .marche[data-etat='ici'] [data-etat-marche] {
+    background: var(--cristal-fond);
+    color: var(--cristal);
+  }
+  .evercold {
+    margin: 0;
+  }
+  .echelle-sources {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.7rem 1rem;
+    border-radius: var(--rayon-petit);
+    border: 1px solid var(--ligne-douce);
+    color: var(--discret);
+    font-size: 0.93rem;
+  }
+  .echelle-sources p {
+    margin: 0;
+  }
+  .echelle-sources-titre {
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  import { lireIl, ecrireIl, marcheEchelle } from '../../lib/equipement';
+  import { stockageTardif } from '../../lib/coches';
+
+  // Stockage paresseux : un localStorage indisponible ne lève pas (lireIl et ecrireIl rattrapent l'erreur).
+  const stockage = stockageTardif(() => localStorage);
+
+  for (const bloc of document.querySelectorAll<HTMLElement>('[data-echelle]')) {
+    const champ = bloc.querySelector<HTMLInputElement>('[data-il]')!;
+    const marches = [...bloc.querySelectorAll<HTMLElement>('[data-marche]')];
+    const essentiels = [...bloc.querySelectorAll<HTMLElement>('[data-essentiel]')];
+    const statut = bloc.querySelector<HTMLElement>('[data-echelle-statut]')!;
+    // Seuils lus dans le rendu : l'échelle reste la seule source.
+    const echelle = marches.map((m) => ({ min: m.dataset.min ? Number(m.dataset.min) : null }));
+    const ids = essentiels.map((e) => e.dataset.essentiel!);
+    const idsMarches = marches.map((m) => m.dataset.id ?? '');
+
+    function rendre(il: number | null) {
+      const cible = marcheEchelle(il, echelle);
+      marches.forEach((m, i) => {
+        const facultatif = m.hasAttribute('data-facultatif');
+        const etat = m.querySelector<HTMLElement>('[data-etat-marche]')!;
+        if (cible === null) {
+          m.removeAttribute('data-etat');
+          m.removeAttribute('aria-current');
+          etat.textContent = facultatif ? 'Facultatif' : '';
+          return;
+        }
+        const fait = i < cible;
+        const ici = i === cible;
+        m.dataset.etat = fait ? 'fait' : ici ? 'ici' : 'ensuite';
+        if (ici) m.setAttribute('aria-current', 'step');
+        else m.removeAttribute('aria-current');
+        etat.textContent = fait ? 'Fait' : ici ? (facultatif ? 'Si vous voulez' : 'Prochaine marche') : facultatif ? 'Facultatif' : 'Ensuite';
+      });
+      // Un seul « essentiel » : celui de la marche visée. Sans saisie, tous, chacun avec sa marche.
+      const idCible = cible === null ? null : idsMarches[cible];
+      const montre = idCible !== null && ids.includes(idCible) ? idCible : null;
+      for (const e of essentiels) {
+        e.hidden = montre !== null && e.dataset.essentiel !== montre;
+        e.querySelector<HTMLElement>('[data-essentiel-pour]')!.hidden = montre !== null;
+      }
+      statut.textContent =
+        cible === null ? '' : `Prochaine marche : ${marches[cible]?.querySelector('.marche-titre')?.textContent ?? ''}`;
+    }
+
+    const lu = lireIl(stockage);
+    if (lu !== null) champ.value = String(lu);
+    rendre(lu);
+    champ.addEventListener('input', () => {
+      rendre(ecrireIl(stockage, champ.value));
+    });
+  }
+</script>

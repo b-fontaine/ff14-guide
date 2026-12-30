@@ -13,6 +13,7 @@ import collections
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 import markdown
@@ -20,6 +21,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cartes import nom_fichier, position  # noqa: E402
+from equipement import ErreurEquipement, alerte_peremption, charger as charger_equipement  # noqa: E402
+from equipement import construire as construire_equipement  # noqa: E402
 from guide_perso import lire_lieux, norm, propre  # noqa: E402
 from maitrise import ErreurFiche, actions_du_job, charger_fiches, construire  # noqa: E402
 from montures_mascottes import ErreurCatalogue  # noqa: E402
@@ -486,6 +489,20 @@ def main():
         maitrise[ident]["notes"] = notes_de_fiche(ident, contenu, KB)
         avert.extend(alertes)
 
+    # --- 5 ter. rubrique Équipement : tools/equipement.yaml validé contre la base et les tables du jeu
+    for nom in ("parametres.json", "objets-equipement.json"):
+        if not (CACHE / nom).exists():
+            sys.exit(f"cache manquant : {nom} : python3 tools/cache_jeu.py")
+    try:
+        # Tous les rôles, chacun avec son drapeau brouillon : le site filtre à la construction.
+        equipement = construire_equipement(
+            charger_equipement(ROOT / "tools" / "equipement.yaml"), KB,
+            charger("parametres.json"), charger("objets-equipement.json"))
+    except ErreurEquipement as e:
+        sys.exit(str(e))
+    if (alerte := alerte_peremption(equipement["perime_apres"], date.today())):
+        avert.append(alerte)
+
     # --- 6. vol
     terrain = {}
     for p in sorted((KB / "game" / "vol").glob("*/*.md")):
@@ -627,6 +644,7 @@ def main():
     ecrire("chapitres.json", chapitres)
     ecrire("jobs.json", jobs)
     ecrire("maitrise.json", maitrise)
+    ecrire("equipement.json", equipement)
     ecrire("cesoir.json", cesoir)
     ecrire("vol.json", vol)
     ecrire("cartes.json", dict(sorted(cartes.items())))

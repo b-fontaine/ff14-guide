@@ -1,5 +1,8 @@
+from datetime import date
+
 import pytest
 
+from equipement import alerte_peremption
 from site_data import ce_soir, champs_lieu, depart_sur_carte, montures_des_notes, notes_de_fiche
 
 
@@ -63,6 +66,16 @@ def test_notes_de_fiche_refuse_une_source_de_fiche_inconnue(tmp_path):
     with pytest.raises(SystemExit) as e:
         notes_de_fiche("ast", _fiche(["game.jobs.ast.absente"]), tmp_path)
     assert "game.jobs.ast.absente" in str(e.value)
+
+
+def test_alerte_peremption_silencieuse_jusqu_a_la_date():
+    assert alerte_peremption("2027-02-19", date(2027, 2, 19)) is None
+    assert alerte_peremption("2027-02-19", date(2026, 12, 30)) is None
+
+
+def test_alerte_peremption_le_lendemain():
+    message = alerte_peremption("2027-02-19", date(2027, 2, 20))
+    assert message is not None and "2027-02-19" in message
 
 
 # --- page « Ce soir »

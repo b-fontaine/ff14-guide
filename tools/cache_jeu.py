@@ -4,6 +4,7 @@
 Usage : python3 tools/cache_jeu.py [--force]
 Tables : quêtes (nom FR/EN, niveau, catégorie, prérequis, type d'icône, classes admises),
 catégories de journal, jobs, quêtes à vent éthéré par zone, actions des joueurs (sorts, techniques, aptitudes),
+statistiques (BaseParam), matérias et repas (Item filtré par catégorie de recherche),
 missions aléatoires de l'Outil de mission (feuille ContentRoulette),
 montures et mascottes (montures.json, mascottes.json), noms de lieux et de PNJ (lieux-noms.json, pnj-noms.json :
 nom anglais normalisé -> noms français).
@@ -114,6 +115,51 @@ def telecharger_actions():
     ecrire("actions.json", actions)
 
 
+CATEGORIES_EQUIPEMENT = (57, 45)  # ItemSearchCategory : matérias, repas
+
+
+def entree_parametre(ligne):
+    """Statistique du jeu (BaseParam) : id, nom français et anglais. None sans nom français."""
+    f = ligne["fields"]
+    if not f.get("Name@fr"):
+        return None
+    return {"id": ligne["row_id"], "fr": f["Name@fr"], "en": f.get("Name@en")}
+
+
+def entree_objet(ligne):
+    """Objet (matéria, repas) : id, nom français et anglais. None sans nom français.
+    Accepte une ligne de feuille ou un résultat de recherche : même forme (row_id, fields)."""
+    return entree_parametre(ligne)
+
+
+def recherche_objets(categorie):
+    """Tous les objets d'une catégorie de recherche, via /search (pagination par curseur), une requête par seconde."""
+    resultats, curseur = [], None
+    while True:
+        q = {"fields": "Name@fr,Name@en", "limit": "100"}
+        if curseur:
+            q["cursor"] = curseur
+        else:
+            q.update({"sheets": "Item", "query": f"ItemSearchCategory={categorie}"})
+        req = urllib.request.Request("https://v2.xivapi.com/api/search?" + urllib.parse.urlencode(q),
+                                     headers={"User-Agent": "kb-tools"})
+        page = json.load(urllib.request.urlopen(req, timeout=60))
+        resultats += page["results"]
+        curseur = page.get("next")
+        if not curseur or not page["results"]:
+            return resultats
+        time.sleep(1)
+
+
+def telecharger_equipement():
+    ecrire("parametres.json", [e for r in feuille("BaseParam", "Name@fr,Name@en") if (e := entree_parametre(r))])
+    objets = []
+    for categorie in CATEGORIES_EQUIPEMENT:
+        time.sleep(1)
+        objets += [e for r in recherche_objets(categorie) if (e := entree_objet(r))]
+    ecrire("objets-equipement.json", sorted(objets, key=lambda e: e["id"]))
+
+
 PREFIXES_MISSION_ALEATOIRE = ("Duty Roulette: ", "Daily Challenge: ")
 
 
@@ -178,6 +224,8 @@ def main():
         telecharger_tables()
     if force or not (CACHE / "actions.json").exists():
         telecharger_actions()
+    if force or not (CACHE / "parametres.json").exists():
+        telecharger_equipement()
     if force or not (CACHE / "missions-aleatoires.json").exists():
         telecharger_missions_aleatoires()
     if force or not (CACHE / "montures.json").exists():

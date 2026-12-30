@@ -1,0 +1,427 @@
+# Rubrique Équipement : la partie éditoriale.
+#
+# tools/equipement.py valide ce fichier contre la base (.kb/) et les données du
+# jeu (data/cache/parametres.json, data/cache/objets-equipement.json), puis
+# écrit site/src/data/equipement.json.
+#
+# Sources. Une entrée qui affirme quelque chose porte
+#   source: {note: <id de note>, extrait: "<texte de la note>"}
+# ou une liste de telles sources. C'est obligatoire pour une marche de
+# l'échelle, la provenance de l'échelle, les essentiels, une carte d'ordre, les
+# champs ordre et paliers d'une fiche de job, une étape du geste, le bandeau
+# Evercold, la matéria et ses effets, l'escalier recoupé, l'essentiel d'un rôle
+# et ses blocs « pour aller plus loin ». L'extrait doit figurer dans la note
+# (sans l'emphase markdown) et être régi par [O], [R] ou [V] : autour de chaque
+# endroit où il paraît, la dernière étiquette qui le précède dans son paragraphe
+# ou sa ligne de liste, la première qui le suit et celles qu'il contient, à
+# défaut celle du titre de la section ; la moins fiable de toutes l'emporte.
+# Sinon l'entrée doit porter a_relire: true, que la page affiche « À relire ».
+#
+# Conseil du site. conseil: true marque un état ou une phrase qui est le
+# conseil du site (« notre conseil ») et pas une affirmation de la base : les
+# marches facultatives de l'échelle, le repas facultatif. La source de
+# l'entrée confirme son texte, pas son caractère facultatif.
+#
+# Noms. Les champs nom (statistiques) et objets (matérias, repas) sont
+# comparés aux noms français du jeu ; un nom absent est refusé.
+#
+# Fiches de job. ordre: {lignes, note, source, a_relire} ; avec a_relire,
+# les lignes sont remplacées par l'ordre du rôle. paliers: {delais, source,
+# texte} ; les délais sont pris dans la table calculée (2,50 à 2,40 s) et la
+# phrase « points » en est écrite par l'outil, avec les seuils si vivacite.recoupe
+# est vrai, sans aucun nombre de points sinon. Sans délai (le guide n'en donne
+# pas), texte donne la phrase, sans chiffre.
+#
+# Mots refusés partout : GCD, BiS, overmeld, cap.
+#
+# brouillon: true sur un rôle : écrit dans les données avec son drapeau, mais
+# construit seulement avec EQUIPEMENT_BROUILLONS=1 (développement, contrôles,
+# aperçus), jamais dans la publication. Seul le propriétaire le lève.
+
+vivacite:
+  recoupe: true
+  source:
+    note: game.roles.notions-de-combat.marches-de-statistiques
+    extrait: "2,49 s à 442 points ; 2,48 s à 527 ; 2,47 s à 613 ; 2,46 s à 698 ; 2,45 s à 784."
+  # Les phrases de l'escalier. {pas_critique} est remplacé par l'outil (« 13 ou 14 »),
+  # calculé avec les constantes du niveau 100.
+  explications:
+    - texte: "Le jeu arrondit toujours vers le bas : les points ne comptent que par marches. Entre deux marches, des points en plus ne changent rien."
+      source:
+        note: game.roles.notions-de-combat.marches-de-statistiques
+        extrait: "Les formules de la communauté arrondissent chaque étape vers le bas : l'effet d'une statistique n'avance que par marches d'un millième (0,1 %). Entre deux marches, des points en plus ne changent rien."
+    - texte: "Le délai entre deux actions ne baisse que par marches de 0,01 s."
+      source:
+        note: game.roles.notions-de-combat.marches-de-statistiques
+        extrait: "ne baisse que par marches de 0,01 s"
+    - texte: "La Critique suit la même règle, avec des marches bien plus fines : 0,1 % de chances en plus tous les {pas_critique} points."
+      source:
+        note: game.roles.notions-de-combat.marches-de-statistiques
+        extrait: "les chances de critique gagnent 0,1 % tous les 13,9 points (2780 / 200), soit tantôt 13, tantôt 14 points"
+
+# « D'où viennent ces chiffres ». si_recoupe: true : phrase écrite seulement si vivacite.recoupe.
+provenance:
+  - texte: "L'ordre des statistiques vient des guides cités sur chaque fiche de job : une source tierce, relue."
+    source:
+      note: game.roles.tank.statistiques
+      extrait: "(The Balance, Paladin 7.4 du 2025-12-17, Guerrier 7.4 du 2025-12-27, Chevalier noir 7.5 du 2026-08-14, relus le 2026-12-30)"
+  - texte: "Les effets chiffrés et les marches sont calculés avec des formules établies par la communauté (Allagan Studies) : l'éditeur ne les publie pas."
+    source:
+      note: game.roles.notions-de-combat.marches-de-statistiques
+      extrait: "Ces formules ne viennent pas de l'éditeur : la communauté les a mesurées."
+  - texte: "Leur auteur les pense valables pour Dawntrail, sans l'avoir vérifié."
+    source:
+      note: game.roles.notions-de-combat.marches-de-statistiques
+      extrait: "L'auteur d'Allagan Studies se dit confiant qu'elles valent pour Dawntrail, mais ne l'a pas vérifié"
+  - texte: "Les seuils de Vivacité ont été recoupés le 30 décembre 2026 avec un second outil de la communauté, xivgear.app : les dix valeurs concordent."
+    si_recoupe: true
+    source:
+      note: game.roles.notions-de-combat.marches-de-statistiques
+      extrait: "recoupés le 2026-12-30 avec xivgear.app (page de calcul Skill Speed lue dans un navigateur, et code source de l'outil) : les dix valeurs concordent."
+
+echelle:
+  - id: epopee
+    titre: "Équipement d'épopée et de donjons"
+    texte: "Un niveau d'objet correct pour l'histoire et les missions aléatoires."
+    min: null
+    source:
+      note: game.guides.niveau-max.equipement-par-paliers
+      extrait: "Équipement d'épopée ou de donjons : donne un niveau d'objet correct pour les missions aléatoires et l'histoire."
+  - id: mathematics
+    titre: "Mémoquartz allagois mathématique · objets 750 à 760"
+    texte: "Sans plafond hebdomadaire depuis le patch 7.4."
+    min: 750
+    source:
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "objets 750-760, sans plafond hebdomadaire depuis 7.4"
+      - note: game.guides.reprise.memoquartz-et-evercold
+        extrait: "Noms complets dans le jeu : « Mémoquartz allagois poétique », « … mathématique », « … mnémonique »"
+  - id: mnemonics
+    titre: "Mémoquartz allagois mnémonique · objets 780 à 790"
+    texte: "900 par semaine au plus, depuis le patch 7.56."
+    min: 780
+    source:
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "objets 780-790, plafond de 900 par semaine depuis 7.56"
+      - note: game.guides.reprise.memoquartz-et-evercold
+        extrait: "Noms complets dans le jeu : « Mémoquartz allagois poétique », « … mathématique », « … mnémonique »"
+  - id: raids-normaux
+    titre: "Raids normaux"
+    texte: "Des pièces d'équipement en récompense."
+    min: null
+    facultatif: true
+    conseil: true
+    source:
+      note: game.guides.niveau-max.equipement-par-paliers
+      extrait: "Raids normaux : récompenses en pièces d'équipement"
+  - id: materias
+    titre: "Matérias"
+    texte: "Elles améliorent l'équipement par petites touches, utiles surtout au contenu difficile."
+    min: null
+    facultatif: true
+    conseil: true
+    source:
+      note: game.guides.niveau-max.equipement-par-paliers
+      extrait: "améliore l'équipement par petites touches, utile surtout au contenu difficile"
+
+# « D'où viennent ces chiffres », sous l'échelle (sur /equipement/ et sur la page de
+# chaque rôle), avec un lien vers la note citée. Même règle que provenance : source
+# fiable obligatoire, a_relire refusé.
+echelle_provenance:
+  - texte: "Les marches et leurs niveaux d'objet (750 à 760, puis 780 à 790, 900 mémoquartz par semaine au plus) viennent d'une source tierce de référence."
+    source:
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "objets 750-760, sans plafond hebdomadaire depuis 7.4"
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "objets 780-790, plafond de 900 par semaine depuis 7.56"
+
+# La phrase « L'essentiel » du temps 1, selon la marche mise en avant.
+essentiels:
+  mathematics:
+    titre: "Dépensez vos mémoquartz allagois mathématiques."
+    texte: "Ils n'ont pas de plafond hebdomadaire et mènent aux objets 750 à 760."
+    source:
+      note: game.guides.niveau-max.equipement-par-paliers
+      extrait: "objets 750-760, sans plafond hebdomadaire depuis 7.4"
+  mnemonics:
+    titre: "Passez aux mémoquartz allagois mnémoniques."
+    texte: "900 par semaine au plus : ils mènent aux objets 780 à 790, pièce par pièce."
+    source:
+      note: game.guides.niveau-max.equipement-par-paliers
+      extrait: "objets 780-790, plafond de 900 par semaine depuis 7.56"
+  raids-normaux:
+    titre: "L'essentiel est fait."
+    texte: "Les raids normaux donnent encore des pièces, et les matérias améliorent l'équipement par petites touches, utiles surtout au contenu difficile. À vous de voir."
+    conseil: true
+    source:
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "Raids normaux : récompenses en pièces d'équipement"
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "améliore l'équipement par petites touches, utile surtout au contenu difficile"
+
+evercold:
+  texte: "Evercold (8.0) refond l'équipement. N'achetez aucune pièce de niveau 100 avec des gils, et dépensez vos mémoquartz de poétique avant la maintenance."
+  source:
+    - note: game.guides.niveau-max.equipement-par-paliers
+      extrait: "N'achetez pas d'équipement de niveau 100 avec des gils : la 8.0 refond l'équipement."
+    - note: game.guides.reprise.memoquartz-et-evercold
+      extrait: "Dépenser les poétiques avant la maintenance de la 8.0"
+
+# « Pourquoi : ce qu'une seule matéria vous donne ». Les fourchettes min et max
+# sont calculées par l'outil (effet_points), jamais écrites ici.
+materia:
+  nom: "Matéria de la barbarie maîtrisée XII"
+  points: 54
+  source:
+    - note: game.systemes.materias.plafond-par-piece
+      extrait: "Matérias de combat de grade XI : +18 ; grade XII : +54, les mêmes pour chaque statistique"
+    - note: game.roles.notions-de-combat.marches-de-statistiques
+      extrait: "l'effet d'une statistique n'avance que par marches d'un millième (0,1 %)"
+  effets:
+    - stat: critique
+      nom: Critique
+      texte: "de chances de critique, et chaque critique frappe aussi un peu plus fort : la statistique agit deux fois."
+      source:
+        note: game.roles.notions-de-combat.statistiques
+        extrait: "augmente à la fois les chances de coup critique et la force des critiques"
+    - stat: coup-direct
+      nom: Coups nets
+      texte: "de chances de coup net. Le bonus d'un coup net, lui, reste de 25 % quoi qu'on fasse."
+      source:
+        note: game.roles.notions-de-combat.statistiques
+        extrait: "augmente les chances de coup net, qui fait 25 % de dégâts en plus, un bonus fixe"
+    - stat: determination
+      nom: Détermination
+      texte: "sur les dégâts et les soins de chaque coup, toujours actif."
+      source:
+        note: game.roles.notions-de-combat.statistiques
+        extrait: "augmente un peu les dégâts et les soins de chaque coup ; moins fort par coup que Critique ou Coups nets, mais toujours actif"
+    - stat: tenacite
+      nom: Ténacité
+      texte: "de dégâts infligés, et un peu moins de dégâts reçus."
+      source:
+        note: game.roles.notions-de-combat.statistiques
+        extrait: "augmente les dégâts infligés et les soins, réduit les dégâts reçus"
+  vivacite:
+    nom: Vivacité
+    titre: "Souvent rien"
+    texte: "Passé 2,49 s, chaque marche de 0,01 s demande 85 ou 86 points : une matéria seule ne suffit pas toujours à la franchir."
+    source:
+      note: game.roles.notions-de-combat.marches-de-statistiques
+      extrait: "2,49 s à 442 points ; 2,48 s à 527 ; 2,47 s à 613 ; 2,46 s à 698 ; 2,45 s à 784."
+
+roles:
+  tank:
+    titre: Tank
+    brouillon: true
+    essentiel:
+      comprendre:
+        titre: "Le niveau d'objet d'abord. Ensuite la Critique. Le reste est du détail."
+        texte: "Le niveau d'objet, et avec lui les dégâts de l'arme, passe très au-dessus de toutes les autres statistiques. Viennent ensuite la Critique, puis les Coups nets."
+        source:
+          note: game.roles.tank.statistiques
+          extrait: "Niveau d'objet (et dégâts de l'arme) très au-dessus de tout le reste ; puis Critique ; puis Coups nets dans les cases restantes"
+      regler:
+        titre: "De la Critique dans chaque case normale, sauf si la valeur passe au rouge."
+        texte: "Le sertissage avancé rate souvent, et une matéria ratée est perdue."
+        source:
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "Critique partout, sauf si elle passe au rouge"
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "Une matéria ratée est perdue."
+
+    # L'ordre du rôle : ce que les guides de tank relus ont en commun.
+    ordre:
+      - nom: Critique
+        rang: "1 · en premier"
+        texte: "Des coups critiques plus fréquents, et plus forts."
+        source:
+          - note: game.roles.tank.statistiques
+            extrait: "Niveau d'objet (et dégâts de l'arme) très au-dessus de tout le reste ; puis Critique"
+          - note: game.roles.tank.statistiques
+            extrait: "Elle augmente à la fois la fréquence et la force des coups critiques."
+      - nom: Coups nets
+        rang: "2 · ensuite"
+        texte: "Un bonus fixe de 25 % sur les coups nets."
+        source:
+          - note: game.roles.tank.statistiques
+            extrait: "puis Coups nets dans les cases restantes"
+          - note: game.roles.notions-de-combat.statistiques
+            extrait: "qui fait 25 % de dégâts en plus, un bonus fixe"
+      - nom: Détermination
+        rang: "3 · quelques cases"
+        texte: "Un petit plus sur chaque coup, toujours actif."
+        source:
+          - note: game.roles.tank.statistiques
+            extrait: "Détermination dans une ou quelques cases, pour franchir une marche"
+          - note: game.roles.notions-de-combat.statistiques
+            extrait: "augmente un peu les dégâts et les soins de chaque coup ; moins fort par coup que Critique ou Coups nets, mais toujours actif"
+      - nom: Ténacité
+        rang: "4 · rarement"
+        texte: "Réservée au tank : un peu moins de dégâts reçus, de faibles gains de dégâts."
+        source:
+          note: game.roles.tank.statistiques
+          extrait: "Elle n'agit que pour un tank et réduit un peu les dégâts reçus, mais ses gains de dégâts sont faibles"
+      - nom: Vivacité
+        rang: "À part"
+        texte: "On la monte jusqu'au délai voulu, puis on l'évite : chaque job a son palier."
+        a_part: true
+        source:
+          - note: game.roles.tank.statistiques
+            extrait: "on la monte jusqu'au délai voulu, puis on l'évite"
+          - note: game.roles.tank.statistiques
+            extrait: "Chaque job vise son propre palier de vitesse"
+
+    jobs:
+      - id: paladin
+        nom: Paladin
+        source: "Source : The Balance, guide du patch 7.4 (17 décembre 2025), relu le 30 décembre 2026."
+        ordre:
+          lignes:
+            - {nom: Critique, note: "dans chaque case, sauf si la valeur passe au rouge"}
+            - {nom: Coups nets, note: "pour les cases restantes"}
+            - {nom: Détermination, note: "parfois une case, pour franchir une marche"}
+            - {nom: Ténacité, note: "rarement"}
+          note: "Vivacité : à éviter, le guide la juge inefficace pour le Paladin."
+          source:
+            note: game.jobs.paladin.statistiques-materias
+            extrait: "Critique (sertie partout sauf dépassement du plafond), Coups nets (Direct Hit, « Coup direct » dans le guide ; cases restantes), Détermination (parfois une case, pour une marche), Ténacité (rarement), Vivacité (à éviter)"
+        # Le guide ne chiffre aucun délai : pas de palier à viser (2,50 s est une
+        # déduction de la base, étiquetée [M], donc pas écrite ici).
+        paliers:
+          delais: []
+          texte: "Aucun délai à viser : le guide conseille simplement de ne pas ajouter de Vivacité."
+          source:
+            note: game.jobs.paladin.statistiques-materias
+            extrait: "conseille de l'éviter autant que possible, sans donner de délai chiffré"
+        pourquoi: "Le guide juge la Vivacité inefficace pour le Paladin."
+
+      - id: guerrier
+        nom: Guerrier
+        source: "Source : The Balance, guide du patch 7.4 (27 décembre 2025) et page d'équipement du patch 7.55 (27 août 2026), relus le 30 décembre 2026."
+        ordre:
+          lignes:
+            - {nom: Critique, note: "d'abord"}
+            - {nom: Vivacité, note: "seulement pour le confort de jeu"}
+            - {nom: Coups nets, note: "ensuite"}
+            - {nom: Détermination, note: "à égalité ou juste après"}
+            - {nom: Ténacité, note: "en dernier"}
+          note: "Le job reste jouable de 2,50 à 2,30 s : la vitesse se choisit au confort."
+          source:
+            note: game.jobs.guerrier.statistiques-materias
+            extrait: "Critique > Vivacité « de confort » > Coups nets (Direct Hit, « Coup direct » dans le guide) >= Détermination > Ténacité"
+        paliers:
+          delais: [2.5]
+          source:
+            note: game.jobs.guerrier.statistiques-materias
+            extrait: "équipement conseillé à 2,50 s ; le délai reste jouable de 2,50 à 2,30 s, au confort"
+        pourquoi: "L'ouverture principale du guide est donnée pour 2,50 s."
+
+      - id: chevalier-noir
+        nom: Chevalier noir
+        source: "Source : The Balance, guide et page d'équipement du patch 7.5 (14 août 2026), relus le 30 décembre 2026."
+        ordre:
+          lignes:
+            - {nom: Critique, note: "dans chaque case, sauf si la valeur passe au rouge"}
+            - {nom: Vivacité, note: "seulement jusqu'au palier choisi"}
+            - {nom: Coups nets, note: "pour les cases restantes"}
+            - {nom: Détermination, note: "quelques cases, pour une marche"}
+            - {nom: Ténacité, note: "rarement"}
+          note: "Le niveau d'objet passe avant tout le reste."
+          source:
+            note: game.jobs.chevalier-noir.statistiques-materias
+            extrait: "1. niveau d'objet (priorité maximale) ; 2. Critique (sertir partout sauf si la valeur passe au rouge) ; 3. Vivacité (seulement pour atteindre le palier voulu) ; 4. Coups nets"
+        paliers:
+          delais: [2.5, 2.46]
+          source:
+            note: game.jobs.chevalier-noir.statistiques-materias
+            extrait: "2,50 s par défaut, en cas de doute ; 2,46 s en variante, pour qui veut l'essayer"
+        pourquoi: "En cas de doute, 2,50 s ; 2,46 s est une variante, pour qui veut l'essayer. Hors optimisation poussée, la vitesse se choisit au confort."
+
+      - id: pistosabreur
+        nom: Pistosabreur
+        source: "Source : The Balance, guide du patch 7.4 (17 décembre 2025), relu le 30 décembre 2026. Fiche à relire avant publication."
+        # Le guide ne donne pas d'ordre : la base n'a qu'une analogie [M].
+        ordre:
+          a_relire: true
+          note: "Le guide du Pistosabreur ne donne pas d'ordre de statistiques : celui du rôle s'applique en attendant."
+          source:
+            note: game.jobs.pistosabreur.statistiques-materias
+            extrait: "prendre Critique puis Coups nets"
+        paliers:
+          delais: [2.5, 2.45, 2.4]
+          source:
+            note: game.jobs.pistosabreur.statistiques-materias
+            extrait: "2,50, 2,45 ou 2,40 s. À ces trois délais, Sans pitié (No Mercy) ne se décale pas"
+        pourquoi: "À ces trois délais, Sans pitié (No Mercy) ne se décale pas. 2,45 s demande une connexion rapide."
+
+    # La jauge qui déborde : valeurs d'illustration, annoncées comme telles.
+    jauge_illustration: true
+    jauge_texte:
+      texte: "Chiffres d'illustration. Le vrai plafond se lit dans le jeu : dans la fenêtre de sertissage, la valeur s'affiche en rouge quand tout ou partie de la matéria n'aurait aucun effet."
+      source:
+        note: game.systemes.materias.plafond-par-piece
+        extrait: "Dans la fenêtre de sertissage, une valeur qui passe au rouge signale que tout ou partie de la matéria choisie n'aura aucun effet"
+    jauge:
+      - {nom: Critique, base: 270, max: 300}
+      - {nom: Coups nets, base: 0, max: 300}
+      - {nom: Détermination, base: 189, max: 300}
+
+    geste:
+      - titre: "Équipez d'abord la pièce la plus haute"
+        texte: "Le niveau d'objet compte bien plus que les matérias."
+        source:
+          note: game.roles.tank.statistiques
+          extrait: "Niveau d'objet (et dégâts de l'arme) très au-dessus de tout le reste"
+      - titre: "Critique dans chaque case normale"
+        texte: "Matéria de la barbarie maîtrisée XII (+54), pour l'équipement de niveau d'objet 690 et plus."
+        objets: ["Matéria de la barbarie maîtrisée XII"]
+        source:
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "Critique partout, sauf si elle passe au rouge"
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "Les deux grades vont sur l'équipement de niveau 91 à 100 (niveau d'objet 690 et plus)"
+          - note: game.jobs.paladin.statistiques-materias
+            extrait: "Critique = « Matéria de la barbarie maîtrisée XII » (Savage Aim Materia XII)"
+      - titre: "Valeur en rouge ? Passez aux Coups nets"
+        texte: "La pièce a atteint son maximum en Critique : sertissez une Matéria du regard divin XII."
+        objets: ["Matéria du regard divin XII"]
+        source:
+          - note: game.systemes.materias.plafond-par-piece
+            extrait: "une valeur qui passe au rouge signale que tout ou partie de la matéria choisie n'aura aucun effet"
+          - note: game.jobs.paladin.statistiques-materias
+            extrait: "Coups nets = « Matéria du regard divin XII » (Heavens' Eye Materia XII)"
+      - titre: "Faites sertir par un PNJ"
+        texte: "Un spécialiste ès matérias se tient près des hôtels des ventes des grandes villes. Comptez jusqu'à 2 000 gils pour une matéria de grade XII."
+        source:
+          note: game.systemes.materias.sertir
+          extrait: "un spécialiste ès matérias (materia melder) se trouve près des hôtels des ventes des grandes villes, ou en logement avec un permis. Frais de 50 gil (grade I) à 2 000 gil (grade XII)."
+      # Les noms sont officiels [O] ; que ces plats soient les plus courants reste [M]
+      # (extraits de résultats de recherche, aucun guide relu ne nomme de repas) : à relire.
+      - titre: "Un repas, si vous voulez"
+        texte: "Deux plats courants : le Pop-corn au caramel (Caramel Popcorn) et le Potage aux popotos sèches (Popoto Potage)."
+        facultatif: true
+        conseil: true
+        a_relire: true
+        objets: ["Pop-corn au caramel", "Potage aux popotos sèches"]
+        source:
+          note: game.jobs.paladin.statistiques-materias
+          extrait: "Caramel Popcorn (« Pop-corn au caramel » [O]) ou Popoto Potage (« Potage aux popotos sèches » [O]) seraient les plats les plus cités"
+
+    plus_loin:
+      - titre: "Le sertissage avancé"
+        texte: "Il ajoute des cases, mais pour les grades hauts la réussite ne dépasse pas 17 %, et une matéria ratée est perdue. Les PNJ sertisseurs ne le font pas : il faut être soi-même artisan."
+        source:
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "grades hauts 17/10/7/5 %"
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "Une matéria ratée est perdue."
+          - note: game.systemes.materias.sertissage-avance
+            extrait: "ne le font pas : il faut soi-même un artisan"
+      - titre: "Simuler tout un équipement"
+        texte: "Les guides du Paladin et du Chevalier noir renvoient à xivgear.app, un outil de la communauté, pour le calcul exact d'un équipement."
+        source:
+          - note: game.jobs.paladin.statistiques-materias
+            extrait: "Pour un calcul exact : The Balance renvoie à XIVGear"
+          - note: game.jobs.chevalier-noir.statistiques-materias
+            extrait: "Calculateur recommandé : xivgear.app, vers lequel la page renvoie pour départager le bas de la liste"
