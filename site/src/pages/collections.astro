@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BoutonCarte from '../components/BoutonCarte.astro';
 import { collections, coords, u, LIBELLE_FIAB, type EntreeCollection, type FamilleCollection } from '../lib/site';
 import { prix } from '../lib/collections';
 
@@ -28,7 +29,7 @@ const cartesDures = cartes.filter((c) => c.palier >= 4);
 const lignes = [...entrees].sort((a, b) => a.palier - b.palier || a.fr.localeCompare(b.fr, 'fr'));
 const cle = (id: string) => id.replace(':', '-');
 type Cout = { n: number; monnaie: string } | null;
-type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | null; lieu: string | null; x: number | null; y: number | null };
+type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | null; lieu: string | null; x: number | null; y: number | null; carte?: string | null; px?: number | null; py?: number | null };
 ---
 <Base
   titre="Montures et mascottes"
@@ -251,6 +252,9 @@ type QueteC = { id: number; fr: string; en: string; niv: number; pnj: string | n
                           <button type="button" class="coords" data-copie={copie} aria-label={`Copier : ${copie}`}>
                             <span class="coords-xy"><span class="coords-axe">X:</span> {q.x!.toFixed(1)} <span class="coords-axe">Y:</span> {q.y!.toFixed(1)}</span>
                           </button>
+                          {q.carte && q.px != null && q.py != null && (
+                            <BoutonCarte carte={q.carte} titre={q.lieu ?? (e.spoiler ? MASQUE_QUETE : q.fr)} points={[{ px: q.px, py: q.py, nom: q.pnj ?? (e.spoiler ? MASQUE_QUETE : q.fr), xy }]} />
+                          )}
                         </div>
                       )}
                     </div>

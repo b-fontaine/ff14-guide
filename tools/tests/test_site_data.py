@@ -1,6 +1,6 @@
 import pytest
 
-from site_data import champs_lieu, montures_des_notes, notes_de_fiche
+from site_data import champs_lieu, depart_sur_carte, montures_des_notes, notes_de_fiche
 
 
 def test_champs_lieu():
@@ -74,3 +74,17 @@ def test_montures_des_notes(tmp_path):
         "- **Pas un tableau** (*Not A Row*)\n",
         encoding="utf-8")
     assert montures_des_notes(tmp_path) == {"company chocobo", "landerwaffe", "cavalry drake"}
+
+
+def test_depart_sur_carte_prend_la_carte_d_une_quete_du_meme_lieu():
+    lieux = {"1": {"lieu": "Ailleurs", "carte": "x1f1/00", "facteur": 200},
+             "2": {"lieu": "Thanalan septentrional", "carte": None, "facteur": None},
+             "3": {"lieu": "Thanalan septentrional", "carte": "w1f5/00", "facteur": 100}}
+    d = depart_sur_carte({"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0}, lieux)
+    assert champs_lieu(d) == {"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0,
+                              "carte": "w1f5/00", "px": 35.61, "py": 39.02}
+
+
+def test_depart_sur_carte_sans_quete_dans_le_lieu():
+    d = depart_sur_carte({"pnj": "Raubahn", "lieu": "Thanalan septentrional", "x": 15.6, "y": 17.0}, {})
+    assert (champs_lieu(d)["carte"], champs_lieu(d)["px"]) == (None, None)
