@@ -17,6 +17,7 @@ difficultes:                      # ordre = ordre d'affichage ; la première est
     mission: 56                   # row_id de ContentFinderCondition
     renforts: true                # facultatif
     autre_instance: false         # facultatif ; true = rien de commun avec la première difficulté
+    carte: "w1d1/03"              # facultatif : carte d'un étage, à la place de celle que le jeu donne à la mission
     deblocage:                    # étapes dans l'ordre, chacune « quete » ou « texte »
       - {texte: "…", fiab: R, source: "sources/game/instances-lot-1.md#tisons"}
       - {quete: 66584}            # row_id de Quest : nom, PNJ, lieu, coordonnées viennent du jeu
@@ -29,6 +30,7 @@ difficultes:                      # ordre = ordre d'affichage ; la première est
       - id: ifrit
         nom: {fr: "Ifrit", en: "Ifrit"}
         salle: {x: 50.0, y: 50.0, cote: 9.3}   # facultatif : centre et côté du recadrage carré ; cote ≥ 8
+                                  # salle.carte, facultatif : la carte d'un autre étage pour ce recadrage
         point: 11                 # facultatif (donjons) : indice dans trajet.points
         phases: [souffle, eruption, clou]       # ou : parties: [{titre: "…", phases: […]}]
 phases:
@@ -66,6 +68,7 @@ Chaque message commence par l'endroit (`phase souffle : …`, `normal / boss ifr
 - `fiab` vaut `O` (officiel), `R` (source tierce), `V` (recoupé), `M` (non revérifié) ou `?` (incertain). Une `source` est de la forme `sources/….md#ancre` et l'ancre doit exister, avec la même règle que `kb_check.py`.
 - Toutes les positions sont des nombres entre 0 et 100 inclus. Un danger porte les champs de sa forme ; une forme inconnue est refusée.
 - `salle` est facultative : un boss qu'aucune source ne situe n'en a pas (pas de recadrage, schémas sans fond). Présente, elle est `{x, y, cote}` et `salle.cote` vaut 8 au moins : en dessous, le recadrage est trop serré pour qu'on s'y reconnaisse. Le carré doit tenir dans l'image : `x` et `y` restent à `cote / 2` au moins des bords (0 et 100).
+- `carte` (d'une difficulté ou d'une `salle`) est facultatif : un identifiant de carte de la forme `w1d1/03`. Il sert aux donjons à plusieurs étages, dont le jeu ne donne à la mission que la carte du premier : `carte` d'une difficulté remplace cette carte pour le trajet et les salles, `salle.carte` pour le recadrage d'un seul boss. Les positions sont alors des pourcentages de cette carte-là.
 - `point` d'un boss est un indice de `trajet.points`.
 - L'`id` d'un boss et chaque identifiant de phase cité sont des textes.
 - Un boss a soit `phases`, soit `parties`, jamais les deux. Une liste de phases (boss ou partie) en compte 8 au plus : au-delà, découper en `parties`.
@@ -75,7 +78,7 @@ Chaque message commence par l'endroit (`phase souffle : …`, `normal / boss ifr
 
 ## Ce que `assembler` produit
 
-`assembler` (dans `tools/instances.py`, appelé par `tools/site_data.py`) joint une fiche validée aux données du jeu (missions de `data/cache/missions.json`, quêtes de déblocage prêtes à afficher, coches du parcours, chapitre d'épopée) et produit son entrée de `site/src/data/instances.json`. Une difficulté dont la mission est inconnue du jeu est omise, avec un avertissement ; une fiche dont aucune difficulté n'est connue n'est pas produite.
+`assembler` (dans `tools/instances.py`, appelé par `tools/site_data.py`) joint une fiche validée aux données du jeu (missions de `data/cache/missions.json`, quêtes de déblocage prêtes à afficher, coches du parcours, chapitre d'épopée) et produit son entrée de `site/src/data/instances.json`. Une `carte` d'étage n'est acceptée que si elle est du même territoire que la carte du jeu (même préfixe avant `/`) ; sinon elle est ignorée, avec un avertissement. Une difficulté dont la mission est inconnue du jeu est omise, avec un avertissement ; une fiche dont aucune difficulté n'est connue n'est pas produite.
 
 ## `brouillon`
 
