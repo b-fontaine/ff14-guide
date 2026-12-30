@@ -2,7 +2,7 @@
 id: game.instances.alexander-poing-du-pere.carrefour
 titre: "Alexander - Le Poing du Père — sommaire"
 type: carrefour
-resume: "Premier combat du raid Alexander (Heavensward), à 8 joueurs : normal (niveau 60, IL 170) et sadique (IL 190), contre le faust puis deux Oppresseurs ; le guide de combat est sur le site, page /instances/alexander-poing-du-pere/."
+resume: "Premier combat du raid Alexander (Heavensward), à 8 joueurs : normal (niveau 60, IL 170) et sadique (IL 190), contre le faust puis deux Oppresseurs."
 tags: ["instances", "raids", "alexander", "heavensward", "sadique"]
 publics: ["extension", "niveau-max", "tous"]
 patch: "7.58"

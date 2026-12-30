@@ -2,7 +2,7 @@
 id: game.instances.sastasha.carrefour
 titre: "Sastasha — sommaire"
 type: carrefour
-resume: "Sastasha existe en deux donjons distincts : le normal (niveau 15, épopée, Renforts possibles) et le brutal (niveau 50, IL 80), aux boss différents ; le guide de combat est sur le site, page /instances/sastasha/."
+resume: "Sastasha existe en deux donjons distincts : le normal (niveau 15, épopée, Renforts possibles) et le brutal (niveau 50, IL 80), aux boss différents."
 tags: ["instances", "donjons", "sastasha", "a-realm-reborn"]
 publics: ["essai", "reprise", "tous"]
 patch: "7.58"

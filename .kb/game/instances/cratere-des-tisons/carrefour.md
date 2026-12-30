@@ -2,7 +2,7 @@
 id: game.instances.cratere-des-tisons.carrefour
 titre: "Le Cratère des tisons (Ifrit) — sommaire"
 type: carrefour
-resume: "Le défi contre Ifrit existe en trois versions : normal (niveau 20, épopée, 4 joueurs), brutal et extrême (niveau 50, 8 joueurs) ; le guide de combat est sur le site, page /instances/cratere-des-tisons/."
+resume: "Le défi contre Ifrit existe en trois versions : normal (niveau 20, épopée, 4 joueurs), brutal et extrême (niveau 50, 8 joueurs)."
 tags: ["instances", "defis", "ifrit", "cratere-des-tisons", "bowl-of-embers"]
 publics: ["essai", "reprise", "tous"]
 patch: "7.58"
