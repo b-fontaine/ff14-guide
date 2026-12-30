@@ -1,0 +1,202 @@
+# Les Mille Gueules de Toto-Rak : donjon d'épopée de niveau 24, une seule version (pas de brutal dans les données du jeu).
+# Sources : sources/game/instances-mille-gueules-de-toto-rak.md (toto-rak-noms, toto-rak-normal).
+# Trajet et salles : repères posés à l'œil sur la carte f1r1/00 (2048 × 2048, SizeFactor 200).
+# Aucun guide lu ne donne les coordonnées des boss ni ne décrit le tracé en mots. Le sens du parcours vient de la
+# carte (un seul couloir, de l'extrémité ouest à la Chambre de torture, à l'est), de l'ordre des salles nommées
+# (Thonky) et des quatre coffres du Lodestone, qui tombent sur le couloir dans cet ordre. Les deux flagellotyughs
+# sont situés aux repères officiels de la carte (MapMarker) du Repos du démuni et du Repos du sot : interprétation,
+# à faire confirmer en jeu. Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: mille-gueules-de-toto-rak
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 1
+    renforts: true
+    deblocage:
+      - {quete: 66050}
+    trajet:
+      points:
+        - [17.3, 41.2]   # 0 entrée (extrémité ouest du couloir)
+        - [19.5, 42.0]
+        - [22.5, 42.3]
+        - [25.5, 42.5]
+        - [28.0, 42.2]
+        - [29.6, 42.8]   # 5 coude : le couloir descend vers le sud
+        - [29.4, 45.5]
+        - [29.3, 48.5]
+        - [29.4, 51.5]
+        - [29.7, 54.7]   # 9 salle carrée
+        - [30.0, 57.5]
+        - [30.6, 59.8]   # 11 coude : le couloir part vers l'est (Corridor de la pénitence)
+        - [32.5, 60.5]
+        - [35.5, 60.6]
+        - [38.9, 61.0]   # 14 Repos du démuni : premier flagellotyugh
+        - [42.0, 60.5]
+        - [45.5, 60.4]   # 16 coffre 1 (45.4, 60.0)
+        - [47.8, 60.0]
+        - [50.0, 59.0]   # 18 grande caverne
+        - [52.5, 57.7]
+        - [54.8, 57.4]
+        - [54.9, 55.8]   # 21 coffre 2 (54.6, 55.6)
+        - [54.8, 54.6]
+        - [54.7, 53.0]
+        - [54.8, 51.5]
+        - [52.8, 50.8]
+        - [52.2, 48.5]
+        - [51.5, 46.3]
+        - [50.3, 45.2]   # 28 coffre 3 (50.7, 45.4)
+        - [48.0, 44.9]
+        - [45.4, 45.2]
+        - [42.2, 45.3]   # 31 Repos du sot : second flagellotyugh
+        - [40.0, 45.3]
+        - [39.2, 43.5]
+        - [39.2, 41.0]
+        - [39.6, 38.5]
+        - [40.8, 36.6]
+        - [43.0, 36.0]
+        - [44.8, 36.6]
+        - [46.3, 38.0]   # 39 Corridor du pardon
+        - [49.0, 39.0]
+        - [52.0, 39.5]
+        - [55.0, 39.6]   # 42 coffre 4 (55.1, 40.0)
+        - [58.0, 39.6]
+        - [61.0, 39.3]
+        - [63.5, 38.6]
+        - [65.3, 37.2]
+        - [67.3, 36.3]
+        - [69.0, 36.0]
+        - [71.4, 35.9]   # 49 Chambre de torture : Graffias
+      consignes:
+        tous: "Un seul chemin, sans embranchement. Par endroits le passage est barré : il s'ouvre quand les ennemis qui le précèdent sont vaincus. On rencontre le même boss deux fois, au Repos du démuni puis au Repos du sot, avant Graffias dans la Chambre de torture."
+      fiab: V
+      source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    boss:
+      - id: flagellotyugh
+        nom: {fr: "flagellotyugh", en: "Coeurl o' Nine Tails"}
+        # Repos du démuni : repère officiel de la carte en 39.0, 61.1 ; le couloir s'y élargit
+        # (x 38 à 39.7, y 59.8 à 62.5 de l'image ; dans le recadrage, x 39 à 60, y 34 à 68).
+        salle: {x: 38.9, y: 61.1, cote: 8}
+        point: 14
+        phases: [flagello-brume]
+      - id: flagellotyugh-2
+        nom: {fr: "flagellotyugh (seconde rencontre)", en: "Coeurl o' Nine Tails"}
+        # Repos du sot : repère officiel de la carte en 42.1, 45.3 ; salle arrondie
+        # (x 41 à 43.5, y 44 à 46.7 de l'image ; dans le recadrage, x 35 à 66, y 34 à 68).
+        salle: {x: 42.2, y: 45.3, cote: 8}
+        point: 31
+        phases: [flagello-brume, flagello-fleaux]
+      - id: graffias
+        nom: {fr: "Graffias", en: "Graffias"}
+        # Chambre de torture : salle ronde de l'est, x 69 à 73.7, y 33.6 à 38.2 de l'image ;
+        # dans le recadrage, x 20 à 79, y 21 à 79.
+        salle: {x: 71.4, y: 35.9, cote: 8}
+        point: 49
+        phases: [graffias-boue, graffias-secousse, graffias-ecran, graffias-cocons, graffias-acarus, graffias-aiguillon]
+
+phases:
+  flagello-brume:
+    titre: "Le nuage de poison"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9}
+      roles: {tank: [[50, 38]], soin: [[57, 65]], dps: [[59, 51], [43, 63]]}
+    consignes:
+      tank: {long: "Brume acide (Acid Mist) empoisonne tous ceux qui sont près du boss (Poison : des dégâts qui durent). Au contact, vous la prendrez : gardez le boss sur vous.", court: "Poison près du boss : tenez bon"}
+      soin: {long: "Brume acide (Acid Mist) empoisonne tous ceux qui sont près du boss : restez à distance. D'après un guide, ce poison n'a pas besoin d'être soigné : ne vous en occupez pas.", court: "Loin du boss ; ignorez le poison"}
+      dps: {long: "Brume acide (Acid Mist) empoisonne tous ceux qui sont près du boss. Si vous attaquez à distance, restez loin pour l'éviter ; au corps à corps, vous la prendrez.", court: "À distance : restez loin du boss"}
+
+  flagello-fleaux:
+    titre: "Les deux fléaux"
+    quand: "Seconde rencontre, vers la moitié de sa vie"
+    fiab: R
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    consignes:
+      tous: {long: "Deux fléaux du gardien (Warden's Whip) rejoignent le combat : éliminez-les, puis revenez sur le boss.", court: "Les 2 fléaux d'abord, puis le boss"}
+
+  graffias-boue:
+    titre: "La boue verte du bord"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 20, r_ext: 28}
+    consignes:
+      tous: {long: "De la boue verte borde la salle. Marcher dedans inflige Plombé (Leaden) : vous vous déplacez plus lentement, et les esquives deviennent plus difficiles. Restez hors de la boue.", court: "Boue verte du bord : n'y marchez pas"}
+
+  graffias-secousse:
+    titre: "La secousse"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11}
+    consignes:
+      tous: {long: "Secousse tellurique (Realm Shaker) frappe d'un coup, sans temps de préparation, autour de Graffias : des dégâts moyens pour ceux qui sont près de lui. Un guide parle de tout le groupe touché.", court: "Dégâts soudains près de Graffias"}
+
+  graffias-ecran:
+    titre: "La ligne qui repousse"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 50, y1: 42, x2: 62, y2: 76, largeur: 9}
+      fleches: [[60, 68, 46, 70]]
+      roles: {dps: [[60, 68]]}
+    consignes:
+      tous: {long: "Écran de soie (Silkscreen) part en ligne droite de Graffias vers un joueur et repousse ceux qu'elle touche. Écartez-vous de cette ligne d'un pas de côté.", court: "Ligne droite : un pas de côté"}
+
+  graffias-cocons:
+    titre: "Les cocons"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 38, y: 64, r: 10}
+      objets:
+        - {x: 38, y: 64, etiquette: "cocon"}
+      fleches: [[38, 64, 56, 64]]
+    consignes:
+      tous: {long: "Toile gluante (Sticky Web) vise un joueur et laisse à ses pieds un cocon d'otyugh (Fleshy Pod), qu'on ne peut pas attaquer. Après quelques secondes, le cocon explose en cercle (Gousse explosive, Pod Burst) : dégâts et Poison. Éloignez-vous du cocon.", court: "Cocon à vos pieds : éloignez-vous"}
+
+  graffias-acarus:
+    titre: "Les acarus"
+    quand: "Pendant le combat (le moment varie selon les guides)"
+    fiab: R
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    consignes:
+      tank: {long: "Des acarus compagnons (Comesmite) rejoignent le combat, deux à la fois ou quatre d'un coup selon les guides. Prenez-les sur vous en plus de Graffias.", court: "Acarus : prenez-les sur vous"}
+      soin: {long: "Des acarus compagnons (Comesmite) rejoignent le combat, deux à la fois ou quatre d'un coup selon les guides. Le tank les prend sur lui et les DPS les éliminent avant de revenir sur Graffias.", court: "Acarus : le tank les prend"}
+      dps: {long: "Des acarus compagnons (Comesmite) rejoignent le combat, deux à la fois ou quatre d'un coup selon les guides. Éliminez-les, puis revenez sur Graffias.", court: "Les acarus d'abord, puis Graffias"}
+
+  graffias-aiguillon:
+    titre: "L'aiguillon"
+    quand: "Vers la moitié de sa vie"
+    fiab: V
+    source: "sources/game/instances-mille-gueules-de-toto-rak.md#toto-rak-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cercle, x: 60, y: 64, r: 13}
+      objets:
+        - {x: 50, y: 31, etiquette: "aiguillon"}
+      fleches: [[60, 64, 38, 62]]
+    consignes:
+      tank: {long: "La queue de Graffias devient une cible à part, l'aiguillon de Graffias (Graffias's Tail). Tant qu'il est là, Transpercement mortel (Deadly Thrust) pose une grande flaque verte sous un joueur : sortez-en, elle empoisonne qui reste dedans. L'aiguillon détruit, l'attaque cesse et Graffias subit plus de dégâts pendant 60 secondes.", court: "Flaque verte : sortez-en"}
+      soin: {long: "Tant que l'aiguillon de Graffias (Graffias's Tail) est là, Transpercement mortel (Deadly Thrust) pose une grande flaque verte sous un joueur : sortez-en, elle empoisonne qui reste dedans (Poison violent, Pollen).", court: "Flaque verte : sortez-en"}
+      dps: {long: "La queue de Graffias devient une cible à part, l'aiguillon de Graffias (Graffias's Tail) : attaquez-le tout de suite. Le détruire arrête Transpercement mortel (Deadly Thrust), qui pose de grandes flaques de poison vertes, et Graffias subit plus de dégâts pendant 60 secondes. Sortez des flaques.", court: "Tout sur l'aiguillon, hors des flaques"}
