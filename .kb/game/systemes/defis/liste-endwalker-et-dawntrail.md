@@ -6,7 +6,7 @@ resume: "Tous les défis d'Endwalker et de Dawntrail (niveau 90 et 100), extrêm
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-29
+maj: 2026-12-30
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -31,7 +31,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | La Chaire de l'Exilée — the Voidcast Dais `SPOILER` | 90 | 615 | 8 |
 | La Fracture abyssale — the Abyssal Fracture `SPOILER` | 90 | 625 | 8 |
 
-### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|
 | Le Cristal-mère (extrême) — the Minstrel's Ballad: Hydaelyn's Call `SPOILER` | 90 | 560 | 8 |
@@ -55,7 +55,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Le Convoi maléfique — Hell on Rails | 100 | 745 | 8 |
 | L'Anticréation — the Unmaking `SPOILER` | 100 | 755 | 8 |
 
-### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|
 | Worqor Lar Dor (extrême) — Worqor Lar Dor (Extreme) | 100 | 690 | 8 |

@@ -1,0 +1,273 @@
+# Le Cratère des tisons (the Bowl of Embers) : Ifrit en normal, brutal et extrême.
+# Sources : sources/game/instances-lot-1.md. Les schémas sont indicatifs : la mécanique est sourcée,
+# les positions traduisent le texte des sources (arène : disque centré en 50, 50, rayon d'environ 41).
+slug: cratere-des-tisons
+type: defi
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 56
+    renforts: true
+    deblocage:
+      - {quete: 65879}
+    boss:
+      - id: ifrit
+        nom: {fr: "Ifrit", en: "Ifrit"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        phases: [normal-souffle, normal-eruption, normal-pal, normal-panaches]
+
+  brutal:
+    mission: 59
+    deblocage:
+      - texte: "Être niveau 50 et avoir fini l'épopée de A Realm Reborn jusqu'à « L'ultime passe d'armes » (The Ultimate Weapon)."
+        fiab: V
+        source: "sources/game/instances-lot-1.md#tisons-brutal"
+      - {quete: 66583}
+      - {quete: 66584}
+    boss:
+      - id: ifrit
+        nom: {fr: "Ifrit", en: "Ifrit"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        phases: [brutal-souffle, brutal-eruption, brutal-cyclone, brutal-panaches, brutal-pals, brutal-grand-panache]
+
+  extreme:
+    mission: 63
+    deblocage:
+      - texte: "La quête demande d'avoir fini « La rage de l'Ébranleur des terres » (Quake Me Up Before You O'Ghomoro)."
+        fiab: O
+        source: "sources/game/instances-lot-1.md#tisons-noms"
+      - {quete: 66733}
+    boss:
+      - id: ifrit
+        nom: {fr: "Ifrit", en: "Ifrit"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        phases: [extreme-souffle, extreme-eruptions, extreme-fournaise, extreme-pals, extreme-panache, extreme-cyclone, extreme-chaines, extreme-fin]
+
+phases:
+  # --- normal
+  normal-souffle:
+    titre: "Le souffle"
+    quand: "Dès le début, puis tout le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 90, rayon: 30}
+      roles: {tank: [[50, 20]], soin: [[50, 72]], dps: [[40, 64], [60, 64]]}
+    consignes:
+      tank: {long: "Gardez Ifrit tourné dos au groupe : son souffle, Incinération (Incinerate), brûle tout ce qui se trouve devant lui.", court: "Ifrit tourné dos au groupe"}
+      soin: {long: "Ne restez jamais devant Ifrit : son souffle, Incinération (Incinerate), frappe en cône devant lui.", court: "Jamais devant Ifrit"}
+      dps: {long: "Ne restez jamais devant Ifrit : son souffle, Incinération (Incinerate), frappe en cône devant lui.", court: "Jamais devant Ifrit"}
+
+  normal-eruption:
+    titre: "Les zones au sol"
+    quand: "À partir de 75 % de sa vie"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 64, y: 64, r: 9}
+      fleches: [[64, 64, 78, 52]]
+      roles: {tank: [[50, 20]], soin: [[38, 66]], dps: [[64, 64], [50, 72]]}
+    consignes:
+      tous: {long: "Éruption (Eruption) : une zone d'attaque s'allume sous un joueur pris au hasard (des fissures rougeoyantes ou une marque de feu). Sortez-en pour éviter les dégâts.", court: "Zone sous vous : sortez-en"}
+
+  normal-pal:
+    titre: "Le pal infernal"
+    quand: "À 50 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-normal"
+    schema:
+      objets: [{x: 50, y: 50, etiquette: "pal"}]
+      roles: {tank: [[50, 38]], soin: [[40, 60]], dps: [[60, 58], [40, 46]]}
+    consignes:
+      tous: {long: "Un pal infernal (Infernal Nail) apparaît : tout le monde le frappe jusqu'à le détruire. Sinon, Flammes de l'enfer (Hellfire) met toute l'équipe K.-O.", court: "Tout le monde sur le pal !"}
+
+  normal-panaches:
+    titre: "Les panaches"
+    quand: "Après le pal infernal"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 42, y: 42, r: 10}
+        - {forme: cercle, x: 58, y: 42, r: 10}
+        - {forme: cercle, x: 42, y: 58, r: 10}
+        - {forme: cercle, x: 58, y: 58, r: 10}
+      roles: {tank: [[50, 18]], soin: [[50, 82]], dps: [[18, 50], [82, 50]]}
+    consignes:
+      tous: {long: "Panache radiant (Radiant Plume) : de grandes marques s'allument au centre ou tout autour du bord. Ne restez pas dessus.", court: "Sortez des grandes marques"}
+
+  # --- brutal
+  brutal-souffle:
+    titre: "Le souffle et la poussée"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-brutal"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: cone, x: 50, y: 22, angle: 0, ouverture: 90, rayon: 13}
+      roles: {tank: [[50, 13], [50, 38]], soin: [[34, 72], [66, 72]], dps: [[40, 32], [60, 32], [36, 58], [64, 58]]}
+    consignes:
+      tank: {long: "Tenez Ifrit au bord de l'arène, tourné vers l'extérieur : son souffle, Incinération (Incinerate), frappe devant lui, et Explosion volcanique (Vulcan Burst) repousse ceux qui sont près de lui.", court: "Ifrit au bord, tourné dehors"}
+      soin: {long: "Restez loin d'Ifrit et jamais devant lui : Explosion volcanique (Vulcan Burst) repousse ceux qui sont près de lui.", court: "Loin d'Ifrit, jamais devant"}
+      dps: {long: "Ne vous placez jamais devant Ifrit, son souffle y frappe. À distance, restez assez loin pour éviter la poussée d'Explosion volcanique (Vulcan Burst).", court: "Jamais devant Ifrit"}
+
+  brutal-eruption:
+    titre: "Les zones au sol"
+    quand: "De la première phase à la fin"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-brutal"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: cercle, x: 64, y: 58, r: 10}
+      fleches: [[64, 58, 78, 46]]
+      roles: {tank: [[50, 13], [50, 38]], soin: [[34, 72], [62, 74]], dps: [[40, 32], [60, 32], [36, 58], [64, 58]]}
+    consignes:
+      tous: {long: "Éruption (Eruption) : une zone s'allume sous un joueur pris au hasard, puis explose. Sortez-en avant l'explosion.", court: "Zone sous vous : sortez-en"}
+
+  brutal-cyclone:
+    titre: "La charge"
+    quand: "Dès la première phase, puis dans les suivantes"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-brutal"
+    schema:
+      boss: {x: 14, y: 50}
+      dangers:
+        - {forme: bande, x1: 14, y1: 50, x2: 86, y2: 50, largeur: 18}
+      roles: {tank: [[50, 30], [50, 72]], soin: [[34, 28], [66, 72]], dps: [[66, 30], [34, 72], [30, 36], [70, 64]]}
+    consignes:
+      tous: {long: "Cyclone écarlate (Crimson Cyclone) : Ifrit se poste au bord de l'arène, puis charge tout droit jusqu'à l'autre bord. Écartez-vous de sa ligne. Plus tard, plusieurs Ifrit chargent l'un après l'autre.", court: "Hors de la ligne de charge"}
+
+  brutal-panaches:
+    titre: "Les panaches"
+    quand: "Vers les trois quarts de sa vie"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-brutal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 26, r_ext: 41}
+      roles: {tank: [[50, 34], [50, 62]], soin: [[38, 60], [62, 60]], dps: [[38, 42], [62, 42], [44, 52], [56, 52]]}
+    consignes:
+      tous: {long: "Panache radiant (Radiant Plume) : des cercles rouges s'allument d'abord tout autour du bord, puis au centre. Quittez-les avant qu'ils explosent.", court: "Bord puis centre : sortez"}
+
+  brutal-pals:
+    titre: "Les quatre pals"
+    quand: "Vers 50 % de sa vie"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-brutal"
+    consignes:
+      tank: {long: "Les quatre pals infernaux (Infernal Nail) passent avant Ifrit. Pour Flammes de l'enfer (Hellfire), le groupe se regroupe, mais pas sur le tank principal.", court: "Pals d'abord ; pas sur le tank principal"}
+      soin: {long: "Une fois les pals détruits, Flammes de l'enfer (Hellfire) fait encore de gros dégâts à tous : regroupez-vous, mais pas sur le tank principal, pour soigner tout le monde.", court: "Groupés, soins après les flammes"}
+      dps: {long: "Détruisez les quatre pals infernaux (Infernal Nail) avant tout : s'il en reste un quand Ifrit lance Flammes de l'enfer (Hellfire), toute l'équipe est K.-O.", court: "Les 4 pals avant tout !"}
+
+  brutal-grand-panache:
+    titre: "Le panache géant"
+    quand: "Après Flammes de l'enfer"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 41}
+      surs: [{x: 50, y: 53, r: 9}]
+      roles: {tank: [[47, 49], [53, 49]], soin: [[45, 56], [55, 56]], dps: [[44, 52], [56, 52], [48, 58], [52, 58]]}
+    consignes:
+      tous: {long: "Panache radiant (Radiant Plume) couvre presque toute l'arène : mettez-vous juste derrière Ifrit, l'abri que donnent les deux guides lus (l'un cite aussi juste devant lui). Ne vous éloignez pas trop de lui, pour l'atteindre à temps.", court: "Abri : juste derrière Ifrit"}
+
+  # --- extrême
+  extreme-souffle:
+    titre: "Le souffle et l'échange de tanks"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cone, x: 50, y: 40, angle: 0, ouverture: 90, rayon: 26}
+      roles: {tank: [[50, 22], [58, 54]], soin: [[36, 70], [64, 70]], dps: [[42, 54], [50, 62], [38, 62], [62, 62]]}
+    consignes:
+      tank: {long: "Gardez Ifrit dos au groupe. Son souffle, Incinération (Incinerate), pose Morsure du feu (Suppuration), qui baisse votre vie maximale à chaque coup : passez Ifrit à l'autre tank (Provocation, Provoke) quand les cumuls montent.", court: "Échangez Ifrit quand ça cumule"}
+      soin: {long: "Jamais devant Ifrit, son souffle frappe en cône. La vie maximale des tanks baisse à chaque souffle, jusqu'à ce qu'ils s'échangent Ifrit.", court: "Jamais devant Ifrit"}
+      dps: {long: "Jamais devant Ifrit : son souffle, Incinération (Incinerate), frappe en cône devant lui.", court: "Jamais devant Ifrit"}
+
+  extreme-eruptions:
+    titre: "Les éruptions qui suivent"
+    quand: "Tout le combat"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    consignes:
+      tank: {long: "Une Éruption (Eruption) peut viser le tank secondaire : éloignez-vous alors des DPS, sans trop vous écarter pour pouvoir reprendre Ifrit.", court: "Éruption sur vous : loin des DPS"}
+      soin: {long: "Les Éruptions (Eruption) ne s'interrompent plus et s'enchaînent sur plusieurs joueurs : sortez de chaque zone.", court: "Sortez de chaque zone"}
+      dps: {long: "Plusieurs Éruptions (Eruption) d'affilée visent les DPS : restez groupés et bougez ensemble.", court: "DPS groupés, on bouge ensemble"}
+
+  extreme-fournaise:
+    titre: "Le soigneur qui brûle"
+    quand: "Dès la première phase"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 72, y: 70, r: 14}
+      roles: {tank: [[50, 28], [44, 52]], soin: [[72, 70], [36, 62]], dps: [[34, 52], [42, 60], [54, 54], [28, 58]]}
+    consignes:
+      tank: {long: "Restez loin du soigneur qui porte Fournaise (Searing Wind) : ses explosions repoussent et font des dégâts massifs.", court: "Loin du soigneur qui brûle"}
+      soin: {long: "Si vous portez Fournaise (Searing Wind), vous explosez à intervalles et blessez les autres, pas vous : tenez-vous à l'écart du groupe.", court: "Fournaise sur vous : loin du groupe"}
+      dps: {long: "Restez loin du soigneur qui porte Fournaise (Searing Wind) : ses explosions repoussent et font des dégâts massifs.", court: "Loin du soigneur qui brûle"}
+
+  extreme-pals:
+    titre: "Les vagues de pals"
+    quand: "Pour finir chaque phase, trois fois"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 13, etiquette: "pal"}
+        - {x: 87, y: 50, etiquette: "pal"}
+        - {x: 50, y: 87, etiquette: "pal"}
+        - {x: 13, y: 50, etiquette: "pal"}
+    consignes:
+      tank: {long: "Gardez Ifrit dos au groupe pendant que les DPS détruisent les pals infernaux (Infernal Nail) : s'il en reste un quand Ifrit lance Flammes de l'enfer (Hellfire), l'équipe est K.-O.", court: "Ifrit tenu, les DPS cassent les pals"}
+      soin: {long: "Chaque pal détruit déclenche Brasier infernal (Infernal Surge) : des dégâts sur tout le groupe et une vulnérabilité passagère.", court: "Chaque pal détruit blesse le groupe"}
+      dps: {long: "Détruisez les pals infernaux (Infernal Nail) un par un, pas tous à la fois : chacun blesse tout le groupe en tombant. Il y en a 4, puis 7, puis 13 dont un grand au centre, à garder pour la fin.", court: "Pals un par un, le grand en dernier"}
+
+  extreme-panache:
+    titre: "Le panache après les flammes"
+    quand: "Après chaque Flammes de l'enfer"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    consignes:
+      tous: {long: "Panache radiant (Radiant Plume) couvre l'arène sauf deux petits abris, qui changent de place à chaque fois : repérez-les et allez-y vite.", court: "Vite dans un petit abri"}
+
+  extreme-cyclone:
+    titre: "Les quatre charges"
+    quand: "Après chaque panache"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    consignes:
+      tous: {long: "Cyclone écarlate (Crimson Cyclone) : quatre Ifrit chargent l'un après l'autre, plus larges qu'en brutal. Le plus à gauche part toujours le premier : placez-vous à côté de lui, puis glissez dans la place libérée.", court: "À côté de l'Ifrit le plus à gauche"}
+
+  extreme-chaines:
+    titre: "Les chaînes"
+    quand: "Après les premières Flammes de l'enfer"
+    fiab: V
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    consignes:
+      tank: {long: "Chaînes infernales (Infernal Fetters) relie souvent le tank secondaire à un DPS : plus vous êtes loin l'un de l'autre, plus l'effet fait mal. Restez près de lui.", court: "Enchaîné : restez près du DPS"}
+      soin: {long: "Les deux joueurs enchaînés subissent des dégâts sur la durée et prennent plus de dégâts, d'autant plus qu'ils sont loin l'un de l'autre.", court: "Enchaînés : dégâts accrus"}
+      dps: {long: "Si Chaînes infernales (Infernal Fetters) vous relie au tank secondaire, restez près de lui : l'écart augmente vos dégâts subis et réduit les vôtres.", court: "Enchaîné : restez près du tank"}
+
+  extreme-fin:
+    titre: "La course finale"
+    quand: "Après les troisièmes Flammes de l'enfer"
+    fiab: R
+    source: "sources/game/instances-lot-1.md#tisons-extreme"
+    consignes:
+      tous: {long: "Plus de pals : il faut vaincre Ifrit avant ses quatrièmes Flammes de l'enfer (Hellfire), qui mettent toute l'équipe K.-O. Les joueurs appellent ce délai l'« enrage ».", court: "Tout sur Ifrit avant la fin"}

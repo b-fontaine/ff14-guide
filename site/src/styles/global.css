@@ -75,6 +75,9 @@
   --entete-h: 7.25rem;
   --duree: 220ms;
   --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --role-tank: #7fb0ff;
+  --role-soin: #8fe0b0;
+  --role-dps: #ff9d9d;
 }
 
 /* --- Base ----------------------------------------------------------------- */
@@ -1728,4 +1731,772 @@ tr:last-child td {
 .paliers-titre {
   font-weight: 700;
   color: var(--texte-2);
+}
+
+/* --- Schémas --------------------------------------------------------------- */
+.schema {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon-petit);
+  background: #cdbd84;
+}
+.schema-sans-fond {
+  fill: #cdbd84;
+}
+.schema-danger {
+  fill: rgba(225, 60, 20, 0.42);
+  stroke: #b3260a;
+  stroke-width: 1.2;
+}
+.schema-sur {
+  fill: rgba(30, 160, 90, 0.3);
+  stroke: #0c7a43;
+  stroke-width: 1.2;
+  stroke-dasharray: 2 1.5;
+}
+.schema-boss {
+  fill: #3b2a6b;
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+.schema-objet {
+  fill: #5b4a8a;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.schema-fleche {
+  fill: none;
+  stroke: #1b1230;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.schema text {
+  font-family: var(--police);
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 700;
+}
+.schema-etiquette {
+  font-size: 5px;
+  fill: #1b1230;
+}
+.schema-lettre {
+  font-size: 5px;
+  fill: #1b1230;
+}
+.schema-lettre-boss {
+  font-size: 6.5px;
+  fill: #fff;
+}
+.schema .jeton circle {
+  stroke: #1b1230;
+  stroke-width: 0.8;
+  opacity: 0.55;
+}
+.schema .jeton text {
+  opacity: 0.7;
+}
+.schema .jeton[data-role='tank'] circle {
+  fill: var(--role-tank);
+}
+.schema .jeton[data-role='soin'] circle {
+  fill: var(--role-soin);
+}
+.schema .jeton[data-role='dps'] circle {
+  fill: var(--role-dps);
+}
+/* Sans rôle choisi (pas encore de script), le tank est mis en avant, comme le choix par défaut. */
+html:not([data-role-choisi]) .jeton[data-role='tank'] circle,
+[data-role-choisi='tank'] .jeton[data-role='tank'] circle,
+[data-role-choisi='soin'] .jeton[data-role='soin'] circle,
+[data-role-choisi='dps'] .jeton[data-role='dps'] circle {
+  opacity: 1;
+  stroke: #fff;
+  stroke-width: 1.2;
+  paint-order: stroke;
+}
+html:not([data-role-choisi]) .jeton[data-role='tank'] text,
+[data-role-choisi='tank'] .jeton[data-role='tank'] text,
+[data-role-choisi='soin'] .jeton[data-role='soin'] text,
+[data-role-choisi='dps'] .jeton[data-role='dps'] text {
+  opacity: 1;
+}
+
+/* --- Page d'une instance ------------------------------------------------------ */
+/* Difficulté, vue et rôle : data-d et data-vue sur [data-instance] (posés au rendu, puis par le script),
+   data-role-choisi sur <html> (absent : tank). Seul le bloc qui y répond est affiché. */
+[data-instance][data-d='normal'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='normal'], [data-d-faits='normal']),
+[data-instance][data-d='brutal'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='brutal'], [data-d-faits='brutal']),
+[data-instance][data-d='extreme'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='extreme'], [data-d-faits='extreme']),
+[data-instance][data-d='irreel'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='irreel'], [data-d-faits='irreel']),
+[data-instance][data-d='sadique'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='sadique'], [data-d-faits='sadique']),
+[data-instance][data-vue='lire'] [data-vue-bloc='rappel'],
+[data-instance][data-vue='rappel'] [data-vue-bloc='lire'],
+html:not([data-role-choisi]) .consigne-role:not([data-role='tank'], [data-role='tous']),
+html[data-role-choisi='tank'] .consigne-role:not([data-role='tank'], [data-role='tous']),
+html[data-role-choisi='soin'] .consigne-role:not([data-role='soin'], [data-role='tous']),
+html[data-role-choisi='dps'] .consigne-role:not([data-role='dps'], [data-role='tous']),
+html:not([data-role-choisi]) .consigne-autre[data-role='tank'],
+html[data-role-choisi='tank'] .consigne-autre[data-role='tank'],
+html[data-role-choisi='soin'] .consigne-autre[data-role='soin'],
+html[data-role-choisi='dps'] .consigne-autre[data-role='dps'] {
+  display: none;
+}
+.instance .fil ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--discret);
+}
+.instance .fil li + li::before {
+  content: '';
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-right: 0.5rem;
+  transform: rotate(45deg) translateY(-2px);
+  background: var(--or);
+}
+.instance .bandeau-brouillon {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--rayon-petit);
+  border: 1px solid var(--alerte);
+  background: var(--alerte-fond);
+  color: var(--alerte);
+}
+.instance-tete {
+  margin-bottom: 1rem;
+}
+.instance-tete h1 {
+  margin: 0 0 0.5rem;
+}
+.instance-en {
+  font-family: var(--police);
+  font-size: 0.55em;
+  font-style: italic;
+  color: var(--discret);
+}
+.instance-faits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.instance-faits li {
+  padding: 0.1rem 0.65rem;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--texte-2);
+  font-size: 0.88rem;
+}
+.instance-faits .instance-fait-difficile {
+  border-style: dashed;
+  border-color: var(--alerte);
+  color: var(--alerte);
+}
+.instance-reglages {
+  position: sticky;
+  top: var(--entete-h);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.4rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.instance-groupe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.instance-groupe > span {
+  margin-right: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--discret);
+}
+.instance-groupe .puce {
+  min-height: 2.25rem;
+}
+.instance-groupe [data-regle='role'][data-valeur='tank'][aria-pressed='true'] {
+  background: var(--role-tank);
+  border-color: var(--role-tank);
+}
+.instance-groupe [data-regle='role'][data-valeur='soin'][aria-pressed='true'] {
+  background: var(--role-soin);
+  border-color: var(--role-soin);
+}
+.instance-groupe [data-regle='role'][data-valeur='dps'][aria-pressed='true'] {
+  background: var(--role-dps);
+  border-color: var(--role-dps);
+}
+.instance-bloc {
+  margin: 0 0 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ligne-douce);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+.instance-bloc > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+}
+.instance-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--or);
+  color: var(--or-encre);
+  font-family: var(--police);
+  font-size: 0.8em;
+  font-weight: 700;
+  vertical-align: 0.1em;
+}
+.instance-bloc > h2 .instance-num {
+  margin-right: 0;
+  align-self: center;
+}
+.deblocage {
+  border-color: color-mix(in srgb, var(--or) 45%, transparent);
+  background: var(--or-fond);
+}
+.deblocage-etapes {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.deblocage-etapes li::marker {
+  color: var(--or);
+  font-weight: 700;
+}
+.deblocage-etapes p {
+  margin: 0;
+}
+.deblocage-avert {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--alerte);
+  border-radius: var(--rayon-petit);
+  background: var(--alerte-fond);
+  color: var(--alerte);
+}
+.instance-deux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.carte-donjon {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon-petit);
+  background: #cdbd84;
+}
+.carte-donjon-trajet {
+  fill: none;
+  stroke: #0b4f94;
+  stroke-width: 0.9;
+  stroke-dasharray: 1.6 1.4;
+  stroke-linejoin: round;
+}
+.carte-donjon-entree {
+  fill: #0b4f94;
+}
+.carte-donjon-libelle {
+  font: 700 3px var(--police);
+  fill: #1b1230;
+  text-anchor: middle;
+}
+.carte-donjon-boss circle {
+  fill: var(--or);
+  stroke: #251904;
+  stroke-width: 0.6;
+}
+.carte-donjon-boss text {
+  font: 700 3.4px var(--police);
+  fill: #251904;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.consigne {
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.75rem;
+  border-left: 4px solid var(--c, var(--cristal));
+  border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+  background: color-mix(in srgb, var(--c, var(--cristal)) 12%, transparent);
+}
+.consigne b {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c, var(--cristal)) 70%, var(--texte));
+}
+.instance [data-role='tank'] {
+  --c: var(--role-tank);
+}
+.instance [data-role='soin'] {
+  --c: var(--role-soin);
+}
+.instance [data-role='dps'] {
+  --c: var(--role-dps);
+}
+.instance-salle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.5rem;
+}
+.instance-salle img {
+  flex: none;
+  width: 9rem;
+  height: 9rem;
+  border-radius: var(--rayon-petit);
+}
+.instance-salle p {
+  flex: 1 1 12rem;
+  margin: 0;
+  color: var(--texte-2);
+  font-size: 0.92rem;
+}
+.instance-partie {
+  margin: 1.2rem 0 0.2rem;
+  font-size: 1.1rem;
+  color: var(--or-vif);
+}
+.instance-phase {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ligne-douce);
+}
+.instance-phase--sans-schema {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 60rem) {
+  .instance-phase:not(.instance-phase--sans-schema) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+@media (max-width: 36rem) {
+  .instance-phase {
+    grid-template-columns: 1fr;
+  }
+  .instance-phase-schema {
+    max-width: 14rem;
+  }
+}
+.instance-phase-titre {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+}
+.instance-indicatif {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--discret);
+}
+.instance-quand {
+  margin: 0 0 0.3rem;
+  font-size: 0.88rem;
+  color: var(--discret);
+}
+.instance-propre {
+  color: var(--alerte);
+}
+.consignes-autres {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--texte-2);
+}
+.consignes-autres summary {
+  cursor: pointer;
+  color: var(--discret);
+}
+.consignes-autres p {
+  margin: 0.4rem 0 0;
+}
+.instance-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+.instance-onglets [role='tab'] {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-petit);
+  background: var(--surface);
+  color: var(--texte-2);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.instance-onglets [role='tab'][aria-selected='true'] {
+  border-color: var(--or);
+  color: var(--or-vif);
+  font-weight: 700;
+}
+.instance-panneau[hidden] {
+  display: none;
+}
+.instance-panneau-carte {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.instance-panneau-carte .carte-donjon {
+  max-width: 40rem;
+}
+.instance-planche {
+  --z: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  font-size: calc(var(--z) * 1rem);
+}
+.instance-vignette {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  min-width: 0;
+  padding: 0.55em;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+.instance-vignette--propre {
+  border: 2px solid var(--alerte);
+}
+.instance-vignette h3 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: 0.95em;
+}
+.instance-vignette h3 .instance-num {
+  width: 1.4em;
+  height: 1.4em;
+}
+.instance-court {
+  margin: 0;
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--c, var(--texte)) 70%, var(--texte));
+}
+/* Sans schéma, la consigne courte est la vignette : plus grosse, centrée dans la place restante. */
+.instance-vignette--sans-schema .instance-court {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  font-size: 1.6em;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+.instance-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+.instance-pastille {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.35rem;
+  border-radius: 3px;
+  vertical-align: -0.05rem;
+}
+.instance-pastille--danger {
+  background: rgba(225, 60, 20, 0.75);
+}
+.instance-pastille--sur {
+  background: rgba(30, 160, 90, 0.75);
+}
+.instance-pastille--boss {
+  border-radius: 50%;
+  background: #3b2a6b;
+  box-shadow: 0 0 0 1px #fff;
+}
+.instance-pastille--tank {
+  border-radius: 50%;
+  background: var(--role-tank);
+}
+.instance-pastille--soin {
+  border-radius: 50%;
+  background: var(--role-soin);
+}
+.instance-pastille--dps {
+  border-radius: 50%;
+  background: var(--role-dps);
+}
+.instance-pastille--propre {
+  border: 2px solid var(--alerte);
+  border-radius: 3px;
+}
+.instance-legende-brouillon {
+  color: var(--alerte);
+}
+
+/* Vue Rappel : ni en-tête ni pied du site, les réglages restent en haut. */
+body:has([data-instance][data-vue='rappel']) :is(.entete, .pied) {
+  display: none;
+}
+body:has([data-instance][data-vue='rappel']) main {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+[data-instance][data-vue='rappel'] :is(.fil, .instance-tete) {
+  display: none;
+}
+[data-instance][data-vue='rappel'] .instance-reglages {
+  top: 0;
+  margin-bottom: 0.6rem;
+}
+[data-instance][data-vue='rappel'] .instance-legende {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+}
+/* Grand écran : tout un boss tient dans la fenêtre. Les vignettes (4 colonnes) se partagent la hauteur restante,
+   chaque schéma prend le plus grand carré de sa place, et le script ajuste le texte (--z, voir ajuste.ts). */
+@media (min-width: 1200px) {
+  body:has([data-instance][data-vue='rappel']) main {
+    max-width: none;
+  }
+  [data-instance][data-vue='rappel'] {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - 1.2rem);
+  }
+  [data-instance][data-vue='rappel'] :is(.instance-reglages, .instance-legende) {
+    flex: none;
+  }
+  /* Spécificité (0,3,0) au plus : la règle qui masque les autres difficultés, plus spécifique, l'emporte. */
+  [data-instance][data-vue='rappel'] [data-d-bloc],
+  [data-instance][data-vue='rappel'] [data-vue-bloc='rappel'],
+  [data-instance][data-vue='rappel'] .instance-panneau:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  [data-instance][data-vue='rappel'] .instance-onglets {
+    flex: none;
+  }
+  .instance-planche {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  /* Sans aucun schéma, les vignettes gardent la hauteur de leur texte au lieu de s'étirer sur toute la fenêtre. */
+  .instance-planche:not(:has(.instance-vignette-schema)) {
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+  .instance-planche:not(:has(.instance-vignette-schema)) .instance-vignette {
+    min-height: 9em;
+  }
+  .instance-vignette {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .instance-vignette-schema {
+    flex: 1 1 0;
+    min-height: 55%;
+    container-type: size;
+    display: grid;
+    place-items: center;
+  }
+  .instance-vignette-schema .schema {
+    width: min(100cqw, 100cqh);
+    height: min(100cqw, 100cqh);
+  }
+}
+
+/* --- Sommaire des instances --------------------------------------------------- */
+.instances-outils {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ligne-douce);
+  border-radius: var(--rayon);
+  background: var(--fond-2);
+}
+.instances-outils .champ-bascule {
+  align-items: center;
+}
+.instances-statut {
+  margin: 0 0 0 auto;
+  font-size: 0.85rem;
+  color: var(--discret);
+}
+.instances-ext {
+  margin: 1.4rem 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--or-vif);
+}
+.instances-liste {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.instances-ligne {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon);
+  background: var(--surface);
+}
+.instances-ligne[hidden],
+.instances-groupe[hidden] {
+  display: none;
+}
+.instances-niv {
+  font-family: var(--titre);
+  font-size: 1.3rem;
+  color: var(--or);
+  text-align: center;
+}
+.instances-niv small {
+  display: block;
+  font-family: var(--police);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--discret);
+}
+.instances-ligne h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+.instances-ligne p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--discret);
+}
+.instances-brouillon {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--discret);
+}
+.instances-diffs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.instances-pastille {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--texte-2);
+  text-decoration: none;
+}
+.instances-pastille:hover {
+  color: var(--texte);
+  border-color: var(--cristal);
+}
+.instances-pastille--difficile,
+.instances-forme--difficile {
+  border-style: dashed;
+}
+.instances-pastille[data-etat='ouverte'],
+.instances-forme--ouverte {
+  border-color: var(--cristal);
+  color: var(--cristal-vif);
+}
+.instances-pastille[data-etat='ouverte']::before {
+  content: '✓ ';
+  content: '✓ ' / '';
+}
+.instances-pastille[data-etat='a-debloquer'] {
+  opacity: 0.65;
+}
+.instances-pastille[data-etat='a-debloquer']::before {
+  content: '✕ ';
+  content: '✕ ' / '';
+}
+.instances-pastille [data-si] {
+  display: none;
+}
+.instances-pastille[data-etat='ouverte'] [data-si='ouverte'],
+.instances-pastille[data-etat='a-debloquer'] [data-si='a-debloquer'] {
+  display: inline;
+}
+.instances-legende {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+.instances-forme {
+  display: inline-block;
+  min-width: 1.6rem;
+  margin-right: 0.35rem;
+  padding: 0 0.3rem;
+  border: 1px solid var(--ligne);
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  text-align: center;
+}
+@media (max-width: 40rem) {
+  .instances-ligne {
+    grid-template-columns: 3rem minmax(0, 1fr);
+  }
+  .instances-diffs {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
 }

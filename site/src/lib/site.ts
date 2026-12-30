@@ -10,10 +10,17 @@ import cartes from '../data/cartes.json';
 import cesoir from '../data/cesoir.json';
 import equipement from '../data/equipement.json';
 import { rolesVisibles } from './equipement';
+import donneesInstances from '../data/instances.json';
+import { instancesVisibles, type Instance } from './instances';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export { meta, chapitres, parcours, jobs, vol, guides, collections, cesoir, equipement };
+// Typé à la main : tant que instances.json est vide, le type déduit du fichier serait `never`.
+// Les fiches en brouillon ne sont construites qu'avec JOBS_BROUILLONS=1 (jamais envoyé au navigateur).
+const instances = instancesVisibles(donneesInstances as unknown as Instance[], process.env.JOBS_BROUILLONS);
+
+export { meta, chapitres, parcours, jobs, vol, guides, collections, cesoir, equipement, instances };
+export type { Instance };
 
 /**
  * Vrai quand la construction doit aussi produire les rôles de la rubrique Équipement en brouillon
@@ -128,4 +135,9 @@ export function cartePrete(id: string | null | undefined): boolean {
 
 export function urlCarte(id: string): string {
   return u('cartes/' + CARTES[id].fichier);
+}
+
+/** Adresse du recadrage d'une salle, ou null si le fichier manque dans public/cartes/ à la construction. */
+export function urlSalle(fichier: string): string | null {
+  return existsSync(join(process.cwd(), 'public', 'cartes', fichier)) ? u('cartes/' + fichier) : null;
 }

@@ -6,13 +6,13 @@ resume: "Tous les défis (normaux, brutaux, extrêmes) de A Realm Reborn et Heav
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-29
+maj: 2026-12-30
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour"]
 ---
 
 Liste des défis (*trials*) des deux premières extensions, patch 7.58. Les défis à 4 joueurs (Ifrit, Titan, Garuda, Porta Decumana) peuvent se faire avec des Renforts (*Duty Support*) ; tous les autres à 8 `[R]`.
@@ -42,7 +42,9 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Revanche au vieux château — Battle in the Big Keep | 50 | 90 | 8 |
 | Porta Decumana — the Porta Decumana | 50 | 42 | 4 |
 
-### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
+Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-tisons.carrefour]].
+
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|
 | Le Cratère des tisons (extrême) — the Bowl of Embers (Extreme) | 50 | 70 | 8 |
@@ -66,7 +68,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Unité de contention P1P6 — Containment Bay P1T6 | 60 | 220 | 8 |
 | Unité de contention Z1P9 — Containment Bay Z1T9 | 60 | 235 | 8 |
 
-### Défis extrêmes (hors périmètre occasionnel, voir [[game.systemes.defis.deblocage-extremes]])
+### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|
 | Thok ast Thok (extrême) — Thok ast Thok (Extreme) | 60 | 175 | 8 |

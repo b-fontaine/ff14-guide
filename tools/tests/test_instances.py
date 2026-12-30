@@ -1,0 +1,497 @@
+import copy
+
+import pytest
+
+from instances import (
+    COTE_MIN, COURT_MAX, DIFFICILES, DIFFICULTES, ROLES, VIGNETTES_MAX,
+    ancres_des_sources, assembler, chemins_fiches, lire, phases_de, valider,
+)
+from cartes import nom_recadrage
+
+OK = lambda s: True
+NOM = "cratere-des-tisons"
+
+
+def fiche_valide():
+    src = "sources/game/instances-lot-1.md#tisons"
+
+    def phase(titre, quand, x):
+        return {
+            "titre": titre, "quand": quand, "fiab": "R", "source": src,
+            "schema": {
+                "boss": {"x": 50, "y": 40},
+                "dangers": [
+                    {"forme": "cone", "x": 50, "y": 40, "angle": 0, "ouverture": 70, "rayon": 35},
+                    {"forme": "cercle", "x": x, "y": 60, "r": 8},
+                    {"forme": "bande", "x1": 50, "y1": 5, "x2": 50, "y2": 95, "largeur": 18},
+                    {"forme": "anneau", "x": 50, "y": 50, "r_int": 15, "r_ext": 40},
+                ],
+                "surs": [{"x": 20, "y": 50, "r": 10}],
+                "objets": [{"x": 50, "y": 80, "etiquette": "clou"}],
+                "fleches": [[45, 55, 50, 75]],
+                "roles": {"tank": [[50, 28]], "soin": [[70, 58]], "dps": [[45, 55], [55, 55]]},
+            },
+            "consignes": {r: {"long": "Restez en place.", "court": "Rester"} for r in ROLES},
+        }
+
+    return {
+        "brouillon": True,
+        "slug": NOM,
+        "type": "defi",
+        "patch": "7.58",
+        "maj": "2026-12-30",
+        "difficultes": {
+            "normal": {
+                "mission": 56,
+                "renforts": True,
+                "deblocage": [
+                    {"texte": "Parlez au PNJ.", "fiab": "R", "source": src},
+                    {"quete": 66584},
+                ],
+                "trajet": {
+                    "points": [[90.0, 15.5], [77.9, 19.3]],
+                    "consignes": {"tank": "Avancez.", "tous": "Suivez."},
+                    "fiab": "R",
+                    "source": src,
+                },
+                "boss": [{
+                    "id": "ifrit",
+                    "nom": {"fr": "Ifrit", "en": "Ifrit"},
+                    "salle": {"x": 50.0, "y": 50.0, "cote": 9.3},
+                    "point": 1,
+                    "phases": ["souffle", "eruption", "clou"],
+                }],
+            },
+        },
+        "phases": {
+            "souffle": phase("Le souffle", "Dès le début", 60),
+            "eruption": phase("L'éruption", "À mi-combat", 30),
+            "clou": phase("Le clou", "À la fin", 70),
+        },
+    }
+
+
+def erreurs(f):
+    return valider(f, NOM, OK)
+
+
+def test_constantes():
+    assert DIFFICULTES == ("normal", "brutal", "extreme", "irreel", "sadique")
+    assert DIFFICILES == {"extreme", "irreel", "sadique"}
+    assert ROLES == ("tank", "soin", "dps")
+    assert (COURT_MAX, VIGNETTES_MAX, COTE_MIN) == (40, 8, 8)
+
+
+def test_fiche_valide():
+    assert valider(fiche_valide(), NOM, OK) == []
+
+
+def test_fiche_valide_sans_brouillon():
+    f = fiche_valide(); del f["brouillon"]
+    assert erreurs(f) == []
+
+
+def test_brouillon_pas_booleen():
+    f = fiche_valide(); f["brouillon"] = "oui"
+    assert any("brouillon" in e for e in erreurs(f))
+
+
+def test_slug_different_du_fichier():
+    assert any("slug" in e for e in valider(fiche_valide(), "autre", OK))
+
+
+def test_phase_citee_inexistante():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["phases"].append("fantome")
+    assert any("fantome" in e for e in valider(f, NOM, OK))
+
+
+def test_role_manquant():
+    f = fiche_valide(); del f["phases"]["souffle"]["consignes"]["soin"]
+    assert any("souffle" in e and "soin" in e for e in valider(f, NOM, OK))
+
+
+def test_tous_remplace_les_trois_roles():
+    f = fiche_valide(); f["phases"]["souffle"]["consignes"] = {"tous": {"long": "Sortez du cercle.", "court": "Sortir"}}
+    assert valider(f, NOM, OK) == []
+
+
+def test_tous_avec_un_role_refuse():
+    f = fiche_valide(); f["phases"]["souffle"]["consignes"]["tous"] = {"long": "a", "court": "b"}
+    assert any("souffle" in e and "tous" in e for e in erreurs(f))
+
+
+def test_court_trop_long():
+    f = fiche_valide(); f["phases"]["souffle"]["consignes"]["tank"]["court"] = "x" * 41
+    assert any("40" in e for e in valider(f, NOM, OK))
+
+
+def test_court_a_la_limite():
+    f = fiche_valide(); f["phases"]["souffle"]["consignes"]["tank"]["court"] = "x" * 40
+    assert erreurs(f) == []
+
+
+def test_neuf_phases_sans_parties():
+    f = fiche_valide()
+    for i in range(9):
+        f["phases"][f"p{i}"] = dict(f["phases"]["souffle"])
+    f["difficultes"]["normal"]["boss"][0]["phases"] = [f"p{i}" for i in range(9)]
+    assert any("parties" in e for e in valider(f, NOM, OK))
+
+
+def test_parties_de_huit_phases_chacune():
+    f = fiche_valide()
+    for i in range(16):
+        f["phases"][f"p{i}"] = dict(f["phases"]["souffle"])
+    boss = f["difficultes"]["normal"]["boss"][0]
+    del boss["phases"]
+    boss["parties"] = [
+        {"titre": "Début", "phases": [f"p{i}" for i in range(8)]},
+        {"titre": "Fin", "phases": [f"p{i}" for i in range(8, 16)]},
+    ]
+    for k in ("souffle", "eruption", "clou"):
+        del f["phases"][k]
+    assert erreurs(f) == []
+
+
+def test_phases_et_parties_ensemble():
+    f = fiche_valide()
+    f["difficultes"]["normal"]["boss"][0]["parties"] = [{"titre": "A", "phases": ["souffle"]}]
+    assert any("parties" in e and "phases" in e for e in erreurs(f))
+
+
+def test_boss_sans_phases_ni_parties():
+    f = fiche_valide(); del f["difficultes"]["normal"]["boss"][0]["phases"]
+    assert any("ifrit" in e for e in erreurs(f))
+
+
+def test_source_introuvable():
+    assert any("source" in e for e in valider(fiche_valide(), NOM, lambda s: False))
+
+
+@pytest.mark.parametrize("cle,valeur", [("fiab", "X"), ("type", "fatal")])
+def test_valeurs_refusees(cle, valeur):
+    f = fiche_valide()
+    if cle == "fiab":
+        f["phases"]["souffle"]["fiab"] = valeur
+    else:
+        f["type"] = valeur
+    assert any(cle in e for e in erreurs(f))
+
+
+@pytest.mark.parametrize("fiab", ["O", "R", "V", "M", "?"])
+def test_fiab_admises(fiab):
+    f = fiche_valide(); f["phases"]["souffle"]["fiab"] = fiab
+    assert erreurs(f) == []
+
+
+def test_difficulte_inconnue():
+    f = fiche_valide(); f["difficultes"]["fatal"] = copy.deepcopy(f["difficultes"]["normal"])
+    assert any("fatal" in e for e in erreurs(f))
+
+
+def test_position_hors_cadre():
+    f = fiche_valide(); f["phases"]["souffle"]["schema"]["roles"]["tank"] = [[120, 50]]
+    assert any("souffle" in e and "120" in e for e in erreurs(f))
+
+
+def test_position_bornes_incluses():
+    f = fiche_valide(); f["phases"]["souffle"]["schema"]["roles"]["tank"] = [[0, 100]]
+    assert erreurs(f) == []
+
+
+def test_forme_inconnue():
+    f = fiche_valide(); f["phases"]["souffle"]["schema"]["dangers"].append({"forme": "carre", "x": 1, "y": 1})
+    assert any("souffle" in e and "carre" in e for e in erreurs(f))
+
+
+def test_danger_sans_champ():
+    f = fiche_valide(); f["phases"]["souffle"]["schema"]["dangers"] = [{"forme": "cercle", "x": 1, "y": 1}]
+    assert any("souffle" in e and "r" in e for e in erreurs(f))
+
+
+def test_salle_trop_petite():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"]["cote"] = 5
+    assert any("8" in e and "ifrit" in e for e in erreurs(f))
+
+
+@pytest.mark.parametrize("salle", [{"x": 3.0, "y": 50.0, "cote": 10.0}, {"x": 50.0, "y": 96.0, "cote": 10.0},
+                                   {"x": 50.0, "y": 30.0, "cote": 80.0}])
+def test_salle_dont_le_carre_sort_de_l_image(salle):
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"] = salle
+    assert any("ifrit" in e and "sort de l'image" in e for e in erreurs(f))
+
+
+def test_salle_au_bord_de_l_image():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"] = {"x": 5.0, "y": 95.0, "cote": 10.0}
+    assert erreurs(f) == []
+
+
+def test_etape_deblocage_ni_quete_ni_texte():
+    f = fiche_valide(); f["difficultes"]["normal"]["deblocage"].append({"autre": 1})
+    assert any("deblocage" in e for e in erreurs(f))
+
+
+def test_etape_quete_pas_entier():
+    f = fiche_valide(); f["difficultes"]["normal"]["deblocage"][1] = {"quete": "66584"}
+    assert any("quete" in e for e in erreurs(f))
+
+
+def test_etape_texte_sans_source():
+    f = fiche_valide(); del f["difficultes"]["normal"]["deblocage"][0]["source"]
+    assert any("source" in e for e in erreurs(f))
+
+
+def test_etape_texte_sans_fiab():
+    f = fiche_valide(); del f["difficultes"]["normal"]["deblocage"][0]["fiab"]
+    assert any("fiab" in e for e in erreurs(f))
+
+
+def test_point_de_boss_hors_trajet():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["point"] = 99
+    assert any("point" in e and "99" in e for e in erreurs(f))
+
+
+def test_point_sans_trajet():
+    f = fiche_valide(); del f["difficultes"]["normal"]["trajet"]
+    assert any("point" in e for e in erreurs(f))
+
+
+def test_phase_definie_jamais_citee():
+    f = fiche_valide(); f["phases"]["orpheline"] = copy.deepcopy(f["phases"]["souffle"])
+    assert any("orpheline" in e for e in erreurs(f))
+
+
+def test_phases_de_parties():
+    boss = {"parties": [{"titre": "A", "phases": ["a", "b"]}, {"titre": "B", "phases": ["c"]}]}
+    assert phases_de(boss) == [["a", "b"], ["c"]]
+    assert phases_de({"phases": ["a", "b", "c"]}) == [["a", "b", "c"]]
+
+
+def test_lire_et_chemins(tmp_path):
+    (tmp_path / "b.yaml").write_text("slug: b\n", encoding="utf-8")
+    (tmp_path / "a.yaml").write_text("slug: a\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("x", encoding="utf-8")
+    assert [p.name for p in chemins_fiches(tmp_path)] == ["a.yaml", "b.yaml"]
+    assert lire(tmp_path / "a.yaml") == {"slug": "a"}
+
+
+def test_lire_yaml_invalide(tmp_path):
+    p = tmp_path / "x.yaml"
+    p.write_text("a: [1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="x.yaml"):
+        lire(p)
+
+
+def test_ancres_des_sources(tmp_path):
+    (tmp_path / "sources").mkdir()
+    (tmp_path / "sources" / "t.md").write_text('# Cratère des Tisons\n<a id="x1"></a>\n', encoding="utf-8")
+    ok = ancres_des_sources(tmp_path)
+    assert ok("sources/t.md#cratère-des-tisons")
+    assert ok("sources/t.md#x1")
+    assert not ok("sources/t.md#absent")
+    assert not ok("sources/absent.md#x1")
+    assert not ok("sources/t.md")
+    assert not ok("../t.md#x1")
+
+
+# --- assembler
+
+def fiche_trois():
+    f = fiche_valide()
+    d = f["difficultes"]
+    d["brutal"] = {"mission": 59, "deblocage": [{"quete": 66584}],
+                   "boss": [{"id": "ifrit", "nom": {"fr": "Ifrit", "en": "Ifrit"},
+                             "salle": {"x": 50.0, "y": 50.0, "cote": 9.3}, "phases": ["souffle"]}]}
+    d["extreme"] = {"mission": 63, "boss": [{"id": "ifrit", "nom": {"fr": "Ifrit", "en": "Ifrit"},
+                                              "salle": {"x": 7.94, "y": 81.6, "cote": 13.2},
+                                              "phases": ["souffle", "clou4"]}]}
+    f["phases"]["clou4"] = f["phases"]["clou"]
+    return f
+
+
+MISSIONS = {
+    56: {"id": 56, "fr": "le Cratère des Tisons", "en": "The Bowl of Embers", "niv": 20, "niv_sync": 22, "il": 0,
+         "joueurs": 4, "carte": "w1fa/00", "ext": 0, "contenu": 20001},
+    59: {"id": 59, "fr": "le Cratère des Tisons (brutal)", "en": "The Bowl of Embers (Hard)", "niv": 50,
+         "niv_sync": 50, "il": 0, "joueurs": 8, "carte": "w1fa/00", "ext": 0, "contenu": 20004},
+    63: {"id": 63, "fr": "le Cratère des Tisons (extrême)", "en": "The Bowl of Embers (Extreme)", "niv": 50,
+         "niv_sync": 50, "il": 0, "joueurs": 8, "carte": "w1fa/00", "ext": 0, "contenu": 20009},
+}
+QUETE_66584 = {"id": 66584, "fr": "Un feu sacré", "en": "A Sacred Fire", "niv": 50, "chapitre": 1, "pnj": "Totonowa"}
+
+
+def assembler_trois(fiche=None, **kw):
+    args = dict(
+        quete=lambda i: QUETE_66584 if i == 66584 else None,
+        coche=lambda i: "p:mission-20004" if i == 66584 else None,
+        epopee=lambda c: 2 if c == 20001 else None,
+    )
+    args.update(kw)
+    return assembler(fiche or fiche_trois(), MISSIONS, **args)
+
+
+def test_assembler_noms_et_ordre():
+    inst, _ = assembler_trois()
+    assert inst["nom"] == {"fr": "le Cratère des Tisons", "en": "The Bowl of Embers"}
+    assert (inst["slug"], inst["type"], inst["ext"], inst["niv"]) == (NOM, "defi", 0, 20)
+    assert [d["cle"] for d in inst["difficultes"]] == ["normal", "brutal", "extreme"]
+    assert inst["difficultes"][0]["niv_sync"] == 22 and inst["difficultes"][0]["renforts"] is True
+
+
+def test_assembler_difficile():
+    inst, _ = assembler_trois()
+    assert [d["difficile"] for d in inst["difficultes"]] == [False, False, True]
+
+
+def test_assembler_phase_propre():
+    inst, _ = assembler_trois()
+    propres = [{p["id"] for b in d["boss"] for pa in b["parties"] for p in pa["phases"] if p["propre"]}
+               for d in inst["difficultes"]]
+    assert propres == [set(), set(), {"clou4"}]
+
+
+def test_assembler_autre_instance():
+    f = fiche_trois()
+    f["difficultes"]["extreme"]["autre_instance"] = True
+    inst, _ = assembler_trois(f)
+    ext = inst["difficultes"][2]
+    assert ext["autre_instance"] is True
+    assert not any(p["propre"] for b in ext["boss"] for pa in b["parties"] for p in pa["phases"])
+
+
+def test_assembler_ouverture():
+    inst, _ = assembler_trois()
+    o = inst["difficultes"][1]["ouverture"]
+    assert (o["coche"], o["quetes"], o["niv"]) == ("p:mission-20004", 1, 50)
+    assert inst["difficultes"][1]["deblocage"] == [{"quete": QUETE_66584}]
+    n = inst["difficultes"][0]["deblocage"]
+    assert n[0] == {"texte": "Parlez au PNJ.", "fiab": "R"}
+
+
+def test_assembler_epopee():
+    inst, _ = assembler_trois()
+    o = inst["difficultes"][0]["ouverture"]
+    assert o["epopee"] == 2 and o["chapitre"] == 2
+    assert inst["difficultes"][1]["ouverture"]["epopee"] is None
+    assert inst["difficultes"][1]["ouverture"]["chapitre"] == 1
+
+
+def test_assembler_avert_quete_oubliee():
+    f = fiche_trois()
+    del f["difficultes"]["brutal"]["deblocage"]
+    _, avert = assembler_trois(f, ouvrant=lambda c: [{"id": 66584, "fr": "Un feu sacré"}] if c == 20004 else [])
+    assert any("66584" in a and "Un feu sacré" in a for a in avert)
+    _, avert = assembler_trois(ouvrant=lambda c: [{"id": 66584, "fr": "Un feu sacré"}] if c == 20004 else [])
+    assert avert == []
+
+
+def test_assembler_mission_inconnue():
+    f = fiche_trois()
+    f["difficultes"]["extreme"]["mission"] = 9999
+    inst, avert = assembler_trois(f)
+    assert [d["cle"] for d in inst["difficultes"]] == ["normal", "brutal"]
+    assert any("9999" in a for a in avert)
+
+
+def test_assembler_quete_inconnue():
+    inst, avert = assembler_trois(quete=lambda i: None)
+    assert any("66584" in a for a in avert)
+    assert inst["difficultes"][1]["deblocage"] == []
+
+
+def test_assembler_trajet_boss_salle():
+    inst, _ = assembler_trois()
+    d = inst["difficultes"]
+    assert d[0]["trajet"] == {"points": [[90.0, 15.5], [77.9, 19.3]],
+                              "consignes": {"tank": "Avancez.", "tous": "Suivez."}, "fiab": "R"}
+    assert d[1]["trajet"] is None
+    b = d[2]["boss"][0]
+    assert b["salle"] == {"carte": "w1fa/00", "x": 7.94, "y": 81.6, "cote": 13.2,
+                          "fichier": "salles/w1fa-00_x7.9_y81.6_c13.2.webp"}
+    assert b["point"] is None and d[0]["boss"][0]["point"] == 1
+    ph = d[0]["boss"][0]["parties"][0]["phases"][0]
+    assert "source" not in ph and ph["id"] == "souffle" and "schema" in ph and "consignes" in ph
+    assert b["parties"][0]["titre"] is None
+
+
+def test_nom_recadrage():
+    assert nom_recadrage("s1d1/00", {"x": 7.94, "y": 81.6, "cote": 13.2}) == "s1d1-00_x7.9_y81.6_c13.2.webp"
+
+
+# --- lot 11b
+
+def test_assembler_epopee_par_quete_du_deblocage():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["deblocage"] = [{"quete": 65879}]
+    q = {"id": 65879, "fr": "Q", "en": "Q", "niv": 20, "chapitre": 2, "epopee": 2}
+    inst, _ = assembler_trois(f, quete=lambda i: q if i == 65879 else None, epopee=lambda c: None)
+    assert inst["difficultes"][0]["ouverture"]["epopee"] == 2
+
+
+def test_assembler_epopee_garde_la_plus_grande():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["deblocage"] = [{"quete": 65879}]
+    q = {"id": 65879, "fr": "Q", "en": "Q", "niv": 20, "chapitre": 2, "epopee": 2}
+    inst, _ = assembler_trois(f, quete=lambda i: q if i == 65879 else None, epopee=lambda c: 3 if c == 20001 else None)
+    assert inst["difficultes"][0]["ouverture"]["epopee"] == 3
+    inst, _ = assembler_trois(f, quete=lambda i: {**q, "epopee": 4} if i == 65879 else None,
+                              epopee=lambda c: 3 if c == 20001 else None)
+    assert inst["difficultes"][0]["ouverture"]["epopee"] == 4
+
+
+def test_assembler_quete_annexe_sans_epopee():
+    inst, _ = assembler_trois()
+    assert inst["difficultes"][1]["ouverture"]["epopee"] is None
+
+
+def test_fiche_valide_sans_salle():
+    f = fiche_valide(); del f["difficultes"]["normal"]["boss"][0]["salle"]
+    assert erreurs(f) == []
+
+
+def test_salle_presente_toujours_validee():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["salle"] = {"x": 50, "y": 120, "cote": 10}
+    assert any("salle y" in e for e in erreurs(f))
+    f["difficultes"]["normal"]["boss"][0]["salle"] = "partout"
+    assert any("salle" in e for e in erreurs(f))
+
+
+def test_assembler_sans_salle():
+    f = fiche_trois(); del f["difficultes"]["extreme"]["boss"][0]["salle"]
+    inst, _ = assembler_trois(f)
+    assert inst["difficultes"][2]["boss"][0]["salle"] is None
+    assert inst["difficultes"][0]["boss"][0]["salle"]["fichier"]
+
+
+@pytest.mark.parametrize("ident", [["a"], {"a": 1}])
+def test_id_de_boss_non_hachable(ident):
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["id"] = ident
+    assert any("boss" in e and "id" in e for e in erreurs(f))
+
+
+@pytest.mark.parametrize("ident", [["a"], {"a": 1}])
+def test_id_de_phase_non_hachable(ident):
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["phases"] = ["souffle", "eruption", "clou", ident]
+    assert any("phase" in e for e in erreurs(f))
+
+
+def test_assembler_quete_inconnue_non_comptee():
+    f = fiche_trois()
+    f["difficultes"]["brutal"]["deblocage"] = [{"quete": 66584}, {"quete": 1}]
+    inst, avert = assembler_trois(f)
+    assert inst["difficultes"][1]["ouverture"]["quetes"] == 1
+    inst, _ = assembler_trois(quete=lambda i: None)
+    assert inst["difficultes"][1]["ouverture"]["quetes"] == 0
+
+
+def test_assembler_premiere_difficulte_inconnue():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["mission"] = 9999
+    inst, avert = assembler_trois(f)
+    assert any("9999" in a for a in avert)
+    assert [d["cle"] for d in inst["difficultes"]] == ["brutal", "extreme"]
+    assert inst["nom"] == {"fr": "le Cratère des Tisons (brutal)", "en": "The Bowl of Embers (Hard)"}
+    assert (inst["niv"], inst["ext"]) == (50, 0)
+    propres = [{p["id"] for b in d["boss"] for pa in b["parties"] for p in pa["phases"] if p["propre"]}
+               for d in inst["difficultes"]]
+    assert propres == [set(), {"clou4"}]

@@ -19,7 +19,8 @@ sources/            compilations brutes par thème (ce qui a été lu, avec URL 
   index.yaml        index racine : liste les familles d'index (généré)
 ```
 
-Domaines de `.kb/game` : `guides`, `extensions`, `roles`, `jobs/<job>`, `artisanat`, `recolte`, `systemes`, `vol`, `reliques`, `monde`, `glossaire`.
+Domaines de `.kb/game` : `guides`, `extensions`, `roles`, `jobs/<job>`, `artisanat`, `recolte`, `systemes`, `vol`, `reliques`, `instances/<instance>`, `monde`, `glossaire`.
+Domaine `instances` : une note `carrefour.md` par instance (donjon, défi, raid) ; la fiche du guide de combat vit dans `tools/instances/<slug>.yaml`, voir `tools/instances/README.md`.
 Domaines de `.kb/api` : `donnees`, `personnage`, `editeur`, `synchronisation`.
 
 ## Une note = une idée (zettelkasten)

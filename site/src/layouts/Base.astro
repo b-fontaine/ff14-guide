@@ -7,7 +7,7 @@ import ProfilForm from '../components/ProfilForm.astro';
 // Alias défini dans astro.config.mjs : composant vide quand le compte n'est pas activé.
 import CompteEntete from '@compte/entete';
 import { COMPTE_ACTIF } from '../lib/compte';
-import { NOM_SITE, meta, u, dateFr } from '../lib/site';
+import { NOM_SITE, meta, u, dateFr, instances } from '../lib/site';
 
 interface Props {
   titre: string;
@@ -25,9 +25,11 @@ const NAV = [
   { id: 'equipement', href: 'equipement/', libelle: 'Équipement' },
   { id: 'vol', href: 'vol/', libelle: 'Vol' },
   { id: 'collections', href: 'collections/', libelle: 'Collections' },
+  { id: 'instances', href: 'instances/', libelle: 'Donjons' },
   { id: 'notes', href: 'notes/', libelle: 'Guides' },
   { id: 'a-propos', href: 'a-propos/', libelle: 'À propos' },
-];
+  // Pas d'entrée « Donjons » tant qu'aucune fiche d'instance n'est construite (toutes en brouillon en production).
+].filter((n) => n.id !== 'instances' || instances.length > 0);
 const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantasy XIV pour joueurs occasionnels` : `${titre} — ${NOM_SITE}`;
 ---
 <!doctype html>

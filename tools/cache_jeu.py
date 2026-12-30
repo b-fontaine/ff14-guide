@@ -7,7 +7,8 @@ catégories de journal, jobs, quêtes à vent éthéré par zone, actions des jo
 statistiques (BaseParam), matérias et repas (Item filtré par catégorie de recherche),
 missions aléatoires de l'Outil de mission (feuille ContentRoulette),
 montures et mascottes (montures.json, mascottes.json), noms de lieux et de PNJ (lieux-noms.json, pnj-noms.json :
-nom anglais normalisé -> noms français).
+nom anglais normalisé -> noms français), missions (missions.json : donjons, défis, raids, avec niveau,
+type, effectif, carte et identifiant de contenu).
 Une requête par seconde. Voir .kb/api/donnees/xivapi/ pour la syntaxe.
 """
 import json
@@ -186,6 +187,27 @@ def entree_collection(row_id, champs):
     return {"id": row_id, "fr": fr, "en": champs.get("Singular@en")}
 
 
+CHAMPS_MISSION = ("Name@fr,Name@en,ClassJobLevelRequired,ClassJobLevelSync,ItemLevelRequired,ContentType.Name@fr,"
+                  "ContentMemberType.TanksPerParty,ContentMemberType.HealersPerParty,ContentMemberType.MeleesPerParty,"
+                  "ContentMemberType.RangedPerParty,TerritoryType.Map.Id,TerritoryType.ExVersion.row_id,Content.row_id")
+
+
+def entree_mission(row_id, champs):
+    """Mission (donjon, défi, raid) : noms, niveaux, type, effectif, carte, extension et identifiant de contenu
+    (clé de jointure avec les quêtes). None sans nom français."""
+    if not champs.get("Name@fr"):
+        return None
+    effectif = champ(champs, "ContentMemberType", "fields") or {}
+    return {"id": row_id, "fr": champs["Name@fr"], "en": champs.get("Name@en"),
+            "niv": champs.get("ClassJobLevelRequired"), "niv_sync": champs.get("ClassJobLevelSync"),
+            "il": champs.get("ItemLevelRequired"), "type": champ(champs, "ContentType", "fields", "Name@fr"),
+            "joueurs": sum(effectif.get(k) or 0 for k in
+                           ("TanksPerParty", "HealersPerParty", "MeleesPerParty", "RangedPerParty")),
+            "carte": champ(champs, "TerritoryType", "fields", "Map", "fields", "Id"),
+            "ext": champ(champs, "TerritoryType", "fields", "ExVersion", "row_id"),
+            "contenu": champ(champs, "Content", "row_id")}
+
+
 def noms_par_anglais(lignes, champ_fr, champ_en):
     """{nom anglais normalisé: [noms français distincts]} ; les lignes sans l'un des deux noms sont ignorées."""
     res = {}
@@ -215,6 +237,12 @@ def telecharger_collections():
         feuille("ENpcResident", "Singular@fr,Singular@en"), "Singular@fr", "Singular@en")))
 
 
+def telecharger_missions():
+    lignes = feuille("ContentFinderCondition", CHAMPS_MISSION)
+    ecrire("missions.json", exiger_lignes("ContentFinderCondition",
+                                          [e for r in lignes if (e := entree_mission(r["row_id"], r["fields"]))]))
+
+
 def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     force = "--force" in sys.argv
@@ -230,6 +258,8 @@ def main():
         telecharger_missions_aleatoires()
     if force or not (CACHE / "montures.json").exists():
         telecharger_collections()
+    if force or not (CACHE / "missions.json").exists():
+        telecharger_missions()
 
 
 def telecharger_tables():

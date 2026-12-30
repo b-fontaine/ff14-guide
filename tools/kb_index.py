@@ -32,6 +32,7 @@ FAMILLES = {
     ("game", "systeme"): "Systèmes à débloquer : montures, compagnies, mirages, donjons, logement, zones d'exploration…",
     ("game", "vol"): "Vents éthérés et vol, zone par zone, avec coordonnées.",
     ("game", "relique"): "Armes et outils reliques de chaque extension.",
+    ("game", "instance"): "Guides de combat des donjons, défis et raids publiés sur le site.",
     ("api", "donnees"): "Accès aux données du jeu : XIVAPI, Garland Tools, Teamcraft, datamining, Universalis, FFLogs.",
     ("api", "personnage"): "Lire l'état d'un personnage : Lodestone, collections, vérification du propriétaire.",
     ("api", "editeur"): "Outils de Square Enix : Lodestone, base de données, classements, forums, boutique, Station Mog.",

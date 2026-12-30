@@ -1,0 +1,30 @@
+---
+// Déblocage d'une difficulté : étapes dans l'ordre de la fiche, texte (avec sa fiabilité) ou quête du jeu.
+import Quete from './Quete.astro';
+import { LIBELLE_FIAB } from '../lib/site';
+import type { Difficulte } from '../lib/instances';
+interface Props {
+  difficulte: Difficulte;
+}
+const { difficulte } = Astro.props;
+---
+<section class="instance-bloc deblocage" aria-labelledby={`debloquer-${difficulte.cle}`}>
+  <h2 id={`debloquer-${difficulte.cle}`}>Débloquer</h2>
+  {difficulte.deblocage.length > 0 && (
+    <ol class="deblocage-etapes">
+      {difficulte.deblocage.map((e) => (
+        <li>
+          {'texte' in e ? (
+            <p>
+              {e.texte}{' '}
+              <span class="fiab" data-f={e.fiab} title={LIBELLE_FIAB[e.fiab]}><span aria-hidden="true">{e.fiab}</span><span class="visuellement-cache">(fiabilité : {LIBELLE_FIAB[e.fiab].toLowerCase()})</span></span>
+            </p>
+          ) : (
+            <Quete q={e.quete} compacte />
+          )}
+        </li>
+      ))}
+    </ol>
+  )}
+  {difficulte.difficile && <p class="deblocage-avert">Contenu difficile : à faire en groupe organisé, comptez plusieurs soirées d'essais.</p>}
+</section>

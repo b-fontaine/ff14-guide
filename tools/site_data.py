@@ -24,6 +24,7 @@ from cartes import nom_fichier, position  # noqa: E402
 from equipement import ErreurEquipement, alerte_peremption, charger as charger_equipement  # noqa: E402
 from equipement import construire as construire_equipement  # noqa: E402
 from guide_perso import lire_lieux, norm, propre  # noqa: E402
+from instances import ancres_des_sources, assembler, chemins_fiches, lire, valider  # noqa: E402
 from maitrise import ErreurFiche, actions_du_job, charger_fiches, construire  # noqa: E402
 from montures_mascottes import ErreurCatalogue  # noqa: E402
 from montures_mascottes import construire as construire_collections  # noqa: E402
@@ -114,6 +115,40 @@ def champs_lieu(l):
     return {"pnj": pnj[:1].upper() + pnj[1:] or None, "lieu": l.get("lieu"), "x": l.get("x"), "y": l.get("y"),
             "carte": l.get("carte") if sur_carte else None,
             "px": px if sur_carte else None, "py": py if sur_carte else None}
+
+
+def instances_du_dossier(dossier, racine, missions, quetes, coche, epopee, ouvrant):
+    """Fiches d'instance de `dossier`, validées puis assemblées : (instances, avertissements).
+
+    Une fiche invalide arrête le programme. Les fiches en brouillon sont gardées avec `brouillon` vrai : le site
+    les écarte à la construction (site/src/lib/instances.ts). `quetes(ids)` est appelé une fois, avec les quêtes
+    de déblocage de toutes les fiches, et rend {id: quête prête à afficher}.
+    """
+    ancre_existe = ancres_des_sources(racine)
+    fiches = []
+    for chemin in chemins_fiches(dossier):
+        try:
+            fiche_ = lire(chemin)
+        except ValueError as e:
+            sys.exit(f"fiche d'instance {chemin.name} : {e}")
+        erreurs = valider(fiche_, chemin.stem, ancre_existe)
+        if erreurs:
+            sys.exit(f"fiche d'instance {chemin.name} : " + " ; ".join(erreurs))
+        fiches.append((chemin, fiche_))
+    ids = sorted({e["quete"] for _, f in fiches for d in f["difficultes"].values()
+                  for e in d.get("deblocage", []) if "quete" in e})
+    pretes = quetes(ids)
+    sortie, avert = [], []
+    for chemin, fiche_ in fiches:
+        inst, alertes = assembler(fiche_, missions, pretes.get, coche, epopee, ouvrant)
+        avert.extend(f"instances {chemin.stem} : {a}" for a in alertes)
+        if inst is None:
+            continue
+        inst["brouillon"] = bool(fiche_.get("brouillon", False))
+        inst["extension"] = EXTENSIONS[inst["ext"]]
+        sortie.append(inst)
+    sortie.sort(key=lambda i: (i["ext"], i["niv"], i["nom"]["fr"]))
+    return sortie, avert
 
 
 ORDRE_PRIORITES = {"epopee": 0, "essentiel": 1, "utile": 2, "facultatif": 3}
@@ -227,6 +262,26 @@ def ce_soir(section, items, missions):
 CELLULE_MONTURE = re.compile(r"\*\*[^*|]+\*\*(?:\s*\([^)*|]*\))?\s*\(\*([^*|]+)\*\)")
 
 
+def cartes_des_instances(cartes, instances):
+    """Ajoute à `cartes` celles des instances et de leurs quêtes de déblocage.
+
+    Une carte que seules des instances en brouillon citent porte `brouillon` vrai : cartes.py ne la copie
+    qu'avec JOBS_BROUILLONS=1.
+    """
+    for brouillon in (False, True):
+        for inst in instances:
+            if bool(inst["brouillon"]) != brouillon:
+                continue
+            for d in inst["difficultes"]:
+                lieux = [(d["carte"], d["nom"]["fr"])]
+                lieux += [(e["quete"]["carte"], e["quete"]["lieu"]) for e in d["deblocage"] if "quete" in e]
+                for carte, lieu in lieux:
+                    if carte and carte not in cartes:
+                        cartes[carte] = {"fichier": nom_fichier(carte), "lieu": lieu}
+                        if brouillon:
+                            cartes[carte]["brouillon"] = True
+
+
 def montures_des_notes(dossier):
     """Noms anglais normalisés des montures décrites par les tableaux des notes de `dossier`.
 
@@ -252,6 +307,9 @@ def depart_sur_carte(depart, lieux):
 
 
 def main():
+    if not (CACHE / "missions.json").exists():
+        sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
+    missions = {m["id"]: m for m in charger("missions.json")}
     quetes = charger("quetes-jeu.json")
     genres = charger("genres.json")
     jobs_jeu = charger("jobs.json")
@@ -612,6 +670,28 @@ def main():
     if not vol_arr["carte"]:
         avert.append(f"vol : pas de carte pour le départ de « {VOL_ARR} »")
 
+    # --- 8. instances : donjons, défis et raids décrits par tools/instances/*.yaml
+    def quetes_instances(ids):
+        connues = [qid for qid in ids if qid in par_id]
+        lieux_instances = lire_lieux(connues)
+        return {qid: {**fiche(par_id[qid]), **champs_lieu(lieux_instances.get(str(qid), {})),
+                      "epopee": par_id[qid]["genre"] if est_epopee(par_id[qid]) else None} for qid in connues}
+
+    coches = {}
+    for it in items:
+        for q in it["quetes"]:
+            coches.setdefault(q["id"], "p:" + it["id"])
+    chapitre_exige = {}
+    for q in quetes:
+        if est_epopee(q):
+            for d in q.get("missions") or []:
+                chapitre_exige[d["id"]] = max(chapitre_exige.get(d["id"], 0), q["genre"])
+    instances, alertes_instances = instances_du_dossier(
+        ROOT / "tools" / "instances", ROOT, missions, quetes_instances,
+        coches.get, chapitre_exige.get,
+        lambda contenu: [{"id": q["id"], "fr": propre(q["fr"])} for q in ouvre.get(contenu, [])])
+    avert.extend(alertes_instances)
+
     # --- cartes : seules celles que citent une quête ou une zone
     cartes = {}
     for z in vol:
@@ -622,6 +702,8 @@ def main():
     for q in toutes:
         if q["carte"]:
             cartes.setdefault(q["carte"], {"fichier": nom_fichier(q["carte"]), "lieu": q["lieu"]})
+
+    cartes_des_instances(cartes, instances)
 
     SORTIE.mkdir(parents=True, exist_ok=True)
 
@@ -650,10 +732,11 @@ def main():
     ecrire("cartes.json", dict(sorted(cartes.items())))
     ecrire("guides.json", guides)
     ecrire("collections.json", collections_donnees)
+    ecrire("instances.json", instances)
     ecrire("meta.json", {"patch": PATCH, "maj": MAJ, "extensions": EXTENSIONS, "essai": {"ext_max": ESSAI_EXT_MAX, "niv_max": ESSAI_NIV_MAX},
                          "vol_arr": {k: vol_arr.get(k) for k in ("id", "fr", "en", "niv", "pnj", "lieu", "x", "y", "carte", "px", "py")},
                          "compte": {"items": len(items), "quetes": sum(len(i["quetes"]) for i in items), "jobs": len(jobs),
-                                    "zones": len(vol), "guides": len(guides)}})
+                                    "zones": len(vol), "guides": len(guides), "instances": len(instances)}})
     print(json.dumps({"items": collections.Counter(i["cat"] for i in items), "jobs": len(jobs), "zones": len(vol),
                       "guides": len(guides), "chapitres": len(chapitres)}, ensure_ascii=False))
     for a in avert:
