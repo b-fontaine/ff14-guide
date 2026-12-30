@@ -2,7 +2,7 @@
 
 Compilé le 2026-12-30, état du jeu : patch 7.58 (Dawntrail). Faits reformulés ; étiquettes de fiabilité selon `.kb/CONVENTIONS.md`.
 
-Les trois boss du donjon normal ont été refaits au patch 7.1, en même temps que l'arrivée des Renforts `[O]` (notes de mise à jour 7.1). Les guides écrits avant (FFXIV Guild 2013, TheGamer et Icy Veins 2022, Fawnleaper, Gamer Escape) décrivent les anciens combats : ils ne servent ici que pour ce que le patch n'a pas touché (déblocage, plan du donjon, palans, peiste facultatif). Pour les combats actuels du normal, une seule page de guide lue est à jour, celle du Console Games Wiki (CGW) ; elle est recoupée, quand c'est possible, par les données du jeu (feuilles Action et Status de XIVAPI). Eorzean Tavern reprend CGW presque mot pour mot : pas comptée comme source indépendante. Le brutal n'a pas changé depuis 2.2 d'après les sources lues.
+Les trois boss du donjon normal ont été refaits au patch 7.1, en même temps que l'arrivée des Renforts `[O]` (notes de mise à jour 7.1). Les guides écrits avant (FFXIV Guild 2013, TheGamer et Icy Veins 2022, Fawnleaper, Gamer Escape) décrivent les anciens combats : ils ne servent ici que pour ce que le patch n'a pas touché (déblocage, plan du donjon, palans, peiste facultatif). Pour les combats actuels du normal, une seule page de guide lue est à jour, celle du Console Games Wiki (CGW) ; elle est recoupée, quand c'est possible, par les données du jeu (feuilles Action et Status de XIVAPI). Eorzean Tavern reprend CGW presque mot pour mot : pas comptée comme source indépendante. Aucune source lue ne signale de changement du brutal depuis 2.2 (absence de mention, pas une confirmation).
 
 ## sources-lues
 
@@ -30,7 +30,7 @@ Sources lues pour le brutal (le 2026-12-30) :
 |---|---|---|---|---|
 | CGW — Halatali (Hard) | https://ffxiv.consolegameswiki.com/wiki/Halatali_(Hard) (`action=raw`) | 2026-12-30 | 2.2 (infobox), stratégie non datée | Objectifs, ennemis, trois boss |
 | CGW — pages des boss et de la quête | `…/Pyracmon`, `…/Catoblepas_(Boss)`, `…/Mumuepo_the_Beholden`, `…/Narasimha`, `…/Silent_Moss_the_Solemn`, `…/Franz_the_Fair`, `…/Langloisiert_the_Lionheart`, `…/U'linbho_the_Sand_Devil`, `…/This_Time's_for_Fun` (`action=raw`) | 2026-12-30 | 2.2 | Fiches sans stratégie ni coordonnées dans le donjon ; quête de déblocage |
-| Gamer Escape — Halatali (Hard) | https://ffxiv.gamerescape.com/wiki/Halatali_(Hard) (`action=raw`) | 2026-12-30 | 2.2 (infobox) | Objectifs, tableau des attaques de Pyracmon |
+| Gamer Escape — Halatali (Hard) | https://ffxiv.gamerescape.com/wiki/Halatali_(Hard) (`action=raw`) | 2026-12-30 | 2.2 (infobox) | Objectifs, tableaux des attaques des trois combats |
 | TheGamer — Halatali (Hard) Dungeon Guide And Walkthrough | https://www.thegamer.com/final-fantasy-14-halatali-hard-dungeon-guide-walkthrough/ | 2026-12-30 | 2022 (6.x) | Déblocage, parcours, attaques nommées de tous les boss |
 | FFXIV Info — Halatali (Hard) | https://www.ffxivinfo.com/dungeons/halatali-hard | 2026-12-30 | non daté (texte écrit pour 2.2) | Déblocage, trois boss |
 | FFXIV Guild — FFXIV Halatali Hard Mode (HM) Guide | https://ffxivguild.com/ffxiv-halatali-hard-mode-hm-guide/ | 2026-12-30 | publié le 2014-03-30, modifié le 2018-04-13 | Trois boss, ordre des cibles |
@@ -72,15 +72,15 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Fireflow | Coulée de flammes | Action 40587 à 40589 |
 | Burning Bolt | Boule de feu | Action 40590, 40591 |
 | Fire II | Feu | Action 40592 |
-| Hydroelectric Shock | Électrisation de l'eau | Action 40593, 41113 |
+| Hydroelectric Shock | Électrisation de l'eau | Action 40593 |
 | Levinfang | Croc électrique | Action 40594 |
 | Electrify | Électrisation | Action 40595 |
-| Burning Ward | Barrière de flammes | Action 40596, 46918 ; Status 4175 |
-| Scorched Earth | Terre brûlée | Action 40597, 40598, 46919 |
+| Burning Ward | Barrière de flammes | Action 40596 ; Status 4175 |
+| Scorched Earth | Terre brûlée | Action 40597, 40598 |
 | Plain Pound | Martèlement violent | Action 40599 |
 | Tremblor | Tremblement de terre | Action 40600 |
-| Firewater | Eau de feu | Action 41123 |
-| Straight Punch | Direct | Action 612 (et d'autres lignes du même nom) |
+| Firewater | Eau de feu | Action 954 (et d'autres lignes du même nom) |
+| Straight Punch | Direct | Action 40602 |
 | Self-destruct | Auto-destruction | Action 337 (et d'autres lignes du même nom) |
 | Pyracmon | Pyracmon | BNpcName 2597 |
 | mammet admirer #022A | pantin admirateur P002A | BNpcName 2590 |
@@ -121,19 +121,20 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Vulnerability Up | Vulnérabilité augmentée | Status 64 (« Les dégâts reçus sont augmentés. ») |
 | Venomous Bite | Morsure venimeuse | Status 124 (« Des dégâts périodiques de poison sont subis. ») |
 
-Les actions 40587 à 40600 se suivent dans la feuille Action et portent les noms que CGW donne aux attaques actuelles du normal ; les actions 2075 à 2081, 2099 à 2105 et 2125 à 2132 portent ceux que TheGamer donne aux attaques du brutal : c'est ce qui rattache ces lignes au donjon. Pour les noms portés par plusieurs lignes (Direct, Auto-destruction, Paralysie…), le français est le même sur toutes les lignes lues. Le Status 4175 « Barrière de flammes » a pour description : « Aucun dégât n'est subi. Déclenche Terre brûlée au contact d'un esprit de feu. » `[O]` ; « esprit de feu » y est le nom français des feux follets que CGW appelle *fire wisps*.
+Les actions 40587 à 40602 se suivent dans la feuille Action et portent les noms que CGW donne aux attaques actuelles du normal (40601 est un second « Tremblement de terre », *Earthquake*, anneau de 20 à 30) ; Eau de feu n'est pas dans ce bloc : aucune de ses lignes n'a pu être rattachée au donjon `[?]`. D'autres lignes portent les mêmes noms ailleurs dans la feuille (Barrière de flammes 46918, Terre brûlée 46919, Direct 46920, entourées de Magma et de Création d'orbe de feu ; Électrisation de l'eau 41113) : autre contenu ou retouche ultérieure, non tranché `[?]`, non utilisées ici. Par ailleurs les actions 2075 à 2081, 2099 à 2105 et 2125 à 2132 portent ceux que TheGamer donne aux attaques du brutal : c'est ce qui rattache ces lignes au donjon. Pour les noms portés par plusieurs lignes (Direct, Auto-destruction, Paralysie…), le français est le même sur toutes les lignes lues. Le Status 4175 « Barrière de flammes » a pour description : « Aucun dégât n'est subi. Déclenche Terre brûlée au contact d'un esprit de feu. » `[O]` ; « esprit de feu » y est le nom français des feux follets que CGW appelle *fire wisps*.
 
 Ce que la feuille Action dit des attaques du normal `[O]` (type de zone, portée, durée d'incantation, indicateur au sol) :
 
 - Coulée de flammes : deux lignes en cône (40588, incantation de 6 secondes ; 40589, 9 secondes), indicateur `gl_fan045` (cône étroit) ; une ligne sans zone (40587).
 - Feu : cercle de rayon 5 posé sur une cible, incantation de 4 secondes.
 - Électrisation : cercle de rayon 6 posé sur une cible, incantation de 4 secondes.
-- Électrisation de l'eau : incantation de 9 secondes (40593) et de 10 secondes (41113), sans zone décrite.
-- Martèlement violent : cercle de rayon 10, incantation de 5 secondes ; Tremblement de terre, la ligne suivante : anneau jusqu'à 20, indicateur `gl_sircle_2010` (anneau de 10 à 20), incantation de 8 secondes.
-- Eau de feu : cercle de rayon 3 posé sur une cible, incantation de 2,5 secondes.
+- Électrisation de l'eau : incantation de 9 secondes (40593), sans zone décrite.
+- Martèlement violent : cercle de rayon 10, incantation de 5 secondes ; Tremblement de terre, la ligne suivante : anneau jusqu'à 20, indicateur `gl_sircle_2010` (anneau de 10 à 20), incantation de 8 secondes ; puis un second anneau (40601, de 20 à 30, incantation de 11 secondes). Ces trois lignes sont centrées sur le lanceur (`CanTargetSelf`, `Range` 0), alors que Feu et Électrisation se posent au sol (`TargetArea`).
+- Direct (40602) : sur une cible, incantation de 5 secondes.
+- Eau de feu : toutes les lignes de ce nom lues sont un cercle posé au sol (rayon 3 le plus souvent), mais aucune n'est rattachée au donjon.
 - Terre brûlée : cercle de rayon 60, sans incantation (toute la salle).
 
-Non trouvés : *Absolute Bind*, nom que FFXIV Info et FFXIV Guild donnent aux chaînes de Mumuepo (aucune action de ce nom) : non nommé dans la fiche. *Mammet Supporter #022S* : aucune ligne de ce nom exact, non nommé dans la fiche. Le nom français de l'action *Fire II* que TheGamer prête à Mumuepo dans le brutal n'a pas été rattaché à une ligne : la fiche ne la nomme pas.
+Non trouvés : *Absolute Bind*, nom que Gamer Escape, FFXIV Info et FFXIV Guild donnent aux chaînes de Mumuepo (aucune action de ce nom) : non nommé dans la fiche. *Mammet Supporter #022S* : aucune ligne de ce nom exact, non nommé dans la fiche. Le nom français de l'action *Fire II* que TheGamer prête à Mumuepo dans le brutal n'a pas été rattaché à une ligne : la fiche ne la nomme pas.
 
 Quêtes `[O]` (cache du jeu, XIVAPI Quest) :
 
@@ -162,32 +163,32 @@ Parcours (le plan du donjon n'a pas changé au 7.1 : la carte du jeu `w1d2/00` e
 - Deuxième partie : cinq palans à chaîne (*Chain Winch*) à actionner, tous, dans n'importe quel ordre, pour ouvrir le Hall des Secutores `[V]` (CGW ; Icy Veins ; TheGamer : répartis le long de chemins sinueux, bien fouiller la zone ; Fawnleaper). Chaque palan fait apparaître soit un groupe de trois élémentaires de foudre (*Lightning Sprites*), soit un bombo à gaz (*Gas Bomb*), soit un coffre `[V]` (CGW ; Icy Veins : un coffre ou des ennemis ; TheGamer ; Fawnleaper : des élémentaires, un bombo ou rien). Le bombo à gaz s'autodétruit : sortir de sa zone, qui tue d'après CGW `[V]` (CGW ; Icy Veins : « it will explode on its own - just walk away from it » ; FFXIV Guild). Emplacement des cinq palans : aucune source lue ne le donne `[?]`, non placés sur la carte.
 - Le Hall des Secutores est la salle du nord-ouest `[V]` (Gamer Escape : Thunderclap Guivre, « Hall of the Secutores », 7-8, soit vers 29 à 34 %, 34 à 39 % de l'image ; carte de FFXIV Guild : Thunderclap Guivre dans la salle du nord-ouest). CGW : la porte s'ouvre au cinquième palan, on descend dans la fosse `[R]`.
 - Le deuxième boss vaincu, un autre flux éthéré mène à la dernière partie `[V]` (CGW, TheGamer, FFXIV Guild).
-- Dernière partie : une salle ronde avec un coffre au centre d'un cercle. S'en approcher fait apparaître le peiste d'arène (*Pit Peiste*), accompagné de becs émoussés (*Rudis Beak*) ; il est facultatif et la plupart des groupes l'évitent `[V]` (CGW ; TheGamer : le cercle est sur la gauche de la salle, on peut l'éviter entièrement ; Icy Veins ; Fawnleaper ; carte de FFXIV Guild : « Surprise Peiste », dans la salle au centre-ouest). CGW donne un coffre en 8.7, 11.2, soit 37.6 %, 49.8 % de l'image, dans cette salle `[R]`. On tourne à droite et on passe la porte de la salle d'entraînement (*Ludus Door*) pour atteindre le dernier boss `[R]` (CGW).
+- Dernière partie : dans la salle qui précède le dernier boss, un coffre est posé au centre d'une aire circulaire (CGW : « the open center of a stone circular area » ; TheGamer : « a large red circle »). S'en approcher fait apparaître le peiste d'arène (*Pit Peiste*), accompagné de becs émoussés (*Rudis Beak*) ; il est facultatif et la plupart des groupes l'évitent `[V]` (CGW ; TheGamer : le cercle est sur la gauche de la salle, on peut l'éviter entièrement ; Icy Veins ; Fawnleaper ; carte de FFXIV Guild : « Surprise Peiste », dans la salle au centre-ouest). CGW donne un coffre en 8.7, 11.2, soit 37.6 %, 49.8 % de l'image, dans cette salle `[R]`. On tourne à droite et on passe la porte de la salle d'entraînement (*Ludus Door*) pour atteindre le dernier boss `[R]` (CGW).
 - Tangata est dans le Hall des Bestiarii, la salle ronde de l'ouest `[V]` (CGW, page du boss : « 5,11 », soit vers 19.5 %, 48.8 % ; Gamer Escape : « Hall of the Bestiarii », 5-11 ; carte de FFXIV Guild : Tangata et la sortie dans la salle ronde de l'ouest).
 - Tracé de la fiche : il suit les couloirs de la carte du jeu d'une salle à l'autre, dans l'ordre ci-dessus. Entre le Hall des Cesti et la partie des palans, puis entre le Hall des Secutores et la dernière partie, le groupe est transporté par un flux éthéré : le trait y longe les couloirs que la carte montre, sans prétendre que les joueurs les parcourent `[?]`.
-- Ennemis en chemin : les serpents (python du Colisée, *Coliseum Python*) frappent fort à bas niveau `[R]` (Fawnleaper).
+- Ennemis en chemin : les serpents (« snake mobs ») frappent fort, surtout à bas niveau `[R]` (Fawnleaper, page d'avant 7.1, conseils généraux). Le seul serpent de la liste d'ennemis de CGW est le python du Colisée (*Coliseum Python*) : identification déduite, la fiche ne le nomme pas.
 - Coffres (CGW, Gamer Escape) : 14.3, 9.9 ; 12.7, 9.0 ; 12.0, 9.5 ; 11.6, 7.4 ; 10.4, 8.6 ; 9.5, 8.9 ; 11.8, 8.5 ; 8.7, 11.2 ; tous n'apparaissent pas à chaque visite (quatre en tout d'après CGW) `[R]`.
 
 Crin-de-feu (*Firemane*), combat actuel :
 
 - Feu (*Fire II*) : zone en cercle `[V]` (CGW : « Circular AoE » ; feuille Action : cercle de rayon 5, incantation de 4 secondes). Eorzean Tavern la dit centrée sur le boss : non repris (la feuille Action la pose sur une cible).
 - Coulée de flammes (*Fireflow*) : deux séries de quatre cônes, vers les quatre points cardinaux ; une fois la première série partie, on entre là où elle vient de frapper pour éviter la seconde `[R]` (CGW). La feuille Action confirme deux lignes en cône, aux incantations de 6 et 9 secondes, donc deux séries décalées `[O]` ; elle ne dit ni leur nombre ni leur orientation. Où tombe la seconde série (entre les cônes de la première, ce que la consigne de CGW laisse supposer) : non écrit par CGW `[?]`.
-- Boule de feu (*Burning Bolt*) : gros coup sur le tank (*tankbuster*) `[R]` (CGW ; la feuille Action donne une incantation de 5 secondes).
+- Boule de feu (*Burning Bolt*) : gros coup sur le tank (*tankbuster*) `[R]` (CGW) ; incantation de 5 secondes `[O]` (feuille Action), donc annoncé par une barre d'incantation.
 - Les feux follets (damnatus, noxius) qui avançaient vers le brasier central n'apparaissent plus dans ce combat depuis le 7.1 `[R]` (Gamer Escape, page Damantus) ; CGW ne les cite plus pour ce boss.
 
 Guivre foudroyante (*Thunderclap Guivre*), combat actuel :
 
 - Électrisation (*Electrify*) : zone en cercle `[V]` (CGW ; feuille Action : cercle de rayon 6, incantation de 4 secondes).
 - Croc électrique (*Levinfang*) : gros coup sur le tank `[R]` (CGW ; feuille Action : incantation de 5 secondes).
-- Électrisation de l'eau (*Hydroelectric Shock*) : le jeu affiche « The water crackles with electricity! » ; le boss charge, tout le bassin prend une lueur violette ; il faut se replier sur les pentes de terre au bord de l'arène jusqu'à ce que l'attaque parte ; les joueurs à distance peuvent continuer à frapper depuis la pente `[R]` (CGW). La feuille Action donne une incantation de 9 à 10 secondes `[O]`. Les guides d'avant 7.1 décrivaient déjà une arène avec un bassin au centre, des rampes au sec sur le bord et une eau électrifiée dont il fallait sortir (Gamer Escape, FFXIV Guild, TheGamer, Fawnleaper) : même idée, mais ancien combat, non compté comme recoupement.
+- Électrisation de l'eau (*Hydroelectric Shock*) : le jeu affiche « The water crackles with electricity! » ; le boss charge, tout le bassin prend une lueur violette ; il faut se replier sur les pentes de terre au bord de l'arène jusqu'à ce que l'attaque parte ; les joueurs à distance peuvent continuer à frapper depuis la pente `[R]` (CGW). La feuille Action donne une incantation de 9 secondes `[O]`. Les guides d'avant 7.1 décrivaient déjà une arène avec un bassin au centre, des rampes au sec sur le bord et une eau électrifiée dont il fallait sortir (Gamer Escape, FFXIV Guild, TheGamer, Fawnleaper) : même idée, mais ancien combat, non compté comme recoupement.
 - Les élémentaires de foudre que le boss faisait venir en devenant invulnérable (guides d'avant 7.1) ne sont plus cités par CGW : non repris.
 
 Tangata le bestial (*Tangata*), combat actuel :
 
-- Direct (*Straight Punch*) : gros coup sur le tank `[R]` (CGW ; TheGamer, avant 7.1 : coup sur la cible principale, inévitable, avec recul).
+- Direct (*Straight Punch*) : gros coup sur le tank `[R]` (CGW) ; incantation de 5 secondes `[O]` (Action 40602). TheGamer, avant 7.1 : coup inévitable, avec recul : ancien combat, non repris.
 - Barrière de flammes (*Burning Ward*) : vers 80 % de sa vie, puis vers 60 %, le jeu affiche « Tangata calls upon spirits of flame! » ; le boss s'entoure d'un bouclier de feu qui le rend invulnérable ; deux torches s'allument et lâchent des feux follets qui avancent vers lui ; s'ils l'atteignent, ils explosent et frappent toute la salle ; tuer les feux follets fait tomber le bouclier (message « Tangata's fiery ward has vanished! ») `[V]` (CGW ; Status 4175 « Barrière de flammes » : « Aucun dégât n'est subi. Déclenche Terre brûlée au contact d'un esprit de feu. » ; Action Terre brûlée : cercle de rayon 60). Les seuils de 80 % et 60 % ne viennent que de CGW `[R]`.
-- Martèlement violent (*Plain Pound*) : zone en plusieurs temps, d'abord un cercle, puis deux anneaux concentriques ; on se tient hors du cercle, puis on y entre dès qu'il a frappé pour éviter les anneaux `[V]` (CGW ; feuille Action : Martèlement violent, cercle de rayon 10, suivi de Tremblement de terre, anneau de 10 à 20). CGW parle de deux anneaux, la feuille Action n'en montre qu'une ligne : le nombre d'anneaux reste `[R]`. Aucune source ne dit si le cercle est centré sur le boss `[?]`.
-- Eau de feu (*Firewater*) : zone en cercle `[V]` (CGW ; feuille Action : cercle de rayon 3, incantation de 2,5 secondes ; TheGamer, avant 7.1 : sur un joueur au hasard).
+- Martèlement violent (*Plain Pound*) : zone en plusieurs temps, d'abord un cercle, puis deux anneaux concentriques ; on se tient hors du cercle, puis on y entre dès qu'il a frappé pour éviter les anneaux `[V]` (CGW ; feuille Action : Martèlement violent, cercle de rayon 10, suivi de Tremblement de terre, anneau de 10 à 20). CGW parle de deux anneaux, et la feuille Action en montre bien deux (40600 et 40601). Les trois temps sont centrés sur le boss `[O]` (feuille Action : lignes centrées sur le lanceur).
+- Eau de feu (*Firewater*) : zone en cercle `[R]` (CGW). Les lignes Eau de feu de la feuille Action sont toutes un cercle posé au sol, mais aucune n'est rattachée au donjon ; TheGamer, avant 7.1 : sur un joueur au hasard.
 - Sa mort termine le donjon `[V]` (objectif « Defeat Tangata » ; TheGamer).
 
 ## halatali-brutal
@@ -206,6 +207,7 @@ Pyracmon :
 - Un pantin (pantin admirateur P002A, *Mammet Admirer #022A*) erre dans la salle, relié par un rayon à un levier au fond de la salle, l'activateur d'automate (*Mammet Activator*) `[V]` (CGW, Gamer Escape, FFXIV Info, FFXIV Guild, TheGamer).
 - Swing de 1000 tonz (*1000-tonze Swing*) : longue incantation, le sol de toute l'arène devient bleu, l'attaque frappe toute la salle et tue presque à coup sûr `[V]` (CGW, Gamer Escape : « fatal if not standing in the Mammet Bubble », TheGamer, FFXIV Info, FFXIV Guild). Feuille Action : incantation de 16 secondes `[O]`. TheGamer : le boss va au centre de l'arène pour l'incanter `[R]`.
 - Parade : tirer le levier arrête le pantin, qui émet après une courte pause une aura bleue ; ceux qui s'y tiennent reçoivent Mur de mana (*Manawall*), qui annule le coup ; l'aura disparaît une dizaine de secondes plus tard `[V]` (CGW ; Gamer Escape : il faut être dans la bulle, tirer le levier ne suffit pas ; TheGamer ; FFXIV Info ; FFXIV Guild). Il faut attendre que le boss commence son incantation pour tirer le levier `[V]` (CGW, FFXIV Info, FFXIV Guild). Le levier reste inutilisable un moment après usage `[R]` (Gamer Escape). TheGamer : un joueur reste près du levier pendant tout le combat `[R]`.
+- Feuille Action : Fauche de 100 tonz, cône de portée 6 ; Swing de 100 tonz, cercle de rayon 8 autour de lui ; ni l'une ni l'autre n'a d'indicateur au sol (`Omen` vide) `[O]`.
 - Fauche de 100 tonz (*100-tonze Swipe*) : large cône devant lui, qui repousse ; le tank tourne le boss dos au groupe `[V]` (Gamer Escape, TheGamer). Swing de 100 tonz (*100-tonze Swing*) : zone autour de lui, qui repousse ; on s'écarte `[V]` (Gamer Escape, TheGamer, FFXIV Info ; FFXIV Info : il attire d'abord les joueurs à lui `[R]`). Gamer Escape : ces zones ne sont pas marquées au sol `[R]` (texte de 2.2). CGW : comme tout cyclope, s'éloigner quand il tient sa masse à deux mains, le traverser quand il la tient d'une main `[R]`.
 - Œil de l'observateur (*Eye of the Beholder*) : très large cône devant lui (270° d'après Gamer Escape), qui inflige Électrocution d'après TheGamer ; il se retourne brusquement avant de le lancer ; on se colle à lui ou on passe derrière `[V]` (Gamer Escape, TheGamer ; FFXIV Guild : frappe les joueurs loin de lui).
 - Regard perçant (*Piercing Glower*) : il se tourne vers un joueur au hasard et frappe en ligne dans sa direction ; on fait un pas de côté `[V]` (Gamer Escape, TheGamer, FFXIV Info, FFXIV Guild).
@@ -213,24 +215,24 @@ Pyracmon :
 Catoblépas (*Catoblepas*) :
 
 - Quatre socles en carré au bord de la salle ; au début du combat, chacun s'éclaire d'un orbe ombreux (*Shadowy Orb*) que l'on peut activer ; un par joueur, à se répartir d'avance `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild).
-- Œil diabolique (*Demon Eye*) : longue incantation (8 secondes d'après la feuille Action `[O]`) ; chaque joueur active son orbe pour recevoir Voile ombreux (*Gloam*), qui rend l'attaque sans effet `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild ; description officielle du Status 476). Sans Voile ombreux : Pétrification d'après TheGamer, gros dégâts d'après CGW et FFXIV Info `[R]` pour la nature de la punition. Voile ombreux baisse la précision et se retire avec Guérison (*Esuna*) `[V]` (description officielle du Status ; FFXIV Guild).
-- Œil impur (*Tainted Eye*) : de temps en temps, un œil devient ciblable sur la tête du boss ; tant qu'il est là, tout le groupe accumule Vulnérabilité augmentée ; il faut le détruire vite `[V]` (CGW : bleu, puis jaune, puis rouge, et les cumuls commencent au rouge ; TheGamer : Hurlement bestial (*Bestial Roar*) frappe tout le groupe et inflige Vulnérabilité augmentée tant que l'œil vit ; FFXIV Info ; FFXIV Guild). TheGamer le fait apparaître juste après Œil diabolique, CGW « de temps en temps » : enchaînement non tranché `[?]`.
-- Regard froid (*Cold Stare*) : très grand cône (un bon tiers de l'arène d'après CGW) vers un joueur, qui inflige Paralysie d'après TheGamer ; plus facile à éviter près du boss `[V]` (CGW, TheGamer, FFXIV Info).
+- Œil diabolique (*Demon Eye*) : longue incantation (8 secondes d'après la feuille Action `[O]`) ; chaque joueur active son orbe pour recevoir Voile ombreux (*Gloam*), qui rend l'attaque sans effet `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild ; description officielle du Status 476). Sans Voile ombreux : Pétrification `[V]` (TheGamer ; Gamer Escape : « turned to stone ») ; gros dégâts d'après CGW et FFXIV Info `[R]`. Gamer Escape : Voile ombreux dure environ 45 secondes `[R]`. Voile ombreux baisse la précision et se retire avec Guérison (*Esuna*) `[V]` (description officielle du Status ; FFXIV Guild).
+- Œil impur (*Tainted Eye*) : de temps en temps, un œil devient ciblable sur la tête du boss ; tant qu'il est là, tout le groupe accumule Vulnérabilité augmentée ; il faut le détruire vite `[V]` (CGW : bleu, puis jaune, puis rouge, et les cumuls commencent au rouge ; TheGamer : Hurlement bestial (*Bestial Roar*) frappe tout le groupe et inflige Vulnérabilité augmentée tant que l'œil vit ; FFXIV Info ; FFXIV Guild). L'œil du boss change de couleur et chaque couleur annonce une attaque : bleu, Regard froid ; jaune, Œil diabolique ; rouge, Hurlement bestial et apparition de l'œil impur, dont la destruction ramène le boss au bleu `[V]` (Gamer Escape ; TheGamer : l'œil impur vient après Œil diabolique ; CGW : bleu, jaune, rouge).
+- Regard froid (*Cold Stare*) : très grand cône (un bon tiers de l'arène d'après CGW ; 90° d'après Gamer Escape et l'indicateur `gl_fan090` de l'Action 2102) vers un joueur au hasard, qui inflige Paralysie d'après TheGamer ; plus facile à éviter près du boss `[V]` (CGW, TheGamer, FFXIV Info).
 - Jettatura : zone en cercle sous des joueurs ; on en sort `[V]` (TheGamer, FFXIV Info).
 
 Combat final, premier temps : quatre gladiateurs :
 
 - Silent Moss l'impératrice (*Silent Moss the Solemn*), soigneuse ; Franz le magnifique (*Franz the Fair*), gladiateur ; Langloisiert l'inégalable (*Langloisiert the Lionheart*), lancier ; U'linbho l'indomptable (*U'linbho the Sand Devil*), archère `[V]` (CGW, TheGamer, FFXIV Guild ; FFXIV Info donne les quatre classes).
 - La soigneuse d'abord `[V]` (CGW, TheGamer, FFXIV Guild ; FFXIV Info : si les dégâts du groupe sont faibles). TheGamer : elle se relie à un allié et lui donne un soin continu `[R]`.
-- Le lancier ne s'attache à personne : il s'en prend à un joueur au hasard, le tank ne peut pas le garder `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild). CGW : le promener au début ; FFXIV Info : le joueur visé l'amène près du tank pour que les attaques de zone le touchent `[R]`. TheGamer : il lance une grande zone en croix `[R]` (une action Lance cruciforme, *Cross Lance*, existe dans le bloc du donjon, en ligne de portée 20 `[O]`).
-- Ordre après la soigneuse : Langloisiert, U'linbho, Franz en dernier d'après TheGamer ; FFXIV Guild : lancier et archère en deuxième et troisième, sans préférence `[R]`. FFXIV Info : ils ont peu de vie, on peut les regrouper et les frapper en zone `[R]`.
+- Le lancier ne s'attache à personne : il s'en prend à un joueur au hasard, le tank ne peut pas le garder `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild). Que faire quand il vous poursuit : les sources divergent. CGW : le promener au début (« just kite him around at first ») ; FFXIV Info : l'amener près du tank pour que les attaques de zone le touchent `[R]` chacun ; la fiche reprend FFXIV Info en le disant d'un seul guide. TheGamer : il lance une grande zone en croix `[R]` (une action Lance cruciforme, *Cross Lance*, existe dans le bloc du donjon, en ligne de portée 20 `[O]`).
+- Ordre après la soigneuse : Langloisiert, U'linbho, Franz en dernier `[V]` (TheGamer ; Gamer Escape, même ordre) ; FFXIV Guild : lancier et archère en deuxième et troisième, sans préférence. FFXIV Info : ils ont peu de vie, on peut les regrouper et les frapper en zone `[R]`.
 - U'linbho inflige Morsure venimeuse, une perte de vie continue que Guérison ne retire pas ; Franz frappe en courte ligne devant lui (Esprits extérieurs, *Spirits Without*) `[R]` (TheGamer).
 
 Combat final, second temps : Mumuepo le prêtre déchu et Narasimha :
 
-- Ils arrivent quand les quatre gladiateurs sont vaincus ; le tank prend les deux `[R]` (CGW). TheGamer : s'il reste des gladiateurs en vie à leur arrivée, les finir d'abord `[R]`.
+- Ils arrivent quand les quatre gladiateurs sont vaincus `[V]` (CGW, FFXIV Info, FFXIV Guild) ; le tank prend les deux `[R]` (CGW). Divergence : TheGamer envisage qu'il reste des gladiateurs en vie à leur arrivée (les finir d'abord) et l'objectif du jeu ne compte que trois gladiateurs (0/3) pour quatre adversaires : non tranché `[?]`, la fiche dit seulement « les gladiateurs vaincus ».
 - Mumuepo d'abord `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild).
 - Chaînes : Mumuepo enchaîne deux joueurs (un nombre que CGW ne précise pas), qui ne peuvent plus ni bouger ni agir, puis incante lentement Courroux de Thal (*Thal's Fury*), une grande zone en cercle sur eux ; un joueur libre doit toucher le sceptre de Thal (*Thal's Scepter*), apparu au sol dans la zone, pour les libérer avant la fin de l'incantation, et tout le monde sort de la zone `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild). Feuille Action : Courroux de Thal, cercle de rayon 18, incantation de 12 secondes `[O]`. Les chaînes ne se dissipent pas autrement `[R]` (FFXIV Guild).
 - Narasimha : Queue fracassante (*Tail Smash*), coup de queue en cône derrière lui, donc rester sur ses flancs `[V]` (CGW, TheGamer, FFXIV Info, FFXIV Guild) ; Boule de feu (*Fireball*), zone en cercle sur un joueur au hasard, à distance d'après CGW `[V]` (CGW, TheGamer) ; Souffle brûlant (*Heat Breath*), grand cône devant lui, le tank le tourne dos au groupe `[R]` (TheGamer).
-- Mumuepo lance aussi une zone en cercle dont on sort (*Fire II* d'après TheGamer) `[R]`.
+- Mumuepo lance aussi une zone en cercle dont on sort (*Fire II* d'après TheGamer) `[R]` ; « plus petits » que le Courroux de Thal dans la fiche : par contraste avec sa « grande zone », aucune taille n'est donnée.
 - Une fois Mumuepo vaincu, le reste du combat est sans histoire `[V]` (CGW, FFXIV Info).
