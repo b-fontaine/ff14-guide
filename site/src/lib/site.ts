@@ -6,10 +6,14 @@ import jobs from '../data/jobs.json';
 import vol from '../data/vol.json';
 import guides from '../data/guides.json';
 import cartes from '../data/cartes.json';
+import equipement from '../data/equipement.json';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export { meta, chapitres, parcours, jobs, vol, guides };
+export { meta, chapitres, parcours, jobs, vol, guides, equipement };
+
+/** Le site de développement montre les rôles en brouillon (EQUIPEMENT_BROUILLONS=1). */
+export const EQUIPEMENT_BROUILLONS: boolean = process.env.EQUIPEMENT_BROUILLONS === '1';
 
 export type Quete = (typeof parcours.items)[number]['quetes'][number] & { epopee?: boolean };
 export type Item = (typeof parcours.items)[number];

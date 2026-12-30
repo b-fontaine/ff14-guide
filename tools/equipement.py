@@ -8,6 +8,7 @@ Aucun appel réseau. Le format du fichier éditorial est décrit en tête de
 tools/equipement.yaml.
 """
 import re
+from datetime import date
 from pathlib import Path
 
 # Niveau 100 : valeur minimale d'une statistique secondaire, diviseur de niveau.
@@ -450,3 +451,11 @@ def construire(
     if evercold:
         resultat["evercold"] = evercold
     return resultat
+
+
+def alerte_peremption(perime_apres: str, aujourd_hui: date) -> str | None:
+    """Message d'alerte si la rubrique cite des notes périmées à `aujourd_hui`, sinon None."""
+    if aujourd_hui <= date.fromisoformat(perime_apres):
+        return None
+    return (f"équipement : des notes citées sont périmées depuis le {perime_apres} "
+            f"(aujourd'hui {aujourd_hui.isoformat()}) : relire la rubrique Équipement")
