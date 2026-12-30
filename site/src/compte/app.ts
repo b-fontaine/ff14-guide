@@ -1,9 +1,10 @@
-// Initialisation de Firebase partagée par la page de compte (firebase.ts) et l'accès aux coches (coches-distant.ts).
+// Initialisation de Firebase partagée par la page de compte (firebase.ts) et l'accès à la base (distant.ts : coches, historique).
 // Chargé seulement par import dynamique : le site ne contacte Google que sur /compte/ et sur les pages qui se servent des coches.
 
 import { initializeApp } from 'firebase/app';
 import { initializeAuth, browserLocalPersistence, connectAuthEmulator } from 'firebase/auth';
 import { CLE_MARQUEUR, CLE_FAIT_COMPTE } from '../lib/coches';
+import { CLE_JOURNAL_COMPTE } from '../lib/journal';
 
 const env = import.meta.env;
 // Pas de collecte automatique de données par le SDK (option de firebase/app).
@@ -28,13 +29,14 @@ auth.languageCode = 'fr';
 
 export const EMULATEUR = import.meta.env.PUBLIC_FIREBASE_EMULATEUR === '1';
 
-/** Tient le marqueur local à jour ; déconnecté, efface aussi la copie des coches du compte. */
+/** Tient le marqueur local à jour ; déconnecté, efface aussi les copies des coches et de l'historique du compte. */
 export function marquer(connecte: boolean): void {
   try {
     if (connecte) localStorage.setItem(CLE_MARQUEUR, '1');
     else {
       localStorage.removeItem(CLE_MARQUEUR);
       localStorage.removeItem(CLE_FAIT_COMPTE);
+      localStorage.removeItem(CLE_JOURNAL_COMPTE);
     }
   } catch {
     /* stockage indisponible */

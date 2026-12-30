@@ -5,6 +5,7 @@ Usage : python3 tools/cache_jeu.py [--force]
 Tables : quêtes (nom FR/EN, niveau, catégorie, prérequis, type d'icône, classes admises),
 catégories de journal, jobs, quêtes à vent éthéré par zone, actions des joueurs (sorts, techniques, aptitudes),
 statistiques (BaseParam), matérias et repas (Item filtré par catégorie de recherche),
+missions aléatoires de l'Outil de mission (feuille ContentRoulette),
 montures et mascottes (montures.json, mascottes.json), noms de lieux et de PNJ (lieux-noms.json, pnj-noms.json :
 nom anglais normalisé -> noms français).
 Une requête par seconde. Voir .kb/api/donnees/xivapi/ pour la syntaxe.
@@ -159,6 +160,24 @@ def telecharger_equipement():
     ecrire("objets-equipement.json", sorted(objets, key=lambda e: e["id"]))
 
 
+PREFIXES_MISSION_ALEATOIRE = ("Duty Roulette: ", "Daily Challenge: ")
+
+
+def entree_mission_aleatoire(row_id, champs):
+    """Mission aléatoire de l'Outil de mission (y compris le challenge quotidien) : id, noms FR et EN.
+    None pour les courses de chocobos, le JcJ, les lignes vides ou absentes de l'Outil de mission."""
+    en = champs.get("Name@en") or ""
+    if not champs.get("IsInDutyFinder") or not champs.get("Name@fr") or not en.startswith(PREFIXES_MISSION_ALEATOIRE):
+        return None
+    return {"id": row_id, "fr": champs["Name@fr"], "en": en}
+
+
+def telecharger_missions_aleatoires():
+    ecrire("missions-aleatoires.json",
+           [m for r in feuille("ContentRoulette", "Name@fr,Name@en,IsInDutyFinder")
+            if (m := entree_mission_aleatoire(r["row_id"], r["fields"]))])
+
+
 def entree_collection(row_id, champs):
     """Monture ou mascotte : identifiant et noms FR/EN. None sans nom français."""
     fr = champs.get("Singular@fr")
@@ -207,6 +226,8 @@ def main():
         telecharger_actions()
     if force or not (CACHE / "parametres.json").exists():
         telecharger_equipement()
+    if force or not (CACHE / "missions-aleatoires.json").exists():
+        telecharger_missions_aleatoires()
     if force or not (CACHE / "montures.json").exists():
         telecharger_collections()
 

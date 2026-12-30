@@ -23,21 +23,22 @@ function compteFacultatif() {
         const env = loadEnv(command === 'dev' ? 'development' : 'production', racine, 'PUBLIC_');
         const firebase = ['PUBLIC_FIREBASE_API_KEY', 'PUBLIC_FIREBASE_AUTH_DOMAIN', 'PUBLIC_FIREBASE_PROJECT_ID', 'PUBLIC_FIREBASE_APP_ID'];
         const presentes = firebase.filter((n) => env[n]?.trim());
-        // L'accès au compte (en-tête, coches) passe par des alias : sans compte, ils pointent vers des modules vides,
-        // et aucun script du compte n'est compilé dans le site.
-        const alias = (/** @type {string} */ entete, /** @type {string} */ coches) =>
+        // L'accès au compte (en-tête, coches, historique) passe par des alias : sans compte, ils pointent vers des modules
+        // vides, et aucun script du compte n'est compilé dans le site.
+        const alias = (/** @type {string} */ entete, /** @type {string} */ coches, /** @type {string} */ journal) =>
           updateConfig({
             vite: {
               resolve: {
                 alias: {
                   '@compte/entete': fileURLToPath(new URL(entete, import.meta.url)),
                   '@compte/coches': fileURLToPath(new URL(coches, import.meta.url)),
+                  '@compte/journal': fileURLToPath(new URL(journal, import.meta.url)),
                 },
               },
             },
           });
         if (presentes.length === 0) {
-          alias('./src/compte/Vide.astro', './src/compte/CochesVide.ts');
+          alias('./src/compte/Vide.astro', './src/compte/CochesVide.ts', './src/compte/JournalVide.ts');
           return;
         }
         const echec = (/** @type {string} */ m) => {
@@ -57,7 +58,7 @@ function compteFacultatif() {
           echec("l'émulateur ne s'utilise qu'avec un identifiant de projet commençant par « demo- ».");
         }
         emulateur = env.PUBLIC_FIREBASE_EMULATEUR === '1';
-        alias('./src/compte/CompteEntete.astro', './src/compte/coches-distant.ts');
+        alias('./src/compte/CompteEntete.astro', './src/compte/coches-distant.ts', './src/compte/journal-distant.ts');
         injectRoute({ pattern: '/compte', entrypoint: new URL('./src/compte/pages/compte.astro', import.meta.url) });
         injectRoute({ pattern: '/confidentialite', entrypoint: new URL('./src/compte/pages/confidentialite.astro', import.meta.url) });
         logger.info(`compte facultatif activé (projet ${env.PUBLIC_FIREBASE_PROJECT_ID}${env.PUBLIC_FIREBASE_EMULATEUR === '1' ? ', émulateur' : ''})`);

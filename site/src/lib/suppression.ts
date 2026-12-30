@@ -1,10 +1,11 @@
-// Suppression du compte et des coches en base : séquence pure, sans Firebase (testée dans tests/suppression.test.ts).
+// Suppression du compte et de ses documents en base (coches, historique) : séquence pure, sans Firebase
+// (testée dans tests/suppression.test.ts).
 
 import type { Distant } from './coches';
 
 export type Etapes = {
-  /** Accès aux coches en base (lire, ajouter) et suppression du document. */
-  distant: Pick<Distant, 'lire' | 'ajouter'> & { supprimer(): Promise<void> };
+  /** Accès à chaque document du compte en base (lire, ajouter) et suppression du document. */
+  distants: Array<Pick<Distant, 'lire' | 'ajouter'> & { supprimer(): Promise<void> }>;
   /** Vrai si la connexion est assez récente pour que Firebase accepte la suppression du compte. */
   connexionRecente: () => Promise<boolean>;
   /** Supprime le compte lui-même. */
@@ -29,21 +30,33 @@ export function erreurReconnexion(): Error & { code: string } {
 }
 
 /**
- * Efface les coches en base, puis le compte. Si le compte ne peut pas être supprimé, les coches sont remises
- * (au mieux) et l'erreur d'origine est relancée.
+ * Lit tous les documents, les efface un à un, puis supprime le compte. Si un document ne peut pas être effacé,
+ * ceux déjà effacés sont remis et le compte reste ; si le compte ne peut pas être supprimé, tous sont remis.
+ * Les remises se font au mieux : l'erreur d'origine est toujours relancée.
  */
 export async function supprimerCompteEtCoches(e: Etapes): Promise<void> {
   if (!(await e.connexionRecente())) throw erreurReconnexion();
-  const lues = await e.distant.lire();
-  if (!lues) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
-  await e.distant.supprimer();
+  const lus: string[][] = [];
+  for (const d of e.distants) {
+    const r = await d.lire();
+    if (!r) throw Object.assign(new Error('non connecté'), { code: 'ff14g/non-connecte' });
+    lus.push(r.ids);
+  }
+  let effaces = 0;
   try {
+    for (const d of e.distants) {
+      await d.supprimer();
+      effaces++;
+    }
     await e.supprimerCompte();
   } catch (erreur) {
-    try {
-      await e.distant.ajouter(lues.ids);
-    } catch {
-      /* la remise a échoué : l'erreur d'origine prime */
+    for (let i = 0; i < effaces; i++) {
+      if (lus[i].length === 0) continue;
+      try {
+        await e.distants[i].ajouter(lus[i]);
+      } catch {
+        /* la remise a échoué : l'erreur d'origine prime */
+      }
     }
     throw erreur;
   }
