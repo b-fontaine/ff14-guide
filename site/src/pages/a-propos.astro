@@ -83,15 +83,20 @@ const FIAB = [
         <li>Pas de compte, pas de publicité, pas de mesure d'audience.</li>
       )}
       <li>
-        Votre profil (niveau, chapitre, essai gratuit) et vos cases cochées sont gardés <strong>dans votre navigateur seulement</strong>
-        (stockage local). Ils ne sont envoyés nulle part{COMPTE_ACTIF && ', même avec un compte'}. Changer d'appareil ou effacer les
-        données du navigateur les fait disparaître.
+        Votre profil (niveau, chapitre, essai gratuit), vos cases cochées et l'historique de vos soirs (ce que vous avez coché sur la page
+        Ce soir, quels jours, et votre niveau ces jours-là) sont gardés <strong>dans votre navigateur</strong> (stockage local).{' '}
+        {COMPTE_ACTIF
+          ? 'Avec un compte, vos cases cochées et votre historique sont aussi gardés en ligne, et effacés avec le compte ; votre profil, non.'
+          : 'Ils ne sont envoyés nulle part.'}{' '}
+        L'historique ne garde que les 400 derniers jours. Changer d'appareil ou effacer les données du navigateur fait disparaître ce qui
+        n'est gardé que là.
       </li>
       {COMPTE_ACTIF ? (
         <>
           <li>
-            Le site ne charge rien depuis un autre site : polices et scripts sont servis avec les pages. Seule exception, la page Compte :
-            elle seule charge Firebase, un service de Google, et seulement quand vous l'ouvrez.
+            Le site ne charge rien depuis un autre site : polices et scripts sont servis avec les pages. Seule exception, Firebase, un
+            service de Google : la page Compte le charge quand vous l'ouvrez et, si vous êtes connecté, les pages qui se servent des cases
+            cochées ou de l'historique aussi.
           </li>
           <li>
             Ce que le compte collecte, où et combien de temps : page <a href={u('confidentialite/')}>Confidentialité</a>.
