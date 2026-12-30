@@ -25,7 +25,7 @@ Un défi (*trial*) est un combat contre un boss unique, souvent un personnage im
 | Extrême (*Extreme*) | 8 (4 pour Chasse au Rathalos) | Boss bien plus puissant, limite de temps (« enrage ») | Difficile et facultatif, en groupe organisé ; guidé sur le site (voir [[game.systemes.defis.deblocage-extremes]], [[game.instances.cratere-des-tisons.carrefour]]) |
 | Irréel (*Unreal*) | 8 | Ancien extrême remis à l'échelle du niveau maximum, synchro d'IL stricte | Difficile et facultatif, en groupe organisé ; guidé sur le site quand il a une fiche |
 
-`[R]` sauf précision. Après le niveau 50, la différence normal / brutal disparaît : tous les défis de base sont à 8 `[R]`.
+`[R]` sauf précision ; dans la dernière colonne, « guidé sur le site » est un renvoi éditorial aux fiches du site, pas un fait sourcé. Après le niveau 50, la différence normal / brutal disparaît : tous les défis de base sont à 8 `[R]`.
 
 ## À retenir
 - Normal et brutal se débloquent en suivant l'épopée de l'extension : pas de quête spéciale, et pas d'IL minimum (sauf au niveau maximum) `[R]`. Certains défis, au niveau maximum, sont optionnels et proposés par des quêtes de fonctionnalité `[R]`.

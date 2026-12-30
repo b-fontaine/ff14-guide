@@ -1,4 +1,4 @@
-"""Fiches d'instance : lecture et validation de `tools/instances/*.yaml`.
+"""Fiches d'instance : lecture, validation (`valider`) et assemblage (`assembler`) de `tools/instances/*.yaml`.
 
 Une fiche décrit un donjon, un défi ou un raid (déblocage, trajet, boss, phases
 de combat). Le format et les règles sont dans `tools/instances/README.md`.

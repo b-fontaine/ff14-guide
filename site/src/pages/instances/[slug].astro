@@ -131,7 +131,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                 </h2>
                 {salle && (
                   <div class="instance-salle">
-                    <img src={salle} alt={`La salle de ${b.nom.fr} sur la carte du jeu`} width="256" height="256" loading="lazy" />
+                    <img src={salle} alt={`La salle de ${majuscule(b.nom.fr)} sur la carte du jeu`} width="256" height="256" loading="lazy" />
                     <p>Sa salle sur la carte du jeu, nord en haut. Elle sert de fond aux schémas de ce boss.</p>
                   </div>
                 )}
@@ -212,7 +212,10 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                         <div class="instance-planche" data-planche>
                           {o.partie.phases.map(({ ph, n }) => (
                             <div class:list={['boite', 'instance-vignette', { 'instance-vignette--propre': ph.propre, 'instance-vignette--sans-schema': !ph.schema }]}>
-                              <h3><span class="instance-num">{n}</span>{ph.titre}</h3>
+                              <h3>
+                                <span class="instance-num">{n}</span>{ph.titre}
+                                {ph.propre && <span class="visuellement-cache"> (propre à cette difficulté)</span>}
+                              </h3>
                               {ph.schema && (
                                 <div class="instance-vignette-schema">
                                   <Schema schema={ph.schema} fond={salle} alt={altSchema(ph)} />

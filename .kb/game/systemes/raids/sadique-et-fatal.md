@@ -19,7 +19,7 @@ Deux niveaux de difficulté dépassent le « normal » des raids. Ils sont expli
 ## Sadique (*Savage*)
 - Même boss que le raid normal, mécaniques plus dures, plus de PV, limite de temps ; version « (sadique) » dans l'Outil de mission `[O]` `[R]`.
 - Sort 1 à 2 semaines après le raid normal ; IL min de 15 à 25 plus élevé ; se joue en Recherche d'équipe ou en groupe fixe `[R]`.
-- Donne les meilleures armes et armures `[R]`. Difficile et facultatif, il se joue en groupe organisé et demande plusieurs soirées d'essais ; le site le guide, par exemple [[game.instances.alexander-poing-du-pere.carrefour]].
+- Donne les meilleures armes et armures `[R]`. Difficile et facultatif, il se joue en groupe organisé et demande plusieurs soirées d'essais `[M]` ; le site le guide, par exemple [[game.instances.alexander-poing-du-pere.carrefour]].
 
 ## Fatal (*Ultimate*)
 - Un seul combat à 8, sans recherche automatique, qui recommence au début à chaque échec ; débloqué en finissant le 4e combat sadique du palier précédent chez le ménestrel errant (*Wandering Minstrel*) `[R]`.
