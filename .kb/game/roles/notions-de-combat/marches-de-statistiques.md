@@ -14,6 +14,9 @@ sources:
   - https://www.akhmorning.com/allagan-studies/stats/crit/
   - https://www.akhmorning.com/allagan-studies/stats/dh/
   - https://www.akhmorning.com/allagan-studies/how-to-be-a-math-wizard/shadowbringers/functions/
+  - sources/game/equipement.md#recoupement-vivacite
+  - https://math.xivgear.app/math/sks
+  - https://github.com/xiv-gear-planner/gear-planner/blob/main/packages/xivmath/src/xivmath.ts
 liens: [game.roles.notions-de-combat.statistiques, game.roles.notions-de-combat.carrefour, game.roles.tank.statistiques, game.glossaire.lexique.carrefour]
 ---
 
@@ -25,7 +28,15 @@ Contexte : les sous-statistiques (Critique, Coups nets, Détermination, Vivacit�
 
 **Coups nets : une marche tous les 5 ou 6 points.** Les chances de coup net avancent tous les 2780 / 550 points, soit environ 5 points. `[R]` (Allagan Studies, page *Direct Hit*, relue le 2026-12-30)
 
-**La vitesse : des marches de 0,01 s.** Le délai entre deux techniques d'arme se calcule au centième de seconde et, arrondi vers le bas lui aussi, ne baisse que par marches de 0,01 s ; d'où l'idée de palier de vitesse (*GCD tier*), propre à chaque job. `[R]` (Allagan Studies, page *Speed*, relue le 2026-12-30). Les seuils de Vivacité en points ne sont pas encore écrits ici : ce sont des calculs à recouper `[?]`.
+**La vitesse : des marches de 0,01 s.** Le délai entre deux techniques d'arme se calcule au centième de seconde et, arrondi vers le bas lui aussi, ne baisse que par marches de 0,01 s ; d'où l'idée de palier de vitesse (*GCD tier*), propre à chaque job. `[R]` (Allagan Studies, page *Speed*, relue le 2026-12-30).
+
+**Les seuils de Vivacité au niveau 100.** Premier point de Vivacité donnant chaque délai, pour un délai de base de 2,5 s, sans effet d'accélération. Calculés avec la formule d'Allagan Studies et recoupés le 2026-12-30 avec xivgear.app (page de calcul *Skill Speed* lue dans un navigateur, et code source de l'outil) : les dix valeurs concordent. `[V]`
+
+- 2,49 s à 442 points ; 2,48 s à 527 ; 2,47 s à 613 ; 2,46 s à 698 ; 2,45 s à 784. `[V]` (Allagan Studies et xivgear.app, 2026-12-30)
+- 2,44 s à 870 points ; 2,43 s à 955 ; 2,42 s à 1 041 ; 2,41 s à 1 126 ; 2,40 s à 1 212. `[V]` (Allagan Studies et xivgear.app, 2026-12-30)
+- De 420 points (la valeur de base au niveau 100) à 441, le délai reste à 2,50 s. `[V]` (mêmes sources)
+
+Ces seuils valent pour le niveau 100 seulement : un chiffre calculé avec les constantes du niveau 90 tombe à côté (exemple : 532 points donnent 2,47 s au niveau 90, mais 2,48 s au niveau 100) `[V]`. Les deux sources sont communautaires ; l'éditeur ne publie pas ces formules `[R]`.
 
 **Pourquoi ça compte.** C'est la raison pour laquelle les guides placent parfois une matéria de Détermination « pour une marche » (*stat tiering*) : elle sert à franchir un seuil plutôt qu'à empiler. `[R]` (The Balance, Paladin et Chevalier noir, relus le 2026-12-30). Pour un joueur occasionnel, inutile de compter : l'écart est minime `[M]`.
 

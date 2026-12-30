@@ -25,6 +25,8 @@ Mode de lecture : The Balance et Allagan Studies par un outil de résumé (WebFe
 | Console Games Wiki, Attributes | https://ffxiv.consolegameswiki.com/wiki/Attributes | page modifiée le 2026-10-13 | lue en entier (`curl`) |
 | XIVAPI v2, feuille `BaseParam` | https://v2.xivapi.com/api/sheet/BaseParam?rows=22,27,44,45,46,19&language=fr&fields=Name | version de données `a6763f1ad063eb10` | lue |
 | Icy Veins | — | — | non relue : l'annexe la dit illisible (HTTP 403), rien n'en est repris |
+| xivgear.app, page de calcul *Skill Speed* | https://math.xivgear.app/math/sks | lue le 2026-12-30 | ouverte dans un navigateur, sans compte ; table « Show By Tier », job WAR, niveaux 100 puis 90 |
+| xivgear, code source (dépôt `xiv-gear-planner/gear-planner`) | https://github.com/xiv-gear-planner/gear-planner — fichiers `packages/xivmath/src/xivmath.ts` et `packages/xivmath/src/xivconstants.ts` | branche `main`, commit `bbb59d0` du 2026-12-22 | lus le 2026-12-30 par `gh api` |
 
 ## paladin
 
@@ -40,7 +42,7 @@ The Balance, Basic Guide 7.4 (2025-12-17) [R] :
 The Balance, Basic Guide 7.4 (2025-12-27) [R] :
 - Ordre : Dégâts de l'arme, très au-dessus de la caractéristique principale, très au-dessus des sous-statistiques. Sous-statistiques : Critique > Vivacité « de confort » > Coup direct >= Détermination > Ténacité ; la page dit que cet ordre vaut aussi pour les matérias.
 - Vivacité : pas évitée exprès, mais jamais prioritaire. Délai jugé souple, de 2,50 à 2,30 s. L'ouverture principale est donnée pour 2,50 s.
-- Les ouvertures supposent environ 532 de Vivacité, que la page traduit par un délai de 2,47 s (relevé brut de la page, à trancher à la tâche 2 avec les seuils calculés ; non repris dans les notes : voir la conception, « Fiabilité affichée »).
+- Les ouvertures supposent environ 532 de Vivacité, que la page traduit par un délai de 2,47 s (relevé brut de la page). Tranché le 2026-12-30, voir « recoupement-vivacite » : 532 points donnent 2,47 s avec les constantes du niveau 90, mais 2,48 s au niveau 100. Le chiffre du guide suit la formule du niveau 90 ; il est tenu pour périmé et n'est pas repris comme seuil.
 - Certains ensembles ont des matérias particulières qui s'écartent de l'ordre habituel.
 - Aucun repas nommé.
 
@@ -76,7 +78,42 @@ Allagan Studies [R]. Les formules sont celles de la communauté, établies par m
 - **Ténacité** (page *Functions*) : f = ⌊100 × (TEN − SUB) / DIV + 1000⌋, en millièmes, sur les dégâts infligés ; sur les dégâts reçus, facteur (2000 − f) / 1000 (page *Damage and Healing*). Elle n'agit sur les soins que pour ceux qu'un tank lance.
 - **Vitesse** (pages *Functions* et *Speed*) : f = ⌊130 × (VIT − SUB) / DIV + 1000⌋ ; premier terme du délai = ⌊(2000 − f) × délai de base en ms / 1000⌋, un délai de 2,5 s valant 2500 ms ; les termes de hâte suivent, la dernière formule a des crochets mal équilibrés sur la page. Sans hâte, cela revient au calcul de l'annexe : ⌊⌊(2000 − f) × 2500 / 1000⌋ / 10⌋ / 100.
 - **Dawntrail** : les pages *Critical Hit* et *Direct Hit* ont une section « 7.0 » où l'auteur se dit confiant que les valeurs tiennent pour Dawntrail et annonce qu'il les vérifiera : vérification non faite. Les pages *Parameters*, *Functions*, *Speed*, *Damage and Healing* sont écrites pour Shadowbringers et ne parlent pas de Dawntrail.
-- Les seuils de Vivacité en points (premier point de chaque délai) ne sont pas repris ici : ce sont des calculs, à recouper (tâche 2).
+- Les seuils de Vivacité en points (premier point de chaque délai) sont recoupés plus bas, section « recoupement-vivacite ».
+
+## recoupement-vivacite
+
+Recoupement fait le 2026-12-30 entre le calcul tiré des formules d'Allagan Studies (ci-dessus) et xivgear.app, outil communautaire distinct.
+
+**Lecture dans le navigateur** : page de calcul https://math.xivgear.app/math/sks, ouverte sans compte, rien enregistré. Réglages : table « Show By Tier », job WAR (Guerrier), délai de base 2,5, hâte 0. La page affiche, pour chaque tranche de Vivacité, le délai (*GCD*) correspondant [R].
+
+Niveau 100, tranches lues (Vivacité → délai) :
+- 420 à 441 → 2,50 ; 442 à 526 → 2,49 (plusieurs lignes) ; 527 à 612 → 2,48 ; 613 à 697 → 2,47 ; 698 à 783 → 2,46 ; 784 à 869 → 2,45 ; 870 à 954 → 2,44 ; 955 à 1 040 → 2,43 ; 1 041 à 1 125 → 2,42 ; 1 126 à 1 211 → 2,41 ; 1 212 à 1 296 → 2,40.
+- Valeurs demandées par le plan : 441 → 2,50 et 442 → 2,49 ; 697 → 2,47 et 698 → 2,46 ; 783 → 2,46 et 784 → 2,45.
+
+Niveau 90, mêmes réglages : 517 à 531 → 2,48 ; 532 à 546 → 2,47.
+
+**Lecture du code source** (dépôt `xiv-gear-planner/gear-planner`, commit `bbb59d0` du 2026-12-22) [R] :
+- `packages/xivmath/src/xivmath.ts`, fonction `sksToGcd` : délai = ⌊⌊(1000 − ⌊130 × (VIT − SUB) / DIV⌋) × délai de base⌋ × (100 − hâte) / 1000⌋ / 100, le délai de base valant 2,5. Sans hâte, c'est le même calcul que celui de l'annexe de la conception (écriture différente, résultat identique point par point de 420 à 1 399, vérifié par un petit calcul en fractions exactes).
+- `packages/xivmath/src/xivconstants.ts` : niveau 100, `baseSubStat` 420 et `levelDiv` 2780 (commentés « Updated ») ; niveau 90, `baseSubStat` 400 et `levelDiv` 1900.
+
+**Comparaison des dix seuils** (premier point de chaque délai, niveau 100) :
+
+| Délai | Calcul (Allagan Studies) | xivgear, page lue | xivgear, code recalculé |
+|---|---|---|---|
+| 2,49 s | 442 | 442 | 442 |
+| 2,48 s | 527 | 527 | 527 |
+| 2,47 s | 613 | 613 | 613 |
+| 2,46 s | 698 | 698 | 698 |
+| 2,45 s | 784 | 784 | 784 |
+| 2,44 s | 870 | 870 | 870 |
+| 2,43 s | 955 | 955 | 955 |
+| 2,42 s | 1 041 | 1 041 | 1 041 |
+| 2,41 s | 1 126 | 1 126 | 1 126 |
+| 2,40 s | 1 212 | 1 212 | 1 212 |
+
+Les dix seuils concordent : ils passent `[V]` dans la note `marches-de-statistiques`. Réserve : les deux sources sont communautaires et partagent les mêmes constantes du niveau 100 ; aucune ne vient de l'éditeur.
+
+**Cas du guide du Guerrier** (« 532 pour 2,47 s ») : au niveau 100, 532 points donnent 2,48 s (tranche 527 à 612) ; au niveau 90, 532 est le premier point de 2,47 s. Le chiffre du guide correspond donc à la formule du niveau 90 (SUB 400, DIV 1900) ; il est tenu pour périmé.
 
 ## materia
 

@@ -15,12 +15,14 @@ sources:
   - sources/game/jobs-tanks.md#guerrier
   - https://www.thebalanceffxiv.com/jobs/tanks/warrior/basic-guide/
   - https://ffxiv.consolegameswiki.com/wiki/Materia
-liens: [game.roles.tank.statistiques, game.jobs.guerrier.carrefour, game.roles.tank.carrefour, game.systemes.materias.carrefour]
+  - sources/game/equipement.md#recoupement-vivacite
+  - https://math.xivgear.app/math/sks
+liens: [game.roles.tank.statistiques, game.roles.notions-de-combat.marches-de-statistiques, game.jobs.guerrier.carrefour, game.roles.tank.carrefour, game.systemes.materias.carrefour]
 ---
 
 Priorité de statistiques du Guerrier (The Balance, Basic Guide 7.4 du 2025-12-27, relu le 2026-12-30) `[R]` : Dégâts de l'arme, puis caractéristique principale, très loin devant les sous-statistiques. Sous-statistiques, matérias comprises : **Critique** > Vivacité « de confort » > **Coups nets** (*Direct Hit*, « Coup direct » dans le guide) >= **Détermination** > Ténacité. La Vivacité n'est pas évitée, mais jamais prioritaire au-delà du confort. Le Coup direct est de nouveau utile depuis 6.2 (lu le 2026-12-06, non relu le 2026-12-30).
 
-**Palier de vitesse** `[R]` (The Balance, Basic Guide 7.4 du 2025-12-27 et Best in Slot 7.55 du 2026-08-27, relus le 2026-12-30) : équipement conseillé à 2,50 s ; le délai reste jouable de 2,50 à 2,30 s, au confort. L'ouverture principale est donnée pour 2,50 s. Les ouvertures du guide supposent un délai un peu plus court que celui de l'équipement conseillé ; écart à trancher avec les seuils de Vivacité (tâche suivante) `[?]`. Rôle : [[game.roles.tank.statistiques]].
+**Palier de vitesse** `[R]` (The Balance, Basic Guide 7.4 du 2025-12-27 et Best in Slot 7.55 du 2026-08-27, relus le 2026-12-30) : équipement conseillé à 2,50 s ; le délai reste jouable de 2,50 à 2,30 s, au confort. L'ouverture principale est donnée pour 2,50 s. Les ouvertures du guide supposent environ 532 de Vivacité, qu'il traduit par 2,47 s ; ce chiffre suit la formule du niveau 90 : au niveau 100, 532 points donnent 2,48 s. Il est tenu pour périmé `[V]` (xivgear.app, page de calcul lue aux niveaux 90 et 100, et formule d'Allagan Studies, 2026-12-30). Seuils du niveau 100 : [[game.roles.notions-de-combat.marches-de-statistiques]]. Rôle : [[game.roles.tank.statistiques]].
 
 **Materias** `[R]` : niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Sertir Critique en priorité, puis Coup direct. Pour un joueur occasionnel : ne sertir que les cases normales. Noms français des matérias : non vérifiés `[?]`. Fonctionnement : [[game.systemes.materias.carrefour]].
 
