@@ -7,17 +7,21 @@ import vol from '../data/vol.json';
 import guides from '../data/guides.json';
 import collections from '../data/collections.json';
 import cartes from '../data/cartes.json';
-import instances from '../data/instances.json';
+import donneesInstances from '../data/instances.json';
+import type { Instance } from './instances';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Typé à la main : tant que instances.json est vide, le type déduit du fichier serait `never`.
+const instances = donneesInstances as unknown as Instance[];
+
 export { meta, chapitres, parcours, jobs, vol, guides, collections, instances };
+export type { Instance };
 
 export type Quete = (typeof parcours.items)[number]['quetes'][number] & { epopee?: boolean };
 export type Item = (typeof parcours.items)[number];
 export type Job = (typeof jobs)[number];
 export type Zone = (typeof vol)[number];
-export type Instance = (typeof instances)[number];
 export type Guide = (typeof guides)[number];
 export type EntreeCollection = (typeof collections.entrees)[number];
 export type FamilleCollection = (typeof collections.familles)[number];

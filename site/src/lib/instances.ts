@@ -1,7 +1,71 @@
 // État d'une page d'instance (difficulté, vue, rôle) et des pastilles du sommaire : fonctions pures, sans DOM ni stockage.
-import type { Role } from './schema.ts';
+import type { Role, Schema } from './schema.ts';
+import type { Quete } from './site.ts';
 
 export const CLE_ROLE = 'ff14g:role';
+
+// Forme de instances.json (fonction `assembler` de tools/instances.py, plus `brouillon` et `extension` de site_data.py).
+export type Fiab = 'O' | 'R' | 'V' | 'M' | '?';
+export type Consigne = { long: string; court: string };
+export type PhaseInstance = {
+  id: string;
+  titre: string;
+  quand: string;
+  fiab: Fiab;
+  /** Absente de la première difficulté (et pas `autre_instance`) : propre à cette difficulté. */
+  propre: boolean;
+  schema: Schema | null;
+  /** Les trois rôles, ou `tous` seul. */
+  consignes: Partial<Record<Role | 'tous', Consigne>>;
+};
+export type Boss = {
+  id: string;
+  nom: { fr: string; en: string };
+  /** Indice dans `trajet.points`, ou null. */
+  point: number | null;
+  /** `fichier` : recadrage sous public/cartes/ (« salles/… »), null sans carte. */
+  salle: { carte: string | null; x: number; y: number; cote: number; fichier: string | null };
+  /** Une seule partie sans titre quand la fiche donne `phases`. */
+  parties: { titre: string | null; phases: PhaseInstance[] }[];
+};
+export type EtapeDeblocage = { texte: string; fiab: Fiab } | { quete: Quete };
+export type Difficulte = {
+  cle: string;
+  difficile: boolean;
+  autre_instance: boolean;
+  renforts: boolean;
+  nom: { fr: string; en: string };
+  niv: number;
+  niv_sync: number;
+  il: number;
+  joueurs: number;
+  carte: string | null;
+  ouverture: Ouverture;
+  deblocage: EtapeDeblocage[];
+  trajet: { points: [number, number][]; consignes: Partial<Record<Role | 'tous', string>>; fiab: Fiab } | null;
+  boss: Boss[];
+};
+export type Instance = {
+  slug: string;
+  type: 'donjon' | 'defi' | 'raid';
+  nom: { fr: string; en: string };
+  ext: number;
+  extension: string;
+  niv: number;
+  patch: string;
+  maj: string;
+  brouillon: boolean;
+  difficultes: Difficulte[];
+};
+
+export const LIBELLE_TYPE: Record<Instance['type'], string> = { donjon: 'Donjon', defi: 'Défi', raid: 'Raid' };
+export const LIBELLE_DIFFICULTE: Record<string, string> = {
+  normal: 'Normal',
+  brutal: 'Brutal',
+  extreme: 'Extrême',
+  irreel: 'Irréel',
+  sadique: 'Sadique',
+};
 
 export type Vue = 'lire' | 'rappel';
 export type EtatPage = { d: string; vue: Vue; role: Role };
