@@ -23,6 +23,10 @@ export type Options = {
   changement: () => void;
   /** Message court à montrer au joueur. */
   message: (texte: string) => void;
+  /** Clés de stockage de la liste : locale, et copie du compte. Défaut : celles des coches. */
+  cles?: { locale: string; compte: string };
+  /** Messages montrés au joueur. Défaut : ceux des coches. */
+  messages?: { lecture: string; ecriture: string };
 };
 export type Coches = {
   source(): 'local' | 'compte';
@@ -56,6 +60,10 @@ export function stockageTardif(source: () => Storage): Stockage {
 
 export function creerCoches(o: Options): Coches {
   const { stockage, charger } = o;
+  const cleLocale = o.cles?.locale ?? CLE_FAIT;
+  const cleCompte = o.cles?.compte ?? CLE_FAIT_COMPTE;
+  const msgLecture = o.messages?.lecture ?? MSG_LECTURE;
+  const msgEcriture = o.messages?.ecriture ?? MSG_ECRITURE;
 
   const lire = (cle: string): string | null => {
     try {
@@ -88,9 +96,9 @@ export function creerCoches(o: Options): Coches {
   };
 
   const lireMode = (): 'local' | 'compte' => (charger && lire(CLE_MARQUEUR) === '1' ? 'compte' : 'local');
-  const lireLocale = (): string[] => nettoyerIds(json(CLE_FAIT));
+  const lireLocale = (): string[] => nettoyerIds(json(cleLocale));
   const lireCopie = (): { uid: string; ids: string[] } => {
-    const c = json(CLE_FAIT_COMPTE) as { uid?: unknown; ids?: unknown } | null;
+    const c = json(cleCompte) as { uid?: unknown; ids?: unknown } | null;
     return { uid: typeof c?.uid === 'string' ? c.uid : '', ids: nettoyerIds(c?.ids) };
   };
 
@@ -118,8 +126,8 @@ export function creerCoches(o: Options): Coches {
   };
 
   const enregistrer = (): void => {
-    if (mode === 'compte') ecrire(CLE_FAIT_COMPTE, JSON.stringify({ uid, ids: [...liste] }));
-    else ecrire(CLE_FAIT, JSON.stringify([...liste]));
+    if (mode === 'compte') ecrire(cleCompte, JSON.stringify({ uid, ids: [...liste] }));
+    else ecrire(cleLocale, JSON.stringify([...liste]));
   };
 
   // Demandes du joueur : la plus récente par identifiant, pour ne pas défaire une coche plus récente.
@@ -175,7 +183,7 @@ export function creerCoches(o: Options): Coches {
       if (ep !== epoque) return;
       if (!r) {
         retirerCle(CLE_MARQUEUR);
-        retirerCle(CLE_FAIT_COMPTE);
+        retirerCle(cleCompte);
         mode = 'local';
         changerEpoque();
         chargee = false;
@@ -192,7 +200,7 @@ export function creerCoches(o: Options): Coches {
       }
       o.changement();
     } catch {
-      if (ep === epoque) o.message(MSG_LECTURE);
+      if (ep === epoque) o.message(msgLecture);
     } finally {
       if (pendantLecture === demandes) pendantLecture = null;
     }
@@ -234,7 +242,7 @@ export function creerCoches(o: Options): Coches {
           // Sinon la lecture en vol réappliquerait la coche refusée.
           pendantLecture?.delete(id);
         }
-        o.message(MSG_ECRITURE);
+        o.message(msgEcriture);
         o.changement();
       } finally {
         if (ep === epoque && derniere.get(id) === mon) enCours.delete(id);
@@ -288,8 +296,8 @@ export function creerCoches(o: Options): Coches {
       const concerne =
         cle === null ||
         mode !== ancien ||
-        (mode === 'local' && cle === CLE_FAIT) ||
-        (mode === 'compte' && cle === CLE_FAIT_COMPTE);
+        (mode === 'local' && cle === cleLocale) ||
+        (mode === 'compte' && cle === cleCompte);
       if (!concerne) return;
       const ancienUid = chargee ? uid : '';
       if (mode !== ancien) {
