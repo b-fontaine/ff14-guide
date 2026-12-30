@@ -145,6 +145,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Accuracy Down | Malus de précision | Status 28 |
 | Blind | Cécité | Status 15 (« diminue la précision ») |
 | Esuna | Guérison | Action 126 |
+| Western La Noscea | Noscea occidentale | PlaceName 33 |
 
 Non trouvés : l'attaque de tir de Madison en brutal, que les guides appellent *In the Line of Fire* (aucune action de ce nom), et l'attaque des bras appelée *At World's End* (seul « World's End », Fin du monde, existe, sans lien prouvé avec ce combat) : non nommés dans la fiche.
 
@@ -159,6 +160,7 @@ Cartes `[O]` (XIVAPI Map) : `s1d1/00` (normal) et `s1d7/00` (brutal), SizeFactor
 
 Sastasha, mission 4 : niveau 15, synchronisé au 18, 4 joueurs `[O]` (cache du jeu).
 
+- Entrée en Noscea occidentale (*Western La Noscea*), 28, 21 `[R]` (CGW, infobox `entrance`). La description du donjon (CGW, texte du jeu) parle d'une grotte, *Sastasha Seagrot*, où entrent des pirates, les *Serpent Reavers* `[R]`.
 - Déblocage : quête d'épopée *It's Probably Pirates* (« Les tréfonds de Sastasha ») `[V]` (CGW `req-quest`, Thonky « unlocked during the level 15 Main Scenario Quest »).
 - Renforts (*Duty Support*) possibles `[V]` (CGW `modes = duty support` et tableau des quatre PNJ ; Thonky : « You can re-enter this dungeon later with the Duty Support system »).
 - Trois boss : Chopper (Trancheur), Captain Madison (capitaine Madison), rencontré deux fois, et Denn the Orcatoothed (Denn dent-d'orque), le dernier `[V]` (CGW objectifs et section Bosses, Thonky).
@@ -167,7 +169,7 @@ Parcours :
 
 - Après les ennemis proches de l'entrée, le chemin se sépare ; au sud, un cul-de-sac contient un mémo (*Bloody Memo*) qui donne la couleur du bon corail ; beaucoup de joueurs l'évitent ; on continue par l'ouest `[V]` (Thonky ; CGW : salle à l'écart du chemin, mémo en 17.6, 8.5).
 - Une zone ouverte avec des palourdes géantes (*Giant Clam*) ; CGW dit qu'elles ne sont pas à tuer `[R]`.
-- Pour faire venir le premier boss : toucher le bon des trois coraux (rouge, bleu, vert), qui fait apparaître un interrupteur (*Inconspicuous Switch*) ; un mauvais corail fait apparaître une méduse (*Cave Aurelia*) ; beaucoup de groupes essaient les coraux au hasard `[V]` (CGW, Thonky). Thonky ajoute qu'un mauvais corail empoisonne le joueur `[R]`. Après le boss, toucher l'interrupteur de nouveau ouvre la porte suivante `[V]` (CGW, Thonky).
+- Pour faire venir le premier boss : toucher le bon des trois coraux (rouge, bleu, vert), qui fait apparaître un interrupteur (*Inconspicuous Switch*) ; un mauvais corail fait apparaître une méduse (*Cave Aurelia*) ; beaucoup de groupes essaient les coraux au hasard `[V]` (CGW, Thonky). Toucher l'interrupteur fait venir Chopper `[V]` (CGW : « Pressing this switch will summon Chopper » ; Thonky : « When a player interacts with the Inconspicuous Switch, Chopper will attack »). Thonky ajoute qu'un mauvais corail empoisonne le joueur `[R]`. Après le boss, toucher l'interrupteur de nouveau ouvre la porte suivante `[V]` (CGW, Thonky).
 - Après la porte, Madison et deux pirates ; il s'enfuit quand sa vie baisse `[V]` (CGW, Thonky).
 - Une zone ouverte avec des salles à l'écart, que la plupart des groupes évitent `[V]`. Un pirate au sud lâche la clé des quartiers du capitaine (la salle du sud) ; dedans, un pirate lâche la clé de la porte *Waverider Gate* ; revenir et sortir au sud-ouest par cette porte `[V]` (CGW, Thonky).
 - Seconde rencontre avec Madison, qui s'enfuit encore ; puis une dernière salle d'ennemis ; Thonky conseille de longer la gauche pour éviter les ennemis du côté nord, CGW de n'attirer que ceux du chemin `[R]` chacun. Au sud-ouest, une cinématique, puis Denn `[V]` (CGW : « confront the last boss » ; Thonky : « To the southwest »).
@@ -175,12 +177,12 @@ Parcours :
 
 Chopper (Trancheur) :
 
-- Poil survolté (*Charged Whisker*) : zone circulaire autour du boss `[V]` (CGW, Thonky : « circle attack centered on itself », il l'utilise « periodically »). Thonky : ne pas rester dans la marque `[R]`. Paralysie pour qui est touché `[R]` (CGW, page du boss sur le même wiki). CGW : pas de dégâts `[R]`.
+- Poil survolté (*Charged Whisker*) : zone circulaire autour du boss, signalée au sol `[V]` (page du boss sur CGW : « telegraphed » ; Thonky : « the attack marker ») (CGW, Thonky : « circle attack centered on itself », il l'utilise « periodically »). Thonky : ne pas rester dans la marque `[R]`. Paralysie pour qui est touché `[R]` (CGW, page du boss sur le même wiki). CGW : pas de dégâts `[R]`.
 
 Captain Madison (capitaine Madison) :
 
 - Première rencontre : deux pirates l'accompagnent `[V]` (CGW, Thonky : deux *Shallowtail Reavers*). Thonky : tuer les deux pirates d'abord, puis Madison `[R]`. Il s'enfuit quand sa vie baisse `[V]`.
-- Seconde rencontre : deux pirates l'accompagnent ; Jet de sable (*Sandslinger*) inflige à sa cible principale un Malus de précision (*Accuracy Down*) qu'on peut dissiper `[R]` (CGW). À 50 % de sa vie (CGW) ou « when his health gets low » (Thonky), des chiens scorbutiques (*Scurvy Dog*) arrivent `[V]` pour les chiens. Thonky : s'occuper des chiens, puis revenir sur Madison `[R]`. Il s'enfuit de nouveau `[V]` (Thonky : « As before » ; CGW : on le combat de nouveau, puis le dernier boss).
+- Seconde rencontre : deux pirates l'accompagnent ; Jet de sable (*Sandslinger*) inflige à sa cible principale un Malus de précision (*Accuracy Down*) qu'on peut dissiper `[R]` (CGW). Thonky, conseil général pour tout le donjon : « The healer should use Esuna whenever anyone is afflicted by status ailments » (le soigneur utilise Guérison sur toute altération) `[R]`. À 50 % de sa vie (CGW) ou « when his health gets low » (Thonky), des chiens scorbutiques (*Scurvy Dog*) arrivent `[V]` pour les chiens. Thonky : s'occuper des chiens, puis revenir sur Madison `[R]`. Il s'enfuit de nouveau `[V]` (Thonky : « As before » ; CGW : on le combat de nouveau, puis le dernier boss).
 
 Denn the Orcatoothed (Denn dent-d'orque) :
 
@@ -190,7 +192,7 @@ Denn the Orcatoothed (Denn dent-d'orque) :
 
 ## sastasha-brutal
 
-Sastasha (brutal) (*Sastasha (Hard)*), mission 28 : niveau 50, IL 80, 4 joueurs `[O]` (cache du jeu). Donjon différent du normal : autres boss, autre carte (`s1d7/00`) `[O]` (cache du jeu, CGW).
+Sastasha (brutal) (*Sastasha (Hard)*), mission 28 : niveau 50, IL 80, 4 joueurs `[O]` (cache du jeu). Donjon différent du normal : autres boss, autre carte (`s1d7/00`) `[O]` (cache du jeu, CGW). Même entrée que le normal, en Noscea occidentale, 28, 21 `[R]` (CGW, infobox `entrance`).
 
 - Déblocage : quête *It's Definitely Pirates* (« Les oubliés de Sastasha »), donnée par Bloezoeng à Mor Dhona `[V]` (CGW `req-quest`, FFXIV Info « given by Bloezoeng – Mor Dhona (X:22, Y:8) »). FFXIV Info : après « The Ultimate Weapon » et Sastasha normal `[R]` ; le prérequis 70058 est confirmé par les données `[O]` (voir sastasha-noms).
 - Trois boss, dans cet ordre : Karlabos, Captain Madison (ancien capitaine Madison), Kraken `[V]` (CGW objectifs : Karlabos, « Clear the Pull », Madison, First Mate Haerstymm, Kraken ; Millenium : premier, deuxième, dernier boss ; FFXIV Info).
@@ -211,6 +213,7 @@ Captain Madison (ancien capitaine Madison) :
 
 Kraken :
 
+- Millenium (page 4) : « Dès le début du combat, vous pourrez remarquer de nombreuses crevasses desquelles jailliront deux parties ciblables du corps du Kraken » (bras et tentacules) `[R]`.
 - Des bras du Kraken (*Kraken's Arms*) et des tentacules sortent du sol ; détruire les bras, ignorer les tentacules `[V]` (CGW, FFXIV Info, Millenium). Les bras détruits reviennent `[V]` (FFXIV Info, Millenium). Un bras laissé trop longtemps fait de lourds dégâts (FFXIV Info : à sa cible et autour ; GameSkinny : a mené à un échec) ; Millenium : sinon le Kraken crée des tornades qui blessent tout le groupe `[R]` pour le détail. CGW : quand seuls le Kraken et les tentacules sont là, frapper le Kraken `[R]`.
 - Les tentacules attrapent un joueur et le projettent devant le Kraken `[V]` (GameSkinny, FFXIV Info, Millenium).
 - Tir d'encre (*Ink Jet*) : large zone devant le Kraken, qui inflige Cécité `[V]` (CGW, FFXIV Info, GameSkinny). Le soigneur retire la Cécité (Guérison) `[V]` (CGW, FFXIV Info). CGW : pas la peine de l'esquiver `[R]`.
