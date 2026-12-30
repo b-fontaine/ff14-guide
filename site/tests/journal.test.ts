@@ -64,3 +64,19 @@ test('purge : plus de 400 jours, vingt au plus', () => {
   const vieux = Array.from({ length: 30 }, (_, i) => `J2020-01-01|r${i}`);
   assert.equal(perimees(vieux, '2026-12-30').length, 20);
 });
+
+test('niveau le plus bas du jour : « +1 niveau » compte dès le premier soir', () => {
+  const j = lireJournal(['J2026-12-29|@niv=63', 'J2026-12-29|@niv=64']);
+  assert.equal(j.niveaux.get('2026-12-29'), 64);
+  assert.equal(j.niveauxBas.get('2026-12-29'), 63);
+  assert.equal(niveauxGagnes(j.niveaux, '2026-12-01', '2026-12-31', j.niveauxBas), 1);
+  // Un relevé d'avant la période l'emporte sur le plus bas du premier jour.
+  const k = lireJournal(['J2026-11-30|@niv=60', 'J2026-12-29|@niv=63', 'J2026-12-29|@niv=64']);
+  assert.equal(niveauxGagnes(k.niveaux, '2026-12-01', '2026-12-31', k.niveauxBas), 4);
+});
+
+test('niveau hors de 1 à 999 : entrée ignorée', () => {
+  const j = lireJournal(['J2026-12-29|@niv=99999', 'J2026-12-28|@niv=0', `J2026-12-27|@niv=${'9'.repeat(300)}`]);
+  assert.equal(j.niveaux.size, 0);
+  assert.equal(j.niveauxBas.size, 0);
+});

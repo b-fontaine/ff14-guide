@@ -18,7 +18,10 @@ export type Journal = {
   jours: Map<string, Set<string>>;
   semaines: Map<string, Set<string>>;
   soirs: Set<string>;
+  /** Plus haut niveau relevé chaque jour. */
   niveaux: Map<string, number>;
+  /** Plus bas niveau relevé chaque jour. */
+  niveauxBas: Map<string, number>;
 };
 
 export const entreeJour = (jour: string, id: string): string => `J${jour}|${id}`;
@@ -47,7 +50,10 @@ function lireEntree(brut: string): Entree | null {
   if (lettre === 'S') return MOTIF_ID.test(reste) ? { sorte: 'semaine', date, id: reste } : null;
   if (reste === '@soir') return { sorte: 'soir', date };
   const niveau = MOTIF_NIVEAU.exec(reste);
-  if (niveau) return { sorte: 'niveau', date, niveau: Number(niveau[1]) };
+  if (niveau) {
+    const n = Number(niveau[1]);
+    return n >= 1 && n <= 999 ? { sorte: 'niveau', date, niveau: n } : null;
+  }
   return MOTIF_ID.test(reste) ? { sorte: 'jour', date, id: reste } : null;
 }
 
@@ -58,14 +64,17 @@ function ajouter(table: Map<string, Set<string>>, cle: string, id: string): void
 }
 
 export function lireJournal(ids: Iterable<string>): Journal {
-  const j: Journal = { jours: new Map(), semaines: new Map(), soirs: new Set(), niveaux: new Map() };
+  const j: Journal = { jours: new Map(), semaines: new Map(), soirs: new Set(), niveaux: new Map(), niveauxBas: new Map() };
   for (const brut of ids) {
     const e = lireEntree(brut);
     if (!e) continue;
     if (e.sorte === 'jour') ajouter(j.jours, e.date, e.id);
     else if (e.sorte === 'semaine') ajouter(j.semaines, e.date, e.id);
     else if (e.sorte === 'soir') j.soirs.add(e.date);
-    else j.niveaux.set(e.date, Math.max(e.niveau, j.niveaux.get(e.date) ?? 0));
+    else {
+      j.niveaux.set(e.date, Math.max(e.niveau, j.niveaux.get(e.date) ?? 0));
+      j.niveauxBas.set(e.date, Math.min(e.niveau, j.niveauxBas.get(e.date) ?? Infinity));
+    }
   }
   return j;
 }
@@ -91,9 +100,10 @@ export function soireesDuMois(soirs: Set<string>, mois: string): number {
 
 /**
  * Plus haut niveau relevé dans [debut, fin] moins le plus haut relevé avant `debut` ;
- * sans relevé avant, moins le premier relevé de la période. Jamais négatif.
+ * sans relevé avant, moins le relevé du premier jour de la période, pris dans `bas` (plus bas du jour) s'il est
+ * fourni, sinon dans `niveaux`. Jamais négatif.
  */
-export function niveauxGagnes(niveaux: Map<string, number>, debut: string, fin: string): number {
+export function niveauxGagnes(niveaux: Map<string, number>, debut: string, fin: string, bas?: Map<string, number>): number {
   let avant: number | null = null;
   let haut: number | null = null;
   let premier: { jour: string; niveau: number } | null = null;
@@ -105,7 +115,7 @@ export function niveauxGagnes(niveaux: Map<string, number>, debut: string, fin: 
     }
   }
   if (haut === null || premier === null) return 0;
-  return Math.max(0, haut - (avant ?? premier.niveau));
+  return Math.max(0, haut - (avant ?? bas?.get(premier.jour) ?? premier.niveau));
 }
 
 /** Sur les jours donnés : combien de fois le rendez-vous est fait, sur combien de soirs joués. */
