@@ -362,3 +362,12 @@ def test_cartes_des_instances_une_carte_publiee_perd_la_marque_de_brouillon():
     cartes = {}
     cartes_des_instances(cartes, [_inst(True, "w1fa/00"), _inst(False, "w1fa/00")])
     assert cartes == {"w1fa/00": {"fichier": "w1fa-00.webp", "lieu": "Donjon w1fa/00"}}
+
+
+def test_cartes_des_instances_carte_d_etage_d_une_salle():
+    inst = _inst(False, "w1d1/03")
+    inst["difficultes"][0]["boss"] = [{"salle": {"carte": "w1d1/02"}}, {"salle": None}, {"salle": {"carte": "w1d1/03"}}]
+    cartes = {}
+    cartes_des_instances(cartes, [inst])
+    assert cartes == {"w1d1/03": {"fichier": "w1d1-03.webp", "lieu": "Donjon w1d1/03"},
+                      "w1d1/02": {"fichier": "w1d1-02.webp", "lieu": "Donjon w1d1/03"}}

@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#donjons
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour", "game.instances.sastasha.carrefour", "game.instances.mille-gueules-de-toto-rak.carrefour", "game.instances.hypogee-de-tam-tara.carrefour", "game.instances.bivouac-de-brayflox.carrefour", "game.instances.manoir-des-haukke.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour", "game.instances.sastasha.carrefour", "game.instances.mille-gueules-de-toto-rak.carrefour", "game.instances.hypogee-de-tam-tara.carrefour", "game.instances.bivouac-de-brayflox.carrefour", "game.instances.manoir-des-haukke.carrefour", "game.instances.mines-de-clochecuivre.carrefour"]
 ---
 
 Un donjon est un contenu à 4 joueurs. Notes du sujet :
@@ -29,5 +29,6 @@ Un donjon est un contenu à 4 joueurs. Notes du sujet :
 - [[game.instances.hypogee-de-tam-tara.carrefour]] : L'Hypogée de Tam-Tara, guide de combat du normal et du brutal.
 - [[game.instances.bivouac-de-brayflox.carrefour]] : le Bivouac de Brayflox, normal et brutal, avec son guide de combat sur le site.
 - [[game.instances.manoir-des-haukke.carrefour]] : le Manoir des Haukke, guide de combat du normal et du brutal.
+- [[game.instances.mines-de-clochecuivre.carrefour]] : les Mines de Clochecuivre, guide de combat du normal et du brutal.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.raids.carrefour]], [[game.glossaire.lexique.carrefour]].

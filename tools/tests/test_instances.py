@@ -495,3 +495,69 @@ def test_assembler_premiere_difficulte_inconnue():
     propres = [{p["id"] for b in d["boss"] for pa in b["parties"] for p in pa["phases"] if p["propre"]}
                for d in inst["difficultes"]]
     assert propres == [set(), {"clou4"}]
+
+
+# --- carte d'étage : un donjon à plusieurs étages a une carte par étage, le jeu n'en donne qu'une par mission
+
+def test_carte_de_difficulte_valide():
+    f = fiche_valide()
+    f["difficultes"]["normal"]["carte"] = "w1fa/03"
+    f["difficultes"]["normal"]["boss"][0]["salle"]["carte"] = "w1fa/02"
+    assert valider(f, NOM, OK) == []
+
+
+@pytest.mark.parametrize("carte", ["w1fa", "W1FA/03", "../w1fa/03", 3, ""])
+def test_carte_de_difficulte_mal_formee(carte):
+    f = fiche_valide()
+    f["difficultes"]["normal"]["carte"] = carte
+    assert any("normal : carte" in e for e in valider(f, NOM, OK))
+
+
+def test_carte_de_salle_mal_formee():
+    f = fiche_valide()
+    f["difficultes"]["normal"]["boss"][0]["salle"]["carte"] = "w1fa"
+    assert any("boss ifrit : salle carte" in e for e in valider(f, NOM, OK))
+
+
+def test_assembler_carte_d_etage():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["carte"] = "w1fa/03"
+    inst, avert = assembler_trois(f)
+    normal, brutal = inst["difficultes"][0], inst["difficultes"][1]
+    assert avert == []
+    assert normal["carte"] == "w1fa/03"
+    assert normal["boss"][0]["salle"]["carte"] == "w1fa/03"
+    assert normal["boss"][0]["salle"]["fichier"].startswith("salles/w1fa-03_")
+    assert brutal["carte"] == "w1fa/00"          # sans champ : la carte du jeu
+
+
+def test_assembler_carte_de_salle():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["carte"] = "w1fa/03"
+    f["difficultes"]["normal"]["boss"][0]["salle"]["carte"] = "w1fa/02"
+    inst, avert = assembler_trois(f)
+    salle = inst["difficultes"][0]["boss"][0]["salle"]
+    assert avert == []
+    assert inst["difficultes"][0]["carte"] == "w1fa/03"
+    assert salle["carte"] == "w1fa/02" and salle["fichier"].startswith("salles/w1fa-02_")
+
+
+def test_assembler_carte_d_un_autre_territoire_ignoree():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["carte"] = "s1d1/00"
+    f["difficultes"]["normal"]["boss"][0]["salle"]["carte"] = "s1d1/01"
+    inst, avert = assembler_trois(f)
+    normal = inst["difficultes"][0]
+    assert normal["carte"] == "w1fa/00" and normal["boss"][0]["salle"]["carte"] == "w1fa/00"
+    assert len(avert) == 2 and all("autre territoire" in a for a in avert)
+
+
+def test_assembler_carte_d_etage_sans_carte_du_jeu():
+    f = fiche_trois()
+    f["difficultes"]["normal"]["carte"] = "w1fa/03"
+    missions = copy.deepcopy(MISSIONS)
+    missions[56]["carte"] = ""
+    inst, avert = assembler(f, missions, quete=lambda i: None, coche=lambda i: None, epopee=lambda c: None)
+    normal = inst["difficultes"][0]
+    assert normal["carte"] == "" and normal["boss"][0]["salle"]["fichier"] is None
+    assert any("autre territoire" in a and "aucune" in a for a in avert)

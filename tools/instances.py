@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from cartes import COTE_MIN, nom_recadrage
+from cartes import COTE_MIN, nom_fichier, nom_recadrage
 from kb_check import anchors_of
 
 DIFFICULTES = ("normal", "brutal", "extreme", "irreel", "sadique")
@@ -70,6 +70,18 @@ def _entier(v):
 
 def _texte(v):
     return isinstance(v, str) and v.strip() != ""
+
+
+def _carte(v, ou, champ, err):
+    """Identifiant de carte (« w1d1/03 ») : la carte d'un étage, à la place de celle que le jeu donne à la mission."""
+    try:
+        nom_fichier(v)
+    except (TypeError, ValueError):
+        err.append(f"{ou} : {champ} {v!r} n'est pas un identifiant de carte (forme « w1d1/03 »)")
+
+
+def _meme_territoire(carte, reference):
+    return bool(reference) and carte.split("/")[0] == reference.split("/")[0]
 
 
 def _pourcent(v, ou, champ, err):
@@ -275,6 +287,8 @@ def _boss(b, ou_diff, nb_points, phases, cites, ancre_existe, err):
             if min(s["x"], s["y"]) - moitie < 0 or max(s["x"], s["y"]) + moitie > 100:
                 err.append(f"{ou} : salle (x {s['x']}, y {s['y']}, cote {cote}) sort de l'image : "
                            "x et y doivent rester à cote/2 au moins des bords")
+        if "carte" in s:
+            _carte(s["carte"], ou, "salle carte", err)
     if "point" in b:
         p = b["point"]
         if not _entier(p) or not 0 <= p < nb_points:
@@ -305,6 +319,8 @@ def _difficulte(nom, d, phases, cites, ancre_existe, err):
     for champ in ("renforts", "autre_instance"):
         if champ in d and not isinstance(d[champ], bool):
             err.append(f"{nom} : {champ} doit être un booléen")
+    if "carte" in d:
+        _carte(d["carte"], nom, "carte", err)
     etapes = d.get("deblocage", [])
     if not isinstance(etapes, list):
         err.append(f"{nom} : deblocage doit être une liste")
@@ -409,11 +425,25 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
                 avert.append(f"{cle} : la quête {o['id']} ({o['fr']}) ouvre la mission « {m['fr']} » "
                              "mais n'est pas dans le déblocage")
         trajet = d.get("trajet")
+        carte = m["carte"]
+        if "carte" in d:
+            if _meme_territoire(d["carte"], m["carte"]):
+                carte = d["carte"]
+            else:
+                avert.append(f"{cle} : carte {d['carte']} d'un autre territoire que celle du jeu "
+                             f"({m['carte'] or 'aucune'}), ignorée")
         boss = []
         for b in d["boss"]:
             s = b.get("salle")
-            salle = ({"carte": m["carte"], "x": s["x"], "y": s["y"], "cote": s["cote"],
-                      "fichier": "salles/" + nom_recadrage(m["carte"], s) if m["carte"] else None} if s else None)
+            carte_salle = carte
+            if s and "carte" in s:
+                if _meme_territoire(s["carte"], m["carte"]):
+                    carte_salle = s["carte"]
+                else:
+                    avert.append(f"{cle} / boss {b['id']} : carte de salle {s['carte']} d'un autre territoire "
+                                 f"que celle du jeu ({m['carte'] or 'aucune'}), ignorée")
+            salle = ({"carte": carte_salle, "x": s["x"], "y": s["y"], "cote": s["cote"],
+                      "fichier": "salles/" + nom_recadrage(carte_salle, s) if carte_salle else None} if s else None)
             parties = ([{"titre": p.get("titre"), "phases": p["phases"]} for p in b["parties"]]
                        if "parties" in b else [{"titre": None, "phases": b["phases"]}])
             boss.append({"id": b["id"], "nom": b["nom"], "point": b.get("point"), "salle": salle,
@@ -423,7 +453,7 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
         difficultes.append({
             "cle": cle, "difficile": cle in DIFFICILES, "autre_instance": bool(d.get("autre_instance", False)),
             "renforts": bool(d.get("renforts", False)), "nom": {"fr": m["fr"], "en": m["en"]},
-            "niv": m["niv"], "niv_sync": m["niv_sync"], "il": m["il"], "joueurs": m["joueurs"], "carte": m["carte"],
+            "niv": m["niv"], "niv_sync": m["niv_sync"], "il": m["il"], "joueurs": m["joueurs"], "carte": carte,
             "ouverture": {"niv": m["niv"], "chapitre": max(chapitre, chap_epopee or 0), "epopee": chap_epopee,
                           "coche": derniere_coche, "quetes": nb_quetes},
             "deblocage": etapes,

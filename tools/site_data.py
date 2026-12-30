@@ -274,6 +274,8 @@ def cartes_des_instances(cartes, instances):
                 continue
             for d in inst["difficultes"]:
                 lieux = [(d["carte"], d["nom"]["fr"])]
+                # la salle d'un boss peut être recadrée dans la carte d'un autre étage : cartes.py doit l'avoir
+                lieux += [(b["salle"]["carte"], d["nom"]["fr"]) for b in d.get("boss", []) if b.get("salle")]
                 lieux += [(e["quete"]["carte"], e["quete"]["lieu"]) for e in d["deblocage"] if "quete" in e]
                 for carte, lieu in lieux:
                     if carte and carte not in cartes:

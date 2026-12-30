@@ -1,0 +1,415 @@
+# Les Mines de Clochecuivre : donjon d'épopée (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-mines-de-clochecuivre.md (clochecuivre-noms, clochecuivre-normal, clochecuivre-brutal).
+# Chaque donjon a trois étages, donc trois cartes (w1d1/01 à /03, w1d6/01 à /03) ; le jeu ne rattache à la mission
+# que celle du rez-de-sol. La fiche prend la carte du 2e sous-sol (`carte`), qui montre aussi les étages du dessus
+# en estompé ; la salle d'un boss du 1er sous-sol est recadrée dans la carte de son étage (`salle.carte`).
+# Trajet et salles : repères posés à l'œil sur ces cartes (2048 × 2048, SizeFactor 200). Les salles des boss du
+# normal viennent des coordonnées du Console Games Wiki (Kottos 12.1, 9.4 ; Ichorous Ire 11.8, 13.5 ;
+# Gyges 9.2, 11.3). Le départ n'est situé par aucune source : salle du rez-de-sol la plus éloignée du monte-charge.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: mines-de-clochecuivre
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 3
+    renforts: true
+    carte: "w1d1/03"
+    deblocage:
+      - {quete: 66196}
+    trajet:
+      points:
+        # --- rez-de-sol (estompé sur la carte)
+        - [24.6, 33.5]   # 0 départ
+        - [26.4, 33.2]
+        - [27.5, 31.4]
+        - [28.6, 30.0]   # 3 première salle : la petite clef
+        - [30.0, 29.4]   # 4 porte verrouillée
+        - [31.0, 29.7]   # 5 premier monte-charge
+        # --- 1er sous-sol (estompé sur la carte)
+        - [33.2, 29.6]
+        - [35.2, 29.4]
+        - [36.3, 30.9]
+        - [37.9, 32.6]   # 9 embranchement : la salle du sud ne sert à rien
+        - [40.5, 33.3]
+        - [42.5, 33.9]
+        - [44.5, 34.5]
+        - [44.4, 32.0]
+        - [44.5, 30.4]   # 14 embranchement : la salle de l'ouest ne sert à rien
+        - [45.8, 28.4]
+        - [46.9, 27.7]
+        - [49.5, 28.6]
+        - [51.5, 28.8]
+        - [51.7, 31.5]
+        - [51.2, 32.7]
+        - [49.8, 33.6]
+        - [50.3, 35.9]   # 22 cul-de-sac : poudre, chambre de la mine, détonateur
+        - [52.7, 35.9]
+        - [54.4, 35.8]
+        - [54.3, 38.5]
+        - [54.2, 41.2]   # 26 Cottos l'irascible
+        - [54.3, 44.0]
+        - [54.4, 46.3]
+        - [54.8, 48.2]
+        - [55.5, 49.6]   # 30 second monte-charge
+        # --- 2e sous-sol
+        - [55.9, 51.5]
+        - [56.0, 54.0]   # 32 croisement : un grenado explosif à l'ouest, un autre à l'est
+        - [56.0, 55.6]
+        - [53.6, 56.4]
+        - [53.4, 59.0]
+        - [52.5, 61.1]   # 36 ire ichoreuse
+        - [50.5, 61.0]
+        - [49.2, 61.1]
+        - [48.6, 61.9]
+        - [48.0, 62.6]
+        - [47.85, 63.5]
+        - [47.6, 64.4]
+        - [46.6, 64.8]
+        - [45.6, 64.5]
+        - [45.0, 64.3]
+        - [44.3, 63.3]
+        - [44.5, 62.3]
+        - [44.5, 61.0]
+        - [43.2, 60.4]
+        - [42.0, 60.5]
+        - [41.4, 59.7]
+        - [40.6, 58.4]
+        - [40.4, 57.2]
+        - [41.0, 55.6]
+        - [40.7, 54.0]
+        - [40.5, 52.5]
+        - [40.2, 50.4]   # 57 Gygès l'invulnérable
+      consignes:
+        tous: "Le donjon descend sur trois étages ; la carte montre les deux premiers en estompé. Dans la première salle, un ennemi lâche une petite clef (Tiny Key) : elle ouvre la porte verrouillée. Montez tous dans le monte-charge avant d'actionner son levier. Plus bas, le passage est bouché trois fois : ramassez deux amas de poudre (Firesand), mettez-les dans la chambre de la mine (Powder Chamber), puis actionnez le détonateur (Blasting Device). Avant le premier boss, les deux amas sont dans la salle en cul-de-sac. Après lui, sa petite clef ouvre la porte, puis un second monte-charge descend. Au dernier étage, les deux amas sont lâchés par deux grenados explosifs (Blasting Cap), dans les salles à l'ouest et à l'est du croisement. Ensuite, un amas se ramasse dans le couloir avant le deuxième boss, et un autre apparaît après sa défaite. Deux fois en chemin, un hécatonchire sort d'un mur. Les deux embranchements de l'étage du milieu ne mènent à aucun coffre."
+      fiab: V
+      source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    boss:
+      - id: cottos
+        nom: {fr: "Cottos l'irascible", en: "Kottos"}
+        # Salle ronde du 1er sous-sol (rayon ≈ 1,4 % de l'image), recadrée dans la carte de son étage :
+        # dans le recadrage, un disque de rayon ≈ 17,5 % centré en 50, 50.
+        salle: {x: 54.2, y: 41.2, cote: 8, carte: "w1d1/02"}
+        point: 26
+        phases: [cottos-claque, cottos-bond, cottos-coup, cottos-catapulte]
+      - id: ire
+        nom: {fr: "ire ichoreuse", en: "Ichorous Ire"}
+        # Salle ronde (rayon ≈ 1,6 %) : dans le recadrage, un disque de rayon ≈ 20 % centré en 50, 50.
+        salle: {x: 52.5, y: 61.1, cote: 8}
+        point: 36
+        phases: [ire-dispersion, ire-sirop, ire-mitose]
+      - id: gyges
+        nom: {fr: "Gygès l'invulnérable", en: "Gyges the Great"}
+        # Salle ronde (rayon ≈ 1,9 %) : dans le recadrage, un disque de rayon ≈ 23 % centré en 50, 50.
+        salle: {x: 40.2, y: 50.4, cote: 8}
+        point: 57
+        phases: [gyges-claque, gyges-swing, gyges-fracas, gyges-coup]
+
+  brutal:
+    mission: 18
+    autre_instance: true
+    carte: "w1d6/03"
+    deblocage:
+      - {quete: 66752}
+    # Pas de trajet : aucune source lue ne décrit le parcours du brutal.
+    boss:
+      - id: instigateur
+        nom: {fr: "hécatonchire instigateur", en: "Hecatoncheir Mastermind"}
+        # Aucune source ne donne ses coordonnées. La carte du 1er sous-sol (w1d6/02) porte l'inscription
+        # « The Screaming Dark » le long d'une passerelle étroite et coudée, et le premier objectif du donjon est
+        # « Clear the Screaming Dark » ; la même inscription nomme la salle de Kottos sur la carte du normal.
+        # Lecture à l'œil d'une inscription en alphabet éorzéen, à faire relire par le propriétaire.
+        # Dans le recadrage, la passerelle part vers 38, 25 (nord-ouest), file à l'est jusqu'en 74, 25, descend
+        # en 74, 45, revient en biais vers 54, 54 puis 52, 65, et finit vers 35, 80 (sud).
+        salle: {x: 57.3, y: 43.8, cote: 8, carte: "w1d6/02"}
+        phases: [instigateur-feu, instigateur-flambo, instigateur-renforts]
+      - id: gogmagolem
+        nom: {fr: "Gogmagolem", en: "Gogmagolem"}
+        # Coordonnées entières du CGW (11, 13) : elles recouvrent la grotte que la carte nomme « The Crying Dark »
+        # (x 50.5 à 54.2, y 58.5 à 63.2 de l'image), et le deuxième objectif est « Clear the Crying Dark ».
+        # Dans le recadrage, la grotte tient entre x 25 et 71, y 19 et 78 ; sa sortie est à l'ouest.
+        salle: {x: 52.5, y: 61.0, cote: 8}
+        parties:
+          - titre: "Gogmagolem"
+            phases: [gogmagolem-bombe, gogmagolem-elementaires, gogmagolem-bombes, gogmagolem-ligne]
+          - titre: "Biggy"
+            phases: [biggy]
+      - id: ouranos
+        nom: {fr: "Ouranos", en: "Ouranos"}
+        # Coordonnées entières du CGW (9, 11) : la grande grotte du nord-ouest, la seule avec du sable
+        # (x 37 à 42.3, y 47.2 à 54 de l'image ; sable centré vers 39.5, 50.2).
+        # Dans le recadrage, la grotte tient entre x 20 et 79, y 12 et 88 ; le sable est centré vers 48, 46.
+        salle: {x: 39.7, y: 50.6, cote: 9}
+        phases: [ouranos-ver, ouranos-frappe, ouranos-attaque, ouranos-renforts]
+
+phases:
+  # --- normal
+  cottos-claque:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    consignes:
+      tank: {long: "Grande claque (Grand Slam) : un gros coup pour vous seul, annoncé par un grand cercle rouge autour de vous. Utilisez une action défensive avant qu'il ne tombe.", court: "Gros coup : action défensive"}
+      soin: {long: "Grande claque (Grand Slam) frappe fort le tank, et lui seul : remontez sa vie avant que le coup ne tombe.", court: "Tank bien en vie avant le coup"}
+      dps: {long: "Grande claque (Grand Slam) ne vise que le tank : rien à faire pour vous.", court: "Coup pour le tank : rien à faire"}
+
+  cottos-bond:
+    titre: "Les trois grands cercles"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    # Place des cercles et du coin sûr : indicative. Les sources disent seulement trois très grands cercles
+    # et un petit espace sûr au bord de la salle.
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 41, r: 10}
+        - {forme: cercle, x: 42, y: 55, r: 10}
+        - {forme: cercle, x: 58, y: 55, r: 10}
+      surs: [{x: 35.5, y: 45, r: 3}]
+    consignes:
+      tous: {long: "Bond soudain (Lumbering Leap) : Cottos saute, et trois très grands cercles couvrent presque toute la salle. Il ne reste qu'un petit coin sûr, au bord : repérez-le et allez-y avant que les cercles n'éclatent.", court: "3 grands cercles : petit coin au bord"}
+
+  cottos-coup:
+    titre: "Le cône"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 60, rayon: 18}
+    consignes:
+      tous: {long: "Coup colossal (Colossal Slam) : une grande zone en cône part de Cottos vers un joueur pris au hasard, jusqu'au bout de la salle. Sortez du cône.", court: "Cône vers un joueur : sortez-en"}
+
+  cottos-catapulte:
+    titre: "Le rocher"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    consignes:
+      tank: {long: "Catapulte (Catapult) : Cottos lance un rocher sur un joueur pris au hasard. Rien ne l'annonce au sol et les dégâts sont modérés : il n'y a rien à esquiver.", court: "Rocher sur un joueur : rien à esquiver"}
+      soin: {long: "Catapulte (Catapult) : Cottos lance un rocher sur un joueur pris au hasard, sans marque au sol. Les dégâts sont modérés : soignez le joueur touché.", court: "Rocher sur un joueur : soignez-le"}
+      dps: {long: "Catapulte (Catapult) : Cottos lance un rocher sur un joueur pris au hasard. Rien ne l'annonce au sol et les dégâts sont modérés : il n'y a rien à esquiver.", court: "Rocher sur un joueur : rien à esquiver"}
+
+  ire-dispersion:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    consignes:
+      tank: {long: "Dispersion de liquide (Fluid Spread) : un gros coup pour vous seul. Utilisez une action défensive avant qu'il ne tombe.", court: "Gros coup : action défensive"}
+      soin: {long: "Dispersion de liquide (Fluid Spread) frappe fort le tank, et lui seul : gardez sa vie haute.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Dispersion de liquide (Fluid Spread) ne vise que le tank : rien à faire pour vous.", court: "Coup pour le tank : rien à faire"}
+
+  ire-sirop:
+    titre: "Le cercle sous les pieds"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    consignes:
+      tous: {long: "Sirop (Syrup) : un cercle apparaît au sol sous un joueur. S'il est sous vos pieds, sortez-en.", court: "Cercle sous vos pieds : sortez"}
+
+  ire-mitose:
+    titre: "Le boss se divise"
+    quand: "Quand sa vie a baissé de moitié, d'après une source"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    # Disposition indicative : un Z qui passe par le centre, d'après la seule description lue (Gamer Escape).
+    schema:
+      dangers:
+        - {forme: cercle, x: 40, y: 40, r: 5}
+        - {forme: cercle, x: 60, y: 40, r: 5}
+        - {forme: cercle, x: 50, y: 50, r: 5}
+        - {forme: cercle, x: 40, y: 60, r: 5}
+        - {forme: cercle, x: 60, y: 60, r: 5}
+    consignes:
+      tous: {long: "Mitose (Divide) : l'ire se divise en gouttes ichoreuses (Ichorous Drip), qui se répartissent dans la salle. Chacune fait éclater un cercle autour d'elle (Éclatement, Burst) : placez-vous entre les cercles. Les gouttes ne peuvent pas être ciblées.", court: "Gouttes : restez entre les cercles"}
+
+  gyges-claque:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    consignes:
+      tank: {long: "Grande claque (Grand Slam) : le même gros coup que chez Cottos, pour vous seul. Utilisez une action défensive avant qu'il ne tombe.", court: "Gros coup : action défensive"}
+      soin: {long: "Grande claque (Grand Slam) frappe fort le tank, et lui seul : remontez sa vie avant que le coup ne tombe.", court: "Tank bien en vie avant le coup"}
+      dps: {long: "Grande claque (Grand Slam) ne vise que le tank : rien à faire pour vous.", court: "Coup pour le tank : rien à faire"}
+
+  gyges-swing:
+    titre: "L'anneau : tout contre le boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 6, r_ext: 23}
+      surs: [{x: 50, y: 50, r: 6}]
+    consignes:
+      tous: {long: "Swing gigantesque (Gigantic Swing) : un immense anneau couvre toute la salle, sauf tout contre Gygès. Le seul endroit sûr est sous lui : collez-vous à lui.", court: "Anneau : collez-vous au boss"}
+
+  gyges-fracas:
+    titre: "Les cercles : loin du boss"
+    quand: "Après l'anneau"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    # Les cinq cercles du bord sont répartis régulièrement, à titre indicatif : les sources donnent leur nombre,
+    # pas leur place.
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: cercle, x: 50, y: 34, r: 6}
+        - {forme: cercle, x: 65.2, y: 45.1, r: 6}
+        - {forme: cercle, x: 59.4, y: 62.9, r: 6}
+        - {forme: cercle, x: 40.6, y: 62.9, r: 6}
+        - {forme: cercle, x: 34.8, y: 45.1, r: 6}
+    consignes:
+      tous: {long: "Fracas gigantesque (Gigantic Smash) : Gygès revient au centre de la salle. Un cercle éclate autour de lui et cinq autres au bord : éloignez-vous de lui, puis placez-vous entre les cercles.", court: "Loin du boss, entre les cercles"}
+
+  gyges-coup:
+    titre: "Le cône"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 60, rayon: 23}
+    consignes:
+      tous: {long: "Coup colossal (Colossal Slam) : comme chez Cottos, une grande zone en cône part du boss vers un joueur pris au hasard. Sortez du cône.", court: "Cône vers un joueur : sortez-en"}
+
+  # --- brutal
+  instigateur-feu:
+    titre: "La passerelle prend feu"
+    quand: "À intervalles, trois fois en tout"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    # Pas de schéma : aucune source ne dit quelle portion brûle d'abord ni dans quel sens on avance.
+    consignes:
+      tank: {long: "À intervalles, l'instigateur met le feu à une portion de la passerelle, sous lui et derrière lui. Emmenez-le plus loin, jusqu'au coude suivant, avant que le feu ne prenne. Trois portions brûlent en tout.", court: "Feu : boss au coude suivant"}
+      soin: {long: "À intervalles, l'instigateur met le feu à une portion de la passerelle. Avancez avec le groupe jusqu'au coude suivant avant que le feu ne prenne. Trois portions brûlent en tout : à la fin, il reste très peu de place.", court: "Feu : avancez au coude suivant"}
+      dps: {long: "À intervalles, l'instigateur met le feu à une portion de la passerelle. Avancez avec le groupe jusqu'au coude suivant avant que le feu ne prenne. Trois portions brûlent en tout : à la fin, il reste très peu de place.", court: "Feu : avancez au coude suivant"}
+
+  instigateur-flambo:
+    titre: "Le flambo"
+    quand: "À chaque fois que le feu prend"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tank: {long: "À chaque embrasement, un flambo (Flambeau), une bombe, apparaît au bout de la passerelle et avance vers le feu. Les DPS doivent le tuer aussitôt : gardez le boss et les autres ennemis sur vous.", court: "Flambo : laissez-le aux DPS"}
+      soin: {long: "À chaque embrasement, un flambo (Flambeau), une bombe, apparaît au bout de la passerelle et avance vers le feu. S'il l'atteint, ou si on le laisse faire, il explose (Auto-destruction, Self-destruct) et tue tout le groupe : aucun soin n'y peut rien, il doit mourir avant.", court: "Flambo : il doit mourir avant"}
+      dps: {long: "À chaque embrasement, un flambo (Flambeau), une bombe, apparaît au bout de la passerelle et avance vers le feu. Laissez tout le reste et tuez-le aussitôt : s'il atteint le feu, ou si on le laisse faire, il explose (Auto-destruction, Self-destruct) et tue tout le groupe. Au besoin, étourdissez-le.", court: "Flambo : tuez-le tout de suite !"}
+
+  instigateur-renforts:
+    titre: "Les renforts"
+    quand: "Dès le début, puis après le 2e et le 3e feu"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tank: {long: "Des rebuts des mines (Mining Dross) attendent sur la passerelle, par groupes de trois ; plus tard, des hécatonchires de renfort arrivent. Prenez-les tous sur vous.", court: "Renforts : prenez-les sur vous"}
+      soin: {long: "Des rebuts des mines (Mining Dross) attendent sur la passerelle, et des hécatonchires de renfort arrivent plus tard ; le tank les prend sur lui. Le vrai danger reste le feu et le flambo.", court: "Renforts : le tank encaisse plus"}
+      dps: {long: "Des rebuts des mines (Mining Dross) attendent sur la passerelle, et des hécatonchires de renfort arrivent plus tard. Éliminez-les avec vos attaques de zone, mais le flambo passe toujours avant.", court: "Renforts en zone, flambo d'abord"}
+
+  gogmagolem-bombe:
+    titre: "La bombe perforatrice"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    # Détonateur à l'est et tank à l'ouest, près de la sortie : d'après Gamer Escape seul (GameSkinny place
+    # le tank « sur les rails ») ; le texte ne donne donc pas d'orientation.
+    schema:
+      boss: {x: 50, y: 45}
+      objets: [{x: 66, y: 50, etiquette: "détonateur"}]
+      fleches: [[64, 50, 54, 47]]
+      roles: {tank: [[32, 52]]}
+    consignes:
+      tank: {long: "Vos coups ne font presque rien à Gogmagolem, et il va et vient dans la salle sans vous suivre. Gardez tout de même son attention et tenez-vous à l'écart du groupe : ses attaques partent vers vous.", court: "À l'écart du groupe : il vous vise"}
+      soin: {long: "Les coups des joueurs ne font presque rien à Gogmagolem : ce sont les bombes perforatrices (Waymaker Bomb), posées sur son trajet par un DPS, qui le blessent. Restez à l'écart du tank, que les attaques du boss visent.", court: "Restez à l'écart du tank"}
+      dps: {long: "Un DPS, désigné à l'avance, actionne le détonateur amélioré (Improved Blasting Device) : une bombe perforatrice (Waymaker Bomb) apparaît. Ramassez-la et posez-la sur le trajet de Gogmagolem, un peu devant lui, quand le jeu annonce qu'elle va exploser dans 5 secondes. C'est elle qui le blesse : recommencez dès que le détonateur revient.", court: "Bombe sur le trajet du boss"}
+
+  gogmagolem-elementaires:
+    titre: "Les élémentaires"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tank: {long: "Des élémentaires incandescents (Kindling Sprite) apparaissent régulièrement et s'en prennent à un joueur au hasard. Le DPS qui ne porte pas les bombes les élimine.", court: "Élémentaires : pour l'autre DPS"}
+      soin: {long: "Des élémentaires incandescents (Kindling Sprite) apparaissent régulièrement et s'en prennent à un joueur au hasard : soignez leur cible, le temps que le DPS sans bombe les élimine.", court: "Élémentaires : soignez leur cible"}
+      dps: {long: "Des élémentaires incandescents (Kindling Sprite) apparaissent régulièrement et s'en prennent à un joueur au hasard. Si vous ne portez pas les bombes, éliminez-les vite.", court: "Pas de bombe ? Tuez les élémentaires"}
+
+  gogmagolem-bombes:
+    titre: "Les trois petites bombes"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tous: {long: "De petites bombes apparaissent par trois, près du détonateur ou au centre de la salle, puis explosent (Auto-destruction, Self-destruct) : éloignez-vous-en vite.", court: "3 bombes : éloignez-vous"}
+
+  gogmagolem-ligne:
+    titre: "La ligne, puis la flaque bleue"
+    quand: "Pendant le combat ; la flaque vers la fin"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tank: {long: "Éboulement (Rockslide) : une longue ligne part de Gogmagolem vers vous. Restez à l'écart pour qu'elle ne traverse pas le groupe. Vers la fin du combat, une flaque bleue qui blesse apparaît au sol : sortez-en.", court: "Ligne vers vous : loin du groupe"}
+      soin: {long: "Éboulement (Rockslide) : une longue ligne part de Gogmagolem vers le tank. Ne restez pas près du tank. Vers la fin du combat, une flaque bleue qui blesse apparaît au sol : sortez-en.", court: "Ni près du tank, ni dans le bleu"}
+      dps: {long: "Éboulement (Rockslide) : une longue ligne part de Gogmagolem vers le tank. Ne restez pas près du tank. Vers la fin du combat, une flaque bleue qui blesse apparaît au sol : sortez-en, et n'y entrez pas avec une bombe, elle exploserait.", court: "Ni près du tank, ni dans le bleu"}
+
+  biggy:
+    titre: "Biggy et les grosses bombes"
+    quand: "Quand Gogmagolem tombe"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tous: {long: "Quand Gogmagolem tombe, le spriggan Biggy apparaît : tuez-le, il résiste peu. De très grosses bombes (bombo éclateur, Shattering Cap) explosent dans un très large rayon : éloignez-vous-en.", court: "Tuez Biggy, fuyez les grosses bombes"}
+
+  ouranos-ver:
+    titre: "Nourrir le ver"
+    quand: "Quand un message annonce que le ver cherche à manger"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    # Place des roches : indicative (« au bord de l'arène »). Le sable est la zone grise de la carte.
+    schema:
+      objets:
+        - {x: 27, y: 45, etiquette: "roche"}
+        - {x: 72, y: 40, etiquette: "roche"}
+        - {x: 50, y: 80, etiquette: "roche"}
+        - {x: 48, y: 46, etiquette: "sable"}
+      fleches: [[69, 41, 53, 45]]
+    consignes:
+      tank: {long: "Un ver abyssal (Abyss Worm) rôde dans le sable, au centre. Quand un message annonce qu'il cherche à manger, un DPS va lui déposer une roche cristallisée (Crystallized Rock). Déplacez Ouranos le long du bord pour que la roche suivante ne soit ni trop loin de ce DPS, ni collée au boss.", court: "Boss pas trop loin de la roche suivante"}
+      soin: {long: "Un ver abyssal (Abyss Worm) rôde dans le sable, au centre. Quand un message annonce qu'il cherche à manger, un DPS lui dépose une roche cristallisée (Crystallized Rock). Sinon, Désert sans fond (Bottomless Desert) attire tout le monde au centre et blesse tout le groupe : soignez aussitôt.", court: "Ver non nourri : gros soins"}
+      dps: {long: "Quand un message annonce que le ver abyssal (Abyss Worm) cherche à manger, le DPS désigné ramasse une roche cristallisée (Crystallized Rock) au bord de la salle, la dépose dans le sable, puis s'en éloigne. Seulement à ce moment-là : les roches sont comptées et ne reviennent pas. Sans roche, le ver attire tout le monde au centre et blesse tout le groupe (Désert sans fond, Bottomless Desert).", court: "Message du ver : roche dans le sable"}
+
+  ouranos-frappe:
+    titre: "Le cercle qui repousse"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tous: {long: "Frappe lunatique (Mercurial Strike) : un grand cercle centré sur Ouranos, qui repousse ceux qu'il touche. Sortez du cercle.", court: "Cercle autour du boss : sortez"}
+
+  ouranos-attaque:
+    titre: "La zone qui ralentit"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tank: {long: "Attaque puissante (Power Attack) : une zone vise un joueur pris au hasard. Sortez-en : elle ralentit ceux qu'elle touche.", court: "Zone sur un joueur : sortez-en"}
+      soin: {long: "Attaque puissante (Power Attack) : une zone vise un joueur pris au hasard et ralentit ceux qu'elle touche. Cet effet se retire : utilisez Guérison (Esuna), d'abord sur le DPS qui porte les roches.", court: "Ralenti : Guérison (Esuna)"}
+      dps: {long: "Attaque puissante (Power Attack) : une zone vise un joueur pris au hasard. Sortez-en : elle ralentit ceux qu'elle touche, et le soigneur peut retirer cet effet.", court: "Zone sur un joueur : sortez-en"}
+
+  ouranos-renforts:
+    titre: "Les renforts"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mines-de-clochecuivre.md#clochecuivre-brutal"
+    consignes:
+      tank: {long: "Rugissement de choc (Impact Roar) fait venir un ou deux hécatonchires. Ils s'acharnent sur un joueur au hasard et vous ne pouvez pas les en détourner : les DPS doivent les tuer vite.", court: "Renforts : aux DPS de les tuer"}
+      soin: {long: "Rugissement de choc (Impact Roar) fait venir un ou deux hécatonchires, qui s'acharnent sur un joueur au hasard : soignez leur cible jusqu'à ce qu'ils tombent.", court: "Soignez la cible des renforts"}
+      dps: {long: "Rugissement de choc (Impact Roar) fait venir un ou deux hécatonchires, qui s'acharnent sur un joueur au hasard. Le DPS qui ne porte pas les roches les tue vite.", court: "Renforts : l'autre DPS les tue"}
