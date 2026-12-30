@@ -1,0 +1,381 @@
+# Halatali : donjon facultatif de niveau 20 (normal) et donjon de niveau 50 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-halatali.md (halatali-noms, halatali-normal, halatali-brutal).
+# Normal : les trois boss ont été refaits au patch 7.1 ; une seule page de guide lue est à jour (Console Games Wiki),
+# recoupée quand c'est possible par les données du jeu. Une phase n'est V que si les deux s'accordent sur l'essentiel.
+# Trajet et salles du normal : repères posés à l'œil sur la carte w1d2/00 (2048 × 2048, SizeFactor 200), d'après la
+# carte annotée de FFXIV Guild (entrée à l'est, boss dans les trois halls) et les coordonnées de Gamer Escape et de CGW.
+# Entre deux parties du donjon, le groupe est transporté par un flux éthéré : le trait suit alors les couloirs de la
+# carte sans prétendre qu'on les parcourt ; les cinq palans ne sont pas placés (aucune source ne les situe).
+# Brutal : ni trajet ni salle, aucune source lue ne situe les boss sur la carte w1d7/00.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle (normal) ou d'un carré sans fond (brutal).
+brouillon: true
+slug: halatali
+type: donjon
+patch: "7.58"
+maj: 2026-12-30
+
+difficultes:
+  normal:
+    mission: 7
+    renforts: true
+    deblocage:
+      - {texte: "Donjon facultatif : il n'est pas sur le chemin de l'épopée. Sa quête n'apparaît qu'après la quête d'épopée « L'habit ne fait pas le prêtre » (Dressed to Deceive).", fiab: V, source: "sources/game/instances-halatali.md#halatali-normal"}
+      - {quete: 66233}
+    trajet:
+      points:
+        - [72.8, 50.0]   # 0 entrée (cul-de-sac de l'est)
+        - [72.0, 47.6]
+        - [69.5, 46.4]
+        - [67.0, 46.6]
+        - [64.5, 47.5]   # 4 grande salle du nord-est
+        - [62.5, 49.5]
+        - [61.5, 51.5]
+        - [60.5, 53.5]
+        - [60.0, 55.5]   # 8 carrefour
+        - [58.5, 57.8]
+        - [57.0, 59.5]
+        - [55.8, 60.6]
+        - [53.4, 62.8]   # 12 Hall des Cesti : Crin-de-feu, puis flux éthéré
+        - [61.3, 50.5]
+        - [61.6, 44.6]   # 14 passage vers la partie des palans (en jeu : arrivée par le flux éthéré)
+        - [59.5, 42.5]
+        - [57.0, 41.0]
+        - [55.0, 39.8]
+        - [52.5, 39.0]
+        - [50.5, 39.3]
+        - [48.3, 38.3]   # 20 la boucle du nord part d'ici
+        - [46.3, 38.2]
+        - [44.0, 38.8]
+        - [41.5, 39.2]
+        - [38.0, 39.0]
+        - [35.0, 38.5]
+        - [32.8, 37.3]   # 26 Hall des Secutores : guivre foudroyante, puis flux éthéré
+        - [38.0, 39.3]
+        - [40.8, 40.8]
+        - [41.0, 43.5]
+        - [40.2, 46.5]
+        - [40.3, 48.5]   # 31 salle du coffre piégé (peiste d'arène, facultatif)
+        - [39.5, 51.0]
+        - [36.5, 52.0]
+        - [33.5, 51.5]
+        - [30.0, 51.0]
+        - [27.5, 51.3]
+        - [24.5, 51.5]   # 37 Hall des Bestiarii : Tangata le bestial
+      consignes:
+        tous: "Le donjon se fait en trois parties, reliées par des flux éthérés (Aetherial Flow) : quand un boss est vaincu, touchez le flux qui apparaît pour être transporté dans la partie suivante (sur la carte, le trait longe alors les couloirs, mais vous n'avez pas à les parcourir). Première partie : de l'entrée, descendez vers le sud jusqu'au Hall des Cesti, où attend le premier boss. Deuxième partie : cinq palans à chaîne (Chain Winch) sont répartis le long des chemins et dans leurs recoins. Il faut les actionner tous les cinq, dans l'ordre que vous voulez, pour ouvrir le Hall des Secutores, la fosse du deuxième boss. Chaque palan fait apparaître un coffre, trois élémentaires de foudre (Lightning Sprite) ou un bombo à gaz (Gas Bomb). Le bombo explose tout seul : éloignez-vous de la zone qui s'allume autour de lui au lieu de le frapper. Troisième partie : dans la salle ronde, n'approchez pas du coffre posé au milieu d'un cercle si vous ne voulez pas d'un combat de plus ; il fait apparaître le peiste d'arène (Pit Peiste), facultatif. Prenez à droite la porte de la salle d'entraînement (Ludus Door) : le dernier boss est derrière."
+        tank: "Les serpents (python du Colisée, Coliseum Python) frappent fort à ce niveau : ne les sous-estimez pas."
+      fiab: R
+      source: "sources/game/instances-halatali.md#halatali-normal"
+    boss:
+      - id: crin-de-feu
+        nom: {fr: "Crin-de-feu", en: "Firemane"}
+        # Hall des Cesti : salle du sud, x 50 à 57, y 59 à 66 de l'image.
+        salle: {x: 53.5, y: 62.8, cote: 9}
+        point: 12
+        phases: [crin-feu, crin-coulee, crin-boule]
+      - id: guivre
+        nom: {fr: "guivre foudroyante", en: "Thunderclap Guivre"}
+        # Hall des Secutores : salle du nord-ouest, x 29.5 à 36, y 33.5 à 40.5 de l'image.
+        salle: {x: 32.8, y: 37.2, cote: 8}
+        point: 26
+        phases: [guivre-cercle, guivre-croc, guivre-eau]
+      - id: tangata
+        nom: {fr: "Tangata le bestial", en: "Tangata"}
+        # Hall des Bestiarii : salle ronde de l'ouest, centre 24.2, 51.6, rayon 2.7 de l'image.
+        salle: {x: 24.2, y: 51.6, cote: 8}
+        point: 37
+        phases: [tangata-direct, tangata-barriere, tangata-martelement, tangata-eau]
+
+  brutal:
+    mission: 21
+    autre_instance: true
+    deblocage:
+      - {texte: "Il faut avoir terminé Halatali en version normale et l'épopée de A Realm Reborn jusqu'à « L'ultime passe d'armes » (The Ultimate Weapon).", fiab: V, source: "sources/game/instances-halatali.md#halatali-brutal"}
+      - {quete: 66946}
+    # Ni trajet ni salle : aucune source lue ne situe les boss sur la carte w1d7/00, et des PNJ conduisent
+    # le groupe d'une partie du donjon à l'autre.
+    boss:
+      - id: pyracmon
+        nom: {fr: "Pyracmon", en: "Pyracmon"}
+        phases: [pyracmon-avant, pyracmon-mille, pyracmon-massue, pyracmon-regards]
+      - id: catoblepas
+        nom: {fr: "catoblépas", en: "Catoblepas"}
+        phases: [cato-orbes, cato-oeil, cato-zones]
+      - id: epreuve-finale
+        nom: {fr: "Mumuepo le prêtre déchu et Narasimha", en: "Mumuepo the Beholden and Narasimha"}
+        parties:
+          - titre: "D'abord : quatre gladiateurs"
+            phases: [gladiateurs-ordre, gladiateurs-lancier]
+          - titre: "Ensuite : Mumuepo et Narasimha"
+            phases: [mumuepo-chaines, narasimha-zones]
+
+phases:
+  # --- normal
+  crin-feu:
+    titre: "Le cercle de feu"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    consignes:
+      tous: {long: "Feu (Fire II) : une zone en cercle s'allume au sol. Sortez-en avant la fin de l'incantation, environ quatre secondes.", court: "Cercle au sol : sortez"}
+
+  crin-coulee:
+    titre: "Les deux séries de cônes"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: R
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 38}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 38}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 38}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 38}
+      fleches: [[33, 33, 45, 30], [67, 33, 70, 45], [67, 67, 55, 70], [33, 67, 30, 55]]
+      roles: {tank: [[33, 33]], soin: [[67, 67]], dps: [[67, 33], [33, 67]]}
+    consignes:
+      tous: {long: "Coulée de flammes (Fireflow) : Crin-de-feu lance deux séries de quatre cônes, l'une après l'autre. La première part vers les quatre points cardinaux : placez-vous entre deux cônes. Dès qu'elle a frappé, entrez là où elle vient de passer : c'est ainsi qu'on évite la seconde.", court: "Entre les cônes, puis dans les 1ers"}
+
+  crin-boule:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    consignes:
+      tank: {long: "Boule de feu (Burning Bolt) : un gros coup sur vous seul, annoncé par une barre d'incantation. On ne l'esquive pas : lancez une action défensive, par exemple Rempart (Rampart), pendant l'incantation.", court: "Boule de feu : action défensive"}
+      soin: {long: "Boule de feu (Burning Bolt) : un gros coup sur le tank seul, annoncé par une barre d'incantation. Soignez-le juste après.", court: "Boule de feu : soignez le tank"}
+      dps: {long: "Boule de feu (Burning Bolt) ne vise que le tank. Rien à faire : continuez à frapper.", court: "Pour le tank : continuez"}
+
+  guivre-cercle:
+    titre: "Le cercle de foudre"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    consignes:
+      tous: {long: "Électrisation (Electrify) : une zone en cercle s'allume au sol. Sortez-en avant la fin de l'incantation, environ quatre secondes.", court: "Cercle au sol : sortez"}
+
+  guivre-croc:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    consignes:
+      tank: {long: "Croc électrique (Levinfang) : un gros coup sur vous seul, annoncé par une barre d'incantation. Lancez une action défensive, par exemple Rempart (Rampart), pendant l'incantation.", court: "Croc électrique : action défensive"}
+      soin: {long: "Croc électrique (Levinfang) : un gros coup sur le tank seul, annoncé par une barre d'incantation. Soignez-le juste après.", court: "Croc électrique : soignez le tank"}
+      dps: {long: "Croc électrique (Levinfang) ne vise que le tank. Rien à faire : continuez à frapper.", court: "Pour le tank : continuez"}
+
+  guivre-eau:
+    titre: "L'eau électrifiée"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: R
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 30}
+      fleches: [[50, 28, 50, 14], [50, 72, 50, 86], [30, 58, 16, 62], [70, 58, 84, 62]]
+      roles: {tank: [[50, 28]], soin: [[50, 72]], dps: [[30, 58], [70, 58]]}
+    consignes:
+      tank: {long: "Électrisation de l'eau (Hydroelectric Shock) : un message annonce que l'eau crépite et tout le bassin prend une lueur violette. Sortez de l'eau et montez sur une pente de terre, au bord de la salle, jusqu'à ce que l'attaque soit partie. L'incantation dure une dizaine de secondes : vous avez le temps.", court: "Eau violette : sur la pente de terre"}
+      soin: {long: "Électrisation de l'eau (Hydroelectric Shock) : un message annonce que l'eau crépite et tout le bassin prend une lueur violette. Sortez de l'eau et montez sur une pente de terre, au bord de la salle, jusqu'à ce que l'attaque soit partie. Soignez ensuite ceux qui sont restés dans l'eau.", court: "Eau violette : sur la pente de terre"}
+      dps: {long: "Électrisation de l'eau (Hydroelectric Shock) : un message annonce que l'eau crépite et tout le bassin prend une lueur violette. Sortez de l'eau et montez sur une pente de terre, au bord de la salle, jusqu'à ce que l'attaque soit partie. Si vous attaquez à distance, vous pouvez continuer à frapper depuis la pente.", court: "Eau violette : sur la pente de terre"}
+
+  tangata-direct:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    consignes:
+      tank: {long: "Direct (Straight Punch) : un gros coup sur vous seul. On ne l'esquive pas : gardez une action défensive, par exemple Rempart (Rampart), pour ce moment.", court: "Direct : action défensive"}
+      soin: {long: "Direct (Straight Punch) : un gros coup sur le tank seul. Soignez-le juste après.", court: "Direct : soignez le tank"}
+      dps: {long: "Direct (Straight Punch) ne vise que le tank. Rien à faire : continuez à frapper.", court: "Pour le tank : continuez"}
+
+  tangata-barriere:
+    titre: "Le bouclier de feu et les feux follets"
+    quand: "Vers 80 %, puis vers 60 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    schema:
+      boss: {x: 50, y: 56}
+      objets:
+        - {x: 27, y: 28, etiquette: "torche"}
+        - {x: 73, y: 28, etiquette: "torche"}
+        - {x: 37, y: 40, etiquette: "feu follet"}
+        - {x: 63, y: 40, etiquette: "feu follet"}
+      fleches: [[39, 43, 46, 51], [61, 43, 54, 51]]
+      roles: {tank: [[50, 42]], soin: [[50, 76]], dps: [[32, 60], [68, 60]]}
+    consignes:
+      tank: {long: "Barrière de flammes (Burning Ward) : Tangata s'entoure d'un bouclier de feu et ne perd plus de vie. Deux torches s'allument et lâchent des feux follets, des esprits de feu, qui avancent vers lui. Chacun qui le touche explose et blesse tout le groupe. Tant que le bouclier tient, frapper Tangata ne sert à rien : aidez à tuer les feux follets. Le bouclier tombe quand ils sont vaincus.", court: "Bouclier : tuez les feux follets"}
+      soin: {long: "Barrière de flammes (Burning Ward) : Tangata s'entoure d'un bouclier de feu et ne perd plus de vie. Des feux follets sortent de deux torches et avancent vers lui ; chacun qui le touche explose et blesse tout le groupe. Soignez tout le monde après une explosion, et aidez à tuer les feux follets si la vie du groupe le permet.", court: "Explosion : soignez le groupe"}
+      dps: {long: "Barrière de flammes (Burning Ward) : Tangata s'entoure d'un bouclier de feu et ne perd plus de vie. Deux torches s'allument et lâchent des feux follets, des esprits de feu, qui avancent vers lui. Lâchez Tangata et tuez-les avant qu'ils le touchent : chacun qui l'atteint explose et blesse tout le groupe. Le bouclier tombe quand ils sont vaincus.", court: "Bouclier : tuez les feux follets"}
+
+  tangata-martelement:
+    titre: "Le cercle, puis les anneaux"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 20}
+      surs: [{x: 50, y: 50, r: 9}]
+      fleches: [[24, 50, 42, 50], [76, 50, 58, 50], [50, 76, 50, 58]]
+      roles: {tank: [[24, 50]], soin: [[50, 78]], dps: [[76, 50], [30, 70]]}
+    consignes:
+      tous: {long: "Martèlement violent (Plain Pound) : une attaque en plusieurs temps. D'abord une grande zone en cercle : tenez-vous juste à l'extérieur. Dès qu'elle a frappé, entrez-y : les coups suivants frappent en anneau tout autour, et l'intérieur du cercle devient l'abri.", court: "Hors du cercle, puis dedans"}
+
+  tangata-eau:
+    titre: "Le petit cercle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-normal"
+    consignes:
+      tous: {long: "Eau de feu (Firewater) : une petite zone en cercle s'allume au sol. L'incantation est courte : sortez-en tout de suite.", court: "Petit cercle au sol : sortez vite"}
+
+  # --- brutal
+  pyracmon-avant:
+    titre: "Avant le premier boss"
+    quand: "Dès l'entrée"
+    fiab: R
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    consignes:
+      tous: {long: "Dans la première partie, des boulets de fer tombent soudain sur le chemin : ils blessent et infligent Vulnérabilité augmentée (vous subissez plus de dégâts). Il faut vaincre les quatre pantins de cette partie, puis parler à l'entraîneur de la Fondation (Gladiator Trainer) : c'est lui qui vous conduit au boss. Plus loin dans le donjon, d'autres entraîneurs font de même : parlez-leur pour avancer.", court: "4 pantins, puis parlez à l'entraîneur"}
+
+  pyracmon-mille:
+    titre: "Le coup qui frappe toute la salle"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 30, y: 66, r: 11}]
+      objets:
+        - {x: 50, y: 10, etiquette: "levier"}
+        - {x: 30, y: 66, etiquette: "pantin"}
+      fleches: [[50, 40, 36, 58], [68, 60, 42, 66], [50, 80, 38, 72]]
+      roles: {tank: [[50, 40]], soin: [[50, 80]], dps: [[68, 60], [66, 12]]}
+    consignes:
+      tank: {long: "Un pantin se promène dans la salle, relié par un rayon à un levier au fond, l'activateur d'automate (Mammet Activator). Quand Pyracmon commence Swing de 1000 tonz (1000-tonze Swing), le sol de toute la salle devient bleu : ce coup tue presque à coup sûr. L'incantation est longue, une quinzaine de secondes. Un joueur tire le levier ; le pantin s'arrête et une aura bleue apparaît autour de lui peu après. Lâchez le boss et entrez dans l'aura pour recevoir Mur de mana (Manawall), qui annule le coup. Si personne ne va au levier, allez-y.", court: "Sol bleu : dans l'aura du pantin"}
+      soin: {long: "Un pantin se promène dans la salle, relié par un rayon à un levier au fond, l'activateur d'automate (Mammet Activator). Quand Pyracmon commence Swing de 1000 tonz (1000-tonze Swing), le sol de toute la salle devient bleu : ce coup tue presque à coup sûr. Un joueur tire le levier ; le pantin s'arrête et une aura bleue apparaît autour de lui peu après. Entrez-y pour recevoir Mur de mana (Manawall), qui annule le coup. Tirer le levier ne suffit pas : il faut être dans l'aura.", court: "Sol bleu : dans l'aura du pantin"}
+      dps: {long: "Un pantin se promène dans la salle, relié par un rayon à un levier au fond, l'activateur d'automate (Mammet Activator). Convenez au début qu'un joueur reste près du levier. Quand Pyracmon commence Swing de 1000 tonz (1000-tonze Swing), le sol devient bleu : ce coup tue presque à coup sûr. Tirez le levier à ce moment-là, pas avant : l'aura du pantin ne dure qu'une dizaine de secondes et le levier ne resservirait pas à temps. Puis tout le monde entre dans l'aura bleue pour recevoir Mur de mana (Manawall).", court: "Sol bleu : levier, puis dans l'aura"}
+
+  pyracmon-massue:
+    titre: "Les coups de massue"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 120, rayon: 22}
+        - {forme: cercle, x: 50, y: 42, r: 14}
+      fleches: [[42, 54, 36, 66], [58, 54, 64, 66]]
+      roles: {tank: [[50, 30]], soin: [[50, 76]], dps: [[42, 54], [58, 54]]}
+    consignes:
+      tank: {long: "Fauche de 100 tonz (100-tonze Swipe) frappe en large cône devant Pyracmon et repousse : tenez-le dos au groupe. Swing de 100 tonz (100-tonze Swing) frappe tout autour de lui et repousse : reculez de quelques pas pendant l'incantation. D'après les guides, ces deux zones ne sont pas toujours dessinées au sol : fiez-vous à la barre d'incantation.", court: "Boss dos au groupe ; Swing : reculez"}
+      soin: {long: "Fauche de 100 tonz (100-tonze Swipe) frappe en large cône devant Pyracmon : ne restez jamais devant lui. Swing de 100 tonz (100-tonze Swing) frappe tout autour de lui et repousse : gardez vos distances.", court: "Ni devant ni contre le boss"}
+      dps: {long: "Fauche de 100 tonz (100-tonze Swipe) frappe en large cône devant Pyracmon : restez derrière lui ou sur le côté. Swing de 100 tonz (100-tonze Swing) frappe tout autour de lui et repousse : écartez-vous dès que son nom apparaît dans la barre d'incantation, puis revenez.", court: "Pas devant ; Swing : écartez-vous"}
+
+  pyracmon-regards:
+    titre: "Les regards"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    consignes:
+      tous: {long: "Pyracmon se retourne parfois d'un coup. S'il lance Œil de l'observateur (Eye of the Beholder), un très large cône part devant lui et inflige Électrocution, une perte de vie continue : collez-vous à lui ou passez dans son dos. S'il lance Regard perçant (Piercing Glower), il vise un joueur au hasard et frappe en ligne droite vers lui : faites un pas de côté.", court: "Il se retourne : dans son dos"}
+
+  cato-orbes:
+    titre: "Les quatre orbes"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 20, y: 20, etiquette: "orbe"}
+        - {x: 80, y: 20, etiquette: "orbe"}
+        - {x: 20, y: 80, etiquette: "orbe"}
+        - {x: 80, y: 80, etiquette: "orbe"}
+      fleches: [[42, 40, 26, 24], [58, 40, 74, 24], [42, 62, 26, 76], [58, 62, 74, 76]]
+      roles: {tank: [[42, 40]], soin: [[58, 62]], dps: [[58, 40], [42, 62]]}
+    consignes:
+      tous: {long: "Au bord de la salle, quatre socles portent chacun un orbe ombreux (Shadowy Orb) : un par joueur. Choisissez le vôtre dès le début et restez de son côté. Quand le catoblépas incante Œil diabolique (Demon Eye), longuement, courez activer votre orbe : il donne Voile ombreux (Gloam), qui rend l'attaque sans effet. Sans lui, vous êtes pétrifié ou lourdement blessé. Voile ombreux baisse ensuite votre précision : Guérison (Esuna) le retire une fois l'attaque passée.", court: "Œil diabolique : activez votre orbe"}
+
+  cato-oeil:
+    titre: "L'œil à détruire"
+    quand: "De temps en temps"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    consignes:
+      tank: {long: "Un œil impur (Tainted Eye) devient ciblable sur la tête du catoblépas. Tant qu'il est là, Hurlement bestial (Bestial Roar) frappe tout le groupe et Vulnérabilité augmentée s'accumule : chacun subit de plus en plus de dégâts. Passez sur l'œil avec les DPS, puis revenez au boss.", court: "Œil ciblable : détruisez-le vite"}
+      soin: {long: "Un œil impur (Tainted Eye) devient ciblable sur la tête du catoblépas. Tant qu'il est là, Hurlement bestial (Bestial Roar) frappe tout le groupe et Vulnérabilité augmentée s'accumule : les coups font de plus en plus mal. Soignez tout le groupe jusqu'à ce que l'œil soit détruit.", court: "Œil ciblable : soignez le groupe"}
+      dps: {long: "Un œil impur (Tainted Eye) devient ciblable sur la tête du catoblépas. Lâchez le boss et détruisez-le tout de suite : tant qu'il est là, Hurlement bestial (Bestial Roar) frappe tout le groupe et Vulnérabilité augmentée s'accumule.", court: "Œil ciblable : détruisez-le vite"}
+
+  cato-zones:
+    titre: "Le grand cône et les cercles"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 110, rayon: 46}
+        - {forme: cercle, x: 26, y: 34, r: 9}
+      fleches: [[60, 60, 40, 62]]
+      roles: {tank: [[50, 38]], soin: [[26, 34]], dps: [[60, 60], [40, 44]]}
+    consignes:
+      tous: {long: "Regard froid (Cold Stare) : le catoblépas se tourne vers un joueur et frappe en très grand cône, un bon tiers de la salle ; la zone inflige Paralysie, qui fait parfois échouer vos actions. Plus vous êtes près de lui, plus il est facile d'en sortir par le côté. Jettatura : une zone en cercle s'allume sous des joueurs ; sortez-en.", court: "Grand cône : sortez par le côté"}
+
+  gladiateurs-ordre:
+    titre: "La soigneuse d'abord"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    consignes:
+      tank: {long: "Le combat commence contre quatre gladiateurs à la fois. Prenez-en le plus possible sur vous et regroupez-les pour les attaques de zone. La soigneuse, Silent Moss l'impératrice (Silent Moss the Solemn), doit mourir la première : elle soigne les trois autres. Franz le magnifique (Franz the Fair) frappe en courte ligne devant lui, facile à éviter : il peut attendre la fin.", court: "Regroupez-les ; la soigneuse d'abord"}
+      soin: {long: "Le combat commence contre quatre gladiateurs à la fois. Le groupe tue d'abord la soigneuse, Silent Moss l'impératrice (Silent Moss the Solemn). L'archère, U'linbho l'indomptable (U'linbho the Sand Devil), pose Morsure venimeuse, une perte de vie continue que Guérison (Esuna) ne retire pas : compensez par des soins.", court: "Morsure venimeuse : soignez"}
+      dps: {long: "Le combat commence contre quatre gladiateurs à la fois. Tuez d'abord la soigneuse, Silent Moss l'impératrice (Silent Moss the Solemn) : elle soigne les trois autres. Ensuite le lancier, Langloisiert l'inégalable (Langloisiert the Lionheart), puis l'archère, U'linbho l'indomptable (U'linbho the Sand Devil), et enfin Franz le magnifique (Franz the Fair). Ils ont peu de vie : s'ils sont regroupés, vos attaques de zone suffisent.", court: "Soigneuse, lancier, archère, Franz"}
+
+  gladiateurs-lancier:
+    titre: "Le lancier qui change de cible"
+    quand: "Tant qu'il est en vie"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    consignes:
+      tank: {long: "Le lancier, Langloisiert l'inégalable (Langloisiert the Lionheart), ne s'attache à personne : il poursuit un joueur au hasard et vos provocations n'y changent rien. Ne courez pas après lui : gardez les trois autres.", court: "Lancier : ne le poursuivez pas"}
+      soin: {long: "Le lancier, Langloisiert l'inégalable (Langloisiert the Lionheart), poursuit un joueur au hasard, parfois vous. S'il vous suit, amenez-le près du tank pour que les attaques de zone le touchent, et sortez de la grande zone en croix qu'il dessine au sol.", court: "Lancier sur vous : près du tank"}
+      dps: {long: "Le lancier, Langloisiert l'inégalable (Langloisiert the Lionheart), poursuit un joueur au hasard, parfois vous. S'il vous suit, amenez-le près du tank pour que les attaques de zone le touchent, et sortez de la grande zone en croix qu'il dessine au sol.", court: "Lancier sur vous : près du tank"}
+
+  mumuepo-chaines:
+    titre: "Les joueurs enchaînés"
+    quand: "Tant que Mumuepo est en vie"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: cercle, x: 50, y: 58, r: 22}
+      objets:
+        - {x: 60, y: 66, etiquette: "sceptre"}
+      fleches: [[80, 50, 64, 64]]
+      roles: {tank: [[50, 30]], soin: [[46, 56]], dps: [[54, 60], [80, 50]]}
+    consignes:
+      tank: {long: "Les gladiateurs vaincus, Mumuepo le prêtre déchu (Mumuepo the Beholden) et Narasimha arrivent ensemble : prenez les deux. Mumuepo meurt le premier. Il enchaîne des joueurs, qui ne peuvent plus ni bouger ni agir, puis incante lentement Courroux de Thal (Thal's Fury), une grande zone en cercle sur eux. Si vous êtes libre, touchez le sceptre de Thal (Thal's Scepter) apparu dans la zone : il libère les joueurs enchaînés. Puis sortez tous du cercle.", court: "Libre : touchez le sceptre de Thal"}
+      soin: {long: "Mumuepo le prêtre déchu (Mumuepo the Beholden) enchaîne des joueurs, qui ne peuvent plus ni bouger ni agir, puis incante lentement Courroux de Thal (Thal's Fury), une grande zone en cercle sur eux. Si vous êtes libre, touchez le sceptre de Thal (Thal's Scepter) apparu dans la zone pour les libérer, puis sortez tous du cercle. Si vous êtes enchaîné, sortez dès que les chaînes tombent. Soignez ceux que le cercle a touchés.", court: "Libre : touchez le sceptre de Thal"}
+      dps: {long: "Tuez Mumuepo le prêtre déchu (Mumuepo the Beholden) avant Narasimha. Il enchaîne des joueurs, qui ne peuvent plus ni bouger ni agir, puis incante lentement Courroux de Thal (Thal's Fury), une grande zone en cercle sur eux. Si vous êtes libre, cessez de frapper et touchez le sceptre de Thal (Thal's Scepter) apparu dans la zone : il libère les joueurs enchaînés. Puis sortez tous du cercle.", court: "Libre : touchez le sceptre de Thal"}
+
+  narasimha-zones:
+    titre: "Narasimha : le souffle et la queue"
+    quand: "Jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-halatali.md#halatali-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 0, ouverture: 90, rayon: 34}
+        - {forme: cone, x: 50, y: 46, angle: 180, ouverture: 90, rayon: 16}
+        - {forme: cercle, x: 20, y: 74, r: 8}
+      roles: {tank: [[50, 34]], soin: [[20, 74]], dps: [[36, 46], [64, 46]]}
+    consignes:
+      tank: {long: "Narasimha frappe devant lui en grand cône avec Souffle brûlant (Heat Breath) : tenez-le dos au groupe. Mumuepo vaincu, il ne reste que lui et le combat se termine sans surprise.", court: "Narasimha dos au groupe"}
+      soin: {long: "Ne restez ni devant Narasimha (Souffle brûlant, Heat Breath, un grand cône) ni derrière lui (Queue fracassante, Tail Smash, un coup de queue). Boule de feu (Fireball) dessine un cercle sous un joueur éloigné, souvent vous : sortez-en.", court: "Ni devant ni derrière ; cercle : sortez"}
+      dps: {long: "Restez sur les flancs de Narasimha : Souffle brûlant (Heat Breath) frappe en grand cône devant lui, Queue fracassante (Tail Smash) en cône derrière lui. Si vous attaquez à distance, Boule de feu (Fireball) dessine un cercle sous vos pieds : sortez-en.", court: "Sur ses flancs, jamais derrière"}
