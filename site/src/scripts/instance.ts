@@ -1,5 +1,5 @@
 // Page d'instance : difficulté, vue et rôle (adresse et stockage local) ; sommaire : état des pastilles.
-import { CLE_ROLE, ecrireRecherche, etatPastille, lireEtat, type EtatPage, type Ouverture } from '../lib/instances';
+import { CLE_ROLE, EVT_PASTILLES, ecrireRecherche, etatPastille, lireEtat, type EtatPage, type Ouverture } from '../lib/instances';
 import { EVT_FAIT, EVT_PROFIL, lireFaits, lireProfil } from '../lib/profil';
 
 function roleStocke(): string | null {
@@ -60,6 +60,7 @@ if (pastilles.length) {
         el.dataset.etat = 'neutre';
       }
     }
+    window.dispatchEvent(new Event(EVT_PASTILLES));
   };
   window.addEventListener(EVT_PROFIL, rendrePastilles);
   window.addEventListener(EVT_FAIT, rendrePastilles);

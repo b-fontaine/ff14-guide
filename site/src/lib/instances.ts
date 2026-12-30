@@ -3,6 +3,8 @@ import type { Role, Schema } from './schema.ts';
 import type { Quete } from './site.ts';
 
 export const CLE_ROLE = 'ff14g:role';
+/** Émis sur window quand le script a recalculé l'état des pastilles. */
+export const EVT_PASTILLES = 'ff14g:pastilles';
 
 // Forme de instances.json (fonction `assembler` de tools/instances.py, plus `brouillon` et `extension` de site_data.py).
 export type Fiab = 'O' | 'R' | 'V' | 'M' | '?';

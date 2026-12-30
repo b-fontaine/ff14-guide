@@ -1,0 +1,131 @@
+---
+// Sommaire des instances : une ligne par fiche, une pastille par difficulté. L'état des pastilles (ouverte, à débloquer,
+// neutre) vient du script de la page d'instance, d'après le profil et les coches ; sans script, toutes sont neutres.
+import Base from '../../layouts/Base.astro';
+import { instances, meta, u, type Instance } from '../../lib/site';
+import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, condition, type Difficulte } from '../../lib/instances';
+
+const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const FILTRES = [
+  { id: '', libelle: 'Tout' },
+  { id: 'donjon', libelle: 'Donjons' },
+  { id: 'defi', libelle: 'Défis' },
+  { id: 'raid', libelle: 'Raids' },
+];
+const joueurs = (i: Instance) => {
+  const n = [...new Set(i.difficultes.map((d) => d.joueurs))];
+  return n.length === 1 ? `${n[0]} joueurs` : `${n.join(' puis ')} joueurs`;
+};
+const lien = (i: Instance, d: Difficulte) => u(`instances/${i.slug}/`) + (d.cle === i.difficultes[0].cle ? '' : `?d=${d.cle}`);
+const groupes = meta.extensions
+  .map((titre, ext) => ({
+    titre,
+    liste: instances.filter((i) => i.ext === ext).sort((a, b) => a.niv - b.niv || a.nom.fr.localeCompare(b.nom.fr, 'fr')),
+  }))
+  .filter((g) => g.liste.length);
+const brouillon = instances.some((i) => i.brouillon);
+---
+<Base titre="Donjons, raids et défis" page="instances" brouillon={brouillon} description="Les donjons, défis et raids de Final Fantasy XIV : comment les débloquer et que faire à chaque phase, selon votre rôle.">
+  <header class="tete-page">
+    <p class="surtitre">Donjons, raids et défis</p>
+    <h1>Où allez-vous ce soir ?</h1>
+    <p class="chapeau">Choisissez une instance : la fiche dit comment la débloquer, montre sa carte, et guide votre rôle phase par phase.</p>
+  </header>
+
+  {groupes.length === 0 ? (
+    <p class="chapeau">Les premières fiches arrivent.</p>
+  ) : (
+    <>
+      <div class="jobs-outils instances-outils">
+        <ul class="puces" role="list" aria-label="Filtrer par type">
+          {FILTRES.map((f) => (
+            <li><button type="button" class="puce" aria-pressed={f.id === '' ? 'true' : 'false'} data-filtre-type={f.id}>{f.libelle}</button></li>
+          ))}
+        </ul>
+        <div class="champ champ-bascule">
+          <input type="checkbox" id="instances-portee" class="bascule" data-seulement-portee />
+          <label for="instances-portee">À ma portée</label>
+        </div>
+        <p class="jobs-statut" role="status" aria-live="polite" data-statut></p>
+      </div>
+
+      {groupes.map((g) => (
+        <section class="instances-groupe" data-groupe aria-labelledby={`ext-${g.titre.replace(/\W+/g, '-')}`}>
+          <h2 class="instances-ext" id={`ext-${g.titre.replace(/\W+/g, '-')}`}>{g.titre}</h2>
+          <ul class="instances-liste" role="list">
+            {g.liste.map((i) => (
+              <li class="instances-ligne" data-instance-ligne data-type={i.type}>
+                <div class="instances-niv">{i.niv}<small>niveau</small></div>
+                <div>
+                  <h3>
+                    <a href={u(`instances/${i.slug}/`)}>{majuscule(i.nom.fr)}</a>{' '}
+                    {i.nom.en && <span class="instance-en" lang="en">{i.nom.en}</span>}
+                    {i.brouillon && <span class="instances-brouillon">brouillon</span>}
+                  </h3>
+                  <p>{LIBELLE_TYPE[i.type]} · {joueurs(i)}</p>
+                </div>
+                <ul class="instances-diffs" role="list" aria-label="Difficultés">
+                  {i.difficultes.map((d) => (
+                    <li>
+                      <a class:list={['instances-pastille', { 'instances-pastille--difficile': d.difficile }]} href={lien(i, d)} data-pastille data-etat="neutre" data-ouverture={JSON.stringify(d.ouverture)}>
+                        {LIBELLE_DIFFICULTE[d.cle]} · {condition(d)}
+                        {d.difficile && <span class="visuellement-cache">, difficile</span>}
+                        <span class="visuellement-cache" data-si="ouverte">, ouverte</span>
+                        <span class="visuellement-cache" data-si="a-debloquer">, à débloquer</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <p class="legende instances-legende">
+        <span><i class="instances-forme instances-forme--ouverte" aria-hidden="true">✓</i>Ouverte : le site le sait par votre profil ou vos coches</span>
+        <span><i class="instances-forme instances-forme--a-debloquer" aria-hidden="true">✕</i>À débloquer : une condition manque</span>
+        <span><i class="instances-forme" aria-hidden="true"></i>Sans marque : le site ne peut pas savoir, il donne la condition</span>
+        <span><i class="instances-forme instances-forme--difficile" aria-hidden="true"></i>Bord en pointillés : difficile, pour un groupe organisé</span>
+      </p>
+    </>
+  )}
+</Base>
+
+<script>
+  import '../../scripts/instance';
+  import { EVT_PASTILLES } from '../../lib/instances';
+  import { EVT_PROFIL } from '../../lib/profil';
+
+  const boutons = [...document.querySelectorAll<HTMLButtonElement>('[data-filtre-type]')];
+  const seulement = document.querySelector<HTMLInputElement>('[data-seulement-portee]');
+  const statut = document.querySelector<HTMLElement>('[data-statut]');
+  const lignes = [...document.querySelectorAll<HTMLElement>('[data-instance-ligne]')];
+  let type = '';
+
+  function rendre() {
+    let n = 0;
+    for (const el of lignes) {
+      const pastilles = [...el.querySelectorAll<HTMLElement>('[data-pastille]')];
+      const fermee = pastilles.every((p) => p.dataset.etat === 'a-debloquer');
+      const visible = (!type || el.dataset.type === type) && !(seulement?.checked && fermee);
+      el.hidden = !visible;
+      if (visible) n++;
+    }
+    for (const g of document.querySelectorAll<HTMLElement>('[data-groupe]')) {
+      g.hidden = ![...g.querySelectorAll<HTMLElement>('[data-instance-ligne]')].some((el) => !el.hidden);
+    }
+    if (statut) statut.textContent = n ? `${n} instance${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.` : 'Aucune instance ne correspond.';
+  }
+  for (const b of boutons) {
+    b.addEventListener('click', () => {
+      type = b.dataset.filtreType ?? '';
+      for (const x of boutons) x.setAttribute('aria-pressed', String(x === b));
+      rendre();
+    });
+  }
+  seulement?.addEventListener('change', rendre);
+  window.addEventListener(EVT_PASTILLES, rendre);
+  window.addEventListener(EVT_PROFIL, rendre);
+  rendre();
+</script>
