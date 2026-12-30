@@ -92,6 +92,7 @@ MOTS_INTERDITS = ["GCD", "BiS", "overmeld", "cap"]
 _ETIQUETTE = re.compile(r"\[(O|R|V|M|\?)\]")
 _LISTE = re.compile(r"^\s*(?:[-*+]|\d+\.)\s+")
 _ESPACES = re.compile(r"\s+")
+_SEPARATEUR_TABLEAU = re.compile(r"^\s*\|[\s:|-]+$")
 
 
 class ErreurEquipement(Exception):
@@ -121,8 +122,9 @@ def _cle_nom(nom):
 def _unites(corps):
     """Paragraphes et lignes de liste du corps d'une note, avec l'étiquette du titre qui les couvre.
 
-    Une ligne de liste est une unité ; des lignes ordinaires consécutives forment
-    un paragraphe ; un titre (`#`) termine l'unité en cours et fixe l'étiquette
+    Une ligne de liste est une unité, une ligne de tableau aussi (sans ses barres
+    de bord ; la ligne de tirets est ignorée) ; des lignes ordinaires consécutives
+    forment un paragraphe ; un titre (`#`) termine l'unité en cours et fixe l'étiquette
     de repli des unités qui le suivent (« ## Paliers `[R]` »).
     """
     unites, courant, titre = [], [], None
@@ -139,6 +141,10 @@ def _unites(corps):
             fermer()
             etiquettes = _ETIQUETTE.findall(ligne)
             titre = etiquettes[-1] if etiquettes else None
+        elif ligne.lstrip().startswith("|"):
+            fermer()
+            if not _SEPARATEUR_TABLEAU.match(ligne):
+                unites.append((_normaliser(ligne.strip().strip("|")), titre))
         elif _LISTE.match(ligne):
             fermer()
             unites.append((_normaliser(_LISTE.sub("", ligne)), titre))
@@ -321,16 +327,38 @@ def _etiquette_job(etiquettes, a_relire):
     return "officielle" if etiquettes and all(e == "O" for e in etiquettes) else "tierce"
 
 
+def _texte_fiche(base, lieu, bloc, champ):
+    """Texte libre d'une fiche de job ({texte, source}) ; rend le texte et les étiquettes de ses extraits.
+
+    Un extrait douteux n'est accepté que si le champ dont le texte dépend (ordre
+    ou paliers) porte a_relire, que la fiche affiche.
+    """
+    if not bloc:
+        return "", []
+    if not isinstance(bloc, dict) or not bloc.get("texte"):
+        _refuser(lieu, "texte et source attendus ({texte: \"…\", source: {note, extrait}})")
+    return bloc["texte"], _verifier(base, lieu, {"source": bloc.get("source"), "a_relire": champ.get("a_relire")})
+
+
 def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
     ordre = job.get("ordre") or {}
     paliers = job.get("paliers") or {}
     etiq_ordre = _verifier(base, f"{lieu} / ordre", ordre)
     etiq_paliers = _verifier(base, f"{lieu} / paliers", paliers)
+    ordre_note, etiq = _texte_fiche(base, f"{lieu} / ordre / note", ordre.get("note"), ordre)
+    etiq_ordre += etiq
+    pourquoi, etiq = _texte_fiche(base, f"{lieu} / pourquoi", job.get("pourquoi"), paliers)
+    etiq_paliers += etiq
     if ordre.get("a_relire"):
         lignes = ordre_du_role
     else:
-        lignes = [{"nom": _nom_connu(f"{lieu} / ordre", l.get("nom"), stats, "statistique"),
-                   "note": l.get("note", "")} for l in ordre.get("lignes") or []]
+        lignes = []
+        for i, l in enumerate(ordre.get("lignes") or []):
+            ici = f"{lieu} / ordre / lignes[{i}]"
+            # Une ligne qui ajoute une note cite l'extrait qui la confirme ; le nom seul suit la source de l'ordre.
+            if l.get("note"):
+                etiq_ordre += _verifier(base, ici, l)
+            lignes.append({"nom": _nom_connu(ici, l.get("nom"), stats, "statistique"), "note": l.get("note", "")})
         if not lignes:
             _refuser(f"{lieu} / ordre", "lignes manquantes")
     delais = [float(d) for d in paliers.get("delais") or []]
@@ -349,10 +377,10 @@ def _job(base, lieu, job, ordre_du_role, table, recoupe, stats):
         "etiquettes": etiquettes,
         "ordre_du_role": bool(ordre.get("a_relire")),
         "ordre": lignes,
-        "ordre_note": ordre.get("note", ""),
+        "ordre_note": ordre_note,
         "paliers": delais,
         "points": _texte_points(f"{lieu} / paliers", delais, table, recoupe, paliers.get("texte")),
-        "pourquoi": job.get("pourquoi", ""),
+        "pourquoi": pourquoi,
         "source": job.get("source", ""),
     }
 

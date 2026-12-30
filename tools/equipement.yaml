@@ -26,7 +26,12 @@
 # comparés aux noms français du jeu ; un nom absent est refusé.
 #
 # Fiches de job. ordre: {lignes, note, source, a_relire} ; avec a_relire,
-# les lignes sont remplacées par l'ordre du rôle. paliers: {delais, source,
+# les lignes sont remplacées par l'ordre du rôle. Les textes libres d'une fiche
+# sont sourcés comme le reste : une ligne qui porte une note s'écrit
+# {nom, note, source} ; ordre.note et pourquoi s'écrivent {texte, source}. Un
+# extrait douteux n'y est accepté que si le champ dont le texte dépend porte
+# a_relire: true (ordre pour les lignes et ordre.note, paliers pour pourquoi),
+# que la fiche affiche « À relire ». paliers: {delais, source,
 # texte} ; les délais sont pris dans la table calculée (2,50 à 2,40 s) et la
 # phrase « points » en est écrite par l'outil, avec les seuils si vivacite.recoupe
 # est vrai, sans aucun nombre de points sinon. Sans délai (le guide n'en donne
@@ -278,11 +283,23 @@ roles:
         source: "Source : The Balance, guide du patch 7.4 (17 décembre 2025), relu le 30 décembre 2026."
         ordre:
           lignes:
-            - {nom: Critique, note: "dans chaque case, sauf si la valeur passe au rouge"}
-            - {nom: Coups nets, note: "pour les cases restantes"}
-            - {nom: Détermination, note: "parfois une case, pour franchir une marche"}
-            - {nom: Ténacité, note: "rarement"}
-          note: "Vivacité : à éviter, le guide la juge inefficace pour le Paladin."
+            - nom: Critique
+              note: "dans chaque case, sauf si la valeur passe au rouge"
+              source: {note: game.jobs.paladin.statistiques-materias, extrait: "Critique (sertie partout sauf dépassement du plafond)"}
+            - nom: Coups nets
+              note: "pour les cases restantes"
+              source: {note: game.jobs.paladin.statistiques-materias, extrait: "« Coup direct » dans le guide ; cases restantes"}
+            - nom: Détermination
+              note: "parfois une case, pour franchir une marche"
+              source: {note: game.jobs.paladin.statistiques-materias, extrait: "Détermination (parfois une case, pour une marche)"}
+            - nom: Ténacité
+              note: "rarement"
+              source: {note: game.jobs.paladin.statistiques-materias, extrait: "Ténacité (rarement)"}
+          note:
+            texte: "Vivacité : à éviter, le guide la juge inefficace pour le Paladin."
+            source: &pld_vivacite
+              note: game.jobs.paladin.statistiques-materias
+              extrait: "Le guide juge la Vivacité inefficace pour le Paladin et conseille de l'éviter autant que possible"
           source:
             note: game.jobs.paladin.statistiques-materias
             extrait: "Critique (sertie partout sauf dépassement du plafond), Coups nets (Direct Hit, « Coup direct » dans le guide ; cases restantes), Détermination (parfois une case, pour une marche), Ténacité (rarement), Vivacité (à éviter)"
@@ -294,40 +311,62 @@ roles:
           source:
             note: game.jobs.paladin.statistiques-materias
             extrait: "conseille de l'éviter autant que possible, sans donner de délai chiffré"
-        pourquoi: "Le guide juge la Vivacité inefficace pour le Paladin."
+        pourquoi:
+          texte: "Le guide juge la Vivacité inefficace pour le Paladin."
+          source: *pld_vivacite
 
       - id: guerrier
         nom: Guerrier
         source: "Source : The Balance, guide du patch 7.4 (27 décembre 2025) et page d'équipement du patch 7.55 (27 août 2026), relus le 30 décembre 2026."
         ordre:
-          lignes:
-            - {nom: Critique, note: "d'abord"}
-            - {nom: Vivacité, note: "seulement pour le confort de jeu"}
-            - {nom: Coups nets, note: "ensuite"}
-            - {nom: Détermination, note: "à égalité ou juste après"}
-            - {nom: Ténacité, note: "en dernier"}
-          note: "Le job reste jouable de 2,50 à 2,30 s : la vitesse se choisit au confort."
-          source:
+          source: &gue_ordre
             note: game.jobs.guerrier.statistiques-materias
             extrait: "Critique > Vivacité « de confort » > Coups nets (Direct Hit, « Coup direct » dans le guide) >= Détermination > Ténacité"
+          lignes:
+            - {nom: Critique, note: "d'abord", source: *gue_ordre}
+            - {nom: Vivacité, note: "seulement pour le confort de jeu", source: *gue_ordre}
+            - {nom: Coups nets, note: "ensuite", source: *gue_ordre}
+            - {nom: Détermination, note: "à égalité ou juste après", source: *gue_ordre}
+            - {nom: Ténacité, note: "en dernier", source: *gue_ordre}
+          note:
+            texte: "Le job reste jouable de 2,50 à 2,30 s : la vitesse se choisit au confort."
+            source:
+              note: game.jobs.guerrier.statistiques-materias
+              extrait: "le délai reste jouable de 2,50 à 2,30 s, au confort"
         paliers:
           delais: [2.5]
           source:
             note: game.jobs.guerrier.statistiques-materias
             extrait: "équipement conseillé à 2,50 s ; le délai reste jouable de 2,50 à 2,30 s, au confort"
-        pourquoi: "L'ouverture principale du guide est donnée pour 2,50 s."
+        pourquoi:
+          texte: "L'ouverture principale du guide est donnée pour 2,50 s."
+          source:
+            note: game.jobs.guerrier.statistiques-materias
+            extrait: "L'ouverture principale est donnée pour 2,50 s"
 
       - id: chevalier-noir
         nom: Chevalier noir
         source: "Source : The Balance, guide et page d'équipement du patch 7.5 (14 août 2026), relus le 30 décembre 2026."
         ordre:
           lignes:
-            - {nom: Critique, note: "dans chaque case, sauf si la valeur passe au rouge"}
-            - {nom: Vivacité, note: "seulement jusqu'au palier choisi"}
-            - {nom: Coups nets, note: "pour les cases restantes"}
-            - {nom: Détermination, note: "quelques cases, pour une marche"}
-            - {nom: Ténacité, note: "rarement"}
-          note: "Le niveau d'objet passe avant tout le reste."
+            - nom: Critique
+              note: "dans chaque case, sauf si la valeur passe au rouge"
+              source: {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "2. Critique (sertir partout sauf si la valeur passe au rouge)"}
+            - nom: Vivacité
+              note: "seulement jusqu'au palier choisi"
+              source: {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "3. Vivacité (seulement pour atteindre le palier voulu)"}
+            - nom: Coups nets
+              note: "pour les cases restantes"
+              source: {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "4. Coups nets (Direct Hit, « Coup direct » dans le guide) pour les cases restantes"}
+            - nom: Détermination
+              note: "quelques cases, pour une marche"
+              source: {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "5. Détermination dans quelques cases, pour une marche"}
+            - nom: Ténacité
+              note: "rarement"
+              source: {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "6. Ténacité rarement"}
+          note:
+            texte: "Le niveau d'objet passe avant tout le reste."
+            source: {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "1. niveau d'objet (priorité maximale)"}
           source:
             note: game.jobs.chevalier-noir.statistiques-materias
             extrait: "1. niveau d'objet (priorité maximale) ; 2. Critique (sertir partout sauf si la valeur passe au rouge) ; 3. Vivacité (seulement pour atteindre le palier voulu) ; 4. Coups nets"
@@ -336,7 +375,11 @@ roles:
           source:
             note: game.jobs.chevalier-noir.statistiques-materias
             extrait: "2,50 s par défaut, en cas de doute ; 2,46 s en variante, pour qui veut l'essayer"
-        pourquoi: "En cas de doute, 2,50 s ; 2,46 s est une variante, pour qui veut l'essayer. Hors optimisation poussée, la vitesse se choisit au confort."
+        pourquoi:
+          texte: "En cas de doute, 2,50 s ; 2,46 s est une variante, pour qui veut l'essayer. Hors optimisation poussée, la vitesse se choisit au confort."
+          source:
+            - {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "2,50 s par défaut, en cas de doute ; 2,46 s en variante, pour qui veut l'essayer"}
+            - {note: game.jobs.chevalier-noir.statistiques-materias, extrait: "Hors optimisation poussée, la vitesse se choisit au confort"}
 
       - id: pistosabreur
         nom: Pistosabreur
@@ -344,7 +387,10 @@ roles:
         # Le guide ne donne pas d'ordre : la base n'a qu'une analogie [M].
         ordre:
           a_relire: true
-          note: "Le guide du Pistosabreur ne donne pas d'ordre de statistiques : celui du rôle s'applique en attendant."
+          # « ne la donne pas » est sous [?] dans la note : accepté parce que ordre porte a_relire.
+          note:
+            texte: "Le guide du Pistosabreur ne donne pas d'ordre de statistiques : celui du rôle s'applique en attendant."
+            source: {note: game.jobs.pistosabreur.statistiques-materias, extrait: "ne la donne pas"}
           source:
             note: game.jobs.pistosabreur.statistiques-materias
             extrait: "prendre Critique puis Coups nets"
@@ -353,7 +399,11 @@ roles:
           source:
             note: game.jobs.pistosabreur.statistiques-materias
             extrait: "2,50, 2,45 ou 2,40 s. À ces trois délais, Sans pitié (No Mercy) ne se décale pas"
-        pourquoi: "À ces trois délais, Sans pitié (No Mercy) ne se décale pas. 2,45 s demande une connexion rapide."
+        pourquoi:
+          texte: "À ces trois délais, Sans pitié (No Mercy) ne se décale pas. 2,45 s demande une connexion rapide."
+          source:
+            - {note: game.jobs.pistosabreur.statistiques-materias, extrait: "À ces trois délais, Sans pitié (No Mercy) ne se décale pas"}
+            - {note: game.jobs.pistosabreur.statistiques-materias, extrait: "à 2,45 s, seulement avec une connexion rapide"}
 
     # La jauge qui déborde : valeurs d'illustration, annoncées comme telles.
     jauge_illustration: true
