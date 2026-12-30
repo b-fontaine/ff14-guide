@@ -78,6 +78,13 @@ def effet_points(
     return round(marches / 10, 1), round((marches + 1) / 10, 1)
 
 
+def pas_critique(div: int = DIV_NIVEAU_100) -> str:
+    """Nombre de points d'une marche de Critique (0,1 %), en clair : « 13 ou 14 » au niveau 100."""
+    k = COEFFICIENTS["critique"]
+    bas, haut = div // k, -(-div // k)
+    return str(bas) if bas == haut else f"{bas} ou {haut}"
+
+
 # --- Fichier éditorial : validation et construction ---------------------------
 
 ETIQUETTES_FIABLES = {"O", "R", "V"}
@@ -242,6 +249,15 @@ def _sans_a_relire(lieu, entree):
         _refuser(lieu, "a_relire refusé ici : la page ne peut pas l'afficher ; sourcer sur du fiable ou retirer le bloc")
 
 
+def _texte_source(base, lieu, bloc):
+    """Bloc de texte que la page affiche sans « À relire » : source fiable obligatoire."""
+    if not isinstance(bloc, dict) or not bloc.get("texte"):
+        _refuser(lieu, "texte manquant (attendu : {texte: \"…\", source: {note, extrait}})")
+    _sans_a_relire(lieu, bloc)
+    _verifier(base, lieu, bloc)
+    return bloc["texte"].replace("{pas_critique}", pas_critique())
+
+
 def _textes(valeur, lieu):
     """Refuse partout les mots de jargon que la rubrique ne doit pas écrire."""
     if isinstance(valeur, str):
@@ -369,6 +385,8 @@ def _role(base, ident, role, table, recoupe, stats, objets):
                  for cle, b in (role.get("essentiel") or {}).items()}
     return {"titre": role.get("titre", ident), "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
             "jauge": jauge, "jauge_illustration": bool(role.get("jauge_illustration")),
+            "jauge_texte": (_texte_source(base, f"{lieu} / jauge_texte", role["jauge_texte"])
+                            if role.get("jauge_texte") else ""),
             "geste": geste, "plus_loin": plus_loin}
 
 
@@ -388,6 +406,12 @@ def construire(
     calcul = marches_vivacite()
     table = {m["delai"]: m["seuil"] for m in calcul}
     marches = calcul if recoupe else [{"delai": m["delai"]} for m in calcul]
+    explications = [{"texte": _texte_source(base, f"vivacite / explications[{i}]", bloc)}
+                    for i, bloc in enumerate(vivacite.get("explications") or [])]
+    # Une phrase marquée si_recoupe (« les seuils ont été recoupés ») n'est écrite que si c'est vrai.
+    provenance = [{"texte": _texte_source(base, f"provenance[{i}]", bloc)}
+                  for i, bloc in enumerate(contenu.get("provenance") or [])
+                  if recoupe or not (isinstance(bloc, dict) and bloc.get("si_recoupe"))]
 
     echelle = []
     for i, marche in enumerate(contenu.get("echelle") or []):
@@ -444,9 +468,10 @@ def construire(
         "perime_apres": base.perime_apres(),
         "echelle": echelle,
         "essentiels": essentiels,
-        "vivacite": {"recoupe": recoupe, "marches": marches},
+        "vivacite": {"recoupe": recoupe, "marches": marches, "explications": explications},
         "materia": resultat_materia,
         "roles": roles,
+        "provenance": provenance,
     }
     if evercold:
         resultat["evercold"] = evercold

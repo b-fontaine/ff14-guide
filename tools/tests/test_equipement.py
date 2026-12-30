@@ -216,6 +216,9 @@ def test_fichier_reel_se_construit():
     coups_nets = next(e for e in resultat["materia"]["effets"] if e["stat"] == "coup-direct")
     assert (coups_nets["nom"], coups_nets["min"], coups_nets["max"]) == ("Coups nets", 1.0, 1.1)
     assert tank["jauge_illustration"] is True
+    assert "rouge" in tank["jauge_texte"]
+    assert len(resultat["provenance"]) == 4 and "xivgear" in resultat["provenance"][3]["texte"]
+    assert "13 ou 14 points" in resultat["vivacite"]["explications"][2]["texte"]
     assert "tank" not in construire(contenu, RACINE / ".kb", parametres, objets)["roles"]
 
 
@@ -296,6 +299,54 @@ def test_etiquette_officielle_par_champ(kb_attribution):
 ])
 def test_a_relire_refuse_la_ou_la_page_ne_l_affiche_pas(kb, bloc):
     contenu = contenu_minimal()
+    entree = bloc(contenu)
+    entree["source"] = DOUTEUSE
+    entree["a_relire"] = True
+    with pytest.raises(ErreurEquipement, match="a_relire"):
+        construire_essai(contenu, kb)
+
+
+# --- Provenance, explications de l'escalier, phrase de la jauge ---------------
+
+def avec_textes_de_provenance():
+    contenu = contenu_minimal()
+    contenu["provenance"] = [{"texte": "L'ordre vient des guides.", "source": FIABLE},
+                             {"texte": "Seuils recoupés.", "si_recoupe": True, "source": FIABLE}]
+    contenu["vivacite"]["explications"] = [
+        {"texte": "Une marche de Critique tous les {pas_critique} points.", "source": FIABLE}]
+    contenu["roles"]["tank"]["jauge_texte"] = {"texte": "La valeur passe au rouge.", "source": FIABLE}
+    return contenu
+
+
+def test_provenance_explications_et_jauge_portees(kb):
+    resultat = construire_essai(avec_textes_de_provenance(), kb)
+    assert resultat["provenance"] == [{"texte": "L'ordre vient des guides."}, {"texte": "Seuils recoupés."}]
+    assert resultat["vivacite"]["explications"] == [{"texte": "Une marche de Critique tous les 13 ou 14 points."}]
+    assert resultat["roles"]["tank"]["jauge_texte"] == "La valeur passe au rouge."
+
+
+def test_provenance_sans_recoupement_retire_la_phrase_du_recoupement(kb):
+    contenu = avec_textes_de_provenance()
+    contenu["vivacite"]["recoupe"] = False
+    assert construire_essai(contenu, kb)["provenance"] == [{"texte": "L'ordre vient des guides."}]
+
+
+def test_pas_de_critique_calcule():
+    from equipement import pas_critique
+    assert pas_critique() == "13 ou 14"
+
+
+@pytest.mark.parametrize("bloc", [
+    lambda c: c["provenance"][0],
+    lambda c: c["vivacite"]["explications"][0],
+    lambda c: c["roles"]["tank"]["jauge_texte"],
+])
+def test_textes_de_provenance_exigent_une_source_fiable(kb, bloc):
+    contenu = avec_textes_de_provenance()
+    del bloc(contenu)["source"]
+    with pytest.raises(ErreurEquipement, match="source"):
+        construire_essai(contenu, kb)
+    contenu = avec_textes_de_provenance()
     entree = bloc(contenu)
     entree["source"] = DOUTEUSE
     entree["a_relire"] = True
