@@ -22,10 +22,10 @@ Priorité de statistiques du Chevalier noir (The Balance, Basic Guide 7.5 du 202
 
 **Palier de vitesse** `[R]` (The Balance, Basic Guide et Best in Slot 7.5 du 2026-08-14, relus le 2026-12-30) : 2,50 s par défaut, en cas de doute ; 2,46 s en variante, pour qui veut l'essayer. Plage courante de 2,40 à 2,50 s ; 2,40 et 2,50 s gardent les aptitudes de 60 s alignées. Hors optimisation poussée, la vitesse se choisit au confort. Rôle : [[game.roles.tank.statistiques]].
 
-**Materias** `[R]` : niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Critique d'abord, Coup direct ensuite. Pour un joueur occasionnel : cases normales seulement. Noms français : non vérifiés `[?]`. Fonctionnement : [[game.systemes.materias.carrefour]].
+**Materias** `[R]` : niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Critique d'abord, Coups nets ensuite. Pour un joueur occasionnel : cases normales seulement. Noms officiels (cache XIVAPI, 2026-12-30) : Critique = « Matéria de la barbarie maîtrisée XII » (*Savage Aim Materia XII*) `[O]`, Coups nets = « Matéria du regard divin XII » (*Heavens' Eye Materia XII*) `[O]`. Fonctionnement : [[game.systemes.materias.carrefour]].
 
 **Équipement sans raid sauvage** `[?]` : Icy Veins illisible. Vu : crafté IL 770 améliorable à IL 780 avec des mémoquartz Mathematics ; Mathematics IL 750-760, Mnemonics IL 780-790 `[R]`.
 
-**Nourriture** `[R]` : *Caramel Popcorn* ou *Popoto Potage* ; noms français non vérifiés `[?]`.
+**Nourriture** `[R]` : *Caramel Popcorn* (« Pop-corn au caramel » `[O]`) ou *Popoto Potage* (« Potage aux popotos sèches » `[O]`).
 
 Calculateur recommandé : xivgear.app. Retour : [[game.jobs.chevalier-noir.carrefour]] ; rôle : [[game.roles.tank.carrefour]].

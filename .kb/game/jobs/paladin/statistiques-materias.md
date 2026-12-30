@@ -23,10 +23,10 @@ Priorité de statistiques du Paladin (The Balance, Basic Guide 7.4 du 2025-12-17
 
 Déduction de la base, pas une phrase du guide : sans Vivacité ajoutée, le délai reste celui de base, 2,50 s `[M]`. Rôle : [[game.roles.tank.statistiques]].
 
-**Materias** `[R]` Console Games Wiki : pour les niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Sertir Critique sur chaque pièce sauf dépassement du plafond, puis Coup direct. Le grade XII ne va qu'en première case de surserti ; pour un joueur occasionnel : ne sertir que dans les cases normales. Noms français des matérias : non vérifiés `[?]`. Fonctionnement : [[game.systemes.materias.carrefour]].
+**Materias** `[R]` Console Games Wiki : pour les niveaux 91 à 100, grades XI et XII (équipement IL 690 et plus). Sertir Critique sur chaque pièce sauf dépassement du plafond, puis Coups nets. Le grade XII ne va qu'en première case de surserti ; pour un joueur occasionnel : ne sertir que dans les cases normales. Noms officiels (cache XIVAPI, 2026-12-30) : Critique = « Matéria de la barbarie maîtrisée XII » (*Savage Aim Materia XII*) `[O]`, Coups nets = « Matéria du regard divin XII » (*Heavens' Eye Materia XII*) `[O]`. Fonctionnement : [[game.systemes.materias.carrefour]].
 
 **Équipement sans raid sauvage** `[?]` : Icy Veins illisible. Éléments vus : équipement crafté IL 770 améliorable à IL 780 avec des mémoquartz Mathematics ; mémoquartz Mathematics IL 750-760, Mnemonics IL 780-790 (900 par semaine) `[R]`. Conseil général : choisir la pièce au plus haut niveau d'objet disponible ; le niveau d'objet prime sur les statistiques. `[M]`
 
-**Nourriture** `[R]` : *Caramel Popcorn* ou *Popoto Potage* sont les plats les plus cités ; noms français non vérifiés `[?]`.
+**Nourriture** `[R]` : *Caramel Popcorn* (« Pop-corn au caramel » `[O]`) ou *Popoto Potage* (« Potage aux popotos sèches » `[O]`) sont les plats les plus cités.
 
 **Pour un calcul exact** : The Balance renvoie à XIVGear. Retour : [[game.jobs.paladin.carrefour]] ; rôle : [[game.roles.tank.carrefour]].
