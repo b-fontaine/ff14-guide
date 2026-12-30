@@ -7,14 +7,15 @@
 # Sources. Une entrée qui affirme quelque chose porte
 #   source: {note: <id de note>, extrait: "<texte de la note>"}
 # ou une liste de telles sources. C'est obligatoire pour une marche de
-# l'échelle, une carte d'ordre, les champs ordre et paliers d'une fiche de job,
-# une étape du geste, le bandeau Evercold, la matéria et l'escalier recoupé ;
-# ailleurs (essentiels, effets, pour aller plus loin) la source est facultative
-# mais vérifiée si elle est donnée. L'extrait doit figurer dans la note (sans
-# l'emphase markdown) et être régi par [O], [R] ou [V] : la première étiquette
-# qui le suit dans son paragraphe ou sa ligne de liste, à défaut la dernière
-# qui le précède, à défaut celle du titre de la section. Sinon l'entrée doit
-# porter a_relire: true, que la page affiche « À relire ».
+# l'échelle, la provenance de l'échelle, les essentiels, une carte d'ordre, les
+# champs ordre et paliers d'une fiche de job, une étape du geste, le bandeau
+# Evercold, la matéria et ses effets, l'escalier recoupé, l'essentiel d'un rôle
+# et ses blocs « pour aller plus loin ». L'extrait doit figurer dans la note
+# (sans l'emphase markdown) et être régi par [O], [R] ou [V] : autour de chaque
+# endroit où il paraît, la dernière étiquette qui le précède dans son paragraphe
+# ou sa ligne de liste, la première qui le suit et celles qu'il contient, à
+# défaut celle du titre de la section ; la moins fiable de toutes l'emporte.
+# Sinon l'entrée doit porter a_relire: true, que la page affiche « À relire ».
 #
 # Conseil du site. conseil: true marque un état ou une phrase qui est le
 # conseil du site (« notre conseil ») et pas une affirmation de la base : les
@@ -33,7 +34,9 @@
 #
 # Mots refusés partout : GCD, BiS, overmeld, cap.
 #
-# brouillon: true sur un rôle : absent du site public. Seul le propriétaire le lève.
+# brouillon: true sur un rôle : écrit dans les données avec son drapeau, mais
+# construit seulement avec EQUIPEMENT_BROUILLONS=1 (développement, contrôles,
+# aperçus), jamais dans la publication. Seul le propriétaire le lève.
 
 vivacite:
   recoupe: true
@@ -120,6 +123,17 @@ echelle:
     source:
       note: game.guides.niveau-max.equipement-par-paliers
       extrait: "améliore l'équipement par petites touches, utile surtout au contenu difficile"
+
+# « D'où viennent ces chiffres », sous l'échelle (sur /equipement/ et sur la page de
+# chaque rôle), avec un lien vers la note citée. Même règle que provenance : source
+# fiable obligatoire, a_relire refusé.
+echelle_provenance:
+  - texte: "Les marches et leurs niveaux d'objet (750 à 760, puis 780 à 790, 900 mémoquartz par semaine au plus) viennent d'une source tierce de référence."
+    source:
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "objets 750-760, sans plafond hebdomadaire depuis 7.4"
+      - note: game.guides.niveau-max.equipement-par-paliers
+        extrait: "objets 780-790, plafond de 900 par semaine depuis 7.56"
 
 # La phrase « L'essentiel » du temps 1, selon la marche mise en avant.
 essentiels:
@@ -382,14 +396,17 @@ roles:
         source:
           note: game.systemes.materias.sertir
           extrait: "un spécialiste ès matérias (materia melder) se trouve près des hôtels des ventes des grandes villes, ou en logement avec un permis. Frais de 50 gil (grade I) à 2 000 gil (grade XII)."
+      # Les noms sont officiels [O] ; que ces plats soient les plus courants reste [M]
+      # (extraits de résultats de recherche, aucun guide relu ne nomme de repas) : à relire.
       - titre: "Un repas, si vous voulez"
-        texte: "Les guides citent le plus souvent le Pop-corn au caramel (Caramel Popcorn) et le Potage aux popotos sèches (Popoto Potage)."
+        texte: "Deux plats courants : le Pop-corn au caramel (Caramel Popcorn) et le Potage aux popotos sèches (Popoto Potage)."
         facultatif: true
         conseil: true
+        a_relire: true
         objets: ["Pop-corn au caramel", "Potage aux popotos sèches"]
         source:
           note: game.jobs.paladin.statistiques-materias
-          extrait: "Caramel Popcorn (« Pop-corn au caramel » [O]) ou Popoto Potage (« Potage aux popotos sèches » [O]) sont les plats les plus cités."
+          extrait: "Caramel Popcorn (« Pop-corn au caramel » [O]) ou Popoto Potage (« Potage aux popotos sèches » [O]) seraient les plats les plus cités"
 
     plus_loin:
       - titre: "Le sertissage avancé"
@@ -401,10 +418,10 @@ roles:
             extrait: "Une matéria ratée est perdue."
           - note: game.systemes.materias.sertissage-avance
             extrait: "ne le font pas : il faut soi-même un artisan"
-      # La base cite xivgear.app sans étiquette fiable : à relire.
       - titre: "Simuler tout un équipement"
-        texte: "Les guides renvoient à xivgear.app pour comparer deux équipements complets."
-        a_relire: true
+        texte: "Les guides du Paladin et du Chevalier noir renvoient à xivgear.app, un outil de la communauté, pour le calcul exact d'un équipement."
         source:
-          note: game.jobs.paladin.statistiques-materias
-          extrait: "The Balance renvoie à XIVGear"
+          - note: game.jobs.paladin.statistiques-materias
+            extrait: "Pour un calcul exact : The Balance renvoie à XIVGear"
+          - note: game.jobs.chevalier-noir.statistiques-materias
+            extrait: "Calculateur recommandé : xivgear.app, vers lequel la page renvoie pour départager le bas de la liste"

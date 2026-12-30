@@ -35,6 +35,6 @@ liens:
 
 **Équipement sans raid sauvage** `[?]` : Icy Veins illisible. Vu : crafté IL 770 améliorable à IL 780 avec des mémoquartz Mathematics ; Mathematics IL 750-760, Mnemonics IL 780-790 `[R]`. Conseil général : plus haut niveau d'objet `[M]`.
 
-**Nourriture** `[R]` : *Caramel Popcorn* (« Pop-corn au caramel » `[O]`) ou *Popoto Potage* (« Potage aux popotos sèches » `[O]`).
+**Nourriture** : *Caramel Popcorn* (« Pop-corn au caramel » `[O]`) ou *Popoto Potage* (« Potage aux popotos sèches » `[O]`) seraient les plats les plus cités `[M]` : d'après des extraits de résultats de recherche du 2026-12-06, jamais une page lue ; le guide relu le 2026-12-30 n'en nomme aucun.
 
 Retour : [[game.jobs.pistosabreur.carrefour]] ; rôle : [[game.roles.tank.carrefour]].

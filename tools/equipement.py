@@ -155,23 +155,27 @@ _RANG_ETIQUETTE = {"O": 0, "R": 1, "V": 1, "M": 2, "?": 3}
 def _etiquette_de(unite, titre, extrait):
     """Étiquette qui régit `extrait` dans l'unité, ou None si l'extrait n'y est pas.
 
-    Sont prises en compte, quand elles existent, la dernière étiquette qui
-    précède l'extrait (« Palier de vitesse `[R]` (…) : 2,50 s »), la première
-    qui le suit (« 2,50 s, déduction `[M]` ») et celles qu'il contient ; on
-    retient la moins fiable. Sans aucune d'elles, celle du titre de section.
+    Pour chaque occurrence de l'extrait sont prises en compte, quand elles
+    existent, la dernière étiquette qui la précède (« Palier de vitesse `[R]`
+    (…) : 2,50 s »), la première qui la suit (« 2,50 s, déduction `[M]` ») et
+    celles qu'elle contient ; sans aucune d'elles, celle du titre de section.
+    On retient la moins fiable de toutes les occurrences.
     """
-    debut = unite.find(extrait)
-    if debut < 0:
-        return None
-    fin = debut + len(extrait)
     marques = list(_ETIQUETTE.finditer(unite))
-    avant = [m.group(1) for m in marques if m.end() <= debut]
-    apres = [m.group(1) for m in marques if m.start() >= fin]
-    dedans = [m.group(1) for m in marques if m.end() > debut and m.start() < fin]
-    regissent = avant[-1:] + apres[:1] + dedans
-    if not regissent:
-        return titre or "?"
-    return max(regissent, key=_RANG_ETIQUETTE.__getitem__)
+    trouvees = []
+    debut = unite.find(extrait)
+    while debut >= 0:
+        fin = debut + len(extrait)
+        avant = [m.group(1) for m in marques if m.end() <= debut]
+        apres = [m.group(1) for m in marques if m.start() >= fin]
+        dedans = [m.group(1) for m in marques if m.end() > debut and m.start() < fin]
+        trouvees += (avant[-1:] + apres[:1] + dedans) or [titre or "?"]
+        debut = unite.find(extrait, debut + 1)
+    return _pire(trouvees) if trouvees else None
+
+
+def _pire(etiquettes):
+    return max(etiquettes, key=_RANG_ETIQUETTE.__getitem__)
 
 
 class _Base:
@@ -222,8 +226,9 @@ def _sources(lieu, entree, obligatoire):
 def _verifier(base, lieu, entree, obligatoire=True):
     """Vérifie les sources de l'entrée ; rend les étiquettes qui régissent ses extraits.
 
-    Un extrait introuvable est refusé. Un extrait régi par `[M]` ou `[?]` n'est
-    accepté que si l'entrée porte `a_relire: true`.
+    Un extrait introuvable est refusé. Un extrait régi par `[M]` ou `[?]`, à
+    l'un quelconque des endroits où il paraît, n'est accepté que si l'entrée
+    porte `a_relire: true`.
     """
     etiquettes = []
     for s in _sources(lieu, entree, obligatoire):
@@ -232,7 +237,8 @@ def _verifier(base, lieu, entree, obligatoire=True):
         trouvees = [e for u, t in unites if (e := _etiquette_de(u, t, extrait))]
         if not trouvees:
             _refuser(lieu, f"extrait introuvable dans {s['note']} : « {s['extrait']} »")
-        etiquette = next((e for e in trouvees if e in ETIQUETTES_FIABLES), trouvees[0])
+        # Un extrait présent à plusieurs endroits de la note prend la pire de leurs étiquettes.
+        etiquette = _pire(trouvees)
         if etiquette not in ETIQUETTES_FIABLES and not entree.get("a_relire"):
             _refuser(
                 lieu,
@@ -355,7 +361,7 @@ def _role(base, ident, role, table, recoupe, stats, objets):
     lieu = f"roles / {ident}"
     for cle, bloc in (role.get("essentiel") or {}).items():
         _sans_a_relire(f"{lieu} / essentiel / {cle}", bloc)
-        _verifier(base, f"{lieu} / essentiel / {cle}", bloc, obligatoire=False)
+        _verifier(base, f"{lieu} / essentiel / {cle}", bloc)
     ordre = []
     for i, carte in enumerate(role.get("ordre") or []):
         ici = f"{lieu} / ordre[{i}]"
@@ -378,22 +384,25 @@ def _role(base, ident, role, table, recoupe, stats, objets):
                       "objets": [_nom_connu(ici, o, objets, "objet") for o in etape.get("objets") or []]})
     plus_loin = []
     for i, bloc in enumerate(role.get("plus_loin") or []):
-        _verifier(base, f"{lieu} / plus_loin[{i}]", bloc, obligatoire=False)
+        _verifier(base, f"{lieu} / plus_loin[{i}]", bloc)
         plus_loin.append({"titre": bloc.get("titre", ""), "texte": bloc.get("texte", ""),
                           "a_relire": bool(bloc.get("a_relire"))})
     essentiel = {cle: {"titre": b.get("titre", ""), "texte": b.get("texte", "")}
                  for cle, b in (role.get("essentiel") or {}).items()}
-    return {"titre": role.get("titre", ident), "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
+    return {"titre": role.get("titre", ident), "brouillon": bool(role.get("brouillon")), "essentiel": essentiel, "ordre": ordre, "jobs": jobs,
             "jauge": jauge, "jauge_illustration": bool(role.get("jauge_illustration")),
             "jauge_texte": (_texte_source(base, f"{lieu} / jauge_texte", role["jauge_texte"])
                             if role.get("jauge_texte") else ""),
             "geste": geste, "plus_loin": plus_loin}
 
 
-def construire(
-    contenu: dict, kb: Path, parametres: list[dict], objets: list[dict], brouillons: bool = False
-) -> dict:
-    """Valide le fichier éditorial contre la base et les données du jeu ; rend equipement.json."""
+def construire(contenu: dict, kb: Path, parametres: list[dict], objets: list[dict]) -> dict:
+    """Valide le fichier éditorial contre la base et les données du jeu ; rend equipement.json.
+
+    Tous les rôles sont écrits, chacun avec son drapeau `brouillon` : c'est le
+    site qui, à la construction, ne publie un rôle en brouillon qu'avec
+    EQUIPEMENT_BROUILLONS=1 (comme les jobs avec JOBS_BROUILLONS).
+    """
     _textes(contenu, "equipement.yaml")
     base = _Base(kb)
     stats = {_cle_nom(p["fr"]) for p in parametres}
@@ -420,13 +429,17 @@ def construire(
         echelle.append({"id": marche["id"], "titre": marche.get("titre", ""), "texte": marche.get("texte", ""),
                         "min": marche.get("min"), "facultatif": bool(marche.get("facultatif")),
                         "conseil": bool(marche.get("conseil")), "a_relire": bool(marche.get("a_relire"))})
+    # « D'où viennent ces chiffres » sous l'échelle : chaque phrase garde les notes qu'elle cite, pour le lien.
+    echelle_provenance = [{"texte": _texte_source(base, f"echelle_provenance[{i}]", bloc),
+                           "notes": list(dict.fromkeys(s["note"] for s in _sources("", bloc, True)))}
+                          for i, bloc in enumerate(contenu.get("echelle_provenance") or [])]
     ids = {m["id"] for m in echelle}
     essentiels = {}
     for cle, bloc in (contenu.get("essentiels") or {}).items():
         if cle not in ids:
             _refuser(f"essentiels / {cle}", "marche inconnue de l'échelle")
         _sans_a_relire(f"essentiels / {cle}", bloc)
-        _verifier(base, f"essentiels / {cle}", bloc, obligatoire=False)
+        _verifier(base, f"essentiels / {cle}", bloc)
         essentiels[cle] = {"titre": bloc.get("titre", ""), "texte": bloc.get("texte", ""),
                            "conseil": bool(bloc.get("conseil"))}
 
@@ -444,7 +457,7 @@ def construire(
     for i, effet in enumerate(materia.get("effets") or []):
         lieu = f"materia / effets[{i}]"
         _sans_a_relire(lieu, effet)
-        _verifier(base, lieu, effet, obligatoire=False)
+        _verifier(base, lieu, effet)
         try:
             bas, haut = effet_points(effet.get("stat"), points)
         except ValueError as erreur:
@@ -461,12 +474,15 @@ def construire(
                                         "titre": viv.get("titre", ""), "texte": viv.get("texte", "")}
 
     roles = {ident: _role(base, ident, role, table, recoupe, stats, noms_objets)
-             for ident, role in (contenu.get("roles") or {}).items()
-             if brouillons or not role.get("brouillon")}
+             for ident, role in (contenu.get("roles") or {}).items()}
 
+    perime_apres = base.perime_apres()
+    if not perime_apres:
+        _refuser("equipement.yaml", "aucune note citée ne porte perime_apres : la page ne pourrait pas dater la rubrique")
     resultat = {
-        "perime_apres": base.perime_apres(),
+        "perime_apres": perime_apres,
         "echelle": echelle,
+        "echelle_provenance": echelle_provenance,
         "essentiels": essentiels,
         "vivacite": {"recoupe": recoupe, "marches": marches, "explications": explications},
         "materia": resultat_materia,

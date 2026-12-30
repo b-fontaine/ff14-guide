@@ -11,7 +11,6 @@ Aucune donnée personnelle n'entre dans ces fichiers.
 """
 import collections
 import json
-import os
 import re
 import sys
 from datetime import date
@@ -354,16 +353,12 @@ def main():
         if not (CACHE / nom).exists():
             sys.exit(f"cache manquant : {nom} : python3 tools/cache_jeu.py")
     try:
-        equipement_yaml = charger_equipement(ROOT / "tools" / "equipement.yaml")
+        # Tous les rôles, chacun avec son drapeau brouillon : le site filtre à la construction.
         equipement = construire_equipement(
-            equipement_yaml, KB,
-            charger("parametres.json"), charger("objets-equipement.json"),
-            brouillons=os.environ.get("EQUIPEMENT_BROUILLONS") == "1")
+            charger_equipement(ROOT / "tools" / "equipement.yaml"), KB,
+            charger("parametres.json"), charger("objets-equipement.json"))
     except ErreurEquipement as e:
         sys.exit(str(e))
-    # Rôles en brouillon réellement présents dans le fichier : la garde de publication s'en sert.
-    equipement["brouillons"] = sorted(i for i in equipement["roles"]
-                                      if (equipement_yaml.get("roles") or {}).get(i, {}).get("brouillon"))
     if (alerte := alerte_peremption(equipement["perime_apres"], date.today())):
         avert.append(alerte)
 

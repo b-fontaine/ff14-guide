@@ -27,6 +27,6 @@ Déduction de la base, pas une phrase du guide : sans Vivacité ajoutée, le dé
 
 **Équipement sans raid sauvage** `[?]` : Icy Veins illisible. Éléments vus : équipement crafté IL 770 améliorable à IL 780 avec des mémoquartz Mathematics ; mémoquartz Mathematics IL 750-760, Mnemonics IL 780-790 (900 par semaine) `[R]`. Conseil général : choisir la pièce au plus haut niveau d'objet disponible ; le niveau d'objet prime sur les statistiques. `[M]`
 
-**Nourriture** `[R]` : *Caramel Popcorn* (« Pop-corn au caramel » `[O]`) ou *Popoto Potage* (« Potage aux popotos sèches » `[O]`) sont les plats les plus cités.
+**Nourriture** : *Caramel Popcorn* (« Pop-corn au caramel » `[O]`) ou *Popoto Potage* (« Potage aux popotos sèches » `[O]`) seraient les plats les plus cités `[M]` : d'après des extraits de résultats de recherche du 2026-12-06, jamais une page lue ; le guide relu le 2026-12-30 n'en nomme aucun.
 
-**Pour un calcul exact** : The Balance renvoie à XIVGear. Retour : [[game.jobs.paladin.carrefour]] ; rôle : [[game.roles.tank.carrefour]].
+**Pour un calcul exact** : The Balance renvoie à XIVGear `[R]` (Best in Slot 7.4 du 2025-12-17, relu le 2026-12-30 : les ensembles y sont hébergés). Retour : [[game.jobs.paladin.carrefour]] ; rôle : [[game.roles.tank.carrefour]].

@@ -75,14 +75,15 @@ def contenu_minimal():
         "vivacite": {"recoupe": True, "source": FIABLE},
         "echelle": [{"id": "mathematics", "titre": "Mathématique", "texte": "Des objets 750.",
                      "min": 750, "source": {"note": "game.essai.fiable", "extrait": "Première marche : des objets 750"}}],
-        "essentiels": {"mathematics": {"titre": "Dépensez-les.", "texte": "Sans plafond."}},
+        "essentiels": {"mathematics": {"titre": "Dépensez-les.", "texte": "Sans plafond.", "source": FIABLE}},
         "materia": {"nom": "Matéria de la barbarie maîtrisée XII", "points": 54, "source": FIABLE,
-                    "effets": [{"stat": "critique", "nom": "Critique", "texte": "de chances de critique."}]},
+                    "effets": [{"stat": "critique", "nom": "Critique", "texte": "de chances de critique.",
+                                 "source": FIABLE}]},
         "roles": {"tank": {
             "titre": "Tank",
             "brouillon": False,
-            "essentiel": {"comprendre": {"titre": "Le niveau d'objet.", "texte": "Puis la Critique."},
-                          "regler": {"titre": "Critique partout.", "texte": "Sauf au rouge."}},
+            "essentiel": {"comprendre": {"titre": "Le niveau d'objet.", "texte": "Puis la Critique.", "source": FIABLE},
+                          "regler": {"titre": "Critique partout.", "texte": "Sauf au rouge.", "source": FIABLE}},
             "ordre": [{"nom": "Critique", "rang": "1 · en premier", "texte": "Plus fort.", "source": FIABLE},
                       {"nom": "Vivacité", "rang": "À part", "texte": "Pour un palier.", "a_part": True, "source": FIABLE}],
             "jobs": [{"id": "paladin", "nom": "Paladin", "source": "Source : essai.",
@@ -92,13 +93,13 @@ def contenu_minimal():
             "jauge": [{"nom": "Critique", "base": 270, "max": 300}],
             "geste": [{"titre": "Sertir", "texte": "Critique.", "source": FIABLE,
                        "objets": ["Matéria de la barbarie maîtrisée XII"]}],
-            "plus_loin": [{"titre": "Plus loin", "texte": "Simuler."}],
+            "plus_loin": [{"titre": "Plus loin", "texte": "Simuler.", "source": FIABLE}],
         }},
     })
 
 
-def construire_essai(contenu, kb, brouillons=False):
-    return construire(contenu, kb, PARAMETRES, OBJETS, brouillons=brouillons)
+def construire_essai(contenu, kb):
+    return construire(contenu, kb, PARAMETRES, OBJETS)
 
 
 def test_contenu_minimal_se_construit(kb):
@@ -163,11 +164,12 @@ def test_refuse_nom_absent_du_jeu(kb):
         construire_essai(contenu, kb)
 
 
-def test_role_en_brouillon_absent(kb):
+def test_role_en_brouillon_marque(kb):
+    # Tous les rôles sont écrits ; le site décide à la construction lesquels il publie.
+    assert construire_essai(contenu_minimal(), kb)["roles"]["tank"]["brouillon"] is False
     contenu = contenu_minimal()
     contenu["roles"]["tank"]["brouillon"] = True
-    assert construire_essai(contenu, kb)["roles"] == {}
-    assert "tank" in construire_essai(contenu, kb, brouillons=True)["roles"]
+    assert construire_essai(contenu, kb)["roles"]["tank"]["brouillon"] is True
 
 
 def test_perime_apres_est_la_date_la_plus_proche(kb):
@@ -202,7 +204,7 @@ def test_fichier_reel_se_construit():
     parametres = json.loads((cache / "parametres.json").read_text(encoding="utf-8"))
     objets = json.loads((cache / "objets-equipement.json").read_text(encoding="utf-8"))
     contenu = charger(RACINE / "tools" / "equipement.yaml")
-    resultat = construire(contenu, RACINE / ".kb", parametres, objets, brouillons=True)
+    resultat = construire(contenu, RACINE / ".kb", parametres, objets)
     assert resultat["perime_apres"] == "2027-02-19"
     tank = resultat["roles"]["tank"]
     assert [job["id"] for job in tank["jobs"]] == ["paladin", "guerrier", "chevalier-noir", "pistosabreur"]
@@ -219,7 +221,12 @@ def test_fichier_reel_se_construit():
     assert "rouge" in tank["jauge_texte"]
     assert len(resultat["provenance"]) == 4 and "xivgear" in resultat["provenance"][3]["texte"]
     assert "13 ou 14 points" in resultat["vivacite"]["explications"][2]["texte"]
-    assert "tank" not in construire(contenu, RACINE / ".kb", parametres, objets)["roles"]
+    assert tank["brouillon"] is True
+    assert resultat["echelle_provenance"][0]["notes"] == ["game.guides.niveau-max.equipement-par-paliers"]
+    plus_loin = {bloc["titre"]: bloc for bloc in tank["plus_loin"]}
+    assert plus_loin["Simuler tout un équipement"]["a_relire"] is False
+    repas = next(etape for etape in tank["geste"] if etape["titre"] == "Un repas, si vous voulez")
+    assert repas["a_relire"] is True and "les guides citent" not in repas["texte"].lower()
 
 
 # --- Attribution de l'étiquette qui régit un extrait --------------------------
@@ -350,5 +357,101 @@ def test_textes_de_provenance_exigent_une_source_fiable(kb, bloc):
     entree = bloc(contenu)
     entree["source"] = DOUTEUSE
     entree["a_relire"] = True
+    with pytest.raises(ErreurEquipement, match="a_relire"):
+        construire_essai(contenu, kb)
+
+
+# --- Étiquette d'un extrait présent plusieurs fois : la pire l'emporte ---------
+
+NOTE_DOUBLE = """---
+id: game.essai.double
+perime_apres: 2027-02-19
+---
+- Paladin : d'où le délai de base de 2,50 s, déduction `[M]` ;
+- Guerrier : 2,50 s conseillé `[R]` ;
+
+Une fois 2,50 s `[R]`, puis encore 2,50 s `[?]`.
+"""
+
+
+@pytest.fixture
+def kb_double(kb):
+    (kb / "game" / "essai" / "double.md").write_text(NOTE_DOUBLE, encoding="utf-8")
+    return kb
+
+
+def avec_source_double(extrait):
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["geste"][0]["source"] = {"note": "game.essai.double", "extrait": extrait}
+    return contenu
+
+
+def test_extrait_dans_plusieurs_unites_prend_la_pire_etiquette(kb_double):
+    # « 2,50 s » figure sous [M] (Paladin), sous [R] (Guerrier) et sous [?] : la pire l'emporte.
+    with pytest.raises(ErreurEquipement, match=r"\[\?\]"):
+        construire_essai(avec_source_double("2,50 s"), kb_double)
+
+
+def test_extrait_unique_reste_accepte(kb_double):
+    construire_essai(avec_source_double("Guerrier : 2,50 s conseillé"), kb_double)
+
+
+def test_extrait_repete_dans_une_meme_unite_prend_la_pire_etiquette(kb):
+    (kb / "game" / "essai" / "meme.md").write_text(
+        "---\nid: game.essai.meme\nperime_apres: 2027-02-19\n---\n"
+        "Une fois 2,50 s `[R]`, puis encore 2,50 s `[?]`.\n", encoding="utf-8")
+    contenu = contenu_minimal()
+    contenu["roles"]["tank"]["geste"][0]["source"] = {"note": "game.essai.meme", "extrait": "Une fois"}
+    construire_essai(contenu, kb)
+    # « 2,50 s » paraît deux fois dans le paragraphe, sous [R] puis sous [?] : le [?] l'emporte.
+    contenu["roles"]["tank"]["geste"][0]["source"] = {"note": "game.essai.meme", "extrait": "2,50 s"}
+    with pytest.raises(ErreurEquipement, match=r"\[\?\]"):
+        construire_essai(contenu, kb)
+
+
+# --- Source obligatoire : essentiels, effets de la matéria, plus loin, essentiel du rôle
+
+@pytest.mark.parametrize("bloc", [
+    lambda c: c["essentiels"]["mathematics"],
+    lambda c: c["materia"]["effets"][0],
+    lambda c: c["roles"]["tank"]["plus_loin"][0],
+    lambda c: c["roles"]["tank"]["essentiel"]["comprendre"],
+])
+def test_source_obligatoire(kb, bloc):
+    contenu = contenu_minimal()
+    bloc(contenu).pop("source", None)
+    with pytest.raises(ErreurEquipement, match="source manquant"):
+        construire_essai(contenu, kb)
+
+
+# --- Sans date de péremption ---------------------------------------------------
+
+def test_refuse_un_resultat_sans_perime_apres(kb):
+    (kb / "game" / "essai" / "fiable.md").write_text(
+        NOTE_FIABLE.replace("perime_apres: 2027-02-19\n", ""), encoding="utf-8")
+    with pytest.raises(ErreurEquipement, match="perime_apres"):
+        construire_essai(contenu_minimal(), kb)
+
+
+# --- Provenance de l'échelle ---------------------------------------------------
+
+def test_provenance_de_l_echelle_portee_avec_ses_notes(kb):
+    contenu = contenu_minimal()
+    contenu["echelle_provenance"] = [{"texte": "Les marches viennent d'une source tierce.",
+                                      "source": [FIABLE, {"note": "game.essai.proche", "extrait": "Les Coups nets ensuite"}]}]
+    assert construire_essai(contenu, kb)["echelle_provenance"] == [
+        {"texte": "Les marches viennent d'une source tierce.", "notes": ["game.essai.fiable", "game.essai.proche"]}]
+
+
+def test_provenance_de_l_echelle_absente_donne_une_liste_vide(kb):
+    assert construire_essai(contenu_minimal(), kb)["echelle_provenance"] == []
+
+
+def test_provenance_de_l_echelle_exige_une_source_fiable(kb):
+    contenu = contenu_minimal()
+    contenu["echelle_provenance"] = [{"texte": "Sans source."}]
+    with pytest.raises(ErreurEquipement, match="echelle_provenance.*source"):
+        construire_essai(contenu, kb)
+    contenu["echelle_provenance"] = [{"texte": "Douteux.", "source": DOUTEUSE, "a_relire": True}]
     with pytest.raises(ErreurEquipement, match="a_relire"):
         construire_essai(contenu, kb)
