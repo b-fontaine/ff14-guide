@@ -264,15 +264,29 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
 </Base>
 
 <style>
-  /* Au-dessus de 1250 px, la page prend la largeur de l'écran et sa taille de texte suit la largeur de la fenêtre,
-     pour garder la même composition, sans défilement, en 1080p et en 1440p. */
+  /* Au-dessus de 1250 px, la page remplit l'écran : sa taille de texte suit la plus contraignante de la largeur et
+     de la hauteur de la fenêtre, et ses deux colonnes s'étirent jusqu'au pied de page. Même composition, sans
+     défilement, en 1080p et en 1440p, plein écran ou non. */
   @media (min-width: 1250px) {
     :global(html:has(.cs-page)) {
-      font-size: clamp(15px, 0.83vw, 22px);
+      font-size: clamp(15px, min(0.95vw, 1.85vh), 26px);
     }
     :global(main:has(.cs-page)) {
       max-width: 118rem;
       padding: 0.7rem 1.5rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+    }
+    /* L'en-tête s'aligne sur la page, qui est plus large que le reste du site. */
+    :global(body:has(.cs-page) .entete-ligne),
+    :global(body:has(.cs-page) .nav) {
+      max-width: 118rem;
+    }
+    :global(body:has(.cs-page) .entete-ligne) {
+      padding-inline: 1.5rem;
+    }
+    :global(body:has(.cs-page) .nav ul) {
+      padding-inline: 1.5rem;
     }
     :global(body:has(.cs-page) .pied-interieur) {
       max-width: 118rem;
@@ -291,6 +305,9 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
     .cs-page {
       font-size: 1rem;
       line-height: 1.4;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
   }
 
@@ -723,8 +740,27 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
   }
 
   @media (min-width: 1250px) {
+    /* Les deux colonnes prennent toute la hauteur restante ; le carnet et les tuiles se la partagent. */
     .cs-plan {
       grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+      flex: 1;
+      align-items: stretch;
+    }
+    .cs-col {
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .cs-carnet {
+      display: flex;
+      flex-direction: column;
+    }
+    .cs-table {
+      flex: 1;
+    }
+    .cs-section {
+      height: 1px;
+    }
+    .cs-tuiles {
+      grid-auto-rows: minmax(0, 1fr);
     }
     .cs-bandeau {
       grid-template-columns: repeat(4, minmax(0, 1fr));
