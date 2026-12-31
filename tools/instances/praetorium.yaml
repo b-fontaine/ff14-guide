@@ -1,0 +1,342 @@
+# Le Praetorium : donjon d'épopée de niveau 50 (IL 42), fin de A Realm Reborn, une seule version.
+# Sources : sources/game/instances-praetorium.md (praetorium-noms, praetorium-normal).
+# Le donjon a été refait au patch 6.1 : 4 joueurs au lieu de 8, Renforts, parcours raccourci, trois combats modifiés.
+# Deux anciens combats en ont été détachés : l'un est devenu le défi « Porta Decumana » (fiche à part), l'autre un
+# combat solo de la quête. La fiche décrit la version actuelle, d'après le Console Games Wiki et Thonky (2023), seuls guides
+# lus qui la décrivent, et les formes d'attaques lues dans les données du jeu.
+# Pas de spoiler : la fiche nomme les boss et dit quoi faire, sans rien raconter de l'intrigue ni des scènes.
+# Sept cartes (w1d5/01 à 07) ; le jeu ne rattache à la mission que la première. Aucune source ne dit quels étages on
+# traverse avant le Niveau des recherches : le début du parcours n'est pas tracé. La fiche prend la carte w1d5/06
+# (Niveau des recherches) et n'y trace que la fin, où le plan n'offre qu'un chemin (limite du format : un seul trajet,
+# sur une seule carte). Repères posés à l'œil sur cette carte (2048 × 2048, SizeFactor 100) : interprétation, « ? ».
+# Salles : aucune source ne donne les coordonnées des boss (seule celle des spectres de Gaius, qui tombe dans le
+# rectangle retenu pour le dernier combat). Les trois boss sont placés d'après les objectifs du jeu (Salle de
+# commandement, Laboratoire premier, L'Échelon), les repères des cartes et la forme des salles : à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle ; la place, le nombre et la taille des
+# cercles, cônes et lignes ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: praetorium
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 16
+    renforts: true
+    carte: "w1d5/06"
+    deblocage:
+      - {quete: 70058}
+      - {texte: "L'entrée est dans le Thanalan septentrional (Northern Thanalan), vers 15, 16, tout près du PNJ qui donne la quête.", fiab: R, source: "sources/game/instances-praetorium.md#praetorium-normal"}
+      - {texte: "Le donjon contient de longues scènes et, d'après les guides, la plupart ne peuvent pas être passées : il dure plus longtemps qu'un donjon ordinaire. Gardez-le pour un soir où vous avez du temps. La suite de la quête se joue dans un défi à part, Porta Decumana (The Porta Decumana), qui s'ouvre juste après.", fiab: R, source: "sources/game/instances-praetorium.md#praetorium-normal"}
+    trajet:
+      points:
+        # Niveau des recherches seulement (w1d5/06). Le début du donjon, sur d'autres étages, n'est pas tracé.
+        - [56.5, 50.2]   # 0 salle de l'est (repère « Ascenseur magitek ») : arrivée supposée
+        - [55.2, 50.0]
+        - [54.3, 49.6]
+        - [54.2, 47.8]
+        - [53.6, 46.4]
+        - [52.0, 46.3]
+        - [50.5, 46.4]
+        - [50.6, 47.8]
+        - [50.6, 49.6]   # 8 salle de l'Atelier magitek
+        - [49.0, 50.1]
+        - [47.6, 50.1]
+        - [46.6, 50.1]   # 11 cloison de cermet (20.1, 21.4 d'après le Console Games Wiki, infobox d'avant 6.1)
+        - [45.3, 50.1]
+        - [43.8, 50.2]
+        - [41.8, 49.9]   # 14 Laboratoire premier : Nero tol Scaeva
+        - [40.1, 49.9]
+        - [38.9, 49.9]   # 16 salle de l'ouest (repère « L'Échelon ») : dernier terminal magitek
+      consignes:
+        tous: "Ce plan ne montre que le dernier niveau du donjon, celui des recherches : le début se joue sur d'autres cartes et n'est pas tracé, et le tracé lui-même est lu sur la carte, sans guide pour le confirmer. Le début, d'après un guide : battez les ennemis, puis utilisez le terminal magitek (Magitek Terminal). Dans la zone suivante, battez les ennemis pour ouvrir le passage, en sortant des nombreuses zones d'attaque dessinées au sol. Au bout, un transporteur magitek (Magitek Transporter) mène au premier boss. Après ce boss : utilisez un autre terminal, puis montez dans l'armure magitek (Magitek Armor) qui attend devant un mur de lumières rouges clignotantes. À bord, servez-vous des actions de votre barre d'actions pour frapper les ennemis du passage ; dans la zone suivante, battez encore les ennemis pour ouvrir la route, puis détruisez de la même façon la cloison de cermet qui la ferme. Les guides lus ne disent pas ce que fait chaque action de l'armure : lisez leur infobulle en jeu. Avancez ensuite jusqu'au deuxième boss. Après lui, allez à l'ouest et utilisez le terminal magitek de la salle suivante : il mène au dernier combat."
+      fiab: "?"
+      source: "sources/game/instances-praetorium.md#praetorium-normal"
+    boss:
+      - id: colosse
+        nom: {fr: "colosse magitek II", en: "Mark II Magitek Colossus"}
+        # Salle de commandement : salle ronde du Niveau principal (w1d5/04), centre 68.45, 50.35, rayon ≈ 1,2 % ;
+        # dans le recadrage, un disque de rayon ≈ 15 % centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 68.45, y: 50.35, cote: 8, carte: "w1d5/04"}
+        phases: [colosse-exutoire, colosse-alpha, colosse-beta, colosse-epee]
+      - id: nero
+        nom: {fr: "Nero tol Scaeva", en: "Nero tol Scaeva"}
+        # Laboratoire premier : salle ronde du Niveau des recherches, centre 41.8, 49.9, rayon ≈ 1,25 % ;
+        # dans le recadrage, un disque de rayon ≈ 15,5 % centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 41.8, y: 49.9, cote: 8}
+        point: 14
+        phases: [nero-bord, nero-coups, nero-griffe, nero-brisure, nero-soulevement, nero-souffrance]
+      - id: gaius
+        nom: {fr: "Gaius van Baelsar", en: "Gaius van Baelsar"}
+        # L'Échelon (w1d5/07) : rectangle de 21.9 à 23.3 en largeur, de 59.8 à 61.7 en hauteur ; dans le recadrage,
+        # de 41 à 59 en largeur et de 38 à 62 en hauteur (grand côté nord-sud). Placement sans coordonnées : à confirmer.
+        salle: {x: 22.6, y: 60.75, cote: 8, carte: "w1d5/07"}
+        phases: [gaius-coups, gaius-terminus, gaius-phantasmata, gaius-ductus, gaius-marques, gaius-spectres, gaius-fin]
+
+phases:
+  colosse-exutoire:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 15}
+    consignes:
+      tank: {long: "Exutoire à céruleum (Ceruleum Vent) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+      soin: {long: "Exutoire à céruleum (Ceruleum Vent) touche tout le groupe : on ne peut pas l'éviter. Soignez tout le monde juste après.", court: "Soignez tout le groupe après"}
+      dps: {long: "Exutoire à céruleum (Ceruleum Vent) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  colosse-alpha:
+    titre: "Les cercles qui partent du centre"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Quatre cercles près du centre, puis quatre plus loin : nombre d'après les guides, place indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 45, r: 4}
+        - {forme: cercle, x: 55, y: 50, r: 4}
+        - {forme: cercle, x: 50, y: 55, r: 4}
+        - {forme: cercle, x: 45, y: 50, r: 4}
+      surs: [{x: 58, y: 42, r: 3}, {x: 58, y: 58, r: 3}, {x: 42, y: 58, r: 3}, {x: 42, y: 42, r: 3}]
+    consignes:
+      tous: {long: "Laser prototype α (Prototype Laser Alpha) dessine quatre cercles près du centre, puis quatre autres à côté des premiers, plus loin du centre. D'après un guide, les « coins » de la salle restent sûrs : écartez-vous du centre et allez-y. Le dessin ci-contre est une lecture de cette consigne, pas un relevé.", court: "Loin du centre, vers un coin sûr"}
+
+  colosse-beta:
+    titre: "Un cercle sur chaque joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 40, r: 4}
+        - {forme: cercle, x: 60, y: 52, r: 4}
+        - {forme: cercle, x: 50, y: 61, r: 4}
+        - {forme: cercle, x: 40, y: 52, r: 4}
+      roles: {tank: [[50, 40]], soin: [[50, 61]], dps: [[60, 52], [40, 52]]}
+    consignes:
+      tous: {long: "Laser prototype β (Prototype Laser Beta) pose un cercle sur chaque joueur. Écartez-vous les uns des autres pour que les cercles ne se recouvrent pas : chacun ne doit prendre que le sien.", court: "Écartez-vous les uns des autres"}
+
+  colosse-epee:
+    titre: "Le cône sur un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Le cône vise un joueur au hasard : direction indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 120, ouverture: 70, rayon: 15}
+      fleches: [[60, 56, 52, 62]]
+      roles: {dps: [[60, 56]]}
+    consignes:
+      tous: {long: "Grande épée (Grand Sword) est un large cône qui vise un joueur au hasard, après un temps de préparation. Sortez du cône dès qu'il se dessine.", court: "Cône sur un joueur : sortez-en"}
+
+  nero-bord:
+    titre: "Le bord électrifié"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12, r_ext: 15.5}
+      roles: {tank: [[50, 44]], soin: [[50, 58]], dps: [[44, 54], [56, 54]]}
+    consignes:
+      tank: {long: "Le bord de l'arène est électrifié : y entrer inflige des dégâts et Électrocution (Electrocution), des dégâts qui durent. Ne reculez jamais jusqu'au bord.", court: "Jamais dans le bord électrifié"}
+      soin: {long: "Le bord de l'arène est électrifié : y entrer inflige des dégâts et Électrocution (Electrocution), des dégâts qui durent. Restez à l'intérieur, et soignez un joueur qui y a été projeté.", court: "Jamais dans le bord électrifié"}
+      dps: {long: "Le bord de l'arène est électrifié : y entrer inflige des dégâts et Électrocution (Electrocution), des dégâts qui durent. Restez à l'intérieur, même pour esquiver.", court: "Jamais dans le bord électrifié"}
+
+  nero-coups:
+    titre: "Ses attaques ordinaires"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 9}
+      fleches: [[50, 43, 41, 47]]
+      roles: {tank: [[50, 43]], soin: [[50, 60]], dps: [[43, 56], [57, 56]]}
+    consignes:
+      tank: {long: "Brisure d'échine (Spine Shatter) est un gros coup sur vous, après un temps de préparation : utilisez une action de protection. Soulèvement de fer (Iron Uprising) frappe en cône devant lui et, d'après un guide, repousse : sortez du cône par le côté. Comme toujours, tenez le boss dos au groupe.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Brisure d'échine (Spine Shatter) frappe fort le tank : soignez-le aussitôt. Soulèvement de fer (Iron Uprising) frappe en cône devant Nero : ne vous placez pas devant lui.", court: "Soignez le tank ; jamais devant Nero"}
+      dps: {long: "Soulèvement de fer (Iron Uprising) frappe en cône devant Nero et, d'après un guide, repousse. Ne vous placez pas devant lui : attaquez de côté ou de dos.", court: "Jamais devant Nero"}
+
+  nero-griffe:
+    titre: "La griffe reliée à un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Place de la griffe et du joueur relié : indicative.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 40, y: 40, etiquette: "griffe"}
+      fleches: [[40, 40, 56, 56]]
+      roles: {dps: [[59, 59]]}
+    consignes:
+      tank: {long: "Activation (Activate) fait apparaître une griffe de mort magitek (Magitek Death Claw), reliée à un joueur par un trait. Elle avance vers lui et le projette au loin si elle l'atteint. Attaquez la griffe pour la détruire vite. Si c'est vous qui êtes relié : la page de l'ancienne version d'un guide conseillait de s'éloigner d'elle, pour ne pas être projeté dans le bord électrifié.", court: "Détruisez vite la griffe"}
+      soin: {long: "Activation (Activate) fait apparaître une griffe de mort magitek (Magitek Death Claw), reliée à un joueur par un trait. Elle le projette au loin si elle l'atteint : soignez-le s'il est touché. Si c'est vous qui êtes relié : la page de l'ancienne version d'un guide conseillait de s'éloigner d'elle.", court: "Soignez le joueur projeté"}
+      dps: {long: "Activation (Activate) fait apparaître une griffe de mort magitek (Magitek Death Claw), reliée à un joueur par un trait. Détruisez-la vite : elle projette au loin le joueur relié si elle l'atteint. Si c'est vous qui êtes relié : la page de l'ancienne version d'un guide conseillait de s'éloigner d'elle, pour ne pas être projeté dans le bord électrifié.", court: "Détruisez vite la griffe"}
+
+  nero-brisure:
+    titre: "Se regrouper sur le joueur marqué"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Le groupe réuni sur le joueur marqué ; le cercle qui suit n'est pas dessiné (les guides ne s'accordent pas sur son centre).
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 58, r: 4}]
+      roles: {tank: [[49, 57]], soin: [[51, 59]], dps: [[49, 59], [51, 57]]}
+    consignes:
+      tous: {long: "Intense brisure (Augmented Shatter) marque un joueur au hasard d'un signe de regroupement : rejoignez-le tous, les dégâts se partagent entre ceux qui sont dessus. D'après un guide, Roue de la souffrance (Wheel of Suffering) suit : un cercle qui, d'après un autre, repousse ceux qu'il touche. Les guides ne s'accordent pas sur son centre : dès qu'un cercle se dessine, sortez-en, sans reculer jusqu'au bord électrifié.", court: "Regroupés sur le joueur marqué"}
+
+  nero-soulevement:
+    titre: "Le grand cône depuis le bord"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Nero saute vers un bord (ici le nord, indicatif) et frappe en cône vers l'intérieur.
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cone, x: 50, y: 40, angle: 180, ouverture: 100, rayon: 25}
+      fleches: [[50, 52, 41, 45]]
+    consignes:
+      tous: {long: "Intense soulèvement (Augmented Uprising) : Nero bondit vers un bord de l'arène et frappe d'un très grand cône qui couvre une bonne partie de la salle. La préparation est longue : regardez où le cône se dessine et sortez-en, sans entrer dans le bord électrifié.", court: "Hors du grand cône"}
+
+  nero-souffrance:
+    titre: "La poussée depuis le centre"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12, r_ext: 15.5}
+      fleches: [[58, 58, 53, 53], [42, 58, 47, 53], [50, 40, 50, 46]]
+      surs: [{x: 50, y: 50, r: 4}]
+    consignes:
+      tous: {long: "Intense souffrance (Augmented Suffering) : Nero bondit au centre et repousse tout le monde vers le bord électrifié. Allez au centre, contre lui : c'est ce que conseillent les guides pour ne pas être projeté dans le bord. D'après un guide, une action qui empêche d'être repoussé marche aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job.", court: "Collés à Nero, au centre"}
+
+  gaius-coups:
+    titre: "Le coup sur le tank, les dégâts sur tous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      roles: {tank: [[50, 43]], soin: [[50, 57]], dps: [[45, 53], [55, 53]]}
+    consignes:
+      tank: {long: "Innocence est un gros coup sur vous, après un temps de préparation : utilisez une action de protection. Horrida bella touche tout le groupe : on ne peut pas l'éviter.", court: "Innocence : protégez-vous"}
+      soin: {long: "Innocence frappe fort le tank : soignez-le aussitôt. Horrida bella touche tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Horrida bella touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  gaius-terminus:
+    titre: "Les X de flammes bleues"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Place des X et sens des lignes : indicatifs.
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: bande, x1: 44, y1: 39, x2: 44, y2: 62, largeur: 3}
+        - {forme: bande, x1: 50, y1: 39, x2: 50, y2: 62, largeur: 3}
+        - {forme: bande, x1: 56, y1: 39, x2: 56, y2: 62, largeur: 3}
+      objets:
+        - {x: 44, y: 39, etiquette: "X"}
+        - {x: 50, y: 39, etiquette: "X"}
+        - {x: 56, y: 39, etiquette: "X"}
+      surs: [{x: 47, y: 54, r: 1.5}, {x: 53, y: 54, r: 1.5}]
+    consignes:
+      tous: {long: "Terminus Est : des X de flammes bleues apparaissent, trois d'après un guide. Quelques secondes plus tard, chacun tire une ligne droite qui fait très mal. Repérez les X et sortez de leur axe ; d'après un guide, la courbure du X indique de quel côté part le tir.", court: "Hors de l'axe des X bleus"}
+
+  gaius-phantasmata:
+    titre: "Les copies le long du grand côté"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Copies sur un grand côté (ici l'ouest), lignes en travers de la plate-forme : nombre et place indicatifs.
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: bande, x1: 41, y1: 42, x2: 59, y2: 42, largeur: 3}
+        - {forme: bande, x1: 41, y1: 50, x2: 59, y2: 50, largeur: 3}
+        - {forme: bande, x1: 41, y1: 58, x2: 59, y2: 58, largeur: 3}
+      objets:
+        - {x: 38, y: 50, etiquette: "copies"}
+      surs: [{x: 50, y: 46, r: 1.5}, {x: 50, y: 54, r: 1.5}]
+    consignes:
+      tous: {long: "Phantasmata : des copies de Gaius apparaissent, le long du grand côté de la plate-forme d'après un guide, chacune avec un X de flammes bleues qui tire Terminus Est en ligne droite. Placez-vous dans un intervalle, entre deux lignes.", court: "Entre deux lignes des copies"}
+
+  gaius-ductus:
+    titre: "Les cercles qui avancent en lignes"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Trois lignes de cercles (CGW, qui les fait toutes partir du même petit côté) ; les deux du bord vont dans un
+      # sens, celle du milieu dans l'autre (Thonky, suivi ici). Les guides ne s'accordent pas ; sens dessiné : indicatif.
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cercle, x: 44, y: 41, r: 3}
+        - {forme: cercle, x: 56, y: 41, r: 3}
+        - {forme: cercle, x: 50, y: 59, r: 3}
+      fleches: [[44, 41, 44, 59], [56, 41, 56, 59], [50, 59, 50, 41]]
+    consignes:
+      tous: {long: "Ductus : des cercles avancent en lignes d'un bout à l'autre de la plate-forme, trois lignes d'après un guide. La parade vient d'un seul guide : les lignes des bords avancent dans un sens, celle du milieu dans l'autre. Allez au bout de la plate-forme vers lequel avance la ligne du milieu. Puis décalez-vous sur un bord quand ses cercles arrivent.", court: "Au bout, puis décalez-vous au bord"}
+
+  gaius-marques:
+    titre: "Se regrouper ou s'écarter"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Dessin : Main de l'Empire, un cercle par joueur, tous écartés. Place indicative.
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cercle, x: 45, y: 42, r: 3}
+        - {forme: cercle, x: 55, y: 42, r: 3}
+        - {forme: cercle, x: 45, y: 58, r: 3}
+        - {forme: cercle, x: 55, y: 58, r: 3}
+      roles: {tank: [[45, 42]], soin: [[45, 58]], dps: [[55, 42], [55, 58]]}
+    consignes:
+      tous: {long: "Deux marques opposées, à ne pas confondre. Festina Lente marque un seul joueur d'un signe de regroupement : rejoignez-le tous pour partager les dégâts. Main de l'Empire (Hand of the Empire) pose un cercle sur chaque joueur : écartez-vous les uns des autres pour que les cercles ne se recouvrent pas.", court: "Un marqué : groupés. Tous : écartés"}
+
+  gaius-spectres:
+    titre: "Les quatre spectres et la charge"
+    quand: "Vers la fin du combat"
+    fiab: V
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      # Place des quatre spectres (numérotés) : indicative.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 44, y: 41, etiquette: "1"}
+        - {x: 56, y: 41, etiquette: "2"}
+        - {x: 44, y: 59, etiquette: "3"}
+        - {x: 56, y: 59, etiquette: "4"}
+    consignes:
+      tank: {long: "Vers la fin (à 5 % de sa vie d'après un guide), quatre spectres de Gaius (Phantom Gaius) apparaissent. Tant qu'ils vivent, Gaius accumule de l'énergie. Tuez-les au plus vite. Il lâche ensuite Veni, vidi, vici : plus il a accumulé d'énergie, plus le coup fait mal, et d'après un guide une charge complète tue tout le groupe. Les lignes et les cercles déjà vus continuent : esquivez-les.", court: "Tuez les spectres, vite"}
+      soin: {long: "Vers la fin, quatre spectres de Gaius (Phantom Gaius) apparaissent, et Gaius accumule de l'énergie tant qu'ils vivent. Chaque spectre lance Fléau de l'héritier (Heirsbane) sur un joueur au hasard : soignez au fil des coups. Veni, vidi, vici frappe ensuite tout le groupe, d'autant plus fort que les spectres ont vécu longtemps.", court: "Soignez au fil des coups"}
+      dps: {long: "Vers la fin (à 5 % de sa vie d'après un guide), quatre spectres de Gaius (Phantom Gaius) apparaissent. Tant qu'ils vivent, Gaius accumule de l'énergie pour Veni, vidi, vici : d'après un guide, une charge complète tue tout le groupe. Tuez-les au plus vite, en esquivant les lignes et les cercles déjà vus, qui continuent.", court: "Tuez les spectres, vite"}
+
+  gaius-fin:
+    titre: "Les dernières salves"
+    quand: "Après Veni, vidi, vici"
+    fiab: R
+    source: "sources/game/instances-praetorium.md#praetorium-normal"
+    schema:
+      boss: {x: 50, y: 50}
+    consignes:
+      tank: {long: "D'après un guide, une fois Veni, vidi, vici encaissé, Gaius enchaîne des Horrida bella plus fortes jusqu'à sa défaite. Finissez-le sans traîner.", court: "Finissez-le sans traîner"}
+      soin: {long: "D'après un guide, une fois Veni, vidi, vici encaissé, Gaius enchaîne des Horrida bella plus fortes jusqu'à sa défaite : soignez tout le groupe après chacune.", court: "Soignez le groupe à chaque salve"}
+      dps: {long: "D'après un guide, une fois Veni, vidi, vici encaissé, Gaius enchaîne des Horrida bella plus fortes jusqu'à sa défaite. Finissez-le sans traîner.", court: "Finissez-le sans traîner"}
