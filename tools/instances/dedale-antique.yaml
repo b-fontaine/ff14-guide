@@ -5,8 +5,10 @@
 # Aucune refonte trouvée : la fiche décrit le raid tel que les guides tenus à jour (Console Games Wiki, Thonky) le décrivent.
 # Le raid ne synchronise pas le niveau d'objet : en pratique, plusieurs mécaniques sont sautées. La fiche les décrit quand même.
 # Sept rencontres : les objectifs du jeu nomment quatre boss et trois passages à « franchir » (Cloaque des Oubliés, couloir
-# des Lamentations, couloir des Flammes). Les trois passages sont saisis comme des « boss » de la fiche, faute d'autre
-# moyen de leur donner une salle et des phases (limite du format).
+# des Lamentations, couloir des Flammes), saisis avec `passage: true`. Noms des deux couloirs : PlaceName 866 et 868.
+# « les Cloaques » (The Pools) est un titre descriptif pour les trois salles (Cloaque de la Folie, des Défunts, des
+# Oubliés) : l'anglais est le titre de section du Console Games Wiki, pas un nom des données du jeu.
+# Consignes par équipe (`equipes`) : seulement là où les sources donnent à A, B et C une tâche propre.
 # Deux cartes : l1r1/01 (Premier niveau du Dédale, celle de la mission) et l1r1/02 (Deuxième niveau, salle de Phlégéthon).
 # Trajet (fiab R : ordre et chemins recoupés, conseils généraux d'une seule source) : sur la première carte seulement. Noms des salles lus dans les repères du jeu ; positions posées à l'œil ;
 # les longs segments droits qui reviennent vers l'entrée (7 → 8, 13 → 14, 18 → 19) figurent le raccourci, pas un couloir.
@@ -67,7 +69,8 @@ difficultes:
       source: "sources/game/instances-dedale-antique.md#dedale-antique-trajet"
     boss:
       - id: cloaques
-        nom: {fr: "ennemis des Cloaques", en: "The Pools"}
+        passage: true
+        nom: {fr: "les Cloaques", en: "The Pools"}
         point: 4
         phases: [cl-poison, cl-valefor]
       - id: calcidragon
@@ -76,7 +79,8 @@ difficultes:
         point: 7
         phases: [os-dalles, os-platinals, os-chute, os-yeux]
       - id: atomos
-        nom: {fr: "atomos (couloir des Lamentations)", en: "Atomos (Walk of Lament)"}
+        passage: true
+        nom: {fr: "le couloir des Lamentations", en: "Walk of Lament"}
         salle: {x: 72.7, y: 77.3, cote: 14}
         point: 11
         phases: [lam-couloirs, lam-dalle, lam-ennemis]
@@ -86,7 +90,8 @@ difficultes:
         point: 13
         phases: [than-pots, than-alignement, than-chaine]
       - id: vassago
-        nom: {fr: "vassago et bombo allagois (couloir des Flammes)", en: "Vassago and Allagan Bomb (Walk of Fire)"}
+        passage: true
+        nom: {fr: "le couloir des Flammes", en: "Walk of Fire"}
         salle: {x: 39.3, y: 33.7, cote: 13}
         point: 17
         phases: [feu-vassago, feu-priorites, feu-lave, feu-bombo]
@@ -184,16 +189,18 @@ phases:
     fiab: V
     source: "sources/game/instances-dedale-antique.md#dedale-antique-lamentations"
     schema:
+      equipes: {A: [[12, 24]], B: [[12, 49]], C: [[12, 74]]}
       objets:
-        - {x: 12, y: 24, etiquette: "A"}
-        - {x: 12, y: 49, etiquette: "B"}
-        - {x: 12, y: 74, etiquette: "C"}
         - {x: 72, y: 24, etiquette: "atomos"}
         - {x: 72, y: 49, etiquette: "atomos"}
         - {x: 72, y: 74, etiquette: "atomos"}
       fleches: [[16, 24, 24, 24], [16, 49, 24, 49], [16, 74, 24, 74]]
     consignes:
-      tous: {long: "Trois couloirs, un atomos au fond de chacun, un par équipe : l'équipe A prend le couloir de gauche, B celui du milieu, C celui de droite. N'entrez pas dans la zone de combat (la ligne violette au sol) avant que toute l'alliance soit là : le combat commencerait et les retardataires seraient tous envoyés dans le couloir de gauche.", court: "A gauche, B milieu, C droite ; attendez"}
+      tous: {long: "Trois couloirs, un atomos au fond de chacun, un par équipe. N'entrez pas dans la zone de combat (la ligne violette au sol) avant que toute l'alliance soit là : le combat commencerait et les retardataires seraient tous envoyés dans le couloir de gauche.", court: "Un couloir par équipe ; attendez tous"}
+    equipes:
+      A: {long: "Prenez le couloir de gauche.", court: "couloir de gauche"}
+      B: {long: "Prenez le couloir du milieu.", court: "couloir du milieu"}
+      C: {long: "Prenez le couloir de droite.", court: "couloir de droite"}
 
   lam-dalle:
     titre: "Quatre joueurs sur la dalle"
@@ -240,13 +247,18 @@ phases:
     schema:
       boss: {x: 50, y: 50}
       objets:
-        - {x: 25, y: 18, etiquette: "pot A"}
-        - {x: 90, y: 50, etiquette: "pot B"}
-        - {x: 25, y: 82, etiquette: "pot C"}
+        - {x: 25, y: 18, etiquette: "pot"}
+        - {x: 90, y: 50, etiquette: "pot"}
+        - {x: 25, y: 82, etiquette: "pot"}
+      equipes: {A: [[37, 24]], B: [[78, 50]], C: [[37, 76]]}
     consignes:
-      tank: {long: "Trois pots magiques (Magic Pot) sont posés au bord de la salle : ce sont des alliés. Chaque équipe veille sur le sien : A celui de gauche, B celui du fond, C celui de droite. N'engagez pas Thanatos avant que l'équipe A soit là. Il frappe en zone devant lui : tenez-le dos au groupe et aux pots.", court: "Boss dos au groupe et aux pots"}
-      soin: {long: "Trois pots magiques (Magic Pot) sont posés au bord de la salle : ce sont des alliés, et ils se soignent comme des joueurs. Chaque équipe veille sur le sien : A celui de gauche, B celui du fond, C celui de droite. N'en perdez aucun : si les trois meurent, plus personne ne peut blesser le boss et c'est l'échec, et selon deux guides un seul pot perdu prive déjà une équipe de l'effet.", court: "Soignez les pots : ils sont alliés"}
-      dps: {long: "Trois pots magiques (Magic Pot) sont posés au bord de la salle : ce sont des alliés, n'en laissez mourir aucun. Chaque équipe veille sur le sien : A celui de gauche, B celui du fond, C celui de droite. Si les trois meurent, plus personne ne peut blesser le boss et c'est l'échec.", court: "Les pots sont alliés : protégez-les"}
+      tank: {long: "Trois pots magiques (Magic Pot) sont posés au bord de la salle : ce sont des alliés. Chaque équipe veille sur le sien. N'engagez pas Thanatos avant que l'équipe A soit là. Il frappe en zone devant lui : tenez-le dos au groupe et aux pots.", court: "Boss dos au groupe et aux pots"}
+      soin: {long: "Trois pots magiques (Magic Pot) sont posés au bord de la salle : ce sont des alliés, et ils se soignent comme des joueurs. Chaque équipe veille sur le sien. N'en perdez aucun : si les trois meurent, plus personne ne peut blesser le boss et c'est l'échec, et selon deux guides un seul pot perdu prive déjà une équipe de l'effet.", court: "Soignez les pots : ils sont alliés"}
+      dps: {long: "Trois pots magiques (Magic Pot) sont posés au bord de la salle : ce sont des alliés, n'en laissez mourir aucun. Chaque équipe veille sur le sien. Si les trois meurent, plus personne ne peut blesser le boss et c'est l'échec.", court: "Les pots sont alliés : protégez-les"}
+    equipes:
+      A: {long: "Votre pot est celui de gauche.", court: "pot de gauche"}
+      B: {long: "Votre pot est celui du fond.", court: "pot du fond"}
+      C: {long: "Votre pot est celui de droite.", court: "pot de droite"}
 
   than-alignement:
     titre: "Une équipe à la fois sur le boss"
@@ -254,9 +266,13 @@ phases:
     fiab: V
     source: "sources/game/instances-dedale-antique.md#dedale-antique-thanatos"
     consignes:
-      tank: {long: "Thanatos est fantomatique : seuls les joueurs qui portent l'effet Alignement astral (Astral Realignment) peuvent le blesser. Les pots le donnent à une équipe à la fois, pour une minute : A d'abord, puis B, puis C. Quand vous recevez l'effet, prenez le boss avec Provocation (Provoke) ; quand vous le perdez, laissez-le au tank suivant et occupez-vous des ennemis qui apparaissent.", court: "Effet reçu : prenez le boss"}
-      soin: {long: "Thanatos est fantomatique : seuls les joueurs qui portent l'effet Alignement astral (Astral Realignment) peuvent le blesser. Les pots le donnent à une équipe à la fois, pour une minute : A d'abord, puis B, puis C. Dans tous les cas, gardez les pots en vie, le vôtre d'abord ; pendant que votre équipe est sur le boss, les deux autres protègent votre pot.", court: "Soignez les pots, le vôtre d'abord"}
-      dps: {long: "Thanatos est fantomatique : seuls les joueurs qui portent l'effet Alignement astral (Astral Realignment) peuvent le blesser. Les pots le donnent à une équipe à la fois, pour une minute : A d'abord, puis B, puis C. Avec l'effet, frappez Thanatos ; sans l'effet, tuez les ennemis qui apparaissent : sabloms (Sandman) et Nemesis.", court: "Effet : boss. Sinon : les ennemis"}
+      tank: {long: "Thanatos est fantomatique : seuls les joueurs qui portent l'effet Alignement astral (Astral Realignment) peuvent le blesser. Les pots le donnent à une équipe à la fois, pour une minute. Quand vous recevez l'effet, prenez le boss avec Provocation (Provoke) ; quand vous le perdez, laissez-le au tank suivant et occupez-vous des ennemis qui apparaissent.", court: "Effet reçu : prenez le boss"}
+      soin: {long: "Thanatos est fantomatique : seuls les joueurs qui portent l'effet Alignement astral (Astral Realignment) peuvent le blesser. Les pots le donnent à une équipe à la fois, pour une minute. Dans tous les cas, gardez les pots en vie, le vôtre d'abord ; pendant que votre équipe est sur le boss, les deux autres protègent votre pot.", court: "Soignez les pots, le vôtre d'abord"}
+      dps: {long: "Thanatos est fantomatique : seuls les joueurs qui portent l'effet Alignement astral (Astral Realignment) peuvent le blesser. Les pots le donnent à une équipe à la fois, pour une minute. Avec l'effet, frappez Thanatos ; sans l'effet, tuez les ennemis qui apparaissent : sabloms (Sandman) et Nemesis.", court: "Effet : boss. Sinon : les ennemis"}
+    equipes:
+      A: {long: "Vous recevez l'effet en premier.", court: "l'effet en premier"}
+      B: {long: "Vous recevez l'effet en deuxième, après l'équipe A.", court: "l'effet en deuxième"}
+      C: {long: "Vous recevez l'effet en dernier, après l'équipe B.", court: "l'effet en dernier"}
 
   than-chaine:
     titre: "Le pot enchaîné"
@@ -283,13 +299,18 @@ phases:
     schema:
       objets:
         - {x: 50, y: 50, etiquette: "bombo"}
-        - {x: 24, y: 65, etiquette: "A"}
-        - {x: 50, y: 20, etiquette: "B"}
-        - {x: 76, y: 65, etiquette: "C"}
+        - {x: 28, y: 62, etiquette: "vassago"}
+        - {x: 50, y: 24, etiquette: "vassago"}
+        - {x: 72, y: 62, etiquette: "vassago"}
+      equipes: {A: [[16, 54]], B: [[50, 11]], C: [[84, 54]]}
     consignes:
-      tank: {long: "Trois vassagos entourent un bombo allagois (Allagan Bomb) géant. Chaque équipe prend le sien : A celui de gauche, B celui du fond, C celui de droite. Il ne vient pas de lui-même : placez-vous devant lui et tenez-le loin du centre et des deux autres. Il frappe en cône devant lui : gardez-le dos à votre équipe.", court: "Votre vassago, loin du centre"}
-      soin: {long: "Trois vassagos entourent un bombo allagois (Allagan Bomb) géant. Chaque équipe prend le sien : A celui de gauche, B celui du fond, C celui de droite. Ne restez pas devant un vassago : il frappe en cône sans prévenir.", court: "Jamais devant un vassago"}
-      dps: {long: "Trois vassagos entourent un bombo allagois (Allagan Bomb) géant. Frappez celui de votre équipe : A celui de gauche, B celui du fond, C celui de droite. Ne touchez pas au bombo du centre tant que les trois vassagos vivent, et ne restez pas devant un vassago : il frappe en cône sans prévenir.", court: "Votre vassago ; pas le bombo"}
+      tank: {long: "Trois vassagos entourent un bombo allagois (Allagan Bomb) géant. Chaque équipe prend le sien. Il ne vient pas de lui-même : placez-vous devant lui et tenez-le loin du centre et des deux autres. Il frappe en cône devant lui : gardez-le dos à votre équipe.", court: "Votre vassago, loin du centre"}
+      soin: {long: "Trois vassagos entourent un bombo allagois (Allagan Bomb) géant. Chaque équipe prend le sien. Ne restez pas devant un vassago : il frappe en cône sans prévenir.", court: "Jamais devant un vassago"}
+      dps: {long: "Trois vassagos entourent un bombo allagois (Allagan Bomb) géant. Frappez celui de votre équipe. Ne touchez pas au bombo du centre tant que les trois vassagos vivent, et ne restez pas devant un vassago : il frappe en cône sans prévenir.", court: "Votre vassago ; pas le bombo"}
+    equipes:
+      A: {long: "Votre vassago est celui de gauche.", court: "vassago de gauche"}
+      B: {long: "Votre vassago est celui du fond.", court: "vassago du fond"}
+      C: {long: "Votre vassago est celui de droite.", court: "vassago de droite"}
 
   feu-priorites:
     titre: "Les petites bombes"
@@ -399,12 +420,13 @@ phases:
     source: "sources/game/instances-dedale-antique.md#dedale-antique-phlegethon"
     schema:
       boss: {x: 50, y: 50}
-      objets:
-        - {x: 12, y: 50, etiquette: "A"}
-        - {x: 50, y: 88, etiquette: "B"}
-        - {x: 88, y: 50, etiquette: "C"}
+      equipes: {A: [[12, 50]], B: [[50, 88]], C: [[88, 50]]}
     consignes:
-      tous: {long: "Trois dalles bordent la salle, une par équipe : A à l'ouest, B au sud, C à l'est (sur la carte du jeu, l'entrée semble être au sud : A serait alors à gauche en entrant et C à droite). Repérez la vôtre avant le combat : elle sera recouverte de lave, puis se découvrira au moment où il faudra y courir.", court: "Repérez votre dalle : A, B ou C"}
+      tous: {long: "Trois dalles bordent la salle, une par équipe (sur la carte du jeu, l'entrée semble être au sud : A serait alors à gauche en entrant et C à droite). Repérez la vôtre avant le combat : elle sera recouverte de lave, puis se découvrira au moment où il faudra y courir.", court: "Repérez la dalle de votre équipe"}
+    equipes:
+      A: {long: "Votre dalle est à l'ouest.", court: "dalle de l'ouest"}
+      B: {long: "Votre dalle est au sud.", court: "dalle du sud"}
+      C: {long: "Votre dalle est à l'est.", court: "dalle de l'est"}
 
   phl-zones:
     titre: "Les zones au sol"
@@ -437,15 +459,16 @@ phases:
         - {x: 12, y: 50, r: 7}
         - {x: 50, y: 88, r: 7}
         - {x: 88, y: 50, r: 7}
-      objets:
-        - {x: 12, y: 38, etiquette: "A"}
-        - {x: 62, y: 88, etiquette: "B"}
-        - {x: 88, y: 38, etiquette: "C"}
+      equipes: {A: [[12, 50]], B: [[50, 88]], C: [[88, 50]]}
       fleches: [[40, 50, 21, 50], [50, 60, 50, 79], [60, 50, 79, 50]]
     consignes:
       tank: {long: "Phlégéthon marche au centre de la salle et incante Brasier ancien (Ancient Flare) : les dalles se découvrent. Lâchez-le et courez sur la dalle de votre équipe. S'il y a assez de joueurs sur chacune des trois, une barrière se lève et protège ceux qui sont sur les dalles ; sinon toute l'alliance est mise K.-O. Qui reste au centre avec le boss est mis K.-O. de toute façon.", court: "Boss au centre : sur votre dalle"}
       soin: {long: "Phlégéthon marche au centre de la salle et incante Brasier ancien (Ancient Flare) : les dalles se découvrent. Courez sur la dalle de votre équipe. S'il y a assez de joueurs sur chacune des trois, une barrière se lève et protège ceux qui sont sur les dalles ; sinon toute l'alliance est mise K.-O. Qui reste au centre avec le boss est mis K.-O. de toute façon. Vous pouvez tirer un retardataire jusqu'à vous avec Secours (Rescue).", court: "Boss au centre : sur votre dalle"}
       dps: {long: "Phlégéthon marche au centre de la salle et incante Brasier ancien (Ancient Flare) : les dalles se découvrent. Arrêtez de frapper et courez sur la dalle de votre équipe, pas sur la plus proche. S'il y a assez de joueurs sur chacune des trois, une barrière se lève et protège ceux qui sont sur les dalles ; sinon toute l'alliance est mise K.-O. Qui reste au centre avec le boss est mis K.-O. de toute façon.", court: "Boss au centre : sur votre dalle"}
+    equipes:
+      A: {long: "Courez sur la dalle de l'ouest.", court: "dalle de l'ouest"}
+      B: {long: "Courez sur la dalle du sud.", court: "dalle du sud"}
+      C: {long: "Courez sur la dalle de l'est.", court: "dalle de l'est"}
 
   phl-geant:
     titre: "Le géant sur la dalle"
