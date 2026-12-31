@@ -1,0 +1,183 @@
+# La Chrysalide (the Chrysalis) : Nabriales, défi d'épopée à 8 joueurs, une seule version.
+# Sources : sources/game/instances-chrysalide.md. Les schémas sont indicatifs : la mécanique est sourcée,
+# les positions traduisent le texte des sources (arène : disque centré en 50, 50, rayon d'environ 41 ;
+# la carte du jeu ne dessine rien d'autre). Quand Nabriales reparaît « à un bord », le schéma prend un bord
+# en exemple ; les cercles des comètes sont placés en exemple. La salle des comètes n'a pas de carte :
+# ses deux phases sont dessinées sur le disque de l'arène, faute de mieux (voir #chrysalide-salle).
+# La fiche nomme l'adversaire et ses attaques, rien de l'intrigue ni des scènes (voir #chrysalide-spoiler).
+brouillon: true
+slug: chrysalide
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 84
+    deblocage:
+      - texte: "Le défi vient dans les quêtes d'épopée qui suivent la fin de A Realm Reborn, celles de la 7e ère astrale, au niveau 50."
+        fiab: V
+        source: "sources/game/instances-chrysalide.md#chrysalide-deblocage"
+      - {quete: 65905}
+      - texte: "Le défi se fait pendant cette quête, en passant par l'outil de mission. Il n'existe qu'en une version, à 8 joueurs."
+        fiab: V
+        source: "sources/game/instances-chrysalide.md#chrysalide-deblocage"
+    boss:
+      - id: nabriales
+        nom: {fr: "Nabriales", en: "Nabriales"}
+        salle: {x: 50, y: 50, cote: 12.8}
+        parties:
+          - titre: "Dans l'arène"
+            phases: [etincelle, orbes, elementaires, giga-tenebres, jugement-dernier, seisme]
+          - titre: "Le portail et les comètes"
+            phases: [portail, cometes, dechirure, fin]
+
+phases:
+  etincelle:
+    titre: "Les coups sur le tank"
+    quand: "Dès le début, tout le combat"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 38}
+      roles: {tank: [[50, 24], [66, 30]], soin: [[36, 68], [64, 68]], dps: [[36, 44], [62, 50], [34, 58], [50, 56]]}
+    consignes:
+      tank: {long: "Étincelle (Spark) frappe le tank qui tient Nabriales. Quand il lance Double (Double), l'attaque suivante part deux fois ; plus tard dans le combat, Triple (Triple) la fait partir trois fois. C'est le moment d'utiliser vos actions qui réduisent les dégâts. Autre méthode citée par les guides : le second tank reprend Nabriales avec Provocation (Provoke) pour partager les coups ; un guide prévient que cela ne marche pas à tous les coups. Les guides lus datent de 2015 et n'ont pas été revérifiés : les seuils de vie donnés dans cette page sont approximatifs.", court: "Double, Triple : réduisez les dégâts"}
+      soin: {long: "Étincelle (Spark) frappe le tank qui tient Nabriales. Après Double (Double), elle part deux fois de suite ; après Triple (Triple), trois fois : d'après un guide, un tank qui n'est ni soigné ni protégé entre les trois coups peut être mis K.-O. Soignez-le dès que vous voyez Double ou Triple dans la barre d'incantation. Les guides lus datent de 2015 et n'ont pas été revérifiés : les seuils de vie donnés dans cette page sont approximatifs.", court: "Double, Triple : soignez le tank"}
+      dps: {long: "Rien de particulier pour vous à ce moment : Étincelle (Spark), même doublée ou triplée, ne vise que le tank. Attaquez Nabriales, et gardez la Transcendance (Limit Break) pour bien plus tard, dans la salle des comètes. Les guides lus datent de 2015 et n'ont pas été revérifiés : les seuils de vie donnés dans cette page sont approximatifs.", court: "Transcendance : pour les comètes"}
+
+  orbes:
+    titre: "Les orbes noirs et rouges"
+    quand: "Vers 80 % de sa vie, puis une seconde fois vers 40 ou 35 %"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 12, etiquette: "noir"}
+        - {x: 88, y: 50, etiquette: "rouge"}
+        - {x: 50, y: 86, etiquette: "noir"}
+        - {x: 12, y: 50, etiquette: "rouge"}
+      fleches: [[50, 24, 50, 37], [80, 50, 63, 50], [50, 79, 50, 63], [20, 50, 37, 50]]
+      roles: {tank: [[71, 29], [29, 71]], soin: [[71, 71], [29, 29]], dps: [[62, 38], [62, 62], [38, 62], [38, 38]]}
+    consignes:
+      tous: {long: "Nabriales va au centre de l'arène et ne peut plus être attaqué. Des orbes noirs et des orbes rouges partent du pourtour et avancent vers lui : chaque orbe qui l'atteint renforce l'attaque qu'il lance à la fin. Absorbez-les avant, en passant dedans, et répartissez-vous tout autour de l'arène pour n'en laisser passer aucun. Chaque orbe vous blesse et vous rend plus fragile, le noir aux coups physiques, le rouge à la magie, et l'effet se cumule si vous prenez deux fois de suite la même couleur : alternez toujours, un noir, un rouge. D'après un guide, seuls les tanks peuvent se permettre quelques orbes de la même couleur à la suite.", court: "Alternez : un noir, un rouge"}
+
+  elementaires:
+    titre: "Les élémentaires des ombres"
+    quand: "Pendant les orbes"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 70, y: 32, angle: 45, ouverture: 80, rayon: 30}
+      objets:
+        - {x: 70, y: 32, etiquette: "élémentaire"}
+      roles: {tank: [[79, 22], [33, 25]], soin: [[50, 80], [22, 59]], dps: [[57, 23], [63, 46], [79, 59], [40, 70]]}
+    consignes:
+      tank: {long: "Parmi les orbes rouges, certains ont un aspect un peu différent : dès qu'un joueur ou Nabriales en absorbe un, il devient un élémentaire des ombres (Shadow Sprite). Celui-ci lance Extra Ténèbres (Dark II), un grand cône qui blesse et ralentit. D'après un guide, un tank peut attirer son attention et le tourner dos au centre de l'arène, comme sur le schéma : c'est alors le tank qui se trouve devant lui. Un autre guide dit que le cône vise un joueur au hasard : restez prêt à en sortir.", court: "Élémentaire : cône vers l'extérieur"}
+      soin: {long: "Certains orbes rouges deviennent un élémentaire des ombres (Shadow Sprite), qui lance Extra Ténèbres (Dark II) : un grand cône qui blesse et inflige Pesanteur (Heavy), un ralentissement. Sortez du cône, et continuez d'absorber les orbes pendant que les autres tuent l'élémentaire.", court: "Sortez du cône, continuez les orbes"}
+      dps: {long: "Certains orbes rouges deviennent un élémentaire des ombres (Shadow Sprite) : tuez-le vite, il a peu de vie d'après un guide. Ne restez pas devant lui : Extra Ténèbres (Dark II) est un grand cône qui blesse et inflige Pesanteur (Heavy), un ralentissement. Pendant ce temps, les orbes continuent d'avancer : il faut toujours des joueurs pour les absorber.", court: "Tuez l'élémentaire, pas devant lui"}
+
+  giga-tenebres:
+    titre: "L'attaque qui clôt les orbes"
+    quand: "Quand il n'y a plus d'orbes"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[38, 64], [62, 64]], soin: [[26, 70], [74, 70]], dps: [[50, 68], [38, 78], [62, 78], [50, 88]]}
+    consignes:
+      tank: {long: "Giga Ténèbres (Dark IV) frappe tout le groupe : plus Nabriales a absorbé d'orbes, plus elle frappe fort. Un guide conseille de se regrouper pour être soignés ensemble. Ensuite, Nabriales reprend ses attaques sur le tank : reprenez-le.", court: "Regroupés, puis reprenez Nabriales"}
+      soin: {long: "Giga Ténèbres (Dark IV) frappe tout le groupe : plus Nabriales a absorbé d'orbes, plus elle frappe fort. Soignez tout le groupe juste après ; un guide conseille de regrouper les joueurs pour cela.", court: "Soin de groupe juste après"}
+      dps: {long: "Giga Ténèbres (Dark IV) frappe tout le groupe : plus Nabriales a absorbé d'orbes, plus elle frappe fort. Un guide conseille de se regrouper pour être soignés ensemble.", court: "Regroupez-vous pour être soignés"}
+
+  jugement-dernier:
+    titre: "Le tir en ligne droite"
+    quand: "Selon les guides : dès le début, ou seulement après les orbes"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: bande, x1: 50, y1: 12, x2: 50, y2: 90, largeur: 12}
+      fleches: [[50, 48, 37, 48]]
+      roles: {tank: [[34, 22], [66, 22]], soin: [[30, 62], [70, 62]], dps: [[30, 36], [70, 36], [36, 78], [64, 78]]}
+    consignes:
+      tous: {long: "Nabriales se téléporte ailleurs dans l'arène, à un bord d'après un guide, puis lance Jugement dernier (End of Days) : un tir en ligne droite qui traverse toute la salle, vers un joueur au hasard d'après un guide. Regardez où il reparaît et faites un pas de côté pour sortir de la ligne. Si vous êtes touché, vous recevez Morsure du feu (Suppuration) : votre vie maximale baisse et vous subissez plus de dégâts. Le schéma le montre au nord, en exemple.", court: "Il se téléporte : un pas de côté"}
+
+  seisme:
+    titre: "La secousse sur tout le groupe"
+    quand: "Après les seconds orbes"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 38}
+      roles: {tank: [[50, 24], [66, 30]], soin: [[36, 68], [64, 68]], dps: [[36, 44], [62, 50], [34, 58], [50, 56]]}
+    consignes:
+      tank: {long: "Méga Séisme (Quake III) blesse tout le groupe et ne s'esquive pas. Rien à faire de plus pour vous : continuez de tenir Nabriales, Double (Double) et Triple (Triple) continuent.", court: "Tenez Nabriales, rien à esquiver"}
+      soin: {long: "Méga Séisme (Quake III) blesse tout le groupe et ne s'esquive pas. D'après un guide, Nabriales le lance tout de suite après la seconde Giga Ténèbres (Dark IV) : soignez donc tout le groupe sans attendre après les seconds orbes.", court: "Soin de groupe sans attendre"}
+      dps: {long: "Méga Séisme (Quake III) blesse tout le groupe et ne s'esquive pas. Continuez d'attaquer Nabriales, en gardant la Transcendance (Limit Break) pour la salle des comètes.", court: "Continuez, rien à esquiver"}
+
+  portail:
+    titre: "Le portail qui aspire"
+    quand: "Vers 20 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10}
+      objets:
+        - {x: 50, y: 50, etiquette: "portail"}
+      fleches: [[50, 36, 50, 22], [64, 50, 78, 50], [50, 68, 50, 78], [36, 50, 22, 50]]
+      roles: {tank: [[50, 14], [76, 24]], soin: [[86, 50], [76, 76]], dps: [[50, 86], [24, 76], [14, 50], [24, 24]]}
+    consignes:
+      tank: {long: "Nabriales lance Supplice (Blight), des dégâts qui durent et qui vous rendent bien plus fragile, puis Prolongation (Extend), et ouvre au centre un portail qui aspire tout le monde. Les effets que vous portez en entrant dans le portail durent dix fois plus longtemps, les mauvais comme les bons. Courez donc vers le bord, sans vous arrêter, pour résister jusqu'à ce que Supplice s'efface. Juste avant d'être aspiré, lancez vos actions qui réduisent les dégâts : elles dureront dix fois plus longtemps. Deux guides conseillent aussi de lancer Sprint (Sprint) avant d'entrer, pour courir d'une comète à l'autre ; l'un d'eux dit ailleurs de le garder pour après les premières comètes.", court: "Au bord, puis protections et Sprint"}
+      soin: {long: "Nabriales lance Supplice (Blight), des dégâts qui durent et qui rendent bien plus fragile, puis ouvre au centre un portail qui aspire tout le monde. Les effets que vous portez en entrant dans le portail durent dix fois plus longtemps, les mauvais comme les bons. Courez vers le bord, sans vous arrêter, jusqu'à ce que Supplice s'efface. Juste avant d'être aspiré, posez vos soins qui durent, y compris sur les deux tanks d'après un guide ; un autre prévient que les boucliers, eux, se brisent quand même.", court: "Au bord, puis soins qui durent"}
+      dps: {long: "Nabriales lance Supplice (Blight), des dégâts qui durent et qui rendent bien plus fragile, puis ouvre au centre un portail qui aspire tout le monde. Les effets que vous portez en entrant dans le portail durent dix fois plus longtemps, les mauvais comme les bons. Ne restez pas près du centre : courez vers le bord, sans vous arrêter, jusqu'à ce que Supplice s'efface. Juste avant d'être aspiré, lancez vos actions qui augmentent vos dégâts : elles dureront dix fois plus longtemps.", court: "Au bord, puis vos bonus de dégâts"}
+
+  cometes:
+    titre: "Les comètes : un joueur dans chaque cercle"
+    quand: "Dès l'arrivée de l'autre côté du portail"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      objets:
+        - {x: 26, y: 34, etiquette: "1re comète"}
+        - {x: 74, y: 34, etiquette: "comète"}
+        - {x: 72, y: 76, etiquette: "comète"}
+        - {x: 50, y: 50, etiquette: "grand météore"}
+      roles: {tank: [[26, 34], [74, 34]], soin: [[40, 68], [58, 68]], dps: [[40, 22], [46, 32], [22, 50], [33, 48]]}
+    consignes:
+      tank: {long: "Des comètes tombent sans arrêt, chacune sur un cercle marqué au sol. Si personne n'est dans le cercle quand elle tombe, tout le groupe subit de gros dégâts ; un seul joueur suffit. C'est votre travail : chaque tank court se placer dans un cercle, puis dans le suivant, jusqu'à la fin. Ne restez pas à deux dans le même.", court: "Un tank dans chaque cercle"}
+      soin: {long: "Des comètes tombent sur des cercles marqués au sol, et les tanks vont se placer dedans pour protéger le groupe : ce sont eux qu'il faut soigner. Un guide conseille qu'un soigneur reste près du centre, d'où il peut les soigner et attaquer la déchirure qui va apparaître. N'entrez pas dans un cercle si vous portez encore Supplice (Blight) : d'après un guide, vous n'y survivriez probablement pas.", court: "Soignez les tanks sous les comètes"}
+      dps: {long: "Des comètes tombent sur des cercles marqués au sol : ce sont les tanks qui vont dedans. Un guide conseille de vous regrouper d'avance juste à côté du premier cercle : c'est là qu'apparaîtra votre cible. Si un cercle proche de vous reste vide, un seul d'entre vous s'y place, de préférence quelqu'un qui attaque de loin ; d'après un guide, pas un joueur qui porte encore Supplice (Blight). Un autre guide réserve les cercles aux tanks.", court: "Regroupés près du premier cercle"}
+
+  dechirure:
+    titre: "Détruire la déchirure avant le grand météore"
+    quand: "Dès que la première comète est tombée"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      objets:
+        - {x: 26, y: 34, etiquette: "déchirure"}
+        - {x: 74, y: 34, etiquette: "comète"}
+        - {x: 72, y: 76, etiquette: "comète"}
+        - {x: 50, y: 50, etiquette: "grand météore"}
+      roles: {tank: [[74, 34], [72, 76]], soin: [[40, 68], [58, 68]], dps: [[40, 22], [46, 32], [22, 50], [33, 48]]}
+    consignes:
+      tank: {long: "Une déchirure dimensionnelle (Aetherial Tear) apparaît là où la première comète est tombée : les autres la détruisent. Vous, continuez de courir d'un cercle à l'autre, car les comètes ne s'arrêtent pas. Si la déchirure n'est pas détruite avant que le grand météore du centre touche le sol, toute l'équipe est mise K.-O. et le combat reprend du début.", court: "Continuez les cercles des comètes"}
+      soin: {long: "Une déchirure dimensionnelle (Aetherial Tear) apparaît là où la première comète est tombée. Continuez de soigner les tanks, qui courent d'un cercle à l'autre, et attaquez la déchirure dès que vous avez un instant : si elle n'est pas détruite avant que le grand météore du centre touche le sol, toute l'équipe est mise K.-O. et le combat reprend du début.", court: "Tanks soignés, puis la déchirure"}
+      dps: {long: "Une déchirure dimensionnelle (Aetherial Tear) apparaît là où la première comète est tombée : attaquez-la tous, tout de suite. C'est pour elle qu'on garde la Transcendance (Limit Break) : un seul DPS l'utilise ; deux guides le demandent à un DPS de mêlée (qui frappe au corps à corps). Si la déchirure n'est pas détruite avant que le grand météore, qui descend lentement au centre, touche le sol, toute l'équipe est mise K.-O. et le combat reprend du début ; un guide compte une minute environ.", court: "Tous sur la déchirure, Transcendance"}
+
+  fin:
+    titre: "Retour dans l'arène"
+    quand: "Une fois la déchirure détruite, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-chrysalide.md#chrysalide-combat"
+    schema:
+      boss: {x: 50, y: 38}
+      roles: {tank: [[50, 24], [66, 30]], soin: [[36, 68], [64, 68]], dps: [[36, 44], [62, 50], [34, 58], [50, 56]]}
+    consignes:
+      tous: {long: "La déchirure détruite, tout le monde revient dans l'arène et Nabriales reprend ses attaques d'avant : Étincelle (Spark) doublée ou triplée sur le tank, Jugement dernier (End of Days) en ligne droite, Méga Séisme (Quake III) sur tout le groupe. D'après deux guides, il n'y a plus d'orbes. Mêmes réflexes jusqu'au bout.", court: "Mêmes attaques, jusqu'au bout"}
