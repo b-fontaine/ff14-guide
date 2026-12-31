@@ -1,0 +1,436 @@
+# Le Palais du Vagabond : donjon facultatif de niveau 50 (normal) et son pendant brutal, deux instances distinctes
+# dans le même bâtiment (mêmes salles de boss, autres ennemis). Aucune des deux n'a de Renforts.
+# Sources : sources/game/instances-palais-du-vagabond.md (palais-du-vagabond-noms, -normal, -brutal).
+# Aucune refonte connue : les guides lus datent de 2013 à 2021 et sont recoupés entre eux et par les données du jeu.
+# Trajets et salles : repères posés à l'œil sur les cartes s1d3/00 (normal) et s1d8/00 (brutal), 2048 × 2048,
+# SizeFactor 200. Chaque carte ne montre qu'un chemin ; les salles des boss sont celles que nomment les étiquettes
+# du jeu (MapMarker) et, pour le brutal, les coordonnées de Gamer Escape.
+# Normal, Le Corridor sans fin : salle en deux anneaux où l'on circule librement ; le trait la traverse du sud au
+# nord sans prétendre décrire le chemin, et les quatre mécanismes ne sont pas placés (aucune source lue ne les situe).
+# Les schémas sont indicatifs : positions en % du recadrage de la salle.
+slug: palais-du-vagabond
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 10
+    deblocage:
+      - {texte: "Donjon facultatif : il n'est pas sur le chemin de l'épopée, et sa quête ne demande aucune quête préalable.", fiab: V, source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"}
+      - {quete: 66406}
+      - {texte: "L'entrée du donjon est en Haute-Noscea, à l'ouest du Camp du lac d'Airain.", fiab: V, source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"}
+    trajet:
+      points:
+        - [62.5, 95.0]   # 0 entrée (Point du pèlerinage)
+        - [62.5, 90.5]
+        - [62.5, 86.5]   # 2 rotonde
+        - [65.0, 86.5]
+        - [68.3, 86.5]
+        - [68.3, 82.0]
+        - [68.3, 77.0]   # 6 Le Jardin silencieux
+        - [66.0, 76.3]
+        - [63.7, 76.2]   # 8 salle au pilier carré
+        - [63.5, 74.8]
+        - [62.3, 74.3]
+        - [62.3, 71.0]
+        - [62.3, 68.5]
+        - [62.3, 65.0]
+        - [62.3, 60.2]   # 14 Les Eaux dormantes : gardien du sanctuaire
+        - [62.3, 56.3]   # 15 porte
+        - [62.3, 52.3]
+        - [57.5, 52.3]
+        - [57.5, 48.7]
+        - [54.8, 48.5]
+        - [54.3, 46.8]   # 20 entrée sud du Corridor sans fin
+        - [54.3, 41.0]   # 21 Le Corridor sans fin : traversée schématique
+        - [54.3, 35.3]   # 22 sortie nord du Corridor sans fin
+        - [54.2, 33.0]
+        - [54.2, 30.5]
+        - [54.2, 27.2]   # 25 Le Dernier repos : bavarois géant
+        - [54.2, 23.5]
+        - [54.0, 20.5]
+        - [54.2, 18.8]   # 28 coude du Long hall
+        - [57.0, 18.8]
+        - [57.2, 15.5]
+        - [57.2, 13.0]
+        - [57.2, 7.6]    # 32 L'Église : tomberry roi
+      consignes:
+        tous: "Le donjon est une enfilade de salles, du sud au nord, sans embranchement. Deux choses le rendent particulier. D'abord le tomberry traqueur (Tonberry Stalker) : un grand tomberry avance lentement vers le groupe à plusieurs endroits du donjon. On ne peut ni le cibler ni le vaincre, et il ne s'attache à personne : il poignarde quiconque se trouve près de lui, avec Égorgement (Throat Stab), un coup très lourd. Il n'y a rien d'autre à faire que s'éloigner de lui. Il marche lentement : quand il approche, emmenez le combat plus loin au lieu de rester sur place ; assez loin de lui, il renonce et repart. Ensuite l'huile : en mourant, les petits tomberrys (Tonberry) laissent tomber un pot d'huile d'éclairage (Lantern Oil). Ramassez-le : un mécanisme infini rouillé de Nym (Rusted Nymian Device), qui ouvre une porte, ne tourne que si vous avez de l'huile. Après le premier boss, Le Corridor sans fin est une grande salle en anneaux où il faut actionner quatre mécanismes rouillés, donc ramasser quatre pots, pendant que plusieurs grands tomberrys y font leur ronde : gardez vos distances et ne restez pas longtemps au même endroit. Sur la carte, le trait traverse cette salle tout droit : en réalité vous y circulerez à la recherche des tomberrys et des mécanismes. D'après un guide, les chasseurs de trésors (Treasure Hunter) croisés en chemin occupent le tomberry traqueur tant qu'ils sont en vie : inutile de les attaquer."
+        tank: "Peu de portes séparent les groupes d'ennemis : il est facile d'en attirer beaucoup plus que prévu. Avancez par petits groupes, surtout si le soigneur découvre le donjon. Si un tomberry traqueur approche, déplacez les ennemis loin de lui au lieu de finir le combat sur place."
+        soin: "Le coup du tomberry traqueur fait très mal : dès qu'il approche, éloignez-vous d'abord, soignez ensuite."
+      fiab: R
+      source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    boss:
+      - id: gardien
+        nom: {fr: "gardien du sanctuaire", en: "Keeper of Halidom"}
+        # Les Eaux dormantes : salle carrée, x 60,3 à 64,2, y 58,3 à 62,3 de l'image.
+        salle: {x: 62.3, y: 60.3, cote: 8}
+        point: 14
+        phases: [gardien-face, gardien-aspiration, gardien-glaire]
+      - id: bavarois
+        nom: {fr: "bavarois géant", en: "Giant Bavarois"}
+        # Le Dernier repos : x 52,3 à 56, y 25 à 29,5 de l'image.
+        salle: {x: 54.2, y: 27.3, cote: 8}
+        point: 25
+        phases: [bavarois-petits, bavarois-poursuite]
+      - id: tomberry-roi
+        nom: {fr: "tomberry roi", en: "Tonberry King"}
+        # L'Église : salle ronde, centre 57,2 ; 7,6, rayon 3,4 de l'image.
+        salle: {x: 57.2, y: 7.6, cote: 9}
+        point: 32
+        phases: [roi-contact, roi-rancune, roi-poignardeurs]
+
+  brutal:
+    mission: 30
+    autre_instance: true
+    deblocage:
+      - {texte: "Il faut avoir terminé Le Palais du Vagabond en version normale et l'épopée de A Realm Reborn jusqu'à « L'ultime passe d'armes » (The Ultimate Weapon).", fiab: V, source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"}
+      - {quete: 65967}
+      - {texte: "La quête fait parler à un chasseur de trésors au Camp du lac d'Airain, en Haute-Noscea, puis à Abazi Charazi, devant l'entrée du palais : le donjon est alors ouvert.", fiab: V, source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"}
+    trajet:
+      points:
+        - [62.5, 95.0]   # 0 entrée (Point du pèlerinage)
+        - [62.5, 90.5]
+        - [62.5, 86.5]   # 2 rotonde
+        - [65.0, 86.5]
+        - [68.3, 86.5]
+        - [68.3, 82.0]
+        - [68.3, 77.0]   # 6 Le Jardin silencieux
+        - [66.0, 76.3]
+        - [63.7, 76.2]
+        - [63.5, 74.8]
+        - [62.3, 74.3]
+        - [62.3, 71.0]
+        - [62.3, 68.5]
+        - [62.3, 65.0]
+        - [62.3, 60.2]   # 14 Les Eaux dormantes : Koheel Ja
+        - [62.3, 56.3]
+        - [62.3, 52.3]
+        - [57.5, 52.3]
+        - [57.5, 48.7]
+        - [54.8, 48.5]
+        - [54.3, 45.8]   # 20 Le Corridor sans fin : couloirs aux étendards
+        - [50.5, 46.5]
+        - [46.8, 46.5]
+        - [46.8, 41.0]
+        - [46.8, 35.3]
+        - [50.5, 35.3]
+        - [54.2, 35.2]
+        - [54.3, 31.0]
+        - [54.3, 27.4]   # 28 Le Dernier repos : Zolool Ja
+        - [54.3, 24.0]
+        - [54.5, 21.0]
+        - [57.5, 20.8]
+        - [57.5, 18.3]   # 32 Havre du Vagabond : les cellules
+        - [60.0, 18.0]
+        - [62.2, 18.0]   # 34 Station d'épuration : l'abcès purulent
+        - [65.5, 18.0]
+        - [67.5, 17.3]
+        - [67.3, 16.0]
+        - [65.8, 15.6]
+        - [65.5, 13.5]
+        - [61.0, 13.6]
+        - [57.0, 13.6]
+        - [57.2, 7.6]    # 42 L'Église : Molaa Ja Ja
+      consignes:
+        tous: "Même bâtiment que le donjon normal, mais occupé par des mercenaires, les Squames d'argent (Silverscales), et avec d'autres boss. Ici, chaque porte ne s'ouvre qu'une fois les ennemis de la salle vaincus. Au début, des tomberrys fuient devant les mercenaires : tuez leurs poursuivants. Après le premier boss, Le Corridor sans fin est une suite de couloirs ; chaque groupe d'ennemis s'y tient près d'un étendard des Squames d'argent (Sacred Standard). Le cercle au pied de l'étendard renforce les ennemis qui s'y trouvent : ils frappent plus fort et encaissent mieux. Il faut donc les combattre hors du cercle ; détruire l'étendard est inutile. Après le deuxième boss, dans le Havre du Vagabond (Asylum) : tuez les deux sentinelles, ramassez la clé qu'elles laissent et ouvrez les cellules pour libérer les tomberrys. Dans la salle suivante, la Station d'épuration (The Bellows), l'air est chargé de pollen, qui blesse très peu : traversez-le et tuez l'abcès purulent (Purulent Abscess), qui ne bouge pas. Tant qu'il vit, des pustules purulentes (Purulent Pustule) apparaissent et posent autour d'elles un poison qui se cumule : tuez-les vite, mais c'est la mort de l'abcès qui met fin au pollen et ouvre la suite."
+        tank: "Dans les couloirs aux étendards, attirez chaque groupe et reculez jusqu'à ce que tous les ennemis soient sortis du cercle. Les sophistes des Squames d'argent (Silverscales Sophist) attaquent de loin et ne vous suivent pas d'eux-mêmes : reculez davantage, puis revenez sur eux une fois qu'ils ont quitté le cercle."
+      fiab: R
+      source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    boss:
+      - id: koheel-ja
+        nom: {fr: "Koheel Ja", en: "Frumious Koheel Ja"}
+        salle: {x: 62.3, y: 60.3, cote: 8}
+        point: 14
+        phases: [koheel-sagaies, koheel-zones]
+      - id: zolool-ja
+        nom: {fr: "Zolool Ja", en: "Slithy Zolool Ja"}
+        salle: {x: 54.3, y: 27.4, cote: 8}
+        point: 28
+        phases: [zolool-etendards, zolool-crapaud, zolool-feu]
+      - id: molaa-ja-ja
+        nom: {fr: "Molaa Ja Ja", en: "Manxome Molaa Ja Ja"}
+        salle: {x: 57.2, y: 7.6, cote: 9}
+        point: 42
+        phases: [molaa-etendards, molaa-totem, molaa-beuglement, molaa-gaz, molaa-glas]
+
+phases:
+  # --- normal
+  gardien-face:
+    titre: "Ne restez pas devant lui"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 90, rayon: 14}
+      roles: {tank: [[50, 33]], soin: [[50, 68]], dps: [[39, 52], [61, 52]]}
+    consignes:
+      tank: {long: "Le gardien du sanctuaire est un goobbue, une grosse bête couverte de mousse. Écrasement (Beatdown) et Éternuement moisi (Moldy Sneeze) frappent devant lui : tournez-le dos au groupe et gardez-le ainsi. Éternuement moisi vous inflige Immunité réduite, qui diminue les soins que vous recevez.", court: "Tenez-le dos au groupe"}
+      soin: {long: "Ne passez jamais devant le gardien : Écrasement (Beatdown) et Éternuement moisi (Moldy Sneeze) frappent devant lui. Éternuement moisi inflige au tank Immunité réduite, qui diminue les soins qu'il reçoit : retirez-la avec Guérison (Esuna).", court: "Immunité réduite : Guérison"}
+      dps: {long: "Restez derrière le gardien ou sur ses côtés, jamais devant : Écrasement (Beatdown) et Éternuement moisi (Moldy Sneeze) frappent devant lui, et le second diminue les soins que vous recevez.", court: "Derrière lui ou sur le côté"}
+
+  gardien-aspiration:
+    titre: "Il aspire, puis empoisonne"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    # Les deux temps sur le même schéma : le cône de l'aspiration, puis le nuage autour du boss.
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 0, ouverture: 90, rayon: 20}
+        - {forme: cercle, x: 50, y: 46, r: 13}
+      fleches: [[50, 36, 67, 40], [40, 54, 33, 66], [60, 54, 67, 66]]
+      roles: {tank: [[50, 36]], soin: [[50, 70]], dps: [[40, 54], [60, 54]]}
+    consignes:
+      tank: {long: "Inhalation (Inhale) : le gardien aspire tout ce qui se trouve dans un grand cône devant lui et le ramène contre lui. Aussitôt après, Chagrin de goobbue (Goobbue's Grief) lâche autour de lui un nuage qui blesse et empoisonne. Vous êtes devant lui, donc aspiré : dès que l'aspiration est finie, écartez-vous de quelques pas, puis revenez.", court: "Aspiré : écartez-vous aussitôt"}
+      soin: {long: "Inhalation (Inhale) : le gardien aspire tout ce qui se trouve dans un grand cône devant lui, puis lâche aussitôt autour de lui Chagrin de goobbue (Goobbue's Grief), un nuage qui blesse et empoisonne. Restez loin de lui et hors du cône. Si vous êtes aspiré, éloignez-vous tout de suite. Soignez ensuite ceux que le nuage a touchés.", court: "Hors du cône, loin du boss"}
+      dps: {long: "Inhalation (Inhale) : le gardien aspire tout ce qui se trouve dans un grand cône devant lui, puis lâche aussitôt autour de lui Chagrin de goobbue (Goobbue's Grief), un nuage qui blesse et empoisonne. Si vous n'êtes pas devant lui, l'aspiration ne vous prend pas ; reculez quand même de quelques pas pour éviter le nuage. Si vous êtes aspiré, éloignez-vous tout de suite.", court: "Après l'aspiration, reculez"}
+
+  gardien-glaire:
+    titre: "Le grand cercle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 60, y: 62, r: 13}
+      fleches: [[60, 62, 38, 66]]
+      roles: {tank: [[50, 30]], soin: [[60, 62]], dps: [[38, 46], [62, 44]]}
+    consignes:
+      tous: {long: "Glaire moisie (Moldy Phlegm) : un grand cercle s'allume au sol sous un joueur au hasard. Sortez-en avant la fin de l'incantation, deux à trois secondes : la zone blesse et diminue les soins reçus.", court: "Cercle au sol : sortez"}
+
+  bavarois-petits:
+    titre: "Les petits bavarois"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    schema:
+      boss: {x: 50, y: 36}
+      objets:
+        - {x: 36, y: 54, etiquette: "bavarois"}
+        - {x: 50, y: 58, etiquette: "bavarois"}
+        - {x: 64, y: 54, etiquette: "bavarois"}
+      fleches: [[36, 54, 46, 47], [64, 54, 54, 47]]
+      roles: {tank: [[50, 46]], soin: [[50, 73]], dps: [[36, 66], [64, 66]]}
+    consignes:
+      tank: {long: "Le bavarois géant est une grosse masse gélatineuse. Il fait apparaître, par groupes de trois ou quatre, de petits bavarois de couleur : prenez-les tous sur vous et gardez-les serrés près du boss, pour que les attaques de zone les touchent ensemble. Le boss lance aussi un sort de feu sur vous : rien à esquiver.", court: "Regroupez les petits bavarois"}
+      soin: {long: "Les petits bavarois gênent plus qu'ils ne blessent : le blanc inflige Pesanteur (vous marchez lentement), le violet Paralysie (vos actions échouent parfois), le vert une perte de vie continue. Retirez Pesanteur et Paralysie avec Guérison (Esuna) quand vous le pouvez, et tenez le tank en vie pendant que les DPS font le ménage.", court: "Guérison sur Pesanteur, Paralysie"}
+      dps: {long: "Dès que de petits bavarois apparaissent, lâchez le boss et tuez-les, de préférence tous ensemble avec vos attaques de zone : si on les laisse s'accumuler, le groupe est débordé. Les guides ne s'accordent pas sur l'ordre : deux disent que le bleu soigne le boss et doit mourir le premier, un autre conseille de commencer par le violet (Paralysie) et le blanc (Pesanteur). Dans le doute, tuez-les tous sans tarder, puis revenez au boss.", court: "Petits bavarois : tuez-les vite"}
+
+  bavarois-poursuite:
+    titre: "Il poursuit un joueur"
+    quand: "Par moments"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    schema:
+      boss: {x: 50, y: 38}
+      fleches: [[50, 38, 58, 50], [62, 56, 68, 72], [68, 72, 36, 72]]
+      roles: {tank: [[50, 28]], soin: [[34, 44]], dps: [[62, 56], [38, 58]]}
+    consignes:
+      tank: {long: "Par moments, le bavarois géant vous ignore : il fixe un joueur au hasard et le poursuit. Vous ne pouvez pas l'en empêcher. Suivez-le et continuez à tenir les petits bavarois ; il revient vers vous quand la poursuite s'arrête.", court: "Il vous ignore : suivez-le"}
+      soin: {long: "Par moments, le bavarois géant fixe un joueur au hasard et le poursuit. S'il le rattrape, Agitation amorphe (Amorphic Flail) fait de très gros dégâts. Si c'est vous, courez loin de lui jusqu'à ce qu'il s'arrête. Sinon, tenez prêt un gros soin pour le joueur poursuivi.", court: "Poursuivi : courez loin de lui"}
+      dps: {long: "Par moments, le bavarois géant fixe un joueur au hasard et le poursuit. S'il le rattrape, Agitation amorphe (Amorphic Flail) fait de très gros dégâts. Si c'est vous, cessez de frapper et courez loin de lui, en faisant le tour de la salle, jusqu'à ce qu'il s'arrête.", court: "Poursuivi : courez loin de lui"}
+
+  roi-contact:
+    titre: "Le roi au centre, le tank au contact"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    consignes:
+      tank: {long: "Tenez le tomberry roi au centre de la salle et restez collé à lui. D'après un guide, il ne lance Fléau de Nym (the Scourge of Nym), une attaque à distance lourde qui ralentit (Pesanteur), que si vous sortez de sa portée. Quand il utilise Pierre à aiguiser (Whetstone), son prochain coup, Couteau aiguisé (Sharpened Knife), est plus fort : gardez une action défensive pour ce moment.", court: "Roi au centre, restez au contact"}
+      soin: {long: "Le tank reste au centre, collé au roi. Quand le roi utilise Pierre à aiguiser (Whetstone), son prochain coup sur le tank, Couteau aiguisé (Sharpened Knife), est plus fort : soignez le tank juste après.", court: "Pierre à aiguiser : soignez le tank"}
+      dps: {long: "Le combat se passe au centre de la salle, autour du roi : restez-y. C'est de là que vous verrez venir les tomberrys, et c'est là qu'il faudra être à la fin.", court: "Restez au centre, sur le roi"}
+
+  roi-rancune:
+    titre: "Les petits tomberrys et la Rancune"
+    quand: "Dès le début, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 20, etiquette: "tomberry"}
+        - {x: 78, y: 42, etiquette: "tomberry"}
+        - {x: 68, y: 75, etiquette: "tomberry"}
+        - {x: 30, y: 74, etiquette: "tomberry"}
+        - {x: 22, y: 40, etiquette: "tomberry"}
+      fleches: [[50, 20, 50, 32], [78, 42, 67, 45], [68, 75, 61, 66], [30, 74, 38, 65], [22, 40, 33, 44]]
+      roles: {tank: [[50, 42]], soin: [[42, 60]], dps: [[58, 58], [40, 48]]}
+    consignes:
+      tank: {long: "De petits tomberrys apparaissent au bord de la salle et marchent lentement vers le roi. Chaque petit tomberry tué donne au roi une charge de Rancune (Rancor). Puis le roi lance Rancune collective (Everyone's Grudge, que les guides appellent Everybody's Grudge) : toutes les charges partent d'un coup, et plus il y en avait, plus le coup est fort. Gardez une action défensive pour cette incantation, trois secondes. D'après un guide, un tomberry qui atteint le roi lui retire une charge, puis attaque le groupe : prenez-le alors sur vous.", court: "Rancune collective : action défensive"}
+      soin: {long: "Chaque petit tomberry tué donne au roi une charge de Rancune (Rancor). Quand il lance Rancune collective (Everyone's Grudge), toutes les charges partent d'un coup : plus il y en avait, plus les dégâts sont forts. Les guides ne s'accordent pas sur qui est touché, le tank seul (ce que suggèrent aussi les données du jeu) ou tout le groupe : remontez tout le monde avant la fin de l'incantation, trois secondes, et tenez un gros soin prêt.", court: "Rancune collective : gros soin prêt"}
+      dps: {long: "Chaque petit tomberry tué donne au roi une charge de Rancune (Rancor), et Rancune collective (Everyone's Grudge) frappe d'autant plus fort qu'il a de charges. N'en tuez donc pas beaucoup d'un coup : trois ou quatre au plus, puis attendez que le roi ait lancé Rancune collective, qui remet ses charges à zéro, avant d'en tuer d'autres. Entre-temps, frappez le roi. Évitez les attaques de zone qui tueraient tous les tomberrys à la fois.", court: "Pas plus de 3 ou 4 tomberrys tués"}
+
+  roi-poignardeurs:
+    titre: "Les grands tomberrys de la fin"
+    quand: "Dans la seconde moitié du combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 37}
+      surs: [{x: 50, y: 50, r: 14}]
+      objets:
+        - {x: 50, y: 18, etiquette: "grand tomberry"}
+        - {x: 80, y: 50, etiquette: "grand tomberry"}
+        - {x: 50, y: 82, etiquette: "grand tomberry"}
+        - {x: 20, y: 50, etiquette: "grand tomberry"}
+      fleches: [[50, 18, 50, 28], [80, 50, 70, 50], [50, 82, 50, 72], [20, 50, 30, 50]]
+      roles: {tank: [[50, 42]], soin: [[44, 57]], dps: [[57, 56], [42, 47]]}
+    consignes:
+      tank: {long: "Quand le roi a perdu une bonne partie de sa vie (les guides donnent entre la moitié et le cinquième), de grands tomberrys (Tonberry Slasher) apparaissent tout autour de la salle et se rapprochent lentement du centre. Ne les attaquez pas et ne les provoquez pas : ils frappent très fort quiconque s'approche ou s'en prend à eux. Gardez le roi au centre : c'est une course, il doit mourir avant leur arrivée.", court: "Grands tomberrys : n'y touchez pas"}
+      soin: {long: "Dans la seconde moitié du combat, de grands tomberrys (Tonberry Slasher) apparaissent tout autour de la salle et se rapprochent lentement du centre. Restez au centre, loin d'eux : ils frappent très fort quiconque s'approche. Soignez sans vous éloigner du groupe.", court: "Au centre, loin des grands tomberrys"}
+      dps: {long: "Dans la seconde moitié du combat, de grands tomberrys (Tonberry Slasher) apparaissent tout autour de la salle et se rapprochent lentement du centre. Ne les attaquez pas, même avec une attaque de zone : ils frappent très fort quiconque s'en prend à eux. Laissez aussi les petits tomberrys : toute votre puissance va sur le roi, qui doit mourir avant que les grands arrivent au centre.", court: "Tout sur le roi, rien sur les grands"}
+
+  # --- brutal
+  koheel-sagaies:
+    titre: "Les sagaies à détruire"
+    quand: "Plusieurs fois, dès le début du combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      objets:
+        - {x: 66, y: 62, etiquette: "sagaie"}
+      fleches: [[42, 52, 59, 61], [58, 52, 63, 57]]
+      roles: {tank: [[50, 32]], soin: [[36, 66]], dps: [[42, 52], [58, 52]]}
+    consignes:
+      tank: {long: "Avec Angon flamboyant (Blazing Angon), Koheel Ja plante dans le sol une sagaie des Squames d'argent (Sacred Spear). Elle ne bouge pas, mais tant qu'elle est debout elle brûle tout le groupe, de plus en plus fort. Les DPS s'en chargent : gardez le boss, et aidez-les si la sagaie tarde à tomber.", court: "Gardez le boss, DPS sur la sagaie"}
+      soin: {long: "Tant qu'une sagaie des Squames d'argent (Sacred Spear) est debout, tout le groupe subit des dégâts de feu et Brûlure, une perte de vie continue qui se cumule. Soignez tout le monde jusqu'à ce que les DPS l'aient détruite. Vers la fin du combat, d'après un guide, deux sagaies arrivent coup sur coup.", court: "Sagaie debout : soignez le groupe"}
+      dps: {long: "Avec Angon flamboyant (Blazing Angon), Koheel Ja plante dans le sol une sagaie des Squames d'argent (Sacred Spear). Lâchez le boss et détruisez-la tout de suite : tant qu'elle est debout, elle brûle tout le groupe et pose Brûlure, une perte de vie continue qui se cumule. Vers la fin du combat, d'après un guide, deux sagaies arrivent coup sur coup.", court: "Sagaie : détruisez-la tout de suite"}
+
+  koheel-zones:
+    titre: "Le cercle au sol"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 38, y: 62, r: 12}
+      fleches: [[38, 62, 58, 66]]
+      roles: {tank: [[50, 32]], soin: [[38, 62]], dps: [[62, 50], [40, 44]]}
+    consignes:
+      tous: {long: "Souvenirs brûlants (Burning Memories) : un cercle s'allume au sol sous un joueur au hasard ; sortez-en avant la fin de l'incantation, deux à trois secondes. Angon enflammé (Fire Angon) blesse un joueur au hasard sans qu'on puisse l'éviter : il suffit de le soigner. Enfin, d'après les guides, Koheel Ja repousse parfois les joueurs, d'un coup de corne devant lui (Corne taraudeuse, Batterhorn) ou sans prévenir : revenez simplement à votre place.", court: "Cercle au sol : sortez"}
+
+  zolool-etendards:
+    titre: "Les étendards de couleur"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    # Emplacement des étendards non sourcé : ils sont posés ici autour du boss pour l'exemple.
+    schema:
+      boss: {x: 50, y: 36}
+      objets:
+        - {x: 36, y: 50, etiquette: "étendard"}
+        - {x: 64, y: 50, etiquette: "étendard"}
+        - {x: 40, y: 68, etiquette: "étendard"}
+        - {x: 60, y: 68, etiquette: "étendard"}
+      fleches: [[56, 58, 62, 52]]
+      roles: {tank: [[50, 46]], soin: [[30, 34]], dps: [[56, 58], [44, 56]]}
+    consignes:
+      tank: {long: "Zolool Ja est un mage : il attaque de loin et, d'après un guide, ne se laisse pas déplacer. Avec Étendard sacré (Sacred Standard), il fait apparaître des étendards de couleur. Entrer dans le cercle de l'un d'eux donne son effet, bon ou mauvais, et la couleur de chaque effet change à chaque visite du donjon. Un seul vous est utile : Bonus de dégâts. Évitez surtout celui qui donne Résistance au feu réduite : les sorts de feu du boss tombent sur vous.", court: "Évitez l'étendard du feu"}
+      soin: {long: "Les étendards de couleur donnent chacun un effet à qui entre dans leur cercle : Bonus de dégâts, Pesanteur (vous marchez lentement), Résistance au feu réduite, ou Crapaud. La couleur de chaque effet change à chaque visite. N'entrez dans aucun, sauf pour annuler une transformation en crapaud. Surveillez qui porte Résistance au feu réduite : ce joueur prend beaucoup plus cher sur les sorts de feu.", court: "N'entrez pas dans les étendards"}
+      dps: {long: "Avec Étendard sacré (Sacred Standard), Zolool Ja fait apparaître des étendards de couleur ; entrer dans le cercle de l'un d'eux donne son effet. Quatre effets : Bonus de dégâts, Pesanteur, Résistance au feu réduite, et Crapaud. La couleur de chaque effet change à chaque visite du donjon, mais pas pendant le combat. La première fois, il n'y a que trois étendards, sans celui du crapaud : essayez-les pour repérer celui du Bonus de dégâts, puis prenez-le à chaque fois. Quand le boss rappelle ses étendards (Retrait de l'étendard, Standard Retrieval), ceux du bonus restés debout le renforcent, lui. Ne cumulez jamais Résistance au feu réduite.", court: "Trouvez l'étendard du bonus de dégâts"}
+
+  zolool-crapaud:
+    titre: "Transformé en crapaud"
+    quand: "Par moments"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    consignes:
+      tous: {long: "Crapaud (Toad) : Zolool Ja transforme un joueur en crapaud pour une dizaine de secondes. Tant que l'effet dure, vous ne pouvez plus agir. Vous pouvez attendre, ou entrer dans le cercle de l'étendard du crapaud, s'il y en a un et que vous savez lequel c'est : il rend leur forme à ceux qui sont transformés (et transforme les autres).", court: "Crapaud : attendez la fin de l'effet"}
+
+  zolool-feu:
+    titre: "Les sorts de feu"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    consignes:
+      tank: {long: "Zolool Ja enchaîne les sorts de feu. Le plus fort, Crachat embrasé (Firespit), est annoncé par une barre d'incantation de deux secondes : lancez une action défensive à ce moment s'il vous vise. Un guide le dit réservé au tank, deux autres l'ont vu tomber sur d'autres joueurs.", court: "Crachat embrasé : action défensive"}
+      soin: {long: "Crachat embrasé (Firespit) fait de très gros dégâts à sa cible, le tank ou, d'après deux guides, un autre joueur : soignez-la aussitôt. Explosion du sol (Groundburst) blesse un joueur au hasard et ses voisins, sans prévenir. Un joueur qui porte Résistance au feu réduite subit tout cela bien plus fort : gardez-le haut en vie.", court: "Crachat embrasé : gros soin"}
+      dps: {long: "Les sorts de feu de Zolool Ja ne s'esquivent pas. D'après deux guides, Crachat embrasé (Firespit) peut tomber sur vous et fait très mal : restez à portée du soigneur. Avec Résistance au feu réduite, prise dans un mauvais étendard, il peut tuer : ne retournez pas dans cet étendard.", court: "Restez à portée du soigneur"}
+
+  molaa-etendards:
+    titre: "Sortez-le de ses étendards"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    # Le boss vient d'être sorti du cercle de l'étendard posé au milieu ; le tank continue le long du mur.
+    schema:
+      boss: {x: 30, y: 32}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+      objets:
+        - {x: 50, y: 50, etiquette: "étendard"}
+      fleches: [[45, 45, 33, 35], [24, 28, 18, 46]]
+      roles: {tank: [[24, 28]], soin: [[40, 40]], dps: [[36, 26], [28, 42]]}
+    consignes:
+      tank: {long: "Molaa Ja Ja plante régulièrement un étendard des Squames d'argent (Sacred Standard) là où il se tient, le premier au milieu de la salle. Tant qu'il reste dans le cercle de l'étendard, il frappe plus fort et encaisse mieux. C'est votre travail de tout le combat : dès qu'un étendard apparaît, emmenez le boss juste hors du cercle. Longez le bord de la salle, un étendard après l'autre, pour garder de la place.", court: "Boss hors du cercle de l'étendard"}
+      soin: {long: "Le tank promène le boss le long du mur pour le sortir de ses étendards : suivez le mouvement et restez assez près du boss, sans entrer dans la zone qu'il lâche autour de lui. Le tank prend plus de dégâts tant que le boss est encore dans un cercle.", court: "Suivez le tank, près du boss"}
+      dps: {long: "Le tank promène le boss le long du mur pour le sortir de ses étendards : suivez le mouvement et restez près du boss. Les étendards sont très longs à détruire : n'y touchez que si la salle en est pleine et que le tank n'a plus de place.", court: "Suivez le boss, laissez les étendards"}
+
+  molaa-totem:
+    titre: "Le totem relié au boss, et les deux moines"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    schema:
+      boss: {x: 34, y: 34}
+      objets:
+        - {x: 62, y: 60, etiquette: "totem"}
+      fleches: [[42, 44, 56, 56], [46, 34, 59, 53]]
+      roles: {tank: [[28, 28]], soin: [[38, 50]], dps: [[42, 44], [46, 34]]}
+    consignes:
+      tank: {long: "Parfois, au lieu d'un étendard, c'est un totem des Squames d'argent (Sacred Idol) qui apparaît, relié au boss par un lien violet. Il renforce le boss où qu'il soit : inutile de le déplacer, restez sur place pendant que les DPS détruisent le totem. Vers la moitié du combat, deux moines des Squames d'argent (Silverscales Zenist) arrivent : prenez-les sur vous.", court: "Totem : ne bougez pas le boss"}
+      soin: {long: "Tant qu'un totem des Squames d'argent (Sacred Idol) est relié au boss par un lien violet, le boss frappe plus fort : soignez davantage le tank jusqu'à ce que les DPS l'aient détruit. Vers la moitié du combat, deux moines arrivent et lancent de petites attaques de zone.", court: "Totem debout : soignez plus le tank"}
+      dps: {long: "Si un totem des Squames d'argent (Sacred Idol) apparaît, relié au boss par un lien violet, lâchez le boss et détruisez-le tout de suite : il renforce le boss où qu'il soit, et il tombe vite. Vers la moitié du combat, deux moines des Squames d'argent (Silverscales Zenist) arrivent : tuez-les aussitôt, puis revenez au boss.", court: "Totem relié au boss : détruisez-le"}
+
+  molaa-beuglement:
+    titre: "Le très grand cône"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 120, rayon: 37}
+      fleches: [[58, 58, 42, 62]]
+      roles: {tank: [[50, 40]], soin: [[40, 56]], dps: [[58, 58], [42, 44]]}
+    consignes:
+      tous: {long: "Beuglement tyrannique (Tyrannic Blare) : Molaa Ja Ja se tourne vers un joueur au hasard et frappe en très grand cône, qui traverse toute la salle. Ceux qu'il touche sont étourdis quelques secondes et subissent ensuite plus de dégâts. L'incantation dure trois à quatre secondes. Restez toujours près du boss, même si vous attaquez de loin : de près, un pas de côté suffit pour sortir du cône ; de loin, il est trop large.", court: "Près du boss : un pas hors du cône"}
+
+  molaa-gaz:
+    titre: "Le gaz putride"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+      # Le DPS du sud-est porte l'effet : il part seul, à l'écart ; les autres sortent juste du cercle.
+      objets:
+        - {x: 78, y: 70, etiquette: "le porteur va ici"}
+      fleches: [[50, 40, 50, 32], [42, 58, 34, 66], [60, 58, 76, 68], [40, 44, 30, 38]]
+      roles: {tank: [[50, 40]], soin: [[42, 58]], dps: [[60, 58], [40, 44]]}
+    consignes:
+      tank: {long: "Gaz putride (Rot Gas) : Molaa Ja Ja lâche autour de lui un nuage qui empoisonne et, d'après un guide, ralentit. Un cercle s'allume à ses pieds pendant l'incantation, deux à trois secondes : reculez de quelques pas, puis revenez. Si Roue vorpale (Vorpal Wheel) vous a laissé l'effet Gaz putride (Rotting Lungs), sortez impérativement du cercle : touché par le nuage, votre gaz se répand autour de vous.", court: "Cercle autour du boss : reculez"}
+      soin: {long: "Roue vorpale (Vorpal Wheel) frappe un joueur au hasard et lui laisse un effet lui aussi appelé Gaz putride (Rotting Lungs). Ce joueur doit se tenir à l'écart des autres : son gaz se répand autour de lui, surtout s'il est touché par le nuage que le boss lâche à ses pieds (Gaz putride, Rot Gas). Si c'est vous, écartez-vous du groupe ; dans tous les cas, sortez du cercle qui s'allume autour du boss. Soignez le poison ensuite.", court: "Porteur du gaz : loin des autres"}
+      dps: {long: "Roue vorpale (Vorpal Wheel) frappe un joueur au hasard et lui laisse un effet lui aussi appelé Gaz putride (Rotting Lungs). Si c'est vous, éloignez-vous des autres joueurs, et surtout ne restez pas dans le cercle que le boss allume à ses pieds (Gaz putride, Rot Gas) : touché par ce nuage, votre gaz se répand autour de vous. Sans l'effet, sortez simplement du cercle, puis revenez près du boss.", court: "Porteur du gaz : loin des autres"}
+
+  molaa-glas:
+    titre: "Le compte à rebours mortel"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-palais-du-vagabond.md#palais-du-vagabond-brutal"
+    consignes:
+      tank: {long: "Immersion de l'âme (Soul Douse), annoncée par une barre d'incantation de trois secondes, pose Glas sur des joueurs : un compte à rebours au bout duquel on meurt, sauf si l'on a été soigné jusqu'au maximum de ses points de vie. Elle ne touche que ceux qui regardent le boss, et vous lui faites face : attendez-vous à la recevoir, et utilisez vos propres soins si vous en avez.", court: "Glas : faites-vous soigner à fond"}
+      soin: {long: "Immersion de l'âme (Soul Douse) pose Glas sur des joueurs : un compte à rebours au bout duquel le joueur meurt. Il faut le soigner jusqu'au maximum de ses points de vie, et l'effet disparaît. Repérez Glas dans la liste du groupe dès la fin de l'incantation et remontez ce joueur à fond en priorité. Vous pouvez l'éviter pour vous-même en tournant le dos au boss pendant l'incantation.", court: "Glas : soignez à 100 % sans attendre"}
+      dps: {long: "Immersion de l'âme (Soul Douse), annoncée par une barre d'incantation de trois secondes, ne touche que les joueurs qui regardent le boss : tournez-lui le dos le temps de l'incantation. Si vous recevez quand même Glas, un compte à rebours mortel, seul un soin jusqu'au maximum de vos points de vie le retire : restez à portée du soigneur.", court: "Immersion de l'âme : dos au boss"}
