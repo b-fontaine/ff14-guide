@@ -189,20 +189,27 @@ def entree_collection(row_id, champs):
 
 CHAMPS_MISSION = ("Name@fr,Name@en,ClassJobLevelRequired,ClassJobLevelSync,ItemLevelRequired,ContentType.Name@fr,"
                   "ContentMemberType.TanksPerParty,ContentMemberType.HealersPerParty,ContentMemberType.MeleesPerParty,"
-                  "ContentMemberType.RangedPerParty,TerritoryType.Map.Id,TerritoryType.ExVersion.row_id,Content.row_id")
+                  "ContentMemberType.RangedPerParty,ContentMemberType.PartyCount,"
+                  "TerritoryType.Map.Id,TerritoryType.ExVersion.row_id,Content.row_id")
 
 
 def entree_mission(row_id, champs):
     """Mission (donjon, défi, raid) : noms, niveaux, type, effectif, carte, extension et identifiant de contenu
-    (clé de jointure avec les quêtes). None sans nom français."""
+    (clé de jointure avec les quêtes). None sans nom français.
+
+    `equipes` est le nombre d'équipes d'après le jeu (`PartyCount` : 1 pour un contenu à 4 ou à 8, 3 pour un raid
+    en alliance, d'autres valeurs pour le JcJ ou les zones d'exploration) et `joueurs` l'effectif total : les
+    quatre champs `…PerParty` ne comptent qu'une équipe."""
     if not champs.get("Name@fr"):
         return None
     effectif = champ(champs, "ContentMemberType", "fields") or {}
+    equipes = max(effectif.get("PartyCount") or 1, 1)
     return {"id": row_id, "fr": champs["Name@fr"], "en": champs.get("Name@en"),
             "niv": champs.get("ClassJobLevelRequired"), "niv_sync": champs.get("ClassJobLevelSync"),
             "il": champs.get("ItemLevelRequired"), "type": champ(champs, "ContentType", "fields", "Name@fr"),
-            "joueurs": sum(effectif.get(k) or 0 for k in
-                           ("TanksPerParty", "HealersPerParty", "MeleesPerParty", "RangedPerParty")),
+            "joueurs": equipes * sum(effectif.get(k) or 0 for k in
+                                     ("TanksPerParty", "HealersPerParty", "MeleesPerParty", "RangedPerParty")),
+            "equipes": equipes,
             "carte": champ(champs, "TerritoryType", "fields", "Map", "fields", "Id"),
             "ext": champ(champs, "TerritoryType", "fields", "ExVersion", "row_id"),
             "contenu": champ(champs, "Content", "row_id")}

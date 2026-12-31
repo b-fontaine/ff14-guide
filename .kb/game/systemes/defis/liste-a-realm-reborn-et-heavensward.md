@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.briseur-de-marees.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour", "game.instances.arbre-du-jugement.carrefour", "game.instances.briseur-de-marees.carrefour"]
 ---
 
 Liste des défis (*trials*) des deux premières extensions, patch 7.58. Les défis à 4 joueurs (Ifrit, Titan, Garuda, Porta Decumana) peuvent se faire avec des Renforts (*Duty Support*) ; tous les autres à 8 `[R]`.
@@ -42,7 +42,11 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Revanche au vieux château — Battle in the Big Keep | 50 | 90 | 8 |
 | Porta Decumana — the Porta Decumana | 50 | 42 | 4 |
 
+Le site guide La Chrysalide, qui n'a pas de version extrême : [[game.instances.chrysalide.carrefour]].
+
 ### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
+Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-tisons.carrefour]]. Il guide aussi Le Nombril (extrême) : [[game.instances.le-nombril.carrefour]]. Et Hurlœil (extrême) : [[game.instances.hurloeil.carrefour]]. Et Porta Decumana avec son extrême, Le fléau d'Ultima : [[game.instances.porta-decumana.carrefour]]. Et La Lisière de ronces (extrême) : [[game.instances.lisiere-de-ronces.carrefour]]. Et L'Amphithéâtre d'Akh Afah, en brutal et en extrême : [[game.instances.amphitheatre-d-akh-afah.carrefour]].
+Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-tisons.carrefour]]. Il guide aussi Le Nombril (extrême) : [[game.instances.le-nombril.carrefour]]. Et Hurlœil (extrême) : [[game.instances.hurloeil.carrefour]]. Et Porta Decumana avec son extrême, Le fléau d'Ultima : [[game.instances.porta-decumana.carrefour]]. Et La Lisière de ronces (extrême) : [[game.instances.lisiere-de-ronces.carrefour]]. Et L'Arbre du jugement (extrême) : [[game.instances.arbre-du-jugement.carrefour]].
 Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-tisons.carrefour]]. Il guide aussi Le Nombril (extrême) : [[game.instances.le-nombril.carrefour]]. Et Hurlœil (extrême) : [[game.instances.hurloeil.carrefour]]. Et Porta Decumana avec son extrême, Le fléau d'Ultima : [[game.instances.porta-decumana.carrefour]]. Et La Lisière de ronces (extrême) : [[game.instances.lisiere-de-ronces.carrefour]]. Et Le Briseur de marées, en brutal et en extrême : [[game.instances.briseur-de-marees.carrefour]].
 
 | Défi (FR — EN) | Niv. | IL min | Joueurs |

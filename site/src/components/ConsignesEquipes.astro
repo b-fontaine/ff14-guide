@@ -1,0 +1,18 @@
+---
+// Vue Lire d'une phase de raid en alliance : ce que fait chaque équipe (A, B, C). Toujours visible, sans réglage :
+// un joueur ne connaît son équipe qu'une fois entré dans le raid, et elle change à chaque passage.
+import { EQUIPES, type Equipe } from '../lib/schema';
+import type { Consigne } from '../lib/instances';
+interface Props {
+  equipes: Record<Equipe, Consigne>;
+}
+const { equipes } = Astro.props;
+---
+<div class="consigne consigne-equipes">
+  <b>Selon votre équipe</b>
+  <dl>
+    {EQUIPES.map((e) => (
+      <div><dt>Équipe {e}</dt><dd>{equipes[e].long}</dd></div>
+    ))}
+  </dl>
+</div>
