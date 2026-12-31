@@ -1,0 +1,474 @@
+# Les Vestiges de la cité d'Amdapor : donjon facultatif de niveau 50 (normal) et donjon de niveau 60 (brutal),
+# deux instances distinctes. Ne pas confondre avec Le Château d'Amdapor (chateau-d-amdapor).
+# Sources : sources/game/instances-vestiges-de-la-cite-d-amdapor.md (vestiges-noms, vestiges-normal, vestiges-brutal).
+# Aucune des deux versions n'a été refaite ni n'a de Renforts : les guides de 2014 et de 2022 valent encore,
+# recoupés entre eux et par les données du jeu.
+# Trajets : aucune source lue ne décrit le chemin ni ne situe l'entrée. Les traits suivent les couloirs des cartes
+# du jeu (f1d5/01 et f1d8/01, SizeFactor 200), de la salle sans autre issue (entrée supposée) aux salles que
+# nomment les objectifs : fiab « ? ». Chaque trajet s'arrête au bout de la première carte ; la suite du donjon
+# est sur d'autres cartes (f1d5/02 ; f1d8/02 et f1d8/03), que le format ne permet pas de tracer.
+# Salles : Square du Calme et Tour des Guérisseurs d'après les objectifs du jeu et les étiquettes de la carte ;
+# Diabolos d'après la coordonnée de CGW ; Achamoth d'après Gamer Escape ; lion ailé et Kuribu supposés dans la
+# plus grande salle ronde de leur carte, sans source.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle.
+brouillon: true
+slug: vestiges-de-la-cite-d-amdapor
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 22
+    deblocage:
+      - {texte: "Donjon facultatif : il n'est pas sur le chemin de l'épopée. Sa quête n'apparaît qu'au niveau 50, après la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon).", fiab: V, source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"}
+      - {quete: 66925}
+    trajet:
+      points:
+        - [76.0, 47.5]   # 0 entrée supposée (salle sans autre issue de l'est)
+        - [74.0, 47.5]
+        - [72.9, 47.2]
+        - [72.9, 43.3]
+        - [74.4, 43.0]
+        - [74.5, 41.4]   # 5 salles du nord-est
+        - [72.5, 41.3]
+        - [70.9, 41.4]
+        - [70.3, 42.8]
+        - [70.1, 44.5]
+        - [70.1, 46.8]   # 10 L'Agora, la longue salle
+        - [67.0, 47.0]
+        - [64.5, 47.2]
+        - [63.9, 48.3]   # 13 couloir du sud : un mur ferme le bout de L'Agora
+        - [63.9, 49.8]
+        - [64.6, 51.2]
+        - [65.6, 52.8]   # 16 salles du sud-est
+        - [64.5, 53.9]
+        - [63.0, 53.6]
+        - [62.6, 52.2]
+        - [61.0, 52.1]
+        - [59.6, 52.1]
+        - [59.6, 50.3]
+        - [59.6, 47.4]   # 23 Square du Calme : glouton putride
+        - [58.4, 44.6]
+        - [57.8, 42.5]
+        - [56.8, 40.8]
+        - [54.5, 40.0]
+        - [52.3, 39.8]
+        - [50.6, 40.8]   # 29 grande salle du nord-ouest
+        - [50.6, 42.6]
+        - [50.8, 44.5]
+        - [51.4, 46.5]
+        - [50.2, 48.0]
+        - [48.0, 47.8]
+        - [46.5, 48.3]
+        - [46.4, 50.5]
+        - [46.3, 52.6]
+        - [47.5, 53.6]
+        - [50.0, 53.6]
+        - [52.0, 54.3]
+        - [52.5, 55.5]
+        - [51.0, 56.2]
+        - [47.9, 56.8]   # 43 Tour des Guérisseurs : Arioch
+        - [45.0, 56.8]
+        - [42.2, 56.8]   # 45 Crypte des rêves : passage vers la seconde carte
+      consignes:
+        tous: "Le trait suit les couloirs de la carte du jeu : aucun guide lu ne décrit le chemin, et l'entrée est supposée à l'est. Il s'arrête à la Crypte des rêves, au bout de cette carte ; le dernier boss est sur une seconde carte, le Sanctuaire des Rêves. Avant le premier boss, les boules de pollen (Mold Colony) font venir d'autres ennemis et des spores impures (Tainted Mold). Une spore explose au contact d'un joueur et empoisonne : détruisez les spores de loin, et la boule de pollen en premier. Par endroits, deux coffres sont posés côte à côte : l'un des deux est un mimic (Mimic), un monstre qui attaque quand on l'ouvre. Après le deuxième boss, des Baalzephon sont reliés à des tourelles de magie blanche (White Magestone) qui les soignent : détruisez les tourelles avant le Baalzephon."
+        tank: "Dans les groupes de spores, gardez sur vous les hectoculus (Hecteyes) pendant que les autres détruisent la boule de pollen."
+        soin: "Le donjon empoisonne beaucoup : Guérison (Esuna) retire le Poison."
+      fiab: "?"
+      source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    boss:
+      - id: glouton
+        nom: {fr: "glouton putride", en: "Decaying Gourmand"}
+        # Square du Calme : salle de l'est, x 57.7 à 61.5, y 44.8 à 50 de l'image.
+        salle: {x: 59.6, y: 47.4, cote: 8}
+        point: 23
+        phases: [glouton-devoration, glouton-flaques, glouton-poison]
+      - id: arioch
+        nom: {fr: "Arioch", en: "Arioch"}
+        # Tour des Guérisseurs : salle ronde du sud-ouest, centre 47.9, 56.8, rayon 2.3 de l'image.
+        salle: {x: 47.9, y: 56.8, cote: 8}
+        point: 43
+        phases: [arioch-wamouras, arioch-zones]
+      - id: diabolos
+        nom: {fr: "Diabolos", en: "Diabolos"}
+        # Seconde carte (Sanctuaire des Rêves) : grande salle ronde, centre 48.5, 50, rayon 2.4 de l'image.
+        salle: {x: 48.5, y: 50.0, cote: 8, carte: "f1d5/02"}
+        phases: [diabolos-portes, diabolos-presage, diabolos-orbe, diabolos-anneau, diabolos-reste]
+
+  brutal:
+    mission: 140
+    autre_instance: true
+    deblocage:
+      - {texte: "Il faut avoir terminé l'épopée de Heavensward jusqu'à « Les yeux rivés au ciel » (Heavensward) et la quête « La Cité des enfers perdus » (One Night in Amdapor), celle qui ouvre le donjon normal.", fiab: V, source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"}
+      - {quete: 67818}
+    trajet:
+      points:
+        - [63.0, 44.0]   # 0 entrée supposée (salle sans autre issue du nord-est)
+        - [60.6, 44.0]
+        - [59.7, 44.3]
+        - [59.7, 49.8]
+        - [55.0, 49.8]
+        - [50.5, 49.8]
+        - [50.0, 48.6]
+        - [46.5, 48.5]
+        - [43.5, 48.5]
+        - [42.3, 48.2]
+        - [42.4, 50.2]
+        - [40.5, 50.0]
+        - [38.8, 49.2]
+        - [39.0, 51.5]
+        - [38.5, 53.0]
+        - [35.2, 53.4]   # 15 Tour des Guérisseurs : Achamoth
+        - [31.5, 53.4]
+        - [28.8, 53.4]   # 17 passage vers la deuxième carte
+      consignes:
+        tous: "Le trait suit le seul couloir de la carte du jeu : aucun guide lu ne décrit le chemin, et l'entrée est supposée au nord-est. Il s'arrête au bout de cette carte ; les deux autres boss sont sur deux autres cartes, le Sanctuaire des Rêves puis le Crystallum. Le chemin est barré par des murs d'œufs lugubres (Unfortunate Eggs), le jeu en compte trois à détruire : regroupez les ennemis voisins contre le mur et détruisez le tout. Avant le premier boss, les gremlins lancent Injure (Bad-mouth) sur un joueur, qui subit alors plus de dégâts : d'après un guide, un autre joueur l'en débarrasse en lui adressant l'emote Consoler (Comfort) ou Apaiser (Soothe). Après le premier boss, des cercles de lumière sont dessinés au sol : les ennemis qu'on y amène sont affaiblis."
+        tank: "Après le premier boss, amenez les ennemis dans les cercles de lumière avant de les combattre."
+      fiab: "?"
+      source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    boss:
+      - id: achamoth
+        nom: {fr: "Achamoth", en: "Achamoth"}
+        # Tour des Guérisseurs : salle ronde de l'ouest, centre 35.2, 53.4, rayon 2.2 de l'image.
+        salle: {x: 35.2, y: 53.4, cote: 8}
+        point: 15
+        phases: [achamoth-doubles, achamoth-cone, achamoth-nuage]
+      - id: lion
+        nom: {fr: "lion ailé", en: "Winged Lion"}
+        # Deuxième carte (Sanctuaire des Rêves) : plus grande salle ronde, au bout de l'enfilade. Place supposée.
+        salle: {x: 42.6, y: 59.8, cote: 8, carte: "f1d8/02"}
+        phases: [lion-orbes, lion-acuite, lion-sphere]
+      - id: kuribu
+        nom: {fr: "Kuribu", en: "Kuribu"}
+        # Troisième carte (Crystallum) : plus grande salle ronde, au bout du chemin. Place supposée.
+        salle: {x: 55.6, y: 61.0, cote: 8, carte: "f1d8/03"}
+        phases: [kuribu-vies, kuribu-giga-soin, kuribu-recup, kuribu-mega-soin, kuribu-putto]
+
+phases:
+  # --- normal
+  glouton-devoration:
+    titre: "Le joueur avalé"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      objets:
+        - {x: 50, y: 50, etiquette: "gueule vorace"}
+        - {x: 68, y: 70, etiquette: "joueur marqué"}
+      fleches: [[66, 68, 54, 48]]
+      roles: {tank: [[50, 30]], soin: [[32, 68]], dps: [[40, 52], [68, 70]]}
+    consignes:
+      tank: {long: "Dévoration (Devour) : le glouton marque un joueur, jamais vous, d'un effet appelé Marquage (Prey) ; un lien les relie. Quelques secondes plus tard, ce joueur est avalé : il ne peut plus agir et perd de la vie en continu. Une gueule vorace (Voracious Maw) devient alors ciblable sur le boss. Passez dessus avec les DPS et détruisez-la vite : si elle tient trop longtemps, le joueur avalé meurt.", court: "Joueur avalé : tuez la gueule vorace"}
+      soin: {long: "Dévoration (Devour) : le glouton marque un joueur, parfois vous, d'un effet appelé Marquage (Prey) ; un lien les relie. Quelques secondes plus tard, ce joueur est avalé : il ne peut plus agir et perd de la vie en continu. Si c'est un autre, soignez le groupe et aidez à détruire la gueule vorace (Voracious Maw) apparue sur le boss. Si c'est vous, il n'y a rien à faire qu'attendre : remontez la vie de tous avant d'être avalé.", court: "Marqué : soignez tout le monde avant"}
+      dps: {long: "Dévoration (Devour) : le glouton marque un joueur, parfois vous, d'un effet appelé Marquage (Prey) ; un lien les relie. Quelques secondes plus tard, ce joueur est avalé. Une gueule vorace (Voracious Maw) devient alors ciblable sur le boss : lâchez tout et détruisez-la, sinon le joueur avalé meurt. Ne courez pas contre le joueur marqué : la marque passe à celui qui s'approche de lui.", court: "Joueur avalé : tuez la gueule vorace"}
+
+  glouton-flaques:
+    titre: "Les flaques de poison"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 66, y: 66, r: 11}
+        - {forme: cercle, x: 30, y: 60, r: 11}
+      fleches: [[66, 66, 80, 52]]
+      roles: {tank: [[50, 28]], soin: [[66, 66]], dps: [[42, 50], [58, 50]]}
+    consignes:
+      tous: {long: "Glaire moisie (Moldy Phlegm) : une zone en cercle s'allume sous un joueur au hasard. Sortez-en : elle laisse une flaque qui inflige Poison violent (Pollen), une perte de vie continue, à ceux qui y restent. Les flaques s'accumulent : n'y repassez pas.", court: "Cercle au sol : sortez, flaque ensuite"}
+
+  glouton-poison:
+    titre: "Le poison sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    consignes:
+      tank: {long: "Nuage de spores (Spore Cloud) touche toute la salle sans prévenir et empoisonne : rien à esquiver. Tenez le glouton dos au groupe : les guides ne s'accordent pas sur ses coups de face, Éternuement sale (Dirty Sneeze) et Écrasement (Beatdown), mais autant que vous soyez seul devant lui.", court: "Boss dos au groupe"}
+      soin: {long: "Nuage de spores (Spore Cloud) touche toute la salle sans prévenir et inflige Poison, qui se cumule. Soignez le groupe et retirez le Poison avec Guérison (Esuna) quand il pèse trop.", court: "Poison : Guérison (Esuna)"}
+      dps: {long: "Nuage de spores (Spore Cloud) touche toute la salle sans prévenir et empoisonne : rien à esquiver. Restez derrière le glouton ou sur ses flancs, jamais devant lui.", court: "Jamais devant le boss"}
+
+  arioch-wamouras:
+    titre: "Faire descendre Arioch"
+    quand: "Dès le début, puis avant la fin de chaque effet"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: cone, x: 50, y: 58, angle: 0, ouverture: 90, rayon: 22}
+      objets:
+        - {x: 50, y: 58, etiquette: "wamoura"}
+      fleches: [[36, 66, 22, 76], [64, 66, 78, 76]]
+      roles: {tank: [[50, 44]], soin: [[50, 84]], dps: [[36, 66], [64, 66]]}
+    consignes:
+      tank: {long: "Au début, Arioch vole et personne ne peut le cibler. Un wamoura de ranch (Ranch Wamoura) se promène dans la salle ; d'autres viendront. Quand un wamoura meurt, il lâche devant lui un cône qui n'est pas dessiné au sol, Poussière érosive (Scale Flakes). L'effet dure 45 secondes, se cumule et attire Arioch : il descend et attaque le joueur qui en porte le plus, et vos provocations n'y changent rien. C'est donc à vous de vous tenir devant le wamoura quand il meurt, seul. Dès que l'effet approche de sa fin, tuez-en un autre de la même façon : sans joueur marqué, Arioch remonte et récupère sa vie. N'en tuez pas plusieurs d'un coup : chaque cumul vous fait subir plus de dégâts.", court: "Seul devant le wamoura qui meurt"}
+      soin: {long: "Arioch ne descend que pour attaquer le joueur qui porte Poussière érosive (Scale Flakes), l'effet que lâche devant lui chaque wamoura de ranch (Ranch Wamoura) en mourant. Ce doit être le tank : ne restez jamais devant un wamoura sur le point de mourir. Chaque cumul fait subir plus de dégâts au tank : surveillez sa vie. Le wamoura crache aussi Poussière empoisonnée (Poison Dust), un cône dessiné au sol : sortez-en.", court: "Jamais devant un wamoura mourant"}
+      dps: {long: "Arioch ne descend que pour attaquer le joueur qui porte Poussière érosive (Scale Flakes), l'effet que lâche devant lui chaque wamoura de ranch (Ranch Wamoura) en mourant. Ce doit être le tank : frappez le wamoura de dos ou de côté et écartez-vous avant qu'il meure. Tuez les wamouras un par un, quand le tank en a besoin, pas tous à la fois. Si Arioch vous prend quand même pour cible, ce n'est pas grave, d'après un guide : lancez une action défensive et continuez.", court: "Wamoura : de dos, écartez-vous à la fin"}
+
+  arioch-zones:
+    titre: "Les zones d'Arioch"
+    quand: "Tant qu'il est descendu"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cone, x: 50, y: 40, angle: 0, ouverture: 90, rayon: 26}
+        - {forme: bande, x1: 50, y1: 40, x2: 84, y2: 84, largeur: 9}
+        - {forme: cercle, x: 28, y: 68, r: 13}
+      roles: {tank: [[50, 26]], soin: [[50, 82]], dps: [[36, 46], [64, 46]]}
+    consignes:
+      tank: {long: "Tenez Arioch dos au groupe : Vent orageux (Stormwind) frappe en cône devant lui sans prévenir. Sortez des zones dessinées au sol : le cône de Volée pestilentielle (Plague Swipe), la longue ligne de Regard corrosif (Corrosive Gale) et la flaque verte qui grandit, laquelle inflige Poison violent (Pollen).", court: "Boss dos au groupe ; sortez des zones"}
+      soin: {long: "Onde lugubre (Eerie Soundwave) blesse tout le groupe : soignez tout le monde après. Sortez des zones dessinées au sol : le cône de Volée pestilentielle (Plague Swipe), la longue ligne de Regard corrosif (Corrosive Gale), qui vise un joueur, et la flaque verte qui grandit, laquelle inflige Poison violent (Pollen).", court: "Onde lugubre : soignez le groupe"}
+      dps: {long: "Sortez des zones dessinées au sol : le cône de Volée pestilentielle (Plague Swipe), la longue ligne de Regard corrosif (Corrosive Gale), qui vise un joueur, et la flaque verte qui grandit, laquelle inflige Poison violent (Pollen). Ne vous tenez pas devant Arioch. Onde lugubre (Eerie Soundwave) touche tout le monde : rien à esquiver.", court: "Sortez des zones ; pas devant lui"}
+
+  diabolos-portes:
+    titre: "Repérer deux portes jumelles"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    # Huit portes réparties sur le bord : place exacte non sourcée.
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 8, etiquette: "porte"}
+        - {x: 80, y: 20, etiquette: "porte"}
+        - {x: 92, y: 50, etiquette: "porte"}
+        - {x: 80, y: 80, etiquette: "porte"}
+        - {x: 50, y: 92, etiquette: "porte"}
+        - {x: 20, y: 80, etiquette: "porte"}
+        - {x: 8, y: 50, etiquette: "porte"}
+        - {x: 20, y: 20, etiquette: "porte"}
+      roles: {tank: [[50, 38]], soin: [[50, 74]], dps: [[36, 58], [64, 58]]}
+    consignes:
+      tank: {long: "Huit portes d'outre-monde (Diabolic Gate) entourent la salle. Elles vont par deux : chaque paire porte le même symbole, quatre symboles de couleurs différentes. Les symboles ne se voient que quelques secondes au début du combat, puis les portes se ferment. Engagez Diabolos et laissez les autres repérer une paire ; n'ouvrez aucune porte pour l'instant. Tenez-le dos au groupe : il frappe régulièrement en petit cône devant lui.", court: "Engagez ; ne touchez pas aux portes"}
+      soin: {long: "Huit portes d'outre-monde (Diabolic Gate) entourent la salle. Elles vont par deux : chaque paire porte le même symbole, quatre symboles de couleurs différentes. Les symboles ne se voient que quelques secondes au début du combat. Repérez tout de suite deux portes au même symbole et posez une marque de ciblage sur chacune, celles qu'on pose d'ordinaire sur les ennemis : elles serviront plus tard. N'ouvrez aucune porte pour l'instant.", court: "Marquez deux portes au même symbole"}
+      dps: {long: "Huit portes d'outre-monde (Diabolic Gate) entourent la salle. Elles vont par deux : chaque paire porte le même symbole, quatre symboles de couleurs différentes. Les symboles ne se voient que quelques secondes au début du combat. Repérez tout de suite deux portes au même symbole et posez une marque de ciblage sur chacune, celles qu'on pose d'ordinaire sur les ennemis : elles serviront plus tard. N'ouvrez aucune porte pour l'instant.", court: "Marquez deux portes au même symbole"}
+
+  diabolos-presage:
+    titre: "Le coup à esquiver par les portes"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 80, y: 20, etiquette: "1re porte"}
+        - {x: 20, y: 80, etiquette: "2e porte"}
+      fleches: [[64, 58, 78, 24], [78, 24, 24, 78]]
+      roles: {tank: [[50, 38]], soin: [[50, 74]], dps: [[36, 58], [64, 58]]}
+    consignes:
+      tank: {long: "Mauvais présage (Ruinous Omen) : une incantation très longue, une quinzaine de secondes, au bout de laquelle toute la salle est frappée très fort et chacun reçoit trois cumuls de Maléfice du néant (Diabolic Curse), qui augmente les dégâts subis. La parade : pendant l'incantation, un joueur ouvre les deux portes jumelles repérées au début. Tout le groupe est alors aspiré dans l'une et ressort par l'autre ; pendant ce trajet, Transfert du néant (Voidbound) vous rend invulnérable et vous empêche d'agir. Continuez à frapper tant que les portes ne sont pas ouvertes, et laissez-vous emporter.", court: "Mauvais présage : passez par les portes"}
+      soin: {long: "Mauvais présage (Ruinous Omen) : une incantation très longue, une quinzaine de secondes, au bout de laquelle toute la salle est frappée très fort et chacun reçoit trois cumuls de Maléfice du néant (Diabolic Curse), qui augmente les dégâts subis. La parade : pendant l'incantation, ouvrir les deux portes jumelles repérées au début. Ouvrez la première tout de suite, mais attendez que la barre d'incantation soit à moitié pleine pour la seconde, aux trois quarts si les deux portes sont voisines : c'est ce que deux guides demandent pour que le coup soit bien évité. Le passage laisse à chacun un cumul de Maléfice du néant et la paire utilisée disparaît. Avant chaque Mauvais présage, remontez la vie de tous : d'après un guide, on peut survivre à un Mauvais présage manqué tant qu'on ne porte aucun cumul, pas au suivant.", court: "2e porte à mi-incantation"}
+      dps: {long: "Mauvais présage (Ruinous Omen) : une incantation très longue, une quinzaine de secondes, au bout de laquelle toute la salle est frappée très fort et chacun reçoit trois cumuls de Maléfice du néant (Diabolic Curse), qui augmente les dégâts subis. La parade : pendant l'incantation, ouvrir les deux portes jumelles repérées au début. Convenez de qui s'en charge. Ouvrez la première tout de suite, mais attendez que la barre d'incantation soit à moitié pleine pour la seconde, aux trois quarts si les deux portes sont voisines. Quand une paire s'ouvre, les symboles des autres portes reparaissent un instant : profitez-en pour repérer la paire suivante. D'après un guide, ouvrir deux portes de symboles différents ne protège pas et inflige un cumul de Maléfice du néant.", court: "2e porte à mi-incantation"}
+
+  diabolos-orbe:
+    titre: "L'orbe à déposer à l'écart"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 76, y: 66, r: 14}
+      objets:
+        - {x: 76, y: 66, etiquette: "orbe"}
+        - {x: 80, y: 20, etiquette: "porte"}
+        - {x: 20, y: 80, etiquette: "porte"}
+      fleches: [[62, 60, 74, 65]]
+      roles: {tank: [[50, 38]], soin: [[34, 70]], dps: [[36, 54], [62, 60]]}
+    consignes:
+      tous: {long: "Graviballe (Graviball) : un viseur apparaît sur un joueur, puis Diabolos lui lance un orbe. L'orbe de gravité (Gravity Orb) reste là où il tombe et frappe autour de lui par à-coups, en infligeant Pesanteur (Heavy), qui ralentit. Si vous êtes visé, allez le déposer au bord de la salle, loin du groupe et loin des portes que vous comptez ouvrir. Les autres s'en tiennent à distance.", court: "Visé : orbe loin du groupe et des portes"}
+
+  diabolos-anneau:
+    titre: "L'anneau autour de Diabolos"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12, r_ext: 36}
+      surs: [{x: 50, y: 50, r: 11}]
+      fleches: [[30, 50, 42, 50], [70, 50, 58, 50], [50, 72, 50, 58]]
+      roles: {tank: [[50, 40]], soin: [[50, 72]], dps: [[30, 50], [70, 50]]}
+    consignes:
+      tous: {long: "Terreur ultime (Ultimate Terror) : une zone en anneau autour de Diabolos, qui épargne le centre. Pendant l'incantation, quatre secondes, collez-vous à lui ; à défaut, éloignez-vous jusqu'au bord de la salle.", court: "Terreur ultime : collez-vous à lui"}
+
+  diabolos-reste:
+    titre: "Le sommeil, le cercle et le coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-normal"
+    consignes:
+      tank: {long: "Camisado : un gros coup magique sur vous seul, d'après un guide ; les données du jeu ne lui donnent pas de barre d'incantation. Rien à esquiver : servez-vous régulièrement de vos actions défensives, par exemple Rempart (Rampart). Cauchemar (Nightmare) touche toute la salle et endort un court moment : rien à esquiver. Terreur nocturne (Night Terror) dessine un cercle sous un joueur : sortez-en.", court: "Actions défensives régulières"}
+      soin: {long: "Cauchemar (Nightmare) touche toute la salle et endort un court moment ; les guides ne s'accordent pas sur ce qui réveille. Remontez la vie du groupe avant, et soignez dès votre réveil. Terreur nocturne (Night Terror) dessine un cercle sous un joueur : sortez-en. Le tank reçoit par moments un gros coup, Camisado : c'est un combat où les soins ne s'arrêtent guère.", court: "Soignez avant et après le sommeil"}
+      dps: {long: "Cauchemar (Nightmare) touche toute la salle et endort un court moment : rien à esquiver. Terreur nocturne (Night Terror) dessine un cercle sous un joueur : sortez-en. Ne vous tenez pas devant Diabolos, qui frappe en petit cône vers le tank.", court: "Cercle : sortez ; pas devant lui"}
+
+  # --- brutal
+  achamoth-doubles:
+    titre: "Les doubles : tournez-vous vers le mur"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    # Chaque joueur regarde vers le bord : le cône de son double part vers le mur.
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 30, angle: 0, ouverture: 90, rayon: 26}
+        - {forme: cone, x: 50, y: 72, angle: 180, ouverture: 90, rayon: 24}
+        - {forme: cone, x: 30, y: 54, angle: 270, ouverture: 90, rayon: 26}
+        - {forme: cone, x: 70, y: 54, angle: 90, ouverture: 90, rayon: 26}
+      fleches: [[50, 30, 50, 16], [50, 72, 50, 86], [30, 54, 16, 54], [70, 54, 84, 54]]
+      roles: {tank: [[50, 30]], soin: [[50, 72]], dps: [[30, 54], [70, 54]]}
+    consignes:
+      tous: {long: "Photo-écailles (Neuro Squama) : une incantation de six secondes, puis un double de chaque joueur apparaît là où il se tient. Chaque double lance ensuite Fascination (Enthrallment), un grand cône dans la direction où son joueur regardait. Avant la fin de l'incantation, tournez votre personnage vers le mur, dos au boss et aux autres joueurs : le cône de votre double partira vers l'extérieur. Le double n'apparaît qu'un instant après la fin de l'incantation : d'après un guide, ne vous retournez qu'une fois que vous le voyez. Si tout le monde le fait, les cônes partent vers les murs et le centre de la salle reste sûr.", court: "Doubles : regardez vers le mur"}
+
+  achamoth-cone:
+    titre: "Le grand cône"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 90, rayon: 46}
+      fleches: [[68, 68, 44, 74], [62, 76, 40, 66]]
+      roles: {tank: [[50, 38]], soin: [[62, 76]], dps: [[68, 68], [34, 46]]}
+    consignes:
+      tous: {long: "Psycho-écailles (Psycho Squama) : Achamoth se tourne vers un joueur au hasard et frappe en grand cône dans sa direction, après quatre secondes d'incantation. Sortez du cône dès qu'il se dessine. D'après un guide, il inflige Confusion, que Guérison (Esuna) retire.", court: "Grand cône : sortez-en"}
+
+  achamoth-nuage:
+    titre: "Le nuage qui poursuit"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 62, y: 62, etiquette: "nuage"}
+      fleches: [[76, 72, 84, 50], [84, 50, 74, 26], [74, 26, 50, 16]]
+      roles: {tank: [[50, 38]], soin: [[30, 66]], dps: [[76, 72], [36, 46]]}
+    consignes:
+      tous: {long: "Toxico-écailles (Toxic Squama) : un nuage toxique est relié à un joueur au hasard et le suit lentement. S'il le rattrape, il explose, inflige Vulnérabilité augmentée (vous subissez plus de dégâts) et laisse une flaque de Poison violent (Pollen). Si le lien est sur vous, courez le long du mur, autour de la salle, jusqu'à ce que le nuage se dissipe : ne vous arrêtez pas avant.", court: "Nuage sur vous : courez le long du mur"}
+
+  lion-orbes:
+    titre: "Les orbes à faire éclater"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 50, y: 36}
+      dangers:
+        - {forme: cercle, x: 30, y: 62, r: 16}
+        - {forme: cercle, x: 72, y: 66, r: 9}
+      objets:
+        - {x: 30, y: 62, etiquette: "orbe de vent"}
+        - {x: 72, y: 66, etiquette: "orbe de terre"}
+      fleches: [[50, 26, 34, 56]]
+      roles: {tank: [[50, 26]], soin: [[52, 80]], dps: [[40, 44], [60, 44]]}
+    consignes:
+      tank: {long: "Vent ancien (Ancient Aero) pose un grand cercle au sol ; Terre ancienne (Ancient Stone) pose un cercle sous deux joueurs. Sortez-en. Chaque sort laisse ensuite un orbe, de vent ou de terre, qui grossit puis explose en blessant lourdement tout le groupe. Il faut qu'un joueur entre dans l'orbe tant qu'il est petit : il éclate alors pour des dégâts modérés. D'après un guide, c'est d'ordinaire à vous de le faire.", court: "Entrez dans l'orbe tant qu'il est petit"}
+      soin: {long: "Vent ancien (Ancient Aero) pose un grand cercle au sol ; Terre ancienne (Ancient Stone) pose un cercle sous deux joueurs. Sortez-en. Chaque sort laisse ensuite un orbe qui grossit puis explose en blessant lourdement tout le groupe, sauf si un joueur entre dedans tant qu'il est petit. Soignez celui qui vient de faire éclater un orbe.", court: "Soignez celui qui éclate l'orbe"}
+      dps: {long: "Vent ancien (Ancient Aero) pose un grand cercle au sol ; Terre ancienne (Ancient Stone) pose un cercle sous deux joueurs. Sortez-en. Chaque sort laisse ensuite un orbe qui grossit puis explose en blessant lourdement tout le groupe, sauf si un joueur entre dedans tant qu'il est petit. Si personne n'y va, allez-y : un orbe oublié coûte bien plus cher.", court: "Orbe oublié : entrez dedans"}
+
+  lion-acuite:
+    titre: "Qui prend quel orbe"
+    quand: "Après la première Acuité ancienne"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    consignes:
+      tous: {long: "Acuité ancienne (Ancient Libra) blesse légèrement tout le groupe et donne à chaque joueur l'une de deux faiblesses : Résistance au vent réduite+ ou Résistance à la terre réduite+. Regardez la vôtre dans vos effets. Dès lors, n'entrez que dans l'orbe de l'autre élément : avec la faiblesse au vent, prenez les orbes de terre ; avec la faiblesse à la terre, les orbes de vent. D'après un guide, l'orbe de vent est verdâtre et tourbillonne, l'orbe de terre est brunâtre et poussiéreux, et se tromper d'orbe peut tuer.", court: "Prenez l'orbe de l'autre élément"}
+
+  lion-sphere:
+    titre: "La sphère à détruire"
+    quand: "Quand le lion s'envole"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      objets:
+        - {x: 50, y: 50, etiquette: "sphère arcanique"}
+      fleches: [[30, 60, 44, 53], [70, 60, 56, 53], [50, 30, 50, 44]]
+      roles: {tank: [[50, 30]], soin: [[50, 82]], dps: [[30, 60], [70, 60]]}
+    consignes:
+      tank: {long: "Miracle ancien (Ancient Holy) : le lion ailé s'envole et ne peut plus être ciblé. Une sphère arcanique (Arcane Sphere) apparaît au sol et grossit : si elle arrive au bout, elle explose et blesse lourdement tout le groupe. Frappez-la avec les DPS jusqu'à la détruire. À partir de la deuxième fois, des ennemis apparaissent en même temps : prenez-les sur vous, mais la sphère passe d'abord.", court: "Lion envolé : la sphère d'abord"}
+      soin: {long: "Miracle ancien (Ancient Holy) : le lion ailé s'envole et une sphère arcanique (Arcane Sphere) apparaît au sol et grossit. Si elle n'est pas détruite à temps, elle explose et blesse lourdement tout le groupe : gardez tout le monde en bonne santé pendant que les autres la frappent, et aidez-les si la vie du groupe le permet.", court: "Sphère : groupe en bonne santé"}
+      dps: {long: "Miracle ancien (Ancient Holy) : le lion ailé s'envole et ne peut plus être ciblé. Une sphère arcanique (Arcane Sphere) apparaît au sol et grossit : détruisez-la tout de suite, sinon elle explose et blesse lourdement tout le groupe. À partir de la deuxième fois, des ennemis apparaissent en même temps : ignorez-les tant que la sphère est là.", court: "Lion envolé : la sphère d'abord"}
+
+  kuribu-vies:
+    titre: "Trois vies, et les sorts inversés"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 90, rayon: 40}
+      roles: {tank: [[50, 30]], soin: [[50, 82]], dps: [[34, 52], [66, 52]]}
+    consignes:
+      tank: {long: "Kuribu porte deux degrés de l'effet Vie (Seed of Life) : vaincue, elle se relève, deux fois. Il faut donc vider sa barre trois fois, et elle encaisse mieux à chaque retour. Elle lance des sorts de soin. À sa première vie, ils la soignent. À la deuxième, elle porte l'effet Inversion (Reverse) et les mêmes sorts blessent le groupe. À la troisième, elle passe de l'un à l'autre : regardez ses effets avant de réagir. À toutes les phases, Gloire (Glory) frappe en grand cône devant elle : tenez-la dos au groupe et sortez du cône.", court: "Dos au groupe ; Inversion ou non ?"}
+      soin: {long: "Kuribu porte deux degrés de l'effet Vie (Seed of Life) : vaincue, elle se relève, deux fois. Elle lance des sorts de soin. À sa première vie, ils la soignent et le groupe souffre peu. À la deuxième, elle porte l'effet Inversion (Reverse) et les mêmes sorts blessent le groupe : c'est là que vos soins comptent. À la troisième, elle passe de l'un à l'autre : regardez ses effets avant de réagir. Ne restez pas devant elle : Gloire (Glory) frappe en grand cône.", court: "Inversion : ses soins blessent"}
+      dps: {long: "Kuribu porte deux degrés de l'effet Vie (Seed of Life) : vaincue, elle se relève, deux fois. Il faut donc vider sa barre trois fois. Elle lance des sorts de soin. À sa première vie, ils la soignent. À la deuxième, elle porte l'effet Inversion (Reverse) et les mêmes sorts blessent le groupe. À la troisième, elle passe de l'un à l'autre : regardez ses effets avant de réagir. Ne restez pas devant elle : Gloire (Glory) frappe en grand cône.", court: "Pas devant ; Inversion ou non ?"}
+
+  kuribu-giga-soin:
+    titre: "Giga Soin : dedans ou très loin"
+    quand: "À chaque vie"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    # Sans Inversion (dessiné) : tout le monde entre dans le cercle clair. Avec Inversion, c'est l'inverse.
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 50, r: 18}]
+      fleches: [[50, 22, 50, 38], [50, 80, 50, 62], [22, 50, 38, 50], [78, 50, 62, 50]]
+      roles: {tank: [[50, 22]], soin: [[50, 80]], dps: [[22, 50], [78, 50]]}
+    consignes:
+      tous: {long: "Giga Soin (Cure IV) : Kuribu se déplace et incante longuement, six à huit secondes. Sans Inversion, un cercle clair l'entoure : entrez-y tous. Chaque joueur dans le cercle réduit le soin qu'elle reçoit, et à quatre il est annulé. Avec Inversion, le cercle est sombre et le sort blesse d'autant plus qu'on est près d'elle : éloignez-vous jusqu'au bord de la salle. D'après un guide, quelques pas suffisent déjà à beaucoup réduire les dégâts.", court: "Cercle clair : dedans. Sombre : loin"}
+
+  kuribu-recup:
+    titre: "Récup : la zone au sol"
+    quand: "À chaque vie"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 44, y: 44}
+      dangers:
+        - {forme: cercle, x: 44, y: 44, r: 16}
+      fleches: [[44, 32, 70, 30], [44, 44, 68, 40]]
+      roles: {tank: [[44, 32]], soin: [[50, 84]], dps: [[26, 62], [66, 66]]}
+    consignes:
+      tank: {long: "Récup (Regen) pose une zone au sol près de Kuribu. Sans Inversion, la zone la soigne tant qu'elle s'y tient. Avec Inversion, elle dure et inflige Saignement, une perte de vie continue, aux joueurs qui y entrent. Dans les deux cas, le geste est le même : éloignez-vous pour entraîner Kuribu hors de la zone.", court: "Récup : sortez le boss de la zone"}
+      soin: {long: "Récup (Regen) pose une zone au sol près de Kuribu. Sans Inversion, elle la soigne : le tank l'en fait sortir. Avec Inversion, la zone dure et inflige Saignement, une perte de vie continue : n'y entrez pas. D'après un guide, Guérison (Esuna) ne retire pas ce Saignement : compensez par des soins.", court: "Inversion : hors de la zone"}
+      dps: {long: "Récup (Regen) pose une zone au sol près de Kuribu. Sans Inversion, elle la soigne : le tank l'en fait sortir, suivez-le. Avec Inversion, la zone dure et inflige Saignement, une perte de vie continue : n'y entrez pas, et attendez que le tank en ait sorti Kuribu pour la frapper de près.", court: "Inversion : hors de la zone"}
+
+  kuribu-mega-soin:
+    titre: "Méga Soin : les cercles rouges"
+    quand: "À partir de la deuxième vie"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 20, y: 70, r: 14}
+        - {forme: cercle, x: 80, y: 70, r: 14}
+      fleches: [[34, 58, 22, 68], [66, 58, 78, 68]]
+      roles: {tank: [[50, 28]], soin: [[80, 70]], dps: [[20, 70], [50, 60]]}
+    consignes:
+      tous: {long: "Méga Soin (Cure III) : sans Inversion, Kuribu se soigne et il n'y a rien à esquiver. Avec Inversion, deux joueurs sont marqués d'un grand cercle rouge qui les suit : s'ils sont sur vous, écartez-vous des autres joueurs, et l'un de l'autre, pour que les cercles ne se recouvrent pas.", court: "Cercle rouge sur vous : écartez-vous"}
+
+  kuribu-putto:
+    titre: "Le putto à tuer d'abord"
+    quand: "À la troisième vie"
+    fiab: V
+    source: "sources/game/instances-vestiges-de-la-cite-d-amdapor.md#vestiges-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      objets:
+        - {x: 70, y: 62, etiquette: "putto"}
+      fleches: [[40, 54, 64, 62], [60, 50, 68, 58]]
+      roles: {tank: [[50, 28]], soin: [[50, 84]], dps: [[40, 54], [60, 50]]}
+    consignes:
+      tank: {long: "Leurre (Decoy) fait apparaître un putto. Sans Inversion, c'est un grand putto (High Putto), relié à Kuribu, qui la soigne. Avec Inversion, c'est un petit putto (Low Putto), relié à un joueur, qui lui inflige Saignement et Malus de magie curative. Dans les deux cas, lâchez Kuribu le temps de le tuer.", court: "Putto : tuez-le avant Kuribu"}
+      soin: {long: "Leurre (Decoy) fait apparaître un putto. Avec Inversion, le petit putto (Low Putto) se relie à un joueur, souvent vous d'après un guide : Saignement vous fait perdre de la vie et Malus de magie curative affaiblit vos soins. Signalez-le et soignez plus tôt que d'habitude jusqu'à ce qu'il soit tué. D'après le même guide, le lien passe à un autre joueur qui s'en saisit. Sans Inversion, le grand putto (High Putto) soigne Kuribu : rien à craindre pour le groupe.", court: "Petit putto sur vous : signalez-le"}
+      dps: {long: "Leurre (Decoy) fait apparaître un putto. Sans Inversion, c'est un grand putto (High Putto), relié à Kuribu, qui la soigne. Avec Inversion, c'est un petit putto (Low Putto), relié à un joueur, qui lui inflige Saignement et affaiblit ses soins. Dans les deux cas, lâchez Kuribu et tuez le putto tout de suite.", court: "Putto : tuez-le avant Kuribu"}
