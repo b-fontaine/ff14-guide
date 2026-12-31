@@ -1790,6 +1790,20 @@ tr:last-child td {
   font-size: 6.5px;
   fill: #fff;
 }
+/* Boss d'un raid en alliance : une couronne, la lettre « B » étant celle d'une équipe. */
+.schema-couronne {
+  fill: #fff;
+}
+/* Équipes d'une alliance : des losanges clairs, à ne pas prendre pour les jetons ronds des rôles. */
+.schema .repere-equipe path {
+  fill: #fdf6d8;
+  stroke: #1b1230;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.schema .repere-equipe text {
+  font-size: 5.5px;
+}
 .schema .jeton circle {
   stroke: #1b1230;
   stroke-width: 0.8;
@@ -1827,11 +1841,11 @@ html:not([data-role-choisi]) .jeton[data-role='tank'] text,
 /* --- Page d'une instance ------------------------------------------------------ */
 /* Difficulté, vue et rôle : data-d et data-vue sur [data-instance] (posés au rendu, puis par le script),
    data-role-choisi sur <html> (absent : tank). Seul le bloc qui y répond est affiché. */
-[data-instance][data-d='normal'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='normal'], [data-d-faits='normal']),
-[data-instance][data-d='brutal'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='brutal'], [data-d-faits='brutal']),
-[data-instance][data-d='extreme'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='extreme'], [data-d-faits='extreme']),
-[data-instance][data-d='irreel'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='irreel'], [data-d-faits='irreel']),
-[data-instance][data-d='sadique'] :is([data-d-bloc], [data-d-faits]):not([data-d-bloc='sadique'], [data-d-faits='sadique']),
+[data-instance][data-d='normal'] :is([data-d-bloc], [data-d-faits], [data-d-titre]):not([data-d-bloc='normal'], [data-d-faits='normal'], [data-d-titre='normal']),
+[data-instance][data-d='brutal'] :is([data-d-bloc], [data-d-faits], [data-d-titre]):not([data-d-bloc='brutal'], [data-d-faits='brutal'], [data-d-titre='brutal']),
+[data-instance][data-d='extreme'] :is([data-d-bloc], [data-d-faits], [data-d-titre]):not([data-d-bloc='extreme'], [data-d-faits='extreme'], [data-d-titre='extreme']),
+[data-instance][data-d='irreel'] :is([data-d-bloc], [data-d-faits], [data-d-titre]):not([data-d-bloc='irreel'], [data-d-faits='irreel'], [data-d-titre='irreel']),
+[data-instance][data-d='sadique'] :is([data-d-bloc], [data-d-faits], [data-d-titre]):not([data-d-bloc='sadique'], [data-d-faits='sadique'], [data-d-titre='sadique']),
 [data-instance][data-vue='lire'] [data-vue-bloc='rappel'],
 [data-instance][data-vue='rappel'] [data-vue-bloc='lire'],
 html:not([data-role-choisi]) .consigne-role:not([data-role='tank'], [data-role='tous']),
@@ -2147,6 +2161,39 @@ html[data-role-choisi='dps'] .consigne-autre[data-role='dps'] {
 .consignes-autres p {
   margin: 0.4rem 0 0;
 }
+/* Consignes par équipe (raid en alliance) : les trois à la fois, sans réglage. */
+.consigne-equipes {
+  --c: var(--or);
+}
+.consigne-equipes dl {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.25rem 0 0;
+}
+.consigne-equipes dl > div {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.consigne-equipes dt {
+  font-weight: 700;
+}
+.consigne-equipes dd {
+  margin: 0;
+}
+.instance-passage {
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--ligne);
+  border-radius: var(--rayon-petit);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--discret);
+  vertical-align: middle;
+  white-space: nowrap;
+}
 .instance-onglets {
   display: flex;
   flex-wrap: wrap;
@@ -2217,6 +2264,25 @@ html[data-role-choisi='dps'] .consigne-autre[data-role='dps'] {
   line-height: 1.3;
   color: color-mix(in srgb, var(--c, var(--texte)) 70%, var(--texte));
 }
+.instance-court-equipes {
+  display: grid;
+  gap: 0.1em;
+  margin: 0;
+  padding: 0.3em 0 0;
+  border-top: 1px solid var(--ligne);
+  list-style: none;
+  font-size: 0.9em;
+  line-height: 1.25;
+}
+.instance-court-equipes li {
+  display: flex;
+  gap: 0.5em;
+}
+.instance-court-equipes b {
+  flex: none;
+  min-width: 1em;
+  color: var(--or-vif);
+}
 /* Sans schéma, la consigne courte est la vignette : plus grosse, centrée dans la place restante. */
 .instance-vignette--sans-schema .instance-court {
   display: grid;
@@ -2262,6 +2328,12 @@ html[data-role-choisi='dps'] .consigne-autre[data-role='dps'] {
 .instance-pastille--dps {
   border-radius: 50%;
   background: var(--role-dps);
+}
+.instance-pastille--equipe {
+  border-radius: 1px;
+  background: #fdf6d8;
+  box-shadow: 0 0 0 1px #1b1230;
+  transform: rotate(45deg) scale(0.8);
 }
 .instance-pastille--propre {
   border: 2px solid var(--alerte);
