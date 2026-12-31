@@ -10,7 +10,7 @@ maj: 2026-12-30
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.tour-de-syrcus.carrefour"]
 ---
 
 Les raids sont les contenus de groupe les plus longs. Notes du sujet :
@@ -23,5 +23,6 @@ Les raids sont les contenus de groupe les plus longs. Notes du sujet :
 - [[game.systemes.raids.sadique-et-fatal]] : les deux difficultés au-dessus ; le sadique, difficile et facultatif, est guidé sur le site, le fatal reste hors périmètre.
 - [[game.systemes.raids.butin-hebdomadaire]] : limites par semaine.
 - [[game.instances.alexander-poing-du-pere.carrefour]] : le guide d'Alexander - Le Poing du Père, normal et sadique.
+- [[game.instances.tour-de-syrcus.carrefour]] : le guide de La Tour de Cristal - Tour de Syrcus, raid en alliance.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.donjons.carrefour]].
