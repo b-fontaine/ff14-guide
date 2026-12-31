@@ -1,0 +1,437 @@
+# Porta Decumana (the Porta Decumana) : Ultima Arma, défi d'épopée et version extrême (le fléau d'Ultima).
+# Sources : sources/game/instances-porta-decumana.md. Les schémas sont indicatifs : la mécanique est sourcée,
+# les positions traduisent le texte des sources (arène : disque centré en 50, 50, rayon d'environ 41 ;
+# les cartes du jeu ne dessinent rien d'autre). Quand une attaque vient « d'un bord », le schéma prend un
+# bord en exemple. La fiche nomme l'adversaire et ses attaques, rien de l'intrigue ni des scènes.
+brouillon: true
+slug: porta-decumana
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 830
+    renforts: true
+    deblocage:
+      - {quete: 70058}
+      - texte: "Le défi se fait pendant cette quête, juste après le donjon le Praetorium (the Praetorium), qu'elle ouvre aussi."
+        fiab: V
+        source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    boss:
+      - id: ultima-arma
+        nom: {fr: "Ultima Arma", en: "the Ultima Weapon"}
+        salle: {x: 50, y: 50, cote: 9.6}
+        parties:
+          - titre: "Première partie : les attaques de Titan, de Garuda et d'Ifrit"
+            phases: [normal-titan, normal-prison, normal-garuda, normal-barriere, normal-ifrit, normal-brasier]
+          - titre: "Seconde partie, après la scène : le boss seul"
+            phases: [normal-lasers, normal-devant, normal-orbes, normal-drones, normal-explosion, normal-ultima]
+
+  extreme:
+    mission: 68
+    deblocage:
+      - texte: "Avoir terminé la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon), celle du défi d'épopée : la quête qui suit la demande."
+        fiab: O
+        source: "sources/game/instances-porta-decumana.md#porta-decumana-noms"
+      - {quete: 66844}
+    boss:
+      - id: ultima-arma
+        nom: {fr: "Ultima Arma", en: "the Ultima Weapon"}
+        salle: {x: 50, y: 50, cote: 9.6}
+        parties:
+          - titre: "Les attaques de Garuda, de Titan et d'Ifrit"
+            phases: [extreme-tanks, extreme-garuda, extreme-oeil, extreme-titan, extreme-eruptions, extreme-charge]
+          - titre: "Le boss seul"
+            phases: [extreme-lasers, extreme-onde-1, extreme-drones-1, extreme-onde-2, extreme-drones-2, extreme-onde-3, extreme-fin]
+
+phases:
+  # --- défi d'épopée
+  normal-titan:
+    titre: "Titan : loin de la marque, puis hors de la ligne"
+    quand: "Du début à 80 % de la vie du boss"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 50, y: 64, r: 11}
+      objets:
+        - {x: 50, y: 64, etiquette: "Titan"}
+      fleches: [[40, 52, 26, 34], [60, 52, 74, 34]]
+      roles: {tank: [[50, 21]], soin: [[26, 34]], dps: [[40, 22], [74, 34]]}
+    consignes:
+      tank: {long: "Un guide conseille de tenir Ultima Arma contre le bord de l'arène. Fureur tellurique (Earthen Fury) blesse tout le groupe d'entrée. Broie-terre (Geocrush) : une marque montre où Titan va tomber ; plus vous en êtes loin, moins vous prenez de dégâts. Sortez ensuite de la ligne de Glissement de terrain (Landslide), que Titan lance puis que le boss lance à son tour, et des cercles de Poids de la terre (Weight of the Land), qui arrivent par vagues, en alternance.", court: "Loin de la marque, hors des lignes"}
+      soin: {long: "Fureur tellurique (Earthen Fury) blesse tout le groupe dès le début : soignez aussitôt. Broie-terre (Geocrush) : une marque montre où Titan va tomber ; plus vous en êtes loin, moins vous prenez de dégâts. Sortez ensuite de la ligne de Glissement de terrain (Landslide), lancée par Titan puis par le boss, et des cercles de Poids de la terre (Weight of the Land), qui arrivent par vagues, en alternance.", court: "Soignez le groupe, loin de la marque"}
+      dps: {long: "Broie-terre (Geocrush) : une marque montre où Titan va tomber ; plus vous en êtes loin, moins vous prenez de dégâts. Sortez ensuite de la ligne de Glissement de terrain (Landslide), lancée par Titan puis par le boss, et des cercles de Poids de la terre (Weight of the Land), qui arrivent par vagues, en alternance.", court: "Loin de la marque, hors des lignes"}
+
+  normal-prison:
+    titre: "Enfermé dans la pierre : rien à faire"
+    quand: "À 80 % de la vie du boss"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    consignes:
+      tous: {long: "Prison de granite (Granite Interment) enferme tous les joueurs dans la pierre pendant que le boss prépare une attaque. Vous ne pouvez rien faire, et c'est prévu : l'attaque n'aboutit pas, vous êtes libéré, et le boss cesse de se servir des attaques de Titan.", court: "Enfermé : c'est prévu, patientez"}
+
+  normal-garuda:
+    titre: "Garuda : au milieu, puis loin d'elle"
+    quand: "De 80 % à 55 % de la vie du boss"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+        - {forme: cercle, x: 86, y: 50, r: 44}
+      surs:
+        - {x: 34, y: 50, r: 7}
+      objets:
+        - {x: 86, y: 50, etiquette: "Garuda"}
+      fleches: [[56, 44, 38, 48]]
+      roles: {tank: [[38, 40]], soin: [[32, 54]], dps: [[36, 47], [38, 58]]}
+    consignes:
+      tank: {long: "Rafale aérienne (Aerial Blast) blesse tout le groupe presque aussitôt. Œil du cyclone (Eye of the Storm) couvre ensuite le pourtour d'un anneau : allez au milieu. Quelques secondes plus tard, Garuda se place à un bord et frappe en grand cercle autour d'elle, Cri du mistral (Mistral Shriek) : regardez où elle va et éloignez-vous d'elle le plus possible, sans entrer dans l'anneau. Le schéma la montre à l'est, en exemple.", court: "Au milieu, à l'opposé de Garuda"}
+      soin: {long: "Rafale aérienne (Aerial Blast) blesse tout le groupe presque aussitôt : soignez. Œil du cyclone (Eye of the Storm) couvre ensuite le pourtour d'un anneau : allez au milieu. Quelques secondes plus tard, Garuda se place à un bord et frappe en grand cercle autour d'elle, Cri du mistral (Mistral Shriek) : regardez où elle va et éloignez-vous d'elle le plus possible, sans entrer dans l'anneau.", court: "Soignez ; au milieu, loin de Garuda"}
+      dps: {long: "Œil du cyclone (Eye of the Storm) couvre le pourtour d'un anneau : allez au milieu. Quelques secondes plus tard, Garuda se place à un bord et frappe en grand cercle autour d'elle, Cri du mistral (Mistral Shriek) : regardez où elle va et éloignez-vous d'elle le plus possible, sans entrer dans l'anneau.", court: "Au milieu, à l'opposé de Garuda"}
+
+  normal-barriere:
+    titre: "Le boss insensible aux coups : rien à faire"
+    quand: "À 55 % de la vie du boss"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    consignes:
+      tous: {long: "Mur de la Souffleuse (Vortex Barrier) rend le boss insensible à tous les coups pendant qu'il prépare une autre attaque. Là encore, rien à faire : l'attaque n'aboutit pas, la barrière tombe d'elle-même, et le boss cesse de se servir des attaques de Garuda.", court: "Coups sans effet : c'est prévu"}
+
+  normal-ifrit:
+    titre: "Ifrit : revenir au centre après le recul"
+    quand: "À partir de 55 % de la vie du boss"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+      surs:
+        - {x: 50, y: 56, r: 12}
+      objets:
+        - {x: 50, y: 50, etiquette: "Ifrit"}
+      fleches: [[22, 60, 40, 56], [78, 60, 60, 56], [50, 84, 50, 66]]
+      roles: {tank: [[50, 40]], soin: [[40, 58]], dps: [[60, 58], [50, 64]]}
+    consignes:
+      tank: {long: "Flammes de l'enfer (Hellfire) blesse tout le groupe d'entrée. Esquivez les cercles de Panache radiant (Radiant Plume), semés dans l'arène. Explosion volcanique (Vulcan Burst) : Ifrit apparaît au centre et repousse tout le monde vers le bord, où d'après un guide d'autres Panaches radiants éclatent aussitôt : revenez vite au centre. D'après un guide, une action qui empêche d'être repoussé, comme Portée de bras (Arm's Length), lancée avant la fin de l'incantation, évite le recul.", court: "Repoussé : revenez vite au centre"}
+      soin: {long: "Flammes de l'enfer (Hellfire) blesse tout le groupe d'entrée : soignez. Esquivez les cercles de Panache radiant (Radiant Plume). Explosion volcanique (Vulcan Burst) : Ifrit apparaît au centre et repousse tout le monde vers le bord, où d'après un guide d'autres Panaches radiants éclatent aussitôt : revenez vite au centre. D'après un guide, une action qui empêche d'être repoussé, comme Stoïcisme (Surecast), lancée avant la fin de l'incantation, évite le recul.", court: "Soignez ; revenez vite au centre"}
+      dps: {long: "Esquivez les cercles de Panache radiant (Radiant Plume), semés dans l'arène. Explosion volcanique (Vulcan Burst) : Ifrit apparaît au centre et repousse tout le monde vers le bord, où d'après un guide d'autres Panaches radiants éclatent aussitôt : revenez vite au centre. D'après un guide, une action qui empêche d'être repoussé, comme Portée de bras (Arm's Length) ou Stoïcisme (Surecast), lancée avant la fin de l'incantation, évite le recul.", court: "Repoussé : revenez vite au centre"}
+
+  normal-brasier:
+    titre: "La grande attaque de feu : continuez de frapper"
+    quand: "Vers la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    consignes:
+      tous: {long: "Le boss prépare Grand panache radiant (Radiant Blaze), qui couvrirait toute l'arène. D'après les guides, soit elle est interrompue, soit vous en êtes protégé : dans les deux cas, rien à esquiver. Cette fois vous restez libre et le boss reste vulnérable : continuez de l'attaquer pendant l'incantation et après. Il cesse alors de se servir des attaques d'Ifrit. Quand il a perdu assez de vie, une scène commence, qu'on ne peut pas passer : c'est pour cela que ce défi dure plus longtemps qu'un autre.", court: "Continuez d'attaquer le boss"}
+
+  normal-lasers:
+    titre: "Les lasers : s'écarter, ou se serrer sur le soigneur"
+    quand: "Dès la reprise, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: cercle, x: 50, y: 25, r: 7}
+        - {forme: cercle, x: 26, y: 42, r: 7}
+        - {forme: cercle, x: 74, y: 42, r: 7}
+        - {forme: cercle, x: 50, y: 66, r: 7}
+      roles: {tank: [[50, 25]], soin: [[50, 66]], dps: [[26, 42], [74, 42]]}
+    consignes:
+      tank: {long: "D'après un guide, le boss a de nouveau toute sa vie, et le combat reprend ici si tout le groupe tombe. Deux noms se ressemblent. Lasers autoguidés (Homing Lasers) est un gros coup sur vous seul : lancez une action défensive pendant l'incantation. Laser auto-guidé (Homing Ray) pose un cercle sur chaque joueur : écartez-vous des autres. À l'inverse, d'après un guide, Lasers concentriques (Laser Focus) vise le soigneur avec des dégâts à partager : serrez-vous alors contre lui, puis sortez de devant le boss, qui enchaîne avec Casse-citadelle (Citadel Buster). Vidange de réservoir (Tank Purge) blesse tout le groupe et ne s'esquive pas.", court: "Action défensive ; cercles écartés"}
+      soin: {long: "Lasers autoguidés (Homing Lasers) est un gros coup sur le tank, et Vidange de réservoir (Tank Purge) blesse tout le groupe sans qu'on puisse l'esquiver : soignez après chacun. Laser auto-guidé (Homing Ray) pose un cercle sur chaque joueur : écartez-vous des autres. À l'inverse, d'après un guide, Lasers concentriques (Laser Focus) vous vise seul, avec des dégâts à partager : le groupe vient alors se serrer contre vous, ne bougez pas.", court: "Soignez après chaque gros coup"}
+      dps: {long: "Laser auto-guidé (Homing Ray) pose un cercle sur chaque joueur : écartez-vous des autres pour que les cercles ne se touchent pas. À l'inverse, d'après un guide, Lasers concentriques (Laser Focus) vise le soigneur avec des dégâts à partager : serrez-vous alors contre lui. Vidange de réservoir (Tank Purge) blesse tout le groupe et ne s'esquive pas.", court: "Cercle sur vous : écartez-vous"}
+
+  normal-devant:
+    titre: "Ne pas rester devant le boss"
+    quand: "Plusieurs fois dans la seconde partie"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13, x2: 50, y2: 91, largeur: 25}
+      fleches: [[50, 24, 68, 22]]
+      roles: {tank: [[68, 22]], soin: [[24, 50]], dps: [[32, 30], [74, 44]]}
+    consignes:
+      tank: {long: "Casse-citadelle (Citadel Buster) frappe en ligne droite devant le boss. Aucune marque orange au sol : seule une lueur verte l'annonce, avec la barre d'incantation. Sortez de devant le boss le temps de l'attaque, vous aussi. D'après un guide, Rayon magitek (Magitek Ray) enchaîne trois lignes, une droit devant le boss puis deux en biais : sortez de chacune.", court: "Lueur verte : sortez de devant"}
+      soin: {long: "Casse-citadelle (Citadel Buster) frappe en ligne droite devant le boss. Aucune marque orange au sol : seule une lueur verte l'annonce, avec la barre d'incantation. Ne vous tenez jamais devant le boss. D'après un guide, Rayon magitek (Magitek Ray) enchaîne trois lignes, une droit devant le boss puis deux en biais : sortez de chacune.", court: "Jamais devant le boss"}
+      dps: {long: "Casse-citadelle (Citadel Buster) frappe en ligne droite devant le boss. Aucune marque orange au sol : seule une lueur verte l'annonce, avec la barre d'incantation. Attaquez le boss de côté ou de dos, jamais de face. D'après un guide, Rayon magitek (Magitek Ray) enchaîne trois lignes, une droit devant le boss puis deux en biais : sortez de chacune.", court: "Jamais devant le boss"}
+
+  normal-orbes:
+    titre: "Le recul, puis les orbes à toucher"
+    quand: "Dans la seconde partie"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 14}
+      objets:
+        - {x: 50, y: 30, etiquette: "orbe"}
+        - {x: 50, y: 74, etiquette: "orbe"}
+        - {x: 26, y: 52, etiquette: "orbe"}
+        - {x: 74, y: 52, etiquette: "orbe"}
+      fleches: [[50, 34, 50, 46], [50, 70, 50, 58], [30, 52, 44, 52], [70, 52, 56, 52]]
+    consignes:
+      tous: {long: "Onde d'éther (Aetheric Boom) repousse tous les joueurs ; d'après un guide, une action qui empêche d'être repoussé l'évite. Deux paires d'orbes apparaissent ensuite, les deux orbes d'une paire reliées par un trait : elles ne doivent pas se rejoindre. Marchez sur les orbes pour les absorber avant qu'elles se touchent. Le schéma place les paires en exemple : les guides lus ne disent pas où elles apparaissent.", court: "Absorbez les orbes avant leur rencontre"}
+
+  normal-drones:
+    titre: "Les drones : sortir de leur ligne de tir"
+    quand: "Dans la seconde partie"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    consignes:
+      tous: {long: "Des drones magitek (Magitek Bits) apparaissent dans l'arène. Inutile de les viser : ici on ne peut pas les cibler, et ils disparaissent d'eux-mêmes. Chacun se tourne dans une direction, puis tire en ligne droite devant lui : regardez vers où ils sont tournés et sortez de leur ligne.", court: "Sortez de la ligne des drones"}
+
+  normal-explosion:
+    titre: "Quatre marques au bord : aller au centre"
+    quand: "Dans la seconde partie"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 14}
+      dangers:
+        - {forme: cercle, x: 24, y: 24, r: 9}
+        - {forme: cercle, x: 76, y: 24, r: 9}
+        - {forme: cercle, x: 24, y: 76, r: 9}
+        - {forme: cercle, x: 76, y: 76, r: 9}
+      surs:
+        - {x: 50, y: 50, r: 9}
+      roles: {tank: [[50, 42]], soin: [[44, 54]], dps: [[56, 54], [50, 58]]}
+    consignes:
+      tous: {long: "Explosion : quatre marques de proximité apparaissent aux quatre coins de l'arène. Plus on est loin d'une marque, moins on prend de dégâts : allez au centre et attendez qu'elles éclatent. D'après un guide, le boss enchaîne avec un Casse-citadelle (Citadel Buster) : dès que les marques ont éclaté, sortez de devant lui.", court: "Au centre, puis hors de devant le boss"}
+
+  normal-ultima:
+    titre: "Ultima : la Transcendance, et tout sur le boss"
+    quand: "À 30 % de la vie du boss"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[38, 62]], dps: [[60, 58], [50, 64]]}
+    consignes:
+      tank: {long: "Le boss se téléporte au centre et commence une longue incantation, Ultima : si elle aboutit, tout le groupe est mis K.-O. Il faut le vaincre avant. Frappez-le sans vous arrêter ; la jauge de Transcendance (Limit Break) se remplit toute seule pendant l'incantation, et c'est un DPS qui s'en sert.", court: "Frappez le boss sans vous arrêter"}
+      soin: {long: "Le boss se téléporte au centre et commence une longue incantation, Ultima : si elle aboutit, tout le groupe est mis K.-O. Il faut le vaincre avant. D'après un guide, ce n'est plus la peine de soigner : attaquez le boss vous aussi.", court: "Attaquez le boss vous aussi"}
+      dps: {long: "Le boss se téléporte au centre et commence une longue incantation, Ultima : si elle aboutit, tout le groupe est mis K.-O. Il faut le vaincre avant. La jauge de Transcendance (Limit Break) se remplit toute seule pendant l'incantation : dès qu'elle est pleine, l'un de vous deux la lance sur le boss (un guide préfère un DPS de mêlée). Un guide conseille de lancer aussi, dès le début de l'incantation, la Transcendance déjà accumulée : elle serait perdue sinon.", court: "Jauge pleine : Transcendance"}
+
+  # --- extrême (le fléau d'Ultima)
+  extreme-tanks:
+    titre: "Tout le combat : l'échange des tanks, la limite de temps"
+    quand: "Du début à la fin"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      dangers:
+        - {forme: cone, x: 43, y: 22, angle: 345, ouverture: 90, rayon: 12}
+      roles: {tank: [[42, 13], [56, 16]], soin: [[40, 50], [60, 50]], dps: [[36, 24], [48, 24], [30, 44], [70, 44]]}
+    consignes:
+      tank: {long: "Le boss pose sur sa cible l'effet Éthéroplasma (Viscous Aetheroplasm), qui se cumule à peu près toutes les vingt secondes : à cinq cumuls, d'après un guide, le joueur est mis K.-O. Échangez-vous le boss à trois cumuls, avec Provocation (Provoke). Deux guides le font tenir au bord nord, un peu décalé vers l'ouest ou l'est, jamais plein nord ; l'un d'eux le garde au centre tant que Garuda est là. Les guides lus datent de 2014 et n'ont pas été revérifiés depuis ; aujourd'hui, d'après un guide, ce défi se lance surtout par la Recherche d'équipe, souvent sans synchronisation de niveau, ce qui le rend bien plus facile.", court: "Échange du boss à 3 cumuls"}
+      soin: {long: "Ne vous tenez jamais devant le boss : seul le tank qui le tient y reste. Les deux tanks s'échangent le boss à trois cumuls d'Éthéroplasma (Viscous Aetheroplasm) : suivez celui qui le tient. Deux guides donnent dix minutes pour vaincre le boss : passé ce délai, il lance Ultima, qui met tout le groupe K.-O. Les guides lus datent de 2014 et n'ont pas été revérifiés depuis ; aujourd'hui, d'après un guide, ce défi se lance surtout par la Recherche d'équipe, souvent sans synchronisation de niveau, ce qui le rend bien plus facile.", court: "Jamais devant le boss"}
+      dps: {long: "Ne vous tenez jamais devant le boss : seul le tank qui le tient y reste. Deux guides donnent dix minutes pour vaincre le boss (un troisième parle d'un quart d'heure) : passé ce délai, il se téléporte au centre et lance Ultima, qui met tout le groupe K.-O. Plus le groupe frappe fort, moins chaque partie du combat se répète. Les guides lus datent de 2014 et n'ont pas été revérifiés depuis ; aujourd'hui, d'après un guide, ce défi se lance surtout par la Recherche d'équipe, souvent sans synchronisation de niveau, ce qui le rend bien plus facile.", court: "Jamais devant ; dix minutes"}
+
+  extreme-garuda:
+    titre: "Garuda : derrière elle, près du bord"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 41}
+      surs:
+        - {x: 50, y: 18, r: 8}
+      objets:
+        - {x: 50, y: 50, etiquette: "Garuda"}
+      roles: {tank: [[50, 26], [58, 24]], soin: [[44, 16], [56, 16]], dps: [[38, 22], [62, 22], [48, 12], [52, 20]]}
+    consignes:
+      tous: {long: "Garuda apparaît au centre et prépare une très large attaque dans la direction où elle regarde : placez-vous derrière elle, près du bord. Juste avant, le boss repousse les joueurs : mettez-vous de façon à ne pas être poussé dans l'attaque de Garuda. Le schéma la montre tournée vers le sud, en exemple.", court: "Derrière Garuda, près du bord"}
+
+  extreme-oeil:
+    titre: "L'anneau, puis Titan qui tombe au centre"
+    quand: "Juste après l'attaque de Garuda"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+        - {forme: cercle, x: 50, y: 50, r: 14}
+      fleches: [[50, 30, 50, 12], [30, 50, 12, 50], [70, 50, 88, 50], [50, 70, 50, 88]]
+      roles: {tank: [[50, 30], [58, 31]], soin: [[30, 50], [70, 50]], dps: [[36, 36], [64, 36], [42, 68], [58, 68]]}
+    consignes:
+      tous: {long: "Œil du cyclone (Eye of the Storm) couvre le pourtour d'un anneau. Tenez-vous à l'intérieur, tout contre l'anneau, pas au centre : dès qu'il s'efface, courez au bord, car Titan tombe au centre et blesse lourdement ceux qui en sont près. Le tank qui tient le boss s'écarte lui aussi. D'après un guide, Garuda refait en général cette suite une seconde fois ; d'après un autre, c'est le signe que le groupe ne frappe pas assez fort.", court: "Contre l'anneau, puis au bord"}
+
+  extreme-titan:
+    titre: "Titan : le feu d'un côté, les cercles de l'autre"
+    quand: "Après Garuda"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 42, y: 22}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 41}
+      surs:
+        - {x: 50, y: 50, r: 12}
+      fleches: [[50, 58, 50, 80], [42, 50, 20, 50], [58, 50, 80, 50]]
+      roles: {tank: [[41, 14], [56, 34]], soin: [[44, 52], [56, 52]], dps: [[40, 40], [60, 42], [46, 60], [54, 60]]}
+    consignes:
+      tank: {long: "Des panaches de feu couvrent d'abord le pourtour : rapprochez le boss du centre, juste assez pour ne plus être au bord. Aussitôt après, des cercles de Titan couvrent le centre : ressortez vers le bord. Ensuite c'est l'inverse, panaches au centre puis cercles au bord. Vidange de réservoir (Tank Purge) blesse tout le groupe, à partir d'ici et jusqu'à la fin.", court: "Feu au bord, puis cercles au centre"}
+      soin: {long: "Des panaches de feu couvrent d'abord le pourtour : allez vers le centre. Aussitôt après, des cercles de Titan couvrent le centre : ressortez vers le bord (un guide signale un petit endroit sûr au centre exact, entre les cercles). Ensuite c'est l'inverse. Vidange de réservoir (Tank Purge) blesse tout le groupe, à partir d'ici et jusqu'à la fin : un guide regroupe tout le monde au centre pour le soin.", court: "Soin de groupe à chaque Vidange"}
+      dps: {long: "Des panaches de feu couvrent d'abord le pourtour : allez vers le centre. Aussitôt après, des cercles de Titan couvrent le centre : ressortez vers le bord (un guide signale un petit endroit sûr au centre exact, entre les cercles). Ensuite c'est l'inverse : panaches au centre, puis cercles au bord, entre lesquels il reste de la place.", court: "Feu au bord, puis cercles au centre"}
+
+  extreme-eruptions:
+    titre: "Ifrit : les fissures qui suivent deux joueurs"
+    quand: "Après Titan"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      dangers:
+        - {forme: cercle, x: 20, y: 62, r: 8}
+        - {forme: cercle, x: 80, y: 62, r: 8}
+      fleches: [[20, 62, 34, 82], [80, 62, 66, 82]]
+      roles: {tank: [[42, 13], [54, 14]], soin: [[36, 52], [64, 52]], dps: [[36, 24], [48, 26], [20, 62], [80, 62]]}
+    consignes:
+      tank: {long: "Éruption (Eruption) : des fissures s'ouvrent sous deux joueurs pris au hasard, cinq fois de suite. Les joueurs visés ne doivent pas venir vers vous : d'après un guide, vous n'avez pas à bouger pour cela. Continuez de tenir le boss au bord nord.", court: "Tenez le boss ; pas d'esquive"}
+      soin: {long: "Éruption (Eruption) : des fissures s'ouvrent sous deux joueurs pris au hasard, cinq fois de suite. Si c'est vous, courez le long du bord, dans le même sens que l'autre joueur visé, sans passer près des tanks. Sinon, tenez-vous loin de leur trajet.", court: "Visé : courez le long du bord"}
+      dps: {long: "Éruption (Eruption) : des fissures s'ouvrent sous deux joueurs pris au hasard, cinq fois de suite. Si c'est vous, courez le long du bord, dans le même sens que l'autre joueur visé (convenez du sens avant le combat), sans passer près des tanks. Un guide ajoute qu'une fissure reçue ne tue pas : mieux vaut en prendre une que la mener sur les tanks.", court: "Visé : courez le long du bord"}
+
+  extreme-charge:
+    titre: "Ifrit : les panaches, puis sa charge"
+    quand: "Après les fissures"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      dangers:
+        - {forme: bande, x1: 10, y1: 50, x2: 90, y2: 50, largeur: 16}
+        - {forme: bande, x1: 50, y1: 10, x2: 50, y2: 90, largeur: 10}
+      objets:
+        - {x: 10, y: 50, etiquette: "Ifrit"}
+      roles: {tank: [[42, 13], [54, 14]], soin: [[26, 30], [74, 30]], dps: [[34, 24], [66, 24], [28, 72], [72, 72]]}
+    consignes:
+      tous: {long: "Quatre panaches de feu apparaissent, puis toute une ligne, pendant qu'Ifrit se pose au bord et traverse l'arène en ligne droite (un guide nomme sa charge Cyclone écarlate, Crimson Cyclone). Sa charge passe toujours par le centre : repérez où il se pose, tenez-vous près du bord, hors de sa ligne et hors des panaches. D'après un guide, il recommence une seconde fois, avec une ligne de panaches orientée autrement ; d'après un autre, si le groupe frappe trop peu, les fissures reviennent aussi. Le schéma le montre à l'ouest, en exemple.", court: "Repérez Ifrit ; hors de sa ligne"}
+
+  extreme-lasers:
+    titre: "Les lignes vertes, l'orbe qui suit, le laser de face"
+    quand: "Quand Ifrit a disparu, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      dangers:
+        - {forme: cone, x: 43, y: 22, angle: 345, ouverture: 90, rayon: 12}
+      objets:
+        - {x: 66, y: 60, etiquette: "orbe"}
+      fleches: [[70, 64, 80, 74]]
+      roles: {tank: [[42, 13], [56, 16]], soin: [[40, 50], [56, 44]], dps: [[36, 24], [48, 24], [30, 44], [70, 64]]}
+    consignes:
+      tank: {long: "Laser diffractif (Diffractive Laser) frappe sans barre d'incantation tous ceux qui sont devant le boss, et fait très mal : gardez le boss tourné vers le bord, seul devant lui. Rayon magitek (Magitek Ray) : le boss se tourne et des lignes vertes apparaissent au sol, sortez-en.", court: "Seul devant ; boss dos au groupe"}
+      soin: {long: "Laser diffractif (Diffractive Laser) frappe le tank sans prévenir, sans barre d'incantation : gardez sa vie haute en permanence. Rayon magitek (Magitek Ray) : sortez des lignes vertes au sol. Si un symbole apparaît au-dessus de votre tête, une orbe vous suit : éloignez-vous du groupe.", court: "Vie du tank toujours haute"}
+      dps: {long: "Rayon magitek (Magitek Ray) : le boss se tourne et des lignes vertes apparaissent au sol, sortez-en. Si un symbole apparaît au-dessus de votre tête, une orbe vous suit : éloignez-vous du groupe. Ne passez jamais devant le boss : Laser diffractif (Diffractive Laser) y frappe sans prévenir.", court: "Hors des lignes ; orbe : éloignez-vous"}
+
+  extreme-onde-1:
+    titre: "Première Onde d'éther : quatre orbes en croix"
+    quand: "Peu après la disparition d'Ifrit"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      objets:
+        - {x: 50, y: 24, etiquette: "orbe"}
+        - {x: 50, y: 76, etiquette: "orbe"}
+        - {x: 24, y: 50, etiquette: "orbe"}
+        - {x: 76, y: 50, etiquette: "orbe"}
+      fleches: [[50, 28, 50, 44], [50, 72, 50, 56], [28, 50, 44, 50], [72, 50, 56, 50]]
+      roles: {tank: [[42, 13], [56, 16]], soin: [[46, 68], [54, 68]], dps: [[44, 72], [56, 72], [48, 64], [52, 64]]}
+    consignes:
+      tank: {long: "Onde d'éther (Aetheric Boom) repousse tout le monde, puis quatre orbes apparaissent en croix, reliées deux à deux par un trait : une paire nord-sud, une paire est-ouest. Elles avancent vers le centre. Si deux orbes se touchent, tout le groupe est mis K.-O. Tenu plein nord, le boss vous exposerait à l'orbe du nord dès son apparition : c'est pourquoi on le décale. Laissez le groupe s'occuper des orbes.", court: "Boss décalé du plein nord"}
+      soin: {long: "Onde d'éther (Aetheric Boom) repousse tout le monde, puis quatre orbes reliées deux à deux avancent vers le centre : si deux orbes se touchent, tout le groupe est mis K.-O. Regroupez-vous sur le joueur désigné avant le combat, entrez avec lui dans une orbe de la première paire, soignez, puis dans une orbe de la seconde. Le temps ne manque pas cette fois.", court: "Groupés : une orbe par paire"}
+      dps: {long: "Onde d'éther (Aetheric Boom) repousse tout le monde, puis quatre orbes reliées deux à deux avancent vers le centre : si deux orbes se touchent, tout le groupe est mis K.-O. Regroupez-vous sur le joueur désigné avant le combat et entrez ensemble dans une orbe de chaque paire : l'orbe éclate, et d'après un guide ceux qui sont tout près se partagent les dégâts.", court: "Groupés : une orbe par paire"}
+
+  extreme-drones-1:
+    titre: "Des drones au centre, deux vaisseaux"
+    quand: "Après la première Onde d'éther"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      dangers:
+        - {forme: cercle, x: 20, y: 50, r: 22}
+        - {forme: cercle, x: 80, y: 50, r: 22}
+      surs:
+        - {x: 50, y: 82, r: 8}
+      objets:
+        - {x: 50, y: 50, etiquette: "drones"}
+      roles: {tank: [[42, 13], [54, 12]], soin: [[46, 82], [54, 82]], dps: [[44, 76], [56, 76], [48, 86], [52, 86]]}
+    consignes:
+      tank: {long: "Des drones magitek (Magitek Bits), cinq d'après un guide, apparaissent au centre et tirent des lasers, puis deux vaisseaux s'écrasent, à l'est et à l'ouest. Restez au nord avec le boss.", court: "Au nord avec le boss"}
+      soin: {long: "Des drones magitek (Magitek Bits), cinq d'après un guide, apparaissent au centre et tirent des lasers, puis deux vaisseaux s'écrasent, à l'est et à l'ouest. Allez au bord sud ; un guide garde un soigneur sur le bord, assez près des tanks pour les soigner.", court: "Bord sud ; un soigneur près des tanks"}
+      dps: {long: "Des drones magitek (Magitek Bits), cinq d'après un guide, apparaissent au centre et tirent des lasers : détruisez-les vite, l'un après l'autre. Peu après, deux vaisseaux s'écrasent, à l'est et à l'ouest : mettez-vous au bord sud le temps de l'impact, puis finissez les drones.", court: "Drones ; bord sud aux vaisseaux"}
+
+  extreme-onde-2:
+    titre: "Deuxième Onde d'éther : six orbes"
+    quand: "Après les deux vaisseaux"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      objets:
+        - {x: 50, y: 38, etiquette: "court"}
+        - {x: 50, y: 62, etiquette: "court"}
+        - {x: 22, y: 40, etiquette: "orbe"}
+        - {x: 78, y: 40, etiquette: "orbe"}
+        - {x: 22, y: 60, etiquette: "orbe"}
+        - {x: 78, y: 60, etiquette: "orbe"}
+      fleches: [[50, 41, 50, 47], [50, 59, 50, 53]]
+    consignes:
+      tous: {long: "Six orbes cette fois : une paire nord-sud au trait court, et deux paires est-ouest au trait long. La paire au trait court se rejoint très vite : regroupez-vous dès la fin du recul (sauf le tank qui tient le boss) et entrez d'abord dans une de ses orbes. Occupez-vous ensuite des deux autres paires, en laissant les soigneurs remonter la vie entre deux. Un guide confie une paire au second tank, avec une action défensive.", court: "Le trait court d'abord"}
+
+  extreme-drones-2:
+    titre: "Drones au bord, quatre vaisseaux : au centre"
+    quand: "Après la deuxième Onde d'éther"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      dangers:
+        - {forme: cercle, x: 76, y: 24, r: 18}
+        - {forme: cercle, x: 76, y: 76, r: 18}
+        - {forme: cercle, x: 24, y: 76, r: 18}
+        - {forme: cercle, x: 24, y: 24, r: 18}
+      surs:
+        - {x: 50, y: 50, r: 8}
+      roles: {tank: [[42, 13], [50, 46]], soin: [[46, 52], [54, 52]], dps: [[46, 46], [54, 46], [48, 56], [52, 56]]}
+    consignes:
+      tank: {long: "Des drones magitek (Magitek Bits) apparaissent tout autour du bord, puis quatre vaisseaux s'écrasent : au nord-est, au sud-est, au sud-ouest et au nord-ouest. Le tank qui tient le boss reste à sa place, boss tourné vers le bord, et prend alors de gros dégâts. L'autre tank va au centre avec le groupe.", court: "Tenez le boss ; l'autre au centre"}
+      soin: {long: "Quatre vaisseaux s'écrasent, au nord-est, au sud-est, au sud-ouest et au nord-ouest : l'endroit sûr est le centre exact. N'y allez pas trop tôt, les drones visent le centre : attendez qu'ils aient choisi leur cible. Avant d'y aller, remontez la vie du tank qui tient le boss : il reste à sa place et prend de gros dégâts.", court: "Tank soigné, puis au centre"}
+      dps: {long: "Des drones magitek (Magitek Bits) apparaissent tout autour du bord : détruisez-les un par un, tous sur le même, en tournant dans un seul sens à partir de l'endroit où le boss est tenu. Puis quatre vaisseaux s'écrasent aux quatre coins : l'endroit sûr est le centre exact. N'y allez pas trop tôt, les drones visent le centre ; ressortez dès l'impact et finissez les drones.", court: "Drones un par un ; puis au centre"}
+
+  extreme-onde-3:
+    titre: "Troisième Onde d'éther : quatre paires très proches"
+    quand: "Après les quatre vaisseaux"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    schema:
+      boss: {x: 43, y: 22}
+      objets:
+        - {x: 39, y: 40, etiquette: "paire"}
+        - {x: 61, y: 40, etiquette: "paire"}
+        - {x: 61, y: 60, etiquette: "paire"}
+        - {x: 39, y: 60, etiquette: "paire"}
+      roles: {tank: [[42, 13], [56, 24]], soin: [[28, 30], [72, 70]], dps: [[72, 30], [28, 70], [22, 50], [78, 50]]}
+    consignes:
+      tank: {long: "Quatre paires d'orbes aux traits très courts, en losange autour du centre : elles se rejoignent presque aussitôt, et si deux orbes se touchent tout le groupe est mis K.-O. Si la jauge de Transcendance (Limit Break) est à son troisième niveau, le second tank la lance à la fin de l'incantation de l'Onde d'éther (Aetheric Boom) : elle protège tout le groupe, qui peut alors entrer dans les orbes sans mourir.", court: "Transcendance 3 pendant l'incantation"}
+      soin: {long: "Quatre paires d'orbes aux traits très courts, en losange autour du centre : si deux orbes se touchent, tout le groupe est mis K.-O. Un guide conseille de se répartir autour de l'arène avant l'Onde d'éther (Aetheric Boom), puis de courir chacun sur l'orbe la plus proche, sous la protection de la Transcendance d'un tank. Sans elle, ceux qui prennent une orbe peuvent tomber : préparez-vous à les relever.", court: "Répartis, puis l'orbe la plus proche"}
+      dps: {long: "Gardez la Transcendance (Limit Break) pour ce moment : c'est un tank qui la lance, pour protéger le groupe. Un guide conseille de se répartir autour de l'arène avant l'Onde d'éther (Aetheric Boom), puis de courir chacun sur l'orbe la plus proche, sans attendre : si deux orbes se touchent, tout le groupe est mis K.-O.", court: "Pas de Transcendance ; une orbe"}
+
+  extreme-fin:
+    titre: "La fin : vaincre le boss avant Ultima"
+    quand: "Après la troisième Onde d'éther"
+    fiab: V
+    source: "sources/game/instances-porta-decumana.md#porta-decumana-extreme"
+    consignes:
+      tous: {long: "Il ne reste qu'à vaincre le boss, en continuant d'esquiver ses lasers et d'échanger les tanks. Dix minutes après le début du combat, d'après deux guides, il se téléporte au centre et commence l'incantation d'Ultima : si elle aboutit, tout le groupe est mis K.-O. et le combat recommence. Il peut encore être vaincu pendant l'incantation s'il lui reste peu de vie.", court: "Vaincre le boss avant Ultima"}
