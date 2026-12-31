@@ -4,7 +4,9 @@ Compilé le 2026-12-31, état du jeu : patch 7.58 (Dawntrail). Faits reformulés
 
 Aucune refonte trouvée pour ce raid : les résumés de patch du Console Games Wiki (CGW) lus (2.2 à 2.5, 3.0, 3.1, 4.0, 4.1, 4.4, 5.0, 5.3, 6.0 à 6.5, 7.0 à 7.5) ne citent aucune retouche de ses combats ; le territoire du raid s'appelle toujours `l1r1` dans les données du jeu (un combat refait porte un nom en `_re`) et ses attaques sont dans la série d'origine de la feuille Action (1730 à 1756) `[O]`. C'est une absence de mention, pas une confirmation écrite ; les notes officielles de patch n'ont pas été relues une à une. Ce qui a changé autour du raid : limite d'un butin par semaine levée au patch 2.2 `[V]` (CGW, FFXIV Info) ; inscription à 24 en alliance déjà formée depuis le patch 2.35 `[R]` (Millenium) ; quête « L'héritage d'Allag » allégée au patch 4.4 `[R]` (CGW) ; série rendue obligatoire pour l'épopée au patch 5.3 `[R]` (CGW) ; restrictions de niveau d'objet sur la mission aléatoire des raids en alliance au patch 6.5 `[R]` (CGW).
 
-Les guides de 2014 (Prima Games, Millenium, le texte de FFXIV Info) appellent le dernier boss « Acheron » : c'est Phlegethon (Phlégéthon), son nom actuel dans les données du jeu `[O]`.
+Prima Games (2014) et le texte de FFXIV Info appellent le dernier boss « Acheron » : c'est Phlegethon (Phlégéthon), son nom actuel dans les données du jeu `[O]`.
+
+Composition des équipes : les guides de 2014 (Prima Games, FFXIV Info, Millenium) décrivent deux tanks par équipe (un tank principal et un second, « un tank par tour » contre le béhémoth roi) ; le jeu donne aujourd'hui 1 tank, 2 soigneurs et 5 DPS par équipe `[O]` (Lodestone FR). Le patch de ce changement n'a pas été cherché `[?]`. Tout ce que ces guides confient au « second tank » d'une équipe revient aujourd'hui aux tanks des autres équipes ou aux DPS ; la fiche ne reprend pas « un tank par tour ».
 
 ## sources-lues
 
@@ -13,10 +15,10 @@ Les guides de 2014 (Prima Games, Millenium, le texte de FFXIV Info) appellent le
 | CGW — The Labyrinth of the Ancients | https://ffxiv.consolegameswiki.com/wiki/The_Labyrinth_of_the_Ancients (lu en texte brut, `action=raw`) | 2026-12-31 | 2.1 (infobox), stratégie non datée mais tenue à jour (cite le job *Beastmaster*, récent) | Objectifs, ennemis, les sept rencontres, répartition A, B, C, entrée |
 | CGW — pages des boss | `…/Bone_Dragon`, `…/Thanatos`, `…/King_Behemoth`, `…/Phlegethon` (`action=raw`) | 2026-12-31 | 2.1 | Fiches sans stratégie ; seule coordonnée : béhémoth roi (9.0, 3.6) |
 | CGW — quêtes | `…/Legacy_of_Allag`, `…/Sanding_It_Down`, `…/A_Performance_for_the_Ages`, `…/Labyrinth_of_the_Ancients` (`action=raw`) | 2026-12-31 | 2.1, retouche 4.4 | Chaîne de déblocage, étapes, PNJ, conseils aux débutants |
-| CGW — Crystal Tower | `…/Crystal_Tower` (`action=raw`) | 2026-12-31 | 2.1 à 6.5 | Série obligatoire depuis 5.3 ; pas de synchro de niveau d'objet |
+| CGW — Crystal Tower | `…/Crystal_Tower` (`action=raw`) | 2026-12-31 | 2.1 à 6.5 | Série obligatoire depuis 5.3 ; pas de synchro de niveau d'objet ; donne un niveau d'objet 55, contre 50 dans le jeu (écarté) |
 | CGW — résumés de patch | `…/Patch_2.2` à `…/Patch_7.5` (24 pages, `action=raw`) | 2026-12-31 | 2.2 à 7.5 | Aucune retouche des combats du raid |
 | Gamer Escape — Labyrinth of the Ancients | https://ffxiv.gamerescape.com/wiki/Labyrinth_of_the_Ancients (`action=raw`) | 2026-12-31 | 2.1 (infobox), stratégie non datée | Tableaux des attaques des quatre boss, salles intermédiaires, répartition par points cardinaux |
-| Thonky — The Labyrinth of the Ancients, Alliance Raid Guide | https://thonky.com/final-fantasy-xiv/duties/the-labyrinth-of-the-ancients | 2026-12-31 | non daté ; site tenu à jour (listes d'objets jusqu'à 7.55) | Chemin (gauche, droite, milieu, raccourci), consignes courtes par rencontre, noms des attaques de Phlégéthon |
+| Thonky — The Labyrinth of the Ancients, Alliance Raid Guide | https://thonky.com/final-fantasy-xiv/duties/the-labyrinth-of-the-ancients | 2026-12-31 | page mise à jour le 2026-05-01 | Chemin (gauche, droite, milieu, raccourci), consignes courtes par rencontre, noms des attaques de Phlégéthon |
 | FFXIV Info — Crystal Tower: Labyrinth of the Ancients Raid | https://www.ffxivinfo.com/?p=2600 | 2026-12-31 | publié le 2021-03-27, texte écrit pour 2.x | Six rencontres, ordre de priorité des cibles |
 | Prima Games — How to Beat the Crystal Tower | https://primagames.com/tips/final-fantasy-14-realm-reborn-how-beat-crystal-tower | 2026-12-31 | publié le 2014-01-20 (2.1) | Stratégie d'époque, rencontre par rencontre |
 | Millenium — Final Fantasy XIV : Le Dédale antique | https://www.millenium.org/guide/167843.html (huit pages, `?page=2` à `?page=8`) | 2026-12-31 | publié le 2014-08-26 (2.35) | Seul guide en français lu ; texte extrait sans les noms en lien (lacunes) |
@@ -93,7 +95,7 @@ Objectifs de la mission, dans l'ordre (InstanceContentTextData 4700 à 4707) `[O
 - Pas de Renforts : la feuille DawnContent n'a pas de ligne pour la mission 92 `[O]`.
 - Une seule version : aucune autre mission du même nom dans ContentFinderCondition `[O]`. Clé de difficulté de la fiche : `normal`.
 - Faute de synchronisation du niveau d'objet, le raid se termine aujourd'hui très vite et plusieurs mécaniques sont ignorées ou n'ont pas le temps d'arriver ; CGW précise que son guide décrit aussi ce qu'on ne voit qu'avec l'option de niveau d'objet minimal `[R]` (CGW, pages du raid et de la série ; Gamer Escape note de même que les explosions des Platinals se survivent et que les phases arrivent très vite).
-- La lettre de son équipe (A, B ou C) se lit au-dessus de la liste d'équipe `[V]` (CGW, légende d'image ; Thonky).
+- La lettre de son équipe (A, B ou C) se lit au-dessus de la liste d'équipe `[V]` (Thonky : au-dessus de la liste ; CGW, légende d'image : « sur la liste d'équipe »).
 - Au départ, l'équipe A apparaît à gauche, B au milieu, C à droite `[R]` (Millenium, 2014).
 - Chaque équipe a son propre coffre après chaque boss ; on ne peut pas ouvrir celui d'une autre équipe `[R]` (CGW).
 - Conseil aux tanks débutants : une équipe n'a qu'un tank, chaque tank garde sa posture de tank active ; les équipes sont parfois séparées sur des chemins ou des ennemis différents `[R]` (CGW, quête « Labyrinth of the Ancients »).
@@ -126,13 +128,14 @@ Les salles d'ennemis avant le calcidragon (Cloaque de la Folie, des Défunts, de
 
 - Le sol se remplit de poison par moments ; des dalles vertes surélevées restent hors du poison : s'y tenir `[V]` (CGW ; Thonky ; Prima ; Millenium). Le poison inflige des dégâts continus à qui reste dedans `[R]` (Thonky).
 - Les Valefor frappent en cône devant et derrière eux : la queue (grand cône arrière annoncé) et un cône avant sans annonce `[V]` (CGW ; Prima ; Millenium). Le tank les tient tournés de façon à n'avoir personne devant ni derrière.
-- Les autres ennemis (homoncules, démons, Dira, yeux) frappent surtout devant eux `[R]` (CGW).
+- Les Dira frappent en cône devant eux sans annonce ; les grands démons repoussent leur cible `[R]` (CGW). Non repris dans la fiche.
+- Répartition d'époque : l'équipe A prend le Valefor de gauche, C le second, B les autres ennemis du milieu `[R]` (Millenium, 2014).
 
 ## dedale-antique-calcidragon
 
 - Le calcidragon doit être vaincu trois fois : il se relève deux fois avec toute sa vie `[V]` (CGW ; FFXIV Info/Prima ; Millenium ; Gamer Escape).
 - Même sol que les Cloaques : dalles surélevées, poison par moments `[V]` (CGW ; Thonky ; Gamer Escape).
-- Des squelettes, les Platinals, apparaissent pendant les deux premières vies : il faut les tuer, et loin les uns des autres `[V]` (CGW ; Gamer Escape ; Prima ; Millenium). Les tanks les emmènent chacun au bout d'une rangée de dalles `[V]` (Prima ; Gamer Escape ; Millenium).
+- Des squelettes, les Platinals, apparaissent pendant les deux premières vies : il faut les tuer, et loin les uns des autres `[V]` (CGW ; Gamer Escape ; Prima ; Millenium). Le dragon ne doit pas mourir avant eux `[V]` (Prima ; Gamer Escape). Les tanks les emmènent chacun au bout d'une rangée de dalles `[V]` (Prima ; Gamer Escape ; Millenium).
 - Quand le dragon tombe, les Platinals se relèvent et marchent vers lui : chacun de ceux qui l'atteignent inflige de lourds dégâts à toute l'alliance ; deux Platinals morts trop près l'un de l'autre repartent trop vite pour être arrêtés `[V]` (CGW ; Gamer Escape ; Prima ; Millenium). Chiffres divergents (1000 selon CGW, environ 1500 selon FFXIV Info) : non repris.
 - Troisième vie : des yeux putrescents remplacent les Platinals ; on les ignore et on finit le dragon, les tanks qui ne tiennent pas le boss les gardent sur eux `[V]` (CGW ; Gamer Escape ; FFXIV Info/Prima ; Millenium).
 - Vague de ténèbres (*Dark Wave*) : zone autour du boss, à intervalles ; les joueurs à distance restent en retrait `[R]` (Gamer Escape seul ; le nom français est celui de la ligne Action 736, non rattachée au boss par les données : `[?]` pour le nom).
@@ -155,9 +158,9 @@ Le Couloir des Lamentations : trois atomos, un par équipe.
 ## dedale-antique-thanatos
 
 - Thanatos est fantomatique : on ne peut le blesser qu'avec l'effet Alignement astral (*Astral Realignment*) `[V]` (CGW ; Gamer Escape ; Thonky ; Prima). Description de l'effet dans le jeu : les dégâts infligés sont réduits de moitié, mais il devient possible d'attaquer les êtres fantomatiques `[O]` (Status 398).
-- Trois pots magiques, amis, au bord de la salle, donnent cet effet à une équipe à la fois : A d'abord, puis B, puis C, et ainsi de suite `[V]` (CGW pour A en premier ; Gamer Escape pour l'ordre complet ; Millenium pour A en premier). L'effet dure une minute `[V]` (Gamer Escape ; Prima) ; il passe à l'équipe suivante une dizaine de secondes avant la fin `[R]` (Gamer Escape).
+- Trois pots magiques, amis, au bord de la salle, donnent cet effet à une équipe à la fois : A d'abord `[V]` (CGW ; Gamer Escape ; Millenium), puis B, puis C, et ainsi de suite `[R]` (Gamer Escape seul pour la suite de l'ordre). L'effet dure une minute `[V]` (Gamer Escape ; Prima) ; il passe à l'équipe suivante une dizaine de secondes avant la fin `[R]` (Gamer Escape).
 - Avec l'effet : frapper Thanatos. Sans l'effet : tuer les ennemis qui apparaissent (sabloms, Nemesis) `[V]` (CGW ; Thonky ; Gamer Escape ; Prima).
-- Les pots se soignent ; si les trois meurent, plus personne ne peut blesser le boss : échec `[V]` (CGW ; Gamer Escape ; FFXIV Info ; Thonky dit qu'un seul pot détruit suffit à priver d'effet : divergence, la fiche dit de n'en perdre aucun).
+- Les pots se soignent ; si les trois meurent, plus personne ne peut blesser le boss : échec `[V]` (CGW ; Gamer Escape ; FFXIV Info ; Thonky dit qu'un seul pot détruit suffit à priver tout le monde d'effet, FFXIV Info que l'équipe du pot mort ne peut plus blesser le boss : divergence, la fiche dit de n'en perdre aucun).
 - Les sabloms avancent vers un pot et le frappent ; quand une ligne rouge relie des ennemis à un pot, Thanatos tire ce pot vers lui avec une chaîne et le tue s'il l'atteint : tuer ces ennemis tout de suite et soigner le pot, qui retourne alors à sa place `[V]` (CGW ; Gamer Escape ; FFXIV Info ; Thonky).
 - Tank : celui qui a l'effet prend le boss ; quand l'effet passe à une autre équipe, son tank reprend le boss. Thanatos frappe en zone devant lui : le tourner dos au groupe et aux pots `[R]` (CGW ; Gamer Escape pour la relève avec Provocation).
 - Ne pas engager le combat avant que l'équipe A soit là : certains de ses joueurs manqueraient le premier effet `[R]` (CGW).
@@ -170,10 +173,10 @@ Le Couloir des Flammes : trois vassago et un bombo allagois au centre.
 
 - Chaque équipe prend un vassago : A celui de gauche (sud-ouest), B celui du nord, C celui de droite (sud-est) `[V]` (CGW ; Gamer Escape ; Thonky).
 - Ne pas attaquer le bombo allagois du centre tant que les trois vassago vivent `[V]` (Gamer Escape ; Thonky ; Prima). On ne peut le blesser qu'ensuite selon CGW et FFXIV Info ; il explose s'il est trop frappé selon Gamer Escape : même consigne.
-- Le bombo grossit avec le temps et finit par exploser et mettre toute l'alliance K.-O. `[V]` (CGW ; Millenium).
+- Le bombo grossit et finit par exploser et mettre toute l'alliance K.-O. `[V]` (CGW ; Millenium). Pourquoi il grossit diverge : avec le temps (Millenium), quand un ballon atteint le centre (CGW).
 - Tenir les vassago éloignés les uns des autres et du centre `[V]` (Gamer Escape ; Thonky). Le tank se place devant le sien pour qu'il ne parte pas au centre `[R]` (CGW).
 - Les vassago frappent en cône devant eux sans annonce : seuls les tanks se tiennent devant `[R]` (CGW).
-- Par deux fois, les vassago lancent une grande zone qui laisse une flaque de lave : le tank déplace alors le sien, dans le sens des aiguilles d'une montre `[V]` pour la flaque et le déplacement (Gamer Escape ; FFXIV Info), `[R]` pour le sens (Gamer Escape).
+- Par deux fois, les vassago lancent une grande zone qui laisse une flaque de lave : le tank déplace alors le sien, dans le sens des aiguilles d'une montre `[V]` pour la flaque et le déplacement (Gamer Escape ; FFXIV Info), `[R]` pour « deux fois » et pour le sens (Gamer Escape seul).
 - Des ballons allagois et des napalmos allagois apparaissent : les tuer en priorité, napalmo d'abord, ballon ensuite, vassago en dernier `[V]` (CGW ; FFXIV Info/Prima). Ce qu'ils font diverge (ils gagnent le centre et font grossir ou exploser le bombo) ; la consigne est la même.
 - Une fois les trois vassago morts, tuer vite le bombo `[V]` (CGW ; Gamer Escape ; Thonky ; FFXIV Info).
 - Un vassago dont la vie est très en dessous de celle du mieux portant devient invulnérable : extrêmement rare `[R]` (CGW).
@@ -182,10 +185,12 @@ Le Couloir des Flammes : trois vassago et un bombo allagois au centre.
 
 - Écrabouillement (*Trounce*) : un cône très long devant le boss ; on le tient au nord, tourné vers le mur `[R]` (Gamer Escape) ; `[V]` pour « au bord de la salle, dos au groupe » avec Millenium. Dans les données : cône de 100 de portée, 3 s d'incantation (Action 1755) `[O]`.
 - Des géants d'acier apparaissent : les tanks qui ne tiennent pas le boss les prennent et les tiennent tournés loin des joueurs et des comètes (ils frappent en cône devant eux et abîment les comètes) `[V]` (CGW ; Gamer Escape ; Prima ; Millenium).
-- Quatre tours aux coins de la salle (nord-ouest, nord-est, sud-ouest, sud-est) `[R]` (Gamer Escape). L'électricité du sol blesse tout le monde en continu ; un joueur par tour l'active quand elle s'allume (rouge) pour limiter ces dégâts `[V]` (Gamer Escape ; Prima ; Millenium ; CGW). Qui s'en charge diverge (un DPS à distance ou un soigneur selon CGW, un tank selon Prima et Millenium). Aujourd'hui cette mécanique est d'ordinaire ignorée `[R]` (CGW).
+- Quatre tours aux coins de la salle (nord-ouest, nord-est, sud-ouest, sud-est) `[R]` (Gamer Escape). L'électricité du sol blesse tout le monde en continu ; un joueur par tour l'active quand elle s'allume (rouge) pour limiter ces dégâts `[V]` (Gamer Escape ; Prima ; Millenium ; CGW). Qui s'en charge diverge (un DPS à distance ou un soigneur selon CGW, un tank selon Prima et Millenium). Avec trois tanks dans l'alliance, « un tank par tour » n'est plus possible : la fiche retient CGW. En groupe ordinaire, cette mécanique peut être ignorée `[R]` (CGW).
 - Des Puroboros (bombes) vont vers les tours et s'y font exploser : les tuer avant `[V]` (CGW ; Gamer Escape ; Prima ; Millenium).
 - Comètes : quelques joueurs reçoivent une marque verte au-dessus de la tête ; une comète tombe sur eux et reste au sol. La poser à l'écart du boss, hors de son cercle de ciblage : une comète posée dedans ne protège pas `[V]` (CGW ; Gamer Escape ; Thonky ; Prima).
 - Météore écliptique (*Ecliptic Meteor*) : le béhémoth se dresse sur ses pattes arrière et crie (« GRRRAAAAGRRH ! ») ; chacun doit avoir une comète entre lui et le boss, sinon K.-O. `[V]` (CGW ; Gamer Escape ; Thonky ; Prima ; Millenium). L'attaque détruit les comètes `[R]` (Gamer Escape). Dans les données : 10 s d'incantation (Action 1756) `[O]`.
+- Où poser la comète diverge : loin du centre et pas sous le boss (Gamer Escape), au bord du cercle central (Prima), dans la zone centrale (Millenium) ; tous s'accordent sur « pas sous le béhémoth ». Une fois tombée, s'en écarter `[R]` (Prima).
+- Priorités divergentes : les bombes avant les géants (FFXIV Info) ; les Puroboros moins importants que les géants (CGW). La fiche ne tranche pas.
 - Si toutes les comètes sont détruites avant le Météore, c'est l'échec `[V]` (CGW ; FFXIV Info).
 - Tornades au bord de la salle : ne pas rester dedans `[R]` (Gamer Escape).
 - Les quatre excroissances aux coins du Hall du Sauvage, sur la carte, sont prises pour les quatre tours `[?]` (lecture de la carte, cohérente avec les points cardinaux de Gamer Escape).
@@ -196,13 +201,13 @@ Le Couloir des Flammes : trois vassago et un bombo allagois au centre.
 - Trois dalles au bord de la salle, une par équipe : A à l'ouest, B au sud, C à l'est `[V]` (Gamer Escape ; Thonky ; CGW dit A à gauche, B au centre, C à droite). Chaque équipe repère la sienne avant le combat `[V]` (CGW ; Millenium). Pendant le combat, elles sont recouvertes de lave et se découvrent juste avant Brasier ancien `[V]` (Gamer Escape ; Millenium).
 - Brasier ancien (*Ancient Flare*) : Phlégéthon va au centre et incante ; chaque équipe court sur sa dalle. Avec assez de joueurs sur chacune (quatre au moins selon Prima), une barrière se forme et protège ; sinon toute l'alliance est mise K.-O. `[V]` (CGW ; Gamer Escape ; Thonky ; Prima). Rester au centre avec le boss tue `[R]` (Gamer Escape). Dans les données : 7 s d'incantation (Action 1730) `[O]`.
 - Il le lance deux fois ; les seuils de vie divergent (40 à 50 % puis 5 à 15 % selon CGW ; environ 60 % puis 30 % selon Gamer Escape) : non repris. Si la seconde incantation commence avec très peu de vie, les groupes préfèrent parfois achever le boss `[R]` (CGW).
-- Après la barrière, un géant d'acier apparaît sur chaque dalle : le tank le tient dos à son équipe, on le tue, puis on retourne au boss `[V]` (CGW ; Gamer Escape ; Thonky ; Prima).
-- Zones au sol, toutes annoncées, de plus en plus nombreuses au fil du combat `[V]` (Gamer Escape ; FFXIV Info ; CGW) : Tranchant du vide (*Vacuum Slash*), des cônes ; Flamme de Megiddo (*Megiddo Flame*), des cercles en ligne ; Tranchant abyssal (*Abyssal Slash*), des arcs `[R]` pour les noms (Thonky), `[O]` pour leur traduction.
+- Après la barrière, un géant d'acier apparaît sur chaque dalle : le tank le tient dos à son équipe, on le tue, puis on retourne au boss `[V]` (CGW ; Gamer Escape ; Thonky ; Prima), une fois la barrière disparue `[R]` (Thonky) : le centre blesse encore juste après l'attaque `[R]` (Gamer Escape).
+- Zones au sol, toutes annoncées, de plus en plus nombreuses au fil du combat `[V]` (Gamer Escape ; FFXIV Info ; CGW) : Tranchant du vide (*Vacuum Slash*), des cônes ; Flamme de Megiddo (*Megiddo Flame*), des cercles en ligne ; Tranchant abyssal (*Abyssal Slash*), des arcs `[R]` pour les noms et leur forme (Thonky seul), `[O]` pour leur traduction. Gamer Escape décrit quatre formes sans les nommer, dont une grande zone de 150°, non reprise.
 - Phlégéthon frappe aussi devant lui sans annonce : seuls les tanks se tiennent devant `[R]` (CGW).
-- Griffes de fer : elles attrapent un joueur et l'immobilisent ; les tuer pour le libérer `[V]` (CGW ; Gamer Escape ; Thonky ; Prima).
+- Griffes de fer : elles attrapent un joueur et l'immobilisent ; les tuer pour le libérer `[V]` (CGW ; Gamer Escape ; Thonky ; Prima). Divergences non reprises : un groupe de griffes annonce Brasier ancien (Prima ; Millenium) ; la barrière se crée en tuant trois griffes (FFXIV Info, seul contre tous).
 - Tenir le boss sur la dalle B plutôt qu'au centre lui fait perdre du temps à revenir avant Brasier ancien : facultatif `[R]` (CGW).
 - Les soigneurs peuvent tirer à eux un retardataire avec Secours (*Rescue*) `[R]` (CGW).
-- Place des dalles dans le schéma : ouest, sud, est de la salle ronde du Hall du Valeureux, l'entrée étant au sud `[?]` pour la position exacte (la carte du jeu ne dessine pas les dalles).
+- Place des dalles dans le schéma : ouest, sud, est de la salle ronde du Hall du Valeureux ; que l'entrée soit au sud est une lecture de la carte `[?]`, comme la position exacte (la carte du jeu ne dessine pas les dalles).
 
 ## dedale-antique-limites
 
