@@ -11,7 +11,7 @@ fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour"]
+liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour", "game.instances.arche-du-neant.carrefour"]
 ---
 
 Les raids en alliance (*Alliance Raids*) réunissent 24 joueurs en 3 groupes de 8. Chaque série compte 3 raids, à faire dans l'ordre ; ils sont optionnels pour l'épopée, à une exception : la série de niveau 50 (Tour de Cristal, *Crystal Tower*), qui fait partie du scénario d'après le wiki `[R]`. Fonctionnement : [[game.systemes.raids.raids-alliance]].
@@ -37,6 +37,8 @@ Guide du premier raid : [[game.instances.dedale-antique.carrefour]].
 | Dun Scaith | 60 | 235 |
 
 Quête de départ : « Les pirates des cieux » (*Sky Pirates*), marchand inquiet (*Unquiet Trader*), Ishgard `[O]`.
+
+Guide du premier raid : [[game.instances.arche-du-neant.carrefour]].
 
 ### Retour à Ivalice (*Return to Ivalice*)
 | Raid (FR) | Niv. | IL min |

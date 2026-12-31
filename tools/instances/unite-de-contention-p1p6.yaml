@@ -1,0 +1,458 @@
+# Unité de contention P1P6 (Containment Bay P1T6) : Sophia, en normal et en extrême.
+# Sources : sources/game/instances-unite-de-contention-p1p6.md. Aucune des deux versions n'a été refaite.
+# Une version irréelle a existé (6.3) : elle n'est plus jouable, la fiche n'en parle pas.
+# Attention, la règle des liens s'inverse : en normal on va du côté qui en a le moins, en extrême du côté qui en a le plus.
+# Schémas : la carte du jeu montre la plate-forme, de 7 à 93 en largeur et de 18 à 82 en hauteur dans le recadrage
+# (côté 9 ; une unité du jeu vaut environ 2,2). Ce qu'une source situe et ce qui n'est qu'un exemple :
+# voir l'ancre « sophia-schemas » des sources.
+brouillon: true
+slug: unite-de-contention-p1p6
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 183
+    deblocage:
+      - texte: "C'est le deuxième défi d'une série facultative, ouverte après l'épopée de Heavensward. Il faut avoir fait le précédent, l'Unité de contention S1P7, puis la quête « Un coup de poker dangereux » (The Fate of Stars), qui contient d'après un guide un combat en solo."
+        fiab: V
+        source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+      - {quete: 67868}
+    boss:
+      - id: sophia
+        nom: {fr: "Sophia", en: "Sophia"}
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Avec les barrières"
+            phases: [normal-vent-foudre, normal-tete, normal-charge, normal-cercles, normal-foudre]
+          - titre: "Les trois démiurges"
+            phases: [normal-demiurges, normal-bascules]
+          - titre: "La plate-forme penche"
+            phases: [normal-glissade, normal-double-quasar, normal-paires, normal-fin]
+
+  extreme:
+    mission: 184
+    deblocage:
+      - texte: "Il faut avoir réussi la version normale."
+        fiab: O
+        source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-noms"
+      - {quete: 67869}
+      - texte: "D'après un guide, la quête se termine sans avoir à gagner le combat : elle ouvre seulement le défi. Formez un groupe d'avance avec la Recherche d'équipe (Party Finder). On peut aussi y aller à un niveau supérieur, sans synchronisation (option « Sans restriction » : votre niveau n'est alors pas abaissé) ; ce guide-ci décrit le combat joué au niveau 60."
+        fiab: R
+        source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    boss:
+      - id: sophia
+        nom: {fr: "Sophia", en: "Sophia"}
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Sophia et ses doubles"
+            phases: [extreme-trois-attaques, extreme-gnose, extreme-bras, extreme-doubles]
+          - titre: "Les trois démiurges"
+            phases: [extreme-demiurges, extreme-moitie, extreme-bascules]
+          - titre: "La balance"
+            phases: [extreme-cercles, extreme-glissade, extreme-charge, extreme-tir, extreme-paires, extreme-doubles-tir, extreme-doubles-paires]
+
+phases:
+  # --- normal
+  normal-vent-foudre:
+    titre: "Éloignez-vous, puis revenez à ses pieds"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 17, r_ext: 40}
+      surs: [{x: 50, y: 50, r: 17}]
+      roles: {tank: [[50, 62], [41.5, 58.5]], soin: [[38, 50], [62, 50]], dps: [[41.5, 41.5], [50, 38], [58.5, 41.5], [58.5, 58.5]]}
+    consignes:
+      tank: {long: "Deux attaques se suivent. Méga Vent (Aero III) frappe tout autour de Sophia et repousse : reculez. Aussitôt après, Méga Foudre (Thunder III) frappe en anneau : revenez à ses pieds. Le schéma montre ce second temps. D'après un guide, tenez Sophia vers le bord sud : l'anneau couvre alors moins de terrain.", court: "Vent : loin. Foudre : à ses pieds"}
+      soin: {long: "Deux attaques se suivent. Méga Vent (Aero III) frappe tout autour de Sophia et repousse : restez loin. Aussitôt après, Méga Foudre (Thunder III) frappe en anneau : courez à ses pieds, ou tenez-vous très loin si vous y êtes déjà. Le schéma montre ce second temps.", court: "Vent : loin. Foudre : à ses pieds"}
+      dps: {long: "Deux attaques se suivent. Méga Vent (Aero III) frappe tout autour de Sophia et repousse : écartez-vous. Aussitôt après, Méga Foudre (Thunder III) frappe en anneau : revenez à ses pieds, même si vous attaquez de loin. Le schéma montre ce second temps.", court: "Vent : loin. Foudre : à ses pieds"}
+
+  normal-tete:
+    titre: "La tête disparaît : cherchez-la"
+    quand: "Quand la tête sous Sophia n'est plus là"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 64, y: 50}
+      dangers:
+        - {forme: bande, x1: 30, y1: 18, x2: 30, y2: 82, largeur: 38}
+      objets: [{x: 30, y: 24, etiquette: "la tête"}]
+      roles: {tank: [[64, 63], [75, 58]], soin: [[84, 38], [86, 60]], dps: [[60, 36], [72, 36], [77, 47], [76, 70]]}
+    consignes:
+      tous: {long: "Sophia se tient sur une grande tête, Barbelo. Quand cette tête disparaît, elle reparaît au bord nord ou au bord sud et tire une très large ligne droite, Rosée de lumière (Light Dew). Rien n'est dessiné au sol. Faites tourner votre caméra jusqu'à la voir, puis sortez de devant elle. D'après un guide, une réplique de Sophia l'annonce : « Ô ma fille, que ma lumière t'anime ! ». Le côté montré par le schéma est un exemple.", court: "Trouvez la tête, sortez de devant elle"}
+
+  normal-charge:
+    titre: "Sophia disparaît : elle va charger"
+    quand: "Quand Sophia n'est plus là"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 14, y: 35}
+      dangers:
+        - {forme: bande, x1: 7, y1: 35, x2: 93, y2: 35, largeur: 34}
+      fleches: [[26, 35, 78, 35]]
+      roles: {tank: [[20, 60], [32, 62]], soin: [[44, 62], [66, 62]], dps: [[26, 74], [40, 74], [56, 70], [76, 70]]}
+    consignes:
+      tous: {long: "Sophia reparaît au bord est ou au bord ouest, puis traverse la plate-forme en ligne droite, Charge (Onrush). Elle balaie la moitié nord ou la moitié sud : regardez où elle est, et passez dans l'autre moitié sans attendre, car rien n'est dessiné au sol. Être touché vous fait subir plus de dégâts pendant un moment. Le côté montré par le schéma est un exemple.", court: "Repérez-la, passez dans l'autre moitié"}
+
+  normal-cercles:
+    titre: "Des cercles sous des joueurs : courez loin"
+    quand: "Quasar, première forme"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 50, y: 66}
+      dangers:
+        - {forme: cercle, x: 26, y: 34, r: 14}
+        - {forme: cercle, x: 40, y: 38, r: 14}
+      fleches: [[56, 40, 70, 46]]
+      roles: {tank: [[62, 68], [74, 72]], soin: [[80, 36], [84, 60]], dps: [[70, 32], [72, 58], [88, 28], [88, 48]]}
+    consignes:
+      tank: {long: "Quasar fait apparaître des cercles sous des joueurs. Plus on est loin de ces cercles, moins on a mal. Si vous en avez un, partez à l'opposé dès qu'il est posé. Sinon, éloignez-vous aussi.", court: "Loin des cercles"}
+      soin: {long: "Quasar fait apparaître des cercles sous des joueurs. Plus on est loin de ces cercles, moins on a mal : partez tous dans la même direction, puis soignez le groupe.", court: "Loin des cercles, puis soin de groupe"}
+      dps: {long: "Quasar fait apparaître des cercles sous des joueurs. Plus on est loin de ces cercles, moins on a mal : arrêtez d'attaquer et courez à l'opposé, avec les autres.", court: "Loin des cercles, tous ensemble"}
+
+  normal-foudre:
+    titre: "Un cône devant elle, un coup sur tous"
+    quand: "Entre les autres attaques, tout le combat"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 180, ouverture: 90, rayon: 34}
+      fleches: [[52, 62, 66, 54]]
+      roles: {tank: [[74, 52], [36, 40]], soin: [[36, 28], [64, 28]], dps: [[44, 33], [56, 33], [62, 42], [26, 34]]}
+    consignes:
+      tank: {long: "Extra Foudre (Thunder II) frappe en cône devant Sophia : tournez-la dos au groupe et faites un pas de côté pendant l'incantation. À un autre moment, Chintamani (Cintamani) blesse tout le monde, sans qu'on puisse l'éviter.", court: "Dos au groupe, et un pas de côté"}
+      soin: {long: "Restez derrière Sophia ou sur son côté : Extra Foudre (Thunder II) frappe en cône devant elle. Chintamani (Cintamani) blesse tout le groupe sans qu'on puisse l'éviter : soin de groupe.", court: "Derrière elle ; soin après Chintamani"}
+      dps: {long: "Restez derrière Sophia ou sur son côté : Extra Foudre (Thunder II) frappe en cône devant elle. Chintamani (Cintamani) blesse tout le groupe sans qu'on puisse l'éviter.", court: "Derrière elle ou sur le côté"}
+
+  normal-demiurges:
+    titre: "Trois ennemis à tuer dans l'ordre"
+    quand: "Après Ciel nébuleux, quand Sophia devient intouchable"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 80, y: 66, r: 11}
+      objets:
+        - {x: 48, y: 44, etiquette: "second"}
+        - {x: 80, y: 66, etiquette: "troisième"}
+        - {x: 24, y: 62, etiquette: "premier"}
+      roles: {tank: [[24, 50], [63, 76]], soin: [[38, 72], [60, 58]], dps: [[38, 38], [48, 32], [58, 38], [36, 48]]}
+    consignes:
+      tank: {long: "Ciel nébuleux (Cloudy Heavens) met sur tous Peine de mort-vivant (Eternal Doom) : qui est mis K.-O., ou garde l'effet jusqu'au bout, devient un zombi qui attaque ses alliés. Battre les trois démiurges l'enlève. Partagez-vous le premier et le troisième. Gardez le troisième au bord : il laisse sous lui une flaque de glace, Anneau de douleur (Ring of Pain).", court: "Le troisième au bord, avec sa glace"}
+      soin: {long: "Ciel nébuleux (Cloudy Heavens) met sur tous Peine de mort-vivant (Eternal Doom) : qui est mis K.-O., ou garde l'effet jusqu'au bout, devient un zombi qui attaque ses alliés. Gardez tout le monde en vie. Quand le second lance Étincelle divine (Divine Spark), tournez-lui le dos, sinon vous attaquez vos alliés. Restez hors des flaques de glace.", court: "Étincelle divine : tournez le dos"}
+      dps: {long: "L'ordre : le second, qui soigne les autres ; le troisième, à la lance ; le premier, au bouclier. Quand le second lance Étincelle divine (Divine Spark), tournez-lui le dos. Le premier se protège devant et derrière avec Kenoma vertical (Vertical Kenoma), ou sur les côtés avec Kenoma horizontal (Horizontal Kenoma) : ne le frappez pas de là, ou vous serez repoussé. Dans le doute, arrêtez-vous un instant.", court: "Le second, le troisième, le premier"}
+
+  normal-bascules:
+    titre: "Deux bascules, puis un grand coup"
+    quand: "Après les démiurges"
+    fiab: R
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      fleches: [[66, 38, 14, 38], [14, 62, 66, 62]]
+      surs: [{x: 82, y: 50, r: 9}]
+      roles: {tank: [[88, 28], [78, 28]], soin: [[88, 72], [78, 72]], dps: [[88, 39], [77, 39], [88, 61], [77, 61]]}
+    consignes:
+      tank: {long: "La plate-forme penche d'un côté, puis aussitôt de l'autre, et vous glissez. D'après un guide, c'est la gauche d'abord : attendez au bord droit, à l'est, et vous reviendrez à peu près à votre place. Suit Balance de la sagesse (the Scales of Wisdom), un coup sur tout le groupe, plus fort s'il reste des démiurges. À partir de là, les barrières ont disparu.", court: "Attendez au bord est"}
+      soin: {long: "La plate-forme penche d'un côté, puis aussitôt de l'autre, et vous glissez. D'après un guide, c'est la gauche d'abord : attendez au bord droit, à l'est. Suit Balance de la sagesse (the Scales of Wisdom), un coup sur tout le groupe : protections avant, soin de groupe après. À partir de là, les barrières ont disparu.", court: "Au bord est, puis soin de groupe"}
+      dps: {long: "La plate-forme penche d'un côté, puis aussitôt de l'autre, et vous glissez. D'après un guide, c'est la gauche d'abord : attendez au bord droit, à l'est. Évitez de glisser à travers les flaques de glace. Suit Balance de la sagesse (the Scales of Wisdom), un coup sur tout le groupe. À partir de là, les barrières ont disparu.", court: "Attendez au bord est"}
+
+  normal-glissade:
+    titre: "Ne pas tomber : allez où il y a le moins de liens"
+    quand: "Quasar, seconde forme : des liens partent de Sophia"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 48, y: 50}
+      objets:
+        - {x: 10, y: 5, etiquette: "2 liens"}
+        - {x: 87, y: 5, etiquette: "1 lien"}
+      fleches: [[36, 34, 14, 34], [36, 66, 14, 66]]
+      roles: {tank: [[88, 21], [88, 54.2]], soin: [[88, 37.6], [88, 70.8]], dps: [[84, 29.3], [84, 45.9], [84, 62.5], [84, 79.1]]}
+    consignes:
+      tous: {long: "La plate-forme est comme une balance, avec un plateau à l'est et un à l'ouest. Des liens partent de Sophia vers eux : chaque lien annonce un météore, donc du poids. Le côté le plus lourd descend et tout le monde glisse vers lui ; sans barrières, on tombe. Comptez les liens, allez du côté qui en a le moins, et attendez tout au bord : vous glisserez loin, mais vous resterez sur la plate-forme. D'après un guide, un météore bleu pèse autant que trois orange : si vous en voyez un, fuyez-le. Un joueur tombé peut être ranimé, d'après ce même guide.", court: "Côté qui a le moins de liens, au bord"}
+
+  normal-double-quasar:
+    titre: "Les deux Quasar à la suite"
+    quand: "Troisième partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 44, y: 44, r: 14}
+        - {forme: cercle, x: 54, y: 56, r: 14}
+      objets:
+        - {x: 10, y: 5, etiquette: "2 liens"}
+        - {x: 87, y: 5, etiquette: "1 lien"}
+      fleches: [[60, 40, 76, 40]]
+      roles: {tank: [[88, 21], [88, 54.2]], soin: [[88, 37.6], [88, 70.8]], dps: [[84, 29.3], [84, 45.9], [84, 62.5], [84, 79.1]]}
+    consignes:
+      tous: {long: "Les deux formes se suivent : des cercles sous des joueurs, puis la plate-forme penche. Regardez tout de suite où sont les liens. D'après un guide, restez vers le milieu jusqu'à ce que les cercles soient posés, puis courez au bord du côté qui a le moins de liens : vous fuyez les cercles et vous vous placez pour la glissade d'un seul mouvement.", court: "Cercles au milieu, puis bon bord"}
+
+  normal-paires:
+    titre: "Un blanc avec un noir"
+    quand: "Quand quatre joueurs sont entourés d'un cercle"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs:
+        - {x: 24, y: 40, r: 11}
+        - {x: 76, y: 60, r: 11}
+      roles: {tank: [[50, 63], [80.7, 60]], soin: [[28.7, 40], [62, 36]], dps: [[19.3, 40], [71.3, 60], [38, 62], [38, 36]]}
+    consignes:
+      tous: {long: "Purification discordante (Dischordant Cleansing) : deux joueurs reçoivent un cercle blanc, deux un cercle noir, et ces cercles rétrécissent. Un blanc doit se coller à un noir : les deux s'annulent. Chaque paire reste à l'écart de l'autre. Qui reste seul prend des dégâts et un effet gênant : des dégâts continus, ou des soins reçus plus faibles. Si vous n'avez pas de cercle, laissez-leur la place.", court: "Blanc + noir, chaque paire à part"}
+
+  normal-fin:
+    titre: "Un démiurge revient"
+    quand: "Vers la fin du combat"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-normal"
+    consignes:
+      tank: {long: "Un des trois démiurges reparaît, avec les mêmes attaques qu'avant. Le tank qui ne tient pas Sophia le prend et l'éloigne du groupe. Toutes les attaques déjà vues reviennent : la plate-forme peut encore pencher, comptez toujours les liens.", court: "Le second tank prend le démiurge"}
+      soin: {long: "Un des trois démiurges reparaît, avec les mêmes attaques qu'avant. Si c'est le second, tournez-lui le dos à Étincelle divine (Divine Spark). La plate-forme peut encore pencher : comptez toujours les liens avant de vous poser pour soigner.", court: "Comptez toujours les liens"}
+      dps: {long: "Un des trois démiurges reparaît, avec les mêmes attaques qu'avant. Si Sophia n'a presque plus de vie, ignorez-le et finissez-la. Sinon, tuez-le pour être tranquille. La plate-forme peut encore pencher : comptez toujours les liens.", court: "Sophia presque battue ? Finissez-la"}
+
+  # --- extrême
+  extreme-trois-attaques:
+    titre: "Trois attaques à connaître par cœur"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 34}
+      fleches: [[52, 33, 66, 41]]
+      roles: {tank: [[74, 46], [36, 58]], soin: [[36, 72], [64, 72]], dps: [[44, 64], [56, 64], [63, 57], [26, 62]]}
+    consignes:
+      tank: {long: "Il n'y a aucune barrière, du début à la fin. Extra Foudre (Thunder II) : un cône devant Sophia ; tournez-la dos au groupe et faites un pas de côté. Méga Foudre (Thunder III) : un anneau ; restez à ses pieds. Méga Vent (Aero III) : un cercle qui repousse ; reculez. Les deux foudres ne sont plus dessinées au sol : lisez le nom de l'attaque. Le schéma montre Extra Foudre.", court: "Cône : côté. Anneau : pieds. Vent : loin"}
+      soin: {long: "Il n'y a aucune barrière, du début à la fin. Extra Foudre (Thunder II) : un cône devant Sophia ; restez derrière elle. Méga Foudre (Thunder III) : un anneau ; courez à ses pieds. Méga Vent (Aero III) : un cercle qui repousse ; éloignez-vous. Les deux foudres ne sont plus dessinées au sol : lisez le nom de l'attaque. Le schéma montre Extra Foudre.", court: "Cône : dos. Anneau : pieds. Vent : loin"}
+      dps: {long: "Il n'y a aucune barrière, du début à la fin. Extra Foudre (Thunder II) : un cône devant Sophia ; restez derrière elle. Méga Foudre (Thunder III) : un anneau ; courez à ses pieds. Méga Vent (Aero III) : un cercle qui repousse ; éloignez-vous. Les deux foudres ne sont plus dessinées au sol : lisez le nom de l'attaque. Le schéma montre Extra Foudre.", court: "Cône : dos. Anneau : pieds. Vent : loin"}
+
+  extreme-gnose:
+    titre: "La tête dans un coin : courez vers elle"
+    quand: "Quand la tête sous Sophia n'est plus là"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 50, y: 66}
+      objets: [{x: 86, y: 14, etiquette: "la tête"}]
+      fleches: [[56, 40, 26, 66]]
+      roles: {tank: [[72, 26], [63, 32]], soin: [[81, 30], [87, 39]], dps: [[73, 36], [78, 45], [66, 43], [69, 53]]}
+    consignes:
+      tous: {long: "La grande tête, Barbelo, quitte Sophia et reparaît dans un coin. Elle lance Gnose (Gnosis), qui pousse tout le monde très loin d'elle. Courez vers elle, devant elle, pour être poussé en travers de la plate-forme et non par-dessus bord. Vous pouvez aussi annuler la poussée : Portée de bras (Arm's Length) pour les tanks et les DPS physiques, Stoïcisme (Surecast) pour les soigneurs et les mages. Le coin du schéma est un exemple.", court: "Courez vers la tête"}
+
+  extreme-bras:
+    titre: "Lueur verte : le tank ; puis tout le groupe"
+    quand: "Très souvent, tout le combat"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    consignes:
+      tank: {long: "Une lueur verte entoure Sophia : Bras de la sagesse (Arms of Wisdom), un coup très fort sur le tank qui la tient, avec une petite poussée. Aucune barre d'incantation ne l'annonce. Utilisez une protection et ne soyez jamais dos au vide. Le coup affaiblit votre résistance à la foudre : l'autre tank prend Sophia avec Provocation (Provoke), à chaque fois.", court: "Lueur verte : protection, puis échange"}
+      soin: {long: "Une lueur verte entoure Sophia : Bras de la sagesse (Arms of Wisdom), un coup très fort sur le tank, sans barre d'incantation. Soignez-le aussitôt. Chintamani (Cintamani) blesse aussi tout le groupe deux ou trois fois de suite, sans incantation : gardez des soins de groupe et des protections pour ce moment.", court: "Vert : le tank. Chintamani : le groupe"}
+      dps: {long: "Une lueur verte entoure Sophia : Bras de la sagesse (Arms of Wisdom), un coup très fort sur le tank. D'après un guide, il touche aussi ses voisins : ne restez pas collé à lui. Chintamani (Cintamani) blesse tout le groupe deux ou trois fois de suite, sans qu'on puisse l'éviter : si vous avez une protection de groupe, c'est le moment.", court: "Loin du tank ; protégez le groupe"}
+
+  extreme-doubles:
+    titre: "Les doubles répètent ses attaques"
+    quand: "Quand quatre Sophia sombres apparaissent autour de vous"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 70, y: 32, r_int: 17, r_ext: 32}
+        - {forme: anneau, x: 30, y: 68, r_int: 17, r_ext: 32}
+        - {forme: cercle, x: 30, y: 32, r: 17}
+        - {forme: cercle, x: 70, y: 68, r: 17}
+      surs: [{x: 70, y: 32, r: 17}, {x: 30, y: 68, r: 17}]
+      objets:
+        - {x: 70, y: 32, etiquette: "foudre"}
+        - {x: 30, y: 68, etiquette: "foudre"}
+        - {x: 30, y: 32, etiquette: "vent"}
+        - {x: 70, y: 68, etiquette: "vent"}
+      roles: {tank: [[61, 32], [39, 68]], soin: [[79, 32], [21, 68]], dps: [[70, 23], [70, 45], [30, 59], [30, 80]]}
+    consignes:
+      tous: {long: "Les Aion teleos, quatre doubles invincibles, attendent autour de la plate-forme. Quand Sophia lance une attaque, un lien la relie à certains d'entre eux : ils la retiennent. À Exécution (Execute), tous la relancent en même temps. Repérez les doubles reliés pendant une foudre : l'abri est là. Méga Foudre (Thunder III), deux doubles : à leurs pieds, comme sur le schéma. Extra Foudre (Thunder II), un seul double : derrière lui, ou dans un coin sans double d'après un guide. N'allez jamais vers ceux qui ont retenu Méga Vent (Aero III), ils vous jetteraient dehors.", court: "L'abri : le double qui a pris la foudre"}
+
+  extreme-demiurges:
+    titre: "Trois démiurges, et le temps compté"
+    quand: "Après Ciel nébuleux, quand Sophia part au nord"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 50, y: 25}
+      dangers:
+        - {forme: cercle, x: 20, y: 68, r: 11}
+      objets:
+        - {x: 52, y: 52, etiquette: "second"}
+        - {x: 20, y: 68, etiquette: "troisième"}
+        - {x: 80, y: 60, etiquette: "premier"}
+      roles: {tank: [[20, 56], [80, 48]], soin: [[36, 70], [66, 68]], dps: [[41, 48], [52, 41], [63, 48], [52, 65]]}
+    consignes:
+      tank: {long: "Ciel nébuleux (Cloudy Heavens) met sur tous Peine de mort-vivant (Eternal Doom) : à la fin de l'effet, ou si l'on est mis K.-O., on devient un zombi qui attaque ses alliés. Un tank prend le premier démiurge, l'autre le troisième : décidez-le avant, les guides ne sont pas d'accord sur qui prend lequel. Amenez le troisième au bord, tourné vers l'extérieur : il y laissera ses flaques de glace, Anneau de douleur (Ring of Pain).", court: "Un chacun ; le troisième au bord"}
+      soin: {long: "Ciel nébuleux (Cloudy Heavens) met sur tous Peine de mort-vivant (Eternal Doom) : à la fin de l'effet, ou si l'on est mis K.-O., on devient un zombi qui attaque ses alliés. Gardez le groupe en vie, restez hors des flaques de glace et de la ligne tracée par le troisième, Épieu gnostique (Gnostic Spear). Le temps est compté : attaquez aussi quand vous le pouvez.", court: "Hors de la glace et des lignes"}
+      dps: {long: "L'ordre : le second, qui soigne les autres ; le troisième, à la lance ; le premier, au bouclier. Il faut les battre tous les trois avant la fin de Peine de mort-vivant (Eternal Doom). Contre le premier, regardez ses boucliers : Kenoma vertical (Vertical Kenoma) couvre devant et derrière, Kenoma horizontal (Horizontal Kenoma) les côtés. Frapper un bouclier vous repousse, attaques de zone comprises : dans le doute, arrêtez.", court: "Le second, le troisième, le premier"}
+
+  extreme-moitie:
+    titre: "À la moitié de leur vie, un gros coup chacun"
+    quand: "Quand un démiurge approche de la moitié de sa vie"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 34, y: 58, angle: 225, ouverture: 270, rayon: 26}
+      objets:
+        - {x: 34, y: 58, etiquette: "troisième"}
+        - {x: 80, y: 56, etiquette: "premier"}
+      roles: {tank: [[35, 47], [80, 44]], soin: [[56, 30], [66, 36]], dps: [[44, 48], [53, 42], [42, 38], [46, 28]]}
+    consignes:
+      tank: {long: "Le troisième lance Diatribe gnostique (Gnostic Rant) : il frappe partout sauf dans son dos. Tournez-le vers l'extérieur, puis passez derrière lui. Le premier lance Infusion (Infusion), une charge en ligne droite sur un joueur : écartez-vous de cette ligne si elle n'est pas pour vous.", court: "Troisième : passez dans son dos"}
+      soin: {long: "Le second lance Étincelle divine (Divine Spark) : tournez-lui le dos. Le troisième lance Diatribe gnostique (Gnostic Rant) : mettez-vous dans son dos. Le premier lance Infusion (Infusion), une charge en ligne sur un joueur. Beaucoup de groupes le laissent la prendre seul : il devient un zombi quelque temps, mais ne meurt pas. Remontez sa vie ensuite.", court: "Dos tourné, puis dans son dos"}
+      dps: {long: "Le second lance Étincelle divine (Divine Spark) : tournez-lui le dos. Le troisième lance Diatribe gnostique (Gnostic Rant) : mettez-vous dans son dos, seul endroit épargné. Le premier lance Infusion (Infusion), une charge en ligne sur un joueur : si c'est vous, écartez-vous des autres et prenez-la seul, vous deviendrez un zombi un moment mais ne mourrez pas. Un guide préfère qu'on la partage : demandez au groupe.", court: "Dos tourné, puis dans son dos"}
+
+  extreme-bascules:
+    titre: "Tous au bord est"
+    quand: "Dès que les trois démiurges sont battus"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      fleches: [[66, 38, 14, 38], [14, 62, 66, 62]]
+      surs: [{x: 82, y: 50, r: 9}]
+      roles: {tank: [[88, 28], [78, 28]], soin: [[88, 72], [78, 72]], dps: [[88, 39], [77, 39], [88, 61], [77, 61]]}
+    consignes:
+      tank: {long: "La plate-forme penche vers l'ouest, puis aussitôt vers l'est, toujours dans cet ordre. Attendez au bord est : vous glissez à l'ouest, puis vous revenez. Ailleurs, vous tombez. Suit Balance de la sagesse (the Scales of Wisdom), un coup sur tout le groupe, qui peut être mortel s'il reste un démiurge en vie.", court: "Au bord est, avant la première bascule"}
+      soin: {long: "La plate-forme penche vers l'ouest, puis aussitôt vers l'est, toujours dans cet ordre. Attendez au bord est : vous glissez à l'ouest, puis vous revenez. Suit Balance de la sagesse (the Scales of Wisdom), un coup sur tout le groupe : protections pendant la glissade, soin de groupe après.", court: "Au bord est, puis soin de groupe"}
+      dps: {long: "La plate-forme penche vers l'ouest, puis aussitôt vers l'est, toujours dans cet ordre. Attendez au bord est : vous glissez à l'ouest, puis vous revenez. Ne vous placez pas en face d'une flaque de glace. Suit Balance de la sagesse (the Scales of Wisdom), un coup sur tout le groupe, qui peut être mortel s'il reste un démiurge en vie.", court: "Au bord est, avant la première bascule"}
+
+  extreme-cercles:
+    titre: "Premier Quasar : il ne penche pas"
+    quand: "Juste après Balance de la sagesse, puis avec les doubles"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 84, y: 28, r: 20}
+      fleches: [[70, 36, 40, 66]]
+      roles: {tank: [[38, 58], [28, 56]], soin: [[14, 62], [24, 66]], dps: [[34, 68], [14, 74], [24, 77], [44, 76]]}
+    consignes:
+      tous: {long: "Les liens sont là, mais les deux côtés pèsent autant : un météore bleu contre trois orange. La plate-forme ne bouge pas. À la place, des cercles tombent sous les joueurs, et font d'autant moins mal qu'on est loin. Rassemblez-vous dans un coin, attendez que les cercles soient posés, puis courez au coin opposé. Si Sophia perd assez de vie avant, cette étape est sautée. La même attaque revient plus tard, pendant que les doubles sont là : fuyez alors vers l'abri.", court: "Groupés dans un coin, puis à l'opposé"}
+
+  extreme-glissade:
+    titre: "Ne pas tomber : fuyez le météore bleu"
+    quand: "À chaque Quasar suivant"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 48, y: 50}
+      objets:
+        - {x: 10, y: 5, etiquette: "1 bleu"}
+        - {x: 87, y: 5, etiquette: "2 orange"}
+      fleches: [[36, 34, 14, 34], [36, 66, 14, 66]]
+      roles: {tank: [[74, 26], [84, 26]], soin: [[74, 42], [84, 42]], dps: [[74, 58], [84, 58], [74, 74], [84, 74]]}
+    consignes:
+      tous: {long: "Attention, la règle s'inverse par rapport au normal. Un météore bleu pèse trois, un orange un seul, et la plate-forme penche toujours vers le bleu. Deux questions. De quel côté ? Celui qui a le plus de liens ; à égalité, celui qui n'a pas le bleu. À quelle distance ? Comptez tous les liens. Total pair : on glisse presque d'un bout à l'autre, attendez tout au bord. Total impair : on glisse des trois quarts, tenez-vous à mi-chemin entre le centre et le bord, ou un peu plus loin, mais jamais plus près du centre : le schéma montre ce cas. Dans le doute, tout au bord : vous ne tomberez pas. Ne comptez pas sur Portée de bras (Arm's Length) : les guides se contredisent.", court: "À l'opposé du bleu ; pair : au bord"}
+
+  extreme-charge:
+    titre: "Glissade et charge en même temps"
+    quand: "Quasar, quand Sophia disparaît"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 13, y: 65}
+      dangers:
+        - {forme: bande, x1: 7, y1: 65, x2: 93, y2: 65, largeur: 34}
+      objets:
+        - {x: 10, y: 5, etiquette: "1 bleu"}
+        - {x: 87, y: 5, etiquette: "1 orange"}
+      fleches: [[76, 32, 20, 32]]
+      roles: {tank: [[90, 23]], soin: [[90, 32]], dps: [[90, 41]]}
+    consignes:
+      tous: {long: "Même règle qu'avant pour l'est ou l'ouest. En plus, Sophia se place à un bord et va traverser la moitié nord ou la moitié sud avec Charge (Onrush). Trouvez d'abord le bon côté et la bonne distance, puis tenez-vous dans la moitié où elle n'est pas. Le schéma montre deux liens, un nombre pair : tout le groupe attend au ras du bord, et trois joueurs seulement y sont dessinés.", court: "Bon côté, puis moitié sans Sophia"}
+
+  extreme-tir:
+    titre: "Glissade et tir de la tête"
+    quand: "Quasar, quand la tête disparaît"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 59, y: 50}
+      dangers:
+        - {forme: bande, x1: 34, y1: 18, x2: 34, y2: 82, largeur: 38}
+      objets:
+        - {x: 10, y: 5, etiquette: "1 bleu"}
+        - {x: 87, y: 5, etiquette: "2 orange"}
+        - {x: 34, y: 24, etiquette: "la tête"}
+      fleches: [[54, 66, 12, 66]]
+      roles: {tank: [[71.5, 21], [71.5, 54.2]], soin: [[71.5, 37.6], [71.5, 70.8]], dps: [[75.5, 29.3], [75.5, 45.9], [75.5, 62.5], [75.5, 79.1]]}
+    consignes:
+      tous: {long: "La tête, Barbelo, reparaît au nord ou au sud, du côté où vous allez glisser, et tire Rosée de lumière (Light Dew) à votre arrivée. Glissade longue (liens en nombre pair) : partez du bord, vous la dépassez. Glissade courte (nombre impair) : ne partez pas du bord, vous vous arrêteriez devant elle ; partez à mi-chemin entre le centre et le bord, comme sur le schéma. Plus tard, Sophia charge en même temps : ajoutez la règle précédente, et prenez la moitié où elle n'est pas. Si vous hésitez, le bord : mieux vaut prendre le tir que tomber.", court: "Impair : ne partez pas du bord"}
+
+  extreme-paires:
+    titre: "Blanc et noir : chacun son partenaire"
+    quand: "Quand tous les joueurs sont entourés d'un cercle"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      surs:
+        - {x: 50, y: 28, r: 10}
+        - {x: 50, y: 72, r: 10}
+        - {x: 26, y: 50, r: 10}
+        - {x: 74, y: 50, r: 10}
+      roles: {tank: [[45.4, 28], [45.4, 72]], soin: [[26, 45.4], [74, 45.4]], dps: [[54.6, 28], [54.6, 72], [26, 54.6], [74, 54.6]]}
+    consignes:
+      tank: {long: "Purification discordante (Dischordant Cleansing), que les joueurs appellent souvent Sin and Punishment : cette fois tout le monde a un cercle. Tanks et soigneurs ont une couleur, les DPS l'autre. Retrouvez le DPS convenu avant le combat. Les places d'usage, d'après les guides qui les donnent : le tank principal devant Sophia, le second tank derrière. Ne la tournez plus à ce moment : tous se repèrent sur elle.", court: "Avec votre DPS ; ne la tournez plus"}
+      soin: {long: "Purification discordante (Dischordant Cleansing), que les joueurs appellent souvent Sin and Punishment : cette fois tout le monde a un cercle. Tanks et soigneurs ont une couleur, les DPS l'autre. Retrouvez le DPS convenu avant le combat. Les places d'usage, d'après les guides qui les donnent : un soigneur de chaque côté de Sophia. D'après un guide, deux joueurs de la même couleur ensemble blessent tout le groupe.", court: "Avec votre DPS, sur le côté"}
+      dps: {long: "Purification discordante (Dischordant Cleansing), que les joueurs appellent souvent Sin and Punishment : cette fois tout le monde a un cercle. Les DPS ont une couleur, tanks et soigneurs l'autre. Retrouvez le tank ou le soigneur convenu avant le combat, et restez collés jusqu'à ce que les cercles disparaissent. D'après un guide, deux joueurs de la même couleur ensemble blessent tout le groupe. Juste après, attendez-vous à Gnose (Gnosis) ou à une glissade.", court: "Avec votre tank ou votre soigneur"}
+
+  extreme-doubles-tir:
+    titre: "Les doubles, avec la tête en plus"
+    quand: "Au deuxième passage des doubles"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 30, y: 63, r_int: 17, r_ext: 34}
+        - {forme: cercle, x: 30, y: 30, r: 17}
+        - {forme: cercle, x: 70, y: 68, r: 17}
+        - {forme: bande, x1: 73, y1: 18, x2: 73, y2: 82, largeur: 38}
+      surs: [{x: 30, y: 63, r: 17}]
+      objets:
+        - {x: 30, y: 63, etiquette: "foudre"}
+        - {x: 84, y: 21, etiquette: "la tête"}
+        - {x: 70, y: 35, etiquette: "foudre"}
+        - {x: 70, y: 68, etiquette: "vent"}
+        - {x: 30, y: 30, etiquette: "vent"}
+      roles: {tank: [[30, 51], [38.5, 54.5]], soin: [[42, 63], [18, 63]], dps: [[21.5, 54.5], [19, 72.5], [30, 77.5], [41, 72.5]]}
+    consignes:
+      tank: {long: "Comme la première fois : repérez les deux doubles reliés pendant Méga Foudre (Thunder III), ce sont les abris. Mais avant Exécution (Execute), la tête reparaît au bord et vise l'un des deux avec Rosée de lumière (Light Dew). Allez à l'autre. Entre-temps, une lueur verte annonce Bras de la sagesse (Arms of Wisdom) : échangez Sophia.", court: "L'abri que la tête ne vise pas"}
+      soin: {long: "Comme la première fois : repérez les deux doubles reliés pendant Méga Foudre (Thunder III), ce sont les abris. Mais avant Exécution (Execute), la tête reparaît au bord et vise l'un des deux avec Rosée de lumière (Light Dew). Allez à l'autre. Chintamani (Cintamani) frappe le groupe à l'apparition des doubles : préparez vos soins.", court: "L'abri que la tête ne vise pas"}
+      dps: {long: "Comme la première fois : repérez les deux doubles reliés pendant Méga Foudre (Thunder III), ce sont les abris. Mais avant Exécution (Execute), la tête reparaît au bord et vise l'un des deux avec Rosée de lumière (Light Dew). Cherchez-la, et allez à l'autre abri.", court: "L'abri que la tête ne vise pas"}
+
+  extreme-doubles-paires:
+    titre: "Cercles, paires, puis derrière le double"
+    quand: "Au troisième passage des doubles, avant que tout recommence"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-p1p6.md#sophia-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 32, y: 34, angle: 135, ouverture: 90, rayon: 34}
+        - {forme: cercle, x: 70, y: 32, r: 17}
+        - {forme: cercle, x: 70, y: 68, r: 17}
+        - {forme: cercle, x: 30, y: 72, r: 17}
+      objets:
+        - {x: 32, y: 34, etiquette: "foudre"}
+        - {x: 70, y: 32, etiquette: "vent"}
+        - {x: 70, y: 68, etiquette: "vent"}
+        - {x: 30, y: 72, etiquette: "vent"}
+      roles: {tank: [[40, 23], [30, 23]], soin: [[20, 23], [11, 30]], dps: [[21, 33], [11, 40], [21, 43], [11, 50]]}
+    consignes:
+      tous: {long: "Un seul double retient Extra Foudre (Thunder II), les trois autres Méga Vent (Aero III). L'abri est derrière le premier, ou dans un coin sans double d'après un guide. Allez d'abord à l'opposé : Quasar pose des cercles sous vous, sans faire pencher la plate-forme. Courez ensuite vers l'abri. Mettez-vous par paires, un blanc avec un noir, puis passez tout de suite derrière le double avant Exécution (Execute). Ensuite, le combat reprend aux glissades, dans le même ordre. D'après un guide, s'il dure trop, les cercles deviennent tous d'une seule couleur et le groupe est perdu.", court: "À l'opposé, paires, puis derrière lui"}
