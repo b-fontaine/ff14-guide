@@ -10,8 +10,10 @@
 #                    recadrage et les petites sont à 39 % du centre.
 #   Amon           : Le Dernier rideau (l1r2/07), rayon ≈ 2,8 %.
 #   Xande          : Trône impérial (l1r2/07), rayon ≈ 2,9 %.
+# Les trois passages sans boss sont recadrés sur la salle que la carte de leur étage nomme (MapMarker, [O]) :
+#   Marches de l'ascension (l1r2/02, 50.0, 54.9), La Torsade (l1r2/04, 50.0, 30.4), Sacristie dorée (l1r2/06, 50.0, 30.4).
 # Pas de trajet : le parcours traverse sept cartes et aucun guide lu ne le décrit.
-# Les schémas sont indicatifs. Seul celui de Glasya Labolas place des repères : les lettres A, B et C sont posées
+# Les schémas sont indicatifs. Seul celui de Glasya Labolas place les équipes : A, B et C sont posées
 # sur les petites plates-formes du nord-ouest, du sud et du nord-est, lecture de « en haut à gauche, en bas au
 # centre, en haut à droite » (CGW) sur la carte du jeu.
 # Dans une alliance, chaque équipe n'a qu'un tank : « le tank qui tient le boss » est l'un des trois,
@@ -26,7 +28,7 @@ difficultes:
   normal:
     mission: 102
     deblocage:
-      - texte: "Raid à 24 joueurs : trois équipes de 8 (1 tank, 2 soigneurs, 5 DPS). C'est le deuxième des trois raids de la Tour de Cristal, une série que l'épopée oblige à finir depuis le patch 5.3."
+      - texte: "Chaque équipe compte 1 tank, 2 soigneurs et 5 DPS. C'est le deuxième des trois raids de la Tour de Cristal, une série que l'épopée oblige à finir depuis le patch 5.3."
         fiab: O
         source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
       - texte: "Il faut d'abord avoir fini le premier raid, La Tour de Cristal - Dédale antique (The Labyrinth of the Ancients), puis la quête « Le point sur la Tour » (For Prosperity), donnée par G'raha Tia à Mor Dhona."
@@ -37,34 +39,43 @@ difficultes:
         fiab: O
         source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
     boss:
+      - id: marches
+        passage: true
+        nom: {fr: "les Marches de l'ascension", en: "The Ladder of Ascension"}
+        salle: {x: 50, y: 54.9, cote: 10, carte: "l1r2/02"}
+        phases: [essentiel-raid, chemin-marches]
       - id: scylla
         nom: {fr: "Scylla", en: "Scylla"}
         salle: {x: 50, y: 30.9, cote: 10, carte: "l1r2/03"}
         parties:
           - titre: "L'essentiel"
-            phases: [essentiel-raid, scylla-essentiel]
-          - titre: "Le chemin jusqu'au boss"
-            phases: [chemin-marches]
+            phases: [scylla-essentiel]
           - titre: "Le combat"
             phases: [scylla-violette, scylla-bleue-rouge, scylla-brasier, scylla-batons, scylla-point-du-jour, scylla-renforts]
+      - id: torsade
+        passage: true
+        nom: {fr: "la Torsade", en: "The Braid"}
+        salle: {x: 50, y: 30.4, cote: 10, carte: "l1r2/04"}
+        phases: [chemin-torsade]
       - id: glasya-labolas
         nom: {fr: "Glasya Labolas", en: "Glasya Labolas"}
         salle: {x: 50, y: 30.4, cote: 12, carte: "l1r2/05"}
         parties:
           - titre: "L'essentiel"
             phases: [glasya-essentiel]
-          - titre: "Le chemin jusqu'au boss"
-            phases: [chemin-torsade]
           - titre: "Le combat"
             phases: [glasya-attaques, glasya-ouvriers, glasya-ecuyers, glasya-plateformes, glasya-fin]
+      - id: sacristie
+        passage: true
+        nom: {fr: "la Sacristie dorée", en: "The Golden Sacristy"}
+        salle: {x: 50, y: 30.4, cote: 10, carte: "l1r2/06"}
+        phases: [chemin-sacristie]
       - id: amon
         nom: {fr: "Amon", en: "Amon"}
         salle: {x: 50.1, y: 30.4, cote: 9, carte: "l1r2/07"}
         parties:
           - titre: "L'essentiel"
             phases: [amon-essentiel]
-          - titre: "Le chemin jusqu'au boss"
-            phases: [chemin-sacristie]
           - titre: "Le combat"
             phases: [amon-sorts, amon-produits, amon-kumkums, amon-bombe, amon-crapauds, amon-rappel]
       - id: xande
@@ -84,13 +95,13 @@ phases:
     fiab: R
     source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
     consignes:
-      tank: {long: "Vous êtes le seul tank de votre équipe, et il y a trois équipes, que le wiki appelle A, B et C. D'après lui, les trois tanks gardent active leur posture de tank (l'action qui attire les ennemis sur eux). Dans les guides, l'un tient le boss et les deux autres prennent les ennemis qui arrivent en renfort. Les équipes ont parfois des tâches séparées : restez avec la vôtre.", court: "3 tanks : un au boss, deux aux renforts"}
-      soin: {long: "Trois équipes de 8, que le wiki appelle A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un pilier, un ennemi par équipe) : restez avec la vôtre et soignez-la d'abord.", court: "Restez avec votre équipe, soignez-la"}
-      dps: {long: "Trois équipes de 8, que le wiki appelle A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un pilier, un ennemi par équipe) : restez avec la vôtre et faites comme elle.", court: "Restez avec votre équipe"}
+      tank: {long: "Vous êtes le seul tank de votre équipe, et il y a trois équipes, A, B et C. D'après le wiki, les trois tanks gardent active leur posture de tank (l'action qui attire les ennemis sur eux). Dans les guides, l'un tient le boss et les deux autres prennent les ennemis qui arrivent en renfort. Les équipes ont parfois des tâches séparées : restez avec la vôtre.", court: "3 tanks : un au boss, deux aux renforts"}
+      soin: {long: "Trois équipes de 8 : A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un pilier, un ennemi par équipe) : restez avec la vôtre et soignez-la d'abord.", court: "Restez avec votre équipe, soignez-la"}
+      dps: {long: "Trois équipes de 8 : A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un pilier, un ennemi par équipe) : restez avec la vôtre et faites comme elle.", court: "Restez avec votre équipe"}
 
   chemin-marches:
     titre: "Les Marches de l'ascension"
-    quand: "Avant Scylla"
+    quand: "Premier passage"
     fiab: R
     source: "sources/game/instances-tour-de-syrcus.md#syrcus-chemin"
     consignes:
@@ -100,7 +111,7 @@ phases:
 
   chemin-torsade:
     titre: "La Torsade"
-    quand: "Avant Glasya Labolas"
+    quand: "Entre Scylla et Glasya Labolas"
     fiab: R
     source: "sources/game/instances-tour-de-syrcus.md#syrcus-chemin"
     consignes:
@@ -110,7 +121,7 @@ phases:
 
   chemin-sacristie:
     titre: "La Sacristie dorée"
-    quand: "Avant Amon"
+    quand: "Entre Glasya Labolas et Amon"
     fiab: V
     source: "sources/game/instances-tour-de-syrcus.md#syrcus-chemin"
     consignes:
@@ -134,8 +145,12 @@ phases:
     source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
     consignes:
       tank: {long: "Le tank qui tient le boss garde Scylla au milieu de la salle (ou au nord, selon les groupes). D'après le wiki, les orbes suivent les DPS et les soigneurs. Si un orbe violet vous suit, emmenez-le à un pilier de foudre.", court: "Scylla au milieu ; orbe au pilier"}
-      soin: {long: "Un orbe violet (foudre) vous suit : emmenez-le à un pilier de foudre, ce qui le charge. D'après le wiki, chaque pilier a besoin de trois orbes et un repère rouge montre qu'il est plein ; un orbe violet qui n'atteint aucun pilier explose au bout d'une quinzaine de secondes et blesse lourdement tout le raid. Toujours d'après lui, chaque équipe a son pilier : A à gauche, B au centre, C à droite.", court: "Orbe violet : au pilier de foudre"}
-      dps: {long: "Un orbe violet (foudre) vous suit : emmenez-le à un pilier de foudre, ce qui le charge. D'après le wiki, chaque pilier a besoin de trois orbes et un repère rouge montre qu'il est plein ; un orbe violet qui n'atteint aucun pilier explose au bout d'une quinzaine de secondes et blesse lourdement tout le raid. Toujours d'après lui, chaque équipe a son pilier : A à gauche, B au centre, C à droite.", court: "Orbe violet : au pilier de foudre"}
+      soin: {long: "Un orbe violet (foudre) vous suit : emmenez-le à un pilier de foudre, ce qui le charge. D'après le wiki, chaque pilier a besoin de trois orbes et un repère rouge montre qu'il est plein ; un orbe violet qui n'atteint aucun pilier explose au bout d'une quinzaine de secondes et blesse lourdement tout le raid. Toujours d'après lui, chaque équipe a son pilier.", court: "Orbe violet : au pilier de foudre"}
+      dps: {long: "Un orbe violet (foudre) vous suit : emmenez-le à un pilier de foudre, ce qui le charge. D'après le wiki, chaque pilier a besoin de trois orbes et un repère rouge montre qu'il est plein ; un orbe violet qui n'atteint aucun pilier explose au bout d'une quinzaine de secondes et blesse lourdement tout le raid. Toujours d'après lui, chaque équipe a son pilier.", court: "Orbe violet : au pilier de foudre"}
+    equipes:
+      A: {long: "D'après le wiki, votre pilier de foudre est celui de gauche.", court: "pilier de gauche"}
+      B: {long: "D'après le wiki, votre pilier de foudre est celui du centre.", court: "pilier du centre"}
+      C: {long: "D'après le wiki, votre pilier de foudre est celui de droite.", court: "pilier de droite"}
 
   scylla-bleue-rouge:
     titre: "L'orbe bleu et l'orbe rouge"
@@ -230,21 +245,22 @@ phases:
     fiab: V
     source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
     schema:
-      # pas de repère « boss » ici : il s'affiche avec la lettre B, qui se confondrait avec l'équipe B
+      boss: {x: 50, y: 50}
       dangers:
         - {forme: cercle, x: 50, y: 50, r: 24}
       surs:
         - {x: 16, y: 31, r: 6}
         - {x: 50, y: 90, r: 6}
         - {x: 84, y: 31, r: 6}
-      objets:
-        - {x: 16, y: 31, etiquette: "A"}
-        - {x: 50, y: 90, etiquette: "B"}
-        - {x: 84, y: 31, etiquette: "C"}
+      equipes: {A: [[16, 31]], B: [[50, 90]], C: [[84, 31]]}
     consignes:
-      tank: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. D'après le wiki, l'équipe A arrive en haut à gauche, la B en bas au centre, la C en haut à droite. Sur chaque petite plate-forme, prenez les drones-clefs (Spanner-rook), puis passez à la suivante avec votre équipe ; les tremplins ne vont que dans un sens. Après trois ou quatre plates-formes, tout le monde revient au centre.", court: "Téléporteur, puis drones-clefs"}
-      soin: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. D'après le wiki, l'équipe A arrive en haut à gauche, la B en bas au centre, la C en haut à droite. Restez avec votre équipe de plate-forme en plate-forme ; les tremplins ne vont que dans un sens. Le boss frappe parfois une petite plate-forme d'une décharge électrique qui blesse lourdement : soignez aussitôt.", court: "Téléporteur ; soignez votre équipe"}
-      dps: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. D'après le wiki, l'équipe A arrive en haut à gauche, la B en bas au centre, la C en haut à droite. Sur chaque petite plate-forme, tuez les drones-clefs (Spanner-rook), puis passez à la suivante avec votre équipe ; les tremplins ne vont que dans un sens. Après trois ou quatre plates-formes, tout le monde revient au centre.", court: "Téléporteur, puis tuez les drones"}
+      tank: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. Sur chaque petite plate-forme, prenez les drones-clefs (Spanner-rook), puis passez à la suivante avec votre équipe ; les tremplins ne vont que dans un sens. Après trois ou quatre plates-formes, tout le monde revient au centre.", court: "Téléporteur, puis drones-clefs"}
+      soin: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. Restez avec votre équipe de plate-forme en plate-forme ; les tremplins ne vont que dans un sens. Le boss frappe parfois une petite plate-forme d'une décharge électrique qui blesse lourdement : soignez aussitôt.", court: "Téléporteur ; soignez votre équipe"}
+      dps: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. Sur chaque petite plate-forme, tuez les drones-clefs (Spanner-rook), puis passez à la suivante avec votre équipe ; les tremplins ne vont que dans un sens. Après trois ou quatre plates-formes, tout le monde revient au centre.", court: "Téléporteur, puis tuez les drones"}
+    equipes:
+      A: {long: "D'après le wiki, vous arrivez sur la plate-forme en haut à gauche.", court: "en haut à gauche"}
+      B: {long: "D'après le wiki, vous arrivez sur la plate-forme en bas au centre.", court: "en bas au centre"}
+      C: {long: "D'après le wiki, vous arrivez sur la plate-forme en haut à droite.", court: "en haut à droite"}
 
   glasya-fin:
     titre: "La fin du combat"

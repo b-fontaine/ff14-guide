@@ -217,6 +217,7 @@ Dernier boss. Sources : CGW, Thonky, GameSkinny 2014.
 Ce que la fiche ne dit pas, faute de source ou de place dans le format :
 
 - Aucun trajet : sept cartes, une seule acceptée pour un trajet, et aucun guide ne décrit le parcours.
+- Les trois passages sans boss (Marches de l'ascension, La Torsade, Sacristie dorée) sont recadrés sur la salle que la carte de leur étage nomme (repères MapMarker du tableau de `syrcus-salles`) `[O]`.
 - Les schémas de Scylla, d'Amon et de Xande ne placent ni les piliers, ni les plates-formes, ni les attracteurs : aucune source lue ne donne leur position (les images de GameSkinny sont illisibles).
 - Les routes séparées des équipes en chemin (« separate routes » chez CGW) ne sont décrites par aucun guide lu pour ce raid.
 - Les pourcentages de vie et les durées viennent des guides (CGW pour la plupart) et n'ont pas été mesurés.
