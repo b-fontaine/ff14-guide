@@ -6,12 +6,12 @@ resume: "Les six séries de raids à 24 joueurs (niveaux 50 à 100) et le raid c
 tags: ["raids-en-alliance", "tour-de-cristal", "mhach", "ivalice", "yorha", "vanadiel", "liste"]
 publics: ["reprise", "extension", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-29
+maj: 2026-12-31
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes"]
+liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour"]
 ---
 
 Les raids en alliance (*Alliance Raids*) réunissent 24 joueurs en 3 groupes de 8. Chaque série compte 3 raids, à faire dans l'ordre ; ils sont optionnels pour l'épopée, à une exception : la série de niveau 50 (Tour de Cristal, *Crystal Tower*), qui fait partie du scénario d'après le wiki `[R]`. Fonctionnement : [[game.systemes.raids.raids-alliance]].
@@ -26,6 +26,8 @@ Les noms des séries en français sont ceux des catégories du journal de quête
 | La Tour de Cristal - Monde des Ténèbres (*The World of Darkness*) | 50 | 90 |
 
 Quête de départ : « L'héritage d'Allag » (*Legacy of Allag*), homme étrangement vêtu (*Outlandish Man*), Mor Dhona X:21.8 Y:8.1 `[R]` `[O]`.
+
+Guide du premier raid : [[game.instances.dedale-antique.carrefour]].
 
 ### Ombre de Mhach (*The Shadow of Mhach*)
 | Raid (FR) | Niv. | IL min |
