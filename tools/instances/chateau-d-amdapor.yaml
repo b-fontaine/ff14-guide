@@ -1,0 +1,504 @@
+# Le Château d'Amdapor : donjon facultatif de niveau 50 (normal) et donjon de niveau 50, IL 90 (brutal), deux
+# instances distinctes, sans Renforts. Sources : sources/game/instances-chateau-d-amdapor.md
+# (chateau-d-amdapor-noms, chateau-d-amdapor-normal, chateau-d-amdapor-brutal).
+# Aucune refonte trouvée : ni les résumés de patch lus (6.1 à 7.5) ni les pages des donjons n'en signalent.
+# Chaque version a trois cartes (f1d3/01 à /03, f1d7/01 à /03) ; le jeu ne rattache à la mission que la première.
+# Normal : la fiche prend la carte du 1er étage (`carte`), qui montre aussi le rez-de-chaussée en estompé ; le tracé
+# couvre ces deux étages et s'arrête au mur démonique, le 2e étage n'étant pas sur cette carte (limite du format : un
+# seul trajet, sur une seule carte). Les salles du premier et du dernier boss sont recadrées dans la carte de leur
+# étage (`salle.carte`).
+# Brutal : le tracé, sur la carte du rez-de-chaussée, s'arrête à Anchag ; les deux autres boss sont sur deux autres
+# cartes (`salle.carte`).
+# Trajets et salles : repères posés à l'œil sur ces cartes (2048 × 2048, SizeFactor 200). Aucun guide ne décrit le
+# tracé : interprétation de la carte, étiquetée « ? ». Aucun guide ne situe les boss, sauf Anantaboga (coordonnées du
+# Console Games Wiki) : les autres salles sont celles que nomment les objectifs du jeu (normal) ou les repères des
+# cartes (brutal), à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle. La place des statues d'Anantaboga est lue sur
+# la carte ; celle des statues d'Anchag, l'ouverture des cônes et la place des cercles ne viennent d'aucune source.
+brouillon: true
+slug: chateau-d-amdapor
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 14
+    carte: "f1d3/02"
+    deblocage:
+      - {texte: "Donjon facultatif : il n'est pas sur le chemin de l'épopée. Sa quête demande d'avoir terminé la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon) et le donjon Le Val d'Aurum (The Aurum Vale).", fiab: V, source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"}
+      - {quete: 66671}
+    trajet:
+      points:
+        # --- rez-de-chaussée (estompé sur la carte)
+        - [24.5, 50.0]   # 0 entrée (couloir de l'ouest)
+        - [29.0, 50.0]
+        - [30.8, 50.3]
+        - [30.8, 53.0]
+        - [30.8, 55.5]
+        - [32.0, 58.0]
+        - [35.0, 58.6]   # 6 long couloir du sud
+        - [38.5, 58.6]
+        - [42.0, 58.6]
+        - [45.5, 58.3]   # 9 salle ronde du sud-est
+        - [45.4, 56.6]
+        - [44.4, 54.9]   # 11 passage en biais vers l'Avant-cour
+        - [41.5, 54.7]
+        - [37.5, 54.5]
+        - [35.4, 53.0]
+        - [35.4, 51.0]
+        - [38.0, 50.4]   # 16 Avant-cour
+        - [41.5, 50.4]
+        - [44.5, 50.2]
+        - [48.5, 49.8]   # 19 Hall des Charognards : prêtre dément et flagelleur psychique, puis transport à l'étage
+        # --- 1er étage
+        - [46.0, 47.3]   # 20 arrivée supposée : petite partie de l'ouest
+        - [50.0, 47.3]
+        - [53.5, 47.8]
+        - [54.8, 49.8]
+        - [57.5, 50.0]
+        - [60.5, 50.3]
+        - [64.0, 50.3]
+        - [67.0, 50.3]
+        - [69.5, 50.3]   # 28 centre de la salle en croix
+        - [69.5, 46.0]
+        - [69.5, 42.0]
+        - [69.7, 39.0]
+        - [69.7, 35.0]   # 32 Transept sanglant : mur démonique
+      consignes:
+        tous: "Le donjon a trois étages et un boss au bout de chacun. La carte montre le rez-de-chaussée (à l'ouest, estompé) et le 1er étage ; le 2e étage n'y figure pas, et le trait s'arrête donc au deuxième boss. Rez-de-chaussée : de l'entrée, le chemin descend vers le sud, longe un long couloir vers l'est, puis revient par l'Avant-cour jusqu'au Hall des Charognards, la salle du premier boss. Les partisans déments (Lunatic Follower) incantent Appel du néant (Void Call) : s'ils vont au bout, un ennemi de plus arrive. Tuez-les en premier. Le boss vaincu, vous êtes transporté au 1er étage : traversez la grande salle en croix et prenez le bras du nord jusqu'au Transept sanglant, un long couloir étroit où attend le mur démonique. Au 2e étage, d'après un guide, trois succubes (Succubus) posent au sol des zones qui font très mal, et la troisième est accompagnée : avancez prudemment jusqu'à la Chambre de la Présence, la salle d'Anantaboga."
+        tank: "Les grands dullahans frappent fort en cône devant eux : tournez-les dos au groupe."
+      fiab: "?"
+      source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    boss:
+      - id: flagelleur
+        nom: {fr: "prêtre dément et flagelleur psychique", en: "Lunatic Priest and Psycheflayer"}
+        # Hall des Charognards : salle de l'est du rez-de-chaussée, x 44 à 53, y 46.5 à 53 de l'image ;
+        # recadrée dans la carte du rez-de-chaussée, où elle est nette.
+        salle: {x: 48.5, y: 49.8, cote: 10, carte: "f1d3/01"}
+        point: 19
+        phases: [pretre, flagelleur-sorts, marionnettes, megalithe]
+      - id: mur-demonique
+        nom: {fr: "mur démonique", en: "Demon Wall"}
+        # Transept sanglant : couloir du nord du 1er étage, x 68.7 à 70.7, y 30.5 à 39.5 de l'image.
+        # Dans le recadrage, la plate-forme va de x 40 à 60 et de y 5 à 95 ; mur supposé au nord.
+        salle: {x: 69.7, y: 35.0, cote: 10}
+        point: 32
+        phases: [mur-bandes, mur-repoussement, mur-sucoteurs]
+      - id: anantaboga
+        nom: {fr: "Anantaboga", en: "Anantaboga"}
+        # Chambre de la Présence : salle de l'ouest du 2e étage, x 48.5 à 53, y 47 à 52.5 de l'image (CGW : 11, 11).
+        # Les quatre points dessinés sur la carte sont lus comme les quatre statues.
+        salle: {x: 51.0, y: 49.8, cote: 8, carte: "f1d3/03"}
+        phases: [anan-souffles, anan-catastrophe, anan-hilote, anan-danse]
+
+  brutal:
+    mission: 29
+    autre_instance: true
+    deblocage:
+      - {texte: "Il faut avoir terminé le Château d'Amdapor en version normale et la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon).", fiab: V, source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"}
+      - {quete: 65966}
+    trajet:
+      points:
+        - [24.5, 50.0]   # 0 entrée (couloir de l'ouest)
+        - [29.0, 50.0]
+        - [30.5, 49.5]
+        - [30.5, 47.0]
+        - [30.5, 45.0]
+        - [30.5, 42.5]   # 5 salle du nord-ouest
+        - [33.0, 41.2]
+        - [37.0, 41.0]   # 7 longue galerie du nord
+        - [41.0, 41.0]
+        - [45.0, 41.0]
+        - [47.5, 42.0]   # 10 grande salle du nord-est
+        - [46.2, 43.6]
+        - [43.0, 45.0]   # 12 galerie du dessous, vers le sud-ouest
+        - [40.0, 45.5]
+        - [37.8, 46.2]
+        - [37.6, 48.0]
+        - [37.8, 50.0]   # 16 Jardin de la Désolation : Anchag
+      consignes:
+        tous: "Le donjon se fait en trois parties, sur trois cartes : le trait ne montre que la première, jusqu'à Anchag. En chemin, l'otyugh des fourrés (Hedgerow Ochu), une grosse plante, doit être vaincu pour que le passage s'ouvre, deux fois ; il appelle des renforts. Des lianes fouettent le chemin par endroits : leur coup, Taloche tentaculaire (Clearout), inflige Vulnérabilité augmentée à tout ce qu'il touche, vous comme les monstres. N'y restez pas ; un groupe aguerri y amène les ennemis pour les tuer plus vite. Après Anchag, d'après un guide, on monte par des racines jusqu'à l'étage : là, c'est le tréant épineux (Knotty Treant), un arbre, qu'il faut vaincre pour avancer, deux fois. Après le croque-mitaine vient la salle aux murs qui se referment, décrite avec Ferdiad."
+        soin: "Si le tank a reçu Vulnérabilité augmentée d'une liane, Guérison (Esuna) la retire d'après un guide de 2015 : à confirmer en jeu."
+      fiab: "?"
+      source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    boss:
+      - id: anchag
+        nom: {fr: "Anchag", en: "Anchag"}
+        # Jardin de la Désolation : salle rectangulaire, x 35.9 à 39.7, y 48 à 52 de l'image (aucun guide ne situe le boss).
+        salle: {x: 37.8, y: 50.0, cote: 8}
+        point: 16
+        phases: [anchag-rayon, anchag-statues, anchag-charge]
+      - id: croque-mitaine
+        nom: {fr: "croque-mitaine", en: "Boogyman"}
+        # Hall de l'Amertume : salle du nord de la carte du Deuxième étage, x 67.6 à 71.4, y 33.2 à 37.2 (aucun guide
+        # ne situe le boss).
+        salle: {x: 69.5, y: 35.2, cote: 8, carte: "f1d7/02"}
+        phases: [cm-invisible, cm-sacrifices, cm-double, cm-zones]
+      - id: ferdiad
+        nom: {fr: "Ferdiad", en: "Ferdiad"}
+        # Le Bal de sang : salle ronde du Sous-sol, centre 69.5, 72.4, rayon 1.9 de l'image (aucun guide ne situe le boss).
+        salle: {x: 69.5, y: 72.4, cote: 8, carte: "f1d7/03"}
+        parties:
+          - titre: "Avant : la salle aux murs"
+            phases: [murs]
+          - titre: "Ferdiad"
+            phases: [ferdiad-joker, ferdiad-bouffon, ferdiad-lames, ferdiad-final]
+
+phases:
+  # --- normal
+  pretre:
+    titre: "Le prêtre d'abord"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 68, y: 62, r: 6}
+      fleches: [[68, 62, 80, 64]]
+      roles: {tank: [[50, 38]], soin: [[68, 62]], dps: [[42, 54], [58, 54]]}
+    consignes:
+      tank: {long: "Le combat commence contre le prêtre dément (Lunatic Priest) seul. Il pose au sol des zones en cercle, Extra Feu du néant (Void Fire II) : sortez-en. Vers la moitié de sa vie, il incante Appel du néant (Void Call) et fait venir le flagelleur psychique (Psycheflayer), le vrai boss ; on ne peut pas l'en empêcher. Dès que le flagelleur apparaît, prenez-le sur vous et laissez le prêtre aux DPS. D'après deux guides, on peut aussi couper le sort de feu du prêtre en l'interrompant ou en l'étourdissant.", court: "Flagelleur arrivé : prenez-le"}
+      soin: {long: "Le combat commence contre le prêtre dément (Lunatic Priest) seul. Il pose au sol des zones en cercle, Extra Feu du néant (Void Fire II) : sortez-en. Vers la moitié de sa vie, il fait venir le flagelleur psychique (Psycheflayer), le vrai boss. Le tank change alors de cible : gardez un œil sur sa vie à ce moment-là.", court: "Cercles : sortez ; surveillez le tank"}
+      dps: {long: "Le combat commence contre le prêtre dément (Lunatic Priest) seul. Il pose au sol des zones en cercle, Extra Feu du néant (Void Fire II) : sortez-en. Vers la moitié de sa vie, il fait venir le flagelleur psychique (Psycheflayer), le vrai boss. Ne changez pas de cible : finissez d'abord le prêtre, au plus vite, puis passez au flagelleur.", court: "Finissez le prêtre d'abord"}
+
+  flagelleur-sorts:
+    titre: "Les sorts du flagelleur"
+    quand: "Dès qu'il est là"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    consignes:
+      tank: {long: "Méga Foudre du néant (Void Thunder III) : un gros coup sur vous seul, annoncé par une barre d'incantation d'environ quatre secondes. Lancez une action défensive, par exemple Rempart (Rampart), pendant l'incantation.", court: "Méga Foudre : action défensive"}
+      soin: {long: "Méga Foudre du néant (Void Thunder III) est un gros coup sur le tank : soignez-le juste après. Chancre (Canker) inflige Maladie à un joueur au hasard : il se déplace moins vite et les soins qu'il reçoit sont réduits. Retirez-la avec Guérison (Esuna). Cervelle déliquescente (Mind Melt) blesse plusieurs joueurs à la fois : enchaînez avec un soin de groupe.", court: "Maladie : Guérison (Esuna)"}
+      dps: {long: "Méga Foudre du néant (Void Thunder III) ne vise que le tank. Chancre (Canker) inflige Maladie à un joueur au hasard : si c'est vous, vous êtes ralenti et moins bien soigné jusqu'à ce que le soigneur la retire. Cervelle déliquescente (Mind Melt) blesse le groupe et ne s'évite pas.", court: "Ces sorts ne s'esquivent pas"}
+
+  marionnettes:
+    titre: "Les marionnettes"
+    quand: "Tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: bande, x1: 30, y1: 60, x2: 30, y2: 71, largeur: 8}
+      objets:
+        - {x: 30, y: 58, etiquette: "pierre"}
+        - {x: 70, y: 60, etiquette: "marbre"}
+      fleches: [[30, 68, 40, 70]]
+      roles: {tank: [[50, 50]], soin: [[52, 72]], dps: [[30, 68], [64, 66]]}
+    consignes:
+      tank: {long: "Le flagelleur anime des marionnettes, de pierre (Stone Marionette) et de marbre (Marble Marionette). Prenez-les sur vous dès qu'elles apparaissent, pour qu'elles n'aillent pas sur le soigneur. La marionnette de pierre frappe en ligne devant elle avec Éboulement (Rockslide) : sortez de la ligne.", court: "Marionnettes : prenez-les sur vous"}
+      soin: {long: "Le flagelleur anime des marionnettes, de pierre (Stone Marionette) et de marbre (Marble Marionette). La marionnette de marbre incante Oblitération (Obliterate), qui blesse le groupe : ajoutée aux sorts du flagelleur, elle fait monter les dégâts vite. Préparez un soin de groupe, et sortez de la ligne d'Éboulement (Rockslide) de la marionnette de pierre.", court: "Marionnettes : soins de groupe"}
+      dps: {long: "Le flagelleur anime des marionnettes, de pierre (Stone Marionette) et de marbre (Marble Marionette). Lâchez le flagelleur et tuez chaque marionnette dès qu'elle apparaît, puis revenez à lui. La marionnette de pierre frappe en ligne devant elle avec Éboulement (Rockslide) : sortez de la ligne. La marionnette de marbre incante Oblitération (Obliterate), qui blesse le groupe ; un guide conseille de l'interrompre si vous en avez le moyen.", court: "Tuez chaque marionnette aussitôt"}
+
+  megalithe:
+    titre: "La marionnette géante"
+    quand: "Vers la moitié de la vie du flagelleur"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    # Par où passe la géante : les sources divergent. Le schéma montre seulement l'idée : le groupe à l'écart du cercle.
+    schema:
+      boss: {x: 22, y: 50}
+      dangers:
+        - {forme: cercle, x: 68, y: 50, r: 24.5}
+      objets:
+        - {x: 68, y: 50, etiquette: "géante"}
+      fleches: [[48, 44, 32, 46], [48, 58, 32, 56]]
+      roles: {tank: [[16, 50]], soin: [[24, 66]], dps: [[26, 40], [30, 58]]}
+    consignes:
+      tank: {long: "Une marionnette de mégalithe (Megalith Marionette), géante, apparaît et traverse lentement la salle. Elle incante longuement, environ sept secondes, Brise-plaine (Plaincracker) : une très grande zone en cercle autour d'elle, qui fait très mal. N'essayez pas de la tuer. Amenez le flagelleur sur un côté de la salle, à l'écart d'elle (un guide précise : contre le mur de droite, près de la lanterne), et éloignez-vous d'elle dès que l'incantation commence. D'après un guide, elle disparaît quand le flagelleur meurt.", court: "Flagelleur au mur, loin de la géante"}
+      soin: {long: "Une marionnette de mégalithe (Megalith Marionette), géante, apparaît et traverse lentement la salle. Elle incante longuement, environ sept secondes, Brise-plaine (Plaincracker) : une très grande zone en cercle autour d'elle, qui fait très mal. Éloignez-vous d'elle dès que l'incantation commence, et soignez vite ceux qui ont été pris dedans.", court: "Brise-plaine : loin de la géante"}
+      dps: {long: "Une marionnette de mégalithe (Megalith Marionette), géante, apparaît et traverse lentement la salle. Elle incante longuement, environ sept secondes, Brise-plaine (Plaincracker) : une très grande zone en cercle autour d'elle, qui fait très mal. Ne la frappez pas : elle encaisse presque tout et, d'après un guide, disparaît quand le flagelleur meurt. Éloignez-vous d'elle pendant l'incantation et restez sur le flagelleur et les petites marionnettes.", court: "Ignorez la géante, fuyez son cercle"}
+
+  mur-bandes:
+    titre: "Les bandes sombres"
+    quand: "Dès le début, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    # Le schéma montre le premier temps : la bande du milieu, le groupe aux bords. Les flèches montrent le second
+    # temps : retour au milieu quand les bords s'assombrissent.
+    schema:
+      boss: {x: 50, y: 8}
+      dangers:
+        - {forme: bande, x1: 50, y1: 12, x2: 50, y2: 94, largeur: 8}
+      fleches: [[43, 34, 49, 34], [57, 46, 51, 46], [43, 58, 49, 58], [57, 70, 51, 70]]
+      roles: {tank: [[43, 26]], soin: [[57, 70]], dps: [[57, 46], [43, 58]]}
+    consignes:
+      tous: {long: "Liquéfaction (Liquefy) : le mur démonique couvre d'une bande sombre le milieu de la plate-forme, sur toute sa longueur, puis aussitôt après ses deux bords. Pour la première, tenez-vous juste à côté de la bande du milieu, sans aller jusqu'au bord de la plate-forme ; dès qu'elle a frappé, revenez au milieu pour éviter les deux autres. Les bandes blessent et gênent (Pesanteur ou Lenteur). L'ordre ne change jamais : milieu, bords, milieu, bords, puis Repoussement. Ne vous approchez pas trop du vide : la plate-forme est bordée de fosses, et y tomber tue sans retour possible au combat.", court: "À côté de la bande, puis au milieu"}
+
+  mur-repoussement:
+    titre: "Le Repoussement"
+    quand: "Après deux séries de bandes"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    schema:
+      boss: {x: 50, y: 8}
+      surs: [{x: 50, y: 40, r: 5}]
+      fleches: [[50, 48, 50, 66]]
+      roles: {tank: [[50, 24]], soin: [[50, 46]], dps: [[50, 32], [50, 39]]}
+    consignes:
+      tous: {long: "Repoussement (Repel) : le mur repousse tout le monde. Placez-vous au milieu de la plate-forme, dans l'axe, et cessez de bouger : depuis un bord, vous seriez jeté dans une fosse. Après chaque Repoussement, le mur avance et la place diminue ; s'il traverse toute la salle avant d'être vaincu, le groupe meurt. Juste après, la première bande sombre est toujours celle du milieu : décalez-vous de nouveau sur le côté.", court: "Repoussement : au milieu, immobile"}
+
+  mur-sucoteurs:
+    titre: "Les deux renforts"
+    quand: "Après le deuxième Repoussement"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    consignes:
+      tank: {long: "Deux suçoteurs de sang (Bloodlapper), de gros insectes, arrivent : prenez-les sur vous. Ils incantent Tempête de foudre (Thunderstorm), un cercle autour d'eux qui inflige Paralysie : interrompez l'incantation si vous en avez le moyen, sinon sortez du cercle. Une flaque sombre couvre aussi un bout de la plate-forme : n'y restez pas. Les bandes et le Repoussement continuent pendant ce temps.", court: "Prenez les deux insectes"}
+      soin: {long: "Deux suçoteurs de sang (Bloodlapper), de gros insectes, arrivent. Ils incantent Tempête de foudre (Thunderstorm), un cercle autour d'eux qui inflige Paralysie, qui fait parfois échouer vos actions : sortez du cercle. Une flaque sombre couvre aussi un bout de la plate-forme et blesse ceux qui s'y tiennent : n'y restez pas. Les dégâts montent : soignez sans relâche, le combat est court.", court: "Hors du cercle ; soignez sans relâche"}
+      dps: {long: "Deux suçoteurs de sang (Bloodlapper), de gros insectes, arrivent. Tuez-les vite, puis revenez au mur ; deux guides conseillent d'utiliser la Transcendance (Limit Break) sur eux. Ils incantent Tempête de foudre (Thunderstorm), un cercle autour d'eux qui inflige Paralysie : interrompez l'incantation si vous en avez le moyen, sinon sortez du cercle. Les bandes et le Repoussement continuent pendant ce temps.", court: "Tuez vite les deux insectes"}
+
+  anan-souffles:
+    titre: "Devant et derrière : les cônes"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    schema:
+      boss: {x: 56, y: 50}
+      dangers:
+        - {forme: cone, x: 56, y: 50, angle: 90, ouverture: 90, rayon: 8}
+        - {forme: cone, x: 56, y: 50, angle: 270, ouverture: 90, rayon: 34}
+      objets:
+        - {x: 32.5, y: 32.5, etiquette: "statue"}
+        - {x: 63.8, y: 32.5, etiquette: "statue"}
+        - {x: 32.5, y: 67.5, etiquette: "statue"}
+        - {x: 63.8, y: 67.5, etiquette: "statue"}
+      roles: {tank: [[63, 50]], soin: [[52, 62]], dps: [[56, 41], [58, 59]]}
+    consignes:
+      tank: {long: "Tournez Anantaboga dos au groupe et gardez-le ainsi. Haleine pourrie (Rotten Breath) et Regard intense (The Look) frappent en cône devant lui : vous seul devez vous y trouver. Haleine pourrie inflige Maladie, qui réduit les soins que vous recevez, jusqu'à ce que le soigneur la retire.", court: "Boss dos au groupe"}
+      soin: {long: "Tenez-vous sur un flanc d'Anantaboga, ni devant ni derrière. Haleine pourrie (Rotten Breath) inflige Maladie au tank : elle réduit les soins qu'il reçoit. Retirez-la avec Guérison (Esuna) dès qu'elle apparaît.", court: "Sur le flanc ; Maladie : Guérison"}
+      dps: {long: "Restez sur les flancs d'Anantaboga. Devant lui, Haleine pourrie (Rotten Breath) frappe en cône et inflige Maladie. Derrière lui, Offensive caudale (Tail Drive) frappe en très grand cône et inflige Concussion, une perte de vie continue ; d'après deux guides, il ne s'en sert que si quelqu'un se tient dans son dos.", court: "Sur les flancs, jamais derrière"}
+
+  anan-catastrophe:
+    titre: "L'orbe au centre"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    schema:
+      boss: {x: 56, y: 50}
+      dangers:
+        - {forme: cercle, x: 47.5, y: 50, r: 30}
+      surs:
+        - {x: 69.5, y: 26.5, r: 5}
+        - {x: 69.5, y: 73.5, r: 5}
+      objets:
+        - {x: 47.5, y: 50, etiquette: "orbe"}
+        - {x: 32.5, y: 32.5, etiquette: "statue"}
+        - {x: 63.8, y: 32.5, etiquette: "statue"}
+        - {x: 32.5, y: 67.5, etiquette: "statue"}
+        - {x: 63.8, y: 67.5, etiquette: "statue"}
+      fleches: [[62, 47, 68, 29], [57, 42, 67, 28], [58, 58, 67, 72], [53, 62, 66, 73]]
+      roles: {tank: [[62, 47]], soin: [[53, 62]], dps: [[57, 42], [58, 58]]}
+    consignes:
+      tous: {long: "Catastrophe imminente (Imminent Catastrophe) : Anantaboga incante longuement, environ sept secondes, et un orbe rouge violacé apparaît au centre de la salle. À la fin de l'incantation, il frappe très fort tous ceux qu'il « voit ». Courez derrière une des statues, de sorte qu'elle soit entre l'orbe et vous, et restez-y jusqu'à la fin de l'incantation.", court: "Orbe au centre : derrière une statue"}
+
+  anan-hilote:
+    titre: "La statue qui s'éveille"
+    quand: "Après chaque Catastrophe imminente"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    consignes:
+      tank: {long: "Après chaque Catastrophe imminente, une des statues s'éveille et devient un hilote sombre (Dark Helot). Prenez-le sur vous en gardant Anantaboga dos au groupe. Il pose Œil de la terreur (Terror Eye), un cercle sous un joueur : sortez-en. Chaque statue éveillée est un abri de moins.", court: "Hilote sombre : prenez-le"}
+      soin: {long: "Après chaque Catastrophe imminente, une des statues s'éveille et devient un hilote sombre (Dark Helot). Il pose Œil de la terreur (Terror Eye), un cercle sous un joueur, qui fait très mal : sortez-en. Chaque statue éveillée est un abri de moins : repérez celles qui restent avant la Catastrophe suivante.", court: "Cercle de l'hilote : sortez"}
+      dps: {long: "Après chaque Catastrophe imminente, une des statues s'éveille et devient un hilote sombre (Dark Helot). Tuez-le tout de suite, puis revenez à Anantaboga, et sortez du cercle qu'il pose sous un joueur, Œil de la terreur (Terror Eye). Chaque statue éveillée est un abri de moins : quand la quatrième s'éveille, il n'en reste plus, et il faut vaincre Anantaboga avant la Catastrophe suivante. À ce moment-là, d'après un guide, laissez l'hilote et finissez le boss.", court: "Tuez l'hilote, puis le boss"}
+
+  anan-danse:
+    titre: "La ligne violette"
+    quand: "À partir de la deuxième Catastrophe imminente"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-normal"
+    schema:
+      boss: {x: 56, y: 50}
+      dangers:
+        - {forme: cercle, x: 24, y: 50, r: 12}
+      objets:
+        - {x: 24, y: 50, etiquette: "nova"}
+        - {x: 32.5, y: 32.5, etiquette: "statue"}
+        - {x: 63.8, y: 32.5, etiquette: "statue"}
+        - {x: 32.5, y: 67.5, etiquette: "statue"}
+        - {x: 63.8, y: 67.5, etiquette: "statue"}
+      fleches: [[52, 62, 29, 52]]
+      roles: {tank: [[63, 50]], soin: [[52, 62]], dps: [[56, 41], [58, 59]]}
+    consignes:
+      tous: {long: "Danse de la peste (Plague Dance) : une ligne violette relie Anantaboga à un joueur. Si c'est vous, courez loin du groupe, du boss et des statues : quelques secondes plus tard, une nova sombre (Dark Nova) se pose là où vous êtes et frappe sans arrêt tout ce qui l'entoure. Écartez-vous-en aussitôt. Elle disparaît à la Catastrophe imminente suivante. Si ce n'est pas vous, ne suivez pas le joueur visé. D'après deux guides anciens, le tank n'est jamais visé.", court: "Ligne violette : courez loin du groupe"}
+
+  # --- brutal
+  anchag-rayon:
+    titre: "La marque rouge et le rayon"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 73, y: 27, r: 5}]
+      objets:
+        - {x: 67, y: 33, etiquette: "statue"}
+        - {x: 33, y: 33, etiquette: "statue"}
+        - {x: 33, y: 67, etiquette: "statue"}
+        - {x: 67, y: 67, etiquette: "statue"}
+      fleches: [[60, 44, 72, 29]]
+      roles: {tank: [[50, 42]], soin: [[40, 62]], dps: [[60, 44], [42, 44]]}
+    consignes:
+      tank: {long: "Yggr : une marque rouge apparaît au-dessus d'un joueur et Anchag lève son épée ; un rayon le relie ensuite à ce joueur et le frappe plusieurs fois de suite, chaque coup plus fort que le précédent (Vulnérabilité augmentée). Si la marque est sur vous, courez tout de suite derrière une des quatre statues divinatoires (Foreboding Statue) : le rayon s'accroche à elle et elle encaisse à votre place. Au milieu de la salle, vous êtes le plus loin des statues : ne tardez pas. Quatre coups tuent presque à coup sûr, même un tank.", court: "Marque rouge : derrière une statue"}
+      soin: {long: "Yggr : une marque rouge apparaît au-dessus d'un joueur et Anchag lève son épée ; un rayon le relie ensuite à ce joueur et le frappe plusieurs fois de suite, chaque coup plus fort que le précédent (Vulnérabilité augmentée). Si la marque est sur vous, courez tout de suite derrière une des quatre statues divinatoires (Foreboding Statue) : elle encaisse à votre place. Si un joueur n'y arrive pas, soignez-le sans attendre : quatre coups tuent presque à coup sûr.", court: "Marque rouge : derrière une statue"}
+      dps: {long: "Yggr : une marque rouge apparaît au-dessus d'un joueur et Anchag lève son épée ; un rayon le relie ensuite à ce joueur et le frappe plusieurs fois de suite, chaque coup plus fort que le précédent (Vulnérabilité augmentée). Si la marque est sur vous, courez tout de suite derrière une des quatre statues divinatoires (Foreboding Statue) : le rayon s'accroche à elle et elle encaisse à votre place. Choisissez de préférence une statue qui n'est pas abîmée. D'après un guide, même en retard, passer derrière la statue lui transfère le rayon.", court: "Marque rouge : derrière une statue"}
+
+  anchag-statues:
+    titre: "Garder les statues debout"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 30, y: 50, r: 10}
+      objets:
+        - {x: 67, y: 33, etiquette: "statue"}
+        - {x: 33, y: 33, etiquette: "statue"}
+        - {x: 33, y: 67, etiquette: "statue"}
+        - {x: 67, y: 67, etiquette: "statue"}
+      fleches: [[30, 50, 42, 58]]
+      roles: {tank: [[50, 42]], soin: [[30, 50]], dps: [[60, 44], [58, 58]]}
+    consignes:
+      tank: {long: "Les statues ont des points de vie, et toutes les attaques de zone d'Anchag les abîment : une statue détruite est un abri de moins contre le rayon. Tenez Anchag au milieu de la salle, loin d'elles. Geirrothr vous vise et frappe en petit cône devant lui : ne le tournez pas vers le groupe.", court: "Anchag au milieu, loin des statues"}
+      soin: {long: "Les statues ont des points de vie : une statue détruite est un abri de moins contre le rayon. Ne restez pas collé à l'une d'elles. Hall du chagrin (Hall of Sorrow) pose un grand cercle sous un joueur au hasard : s'il touche une statue, il l'abîme. Un guide conseille de se tenir à mi-chemin entre deux statues. Sortez du cercle.", court: "Pas collé aux statues ; cercle : sortez"}
+      dps: {long: "Les statues ont des points de vie : une statue détruite est un abri de moins contre le rayon. Ne restez pas collé à l'une d'elles. Hall du chagrin (Hall of Sorrow) pose un grand cercle sous un joueur au hasard : s'il touche une statue, il l'abîme. Sortez du cercle. D'après un guide, vos propres attaques peuvent aussi blesser les statues : gardez vos attaques de zone loin d'elles.", court: "Pas collé aux statues ; cercle : sortez"}
+
+  anchag-charge:
+    titre: "La charge"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 76, y2: 50, largeur: 7}
+      objets:
+        - {x: 67, y: 33, etiquette: "statue"}
+        - {x: 33, y: 33, etiquette: "statue"}
+        - {x: 33, y: 67, etiquette: "statue"}
+        - {x: 67, y: 67, etiquette: "statue"}
+      fleches: [[72, 50, 60, 50]]
+      roles: {tank: [[50, 42]], soin: [[38, 60]], dps: [[72, 50], [42, 42]]}
+    consignes:
+      tous: {long: "Valfodr : Anchag se tourne vers un joueur au hasard ; une longue zone rectangulaire part de lui et suit ce joueur, puis il charge et le repousse. Si c'est vous, vous ne pouvez pas l'éviter : écartez-vous des statues, car la charge détruit d'un coup celle qu'elle traverse, et rapprochez-vous d'Anchag, ce qui réduit les dégâts. Si ce n'est pas vous, sortez de la zone.", court: "Charge : loin des statues, près du boss"}
+
+  cm-invisible:
+    titre: "Le boss invisible"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      surs: [{x: 60, y: 56, r: 6}]
+      objets:
+        - {x: 60, y: 56, etiquette: "orbe lumineux"}
+      fleches: [[42, 60, 56, 57], [60, 54, 53, 43]]
+      roles: {tank: [[56, 48]], soin: [[38, 66]], dps: [[42, 60], [66, 62]]}
+    consignes:
+      tank: {long: "Invisible : le croque-mitaine devient presque invisible et ne peut plus être ciblé ; il continue de frapper des joueurs à distance. Un orbe lumineux (Luminescence) flotte dans la salle : attaquez-le et, d'après un guide, amenez-le près de la silhouette du boss, qu'on devine encore. L'orbe détruit laisse au sol une flaque de lumière : tenez-vous dedans pour recevoir Irradiation, puis collez-vous au croque-mitaine. Quelques secondes plus tard, quand Irradiation prend fin, une explosion de lumière part de vous et le fait réapparaître s'il est à côté.", court: "Orbe, flaque de lumière, puis au boss"}
+      soin: {long: "Invisible : le croque-mitaine devient presque invisible et ne peut plus être ciblé ; il continue de frapper des joueurs à distance, soignez-les. Un orbe lumineux (Luminescence) flotte dans la salle. Une fois détruit, il laisse au sol une flaque de lumière : tenez-vous dedans pour recevoir Irradiation, puis collez-vous à la silhouette du croque-mitaine. Quand Irradiation prend fin, une explosion de lumière part de vous et le fait réapparaître s'il est à côté.", court: "Flaque de lumière, puis au boss"}
+      dps: {long: "Invisible : le croque-mitaine devient presque invisible et ne peut plus être ciblé. Un orbe lumineux (Luminescence) flotte dans la salle : tuez-le. Il laisse au sol une flaque de lumière : tenez-vous dedans pour recevoir Irradiation, puis courez vous coller à la silhouette du croque-mitaine, qu'on devine encore. Quelques secondes plus tard, quand Irradiation prend fin, une explosion de lumière part de vous et le fait réapparaître s'il est à côté. Irradiation ne dure pas : n'attendez pas dans la flaque.", court: "Orbe, flaque de lumière, puis au boss"}
+
+  cm-sacrifices:
+    titre: "Les cadavres qui se relèvent"
+    quand: "Deux fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    consignes:
+      tank: {long: "Des cadavres sont étendus dans la salle : deux fois dans le combat, ils se relèvent. Ce sont des sacrifices de la lune sanglante (Bloodmoon Sacrifice), deux à chaque fois : prenez-les sur vous. La seconde fois, un martyr de la lune sanglante (Bloodmoon Martyr), plus gros, les accompagne : c'est lui que les DPS tuent d'abord.", court: "Prenez les renforts sur vous"}
+      soin: {long: "Des cadavres sont étendus dans la salle : deux fois dans le combat, ils se relèvent en sacrifices de la lune sanglante (Bloodmoon Sacrifice). La seconde fois, un martyr de la lune sanglante (Bloodmoon Martyr) les accompagne : il incante longuement Énergie du désespoir (Spontaneous Combustion) pour se faire exploser. S'il y parvient, tout le groupe est blessé : soignez tout le monde.", court: "Explosion du martyr : soin de groupe"}
+      dps: {long: "Des cadavres sont étendus dans la salle : deux fois dans le combat, ils se relèvent en sacrifices de la lune sanglante (Bloodmoon Sacrifice). La seconde fois, un martyr de la lune sanglante (Bloodmoon Martyr), plus gros, les accompagne : il incante longuement, une quinzaine de secondes, Énergie du désespoir (Spontaneous Combustion), pour se faire exploser et blesser tout le groupe. Tuez le martyr d'abord, puis les sacrifices, puis revenez au boss.", court: "Le martyr d'abord, puis les autres"}
+
+  cm-double:
+    titre: "Le boss se dédouble"
+    quand: "Quand sa vie est basse"
+    fiab: R
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    consignes:
+      tous: {long: "Doppelgänger : le croque-mitaine se dédouble. Chaque moitié a la moitié de sa vie, et les deux deviennent invisibles aussitôt ; des cadavres se relèvent au même moment. La méthode ne change pas : orbe lumineux, flaque de lumière, Irradiation, puis se coller à un croque-mitaine. Les guides ne s'accordent pas sur la suite : deux conseillent de se répartir pour révéler les deux en même temps ; un autre conseille de n'en révéler qu'un, de le finir, puis de révéler le second, parce que deux croque-mitaines visibles attaquent tous les deux. Suivez ce que fait votre groupe.", court: "Deux boss invisibles : même méthode"}
+
+  cm-zones:
+    titre: "Le grand cône et le cercle"
+    quand: "Quand il est visible"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 150, ouverture: 90, rayon: 40}
+        - {forme: cercle, x: 50, y: 46, r: 7.5}
+      fleches: [[58, 62, 70, 52], [46, 64, 34, 56]]
+      roles: {tank: [[50, 36]], soin: [[46, 64]], dps: [[58, 62], [40, 44]]}
+    consignes:
+      tous: {long: "Regard vide (Entrance) : le croque-mitaine se tourne vers un joueur au hasard et frappe en très grand cône. Ceux qu'il touche sont pris de Confusion et attaquent leurs alliés. Sortez du cône ; si vous n'en avez pas le temps, tournez le dos au boss : d'après deux guides, cela suffit à l'éviter. Raclée (Batter) : un cercle autour de lui, qui repousse ; écartez-vous pendant l'incantation. Onde des ténèbres (Ripples of Gloom) blesse tout le groupe et ne s'évite pas.", court: "Grand cône : sortez ou tournez le dos"}
+
+  murs:
+    titre: "Les murs qui se referment"
+    quand: "Dans la salle qui précède Ferdiad"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    consignes:
+      tous: {long: "Avant Ferdiad, vous entrez dans une salle dont les murs démoniques se referment lentement de tous les côtés. Le jeu affiche un compte à rebours : « Éblouissement dans 150 secondes ! ». Des vagues de monstres apparaissent l'une après l'autre : il faut toutes les vaincre avant que les murs n'atteignent le centre. Sinon, Éblouissement (Crash Down) frappe toute la salle sans arrêt. Si le groupe est vaincu, il reprend à la vague qu'il avait atteinte, les murs remis à leur place.", court: "Tuez les vagues avant les murs"}
+
+  ferdiad-joker:
+    titre: "Le cercle qui grandit"
+    quand: "Dans la première partie du combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+      objets:
+        - {x: 36, y: 36, etiquette: "saltimbanque"}
+        - {x: 66, y: 40, etiquette: "saltimbanque"}
+        - {x: 48, y: 69, etiquette: "saltimbanque"}
+      roles: {tank: [[34, 44]], soin: [[60, 66]], dps: [[66, 48], [42, 66]]}
+    consignes:
+      tank: {long: "Joker (Wild Card) : Ferdiad va au centre de l'arène et fait venir trois saltimbanques (Wicked Jester), reliés à lui par un rayon. Il incante longuement, vingt-quatre secondes, une zone en cercle qui grandit tant que les saltimbanques sont en vie. Il ne vous attaque pas pendant ce temps : frappez les saltimbanques avec les DPS. S'ils ne sont pas tous vaincus à temps, la zone couvre l'arène et le coup tue le plus souvent tout le groupe. Le reste du temps, un guide conseille de tenir Ferdiad près du bord : on voit tout de suite quand il part vers le centre.", court: "Joker : aidez à tuer les saltimbanques"}
+      soin: {long: "Joker (Wild Card) : Ferdiad va au centre de l'arène et fait venir trois saltimbanques (Wicked Jester), reliés à lui par un rayon. Il incante longuement une zone en cercle qui grandit tant que les saltimbanques sont en vie. Il n'attaque pas le tank pendant ce temps : si la vie du groupe le permet, frappez les saltimbanques vous aussi. S'ils ne sont pas tous vaincus à temps, la zone couvre l'arène et le coup tue le plus souvent tout le groupe. Le reste du combat, Jongleur fou (Jongleur's X) frappe le tank et Black-out (Blackout) tout le groupe.", court: "Joker : aidez à tuer les saltimbanques"}
+      dps: {long: "Joker (Wild Card) : Ferdiad va au centre de l'arène et fait venir trois saltimbanques (Wicked Jester), reliés à lui par un rayon. Il incante longuement, vingt-quatre secondes, une zone en cercle qui grandit tant que les saltimbanques sont en vie. Lâchez Ferdiad et tuez les trois au plus vite : s'ils ne sont pas tous vaincus à temps, la zone couvre l'arène et le coup tue le plus souvent tout le groupe.", court: "Joker : tuez les trois saltimbanques"}
+
+  ferdiad-bouffon:
+    titre: "Le joueur enfermé"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 44, y: 44}
+      dangers:
+        - {forme: cone, x: 44, y: 44, angle: 135, ouverture: 90, rayon: 15}
+      objets:
+        - {x: 52, y: 52, etiquette: "suppuration"}
+      fleches: [[52, 54, 40, 62]]
+      roles: {tank: [[40, 36]], soin: [[52, 54]], dps: [[62, 46], [48, 64]]}
+    consignes:
+      tous: {long: "Bouffon du roi (Jester's Reap) : un joueur est enfermé dans une suppuration (Suppuration), une gelée qui l'empêche de bouger, et Ferdiad incante lentement, neuf secondes, un cône puissant tourné vers lui. Frappez tous la suppuration pour la détruire. Si c'est vous qui êtes enfermé, ciblez-la et frappez-la vous aussi : vous pouvez encore agir. Une fois libre, sortez du cône.", court: "Gelée : détruisez-la, puis hors du cône"}
+
+  ferdiad-lames:
+    titre: "Les faux et les lances"
+    quand: "Dans la seconde moitié du combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 27, y1: 40, x2: 73, y2: 40, largeur: 5}
+        - {forme: bande, x1: 60, y1: 27, x2: 60, y2: 73, largeur: 5}
+        - {forme: cercle, x: 40, y: 62, r: 5}
+        - {forme: cercle, x: 68, y: 58, r: 5}
+      fleches: [[40, 62, 48, 68]]
+      roles: {tank: [[50, 46]], soin: [[40, 62]], dps: [[66, 50], [46, 30]]}
+    consignes:
+      tous: {long: "Des faux bleues apparaissent sous un joueur, sans avertissement au sol, et tournent sur place un moment : écartez-vous dès qu'elles apparaissent. Il y en a deux, puis trois. Des lances lumineuses se rangent aussi sur un bord de l'arène, puis la traversent en ligne droite ; plus tard, elles partent de deux bords et se croisent en quadrillage. Sortez des lignes. Ne restez pas groupés : les faux de l'un gênent les autres.", court: "Hors des faux et des lignes"}
+
+  ferdiad-final:
+    titre: "Tout à la fois"
+    quand: "En fin de combat"
+    fiab: V
+    source: "sources/game/instances-chateau-d-amdapor.md#chateau-d-amdapor-brutal"
+    consignes:
+      tous: {long: "Ferdiad combine ses deux tours : deux joueurs sont enfermés dans une gelée pendant qu'un seul renfort, plus solide, le troubadour (Troubadour), est relié à lui et que la zone de Joker grandit. Selon les guides, dès ce moment ou un peu plus tard, la gelée est un résidu chancreux (Cankerous Gobbet), qui empêche aussi d'agir : ne comptez pas sur le joueur enfermé pour se libérer. Dans la plupart des cas, tuez d'abord le troubadour : si la zone couvre l'arène, tout le groupe tombe de toute façon. Exception d'après un guide : si les deux DPS sont enfermés, libérez-les d'abord, leur gelée a bien moins de vie. D'après un guide, c'est le moment d'utiliser la Transcendance (Limit Break) des DPS sur le troubadour.", court: "Le troubadour d'abord, sauf exception"}
