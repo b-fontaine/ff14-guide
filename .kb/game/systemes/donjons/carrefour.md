@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#donjons
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour", "game.instances.sastasha.carrefour", "game.instances.mille-gueules-de-toto-rak.carrefour", "game.instances.hypogee-de-tam-tara.carrefour", "game.instances.bivouac-de-brayflox.carrefour", "game.instances.manoir-des-haukke.carrefour", "game.instances.mines-de-clochecuivre.carrefour", "game.instances.gouffre-hurlant.carrefour", "game.instances.forteresse-de-dzemael.carrefour", "game.instances.halatali.carrefour", "game.instances.vigile-de-pierre.carrefour", "game.instances.temple-enseveli-de-qarn.carrefour", "game.instances.praetorium.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.donjons.renforts-adjuration", "game.systemes.donjons.liste-a-realm-reborn", "game.systemes.donjons.liste-heavensward", "game.systemes.donjons.liste-stormblood", "game.systemes.donjons.liste-shadowbringers", "game.systemes.donjons.liste-endwalker", "game.systemes.donjons.liste-dawntrail", "game.systemes.donjons.variantes-et-criterion", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.raids.carrefour", "game.glossaire.lexique.carrefour", "game.instances.sastasha.carrefour", "game.instances.mille-gueules-de-toto-rak.carrefour", "game.instances.hypogee-de-tam-tara.carrefour", "game.instances.bivouac-de-brayflox.carrefour", "game.instances.manoir-des-haukke.carrefour", "game.instances.mines-de-clochecuivre.carrefour", "game.instances.gouffre-hurlant.carrefour", "game.instances.forteresse-de-dzemael.carrefour", "game.instances.halatali.carrefour", "game.instances.vigile-de-pierre.carrefour", "game.instances.temple-enseveli-de-qarn.carrefour", "game.instances.praetorium.carrefour", "game.instances.val-d-aurum.carrefour"]
 ---
 
 Un donjon est un contenu à 4 joueurs. Notes du sujet :
@@ -36,5 +36,6 @@ Un donjon est un contenu à 4 joueurs. Notes du sujet :
 - [[game.instances.vigile-de-pierre.carrefour]] : le Vigile de Pierre, guide de combat du normal et du brutal.
 - [[game.instances.temple-enseveli-de-qarn.carrefour]] : le Temple enseveli de Qarn, guide de combat du normal et du brutal.
 - [[game.instances.praetorium.carrefour]] : le Praetorium, guide de combat sur le site.
+- [[game.instances.val-d-aurum.carrefour]] : le Val d'Aurum, guide de combat sur le site.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.raids.carrefour]], [[game.glossaire.lexique.carrefour]].
