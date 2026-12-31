@@ -1,0 +1,457 @@
+# Unité de contention S1P7 (Containment Bay S1T7) : Sephirot, en normal et en extrême.
+# Premier défi de la série facultative « Triade guerrière ». Une version irréelle a existé (6.2) : non traitée.
+# Sources : sources/game/instances-unite-de-contention-s1p7.md. Normal jamais refait ; extrême retouché au patch 6.2.
+# Schémas : la carte du jeu montre un disque de 20 yalms de rayon environ, soit 39 dans le recadrage (côté 10 ;
+# 1 yalm vaut environ 1,95). Rayons tirés des données du jeu. Sephirot géant est au nord, hors du disque. Les places de
+# Secousse en extrême viennent d'un guide qui donne des coordonnées. Le reste (joueurs, sphères, tours) est un exemple.
+brouillon: true
+slug: unite-de-contention-s1p7
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 134
+    deblocage:
+      - texte: "Ce défi est facultatif : il ouvre la série de quêtes de la Triade guerrière (the Warring Triad), à côté de l'épopée. Commencez par « Les Dieux d'autrefois » (Gods of Eld), à Ishgard, une fois finie la quête d'épopée « Les yeux rivés au ciel » (Heavensward)."
+        fiab: O
+        source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-noms"
+      - {quete: 67650}
+      - texte: "La quête suivante demande aussi d'avoir avancé un peu plus loin dans l'épopée, jusqu'à « Entre Lumière et Ténèbres » (As Goes Light, So Goes Darkness)."
+        fiab: O
+        source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-noms"
+      - {quete: 67766}
+    boss:
+      - id: sephirot
+        nom: {fr: "Sephirot", en: "Sephirot"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "À taille humaine"
+            phases: [normal-face, normal-colere, normal-ratzon, normal-ain]
+          - titre: "Ses doubles"
+            phases: [normal-doubles]
+          - titre: "Le géant"
+            phases: [normal-piliers, normal-secousse, normal-malkuth, normal-tourbillon, normal-daat, normal-tours]
+
+  extreme:
+    mission: 135
+    deblocage:
+      - texte: "Il faut avoir réussi la version normale et fini sa quête, « Pour qui sonne le glas » (When the Bough Wakes). La quête de l'extrême ne demande pas de le vaincre : présentez l'objet reçu à la sphère indiquée, en Azys Lla, et le défi s'ouvre."
+        fiab: V
+        source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+      - texte: "Beaucoup d'attaques peuvent coûter la partie à tout le groupe pour l'erreur d'un seul : un guide conseille de former ce groupe par la Recherche d'équipe (Party Finder), et non par l'Outil de mission. Pour une réussite facile, il conseille un groupe sans synchronisation de niveau. Ce guide-ci décrit le combat joué au niveau 60."
+        fiab: R
+        source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+      - {quete: 67817}
+    boss:
+      - id: sephirot
+        nom: {fr: "Sephirot", en: "Sephirot"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "À taille humaine"
+            phases: [extreme-face, extreme-colere, extreme-ain]
+          - titre: "Ses doubles"
+            phases: [extreme-doubles]
+          - titre: "Le géant : les deux couleurs"
+            phases: [extreme-couleurs, extreme-tours, extreme-liens, extreme-secousse, extreme-daat]
+          - titre: "Le géant : ne pas tomber"
+            phases: [extreme-piliers, extreme-malkuth, extreme-tempete, extreme-tourbillon]
+
+phases:
+  # --- normal
+  normal-face:
+    titre: "Le groupe derrière lui"
+    quand: "Dès le début, jusqu'à 60 % de ses PV environ"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 27}
+      roles: {tank: [[50, 35], [29, 57]], soin: [[44, 76], [56, 76]], dps: [[40, 66], [50, 66], [60, 66], [68, 58]]}
+    consignes:
+      tank: {long: "Sephirot n'affiche presque aucune barre d'incantation : on lit ses gestes. Tournez-le dos au groupe, car Triple coup (Triple Trial) frappe en éventail devant lui, sans prévenir. Quand il ramène ses bras gauches en arrière, comme pour donner un coup de poing, il prépare Chesed, un gros coup sur vous seul : lancez une protection. Un seul tank suffit à le tenir, d'après un guide. Dans cette première partie, on ne peut pas tomber de l'arène.", court: "Dos au groupe ; poing armé : protection"}
+      soin: {long: "Sephirot n'affiche presque aucune barre d'incantation : on lit ses gestes. Restez derrière lui. Tiferet blesse tout le groupe, souvent : soin de groupe après. Quand il ramène ses bras gauches en arrière, comme pour donner un coup de poing, il prépare Chesed, un gros coup sur le tank : protégez-le ou soignez-le aussitôt.", court: "Poing armé : soignez le tank"}
+      dps: {long: "Sephirot n'affiche presque aucune barre d'incantation : on lit ses gestes. Restez derrière lui, groupés : Triple coup (Triple Trial) frappe en éventail devant lui, sans prévenir. Vous serez aussi plus faciles à soigner quand Tiferet blesse tout le groupe, et déjà bien placés pour la suite.", court: "Restez derrière lui, groupés"}
+
+  normal-colere:
+    titre: "Colère de Sephirot : tous sur le joueur marqué"
+    quand: "Des flèches orange au-dessus d'un joueur"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      surs:
+        - {x: 50, y: 70, r: 12}
+      roles: {tank: [[56, 59], [38, 68]], soin: [[42, 77], [58, 77]], dps: [[50, 70], [62, 68], [50, 83], [44, 59]]}
+    consignes:
+      tank: {long: "Colère de Sephirot (Fiendish Rage) : il bondit sur un joueur marqué de flèches, et les dégâts se partagent entre ceux qui sont avec lui. Rejoignez le joueur marqué, comme tout le monde : plus vous êtes nombreux, moins chacun a mal.", court: "Tous sur le joueur marqué"}
+      soin: {long: "Colère de Sephirot (Fiendish Rage) : il bondit sur un joueur marqué de flèches, et les dégâts se partagent entre ceux qui sont avec lui. Collez-vous au joueur marqué ; si c'est vous, ne bougez pas et laissez venir les autres. Soin de groupe juste après.", court: "Tous sur le joueur marqué, puis soin"}
+      dps: {long: "Colère de Sephirot (Fiendish Rage) : il bondit sur un joueur marqué de flèches, et les dégâts se partagent entre ceux qui sont avec lui. Collez-vous au joueur marqué ; si c'est vous, restez derrière Sephirot et ne fuyez surtout pas.", court: "Tous sur le joueur marqué"}
+
+  normal-ratzon:
+    titre: "Ratzon : un cercle vert chacun"
+    quand: "Des cercles verts suivent six joueurs environ"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 30, y: 68, r: 10}
+        - {forme: cercle, x: 70, y: 68, r: 10}
+        - {forme: cercle, x: 50, y: 78, r: 10}
+        - {forme: cercle, x: 26, y: 46, r: 10}
+        - {forme: cercle, x: 74, y: 46, r: 10}
+        - {forme: cercle, x: 50, y: 62, r: 10}
+      roles: {tank: [[50, 36], [50, 62]], soin: [[30, 68], [70, 68]], dps: [[50, 78], [26, 46], [74, 46], [36, 34]]}
+    consignes:
+      tous: {long: "Ratzon : six joueurs environ reçoivent un cercle vert qui les suit, puis éclate. Écartez-vous pour que votre cercle ne touche personne d'autre : deux cercles sur le même joueur, ce sont deux fois les dégâts. Ne partez pas trop loin : juste après, il faudra passer derrière Sephirot (phase suivante). Le schéma montre un exemple de places.", court: "Chacun son cercle, personne d'autre"}
+
+  normal-ain:
+    titre: "Ain : passez derrière lui"
+    quand: "Juste après Ratzon : il se tourne et se fige, bras levés"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 39}
+      fleches: [[36, 50, 60, 50]]
+      roles: {tank: [[60, 36], [60, 64]], soin: [[71, 44], [71, 56]], dps: [[62, 50], [71, 31], [82, 50], [71, 69]]}
+    consignes:
+      tank: {long: "Ain (Ein) : Sephirot se tourne vers un joueur au hasard, pas forcément vous, et se fige bras levés pendant cinq secondes environ. Puis il souffle toute la moitié de l'arène qui est devant lui, sans marque au sol. Traversez-le pour passer dans son dos. Touché, vous êtes repoussé et vous subissez plus de dégâts pendant un moment.", court: "Il se fige : passez dans son dos"}
+      soin: {long: "Ain (Ein) : Sephirot se tourne vers un joueur au hasard et se fige bras levés pendant cinq secondes environ. Puis il souffle toute la moitié de l'arène qui est devant lui, sans marque au sol. Attendez de voir où il regarde, puis passez dans son dos. Qui est touché subit plus de dégâts pendant un moment : surveillez sa vie.", court: "Il se fige : passez dans son dos"}
+      dps: {long: "Ain (Ein) : Sephirot se tourne vers un joueur au hasard et se fige bras levés pendant cinq secondes environ. Puis il souffle toute la moitié de l'arène qui est devant lui, sans marque au sol. Attendez de voir où il regarde, puis passez dans son dos, en le traversant s'il le faut. Ensuite, la partie recommence depuis le début.", court: "Il se fige : passez dans son dos"}
+
+  normal-doubles:
+    titre: "Ses doubles : un grand et quatre petits, deux fois"
+    quand: "Vers 60 % de ses PV, quand il quitte l'arène"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 36, angle: 0, ouverture: 90, rayon: 20}
+      objets:
+        - {x: 50, y: 36, etiquette: "chokhmah"}
+        - {x: 39, y: 60, etiquette: "2 binah"}
+        - {x: 61, y: 60, etiquette: "2 binah"}
+      roles: {tank: [[50, 22], [50, 54]], soin: [[34, 80], [66, 80]], dps: [[26, 60], [74, 60], [45, 76], [55, 76]]}
+    consignes:
+      tank: {long: "Un grand double, le chokhmah (Cochma), et quatre petits, les binah (Binah), arrivent ; puis un second groupe pareil. Prenez-les vite. Le chokhmah est le plus dangereux : Main vide (Empty Hand) frappe fort devant lui. Commencez par lui, dos au groupe, puis attirez les binah avec une attaque de zone. Si vous êtes deux à tenir, le plus simple est de vous partager : le grand pour l'un, les petits pour l'autre.", court: "Le grand d'abord, dos au groupe"}
+      soin: {long: "Des doubles arrivent en deux groupes. Le chokhmah (Cochma) frappe fort son tank : gardez-le en vie. Une fois les deux groupes passés, Sephirot revient géant avec Ein Sof Ohr, qui blesse tout le monde : que chacun ait sa vie pleine, avec une protection de groupe si vous en avez une.", court: "Vie pleine pour Ein Sof Ohr"}
+      dps: {long: "Un grand double, le chokhmah (Cochma), et quatre petits, les binah (Binah), arrivent ; puis un second groupe pareil. Tuez-les au plus vite : un guide conseille les petits d'abord. Pendant ce temps, la jauge de Transcendance (Limit Break) de Sephirot se remplit, et plus elle est haute, plus Ein Sof Ohr fera mal au groupe.", court: "Tuez tout, vite : sa jauge monte"}
+
+  normal-piliers:
+    titre: "Piliers de la miséricorde : trois chocs"
+    quand: "Un cercle bleu apparaît au sol"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 50, y: 28, r: 10}
+      objets:
+        - {x: 24, y: 50, etiquette: "2e choc"}
+        - {x: 76, y: 50, etiquette: "3e choc"}
+      fleches: [[50, 72, 50, 84]]
+      roles: {tank: [[39, 42], [61, 42]], soin: [[45, 51], [55, 51]], dps: [[36, 32], [50, 42], [64, 32], [50, 60]]}
+    consignes:
+      tank: {long: "Sephirot est maintenant un géant, au nord, et on peut tomber de l'arène. Pilier de la miséricorde (Pillar of Mercy) : son poing s'abat sur un cercle bleu et repousse tout le monde autour. Tenez-vous à côté du cercle, jamais dedans, du côté du centre : vous glisserez à travers l'arène au lieu d'en sortir. Trois chocs se suivent : devant lui (nord), puis à l'ouest, puis à l'est. Le schéma montre le premier.", court: "Près du bleu, côté centre, 3 fois"}
+      soin: {long: "Sephirot est maintenant un géant, au nord, et on peut tomber de l'arène. Pilier de la miséricorde (Pillar of Mercy) : son poing s'abat sur un cercle bleu et repousse tout le monde autour. Tenez-vous à côté du cercle, jamais dedans, du côté du centre. Trois chocs se suivent : nord, ouest, est. D'après un guide, un joueur tombé réapparaît près de l'entrée et peut être ranimé. Le schéma montre le premier choc.", court: "Près du bleu, côté centre, 3 fois"}
+      dps: {long: "Sephirot est maintenant un géant, au nord, et on peut tomber de l'arène. Pilier de la miséricorde (Pillar of Mercy) : son poing s'abat sur un cercle bleu et repousse tout le monde autour. Tenez-vous à côté du cercle, jamais dedans, du côté du centre : ne restez pas près du bord opposé. Trois chocs se suivent : devant lui (nord), puis à l'ouest, puis à l'est. Le schéma montre le premier.", court: "Près du bleu, côté centre, 3 fois"}
+
+  normal-secousse:
+    titre: "Secousse : les deux marqués s'écartent"
+    quand: "Une marque au-dessus de deux joueurs"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cone, x: 50, y: 6, angle: 215, ouverture: 26, rayon: 80}
+        - {forme: cone, x: 50, y: 6, angle: 145, ouverture: 26, rayon: 80}
+      roles: {tank: [[50, 34], [50, 44]], soin: [[50, 54], [18, 56]], dps: [[82, 56], [45, 64], [55, 64], [50, 74]]}
+    consignes:
+      tous: {long: "Secousse (Earth Shaker) : deux joueurs sont marqués, et une onde part de Sephirot vers chacun d'eux. Si vous êtes marqué, allez sur un côté de l'arène, à gauche ou à droite, à l'opposé de l'autre joueur marqué, sans vous coller au vide. Sinon, restez au milieu, dans l'axe de Sephirot, loin des deux.", court: "Marqué : sur un côté ; sinon : au milieu"}
+
+  normal-malkuth:
+    titre: "Malkuth, puis la tempête de mots"
+    quand: "Il baisse la tête jusqu'au sol"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      fleches: [[50, 58, 50, 74]]
+      roles: {tank: [[45, 18], [55, 18]], soin: [[45, 28], [55, 28]], dps: [[45, 38], [55, 38], [45, 48], [55, 48]]}
+    consignes:
+      tank: {long: "Malkuth : Sephirot baisse la tête et souffle tout le monde vers le sud. Mettez-vous juste devant lui, au milieu, pour ne pas tomber ; Portée de bras (Arm's Length) vous évite d'être repoussé. Aussitôt après arrivent deux binah et une tempête de mots (Storm of Words) : prenez les binah pendant que le groupe tue la tempête. Yesod ou une Secousse peuvent tomber en même temps.", court: "Collés à lui ; puis prenez les binah"}
+      soin: {long: "Malkuth : Sephirot baisse la tête et souffle tout le monde vers le sud. Mettez-vous juste devant lui, au milieu, pour ne pas tomber ; Stoïcisme (Surecast) vous évite d'être repoussé. Aussitôt après arrivent deux binah et une tempête de mots (Storm of Words), qui prépare Révélation (Revelation) : si elle termine, tout le groupe a perdu. Aidez à la tuer si les soins vous en laissent le temps. Yesod ou une Secousse peuvent tomber en même temps.", court: "Collés à lui ; la tempête d'abord"}
+      dps: {long: "Malkuth : Sephirot baisse la tête et souffle tout le monde vers le sud. Mettez-vous juste devant lui, au milieu, pour ne pas tomber ; Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, vous évite d'être repoussé. Une tempête de mots (Storm of Words) apparaît et prépare Révélation (Revelation) : tuez-la avant tout le reste, car si elle termine, tout le groupe a perdu. Les deux binah viennent après. Yesod ou une Secousse peuvent tomber en même temps : écartez-vous si vous êtes marqué.", court: "Collés à lui ; tuez la tempête d'abord"}
+
+  normal-tourbillon:
+    titre: "Le tourbillon vous sauve du grand balayage"
+    quand: "La tempête est morte, des flèches marquent son tourbillon"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      surs:
+        - {x: 50, y: 68, r: 12}
+      fleches: [[26, 50, 34, 58], [74, 50, 66, 58]]
+      roles: {tank: [[41.2, 59.2], [58.8, 59.2]], soin: [[37.5, 68], [62.5, 68]], dps: [[50, 55.5], [58.8, 76.8], [50, 80.5], [41.2, 76.8]]}
+    consignes:
+      tous: {long: "La tempête vaincue laisse un tourbillon au sol. Sephirot abat son bras sur le bord de l'arène, ce qui vous repousse un peu, puis la balaie en entier : Pilier de la rigueur (Pillar of Severity), mortel. Dès que des flèches marquent le tourbillon, mettez-vous tous dessus : Ascension vous projette en l'air et le bras passe dessous. N'y entrez pas avant les flèches, prévient un guide. Sur le schéma, le tourbillon est le cercle vert, placé en exemple.", court: "Flèches : tous sur le tourbillon"}
+
+  normal-daat:
+    titre: "Yesod et Da'at : bougez, puis écartez-vous"
+    quand: "Plusieurs fois, le sol marqué ou une boule d'énergie"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 32, y: 32, r: 10}
+        - {forme: cercle, x: 68, y: 32, r: 10}
+        - {forme: cercle, x: 27, y: 58, r: 10}
+        - {forme: cercle, x: 73, y: 58, r: 10}
+      roles: {tank: [[32, 32], [68, 32]], soin: [[50, 36], [50, 57]], dps: [[27, 58], [73, 58], [38, 77], [62, 77]]}
+    consignes:
+      tous: {long: "Yesod : des attaques sortent du sol là où se tiennent des joueurs. Bougez dès que vous les voyez, sans vous approcher du bord ; un guide conseille de se regrouper juste avant, pour qu'elles tombent toutes au même endroit . Elles peuvent tomber en même temps que les Piliers ou la tempête. Da'at : Sephirot charge une boule d'énergie, puis frappe quatre joueurs, avec une zone autour de chacun. Écartez-vous alors les uns des autres jusqu'à la fin ; c'est ce que montre le schéma.", court: "Sol : bougez. Boule : écartez-vous"}
+
+  normal-tours:
+    titre: "Deux tours : un joueur dans chacune"
+    quand: "Deux cercles orange, à gauche et à droite"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      surs:
+        - {x: 26, y: 44, r: 10}
+        - {x: 74, y: 44, r: 10}
+      roles: {tank: [[26, 44], [74, 44]], soin: [[45, 57], [55, 57]], dps: [[40, 46], [50, 46], [60, 46], [50, 68]]}
+    consignes:
+      tank: {long: "Plainte de Sephirot (Fiendish Wail) : deux cercles de lumière, les tours, apparaissent à gauche et à droite, et il les écrase de ses poings. Entrez chacun dans la vôtre et prenez une protection : c'est votre travail. Une tour vide, et c'est tout le groupe qui encaisse, bien plus fort.", court: "Un tank dans chaque tour"}
+      soin: {long: "D'abord, Sephirot tend deux sphères, une verte et une orange : elles blessent tout le groupe, restez au milieu et soignez. Puis Plainte de Sephirot (Fiendish Wail) : deux tours de lumière, à gauche et à droite. Il faut un joueur dans chacune, de préférence un tank. S'il en reste une vide, entrez-y : sinon, tout le groupe encaisse.", court: "Soin de groupe ; aucune tour vide"}
+      dps: {long: "D'abord, Sephirot tend deux sphères, une verte et une orange : elles blessent tout le groupe, restez au milieu pour être soigné. Puis Plainte de Sephirot (Fiendish Wail) : deux tours de lumière, à gauche et à droite. Laissez-les aux tanks ; s'il en reste une vide au dernier moment, entrez-y, sinon tout le groupe encaisse.", court: "Tours aux tanks ; vide : entrez-y"}
+
+  # --- extrême
+  extreme-face:
+    titre: "Le groupe derrière lui"
+    quand: "Dès le début, jusqu'à 65 % de ses PV environ"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 27}
+      roles: {tank: [[50, 35], [29, 57]], soin: [[44, 76], [56, 76]], dps: [[40, 66], [50, 66], [60, 66], [68, 58]]}
+    consignes:
+      tank: {long: "Comme en normal, gardez Sephirot au centre, dos au groupe : Triple coup (Triple Trial) frappe en éventail devant lui, sans barre d'incantation. Quand il arme lentement son poing, c'est Chesed, un très gros coup sur vous, toujours suivi d'un Triple coup : gardez une vraie protection pour les deux. Vous ne pouvez pas encore tomber de l'arène.", court: "Au centre ; poing armé : protection"}
+      soin: {long: "Tiferet blesse tout le groupe, souvent plusieurs fois de suite : gardez de quoi enchaîner les soins. Quand Sephirot arme lentement son poing, c'est Chesed, un très gros coup sur le tank, toujours suivi d'un Triple coup (Triple Trial) : préparez deux gros soins. Restez derrière lui.", court: "Poing armé : 2 gros coups sur le tank"}
+      dps: {long: "Restez derrière Sephirot : Triple coup (Triple Trial) frappe en éventail devant lui, sans barre d'incantation. Deux mécaniques vont alterner, décrites dans les phases suivantes : convenez de vos places avant de commencer.", court: "Derrière lui ; places décidées d'avance"}
+
+  extreme-colere:
+    titre: "Quatre sphères vertes, puis deux groupes"
+    quand: "Quatre sphères vertes tombent en forme de T"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 66}
+      dangers:
+        - {forme: cercle, x: 50, y: 22.5, r: 11}
+        - {forme: cercle, x: 27, y: 41, r: 11}
+        - {forme: cercle, x: 50, y: 41, r: 11}
+        - {forme: cercle, x: 73, y: 41, r: 11}
+      surs:
+        - {x: 29, y: 65, r: 12}
+        - {x: 71, y: 65, r: 12}
+      roles: {tank: [[50, 82], [23, 61]], soin: [[35, 61], [29, 72]], dps: [[65, 60], [77, 60], [66, 71], [76, 71]]}
+    consignes:
+      tank: {long: "Ein Sof : quatre sphères vertes en T, qui grossissent ; les toucher blesse et fait subir plus de dégâts. Emmenez Sephirot du côté libre, tourné vers le bord. Deux joueurs sont alors marqués de flèches, Colère de Sephirot (Fiendish Rage) : le second tank va avec les soigneurs. Le tank que Sephirot attaque n'entre dans aucun des deux groupes, sinon le gros coup qui suit peut le tuer. Ramenez ensuite Sephirot au centre.", court: "Côté libre ; tank principal hors groupes"}
+      soin: {long: "Ein Sof : quatre sphères vertes en T, qui grossissent ; allez du côté libre. Puis Colère de Sephirot (Fiendish Rage) marque un soigneur et un DPS. Formez deux groupes de part et d'autre de Sephirot, en convenant du côté : les deux soigneurs avec le second tank, les DPS en face. Chaque choc rend plus fragile aux coups physiques : personne ne doit en prendre deux.", court: "Soigneurs et 2e tank d'un côté"}
+      dps: {long: "Ein Sof : quatre sphères vertes en T, qui grossissent ; allez du côté libre. Puis Colère de Sephirot (Fiendish Rage) marque un soigneur et un DPS. Formez deux groupes de part et d'autre de Sephirot, en convenant du côté : les quatre DPS ensemble, les soigneurs et le second tank en face. Personne ne doit prendre les deux chocs. D'après un guide, le groupe des DPS est frappé en premier.", court: "Les quatre DPS ensemble, d'un côté"}
+
+  extreme-ain:
+    titre: "Une seule sphère : Ain et Ratzon ensemble"
+    quand: "Une seule sphère verte apparaît"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 180, rayon: 36}
+        - {forme: cercle, x: 50, y: 26, r: 12}
+        - {forme: cercle, x: 50, y: 58, r: 19.5}
+      objets:
+        - {x: 50, y: 26, etiquette: "sphère"}
+      roles: {tank: [[39, 55], [61, 55]], soin: [[31, 80], [69, 80]], dps: [[50, 60], [18, 58], [82, 58], [50, 84]]}
+    consignes:
+      tank: {long: "Ain (Ein) vise un joueur au hasard et souffle la moitié de l'arène devant Sephirot. Pour choisir cette moitié, tout le groupe se met entre lui et la sphère verte, sans la toucher. Quand il écarte les bras, passez dans son dos. Des cercles arrivent en même temps, Ratzon : d'après deux guides japonais, les tanks peuvent rester juste derrière lui et encaisser le grand cercle violet.", court: "Devant la sphère, puis dans son dos"}
+      soin: {long: "Tout le groupe se met entre Sephirot et la sphère verte, sans la toucher, pour qu'il se tourne vers elle. Regardez votre marque. Quand il écarte les bras, Ain (Ein) va souffler la moitié de l'arène devant lui : passez dans son dos. Puis Ratzon : avec un petit cercle vert, filez au bord, à votre place ; avec le grand cercle violet, restez juste derrière Sephirot. Certains groupes font l'inverse, violet au bord : demandez avant de commencer.", court: "Son dos ; vert au bord, violet au centre"}
+      dps: {long: "Tout le groupe se met entre Sephirot et la sphère verte, sans la toucher, pour qu'il se tourne vers elle. Regardez votre marque. Quand il écarte les bras, Ain (Ein) va souffler la moitié de l'arène devant lui : passez dans son dos. Puis Ratzon : avec un petit cercle vert, filez au bord, à votre place ; avec le grand cercle violet, restez juste derrière Sephirot. Certains groupes font l'inverse, violet au bord : demandez avant de commencer. Le schéma donne un exemple, violet sur un DPS.", court: "Son dos ; vert au bord, violet au centre"}
+
+  extreme-doubles:
+    titre: "Ses doubles : petits, grand, petits, deux fois"
+    quand: "Vers 65 % de ses PV, quand il quitte l'arène"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      objets:
+        - {x: 32, y: 42, etiquette: "chokhmah"}
+        - {x: 68, y: 38, etiquette: "binah"}
+        - {x: 58, y: 46, etiquette: "binah"}
+        - {x: 78, y: 46, etiquette: "binah"}
+      roles: {tank: [[32, 30], [68, 28]], soin: [[43, 72], [57, 72]], dps: [[60, 57], [70, 57], [80, 58], [68, 68]]}
+    consignes:
+      tank: {long: "Un tank prend les deux grands, les chokhmah (Cochma), l'autre les douze petits, les binah (Binah), qui viennent par trois. Ne mélangez pas : Main vide (Empty Hand), du grand, rend beaucoup plus fragile à la magie, et les petits frappent justement par magie, avec Pierre massive (Solid Stone). Un seul tank pour les deux peut mourir d'un coup.", court: "Un tank au grand, l'autre aux petits"}
+      soin: {long: "Chaque double qui meurt explose et blesse tout le groupe, Génèse (Genesis) : un peu pour un petit binah, beaucoup pour un grand chokhmah. Annoncez-le si le groupe n'a pas assez de vie : mieux vaut retarder une mort de quelques secondes. Les vies doivent être pleines quand Sephirot revient avec Ein Sof Ohr.", court: "Vie pleine avant d'achever un double"}
+      dps: {long: "Tuez dans cet ordre : trois petits (binah), un grand (chokhmah), trois petits, puis encore trois petits, un grand, trois petits. Chaque mort blesse tout le groupe, Génèse (Genesis) : regardez les vies, et arrêtez-vous un instant avant d'achever, surtout un grand. Mais ne traînez pas : la jauge de Sephirot monte, et renforce Ein Sof Ohr.", court: "3 petits, 1 grand, 3 petits, deux fois"}
+
+  extreme-couleurs:
+    titre: "Orange ou vert : allez du côté de votre couleur"
+    quand: "Dès qu'il est géant, au nord"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      objets:
+        - {x: 22, y: 20, etiquette: "vert"}
+        - {x: 78, y: 20, etiquette: "orange"}
+      roles: {tank: [[41, 24], [62, 40]], soin: [[34, 32], [72, 43]], dps: [[45, 34], [36, 42], [62, 51], [72, 54]]}
+    consignes:
+      tous: {long: "D'abord, restez groupés. Le sol s'illumine en jaune : Yesod. Quittez aussitôt votre place, car une pointe va en sortir, sans autre marque ; touché, vous infligez moins de dégâts. Puis Champ de force (Force Field) donne une icône orange à quatre joueurs et verte aux quatre autres. Sephirot tend une sphère verte et une orange : chacune frappe une moitié de l'arène. Allez du côté de votre couleur ; l'autre côté peut vous tuer. Regardez où est la vôtre : le schéma n'est qu'un exemple.", court: "Éclair : bougez ; puis votre couleur"}
+
+  extreme-tours:
+    titre: "Les tours : seulement les orange"
+    quand: "Deux tours, à l'ouest et à l'est"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      surs:
+        - {x: 26, y: 44, r: 10}
+        - {x: 74, y: 44, r: 10}
+      roles: {tank: [[40, 19], [26, 44]], soin: [[50, 19], [40, 58]], dps: [[60, 19], [50, 29], [74, 44], [60, 58]]}
+    consignes:
+      tank: {long: "Plainte de Sephirot (Fiendish Wail) : une tour à l'ouest, une à l'est, un joueur dans chacune, sinon tout le groupe encaisse. Pour l'instant, elles sont réservées aux orange, que leur icône protège des coups physiques. Orange : dans la répartition la plus citée, tanks et soigneurs vont à l'ouest. Un seul orange par tour suffit : si tous les orange sont du même groupe, l'un d'eux change de côté ; convenez de qui avant de commencer. L'un des deux part souvent de l'autre moitié de l'arène : courez. Vert : n'y entrez pas, même tank ; allez devant Sephirot.", court: "Orange : tour ouest. Vert : devant lui"}
+      soin: {long: "Plainte de Sephirot (Fiendish Wail) : une tour à l'ouest, une à l'est, un joueur dans chacune, sinon tout le groupe encaisse. Pour l'instant, elles sont réservées aux orange, que leur icône protège des coups physiques. Orange : dans la répartition la plus citée, tanks et soigneurs vont à l'ouest. Un seul orange par tour suffit : si tous les orange sont du même groupe, l'un d'eux change de côté ; convenez de qui avant de commencer. L'un des deux part souvent de l'autre moitié de l'arène : courez. Vert : n'y entrez pas ; allez devant Sephirot pour la suite.", court: "Orange : tour ouest. Vert : devant lui"}
+      dps: {long: "Plainte de Sephirot (Fiendish Wail) : une tour à l'ouest, une à l'est, un joueur dans chacune, sinon tout le groupe encaisse. Pour l'instant, elles sont réservées aux orange, que leur icône protège des coups physiques. Orange : dans la répartition la plus citée, les DPS vont à l'est. Un seul orange par tour suffit : si tous les orange sont du même groupe, l'un d'eux change de côté ; convenez de qui avant de commencer. L'un des deux part souvent de l'autre moitié de l'arène : courez. Vert : n'y entrez pas ; allez devant Sephirot.", court: "Orange : tour est. Vert : devant lui"}
+
+  extreme-liens:
+    titre: "Les liens : les verts les prennent tous"
+    quand: "Des liens partent de Sephirot vers les orange"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 38, y: 42, r: 9}
+        - {forme: cercle, x: 62, y: 42, r: 9}
+        - {forme: cercle, x: 50, y: 56, r: 9}
+        - {forme: cercle, x: 30, y: 72, r: 9}
+        - {forme: cercle, x: 70, y: 72, r: 9}
+      fleches: [[66, 27, 52, 23]]
+      roles: {tank: [[40, 17], [82, 40]], soin: [[30, 21], [18, 44]], dps: [[42, 28], [32, 31], [82, 55], [18, 56]]}
+    consignes:
+      tous: {long: "Da'at : quatre liens attachent Sephirot aux orange, et chacun va attirer une attaque magique qui les tuerait. Les verts, protégés de la magie, courent devant Sephirot et traversent les liens : passer entre lui et le joueur lié suffit pour prendre le lien. Continuez jusqu'à les avoir tous les quatre, puis regroupez-vous, au nord-ouest d'après un guide japonais. Orange : éloignez-vous vers l'ouest ou l'est, près des tours et loin des cinq sphères vertes qui grossissent, puis entrez vite dans les deux tours. Enfin, encore une fois, chacun du côté de sa couleur. Les sphères sont placées en exemple.", court: "Vert : les liens. Orange : les tours"}
+
+  extreme-secousse:
+    titre: "Secousse, avec un éclair jaune"
+    quand: "Les couleurs ont disparu, deux joueurs sont marqués"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cone, x: 50, y: 6, angle: 207, ouverture: 24, rayon: 82}
+        - {forme: cone, x: 50, y: 6, angle: 153, ouverture: 24, rayon: 82}
+      fleches: [[51, 77, 51, 85]]
+      roles: {tank: [[50, 30], [50, 40]], soin: [[19, 68], [50, 50]], dps: [[81, 68], [50, 60], [46, 69.5], [56, 69.5]]}
+    consignes:
+      tank: {long: "Secousse (Earth Shaker) vise un soigneur et un DPS, jamais vous. Restez au milieu avec le reste du groupe, dans l'axe de Sephirot. Yesod arrive en même temps : à l'éclair jaune, reculez ou avancez tout droit, jamais sur le côté, où passent les deux ondes.", court: "Au milieu ; éclair : reculez tout droit"}
+      soin: {long: "Secousse (Earth Shaker) marque un soigneur et un DPS. Si c'est vous, allez à l'ouest, vers le sud, le plus loin possible de Sephirot sans tomber : plus vous êtes loin, moins l'onde fait mal. D'après un guide, la flèche qui vous relie à lui devient un trait violet quand vous êtes assez loin. Sinon, restez au milieu avec les autres. À l'éclair jaune (Yesod), tout le monde quitte sa place, marqués compris.", court: "Marqué : ouest, loin. Éclair : bougez"}
+      dps: {long: "Secousse (Earth Shaker) marque un soigneur et un DPS. Si c'est vous, allez à l'est, vers le sud, le plus loin possible de Sephirot sans tomber : plus vous êtes loin, moins l'onde fait mal. D'après un guide, la flèche qui vous relie à lui devient un trait violet quand vous êtes assez loin. Sinon, restez au milieu avec les autres. À l'éclair jaune (Yesod), tout le monde quitte sa place, marqués compris.", court: "Marqué : est, loin. Éclair : bougez"}
+
+  extreme-daat:
+    titre: "Sans couleur : écartés, et les tanks aux tours"
+    quand: "Une boule d'énergie se charge, et vous n'avez plus d'icône"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 28, y: 42, r: 10}
+        - {forme: cercle, x: 72, y: 42, r: 10}
+        - {forme: cercle, x: 38, y: 24, r: 10}
+        - {forme: cercle, x: 72, y: 66, r: 10}
+      roles: {tank: [[28, 42], [72, 42]], soin: [[28, 66], [72, 66]], dps: [[38, 24], [62, 24], [38, 82], [62, 82]]}
+    consignes:
+      tank: {long: "Da'at frappe maintenant sans lien, au hasard, et bien plus fort sur le tank que Sephirot vise : écartez-vous de tous, avec une protection. Tout de suite après, les tours : sans icône orange, elles font très mal, et c'est à vous seuls d'y aller. Le plus souvent, le tank principal prend l'ouest, le second l'est, avec chacun une protection.", court: "Écarté ; puis une tour chacun, protégé"}
+      soin: {long: "Da'at frappe maintenant sans lien, au hasard, avec une zone autour de chaque joueur touché : écartez-vous à la place convenue. Les tanks prennent ensuite les deux tours et souffrent beaucoup : soignez-les tout de suite. Puis les sphères verte et orange, dont la couleur n'a plus d'importance, blessent tout le groupe : regroupez-vous pour le soin.", court: "Écarté ; soignez les tanks, puis tous"}
+      dps: {long: "Da'at frappe maintenant sans lien, au hasard, avec une zone autour de chaque joueur touché : écartez-vous à la place convenue, surtout loin des tanks. Ne prenez plus les tours : sans icône, elles sont pour les tanks. Les sphères verte et orange deviennent une simple attaque sur tout le groupe : regroupez-vous sous Sephirot.", court: "Écarté ; les tours sont aux tanks"}
+
+  extreme-piliers:
+    titre: "Trois chocs : sud-est, est, sud-ouest"
+    quand: "Un cercle bleu devant lui, puis cinq sphères vertes"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 50, y: 28, r: 10}
+      objets:
+        - {x: 24, y: 52, etiquette: "2e choc"}
+        - {x: 81, y: 52, etiquette: "3e choc"}
+      fleches: [[70, 64, 76, 74]]
+      roles: {tank: [[55, 41], [63, 36]], soin: [[64.5, 46], [57, 51]], dps: [[72, 41], [53, 60], [66, 55.5], [62, 64]]}
+    consignes:
+      tous: {long: "Pilier de la miséricorde (Pillar of Mercy), avec Yesod. Attendez tous ensemble au milieu du cercle bleu, au nord, et pas encore du côté sud-est : une pointe y sortirait. À l'éclair jaune, sortez-en vers le sud-est et restez juste à côté : dans le bleu, le coup tue. Vous êtes repoussés au sud-est. Courez près du deuxième cercle, à l'ouest, du côté du centre : il vous pousse à l'est. Placez-vous enfin au sud-ouest du troisième, à l'est : il vous pousse au sud-ouest, où une sphère verte s'efface juste avant. Ne touchez aucune des autres. Le schéma montre le premier choc, sans les sphères.", court: "Chocs vers : sud-est, est, sud-ouest"}
+
+  extreme-malkuth:
+    titre: "Malkuth : collés à son visage"
+    quand: "Après une autre Secousse, un Da'at et deux tours, il baisse la tête"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      fleches: [[50, 57, 50, 82]]
+      roles: {tank: [[45, 18], [55, 18]], soin: [[45, 28], [55, 28]], dps: [[40, 37], [50, 37], [60, 37], [50, 47]]}
+    consignes:
+      tank: {long: "Avant cela, les mêmes attaques reviennent : Secousse, Da'at cette fois avec un éclair jaune, vos deux tours, les sphères. Puis Malkuth vous projette très loin, presque d'un bord à l'autre de l'arène d'après un guide : mettez-vous le plus près possible de Sephirot, au milieu. Portée de bras (Arm's Length) vous évite d'être repoussé, et vous laisse tout près des binah à prendre juste après.", court: "Collé à lui, ou Portée de bras"}
+      soin: {long: "Avant cela, les mêmes attaques reviennent : Secousse, Da'at cette fois avec un éclair jaune, les tours des tanks, les sphères. Puis Malkuth vous projette très loin, presque d'un bord à l'autre de l'arène d'après un guide : mettez-vous le plus près possible de Sephirot, au milieu. Stoïcisme (Surecast) vous évite d'être repoussé.", court: "Collé à lui, ou Stoïcisme"}
+      dps: {long: "Avant cela, les mêmes attaques reviennent : Secousse, Da'at cette fois avec un éclair jaune, les tours des tanks, les sphères. Puis Malkuth vous projette très loin, presque d'un bord à l'autre de l'arène d'après un guide : mettez-vous le plus près possible de Sephirot, au milieu. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, vous évite d'être repoussé. La cible suivante apparaît au sud.", court: "Collé à lui ; puis cible au sud"}
+
+  extreme-tempete:
+    titre: "La tempête de mots au sud, les binah au nord"
+    quand: "Juste après Malkuth"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      objets:
+        - {x: 46, y: 72, etiquette: "tempête"}
+        - {x: 24, y: 26, etiquette: "2 binah"}
+        - {x: 76, y: 26, etiquette: "2 binah"}
+      surs:
+        - {x: 26, y: 44, r: 10}
+        - {x: 74, y: 44, r: 10}
+      roles: {tank: [[26, 44], [74, 44]], soin: [[44, 50], [56, 50]], dps: [[62, 62], [66, 72], [61, 82], [73, 63]]}
+    consignes:
+      tank: {long: "Quatre binah apparaissent, deux au nord-ouest et deux au nord-est. Prenez chacun les deux de votre côté et amenez-les où sortira votre tour (en vert sur le schéma). Restez dans la tour jusqu'au coup, avec une protection, puis fuyez la pointe de l'éclair jaune (Yesod). Autre façon de faire : tenez-vous près d'un bord de la tour, et à l'éclair passez au bord opposé, sans en sortir.", court: "Vos binah dans votre tour, protégé"}
+      soin: {long: "Beaucoup de dégâts se suivent : les sphères frappent tout le groupe trois fois, les tanks prennent leurs tours avec deux binah chacun, et l'éclair jaune (Yesod) revient deux fois. Tenez-vous au centre pour atteindre tout le monde, et ne bougez que pour l'éclair. Chaque binah qui meurt blesse encore le groupe.", court: "Au centre, soins de groupe à la suite"}
+      dps: {long: "Tous sur la tempête de mots (Storm of Words), au sud : elle prépare Révélation (Revelation), qui jette le groupe hors de l'arène si elle termine. Mettez-vous tous du même côté et changez de côté à l'éclair jaune (Yesod). Une Transcendance (Limit Break) de DPS à distance peut toucher la tempête et Sephirot à la fois ; lancez-la juste après un éclair, car elle vous immobilise. Ensuite seulement, les binah, un par un : chaque mort blesse le groupe.", court: "La tempête d'abord ; éclair : bougez"}
+
+  extreme-tourbillon:
+    titre: "Le tourbillon, puis tout recommence"
+    quand: "La tempête est morte, des flèches marquent son tourbillon"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-s1p7.md#s1p7-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      surs:
+        - {x: 50, y: 72, r: 12}
+      fleches: [[26, 52, 34, 61], [74, 52, 66, 61]]
+      roles: {tank: [[41.2, 63.2], [58.8, 63.2]], soin: [[37.5, 72], [62.5, 72]], dps: [[50, 59.5], [58.8, 80.8], [50, 84.5], [41.2, 80.8]]}
+    consignes:
+      tous: {long: "Comme en normal : Sephirot pose le bras à l'ouest de l'arène, puis la balaie en entier, Pilier de la rigueur (Pillar of Severity). Dès que des flèches marquent le tourbillon, là où la tempête est morte, tous dessus : Ascension vous projette au-dessus du bras. Puis tout reprend depuis le premier éclair jaune, avec les couleurs. Le temps est compté : d'après un guide, la fin du deuxième tour est mortelle quoi qu'on fasse, et il faut donc que Sephirot soit sous un tiers de ses PV à la fin du premier.", court: "Flèches : tous sur le tourbillon"}
