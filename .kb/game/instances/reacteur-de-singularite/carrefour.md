@@ -27,7 +27,7 @@ Ce qui distingue le défi d'épopée :
 - L'adversaire appelle des chevaliers, puis leur laisse la place vers la fin : ils se relaient, et il faut en vaincre deux `[V]`.
 - Quand il incante Regard du dragon (*the Dragon's Gaze*), on lui tourne le dos `[V]`.
 - Des cercles au sol doivent avoir chacun un joueur dedans, sinon tout le groupe est paralysé `[V]`.
-- L'équipement n'y est pas ramené à un maximum `[O]` : bien équipé, on n'y risque presque plus rien `[R]`.
+- L'équipement y compte jusqu'au niveau d'objet 270, le maximum du niveau 60 `[O]`, pour 142 demandés : bien équipé, on n'y risque presque plus rien `[R]`.
 
 L'extrême reprend ces attaques, plus vite et par deux ou trois à la fois, dans un combat long où chacun a une place fixe `[V]`. Un dernier Méga Séisme ancien (*Ancient Quaga*) met tout le groupe K.-O. si l'adversaire n'est pas vaincu à temps `[V]`.
 
