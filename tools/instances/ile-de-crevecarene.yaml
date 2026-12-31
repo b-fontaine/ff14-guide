@@ -1,0 +1,467 @@
+# L'Île de Crèvecarène : donjon facultatif de niveau 50 (normal) et donjon de niveau 60 (brutal, Heavensward),
+# deux instances distinctes sur la même île.
+# Sources : sources/game/instances-ile-de-crevecarene.md (crevecarene-noms, crevecarene-normal, crevecarene-brutal).
+# Aucune refonte signalée, pas de Renforts : Console Games Wiki et TheGamer (2022) sont recoupés entre eux et avec
+# les données du jeu. Une phase n'est V que si deux sources indépendantes s'accordent sur l'essentiel.
+# Trajets et salles : repères posés à l'œil sur les cartes s1d5/00 et s1da/00 (2048 × 2048, SizeFactor 200). Les deux
+# cartes montrent un seul chemin, de la Crique des Naufragés (sud-est) à l'ouest. Aucune source lue ne situe l'entrée
+# ni les boss : ils sont placés d'après les noms de lieux de la carte et l'ordre des objectifs ([?] dans les sources).
+# Brutal : seul le dernier boss a une salle (bout du chemin, « Arène du Maelstrom ») ; les deux premiers ne sont pas placés.
+# Pas de spoiler : la seconde forme du dernier boss du brutal n'est pas nommée.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle, ou d'un carré sans fond.
+brouillon: true
+slug: ile-de-crevecarene
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 23
+    deblocage:
+      - {texte: "Donjon facultatif : il n'est pas sur le chemin de l'épopée. Sa quête apparaît à Mor Dhona après la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon).", fiab: V, source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"}
+      - {quete: 67062}
+      - {texte: "La quête vous envoie voir Denston à Limsa Lominsa, puis au Chantier naval de Moraby, en Basse-Noscea, d'où l'on embarque pour l'île.", fiab: R, source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"}
+    trajet:
+      points:
+        - [82.6, 83.2]   # 0 entrée (Crique des Naufragés, déduite)
+        - [79.6, 77.3]
+        - [77.2, 71.9]
+        - [79.6, 68.0]
+        - [81.4, 65.1]
+        - [79.6, 62.4]
+        - [74.8, 62.2]
+        - [71.5, 61.7]
+        - [71.5, 57.3]   # 8 pont
+        - [71.5, 52.4]
+        - [71.5, 49.2]   # 10 Breuil des Écumeurs : Sasquatch
+        - [71.5, 46.1]
+        - [71.6, 42.2]
+        - [71.2, 38.2]
+        - [69.9, 34.8]
+        - [67.9, 32.4]
+        - [66.0, 30.7]
+        - [63.0, 29.8]
+        - [59.5, 31.5]
+        - [56.0, 33.0]
+        - [53.4, 35.3]
+        - [52.5, 37.5]
+        - [50.0, 38.0]
+        - [48.3, 37.8]
+        - [45.6, 38.0]
+        - [42.0, 38.0]   # 25 Butin de Barbe-Brume : Sjoorm
+        - [38.8, 37.8]
+        - [35.4, 37.8]
+        - [33.9, 39.7]
+        - [33.4, 41.4]
+        - [32.9, 43.6]
+        - [31.0, 46.1]
+        - [29.3, 48.0]
+        - [27.1, 49.5]
+        - [24.4, 49.0]
+        - [21.2, 48.5]
+        - [20.3, 51.4]
+        - [19.3, 52.9]
+        - [18.3, 53.6]   # 38 Le Frimas : Kraken
+      consignes:
+        tous: "Un seul chemin, sans embranchement. Première partie : cinq sifakas à vaincre, tous sur le chemin, et des pièges posés au sol qui blessent fort et immobilisent quelques secondes : contournez-les. Après le premier boss, il faut trouver trois tablettes étranges (Stone Tablet) pour ouvrir le passage : d'après un guide, elles sont dans des coffres au trésor qui se changent en monstres quand on les ouvre, et le bon coffre change à chaque visite. Ouvrez donc les coffres que vous croisez, à plusieurs. Après le deuxième boss, l'objectif du jeu demande d'emprunter deux geysers pour atteindre le dernier boss."
+      fiab: R
+      source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    boss:
+      - id: sasquatch
+        nom: {fr: "Sasquatch", en: "Sasquatch"}
+        # Breuil des Écumeurs : salle ronde, centre 71.5, 49.2, diamètre d'environ 4.2 de l'image.
+        salle: {x: 71.5, y: 49.2, cote: 8}
+        point: 10
+        phases: [sasquatch-faim, sasquatch-cercle, sasquatch-charge]
+      - id: sjoorm
+        nom: {fr: "Sjoorm", en: "Sjoorm"}
+        # Butin de Barbe-Brume : salle ronde, centre 42.0, 38.0, diamètre d'environ 3.7 de l'image.
+        salle: {x: 42.0, y: 38.0, cote: 8}
+        point: 25
+        phases: [sjoorm-zones, sjoorm-bulles, sjoorm-tunnel, sjoorm-tourbillon]
+      - id: kraken
+        nom: {fr: "Kraken", en: "Kraken"}
+        # Le Frimas : quatre plates-formes, vers 18.3, 53.6 (côté chemin), 16.3, 50.5, 13.4, 52.4 et 15.1, 55.5.
+        salle: {x: 15.9, y: 53.0, cote: 9}
+        point: 38
+        phases: [kraken-bras, kraken-tornade, kraken-encre, kraken-coups]
+
+  brutal:
+    mission: 172
+    autre_instance: true
+    deblocage:
+      - {texte: "Il faut avoir terminé la quête du donjon normal, « Le trésor caché de Crèvecarène » (King of the Hull), et l'épopée jusqu'à la quête « Les yeux rivés au ciel » (Heavensward).", fiab: V, source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"}
+      - {quete: 67784}
+    trajet:
+      points:
+        - [83.2, 83.4]   # 0 entrée (Crique des Naufragés, déduite)
+        - [81.3, 79.5]
+        - [78.6, 75.4]
+        - [77.6, 72.2]
+        - [76.7, 69.5]
+        - [79.3, 67.5]
+        - [81.3, 65.8]
+        - [81.3, 62.9]
+        - [78.4, 62.4]
+        - [75.0, 62.4]
+        - [71.5, 62.4]
+        - [71.5, 59.5]
+        - [71.5, 54.6]
+        - [71.5, 51.7]
+        - [71.5, 48.5]   # 14 Breuil des Écumeurs
+        - [68.1, 48.7]
+        - [64.2, 49.0]
+        - [60.8, 50.5]
+        - [57.4, 51.2]
+        - [56.1, 48.7]
+        - [56.9, 45.3]
+        - [55.4, 42.9]
+        - [53.7, 40.5]
+        - [51.5, 39.3]
+        - [48.6, 37.8]
+        - [45.2, 37.8]
+        - [42.2, 37.8]   # 26 Butin de Barbe-Brume
+        - [39.3, 37.8]
+        - [36.4, 38.1]
+        - [33.9, 39.8]
+        - [33.4, 43.2]
+        - [31.5, 45.6]
+        - [30.0, 48.1]
+        - [28.0, 49.9]
+        - [25.6, 51.5]
+        - [23.4, 51.7]
+        - [20.5, 50.8]
+        - [18.1, 51.0]
+        - [16.6, 53.4]
+        - [15.4, 55.4]   # 39 Arène du Maelstrom : dernier boss
+      consignes:
+        tous: "Un seul chemin, sans embranchement, en trois secteurs : chacun est à nettoyer de ses ennemis avant son boss. Malgré son nom, un guide juge ce donjon pas plus difficile qu'un donjon de l'épopée. Dans la première partie, des cercles de lumière apparaissent au sol pendant les combats : les ennemis qui s'y tiennent frappent plus fort."
+        tank: "Dans la première partie, tirez les ennemis hors des cercles de lumière. Juste avant le dernier boss, la colonelle des tempêtes Rhiki (Storm Commander Rhiki) vous inflige un effet qui augmente les dégâts que vous recevez."
+        soin: "Juste avant le dernier boss, la colonelle des tempêtes Rhiki (Storm Commander Rhiki) affaiblit le tank : il reçoit plus de dégâts, surveillez sa vie."
+      fiab: R
+      source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    boss:
+      # Les Sirènes et Ymir n'ont ni salle ni point : aucune source lue ne les situe parmi les salles rondes du chemin.
+      - id: sirenes
+        nom: {fr: "Les Sirènes sanguinaires", en: "Sanguine Sirens"}
+        phases: [sirenes-vagues, sirenes-coeurl]
+      - id: ymir
+        nom: {fr: "Ymir", en: "Ymir"}
+        phases: [ymir-eclairs, ymir-megavolt, ymir-glace]
+      - id: marechal
+        nom: {fr: "grand maréchal des tempêtes Slafyrsyn", en: "Grand Storm Marshal Slafyrsyn"}
+        # Arène du Maelstrom : grande salle ronde au bout du chemin, centre 15.4, 55.4, diamètre d'environ 3.9.
+        salle: {x: 15.4, y: 55.4, cote: 8}
+        point: 39
+        parties:
+          - titre: "Première forme"
+            phases: [marechal-debut]
+          - titre: "Seconde forme"
+            phases: [marechal-poison, marechal-grenade, marechal-tonneaux]
+
+phases:
+  # --- normal
+  sasquatch-faim:
+    titre: "La faim : les bananes"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 22, etiquette: "bananier"}
+        - {x: 74, y: 36, etiquette: "bananier"}
+        - {x: 74, y: 64, etiquette: "bananier"}
+        - {x: 50, y: 78, etiquette: "bananier"}
+        - {x: 26, y: 64, etiquette: "bananier"}
+        - {x: 26, y: 36, etiquette: "bananier"}
+        - {x: 38, y: 50, etiquette: "sifaka"}
+      fleches: [[62, 56, 70, 62]]
+      roles: {tank: [[50, 38]], soin: [[42, 66]], dps: [[58, 62], [62, 56]]}
+    consignes:
+      tank: {long: "Tambourinage (Chest Thump) : de temps en temps, Sasquatch a faim et se frappe le torse sans s'arrêter. Chaque coup blesse tout le groupe et ajoute Vulnérabilité augmentée (vous subissez plus de dégâts). En même temps arrivent des sifakas petite-patte (Smallfoot Sifaka), de petits singes qui volent les bananes. Attirez-les sur vous et tenez-les loin du bananier que le groupe va secouer. Une fois les singes morts, un joueur secoue un bananier sauvage (Wild Banana Tree), au bord de la salle : Sasquatch va manger et se calme.", court: "Singes sur vous, loin des bananes"}
+      soin: {long: "Tambourinage (Chest Thump) : de temps en temps, Sasquatch a faim et se frappe le torse sans s'arrêter. Chaque coup blesse tout le groupe et ajoute Vulnérabilité augmentée : les coups font de plus en plus mal. Soignez tout le groupe jusqu'à ce qu'il mange : un joueur secoue un bananier sauvage (Wild Banana Tree) une fois les petits singes morts.", court: "Il tambourine : soignez le groupe"}
+      dps: {long: "Tambourinage (Chest Thump) : de temps en temps, Sasquatch a faim et se frappe le torse sans s'arrêter, ce qui blesse tout le groupe de plus en plus fort. D'après un guide, il encaisse aussi beaucoup moins de dégâts pendant ce temps. Des sifakas petite-patte (Smallfoot Sifaka) arrivent : tuez-les d'abord, vite, sinon ils mangent les bananes à sa place. Ensuite, un seul joueur secoue un seul bananier sauvage (Wild Banana Tree), au bord de la salle. Sasquatch va manger et se calme un moment. Chaque régime le rend un peu plus fort : n'en faites jamais tomber deux à la fois.", court: "Tuez les singes, puis un bananier"}
+
+  sasquatch-cercle:
+    titre: "Le cercle sur un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    consignes:
+      tous: {long: "Catapultage (Stool Pelt) : Sasquatch vise un joueur au hasard et une zone en cercle s'allume autour de lui. Sortez-en vite : l'incantation est courte.", court: "Cercle au sol : sortez"}
+
+  sasquatch-charge:
+    titre: "La charge"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: bande, x1: 50, y1: 30, x2: 64, y2: 68, largeur: 12}
+      fleches: [[52, 58, 62, 66]]
+      roles: {tank: [[50, 42]], soin: [[38, 62]], dps: [[64, 68], [40, 50]]}
+    consignes:
+      tous: {long: "Charge primate (Streak) : Sasquatch fonce en ligne droite à travers la salle en blessant tous ceux qui sont sur son passage. D'après un guide, il marque d'abord le joueur qu'il vise : si la marque est sur vous, écartez-vous du groupe pour que la charge ne traverse personne.", court: "Marqué : écartez-vous du groupe"}
+
+  sjoorm-zones:
+    titre: "La ligne et les cercles"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: bande, x1: 50, y1: 40, x2: 50, y2: 4, largeur: 10}
+        - {forme: cercle, x: 30, y: 66, r: 12}
+      fleches: [[30, 66, 16, 76]]
+      roles: {tank: [[50, 28]], soin: [[30, 66]], dps: [[62, 50], [40, 52]]}
+    consignes:
+      tank: {long: "Torrent violent (Upwell) : une longue ligne part devant Sjoorm. Aucun guide ne dit où le placer ; comme l'attaque part devant lui, le plus sûr est de le garder tourné à l'opposé du groupe. Éclate-bave (Spittle Splatter) : une grande zone en cercle s'allume sous un joueur (sous chacun, d'après un guide) : sortez-en. D'après un guide, ces attaques infligent Œdème, une perte de vie continue qui se cumule et que Guérison (Esuna) ne retire pas.", court: "Boss tourné à l'opposé du groupe"}
+      soin: {long: "Ne restez pas devant Sjoorm : Torrent violent (Upwell) frappe en longue ligne devant lui. Éclate-bave (Spittle Splatter) : une grande zone en cercle s'allume sous un joueur (sous chacun, d'après un guide) : sortez-en. D'après un guide, ces attaques infligent Œdème, une perte de vie continue qui se cumule et que Guérison (Esuna) ne retire pas : compensez par des soins.", court: "Pas devant lui ; cercle : sortez"}
+      dps: {long: "Ne restez pas devant Sjoorm : Torrent violent (Upwell) frappe en longue ligne devant lui. Éclate-bave (Spittle Splatter) : une grande zone en cercle s'allume sous un joueur (sous chacun, d'après un guide) : sortez-en.", court: "Pas devant lui ; cercle : sortez"}
+
+  sjoorm-bulles:
+    titre: "Les bulles : pas encore"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    consignes:
+      tous: {long: "De grosses bulles d'eau apparaissent dans la salle. Tant que le boss est visible, n'y entrez pas : une bulle vous immobilise quelques secondes et vous blesse un peu. D'après un guide, elle aspire aussi le joueur qui se tient trop près de l'endroit où elle apparaît. Repérez-les pourtant : elles servent d'abri contre le Grand tourbillon.", court: "Bulles : n'y entrez pas (pas encore)"}
+
+  sjoorm-tunnel:
+    titre: "Il passe sous terre"
+    quand: "Quand Sjoorm s'enfouit (une fois sur deux d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 34, y: 34, r: 7}
+        - {forme: cercle, x: 46, y: 46, r: 7}
+        - {forme: cercle, x: 60, y: 60, r: 14}
+      fleches: [[30, 30, 56, 56], [62, 70, 44, 78], [72, 58, 80, 42]]
+      roles: {tank: [[72, 58]], soin: [[62, 70]], dps: [[40, 70], [70, 30]]}
+    consignes:
+      tous: {long: "Sjoorm s'enfouit et ne peut plus être ciblé. Il traverse la salle sous terre, vers un joueur d'après un guide : on suit son trajet à l'eau qui bouge au sol et aux petites zones qui jaillissent au-dessus de lui (Trombe d'eau, Waterwhirl). Écartez-vous de sa route et de l'endroit où il s'arrête : il ressort avec Grand jaillissement (Surface Breach), qui frappe fort tout autour de lui.", court: "Sous terre : loin de sa route"}
+
+  sjoorm-tourbillon:
+    titre: "Le Grand tourbillon : dans une bulle"
+    quand: "Quand Sjoorm s'enfouit (une fois sur deux d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 40}
+      surs: [{x: 26, y: 26, r: 7}, {x: 74, y: 26, r: 7}, {x: 26, y: 74, r: 7}, {x: 74, y: 74, r: 7}]
+      objets:
+        - {x: 26, y: 26, etiquette: "bulle"}
+        - {x: 74, y: 26, etiquette: "bulle"}
+        - {x: 26, y: 74, etiquette: "bulle"}
+        - {x: 74, y: 74, etiquette: "bulle"}
+      fleches: [[38, 38, 29, 29], [62, 38, 71, 29], [38, 62, 29, 71], [62, 62, 71, 71]]
+      roles: {tank: [[38, 38]], soin: [[62, 62]], dps: [[62, 38], [38, 62]]}
+    consignes:
+      tous: {long: "Grand tourbillon (Whirlpool) : Sjoorm s'enfouit, gagne le centre, et une grande zone qui pulse couvre toute la salle. Elle aspire les joueurs vers le centre et les frappe, puis les frappe encore quand il ressort. C'est le moment d'entrer dans une bulle : elle vous immobilise, mais vous protège. Entrez-y quand la zone apparaît, ni avant ni trop tard : d'après un guide, une bulle prise trop tôt ne protège pas. D'après le même guide, les bulles blessent tout le groupe en éclatant : le soigneur remonte tout le monde à la sortie.", court: "Sol qui pulse : dans une bulle"}
+
+  kraken-bras:
+    titre: "Dix bras et tentacules, quatre plates-formes"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      objets:
+        - {x: 77, y: 50, etiquette: "bras"}
+        - {x: 54, y: 16, etiquette: "bras"}
+        - {x: 22, y: 37, etiquette: "bras"}
+        - {x: 41, y: 84, etiquette: "bras"}
+      fleches: [[72, 52, 58, 28]]
+      roles: {tank: [[80, 58]], soin: [[84, 64]], dps: [[74, 62], [72, 52]]}
+    consignes:
+      tank: {long: "On ne tue pas le Kraken : on détruit ses membres, dix en tout. Le combat se joue sur quatre plates-formes entourées d'eau ; les geysers du bord vous envoient de l'une à l'autre. Chaque plate-forme a un bras du Kraken (Kraken's Arm) ; quand il meurt, un second sort au même endroit. Tuez les deux avant de changer de plate-forme : chaque saut donne Morsure du feu (Suppuration), qui réduit votre vie maximale et augmente les dégâts reçus, et qui se cumule. D'après un guide, un tentacule du Kraken (Tentacle) arrive après quatre bras, puis un second, le dernier, quand il meurt : ils passent avant les bras, et le tentacule vous suit de plate-forme en plate-forme : sautez le moins possible.", court: "Deux bras, puis plate-forme suivante"}
+      soin: {long: "On ne tue pas le Kraken : on détruit ses membres, dix en tout, sur quatre plates-formes reliées par des geysers. Restez sur la plate-forme du groupe. Chaque saut par un geyser donne Morsure du feu (Suppuration), qui réduit la vie maximale et augmente les dégâts reçus, et qui se cumule : surveillez ceux qui ont dû sauter plusieurs fois. Un tentacule du Kraken (Tentacle) saisit parfois un joueur et le jette sur une autre plate-forme : s'il vous jette, revenez vers le groupe.", court: "Restez groupés ; sautez peu"}
+      dps: {long: "On ne tue pas le Kraken : on détruit ses membres, dix en tout, sur quatre plates-formes reliées par des geysers. Chaque plate-forme a un bras du Kraken (Kraken's Arm), puis un second au même endroit : tuez les deux, puis suivez le groupe sur la suivante. Ne sautez pas pour rien : chaque geyser donne Morsure du feu (Suppuration), qui réduit votre vie maximale et se cumule. Plus tard, un tentacule du Kraken (Tentacle) arrive, puis un second : frappez-les avant les bras. S'il vous saisit et vous jette sur une autre plate-forme, revenez.", court: "Tentacule d'abord ; sautez peu"}
+
+  kraken-tornade:
+    titre: "La marque verte : la tornade"
+    quand: "Plusieurs fois ; deux joueurs à la fois plus tard"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 12, r: 22}
+      objets:
+        - {x: 50, y: 12, etiquette: "tornade"}
+      fleches: [[72, 52, 54, 18], [54, 24, 70, 48]]
+      roles: {tank: [[80, 58]], soin: [[84, 64]], dps: [[74, 62], [72, 52]]}
+    consignes:
+      tous: {long: "Fin du monde (World's End) : une marque verte apparaît au-dessus d'un joueur. Quelques secondes plus tard, une tornade tombe là où il se tient, puis explose en très large zone. Si la marque est sur vous, prenez tout de suite un geyser vers une autre plate-forme, allez jusqu'à son bord le plus éloigné, attendez que la tornade tombe, puis revenez. Si elle est sur un autre, restez où vous êtes, du côté opposé à la plate-forme où il est parti : d'après un guide, l'explosion peut atteindre la plate-forme voisine.", court: "Marque verte : autre plate-forme"}
+
+  kraken-encre:
+    titre: "L'encre"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    consignes:
+      tous: {long: "Jet d'encre (Ink Blot) : une zone en cercle s'allume sous un joueur et laisse une flaque d'encre. Sortez du cercle et ne marchez pas dans la flaque : elle donne Sépia venimeux, qui vous ralentit et vous fait perdre de la vie en continu.", court: "Cercle puis flaque d'encre : dehors"}
+
+  kraken-coups:
+    titre: "Les coups des bras"
+    quand: "Pendant le combat"
+    fiab: "?"
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-normal"
+    consignes:
+      tous: {long: "Les bras ont deux coups que les guides ne décrivent pas de la même façon. Taloche tentaculaire (Wallop) : devant le bras d'après un guide, au centre de la plate-forme d'après l'autre. Fauchage (Clearout) : en anneau autour du bras d'après l'un, en large cône d'après l'autre. Ils s'accordent sur un point : Fauchage repousse, parfois jusque dans un geyser. Placement le moins risqué : sur le flanc du bras, jamais en face de lui, et pas dos à un geyser.", court: "Sur le flanc, pas dos à un geyser"}
+
+  # --- brutal
+  sirenes-vagues:
+    titre: "Des vagues d'ennemis"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 34, x2: 50, y2: 96, largeur: 8}
+        - {forme: cercle, x: 26, y: 62, r: 12}
+        - {forme: cercle, x: 76, y: 70, r: 12}
+      objets:
+        - {x: 44, y: 28, etiquette: "pirates"}
+      fleches: [[50, 70, 62, 62], [26, 62, 38, 50]]
+      roles: {tank: [[50, 40]], soin: [[50, 70]], dps: [[26, 62], [62, 46]]}
+    consignes:
+      tank: {long: "Ce « boss » est une suite de vagues de pirates, les Sirènes sanguinaires : canonnières, pilotes et manœuvrières. Prenez chaque nouvelle vague sur vous et regroupez-la. Sortez des zones en ligne que lancent les pirates et des cercles tirés par les canons du large.", court: "Regroupez chaque vague"}
+      soin: {long: "Ce « boss » est une suite de vagues de pirates, les Sirènes sanguinaires. Les dégâts viennent de partout et durent : gardez le groupe en vie d'une vague à l'autre. Sortez des zones en ligne que lancent les pirates et des cercles tirés par les canons du large.", court: "Lignes et cercles : sortez"}
+      dps: {long: "Ce « boss » est une suite de vagues de pirates, les Sirènes sanguinaires. Frappez-les regroupés autour du tank, avec vos attaques de zone. Sortez des zones en ligne que lancent les pirates et des cercles tirés par les canons du large.", court: "Lignes et cercles : sortez"}
+
+  sirenes-coeurl:
+    titre: "Le coeurl relié au soigneur"
+    quand: "À partir de la deuxième vague d'après un guide"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    consignes:
+      tank: {long: "Un coeurl de combat (Battle Coeurl) apparaît, relié au soigneur par un lien : il s'en prend à lui. C'est la cible prioritaire dès qu'il arrive : aidez à le tuer, puis revenez aux pirates.", court: "Coeurl : cible prioritaire"}
+      soin: {long: "Un coeurl de combat (Battle Coeurl) apparaît, relié à vous par un lien. D'après un guide, il vous inflige Malus de soin (vos soins sont moins puissants) et se renforce lui-même. Prévoyez des soins plus faibles tant qu'il est en vie.", court: "Coeurl sur vous : soins affaiblis"}
+      dps: {long: "Un coeurl de combat (Battle Coeurl) apparaît, relié au soigneur par un lien : il s'en prend à lui et, d'après un guide, affaiblit ses soins tout en se renforçant. Lâchez les pirates et tuez-le tout de suite. Il revient aux vagues suivantes.", court: "Coeurl : tuez-le tout de suite"}
+
+  ymir-eclairs:
+    titre: "La chaîne d'éclairs"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      fleches: [[42, 60, 16, 80], [58, 60, 84, 80]]
+      roles: {tank: [[50, 28]], soin: [[50, 74]], dps: [[42, 60], [58, 60]]}
+    consignes:
+      tank: {long: "Déluge d'éclairs (Blanket Thunder) frappe tout le groupe, puis une chaîne d'éclairs relie deux joueurs et les blesse en continu. Si vous êtes relié, éloignez-vous de l'autre joueur jusqu'à ce que la chaîne casse.", court: "Relié : éloignez-vous de l'autre"}
+      soin: {long: "Déluge d'éclairs (Blanket Thunder) frappe tout le groupe : soignez tout le monde. Puis une chaîne d'éclairs relie deux joueurs et les blesse en continu. Si vous êtes relié, éloignez-vous de l'autre joueur jusqu'à ce que la chaîne casse.", court: "Soignez ; relié : éloignez-vous"}
+      dps: {long: "Déluge d'éclairs (Blanket Thunder) frappe tout le groupe, puis une chaîne d'éclairs relie deux joueurs et les blesse en continu. Si vous êtes relié, partez à l'opposé de l'autre joueur jusqu'à ce que la chaîne casse, puis revenez.", court: "Relié : éloignez-vous de l'autre"}
+
+  ymir-megavolt:
+    titre: "Mégavolt : dans le mucus"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      surs: [{x: 24, y: 60, r: 8}, {x: 74, y: 62, r: 8}, {x: 50, y: 80, r: 8}]
+      objets:
+        - {x: 24, y: 60, etiquette: "mucus"}
+        - {x: 74, y: 62, etiquette: "mucus"}
+        - {x: 50, y: 80, etiquette: "mucus"}
+      fleches: [[40, 56, 28, 60], [60, 56, 70, 60], [50, 66, 50, 76]]
+      roles: {tank: [[50, 28]], soin: [[50, 66]], dps: [[40, 56], [60, 56]]}
+    consignes:
+      tous: {long: "Ymir laisse des flaques de mucus au sol. En temps normal on les évite : y entrer donne Attache (Fetters), on ne peut plus agir. Mais quand Ymir incante Mégavolt (Megavolt), c'est l'inverse : entrez dans une flaque. Vous y êtes attaché, mais à l'abri de la décharge. L'incantation dure environ sept secondes. Les guides ne disent pas la même chose de ceux qui sont visés (des joueurs marqués, ou tout le groupe) : dans le doute, tout le monde va dans une flaque.", court: "Mégavolt : entrez dans le mucus"}
+
+  ymir-glace:
+    titre: "Le sol gelé et les blocs de glace"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: cercle, x: 30, y: 62, r: 11}
+        - {forme: cercle, x: 54, y: 66, r: 11}
+        - {forme: cercle, x: 42, y: 84, r: 11}
+        - {forme: cercle, x: 66, y: 86, r: 11}
+      fleches: [[30, 62, 16, 36], [54, 66, 80, 44]]
+      roles: {tank: [[66, 86]], soin: [[42, 84]], dps: [[30, 62], [54, 66]]}
+    consignes:
+      tous: {long: "Glaciation totale (Flash Freeze) : le sol gèle et vous glissez dès que vous bougez, sans pouvoir vous arrêter net. Puis Amas de glace (Iceberg) pose un cercle sur chaque joueur. Chaque cercle laisse un bloc de glace, qui explose quelques secondes plus tard en large zone. Ne superposez pas votre cercle à celui d'un autre, puis glissez loin des blocs avant qu'ils explosent. D'après un guide, plus tard dans le combat, Mégavolt arrive pendant que le sol est gelé : visez une flaque de mucus en glissant.", court: "Cercles séparés, puis loin des blocs"}
+
+  marechal-debut:
+    titre: "Le cône, les cercles et le coup sur tous"
+    quand: "Au début du combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 90, rayon: 22}
+        - {forme: cercle, x: 38, y: 62, r: 5}
+        - {forme: cercle, x: 60, y: 66, r: 5}
+      fleches: [[38, 62, 44, 56]]
+      roles: {tank: [[50, 37]], soin: [[50, 67]], dps: [[38, 62], [57, 52]]}
+    consignes:
+      tank: {long: "Bélier du Galadion (Galadion Ram) frappe en cône devant le maréchal : tenez-le dos au groupe, à l'écart. Fendeur de Ghomoro (Ghomoro Splitter) : des cercles s'allument au sol puis explosent, sortez-en. Lame du Maelstrom (Maelstrike) frappe tout le monde et ne s'évite pas.", court: "Boss dos au groupe ; cercles : sortez"}
+      soin: {long: "Ne restez pas devant le maréchal : Bélier du Galadion (Galadion Ram) frappe en cône devant lui. Fendeur de Ghomoro (Ghomoro Splitter) : des cercles s'allument au sol puis explosent, sortez-en. Lame du Maelstrom (Maelstrike) frappe tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Pas devant lui ; soignez le groupe"}
+      dps: {long: "Ne restez pas devant le maréchal : Bélier du Galadion (Galadion Ram) frappe en cône devant lui. Fendeur de Ghomoro (Ghomoro Splitter) : des cercles s'allument au sol puis explosent, sortez-en. Lame du Maelstrom (Maelstrike) frappe tout le monde et ne s'évite pas.", court: "Pas devant lui ; cercles : sortez"}
+
+  marechal-poison:
+    titre: "Le poison et les coffres"
+    quand: "Après son changement de forme (vers 80 % de sa vie d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 33, y: 34, etiquette: "antidote"}
+        - {x: 67, y: 34, etiquette: "antidote"}
+        - {x: 33, y: 67, etiquette: "antidote"}
+        - {x: 67, y: 67, etiquette: "antidote"}
+        - {x: 50, y: 30, etiquette: "bombe"}
+        - {x: 50, y: 72, etiquette: "bombe"}
+      fleches: [[45, 44, 36, 37], [55, 44, 64, 37], [45, 57, 36, 64], [55, 57, 64, 64]]
+      roles: {tank: [[45, 44]], soin: [[55, 57]], dps: [[55, 44], [45, 57]]}
+    consignes:
+      tank: {long: "Le boss change d'apparence et d'attaques. Brume empoisonnée (Poison Mist) empoisonne tout le groupe : Contamination réduit votre vie maximale et vos dégâts, et, d'après un guide, Guérison (Esuna) n'y peut rien. Des coffres apparaissent alors ; d'après un guide, ils se referment vite : certains contiennent un antidote, les autres une bombe qui explose sur tout le groupe. Repérez un coffre à antidote, différent de celui de vos coéquipiers, et touchez-le : un antidote ne guérit qu'un joueur (quatre coffres à antidote d'après un guide). Un poison gardé reste jusqu'aux coffres suivants. Peu après vient Grêle de balles (Bullet Hell), un gros coup sur tout le groupe. Tir dispersé (Spread Shot), un court cône, vous vise : gardez le boss dos au groupe.", court: "Chacun son coffre à antidote"}
+      soin: {long: "Le boss change d'apparence et d'attaques. Brume empoisonnée (Poison Mist) empoisonne tout le groupe : Contamination réduit la vie maximale et les dégâts, et, d'après un guide, Guérison (Esuna) n'y peut rien. Des coffres apparaissent ; d'après un guide, ils se referment vite : certains contiennent un antidote, les autres une bombe qui explose sur tout le groupe. Touchez un coffre à antidote que personne d'autre ne prend : un antidote ne guérit qu'un joueur (quatre coffres à antidote d'après un guide). Un poison gardé reste jusqu'aux coffres suivants. Peu après vient Grêle de balles (Bullet Hell), un gros coup sur tout le groupe, annoncé par une longue incantation : remontez tout le monde avant et soignez juste après.", court: "Antidote, puis soignez le groupe"}
+      dps: {long: "Le boss change d'apparence et d'attaques. Brume empoisonnée (Poison Mist) empoisonne tout le groupe : Contamination réduit votre vie maximale et vos dégâts, et, d'après un guide, Guérison (Esuna) n'y peut rien. Des coffres apparaissent ; d'après un guide, ils se referment vite : certains contiennent un antidote, les autres une bombe qui explose sur tout le groupe. Regardez bien avant qu'ils se referment, puis touchez un coffre à antidote que personne d'autre ne prend : un antidote ne guérit qu'un joueur (quatre coffres à antidote d'après un guide). Un poison gardé reste jusqu'aux coffres suivants. Ne touchez jamais un coffre à bombe.", court: "Chacun son coffre à antidote"}
+
+  marechal-grenade:
+    titre: "La mire et la grenade"
+    quand: "Pendant la seconde forme"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 60, y: 61, r: 8}
+      fleches: [[60, 61, 70, 68]]
+      roles: {tank: [[50, 34]], soin: [[42, 60]], dps: [[60, 61], [43, 49]]}
+    consignes:
+      tank: {long: "Écorche-jambe (Leg Graze) marque un joueur au hasard d'une mire et lui donne Pesanteur : il marche très lentement. Le boss lance ensuite sur lui Tir de grenade (Grenado Shot), un cercle qui fait très mal. Si c'est vous, marchez vers le bord du cercle sans attendre : le soigneur va retirer Pesanteur.", court: "Mire sur vous : sortez du cercle"}
+      soin: {long: "Écorche-jambe (Leg Graze) marque un joueur au hasard d'une mire et lui donne Pesanteur : il marche très lentement. Le boss lance ensuite sur lui Tir de grenade (Grenado Shot), un cercle qui fait très mal. Retirez Pesanteur tout de suite avec Guérison (Esuna) pour qu'il puisse sortir du cercle. Le délai est court : d'après un guide, s'il ne peut pas sortir, remontez sa vie au maximum pour qu'il encaisse.", court: "Mire : Guérison sur le joueur"}
+      dps: {long: "Écorche-jambe (Leg Graze) marque un joueur au hasard d'une mire et lui donne Pesanteur : il marche très lentement. Le boss lance ensuite sur lui Tir de grenade (Grenado Shot), un cercle qui fait très mal. Si c'est vous, marchez vers le bord du cercle sans attendre : le soigneur va retirer Pesanteur. Sinon, ne restez pas à côté du joueur marqué.", court: "Mire sur vous : sortez du cercle"}
+
+  marechal-tonneaux:
+    titre: "Les tonneaux de poudre"
+    quand: "Pendant la seconde forme"
+    fiab: V
+    source: "sources/game/instances-ile-de-crevecarene.md#crevecarene-brutal"
+    schema:
+      boss: {x: 50, y: 38}
+      dangers:
+        - {forme: cercle, x: 38, y: 56, r: 12}
+        - {forme: cercle, x: 63, y: 63, r: 12}
+      objets:
+        - {x: 38, y: 56, etiquette: "tonneau"}
+        - {x: 63, y: 63, etiquette: "tonneau"}
+      fleches: [[38, 56, 30, 64], [63, 63, 72, 72]]
+      roles: {tank: [[50, 31]], soin: [[51, 50]], dps: [[44, 50], [57, 56]]}
+    consignes:
+      tous: {long: "Le boss fait apparaître des tonneaux de poudre (Firesand Keg) dans la salle, puis les vise l'un après l'autre : un tonneau visé explose quelques secondes plus tard en large zone. Éloignez-vous du tonneau visé. Vous pouvez aussi frapper un tonneau : chaque coup le repousse un peu, ce qui dégage un coin sûr pour le groupe.", court: "Loin du tonneau visé"}
