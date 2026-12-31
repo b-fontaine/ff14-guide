@@ -29,7 +29,7 @@ Ce qui distingue ce combat :
 - Ses grandes attaques sont de longues incantations (une quinzaine de secondes) suivies de plusieurs temps à enchaîner : s'écarter, aller au centre, repartir au bord `[V]`.
 - En extrême, le combat suit une jauge et trois « incarnations » (libellule, scorpion, scarabée), chacune avec ses attaques `[V]`.
 
-Le guide du combat (déblocage, phases, consignes par rôle, schémas sur la carte de l'arène) est une fiche du site, rédigée dans `tools/instances/thok-ast-thok.yaml` et publiée sur la page `/instances/thok-ast-thok/`. Les faits et leurs sources sont dans `sources/game/instances-thok-ast-thok.md`. Les guides de l'extrême datent de 2015 à 2017 et n'ont pas été revérifiés au patch 7.58 ; deux points y restent incertains `[?]` (que faire des orbes en brutal, qui reprend le Marquage pendant Libération finale).
+Le guide du combat (déblocage, phases, consignes par rôle, schémas sur la carte de l'arène) est une fiche du site, rédigée dans `tools/instances/thok-ast-thok.yaml` et publiée sur la page `/instances/thok-ast-thok/`. Les faits et leurs sources sont dans `sources/game/instances-thok-ast-thok.md`. Les guides de l'extrême datent de 2015 à 2017 et n'ont pas été revérifiés au patch 7.58. Deux points restent incertains `[?]` (que faire des orbes en brutal, qui reprend le Marquage pendant Libération finale).
 
 Voir aussi :
 
