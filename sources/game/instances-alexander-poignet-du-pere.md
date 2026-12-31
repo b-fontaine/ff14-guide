@@ -94,7 +94,7 @@ Cartes `[O]` (Map 238 et 255) : `d2a2/01` « Niveau radial » (coursives CE-542 
 ## poignet-normal
 
 - Pas de boss, huit vagues `[V]` (Gamer Escape ; Raven's Reminders ; CGW : « a series of waves of enemies »).
-- Coursives avant le hangar : aucune source ne les décrit. CGW y situe un sniper (11.5, 12.6) et un Boumbardier (10.9, 13.5) `[R]` ; non repris.
+- Coursives avant le hangar : aucune source ne les décrit. CGW y situe un sniper (11.5, 12.6) et un Boumbardier (10.9, 13.5) `[R]` ; la fiche dit seulement que des ennemis peuvent s'y trouver.
 
 L'armure :
 

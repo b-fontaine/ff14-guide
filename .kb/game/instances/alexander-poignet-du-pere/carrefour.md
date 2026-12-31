@@ -23,7 +23,7 @@ Alexander - Le Poignet du Père (*Alexander - The Cuff of the Father*) est le de
 
 Il n'y a pas de boss : on affronte des vagues d'ennemis dans le grand hangar GH-12, huit en normal `[V]`, neuf en sadique avec une limite de 10 min 30 s `[R]`.
 
-Qui pilote, et pourquoi : des gobblindés magitek G-VII (*Magitek Gobwalker G-VII*) attendent dans le hangar, deux en normal `[V]`, trois en sadique `[R]`. Un ou deux DPS y montent `[V]`, pour attirer les bombes loin du groupe avec Électroaimant (*Stickyloom*) et augmenter les dégâts subis par la cible avec Obus superacide (*Meltyspume*) `[V]`. En normal, on peut s'en passer, mais c'est plus long `[R]`.
+Qui pilote, et pourquoi : des gobblindés magitek G-VII (*Magitek Gobwalker G-VII*) attendent dans le hangar, deux en normal `[V]`, trois en sadique `[R]`. Des DPS y montent `[V]`, un ou deux selon les guides `[?]`, pour attirer les bombes loin du groupe avec Électroaimant (*Stickyloom*) et augmenter les dégâts subis par la cible avec Obus superacide (*Meltyspume*) `[V]`. En normal, on peut s'en passer, mais c'est plus long `[R]`.
 
 Qui frapper d'abord en normal : le gobblindé Boumbardier, rouge, puis les poupées jagd, puis les gros gobelins `[V]`.
 
