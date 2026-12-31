@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#defis
-liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour"]
+liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour", "game.instances.arbre-du-jugement.carrefour"]
 ---
 
 Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
@@ -29,5 +29,6 @@ Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
 - [[game.instances.lisiere-de-ronces.carrefour]] : la Lisière de ronces (Moggle Mog XII), avec son guide de combat sur le site.
 - [[game.instances.amphitheatre-d-akh-afah.carrefour]] : l'Amphithéâtre d'Akh Afah (Shiva), avec son guide de combat sur le site.
 - [[game.instances.chrysalide.carrefour]] : La Chrysalide (Nabriales), avec son guide de combat sur le site.
+- [[game.instances.arbre-du-jugement.carrefour]] : l'Arbre du jugement (Ramuh), avec son guide de combat sur le site.
 
 Voir aussi : [[game.systemes.donjons.carrefour]], [[game.systemes.roulettes.carrefour]], [[game.systemes.raids.carrefour]].
