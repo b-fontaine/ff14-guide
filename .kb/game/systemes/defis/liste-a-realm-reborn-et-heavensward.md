@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.arbre-du-jugement.carrefour"]
 ---
 
 Liste des défis (*trials*) des deux premières extensions, patch 7.58. Les défis à 4 joueurs (Ifrit, Titan, Garuda, Porta Decumana) peuvent se faire avec des Renforts (*Duty Support*) ; tous les autres à 8 `[R]`.
@@ -43,7 +43,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Porta Decumana — the Porta Decumana | 50 | 42 | 4 |
 
 ### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
-Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-tisons.carrefour]]. Il guide aussi Le Nombril (extrême) : [[game.instances.le-nombril.carrefour]]. Et Hurlœil (extrême) : [[game.instances.hurloeil.carrefour]]. Et Porta Decumana avec son extrême, Le fléau d'Ultima : [[game.instances.porta-decumana.carrefour]].
+Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-tisons.carrefour]]. Il guide aussi Le Nombril (extrême) : [[game.instances.le-nombril.carrefour]]. Et Hurlœil (extrême) : [[game.instances.hurloeil.carrefour]]. Et Porta Decumana avec son extrême, Le fléau d'Ultima : [[game.instances.porta-decumana.carrefour]]. Et L'Arbre du jugement (extrême) : [[game.instances.arbre-du-jugement.carrefour]].
 
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
 |---|---|---|---|

@@ -1,0 +1,265 @@
+# L'Arbre du jugement (the Striking Tree) : Ramuh, en brutal et en extrême.
+# Il n'existe pas de version normale : la première difficulté de la fiche est « brutal », le combat de l'épopée.
+# Sources : sources/game/instances-arbre-du-jugement.md. Aucune des deux versions n'a été refaite depuis le
+# patch 2.3 (notes officielles 6.1 à 7.58 lues) ; les guides lus vont de 2014 à 2023.
+# Les schémas sont indicatifs : la mécanique est sourcée, mais aucune source ne situe Ramuh, les orbes, les
+# arbitres ni les joueurs dans l'arène (disque centré en 50, 50, rayon d'environ 41 du recadrage), sauf, en
+# extrême, le tank au nord de Ramuh et le point de rendez-vous au sud. Les positions montrent le principe
+# (s'écarter, aller sur un joueur, ramasser trois orbes), pas des emplacements exacts. Les rayons des cercles
+# suivent ceux des données du jeu, à une échelle estimée d'après la carte. La limite entre l'eau et la terre
+# ferme n'est pas dessinée : la carte ne la montre pas.
+brouillon: true
+slug: arbre-du-jugement
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  brutal:
+    mission: 77
+    deblocage:
+      - texte: "Ce défi est sur le chemin de l'épopée : sa quête fait partie des « Chroniques de la 7e ère astrale », la suite de l'histoire une fois A Realm Reborn terminé. Il n'existe pas de version normale : ce « brutal » est le combat de l'histoire."
+        fiab: V
+        source: "sources/game/instances-arbre-du-jugement.md#arbre-noms"
+      - texte: "Malgré son nom, il n'est pas plus difficile qu'un autre défi de l'épopée : d'après un guide, on le réussit sans préparation avec l'outil de mission."
+        fiab: R
+        source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+      - {quete: 69421}
+    boss:
+      - id: ramuh
+        nom: {fr: "Ramuh", en: "Ramuh"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        phases: [brutal-tempete, brutal-orbes, brutal-terreur, brutal-proche, brutal-arbitres, brutal-lien]
+
+  extreme:
+    mission: 78
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Les protecteurs d'Éorzéa » (Brave New Companions), une quête d'épopée qui vient quelques quêtes après l'Arbre du jugement (brutal)."
+        fiab: O
+        source: "sources/game/instances-arbre-du-jugement.md#arbre-noms"
+      - {quete: 67066}
+      - texte: "Un guide le range parmi les extrêmes les plus difficiles de A Realm Reborn quand on le joue au niveau prévu. Le même guide conseille de passer par la Recherche d'équipe plutôt que par l'outil de mission, et rappelle qu'un groupe « Sans restriction » (sans synchronisation de niveau) le rend facile : la quête ne demande que de vaincre Ramuh."
+        fiab: R
+        source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    boss:
+      - id: ramuh
+        nom: {fr: "Ramuh", en: "Ramuh"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Avant les arbitres : les orbes, le relais des tanks, les joueurs marqués"
+            phases: [extreme-tempete, extreme-tanks, extreme-chaos]
+          - titre: "Les six arbitres, puis le lien"
+            phases: [extreme-arbitres, extreme-lien, extreme-fin]
+
+phases:
+  # --- brutal
+  brutal-tempete:
+    titre: "Les cercles de foudre : s'écarter"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+    schema:
+      boss: {x: 50, y: 36}
+      dangers:
+        - {forme: cercle, x: 28, y: 56, r: 9}
+        - {forme: cercle, x: 72, y: 56, r: 9}
+        - {forme: cercle, x: 50, y: 74, r: 9}
+        - {forme: cercle, x: 26, y: 34, r: 9}
+        - {forme: cercle, x: 74, y: 36, r: 9}
+      roles: {tank: [[50, 22], [36, 22]], soin: [[28, 56], [72, 56]], dps: [[50, 74], [40, 50], [60, 50], [50, 58]]}
+    consignes:
+      tous: {long: "Tempête de foudre (Thunderstorm) : des cercles de foudre apparaissent autour de quelques joueurs, qu'ils suivent, et à quelques endroits du sol. La foudre y tombe peu après, pour des dégâts modérés. Un cercle blesse aussi ceux qui s'y trouvent : si l'un d'eux vous entoure, écartez-vous des autres joueurs (sauf pour libérer un joueur figé, voir plus bas) ; sinon, sortez des cercles. Les cercles tombés sur le sol laissent derrière eux des orbes de foudre, de petites boules lumineuses : elles comptent pour la suite.", court: "Cercle sur vous : écartez-vous"}
+
+  brutal-orbes:
+    titre: "Trois orbes, pas un de plus"
+    quand: "Dès que des orbes sont au sol"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+    schema:
+      boss: {x: 50, y: 30}
+      objets:
+        - {x: 30, y: 36, etiquette: "orbe"}
+        - {x: 72, y: 40, etiquette: "orbe"}
+        - {x: 44, y: 70, etiquette: "orbe"}
+        - {x: 66, y: 66, etiquette: "orbe"}
+      fleches: [[40, 52, 33, 41]]
+      roles: {tank: [[50, 16], [34, 20]], soin: [[22, 58], [80, 58]], dps: [[60, 50], [40, 52], [54, 82], [82, 30]]}
+    consignes:
+      tous: {long: "Marcher sur un orbe de foudre le fait disparaître et vous donne un cumul d'Électroconductivité (Electroconductivity). Au troisième, l'effet devient Parafoudre (Surge Protection), qui réduit les dégâts de foudre pendant une minute environ. N'en prenez pas un quatrième tant que Parafoudre dure : vous recevriez Charge électrostatique (Static Condensation), qui diminue les soins reçus. D'après un guide, plus il reste d'orbes au sol, plus Ramuh frappe fort : en ramasser trois aide le groupe. Laissez-en tout de même au moins trois par terre : ils servent à défaire le lien de Roulement de tonnerre (voir la dernière phase).", court: "Trois orbes chacun, jamais quatre"}
+
+  brutal-terreur:
+    titre: "Un joueur figé : le libérer avec un cercle"
+    quand: "À chaque Frappe chaotique"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+    schema:
+      boss: {x: 50, y: 32}
+      objets:
+        - {x: 46, y: 76, etiquette: "figé"}
+      dangers:
+        - {forme: cercle, x: 56, y: 66, r: 11}
+      fleches: [[72, 54, 60, 63]]
+      roles: {tank: [[50, 18], [32, 24]], soin: [[24, 48], [80, 42]], dps: [[46, 66], [56, 66], [66, 34], [36, 40]]}
+    consignes:
+      tank: {long: "Frappe chaotique (Chaotic Strike) vise un joueur (deux d'après un guide) et lui inflige Terreur (Terror) : il ne peut plus bouger ni agir, pendant une minute environ si personne ne l'aide. Seule la foudre le libère. Si un cercle de Tempête de foudre (Thunderstorm) vous entoure et que vous ne tenez pas Ramuh, allez vous placer contre le joueur figé pour que la foudre le touche. Deux guides ajoutent qu'Étincelle de foudre (Thunderspark), l'attaque en cercle autour de Ramuh, libère aussi un joueur figé tout près de lui.", court: "Cercle sur vous : allez au joueur figé"}
+      soin: {long: "Frappe chaotique (Chaotic Strike) vise un joueur (deux d'après un guide) et lui inflige Terreur (Terror) : il ne peut plus bouger ni agir, pendant une minute environ si personne ne l'aide. D'après un guide, un soigneur ne peut pas retirer cet effet : seule la foudre le fait. Regardez la liste d'équipe pour repérer le joueur figé ; si un cercle de Tempête de foudre (Thunderstorm) vous entoure, allez vous placer contre lui pour que la foudre le touche. Soignez-le ensuite : la foudre qui libère blesse aussi.", court: "Cercle sur vous : allez au joueur figé"}
+      dps: {long: "Frappe chaotique (Chaotic Strike) vise un joueur (deux d'après un guide) et lui inflige Terreur (Terror) : il ne peut plus bouger ni agir, pendant une minute environ si personne ne l'aide. Seule la foudre le libère. Si un cercle de Tempête de foudre (Thunderstorm) vous entoure, allez vous placer contre le joueur figé pour que la foudre le touche. Un cercle tombé sur le sol à son emplacement fait le même effet. Deux guides ajoutent qu'Étincelle de foudre (Thunderspark), l'attaque en cercle autour de Ramuh, libère aussi un joueur figé tout près de lui.", court: "Cercle sur vous : allez au joueur figé"}
+
+  brutal-proche:
+    titre: "Près de Ramuh : deux attaques à connaître"
+    quand: "Tout le combat"
+    fiab: R
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 50, y: 42, r: 12}
+        - {forme: cercle, x: 50, y: 22, r: 9}
+      roles: {tank: [[50, 22], [26, 36]], soin: [[30, 68], [70, 68]], dps: [[68, 48], [32, 52], [50, 60], [58, 76]]}
+    consignes:
+      tank: {long: "Frappe de choc (Shock Strike) frappe le tank qui tient Ramuh et ce qui l'entoure, sans incantation ni marque au sol : d'après le seul guide qui la décrit, elle fait bien plus mal aux autres joueurs qu'à un tank. Tenez donc Ramuh à l'écart du groupe. Aucune source lue ne demande d'échanger les tanks dans cette version. Étincelle de foudre (Thunderspark) frappe en cercle autour de Ramuh, après une courte incantation.", court: "Tenez Ramuh à l'écart du groupe"}
+      soin: {long: "Ne vous tenez pas près du tank qui tient Ramuh : Frappe de choc (Shock Strike) le frappe, lui et ce qui l'entoure, sans incantation ni marque au sol, et d'après le seul guide qui la décrit elle fait bien plus mal aux autres joueurs qu'à un tank. Étincelle de foudre (Thunderspark) frappe en cercle autour de Ramuh : restez à distance de lui.", court: "Loin de Ramuh et de son tank"}
+      dps: {long: "Ne restez pas à côté du tank qui tient Ramuh : Frappe de choc (Shock Strike) le frappe, lui et ce qui l'entoure, sans incantation ni marque au sol, et d'après le seul guide qui la décrit elle fait bien plus mal aux autres joueurs qu'à un tank. Étincelle de foudre (Thunderspark) frappe en cercle autour de Ramuh, après une courte incantation : d'après un guide, au corps à corps, on l'évite en se tenant à la limite de portée de ses propres attaques. Le schéma montre le principe, pas la taille exacte des cercles.", court: "Jamais à côté du tank de Ramuh"}
+
+  brutal-arbitres:
+    titre: "Trois arbitres gris à vaincre avant l'Éclair du jugement"
+    quand: "Quand trois arbitres gris apparaissent (vers la moitié de la vie de Ramuh d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 13, etiquette: "arbitre"}
+        - {x: 19, y: 68, etiquette: "arbitre"}
+        - {x: 81, y: 68, etiquette: "arbitre"}
+      dangers:
+        - {forme: bande, x1: 81, y1: 68, x2: 22, y2: 40, largeur: 7}
+      roles: {tank: [[50, 36], [68, 46]], soin: [[30, 62], [62, 72]], dps: [[42, 22], [58, 22], [38, 30], [62, 30]]}
+    consignes:
+      tank: {long: "Trois arbitres gris (Grey Arbiters) apparaissent autour de l'arène, et Ramuh prépare Éclair du jugement (Judgment Bolt), sa grande attaque sur tout le groupe. S'il reste un arbitre debout quand elle part, deux guides disent toute l'équipe mise K.-O. ; un troisième parle seulement de dégâts accrus. Continuez de tenir Ramuh à l'écart pendant que le groupe abat les arbitres. Ils tirent Éclair (Thunderbolt) en ligne droite sur un joueur au hasard : la ligne s'annonce par un trait de foudre peu visible, un pas de côté suffit.", court: "Tenez Ramuh ; un pas hors des lignes"}
+      soin: {long: "Trois arbitres gris (Grey Arbiters) apparaissent autour de l'arène, et Ramuh prépare Éclair du jugement (Judgment Bolt), sa grande attaque sur tout le groupe. Les arbitres tirent Éclair (Thunderbolt) en ligne droite sur un joueur au hasard : la ligne s'annonce par un trait de foudre peu visible, un pas de côté suffit. Une fois les arbitres vaincus, Éclair du jugement ne fait plus que des dégâts modérés d'après un guide : un soin de groupe juste après.", court: "Soin de groupe après le grand éclair"}
+      dps: {long: "Trois arbitres gris (Grey Arbiters) apparaissent autour de l'arène, et Ramuh prépare Éclair du jugement (Judgment Bolt). Cessez d'attaquer Ramuh et abattez les arbitres tout de suite : s'il en reste un debout à la fin de l'incantation, deux guides disent toute l'équipe mise K.-O. ; un troisième parle seulement de dégâts accrus. Ils tirent Éclair (Thunderbolt) en ligne droite sur un joueur au hasard : la ligne s'annonce par un trait de foudre peu visible, un pas de côté suffit. D'autres arbitres peuvent revenir plus tard : même traitement. Le schéma les place en exemple.", court: "Arbitres d'abord, Ramuh ensuite"}
+
+  brutal-lien:
+    titre: "Deux joueurs reliés : trois orbes pour rompre le lien"
+    quand: "Quand un trait de foudre relie deux joueurs"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-brutal"
+    schema:
+      boss: {x: 50, y: 30}
+      objets:
+        - {x: 58, y: 74, etiquette: "orbe"}
+        - {x: 72, y: 78, etiquette: "orbe"}
+        - {x: 82, y: 64, etiquette: "orbe"}
+      fleches: [[68, 58, 61, 69]]
+      roles: {tank: [[50, 16], [34, 20]], soin: [[30, 60], [22, 40]], dps: [[68, 58], [66, 38], [40, 44], [44, 78]]}
+    consignes:
+      tous: {long: "Roulement de tonnerre (Rolling Thunder) relie deux joueurs par un trait de foudre et leur pose Causalité (Causality) : chaque action qu'ils lancent les blesse, et une incantation les blesse en continu. Pour rompre le lien, l'un des deux va marcher sur trois orbes de foudre : il obtient Parafoudre (Surge Protection), et le lien disparaît pour les deux. Si vous êtes relié, retenez vos actions le temps que ce soit fait. D'après un guide, Parafoudre empêche même le lien de se poser sur celui qui le porte déjà.", court: "Relié : marchez sur trois orbes"}
+
+  # --- extrême
+  extreme-tempete:
+    titre: "Cercles de foudre : jamais deux sur un joueur, jamais dans l'eau"
+    quand: "Dès le début, puis tout le combat, de plus en plus souvent"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 26, y: 52, r: 9}
+        - {forme: cercle, x: 74, y: 52, r: 9}
+        - {forme: cercle, x: 50, y: 76, r: 9}
+        - {forme: cercle, x: 30, y: 28, r: 9}
+        - {forme: cercle, x: 72, y: 30, r: 9}
+      roles: {tank: [[50, 24], [64, 66]], soin: [[26, 52], [74, 52]], dps: [[50, 76], [40, 54], [60, 54], [36, 68]]}
+    consignes:
+      tous: {long: "Tempête de foudre (Thunderstorm) pose des cercles sur quelques joueurs, qu'ils suivent, et sur le sol. Ici les dégâts s'additionnent : être pris dans deux cercles à la fois peut tuer. Écartez-vous assez pour que personne ne soit dans deux cercles. Quand la foudre tombe, l'eau qui borde l'arène s'électrise : n'y mettez jamais les pieds, restez sur la terre ferme autour de Ramuh. Chaque cercle tombé sur le sol laisse un orbe de foudre, et plus il reste d'orbes par terre, plus les attaques de Ramuh font mal. Le schéma montre le principe ; il ne dessine pas la limite de l'eau.", court: "Un seul cercle sur vous ; hors de l'eau"}
+
+  extreme-tanks:
+    titre: "Frappe de choc : les deux tanks se relaient grâce aux orbes"
+    quand: "Dès la première Tempête de foudre, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    schema:
+      boss: {x: 50, y: 38}
+      objets:
+        - {x: 24, y: 42, etiquette: "orbe"}
+        - {x: 30, y: 64, etiquette: "orbe"}
+        - {x: 46, y: 74, etiquette: "orbe"}
+        - {x: 70, y: 68, etiquette: "orbe"}
+        - {x: 80, y: 42, etiquette: "orbe"}
+      dangers:
+        - {forme: cercle, x: 50, y: 22, r: 9}
+      fleches: [[38, 54, 32, 61], [32, 66, 43, 73], [49, 74, 67, 69]]
+      roles: {tank: [[50, 22], [38, 54]], soin: [[62, 54], [14, 52]], dps: [[66, 34], [34, 34], [58, 84], [84, 56]]}
+    consignes:
+      tank: {long: "Frappe de choc (Shock Strike) frappe sans prévenir le joueur que Ramuh vise, et ce qui l'entoure : elle tue un tank qui n'a pas Parafoudre (Surge Protection), et un guide dit que même une action d'invulnérabilité n'y change rien. Parafoudre s'obtient en marchant sur trois orbes de foudre et dure un peu moins d'une minute. D'où le relais : le tank qui ne tient pas Ramuh ramasse trois orbes, puis reprend Ramuh avec Provocation (Provoke) ; quand son Parafoudre approche de la fin, l'autre a ramassé trois orbes à son tour et le reprend, et ainsi jusqu'au bout. Au tout début, le second tank ramasse ses trois orbes dès la première Tempête de foudre. N'échangez pas trop vite, il n'y aurait plus d'orbes le moment venu, et n'en prenez jamais un quatrième : Charge électrostatique (Static Condensation) diminue les soins que vous recevez. Tenez Ramuh à l'écart du groupe ; un guide place ce tank juste au nord de Ramuh.", court: "3 orbes, Provocation, à tour de rôle"}
+      soin: {long: "Le tank que Ramuh vise doit toujours porter Parafoudre (Surge Protection) : sans lui, Frappe de choc (Shock Strike) le tue d'un coup, et elle part sans incantation ni marque au sol. Les deux tanks se relaient en ramassant chacun trois orbes de foudre. Restez loin du tank qui tient Ramuh : l'attaque touche aussi ce qui l'entoure. Un joueur qui a ramassé plus de trois orbes reçoit Charge électrostatique (Static Condensation) : vos soins agissent moins sur lui.", court: "Loin du tank qui tient Ramuh"}
+      dps: {long: "Les orbes de foudre sont d'abord pour les tanks : il leur en faut trois chacun, à tour de rôle, pour survivre à Frappe de choc (Shock Strike). Mais chaque orbe qui reste au sol renforce Ramuh. Ramassez donc ceux qui sont en trop, jamais plus de trois par joueur (au-delà, les soins que vous recevez diminuent), en en laissant toujours assez pour le prochain tank ; un guide fait annoncer par le tank le moment où le groupe peut ramasser le reste. Restez loin du tank qui tient Ramuh : Frappe de choc touche aussi ce qui l'entoure.", court: "Orbes en trop seulement, 3 au plus"}
+
+  extreme-chaos:
+    titre: "Deux joueurs marqués : au point de rendez-vous, puis un cercle"
+    quand: "À chaque Frappe chaotique, tout le combat"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    schema:
+      boss: {x: 50, y: 36}
+      objets:
+        - {x: 50, y: 83, etiquette: "rendez-vous"}
+      dangers:
+        - {forme: cercle, x: 50, y: 62, r: 14}
+      fleches: [[66, 48, 54, 59]]
+      roles: {tank: [[50, 20], [26, 40]], soin: [[74, 32], [26, 62]], dps: [[45, 73], [55, 73], [50, 62], [76, 58]]}
+    consignes:
+      tank: {long: "Frappe chaotique (Chaotic Strike) marque deux joueurs d'un viseur orange, jamais celui que Ramuh vise. Ils sont d'abord immobilisés (effet Chaos), puis, quelques secondes plus tard, marchent malgré eux vers Ramuh (effet Séduction), qui les tue avec Étincelle de foudre (Thunderspark), son attaque en cercle autour de lui. Le tank qui ne tient pas Ramuh peut être marqué : dès que vous voyez le viseur sur vous, courez au point de rendez-vous convenu, au sud, sur la terre ferme, et attendez qu'un joueur vienne vous toucher avec son cercle de Tempête de foudre (Thunderstorm). Un guide demande de libérer ce tank en priorité.", court: "Viseur sur vous : rendez-vous au sud"}
+      soin: {long: "Frappe chaotique (Chaotic Strike) marque deux joueurs d'un viseur orange. Ils sont d'abord immobilisés (effet Chaos), puis marchent malgré eux vers Ramuh (effet Séduction), qui les tue avec Étincelle de foudre (Thunderspark). Marqué, courez au point de rendez-vous convenu, au sud, sur la terre ferme. Sinon, si un cercle de Tempête de foudre (Thunderstorm) vous entoure, allez le poser sur les deux joueurs marqués : la foudre les libère. Un seul cercle : deux cercles qui se recouvrent sur eux peuvent les tuer. Les groupes conviennent d'avance d'un ordre de priorité pour savoir qui y va.", court: "Viseur : au sud. Cercle : libérez-les"}
+      dps: {long: "Frappe chaotique (Chaotic Strike) marque deux joueurs d'un viseur orange. Ils sont d'abord immobilisés (effet Chaos), puis marchent malgré eux vers Ramuh (effet Séduction), qui les tue avec Étincelle de foudre (Thunderspark). Marqué, courez au point de rendez-vous convenu, au sud, sur la terre ferme : on vous y trouvera tout de suite. Sinon, si un cercle de Tempête de foudre (Thunderstorm) vous entoure, allez le poser sur les deux joueurs marqués : la foudre les libère. Un seul cercle : deux cercles qui se recouvrent sur eux peuvent les tuer. Les groupes conviennent d'avance d'un ordre de priorité pour savoir qui y va ; un guide numérote cinq joueurs.", court: "Viseur : au sud. Cercle : libérez-les"}
+
+  extreme-arbitres:
+    titre: "Six arbitres gris à vaincre avant l'Éclair du jugement"
+    quand: "Quand Ramuh arrive vers 64 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 13, etiquette: "arbitre"}
+        - {x: 82, y: 32, etiquette: "arbitre"}
+        - {x: 82, y: 68, etiquette: "arbitre"}
+        - {x: 50, y: 87, etiquette: "arbitre"}
+        - {x: 18, y: 68, etiquette: "arbitre"}
+        - {x: 18, y: 32, etiquette: "arbitre"}
+      fleches: [[42, 86, 24, 74]]
+      roles: {tank: [[50, 34], [68, 58]], soin: [[34, 60], [64, 42]], dps: [[41, 77], [59, 77], [50, 70], [31, 80]]}
+    consignes:
+      tank: {long: "Six arbitres gris (Grey Arbiters) apparaissent au bord de l'arène et Ramuh prépare Éclair du jugement (Judgment Bolt) : s'il en reste un seul debout, toute l'équipe est mise K.-O. Rien ne s'arrête pendant ce temps : Tempête de foudre, Frappe chaotique et Frappe de choc continuent, et le relais des tanks aussi. Regardez où le groupe se déplace pour abattre les arbitres, et tenez Ramuh de façon que Frappe de choc (Shock Strike) ne touche personne.", court: "Le relais continue ; Ramuh à l'écart"}
+      soin: {long: "Six arbitres gris (Grey Arbiters) apparaissent au bord de l'arène et Ramuh prépare Éclair du jugement (Judgment Bolt) : s'il en reste un seul debout, toute l'équipe est mise K.-O. Les arbitres tirent en ligne droite : un pas de côté. Leurs dégâts sont faibles d'après un guide ; le danger reste les cercles, l'eau et les joueurs marqués à libérer, car rien de tout cela ne s'arrête. Les arbitres tous vaincus, Éclair du jugement ne fait que des dégâts modérés d'après un guide.", court: "Cercles et viseurs continuent"}
+      dps: {long: "Cessez d'attaquer Ramuh et abattez les six arbitres gris (Grey Arbiters), un à la fois, avant la fin d'Éclair du jugement (Judgment Bolt) : s'il en reste un seul, toute l'équipe est mise K.-O. Un guide commence par celui du sud et tourne dans le sens des aiguilles d'une montre. D'après ce guide, ils lancent Sentence aggravée (Increased Sentence), qui avance l'Éclair du jugement : ne traînez pas. Mais continuez de traiter les cercles et les joueurs marqués : un autre guide rappelle qu'on fait plus de dégâts vivant que mort. Évitez d'un pas de côté leurs tirs en ligne droite. Un joueur qui n'est pas tank peut ramasser quelques orbes en trop pour adoucir les Tempêtes de foudre, fréquentes à ce moment. Le schéma place les arbitres en exemple.", court: "Six arbitres, un à la fois, vite"}
+
+  extreme-lien:
+    titre: "Deux joueurs reliés : un seul ramasse trois orbes"
+    quand: "Après l'Éclair du jugement, puis de nouveau jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    schema:
+      boss: {x: 50, y: 36}
+      objets:
+        - {x: 18, y: 54, etiquette: "orbe"}
+        - {x: 26, y: 74, etiquette: "orbe"}
+        - {x: 44, y: 80, etiquette: "orbe"}
+        - {x: 82, y: 40, etiquette: "orbe"}
+        - {x: 80, y: 64, etiquette: "orbe"}
+        - {x: 62, y: 80, etiquette: "orbe"}
+      fleches: [[34, 62, 23, 56]]
+      roles: {tank: [[50, 22], [70, 50]], soin: [[66, 62], [28, 40]], dps: [[34, 62], [64, 30], [36, 28], [50, 64]]}
+    consignes:
+      tank: {long: "Roulement de tonnerre (Rolling Thunder) relie deux joueurs par un trait de foudre ; d'après un guide, jamais le tank qui tient Ramuh. Pour rompre le lien, l'un des deux doit ramasser trois orbes de foudre : il faut donc qu'il en reste toujours assez au sol pour lui et pour le prochain tank. Ne ramassez que vos trois orbes, au moment du relais, et rien d'autre.", court: "Vos trois orbes, rien de plus"}
+      soin: {long: "Roulement de tonnerre (Rolling Thunder) relie deux joueurs par un trait de foudre et leur pose deux effets : Causalité (Causality), chaque action les blesse, et l'effet Roulement de tonnerre (Thunderclap), des dégâts continus qui grandissent tant que le lien dure. Un seul des deux va marcher sur trois orbes de foudre : Parafoudre (Surge Protection) rompt le lien pour les deux. Convenez d'avance duquel : si les deux courent après les orbes, il n'en reste plus pour les tanks. Relié, un guide conseille de ne soigner qu'en cas d'urgence ; soignez les joueurs reliés tant que le lien dure. D'après un guide, une Frappe chaotique suit aussitôt : guettez le viseur orange.", court: "Relié : un seul prend trois orbes"}
+      dps: {long: "Roulement de tonnerre (Rolling Thunder) relie deux joueurs par un trait de foudre et leur pose deux effets : Causalité (Causality), chaque action les blesse, et l'effet Roulement de tonnerre (Thunderclap), des dégâts continus qui grandissent tant que le lien dure. Un seul des deux va marcher sur trois orbes de foudre : Parafoudre (Surge Protection) rompt le lien pour les deux. Convenez d'avance duquel (un guide numérote les joueurs) : si les deux courent après les orbes, il n'en reste plus pour les tanks. Relié, un guide conseille de ne pas attaquer en attendant. D'après un guide, une Frappe chaotique suit aussitôt : guettez le viseur orange.", court: "Relié : un seul prend trois orbes"}
+
+  extreme-fin:
+    titre: "La fin : tout revient, plus vite"
+    quand: "Jusqu'à la fin ; limite vers 11 minutes de combat"
+    fiab: V
+    source: "sources/game/instances-arbre-du-jugement.md#arbre-extreme"
+    consignes:
+      tous: {long: "Après le premier lien, les mêmes attaques reviennent en boucle, et Tempête de foudre (Thunderstorm) tombe plus souvent : le partage des orbes devient le vrai sujet. D'après un guide, la plupart des échecs viennent d'un manque d'orbes au moment où un tank ou un joueur relié en a besoin. Un guide signale qu'à 29 % de la vie de Ramuh apparaissent des arbitres qu'on ne peut pas viser, qui ajoutent un peu de dégâts : il n'y a rien à faire contre eux. Vers 11 minutes de combat, Ramuh relance Éclair du jugement (Judgment Bolt) et met toute l'équipe K.-O. : deux guides le disent, un troisième juge cette limite large tant que tout le monde reste en vie.", court: "Gardez des orbes ; limite à 11 min"}
