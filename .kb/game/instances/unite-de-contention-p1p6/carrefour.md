@@ -20,13 +20,13 @@ L'Unité de contention P1P6 (*Containment Bay P1T6*) est le défi contre Sophia,
 - Unité de contention P1P6 : niveau 60, IL 220, ouvert par « L'équilibre de la terreur » (*Balance unto All*), au Refuge des roches `[O]`. C'est le deuxième défi d'une série facultative : il faut avoir fait le précédent, l'Unité de contention S1P7 `[V]`.
 - Unité de contention P1P6 (extrême) : niveau 60, IL 235, ouvert par « Épreuve de l'extrême » (*A Deific Simulacrum*), au même endroit, après la version normale `[O]`.
 
-Aucune des deux n'a été refaite `[O]`.
+Aucune note officielle lue n'annonce de refonte du combat.
 
 Ce qui distingue ce combat :
 
 - La plate-forme est une balance : des météores tombent sur ses deux plateaux, elle penche vers le plus lourd et tout le monde glisse de ce côté `[V]`. Les barrières disparaissent en cours de combat en normal ; il n'y en a jamais en extrême `[V]`.
 - Pour ne pas tomber en normal : aller du côté qui a le moins de liens, tout au bord `[V]`.
-- Pour ne pas tomber en extrême, la règle s'inverse : un météore bleu pèse trois orange, on va donc à l'opposé du bleu, du côté qui a le plus de liens. Nombre total de liens pair : tout au bord ; impair : à mi-chemin entre le centre et le bord `[V]`.
+- Pour ne pas tomber en extrême, la règle s'inverse : un météore bleu pèse trois orange, on va donc à l'opposé du bleu, du côté qui a le plus de liens. Nombre total de liens pair : tout au bord ; impair : à mi-chemin entre le centre et le bord, jamais plus près du centre `[V]`.
 - Trois ennemis, les démiurges, se battent dans l'ordre second, troisième, premier `[V]`.
 - Des cercles blancs et noirs se résolvent par paires, un blanc avec un noir `[V]`.
 - En extrême, des doubles de Sophia répètent ses attaques : l'abri est au pied du double qui a retenu Méga Foudre (*Thunder III*), ou derrière celui qui a retenu Extra Foudre (*Thunder II*) `[V]`.
