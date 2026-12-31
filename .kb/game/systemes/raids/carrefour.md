@@ -10,7 +10,7 @@ maj: 2026-12-31
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.alexander-bras-du-fils.carrefour", "game.instances.dedale-antique.carrefour", "game.instances.tour-de-syrcus.carrefour", "game.instances.monde-des-tenebres.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.cite-defendue-de-mhach.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.alexander-bras-du-fils.carrefour", "game.instances.dedale-antique.carrefour", "game.instances.tour-de-syrcus.carrefour", "game.instances.monde-des-tenebres.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.cite-defendue-de-mhach.carrefour", "game.instances.dun-scaith.carrefour"]
 ---
 
 Les raids sont les contenus de groupe les plus longs. Notes du sujet :
@@ -29,5 +29,6 @@ Les raids sont les contenus de groupe les plus longs. Notes du sujet :
 - [[game.instances.monde-des-tenebres.carrefour]] : le guide de La Tour de Cristal - Monde des Ténèbres, dernier raid en alliance de la série.
 - [[game.instances.arche-du-neant.carrefour]] : le guide de L'Arche du néant, premier raid en alliance de Heavensward.
 - [[game.instances.cite-defendue-de-mhach.carrefour]] : le guide de La Cité défendue de Mhach, raid en alliance de Heavensward.
+- [[game.instances.dun-scaith.carrefour]] : le guide de Dun Scaith, dernier raid en alliance de la série Ombre de Mhach.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.donjons.carrefour]].
