@@ -76,7 +76,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Vulnerability Up | Vulnérabilité augmentée | Status 202 |
 | Paralysis, Stun | Paralysie, Étourdissement | Status 17, 149 |
 
-Séries d'actions : 5898 à 5928 pour le normal, 5618 à 5671 pour le sadique, d'après les attaques relevées par Akurosia dans chaque version `[R]`. Formes utiles `[O]` (1 mètre du jeu = l'unité de la feuille) : mines, 5 m de rayon ; Super charge, ligne de 5 m de large ; Pulsoréacteur, 8 m ; Double pulsoréacteur, 16 m ; Frappe foreuse, 9 m de rayon ; Compte, 5 m ; Missile de terre, 5 m ; Missile de glace, 6 m ; Rayon de feu, 4 m de large ; Vague et Éclair percutants, 8 m ; Drainage, 6 m.
+Séries d'actions : 5898 à 5928 pour le normal, 5618 à 5671 pour le sadique, d'après les attaques relevées par Akurosia dans chaque version `[R]`. Formes utiles `[O]` (1 mètre du jeu = l'unité de la feuille) : mines, 5 m de rayon à la pose, 12 m pour l'explosion d'une mine ordinaire (5902, 5622) et 8 m pour celle d'une mine cachée (5904, 5624) ; Super charge, ligne de 5 m de large ; Pulsoréacteur, 8 m ; Double pulsoréacteur, 16 m ; Frappe foreuse, 9 m de rayon ; Compte, 5 m ; Missile de terre, 5 m ; Missile de glace, 6 m ; Rayon de feu, 4 m de large ; Vague et Éclair percutants, 8 m ; Drainage, 6 m.
 Les noms des boss ne sont pas masqués par le jeu et ne dévoilent rien de l'histoire.
 
 ## poignet-fils-deblocage
@@ -91,7 +91,7 @@ Les noms des boss ne sont pas masqués par le jeu et ne dévoilent rien de l'his
 ## poignet-fils-patchs
 
 - 3.26 `[O]`, sadique seul : moins de mines cachées, Super charge des répliques moins forte (Fracasseur) ; Plasma ultrapuissant des plasmas β moins fort (Bagarreur) ; moins de vie pour les canonniers midins (Arnaqueur) ; moins de vie pour le Tourbillonneur, Éclair percutant et Vague percutante moins forts.
-- 3.4 `[O]`, sadique : Explosion mentale n'inflige plus Malus de dégâts ni Confusion ; limite hebdomadaire et ordre d'accès supprimés. CGW écrit encore que l'Explosion mentale des cinq répliques pose Malus de dégâts : non repris.
+- 3.4 `[O]`, sadique : Explosion mentale n'inflige plus Malus de dégâts ni Confusion ; limite hebdomadaire et ordre d'accès supprimés. La note vise l'attaque « de Fracasseur ». Pour celle des cinq répliques (Action 5630), CGW et Akurosia donnent encore Malus de dégâts, ce dernier peut-être d'après d'anciens relevés `[?]` : la fiche écrit « peut réduire ses dégâts ».
 - 3.41 `[O]`, sadique : Écho actif dès l'entrée (+10 % de vie, de dégâts et de soins), porté à 15 % en 3.45 ; Explosion mentale moins forte ; portée de Drainage réduite. CGW indique un Écho de 20 % aujourd'hui `[R]`, non repris dans la fiche.
 - 6.5 `[O]`, sadique : correction d'un cas où Erreur de dénivellation n'était pas appliquée.
 - Rien sur le normal dans ces notes, hors un défaut signalé en 3.2.
@@ -120,7 +120,7 @@ Bagarreur (Brawler) :
 
 - Regarder les bras : l'arme fixée annonce l'attaque `[V]` (toutes). Boss tourné dos au groupe, groupe derrière lui `[R]` (CGW).
 - Un canon : ligne sur le tank, qui l'encaisse seul `[V]` (CGW, Raven's, Game8, いまさら, 攻略:ark). Deux canons : ligne à partager, le tank rejoint le groupe derrière le boss, qui se retourne `[V]` (les mêmes). Un coup mortel de laser passe outre l'invulnérabilité `[R]` (CGW).
-- Une foreuse : attaque sur un joueur au hasard, plus forte de près, s'éloigner `[V]` (les mêmes). Le tank principal n'est pas visé `[R]` (攻略:ark ; Game8 fait éloigner tout le monde sauf le tank).
+- Une foreuse : attaque sur un joueur au hasard, plus forte de près, s'éloigner `[V]` (les mêmes). Les sources divergent sur le tank principal : jamais visé (攻略:ark), à laisser en place (Game8), ou tout le monde s'éloigne (いまさら) `[?]` ; la fiche le laisse tenir le boss et fait éloigner le second tank.
 - Tir magique : coup sur le tank et cumul de vulnérabilité ; échange à 3 ou 4 cumuls (CGW), 3 (攻略:ark) `[V]` ; inutile aujourd'hui d'après いまさら `[R]`.
 
 Arnaqueur (Swindler) :
@@ -133,7 +133,7 @@ Tourbillonneur (Vortexer) :
 
 - Force brute : coup fort et vulnérabilité sur le tank `[V]` ; échange à 2 cumuls (CGW), 3 (攻略:ark). Inutile aujourd'hui d'après いまさら `[R]`.
 - Grippage élémentaire : un joueur marqué ; un jaillissement d'eau apparaît là où il est à la fin `[V]` (CGW, Game8, いまさら). Durée 21 s `[V]` (いまさら, Akurosia). Le poser ni trop au bord ni trop près du boss `[R]` (いまさら).
-- Missile de terre : cercles sous quatre joueurs, flaques qui blessent et ralentissent `[V]` (いまさら ; CGW, 攻略:ark pour les flaques). Super cyclone : repousse tout le monde ; ne pas avoir de flaque derrière soi `[V]` (CGW, Raven's, いまさら, 攻略:ark).
+- Missile de terre : flaques qui blessent et ralentissent `[V]` (いまさら, CGW, 攻略:ark ; Akurosia pour les effets) ; cercles sous quatre joueurs `[R]` (いまさら). Super cyclone : repousse tout le monde ; ne pas avoir de flaque derrière soi `[V]` (Raven's, いまさら, 攻略:ark). CGW cite un second repoussement entre le gel de l'eau et Ultraflash `[R]`, qu'aucun autre guide ne mentionne : non repris.
 - Missile de glace : quatre joueurs marqués `[V]` (Game8, いまさら) ; un cercle doit toucher l'eau pour la geler `[V]` (toutes).
 - Ultraflash : mortel sauf derrière le bloc de glace `[V]` (toutes). Seule attaque du raid qui peut faire perdre tout le groupe d'un coup `[R]` (いまさら : rien ne fait perdre avant le quatrième boss). Le boss meurt souvent avant aujourd'hui `[R]` (いまさら).
 
@@ -141,7 +141,7 @@ Tourbillonneur (Vortexer) :
 
 Mission 148. Les faits viennent de CGW, de Patora Kai (PK) et de Nina Leeth (NL).
 
-- Un seul chronomètre pour les quatre boss, lancé au début du premier `[V]` (CGW, PK) : 10 min 30 s (CGW), « 10 minutes » (NL). Une défaite ramène au premier boss `[R]` (CGW).
+- Un seul chronomètre pour les quatre boss, lancé au début du premier `[V]` (CGW, PK) : 10 min 30 s (CGW), « 10 minutes » (NL) : durée `[R]`. Une défaite ramène au premier boss `[R]` (CGW).
 
 Fracasseur :
 
@@ -149,7 +149,7 @@ Fracasseur :
 - Explosion mentale : dégâts sur tous, à interrompre `[V]` (les trois ; incantation de 3 s `[O]`). Interjection (*Interject*) et Écorche-tête (*Head Graze*) interrompent : notes `game.roles.tank.actions-de-role` et `game.roles.dps-distance-physique.actions-de-role`.
 - Mines : deux ordinaires et une bleue, qui devient invisible (CGW ; PK et NL en comptaient deux bleues, réduites en 3.26 `[O]`) ; le second tank déclenche la bleue, sinon tout le groupe est vaincu ; elle repousse `[V]`.
 - Super charge : quatre marqués vont au bord ; les répliques chargent vers un joueur au hasard ; Malus de dégâts `[V]`, 60 s `[R]` (CGW).
-- Cinq répliques à 50 % de vie (ou avant, avec le temps, CGW) : quatre petites et une grande à tuer avant la fin de leur incantation (20 s `[O]`), puis le boss retombe sur le tank principal `[V]` (CGW, PK).
+- Cinq répliques à 50 % de vie (ou avant, avec le temps, CGW) : quatre petites et une grande à tuer avant la fin de leur incantation (20 s `[O]`), puis le boss retombe sur le tank principal `[V]` (CGW, PK). Ordre : les petites d'abord (CGW, repris) ; corps à corps sur la grande et le reste sur les petites (NL). PK : tout le groupe est vaincu si elles ne meurent pas à temps.
 - Répliques reliées : bras levés, tourner le dos ; penchée en avant, faire face `[V]` (les trois).
 
 Bagarreur :
@@ -164,14 +164,14 @@ Arnaqueur :
 
 - Dénivellation : une erreur tue `[V]` (CGW, PK ; NL parle de dégâts et d'un effet). Les cases bougent une fois avant le coup `[R]` (PK ; NL : hauts et bas alternent).
 - Compte : un tank et un soigneur visés, 2 à 4 orbes, nombre exact, sinon mort `[V]`. Tanks avec les DPS au corps à corps, soigneurs avec les DPS à distance `[V]`. À 3 orbes, les sources divergent : les deux DPS et la cible (CGW), les deux tanks ou soigneurs et un DPS (PK, NL) : non tranché. Boss à un croisement de cases (CGW), cibles à la limite entre haut et bas (PK) `[V]`.
-- Gobelins : neuf soldats, un casque-dur, un cerveau-dur, un gobblindé, qui foncent sur le tank principal `[V]` ; étourdir casque-dur et cerveau-dur `[V]` ; Transcendance d'un DPS magique `[V]` ; invulnérabilité du tank `[V]` (CGW, PK). Le boss est renforcé par chaque gobelin en vie `[V]` (CGW, PK). Soutien énergétique renforce les gobelins proches du boss `[V]`.
-- Quatre canonniers aux points cardinaux, de plus en plus forts, à répartir `[V]`. Boss au centre `[V]` (PK, NL).
+- Gobelins : neuf soldats, un casque-dur, un cerveau-dur, un gobblindé, qui foncent sur le tank principal `[V]` ; étourdir casque-dur et cerveau-dur `[V]` ; Transcendance d'un DPS magique `[V]` ; invulnérabilité du tank `[V]` (CGW, PK). Le boss est renforcé par chaque gobelin en vie `[V]` (CGW, PK). Soutien énergétique renforce les gobelins proches du boss `[V]`. Deux méthodes chez CGW : invulnérabilité et Transcendance, ou second tank qui emmène le boss. PK et NL font aussi prendre le gobblindé par le second tank avec Provocation : non repris.
+- Quatre canonniers aux points cardinaux, de plus en plus forts, à répartir `[V]` : second tank au nord, corps à corps à l'est et à l'ouest, DPS magique au sud, DPS à distance physique en soutien (PK, NL). Boss au centre `[V]` (PK, NL).
 - Biomathématiques et Tir magique : comme au normal, plus forts `[V]`.
 
 Tourbillonneur :
 
-- Force brute : échange à 2 cumuls `[R]` (CGW) ; le moment exact varie selon les guides : PK et NL échangent après la deuxième explosion.
-- Grippage : eau sur un DPS, foudre sur un autre `[V]` (CGW, PK). L'eau se partage (4 à 6 joueurs, PK ; 5, NL), la foudre se prend à deux seulement `[V]`. Après 20 s (CGW) ou 21 s (PK), chacune passe à un autre participant ; l'ancien porteur ne peut pas reprendre la même `[V]`. L'ancien porteur de l'eau prend la foudre suivante `[V]`. Le second tank évite le premier partage d'eau `[V]`. Si un porteur meurt, tout le groupe est vaincu `[V]` (CGW, PK). Premier partenaire de la foudre : un soigneur (CGW ; PK, second billet) `[V]`, ou le tank principal (NL ; PK, premier billet).
+- Force brute : échange à 2 cumuls `[R]` (CGW) ; le moment exact varie selon les guides : PK échange au premier Grippage puis après la deuxième explosion, NL après la deuxième explosion.
+- Grippage : eau sur un DPS, foudre sur un autre `[V]` (CGW, PK). L'eau se partage (4 à 6 joueurs, PK ; 5, NL), la foudre se prend à deux seulement `[V]` ; seul, la foudre ne passe à personne et tout le groupe est vaincu `[R]` (CGW). Après 20 s (CGW) ou 21 s (PK), chacune passe à un autre participant ; l'ancien porteur ne peut pas reprendre la même `[V]`. L'ancien porteur de l'eau prend la foudre suivante `[V]`. Le second tank évite le premier partage d'eau `[V]`. Si un porteur meurt, tout le groupe est vaincu `[V]` (CGW, PK). Premier partenaire de la foudre : un soigneur (CGW ; PK, second billet) `[V]`, ou le tank principal (NL ; PK, premier billet).
 - Places conseillées par CGW : flaques au centre, première eau à l'ouest, foudre à l'est, eaux suivantes au nord `[R]`. Les guides japonais en choisissent d'autres.
 - Jaillissement d'eau : frappe qui reste près ; fuir aussitôt `[V]`. Le premier est gelé, le deuxième détruit par un Rayon de feu, le troisième disparaît avec Ultraflash `[V]` (les trois). S'il n'est ni gelé ni détruit, il explose et tout le groupe est vaincu (CGW) ; NL parle de gros dégâts et d'un malus.
 - Missile de terre puis Rayon de feu : quatre flaques empilées, puis quatre lignes sur un tank, un soigneur et deux DPS, dispersés `[V]`. La seconde fois, ne pas toucher le bloc de glace `[V]`.

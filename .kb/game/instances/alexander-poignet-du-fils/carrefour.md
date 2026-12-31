@@ -30,7 +30,7 @@ Quatre boss se battent l'un après l'autre, jamais ensemble `[V]` :
 - L'Arnaqueur (*Swindler*) : icône rouge, case haute ; icône violette, case basse. Puis autant de joueurs dans le cercle que d'orbes.
 - Le Tourbillonneur (*Vortexer*) : geler le jaillissement d'eau, puis se cacher derrière la glace pendant Ultraflash (*Ultra Flash*).
 
-En normal, seul Ultraflash peut faire perdre tout le groupe d'un coup, et le boss meurt souvent avant `[R]`. En sadique, un seul chronomètre d'environ 10 min 30 s court pour les quatre boss `[V]` ; cette version a été assouplie aux patchs 3.26, 3.4 et 3.41 `[O]`, mais demande toujours un groupe préparé.
+En normal, seul Ultraflash peut faire perdre tout le groupe d'un coup, et le boss meurt souvent avant `[R]`. En sadique, un seul chronomètre court pour les quatre boss `[V]`, 10 min 30 s d'après un guide `[R]` ; cette version a été assouplie aux patchs 3.26, 3.4 et 3.41 `[O]`, mais demande toujours un groupe préparé.
 
 Le guide du raid (déblocage, salles sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/alexander-poignet-du-fils.yaml` et publiée sur la page `/instances/alexander-poignet-du-fils/`. Les faits et leurs sources sont dans `sources/game/instances-alexander-poignet-du-fils.md`. La salle des trois premiers boss est déduite de l'ordre des combats, à confirmer en jeu `[?]`.
 
