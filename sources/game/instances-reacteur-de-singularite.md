@@ -45,7 +45,7 @@ Illisibles ou vides : Dot Esports (403), Icy Veins (404 pour ces deux combats), 
 
 Missions `[O]` :
 
-- 90 « le Réacteur de singularité » (*the Singularity Reactor*) : niveau 60, niveau d'objet 142, pas de niveau d'objet maximum (ItemLevelSync 0), 8 joueurs (2 tanks, 2 soigneurs, 4 DPS), 60 minutes. Dans la mission aléatoire des défis.
+- 90 « le Réacteur de singularité » (*the Singularity Reactor*) : niveau 60, niveau d'objet 142, pas de plafond d'équipement propre à la mission (ItemLevelSync 0), mais le niveau 60 en impose un, 270 (ParamGrow 60, ItemLevelSync, relu le 2026-12-31), 8 joueurs (2 tanks, 2 soigneurs, 4 DPS), 60 minutes. Dans la mission aléatoire des défis.
 - 91 « le règne de Thordan » (*the Minstrel's Ballad: Thordan's Reign*) : niveau 60, niveau d'objet 190, 8 joueurs, 60 minutes. Pas dans la mission aléatoire des défis.
 
 Carte `[O]` : `a2fb/00` pour les deux, SizeFactor 400. L'arène y est un disque centré (50 %, 50 %), de rayon 4,65 % de l'image, soit environ 24 unités du jeu (mesuré sur l'image `[?]`).
@@ -103,7 +103,7 @@ Effets `[O]` : Terreur (*Terror*), Hystérie (*Hysteria*), Saignement (*Bleeding
 Le Réacteur de singularité, mission 90.
 
 - Déblocage `[V]` (CGW page de la quête ; Guide Strats ; Thonky) : pendant « Les yeux rivés au ciel », après le donjon le Laboratoire de magismologie, que la même quête ouvre.
-- Sans niveau d'objet maximum `[O]`, le défi est devenu très facile et ses attaques ne menacent presque plus `[R]` (CGW).
+- Avec un équipement au plafond du niveau 60 (270) `[O]`, le défi est devenu très facile et ses attaques ne menacent presque plus `[R]` (CGW).
 - Puissance d'Ascalon : devant lui, sur le tank ; dos au groupe `[V]` (CGW, Gamer Escape « Cleave », Guide Strats, GameSkinny).
 - Grâce d'Ascalon : plusieurs cônes ou lignes étroits, avec des espaces sûrs entre eux ou de chaque côté `[V]` (CGW, Gamer Escape). Guide Strats ajoute une brûlure de 30 s qu'on peut retirer `[R]`. Nombre de cônes non donné `[?]`.
 - Méga Séisme ancien : tout le groupe, dégâts légers à modérés `[V]` (CGW, Gamer Escape, Guide Strats, Thonky).
