@@ -197,8 +197,9 @@ def entree_mission(row_id, champs):
     """Mission (donjon, défi, raid) : noms, niveaux, type, effectif, carte, extension et identifiant de contenu
     (clé de jointure avec les quêtes). None sans nom français.
 
-    `equipes` est le nombre d'équipes (3 pour un raid en alliance, 1 sinon) et `joueurs` l'effectif total :
-    les quatre champs `…PerParty` ne comptent qu'une équipe."""
+    `equipes` est le nombre d'équipes d'après le jeu (`PartyCount` : 1 pour un contenu à 4 ou à 8, 3 pour un raid
+    en alliance, d'autres valeurs pour le JcJ ou les zones d'exploration) et `joueurs` l'effectif total : les
+    quatre champs `…PerParty` ne comptent qu'une équipe."""
     if not champs.get("Name@fr"):
         return None
     effectif = champ(champs, "ContentMemberType", "fields") or {}

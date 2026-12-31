@@ -46,7 +46,7 @@ export type Difficulte = {
   il: number;
   /** Effectif total, toutes équipes comprises. */
   joueurs: number;
-  /** Nombre d'équipes d'après le jeu : 3 pour un raid en alliance, 1 sinon. */
+  /** Nombre d'équipes d'après le jeu : 1 pour un contenu à 4 ou à 8, 3 pour un raid en alliance. */
   equipes: number;
   carte: string | null;
   ouverture: Ouverture;
@@ -145,10 +145,10 @@ export function nomAnglais(nom: { fr: string; en: string }): string | null {
   return nom.en && nom.en.localeCompare(nom.fr, 'fr', { sensitivity: 'accent' }) !== 0 ? nom.en : null;
 }
 
-/** « 8 joueurs », ou « 24 joueurs (3 équipes de 8) » quand la mission en compte plusieurs. */
+/** « 8 joueurs », ou « 24 joueurs (3 équipes de 8) » quand la mission en compte plusieurs et que le jeu donne leur effectif. */
 export function effectif(d: { joueurs: number; equipes: number }): string {
   const base = `${d.joueurs} joueurs`;
-  return d.equipes > 1 ? `${base} (${d.equipes} équipes de ${d.joueurs / d.equipes})` : base;
+  return d.equipes > 1 && d.joueurs > 0 && d.joueurs % d.equipes === 0 ? `${base} (${d.equipes} équipes de ${d.joueurs / d.equipes})` : base;
 }
 
 const LETTRES_PARTIES = 'abcdefgh';
@@ -168,24 +168,21 @@ export function libelleOnglet(o: { rang: number; partie: number; parties: number
 
 /** Textes qui nomment une rencontre : un boss a « sa salle », un passage est un lieu. */
 export function textesSalle(b: { nom: { fr: string }; passage: boolean }): { alt: string; legende: string } {
-  const nom = majuscule(b.nom.fr);
   return b.passage
     ? {
-        alt: `Le passage « ${nom} » sur la carte du jeu`,
+        alt: `Le passage « ${b.nom.fr} » sur la carte du jeu`,
         legende: 'Ce passage sur la carte du jeu, nord en haut. Il sert de fond aux schémas de ce passage.',
       }
     : {
-        alt: `La salle de ${nom} sur la carte du jeu`,
+        alt: `La salle de ${majuscule(b.nom.fr)} sur la carte du jeu`,
         legende: 'Sa salle sur la carte du jeu, nord en haut. Elle sert de fond aux schémas de ce boss.',
       };
 }
 
-/** Ce que la carte numérote : des boss, ou des étapes dès qu'un passage sans boss est du nombre. */
-export function libelleReperes(reperes: { passage: boolean }[]): string {
-  if (!reperes.length) return '';
-  return reperes.some((r) => r.passage)
-    ? `, ${reperes.length} étapes numérotées (boss et passages)`
-    : `, ${reperes.length} boss numérotés`;
+/** Ce que la carte numérote (`reperes` d'entre eux y sont placés) : des boss, ou des étapes dès que la liste compte un passage. */
+export function libelleReperes(reperes: number, boss: { passage: boolean }[]): string {
+  if (!reperes) return '';
+  return boss.some((b) => b.passage) ? `, ${reperes} étapes numérotées (boss et passages)` : `, ${reperes} boss numérotés`;
 }
 
 /**

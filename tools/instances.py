@@ -212,7 +212,7 @@ def _schema(s, ou, err):
         else:
             for p in pts:
                 _point(p, ou, f"roles {r}", err)
-    equipes = s.get("equipes") or {}
+    equipes = s.get("equipes", {})
     if not isinstance(equipes, dict):
         err.append(f"{ou} : schema equipes doit être un dictionnaire")
         equipes = {}

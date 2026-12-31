@@ -657,9 +657,10 @@ def test_schema_equipes_mal_forme(valeur, message):
     assert valider(f, NOM, OK)[0] == message
 
 
-def test_schema_equipes_pas_un_dictionnaire():
+@pytest.mark.parametrize("valeur", [[[1, 2]], [], None, "A", 0])
+def test_schema_equipes_pas_un_dictionnaire(valeur):
     f = fiche_alliance()
-    f["phases"]["souffle"]["schema"]["equipes"] = [[1, 2]]
+    f["phases"]["souffle"]["schema"]["equipes"] = valeur
     assert valider(f, NOM, OK) == ["phase souffle : schema equipes doit être un dictionnaire"]
 
 
