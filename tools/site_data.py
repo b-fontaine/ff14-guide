@@ -312,6 +312,8 @@ def main():
     if not (CACHE / "missions.json").exists():
         sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
     missions = {m["id"]: m for m in charger("missions.json")}
+    if any("equipes" not in m for m in missions.values()):   # cache d'avant le nombre d'équipes des missions
+        sys.exit("cache ancien : python3 tools/cache_jeu.py --force")
     quetes = charger("quetes-jeu.json")
     genres = charger("genres.json")
     jobs_jeu = charger("jobs.json")
