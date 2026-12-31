@@ -1,0 +1,579 @@
+# Le Laboratoire de magismologie : donjon d'épopée de niveau 60 (IL 142), Heavensward (patch 3.0), une seule version.
+# Sources : sources/game/instances-laboratoire-de-magismologie.md (magismologie-noms, magismologie-normal,
+# magismologie-spoiler). Le patch 6.3 a ouvert le donjon aux Renforts et ajusté ou modifié tous les combats, sauf celui
+# d'Horemakhet. Guides à jour lus : Console Games Wiki et Thonky (octobre 2023). Guides de 2015 et 2016 (GameSkinny,
+# Millenium) : repris seulement pour Horemakhet, et signalés quand ils servent ailleurs.
+# Pas de spoiler : les objectifs français nomment Horemakhet et le Primo-Ascien. Le premier est « Franchir Analyse et
+# Essai », le quatrième « Vaincre la menace gênante » : la fiche ne donne donc aucun nom pour ces deux combats.
+# « L'adversaire de feu » et « l'adversaire de glace » sont des mots de la fiche, pas du jeu. Les noms sont dans le fichier de sources, sous « magismologie-spoiler ». `nom.en` répète `nom.fr`
+# pour ces deux combats, afin que la page n'affiche pas de nom anglais.
+# Quatre cartes (a2d1/01 à /04, 2048 × 2048, SizeFactor 200) : le trajet est tracé sur la première seulement. Aucun
+# guide ne décrit le chemin ; tracé lu sur la carte : interprétation, « ? ».
+# Salles : aucune source ne donne les coordonnées des boss ; ils sont placés aux repères nommés des cartes : à confirmer.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle. La taille des cercles, anneaux, cônes et lignes
+# suit les données du jeu (1 unité ≈ 1,22 % du recadrage), sauf mention ; leur place, leur nombre et leur orientation
+# ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: laboratoire-de-magismologie
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 38
+    renforts: true
+    deblocage:
+      - {quete: 67205}
+      - {texte: "L'entrée est à Azys Lla, vers 21,4, 22,5.", fiab: R, source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"}
+      - {texte: "Le donjon est suivi d'un défi et de scènes : gardez du temps devant vous, ou prévoyez la suite pour un autre soir.", fiab: R, source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"}
+    trajet:
+      points:
+        - [12.6, 35.7]   # 0 bout ouest de la carte : entrée supposée
+        - [16.6, 35.7]
+        - [20.0, 35.7]
+        - [22.7, 35.0]   # 3 salle de la Sphère de Marvyn
+        - [22.7, 32.6]
+        - [24.7, 30.4]
+        - [27.0, 28.3]
+        - [31.0, 28.2]   # 7 salle du nord
+        - [31.0, 32.0]
+        - [31.0, 35.7]
+        - [34.0, 35.7]
+        - [37.4, 35.7]   # 11 Analyse et Essai : premier combat
+        - [41.0, 35.7]
+        - [43.6, 35.7]
+        - [43.6, 42.3]   # 14 passage vers le Secteur de bioarmement (carte suivante)
+      consignes:
+        tous: "Aucun guide lu ne décrit le chemin : le tracé est lu sur la carte, fiez-vous d'abord à celle du jeu. Le donjon tient sur quatre cartes qui se suivent ; celle-ci est la première. Carte 1 : d'ouest en est, avec un détour par le nord, jusqu'à la salle Analyse et Essai et son boss, puis au sud. Carte 2 : deux aires d'incubation, où des ennemis sont libérés en deux fois, puis Horemakhet, à l'est. Carte 3 : un monte-charge. Carte 4 : des plateformes vers le nord, jusqu'à la salle des deux derniers combats. D'après un guide, le tout dernier peut être difficile pour qui le découvre : gardez une ou deux queues de phénix (Phoenix Down), qui relèvent un joueur à terre."
+      fiab: "?"
+      source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    boss:
+      - id: analyse-et-essai
+        nom: {fr: "Le boss d'Analyse et Essai", en: "Le boss d'Analyse et Essai"}
+        # Salle à pans coupés de la carte a2d1/01, repère officiel en 37.2, 35.4 ; centre 37.4, 35.7, rayon ≈ 2,3 % ;
+        # dans le recadrage, un disque de rayon ≈ 28 % centré en 50, 50. À confirmer en jeu.
+        salle: {x: 37.4, y: 35.7, cote: 8}
+        point: 11
+        phases: [r-jugement, r-tourelle, r-tourelles, r-ensemencement]
+      - id: horemakhet
+        nom: {fr: "Horemakhet", en: "Harmachis"}
+        # Évaluation et Authentification : salle ronde de la carte a2d1/02, repère officiel en 72.7, 74.7 ; centre
+        # 72.5, 74.8, rayon ≈ 1,9 % ; dans le recadrage, un disque de rayon ≈ 24 % centré en 50, 50. À confirmer.
+        salle: {x: 72.5, y: 74.8, cote: 8, carte: "a2d1/02"}
+        phases: [h-sphinx, h-cobra, h-petrification, h-flammes, h-missile, h-bombe]
+      - id: menace-genante
+        nom: {fr: "La menace gênante", en: "La menace gênante"}
+        # Nacelle neurolien : salle ronde du nord de la carte a2d1/04, repère officiel en 49.9, 26.1 ; centre
+        # 50.1, 26.3, rayon ≈ 2,0 % ; dans le recadrage, un disque de rayon ≈ 25 % centré en 50, 50. À confirmer.
+        salle: {x: 50.1, y: 26.3, cote: 8, carte: "a2d1/04"}
+        phases: [m-deux, m-feu, m-feu-lie, m-cone, m-glace, m-glace-liee, m-ligne, m-cercles]
+      - id: primo-ascien
+        nom: {fr: "Primo-Ascien", en: "Ascian Prime"}
+        # Même salle : la carte n'en a pas d'autre après elle. À confirmer en jeu.
+        salle: {x: 50.1, y: 26.3, cote: 8, carte: "a2d1/04"}
+        parties:
+          - {titre: "Les attaques habituelles", phases: [p-coups, p-glace-puis-feu, p-feu-puis-glace, p-ligne, p-eruption]}
+          - {titre: "Manipulation universelle", phases: [p-manipulation, p-anneaux, p-ecarter, p-givre, p-chaines]}
+          - {titre: "La sphère arcanique", phases: [p-sphere, p-croix, p-mega-glace]}
+
+phases:
+  r-jugement:
+    titre: "Le joueur étourdi"
+    quand: "Tout le combat"
+    fiab: R
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Joueur visé : au hasard ; ici un DPS.
+      boss: {x: 50, y: 48}
+      dangers: [{forme: cercle, x: 65, y: 58, r: 9.8}]
+      fleches: [[56, 60, 46, 66]]
+      roles: {tank: [[50, 36]], soin: [[50, 71]], dps: [[36, 57], [65, 58]]}
+    consignes:
+      tank: {long: "Jugement (Judgment) étourdit un joueur au hasard. D'après un guide, une attaque en cercle, sans marque au sol, tombe ensuite sur lui. Éloignez-vous du joueur étourdi. D'après un guide de 2015, d'avant la retouche du combat, le boss frappe aussi devant lui (Lacération vicieuse, Bastardbluss) : par prudence, tenez-le dos au groupe.", court: "Loin du joueur étourdi"}
+      soin: {long: "Jugement (Judgment) étourdit un joueur au hasard. D'après un guide, une attaque en cercle, sans marque au sol, tombe ensuite sur lui. Ce joueur ne peut pas bouger : soignez-le, sans vous coller à lui.", court: "Soignez l'étourdi, restez à distance"}
+      dps: {long: "Jugement (Judgment) étourdit un joueur au hasard. D'après un guide, une attaque en cercle, sans marque au sol, tombe ensuite sur lui. Éloignez-vous du joueur étourdi. Si c'est vous, il n'y a rien à faire : le soigneur s'en occupe.", court: "Loin du joueur étourdi"}
+
+  r-tourelle:
+    titre: "La tourelle et les ruées"
+    quand: "Plusieurs fois, quand sa vie baisse"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Place de la tourelle et du boss : indicative. Ligne de la tourelle vers le tank, ligne du boss vers un DPS.
+      boss: {x: 28, y: 56}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26, x2: 72, y2: 40, largeur: 4.9}
+        - {forme: bande, x1: 28, y1: 56, x2: 75, y2: 60, largeur: 4.9}
+      objets: [{x: 50, y: 26, etiquette: "tourelle"}]
+      fleches: [[58, 58, 57, 47]]
+      roles: {tank: [[68, 37]], soin: [[44, 70]], dps: [[38, 38], [58, 58]]}
+    consignes:
+      tank: {long: "Une tourelle magitek TM-I (Magitek Turret I) apparaît et se lie à un joueur, qu'elle vise en ligne droite sans s'arrêter (Laser magitek, Aetherochemical Laser). D'après un guide, vous pouvez prendre le lien en passant entre elle et le joueur visé, puis vous placer pour que la ligne parte à l'opposé du groupe. Pendant ce temps, le boss court d'un mur à l'autre et tire des lignes (Projectile magitek, Magitek Slug) : sortez-en. Attaquez la tourelle : la détruire arrête les ruées d'après un guide ; laissée trop longtemps, elle explose et touche tout le monde (Auto-atomisation, Self-detonate).", court: "Prenez le lien, ligne loin du groupe"}
+      soin: {long: "Une tourelle magitek TM-I (Magitek Turret I) apparaît et se lie à un joueur, qu'elle vise en ligne droite sans s'arrêter (Laser magitek, Aetherochemical Laser) : ne restez pas entre les deux et soignez ce joueur. Pendant ce temps, le boss court d'un mur à l'autre et tire des lignes (Projectile magitek, Magitek Slug) : sortez-en. Si la tourelle n'est pas détruite à temps, elle explose et touche tout le monde (Auto-atomisation, Self-detonate).", court: "Soignez le joueur lié ; hors des lignes"}
+      dps: {long: "Une tourelle magitek TM-I (Magitek Turret I) apparaît et se lie à un joueur, qu'elle vise en ligne droite sans s'arrêter (Laser magitek, Aetherochemical Laser). Attaquez-la tout de suite : la détruire arrête les ruées du boss d'après un guide ; laissée trop longtemps, elle explose et touche tout le monde (Auto-atomisation, Self-detonate). Si elle vous vise, tournez la ligne à l'opposé des autres. Pendant ce temps, le boss court d'un mur à l'autre et tire des lignes (Projectile magitek, Magitek Slug) : sortez-en.", court: "Tourelle d'abord ; hors des lignes"}
+
+  r-tourelles:
+    titre: "Les deux sortes de tourelles"
+    quand: "À la deuxième apparition de tourelles"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Place des tourelles : indicative.
+      boss: {x: 28, y: 56}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26, x2: 72, y2: 40, largeur: 4.9}
+        - {forme: cercle, x: 40, y: 66, r: 9.8}
+      objets:
+        - {x: 50, y: 26, etiquette: "TM-I"}
+        - {x: 66, y: 70, etiquette: "TM-II"}
+      fleches: [[42, 64, 54, 58]]
+      roles: {tank: [[68, 37]], soin: [[42, 64]], dps: [[38, 38], [53, 69]]}
+    consignes:
+      tank: {long: "La TM-I revient, avec une tourelle magitek TM-II (Magitek Turret II) qui vise des joueurs au hasard avec des cercles au sol (Grenade magitek, Aetherochemical Grenado) : sortez du cercle. Reprenez le lien de la TM-I si vous le pouvez, ligne à l'opposé du groupe, et aidez à détruire les deux : chacune explose si on la laisse trop longtemps. Chaque retour des tourelles en ajoute une d'après un guide.", court: "Hors des cercles ; ligne loin du groupe"}
+      soin: {long: "La TM-I revient, avec une tourelle magitek TM-II (Magitek Turret II) qui vise des joueurs au hasard avec des cercles au sol (Grenade magitek, Aetherochemical Grenado) : sortez du cercle. Gardez le groupe en bonne santé : une tourelle laissée trop longtemps explose et touche tout le monde. Chaque retour des tourelles en ajoute une d'après un guide.", court: "Hors des cercles ; groupe en vie"}
+      dps: {long: "La TM-I revient, avec une tourelle magitek TM-II (Magitek Turret II) qui vise des joueurs au hasard avec des cercles au sol (Grenade magitek, Aetherochemical Grenado) : sortez du cercle. Détruisez les tourelles au plus vite : chacune explose si on la laisse trop longtemps. Chaque retour des tourelles en ajoute une d'après un guide.", court: "Tourelles d'abord ; hors des cercles"}
+
+  r-ensemencement:
+    titre: "L'attaque presque partout"
+    quand: "Après la deuxième série de tourelles"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Boss au centre (Thonky) ; ouverture de 240° d'après les données du jeu ; il regarde ici vers le nord.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cone, x: 50, y: 50, angle: 0, ouverture: 240, rayon: 28}]
+      surs: [{x: 50, y: 64, r: 6}]
+      fleches: [[64, 44, 55, 62], [36, 44, 45, 62], [50, 38, 58, 60]]
+    consignes:
+      tous: {long: "Le boss va au centre et prépare Ensemencement magitek (Magitek Spread), qui couvre presque toute la salle : seul l'espace derrière lui est épargné. Courez dans son dos dès que la zone apparaît, et restez près de lui pour avoir moins de chemin à faire.", court: "Vite dans son dos"}
+
+  h-sphinx:
+    titre: "La forme de départ"
+    quand: "Au début, puis entre deux formes"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cone, x: 50, y: 48, angle: 0, ouverture: 90, rayon: 14.6}
+        - {forme: cercle, x: 63, y: 60, r: 6.1}
+      fleches: [[62, 58, 62, 48]]
+      roles: {tank: [[50, 37]], soin: [[50, 68]], dps: [[37, 55], [62, 58]]}
+    consignes:
+      tank: {long: "Silence chthonien (Chthonic Hush) souffle devant Horemakhet sans prévenir et empoisonne : tenez-le dos au groupe pour être seul devant lui. Énigme du Sphinx (Riddle of the Sphinx) dessine un cercle au sol, à quitter. Ka est un cône, large d'après un guide : écartez-vous sur le côté. Il change de forme avec Pesée du cœur (Weighing of the Heart) : serpent, puis naga, puis machine.", court: "Dos au groupe ; hors du cône Ka"}
+      soin: {long: "Silence chthonien (Chthonic Hush) frappe le tank sans prévenir et l'empoisonne : d'après un guide, Guérison (Esuna) retire ce Poison. Énigme du Sphinx (Riddle of the Sphinx) dessine un cercle au sol, à quitter. Ka est un cône, large d'après un guide : écartez-vous sur le côté. Il change de forme avec Pesée du cœur (Weighing of the Heart) : serpent, puis naga, puis machine.", court: "Poison du tank : Guérison"}
+      dps: {long: "Silence chthonien (Chthonic Hush) souffle devant Horemakhet sans prévenir : ne vous placez jamais devant lui. Énigme du Sphinx (Riddle of the Sphinx) dessine un cercle au sol, à quitter. Ka est un cône, large d'après un guide : écartez-vous sur le côté. Il change de forme avec Pesée du cœur (Weighing of the Heart) : serpent, puis naga, puis machine.", court: "Jamais devant lui ; hors des zones"}
+
+  h-cobra:
+    titre: "La forme de serpent"
+    quand: "Première forme"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers: [{forme: cone, x: 50, y: 48, angle: 0, ouverture: 90, rayon: 9.8}]
+      roles: {tank: [[50, 38]], soin: [[50, 68]], dps: [[37, 56], [63, 56]]}
+    consignes:
+      tank: {long: "Coup de capot (Hood Swing) est un gros coup sur vous, sans prévenir, et ses dégâts augmentent avec Écailles d'acier (Steel Scales) : utilisez une action de protection dès qu'il prend cette forme, et gardez-le dos au groupe.", court: "Protégez-vous ; dos au groupe"}
+      soin: {long: "Coup de capot (Hood Swing) est un gros coup sur le tank, sans prévenir, et ses dégâts augmentent avec Écailles d'acier (Steel Scales) : gardez la vie du tank haute tant que cette forme dure.", court: "Vie du tank haute"}
+      dps: {long: "Cette forme frappe surtout le tank, avec Coup de capot (Hood Swing), devant elle, et ses dégâts augmentent : attaquez de dos ou de côté, sans vous arrêter.", court: "Attaquez de dos ou de côté"}
+
+  h-petrification:
+    titre: "Le regard qui pétrifie"
+    quand: "Deuxième forme (naga)"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Les flèches montrent où regarder : à l'opposé du boss.
+      boss: {x: 50, y: 48}
+      fleches: [[50, 38, 50, 30], [50, 64, 50, 72], [38, 54, 30, 58], [62, 54, 70, 58]]
+      roles: {tank: [[50, 38]], soin: [[50, 64]], dps: [[38, 54], [62, 54]]}
+    consignes:
+      tous: {long: "Dès qu'il lance Pétrification (Petrifaction), tournez votre personnage dos à lui, et restez ainsi jusqu'à la fin de l'incantation. Sinon vous êtes changé en pierre une dizaine de secondes, sans pouvoir agir. Il n'est pas nécessaire de s'éloigner : c'est la direction où vous regardez qui compte. D'après un guide, se retourner au dernier moment ne suffit pas toujours.", court: "Tournez-lui le dos"}
+
+  h-flammes:
+    titre: "Les boules de feu"
+    quand: "Deuxième forme (naga)"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cercle, x: 50, y: 37, r: 6.1}
+        - {forme: cercle, x: 50, y: 67, r: 6.1}
+        - {forme: cercle, x: 35, y: 54, r: 6.1}
+        - {forme: cercle, x: 65, y: 54, r: 6.1}
+      roles: {tank: [[50, 37]], soin: [[50, 67]], dps: [[35, 54], [65, 54]]}
+    consignes:
+      tous: {long: "Cercle de flammes (Circle of Flames) tombe sur plusieurs joueurs, sans prévenir : on ne peut pas l'éviter, mais chaque cercle blesse aussi les voisins. Restez écartés les uns des autres tant que cette forme dure.", court: "Restez écartés"}
+
+  h-missile:
+    titre: "Le joueur immobilisé"
+    quand: "Troisième forme (machine)"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Joueur visé : au hasard ; ici un DPS.
+      boss: {x: 50, y: 42}
+      dangers: [{forme: cercle, x: 62, y: 58, r: 4.9}]
+      fleches: [[50, 66, 59, 60], [40, 54, 59, 57], [50, 32, 60, 54]]
+      roles: {tank: [[50, 32]], soin: [[50, 66]], dps: [[40, 54], [62, 58]]}
+    consignes:
+      tous: {long: "Courant indolent (Inertia Stream) immobilise un joueur au hasard, puis Missile balistique (Ballistic Missile) tombe sur lui, avec un cercle à partager : rejoignez-le pour diviser les dégâts. D'après un guide, le nombre d'orbes au-dessus du cercle dit combien de joueurs il faut dedans ; un seul orbe : le joueur visé suffit. Si c'est vous, ne vous inquiétez pas de ne plus pouvoir bouger : ce sont les autres qui viennent.", court: "Rejoignez le joueur immobilisé"}
+
+  h-bombe:
+    titre: "L'attaque à partager"
+    quand: "Troisième forme, après le missile"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Thonky parle d'un cône ; les deux autres guides et les données (cercle de rayon 5) donnent un cercle à partager.
+      boss: {x: 50, y: 42}
+      dangers: [{forme: cercle, x: 50, y: 52, r: 6.1}]
+      roles: {tank: [[47, 49]], soin: [[50, 55]], dps: [[46, 53], [54, 52]]}
+    consignes:
+      tous: {long: "Bombe gazeuse (Gaseous Bomb) vise un joueur au hasard et se partage : tout le groupe se serre autour de lui. Le plus simple est de rester groupés, tout près d'Horemakhet, dès qu'il prend la forme de machine.", court: "Tous serrés autour du joueur visé"}
+
+  m-deux:
+    titre: "Deux adversaires à la fois"
+    quand: "Tout le combat"
+    fiab: R
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Place des deux adversaires : indicative.
+      objets:
+        - {x: 42, y: 42, etiquette: "feu"}
+        - {x: 58, y: 42, etiquette: "glace"}
+      roles: {tank: [[50, 36]], soin: [[50, 68]], dps: [[38, 54], [62, 54]]}
+    consignes:
+      tank: {long: "Vous avez deux adversaires, que l'on peut attaquer tous les deux du début à la fin : l'un se bat avec le feu, l'autre avec la glace. Il faut venir à bout des deux : en vaincre un seul ne suffit pas. Le plus simple est de les attirer tous les deux et de les garder côte à côte, pour que le groupe les blesse ensemble. Éruption ténébreuse (Shadow Flare) touche tout le monde et ne s'évite pas.", court: "Les deux sur vous, côte à côte"}
+      soin: {long: "Vous avez deux adversaires en même temps : l'un se bat avec le feu, l'autre avec la glace. Éruption ténébreuse (Shadow Flare) touche tout le monde et ne s'évite pas : soignez le groupe juste après.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Vous avez deux adversaires, que l'on peut attaquer tous les deux du début à la fin : l'un se bat avec le feu, l'autre avec la glace. Il faut venir à bout des deux, et si l'écart devient trop grand, le mieux portant donne une partie de sa vie à l'autre : faites-les baisser ensemble, le plus simple étant de les frapper avec vos attaques de zone. Éruption ténébreuse (Shadow Flare) touche tout le monde et ne s'évite pas.", court: "Faites baisser les deux ensemble"}
+
+  m-feu:
+    titre: "Les globes de feu"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Cinq globes d'après un guide ; leur place est indicative.
+      dangers:
+        - {forme: cercle, x: 34, y: 42, r: 9.8}
+        - {forme: cercle, x: 50, y: 34, r: 9.8}
+        - {forme: cercle, x: 66, y: 42, r: 9.8}
+        - {forme: cercle, x: 36, y: 62, r: 9.8}
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+      surs: [{x: 60, y: 65, r: 6}]
+      fleches: [[52, 56, 58, 63]]
+    consignes:
+      tous: {long: "Sphère de feu (Fire Sphere) fait apparaître des globes de feu (Burning Star), cinq d'après un guide, qui explosent chacun en cercle au bout de quelques secondes. On ne peut pas les détruire : repérez l'endroit sans globe et allez-y.", court: "Loin des globes de feu"}
+
+  m-feu-lie:
+    titre: "Les globes de feu reliés"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Deux paires d'après un guide ; place et taille des explosions indicatives.
+      dangers:
+        - {forme: cercle, x: 36, y: 43, r: 15}
+        - {forme: cercle, x: 64, y: 43, r: 15}
+      objets:
+        - {x: 28, y: 50, etiquette: "feu"}
+        - {x: 44, y: 36, etiquette: "feu"}
+        - {x: 56, y: 36, etiquette: "feu"}
+        - {x: 72, y: 50, etiquette: "feu"}
+      surs: [{x: 52, y: 68, r: 6}]
+      fleches: [[28, 50, 34, 45], [44, 36, 38, 41], [56, 36, 62, 41], [72, 50, 66, 45]]
+    consignes:
+      tous: {long: "Cette fois, des globes de feu sont reliés deux par deux. Avec Fusion magique (Esoteric Fusion), les deux globes d'une paire glissent l'un vers l'autre le long du lien et explosent là où ils se touchent, dans un cercle plus grand. Regardez le milieu de chaque lien, pas les globes : c'est de là qu'il faut s'éloigner.", court: "Loin du milieu de chaque lien"}
+
+  m-cone:
+    titre: "Le grand cône"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Ouverture de 150° d'après les données du jeu ; orientation indicative.
+      dangers: [{forme: cone, x: 50, y: 48, angle: 0, ouverture: 150, rayon: 30}]
+      objets: [{x: 50, y: 48, etiquette: "glace"}]
+      surs: [{x: 50, y: 62, r: 6}]
+      fleches: [[60, 40, 55, 58], [40, 40, 45, 58]]
+    consignes:
+      tous: {long: "L'adversaire de glace prépare Étreinte de la nuit (Grip of Night), un cône très large devant lui, qui traverse toute la salle. L'incantation est longue : passez derrière lui, ou franchement sur le côté.", court: "Derrière l'adversaire de glace"}
+
+  m-glace:
+    titre: "Les globes de glace"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Quatre globes d'après un guide ; place indicative. Anneau extérieur d'après les données (15) ; intérieur (5)
+      # lu dans le nom de la marque au sol : interprétation.
+      dangers:
+        - {forme: anneau, x: 50, y: 33, r_int: 6, r_ext: 18.3}
+        - {forme: anneau, x: 67, y: 50, r_int: 6, r_ext: 18.3}
+        - {forme: anneau, x: 50, y: 67, r_int: 6, r_ext: 18.3}
+        - {forme: anneau, x: 33, y: 50, r_int: 6, r_ext: 18.3}
+      surs: [{x: 50, y: 67, r: 5}]
+      fleches: [[50, 54, 50, 64]]
+    consignes:
+      tous: {long: "Cercle de glace (Circle of Ice) fait apparaître des globes de glace (Frozen Star), quatre d'après un guide. Chacun frappe en anneau autour de lui, et le seul endroit sûr est juste dessous : placez-vous sous un globe de glace. C'est l'inverse des globes de feu.", court: "Sous un globe de glace"}
+
+  m-glace-liee:
+    titre: "Les globes de glace reliés"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Place indicative. Anneau d'après les données : il couvre toute la salle sauf le point de rencontre.
+      dangers: [{forme: anneau, x: 50, y: 42, r_int: 6, r_ext: 48}]
+      objets:
+        - {x: 34, y: 42, etiquette: "glace"}
+        - {x: 66, y: 42, etiquette: "glace"}
+      surs: [{x: 50, y: 42, r: 5}]
+      fleches: [[34, 42, 45, 42], [66, 42, 55, 42], [50, 62, 50, 48]]
+    consignes:
+      tous: {long: "Deux globes de glace sont reliés. Avec Fusion magique (Esoteric Fusion), ils glissent l'un vers l'autre et frappent en un anneau bien plus grand, qui couvre aussi le dessous des autres globes. Un seul endroit est sûr : le point où ils vont se rencontrer, au milieu du lien. Allez-y pendant qu'ils avancent.", court: "Au milieu du lien de glace"}
+
+  m-ligne:
+    titre: "La ligne à partager"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Joueur visé : au hasard ; ici un DPS.
+      dangers: [{forme: bande, x1: 50, y1: 32, x2: 50, y2: 74, largeur: 9.8}]
+      objets: [{x: 50, y: 32, etiquette: "feu"}]
+      roles: {tank: [[50, 47]], soin: [[48, 56]], dps: [[52, 60], [50, 68]]}
+    consignes:
+      tous: {long: "Flamme de Megiddo (End of Days) : l'adversaire de feu vise un joueur avec une ligne à partager. Tout le monde se range dans la ligne, entre lui et le joueur visé, pour diviser les dégâts. Si c'est vous, ne fuyez pas : restez en place et laissez les autres venir.", court: "Tous dans la ligne"}
+
+  m-cercles:
+    titre: "Un cercle sur chacun"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 7.3}
+        - {forme: cercle, x: 50, y: 67, r: 7.3}
+        - {forme: cercle, x: 33, y: 50, r: 7.3}
+        - {forme: cercle, x: 67, y: 50, r: 7.3}
+      roles: {tank: [[50, 33]], soin: [[50, 67]], dps: [[33, 50], [67, 50]]}
+    consignes:
+      tous: {long: "Extra Feu ténébreux (Dark Fire II) place sous chaque joueur un cercle violet qui le suit. Écartez-vous les uns des autres pour que les cercles ne se touchent pas : deux cercles superposés blessent deux fois.", court: "Écartez-vous les uns des autres"}
+
+  p-coups:
+    titre: "Le coup sur le tank, les dégâts sur tous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers: [{forme: cercle, x: 50, y: 34, r: 6.1}]
+      roles: {tank: [[50, 34]], soin: [[50, 66]], dps: [[36, 54], [64, 54]]}
+    consignes:
+      tank: {long: "Apogée du chaos (Height of Chaos) est un gros coup sur vous, avec un cercle autour de vous : utilisez une action de protection pendant l'incantation et restez loin des autres. Éruption ténébreuse (Shadow Flare) touche tout le monde et ne s'évite pas. Une erreur donne Vulnérabilité augmentée (Vulnerability Up) : les coups suivants font plus mal.", court: "Gros coup : protégez-vous, seul"}
+      soin: {long: "Apogée du chaos (Height of Chaos) est un gros coup sur le tank, avec un cercle autour de lui : remontez sa vie avant la fin de l'incantation, sans vous approcher. Éruption ténébreuse (Shadow Flare) touche tout le monde et ne s'évite pas : soignez le groupe juste après. Une erreur donne Vulnérabilité augmentée (Vulnerability Up) : surveillez les joueurs qui la portent.", court: "Vie du tank haute ; soignez le groupe"}
+      dps: {long: "Apogée du chaos (Height of Chaos) est un gros coup sur le tank, avec un cercle autour de lui : ne restez pas à côté. Éruption ténébreuse (Shadow Flare) touche tout le monde et ne s'évite pas. Une erreur donne Vulnérabilité augmentée (Vulnerability Up) : les coups suivants font plus mal.", court: "Loin du tank pendant le gros coup"}
+
+  p-glace-puis-feu:
+    titre: "Glace d'abord, feu ensuite"
+    quand: "Double sphère : lien de glace plus court"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Rencontre des globes de glace vers le centre (Console Games Wiki) ; côté du feu et sa taille indicatifs. 1 puis 2 :
+      # où se tenir, dans l'ordre. L'anneau de glace (toute la salle sauf le point de rencontre) n'est pas dessiné, ni le
+      # boss, qui cacherait le centre.
+      dangers: [{forme: cercle, x: 50, y: 32, r: 15}]
+      objets:
+        - {x: 38, y: 53, etiquette: "glace"}
+        - {x: 62, y: 53, etiquette: "glace"}
+        - {x: 29, y: 36, etiquette: "feu"}
+        - {x: 71, y: 36, etiquette: "feu"}
+        - {x: 50, y: 53, etiquette: "1"}
+        - {x: 50, y: 68, etiquette: "2"}
+      surs: [{x: 50, y: 53, r: 5}, {x: 50, y: 68, r: 5}]
+      fleches: [[56, 56, 56, 65]]
+    consignes:
+      tous: {long: "Double sphère (Dualstar) fait apparaître des paires de globes de glace et de globes de feu ; Multifusion magique (Fusion Prime) les fait se rejoindre. La paire au lien le plus court frappe en premier : ici, la glace. Placez-vous d'abord là où les globes de glace vont se rencontrer, vers le centre d'après un guide. Dès que l'anneau a frappé, courez vers le mur, loin des globes de feu. D'après le même guide, Sprint aide, et les marques orange au sol n'apparaissent qu'au dernier moment : fiez-vous à la longueur des liens et à la couleur.", court: "Centre, puis loin du feu"}
+
+  p-feu-puis-glace:
+    titre: "Feu d'abord, glace ensuite"
+    quand: "Double sphère : lien de feu plus court"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Rencontre des globes de glace vers le centre (Console Games Wiki) ; côté du feu et sa taille indicatifs. 1 puis 2 :
+      # où se tenir, dans l'ordre. L'anneau de glace (toute la salle sauf le point de rencontre) n'est pas dessiné, ni le
+      # boss, qui cacherait le centre.
+      dangers: [{forme: cercle, x: 50, y: 32, r: 15}]
+      objets:
+        - {x: 32, y: 54, etiquette: "glace"}
+        - {x: 68, y: 54, etiquette: "glace"}
+        - {x: 43, y: 32, etiquette: "feu"}
+        - {x: 57, y: 32, etiquette: "feu"}
+        - {x: 50, y: 68, etiquette: "1"}
+        - {x: 50, y: 54, etiquette: "2"}
+      surs: [{x: 50, y: 68, r: 5}, {x: 50, y: 54, r: 5}]
+      fleches: [[56, 65, 56, 56]]
+    consignes:
+      tous: {long: "Double sphère (Dualstar) fait apparaître des paires de globes de glace et de globes de feu ; Multifusion magique (Fusion Prime) les fait se rejoindre. La paire au lien le plus court frappe en premier : ici, le feu. Attendez loin des globes de feu, près du mur sans y être collé. Dès qu'ils ont explosé, courez là où les globes de glace vont se rencontrer, vers le centre d'après un guide. D'après le même guide, Sprint aide, et le sol est sûr dès que la marque orange disparaît, sans attendre la fin de l'explosion.", court: "Loin du feu, puis au centre"}
+
+  p-ligne:
+    titre: "La ligne à partager"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Joueur visé : au hasard ; ici un DPS.
+      boss: {x: 50, y: 36}
+      dangers: [{forme: bande, x1: 50, y1: 36, x2: 50, y2: 74, largeur: 9.8}]
+      roles: {tank: [[50, 45]], soin: [[48, 56]], dps: [[52, 60], [50, 68]]}
+    consignes:
+      tous: {long: "Flamme entropique (Entropic Flame) vise un joueur au hasard avec une ligne à partager. Tout le monde se range dans la ligne, entre le boss et le joueur visé, pour diviser les dégâts. Si c'est vous, restez en place et laissez les autres venir.", court: "Tous dans la ligne"}
+
+  p-eruption:
+    titre: "Les cercles sous les pieds"
+    quand: "Après la sphère arcanique"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 50, y: 34, r: 6.1}
+        - {forme: cercle, x: 50, y: 66, r: 6.1}
+        - {forme: cercle, x: 36, y: 54, r: 6.1}
+        - {forme: cercle, x: 64, y: 54, r: 6.1}
+      fleches: [[50, 34, 60, 34], [50, 66, 58, 70], [36, 54, 34, 64], [64, 54, 66, 64]]
+    consignes:
+      tous: {long: "Éruption ancienne (Ancient Eruption) dessine un cercle sous chaque joueur. Ces cercles ne vous suivent pas : sortez du vôtre, sans entrer dans celui d'un autre. Ensuite, les attaques du combat recommencent depuis le début.", court: "Sortez de votre cercle"}
+
+  p-manipulation:
+    titre: "Les effets à retardement"
+    quand: "Une fois par série d'attaques"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      surs: [{x: 50, y: 58, r: 7}]
+      roles: {tank: [[50, 54]], soin: [[50, 62]], dps: [[46, 58], [54, 58]]}
+    consignes:
+      tank: {long: "Manipulation universelle (Universal Manipulation) touche toute la salle et donne à chacun plusieurs effets, avec des durées différentes. On ne peut plus l'éviter depuis la retouche du combat. À la fin de chaque effet, une attaque part des joueurs : les étapes suivantes disent quoi faire à chacune, mais aucun guide lu ne donne leur ordre. Regardez donc les marques qui apparaissent.", court: "Regardez les marques, une par une"}
+      soin: {long: "Manipulation universelle (Universal Manipulation) touche toute la salle et donne à chacun plusieurs effets, avec des durées différentes, dont un Saignement (Bleeding) qui dure : soignez tout le groupe en continu. À la fin de chaque autre effet, une attaque part des joueurs : les étapes suivantes disent quoi faire à chacune, mais aucun guide lu ne donne leur ordre. Regardez donc les marques qui apparaissent.", court: "Saignement sur tous : soignez sans arrêt"}
+      dps: {long: "Manipulation universelle (Universal Manipulation) touche toute la salle et donne à chacun plusieurs effets, avec des durées différentes. On ne peut plus l'éviter depuis la retouche du combat. À la fin de chaque effet, une attaque part des joueurs : les étapes suivantes disent quoi faire à chacune, mais aucun guide lu ne donne leur ordre. Regardez donc les marques qui apparaissent.", court: "Regardez les marques, une par une"}
+
+  p-anneaux:
+    titre: "Les anneaux : tous ensemble"
+    quand: "Quand Cercle ancien se termine"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Rayon extérieur d'après les données (20) ; taille du trou central : indicative.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 7, r_ext: 24.4}]
+      surs: [{x: 50, y: 50, r: 6}]
+      roles: {tank: [[50, 48]], soin: [[50, 52]], dps: [[48, 50], [52, 50]]}
+    consignes:
+      tous: {long: "Cercle ancien (Ancient Circle) fait partir un grand anneau autour de chaque joueur ; seul le milieu est épargné. Serrez-vous tous au même endroit, au centre de la salle : ainsi, personne n'est dans l'anneau d'un autre.", court: "Tous serrés au centre"}
+
+  p-ecarter:
+    titre: "Les cercles violets : chacun de son côté"
+    quand: "Quand la malédiction de feu se termine"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 7.3}
+        - {forme: cercle, x: 50, y: 67, r: 7.3}
+        - {forme: cercle, x: 33, y: 50, r: 7.3}
+        - {forme: cercle, x: 67, y: 50, r: 7.3}
+      roles: {tank: [[50, 33]], soin: [[50, 67]], dps: [[33, 50], [67, 50]]}
+    consignes:
+      tous: {long: "Malédiction du feu ténébreux (Dark Whispers) fait partir un cercle violet de chaque joueur. Écartez-vous les uns des autres pour que les cercles ne se touchent pas.", court: "Écartez-vous les uns des autres"}
+
+  p-givre:
+    titre: "La marque à partager"
+    quand: "Quand Givre ancien se termine"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Joueur marqué : au hasard ; ici un DPS.
+      boss: {x: 50, y: 42}
+      dangers: [{forme: cercle, x: 50, y: 60, r: 7.3}]
+      roles: {tank: [[47, 57]], soin: [[50, 64]], dps: [[46, 62], [53, 60]]}
+    consignes:
+      tous: {long: "Givre ancien (Ancient Frost) marque un joueur avec une attaque à partager : rejoignez-le tous pour diviser les dégâts. Si c'est vous, ne vous éloignez pas du groupe.", court: "Tous sur le joueur marqué"}
+
+  p-chaines:
+    titre: "Les chaînes : par paires"
+    quand: "Quand la malédiction des flammes finit"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Paires : variables ; ici tank et soigneur, puis les deux DPS.
+      boss: {x: 50, y: 50}
+      fleches: [[50, 42, 50, 30], [50, 58, 50, 70], [42, 50, 30, 50], [58, 50, 70, 50]]
+      roles: {tank: [[50, 42]], soin: [[50, 58]], dps: [[42, 50], [58, 50]]}
+    consignes:
+      tous: {long: "Malédiction des flammes enchaînées (Burning Chains) relie les joueurs deux par deux avec une chaîne de feu. Voyez avec qui vous êtes relié et courez chacun de votre côté, jusqu'à ce que la chaîne casse.", court: "Loin de votre partenaire"}
+
+  p-sphere:
+    titre: "La sphère à détruire"
+    quand: "Une fois par série d'attaques"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Sphère au centre (Thonky).
+      objets: [{x: 50, y: 50, etiquette: "sphère"}]
+      roles: {tank: [[50, 39]], soin: [[50, 66]], dps: [[39, 54], [61, 54]]}
+    consignes:
+      tank: {long: "Déploiement arcanique (Arcane Revelation) : le boss ne peut plus être visé et une grande sphère arcanique (Arcane Sphere) apparaît au centre. Une jauge se remplit tant qu'elle est là : attaquez la sphère sans vous arrêter, tout en évitant les attaques décrites ensuite. Le boss lance alors Annihilation sur toute la salle, d'autant plus fort que la jauge est haute ; pleine, elle met tout le groupe à terre d'après un guide. Gardez une action de protection pour ce moment.", court: "Tout sur la sphère"}
+      soin: {long: "Déploiement arcanique (Arcane Revelation) : le boss ne peut plus être visé et une grande sphère arcanique (Arcane Sphere) apparaît au centre. Une jauge se remplit tant qu'elle est là : attaquez-la vous aussi quand personne n'est en danger. Éruption ténébreuse (Shadow Flare) frappe aussi tout le monde pendant ce temps, deux fois d'un coup d'après un guide. Le boss lance ensuite Annihilation sur toute la salle, d'autant plus fort que la jauge est haute : que tout le groupe ait sa vie au maximum à ce moment-là.", court: "Vie au maximum avant Annihilation"}
+      dps: {long: "Déploiement arcanique (Arcane Revelation) : le boss ne peut plus être visé et une grande sphère arcanique (Arcane Sphere) apparaît au centre. Une jauge se remplit tant qu'elle est là : mettez toutes vos plus grosses attaques sur la sphère, tout en évitant les attaques décrites ensuite. Le boss lance alors Annihilation sur toute la salle, d'autant plus fort que la jauge est haute ; pleine, elle met tout le groupe à terre d'après un guide.", court: "Grosses attaques sur la sphère"}
+
+  p-croix:
+    titre: "Les lignes en croix, un cercle sur chacun"
+    quand: "Pendant que la sphère est là"
+    fiab: R
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Croix depuis le centre (Console Games Wiki) ; orientation indicative. Les données ont deux croix.
+      dangers:
+        - {forme: bande, x1: 50, y1: 25, x2: 50, y2: 75, largeur: 6.1}
+        - {forme: bande, x1: 25, y1: 50, x2: 75, y2: 50, largeur: 6.1}
+        - {forme: bande, x1: 32.3, y1: 32.3, x2: 67.7, y2: 67.7, largeur: 6.1}
+        - {forme: bande, x1: 67.7, y1: 32.3, x2: 32.3, y2: 67.7, largeur: 6.1}
+        - {forme: cercle, x: 58, y: 31, r: 7.3}
+        - {forme: cercle, x: 69, y: 58, r: 7.3}
+        - {forme: cercle, x: 42, y: 69, r: 7.3}
+        - {forme: cercle, x: 31, y: 42, r: 7.3}
+      objets: [{x: 50, y: 50, etiquette: "sphère"}]
+      roles: {tank: [[58, 31]], soin: [[42, 69]], dps: [[69, 58], [31, 42]]}
+    consignes:
+      tous: {long: "Pendant que vous attaquez la sphère, d'autres attaques arrivent. D'après un guide, Givre cruciforme (Chilling Cross) fait partir des lignes en croix du centre de la salle, et en même temps Extra Feu ténébreux (Dark Fire II) place un cercle violet sur chaque joueur. Placez-vous chacun entre deux lignes différentes, pour n'avoir ni ligne ni cercle d'un autre sur vous.", court: "Entre deux lignes, chacun à sa place"}
+
+  p-mega-glace:
+    titre: "Les cônes de glace, un cercle sur chacun"
+    quand: "Pendant que la sphère est là"
+    fiab: V
+    source: "sources/game/instances-laboratoire-de-magismologie.md#magismologie-normal"
+    schema:
+      # Cinq cônes d'après les données du jeu ; leur largeur, leur orientation et leur point de départ (ici au
+      # nord) sont indicatifs.
+      dangers:
+        - {forme: cone, x: 50, y: 26, angle: 110, ouverture: 16, rayon: 50}
+        - {forme: cone, x: 50, y: 26, angle: 145, ouverture: 16, rayon: 50}
+        - {forme: cone, x: 50, y: 26, angle: 180, ouverture: 16, rayon: 50}
+        - {forme: cone, x: 50, y: 26, angle: 215, ouverture: 16, rayon: 50}
+        - {forme: cone, x: 50, y: 26, angle: 250, ouverture: 16, rayon: 50}
+        - {forme: cercle, x: 67.5, y: 39.4, r: 7.3}
+        - {forme: cercle, x: 32.5, y: 39.4, r: 7.3}
+        - {forme: cercle, x: 61.4, y: 62.2, r: 7.3}
+        - {forme: cercle, x: 38.6, y: 62.2, r: 7.3}
+      objets: [{x: 50, y: 26, etiquette: "départ"}]
+      roles: {tank: [[67.5, 39.4]], soin: [[38.6, 62.2]], dps: [[32.5, 39.4], [61.4, 62.2]]}
+    consignes:
+      tous: {long: "Méga Glace ténébreuse (Dark Blizzard III) : plusieurs cônes de glace partent d'un même point et traversent la salle. En même temps, Extra Feu ténébreux (Dark Fire II) place un cercle violet sur chaque joueur. Glissez-vous dans un espace libre entre deux cônes, un espace différent pour chacun si possible, et continuez d'attaquer la sphère.", court: "Entre les cônes, écartés"}
