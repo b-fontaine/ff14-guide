@@ -24,7 +24,7 @@ Ce fichier ne raconte ni l'intrigue ni les scènes du donjon, et la fiche non pl
 
 Lu, non retenu comme appui : Eorzean Tavern (https://eorzeantavern.com/sohr-khai/, octobre 2026) reprend le contenu du Console Games Wiki, jusqu'à ses anciens noms d'attaque (« Quasar », « Charge ») : pas une source indépendante. FFXIV Info (https://www.ffxivinfo.com/dungeons/sohr-khai) ne donne que le butin et l'ordre des trois cartes. ffxiv.guide : 404. Gamer Escape et Fandom : non lus. La vidéo liée par le Console Games Wiki n'a pas été regardée.
 
-Indépendance des guides : Console Games Wiki, Thonky et TheGamer sont rédigés séparément, avec des détails différents. Pour les deux premiers boss, le texte du Console Games Wiki emploie d'autres noms que le jeu (« Quasar », « Charge », « Jump ») et date sans doute d'avant 6.3 (interprétation) : une affirmation de ces combats n'est notée `[V]` que si Thonky ou TheGamer, d'après 6.3, la disent aussi.
+Indépendance des guides : Console Games Wiki, Thonky et TheGamer sont rédigés séparément, avec des détails différents. Pour les deux premiers boss, le texte du Console Games Wiki emploie d'autres noms que le jeu (« Quasar », « Charge », « Jump ») et date sans doute d'avant 6.3 (interprétation) : une affirmation de ces combats n'est notée `[V]` que si Thonky ou TheGamer, d'après 6.3, la disent aussi, ou si les données actuelles du jeu la confirment.
 
 ## sohr-khai-noms
 
@@ -60,13 +60,13 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | dark cloud | nuage de foudre | BNpcName 4953 (ligne voisine du boss 2) |
 | Pom Praise | Pompon résurrecteur | Action 6015 et 6016 (cercle de rayon 4, 13 s) |
 | Demoniacal Mogcane | Bâton mog | Action 6017 (2 s) |
-| Pom-bom | Boum boum mog | Action 6018 et 6212 (rectangle, longueur 40, largeur 4, immédiat) |
+| Pom-bom | Boum boum mog | Action 6212 (rectangle, longueur 40, largeur 4, immédiat) ; 6018, même nom, sans zone |
 | Pom Holy | Pompon miraculeux | Action 6020 (cercle de rayon 50, 3 s) |
 | 1000-kuponze Charge | Décharge de 1000 Mogs | Action 6019 (cône de rayon 8, immédiat) |
 | Pom Flare | Pompon explosif | Action 4428 (autour du lanceur, rayon 21, 6 s) |
 | Burning Bright | Étincelles brûlantes | Action 6011 (rectangle, longueur 26, largeur 6, 3 s ; pas de dessin au sol) |
 | Touchdown | Atterrissage | Action 6012 (rayon 40, immédiat) |
-| Gallop | Galop | Action 5777, 5778 et 5823 (4,5 à 4,9 s ; rectangles 40 × 2 et 4 × 40) |
+| Gallop | Galop | Action 5777 (ruée, largeur 10, 4,5 s, avec un dessin au sol), 5778 et 5823 (rectangles 40 × 2 et 4 × 40, 4,9 s) |
 | Cloud Call | Nuages d'orage | Action 6009 (4 s) |
 | Lightning Bolt | Éclair de foudre | Action 6010 (cercle de rayon 8, 3 s) |
 | Rear Hoof | Ruade | Action 6013 (une cible, immédiat) |
@@ -78,7 +78,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Frigid Dive | Piqué glacé | Action 32134 (rectangle, longueur 40, largeur 20, 6 s) |
 | Frosted Orb | Orbe glacé | Action 32135 (cercle de rayon 6, 5 s) |
 | Hallowed Wings | Aile sacrée | Action 32136 et 32137 (rectangle, longueur 50, largeur 22, 6 s ; pas de dessin au sol) |
-| Holy Breath | Souffle miraculeux | Action 32138 et 32139 (cercle de rayon 6, 6 s) |
+| Holy Breath | Souffle miraculeux | Action 32139 (cercle de rayon 6, 6 s) ; 32138, même nom, sans zone (5 s) |
 | Wyrmclaw | Griffe draconique | Action 32141 (une cible, 5 s) |
 | Electrocution | Électrocution | Status 666 : dégâts périodiques de foudre ; ne se retire pas (`CanDispel` faux) |
 | Vulnerability Up | Vulnérabilité augmentée | Status 202 : dégâts reçus augmentés |
@@ -143,10 +143,10 @@ Premier boss (Désespoir inséparable) :
 
 Deuxième boss (Prière irréfrénée) :
 
-- Murs des deux côtés du couloir, que certaines attaques détruisent ; derrière, le sol est électrifié et donne Électrocution, des dégâts lourds qui durent `[V]` (CGW, Thonky, TheGamer) et qu'on ne peut pas retirer `[V]` (CGW : « cannot be dispelled » ; données).
+- Murs des deux côtés du couloir, que certaines attaques détruisent ; derrière, le sol est électrifié et donne Électrocution, des dégâts lourds qui durent `[V]` (CGW, Thonky, TheGamer) et qu'on ne peut pas retirer `[V]` (CGW : « cannot be dispelled » ; données). L'effet est temporaire `[R]` (Thonky ; 12 s relevées par le Pocket Guide).
 - Étincelles brûlantes (*Burning Bright*, « Quasar » chez CGW) : ligne de foudre droit devant lui `[V]` ; elle vise un joueur au hasard d'après TheGamer et Item Level Gaming `[R]`. Rester sur la ligne du milieu du couloir, devant ou derrière le boss, pour qu'elle ne touche aucun mur `[V]` (CGW, Thonky, TheGamer). Thonky ajoute qu'on peut sortir de devant lui pour l'éviter `[R]`. Pas de marque au sol `[V]` (CGW : « unmarked » ; données).
 - Atterrissage (*Touchdown*) : il s'envole, une marque se pose à un bout du couloir ; plus on est loin, moins on prend de dégâts ; courir à l'autre bout `[V]` (CGW, Thonky, TheGamer).
-- Galop (*Gallop*, « Charge » chez CGW), juste après : il traverse le couloir ; on ne peut pas l'éviter `[R]` (CGW, Item Level Gaming). Se coller à un mur encore debout, sur un côté, loin du centre de la ligne `[V]` (CGW, Thonky, TheGamer) : on est poussé contre le mur. Au centre, on est projeté en l'air, avec Vulnérabilité augmentée `[V]` (Thonky, TheGamer). S'il n'y a plus de mur à portée, CGW conseille le centre : la projection fait moins mal que le sol électrifié `[R]`.
+- Galop (*Gallop*, « Charge » chez CGW), juste après : il traverse le couloir ; on ne peut pas l'éviter `[R]` (CGW, Item Level Gaming). Se coller à un mur encore debout, sur un côté, loin du centre de la ligne `[V]` (CGW, Thonky, TheGamer) : on est poussé contre le mur. Une marque au sol l'annonce `[R]` (Thonky ; données : dessin au sol). Au centre, on est projeté en l'air, avec Vulnérabilité augmentée `[V]` (Thonky, TheGamer). S'il n'y a plus de mur à portée, CGW conseille le centre : la projection fait moins mal que le sol électrifié `[R]`.
 - Nuages d'orage (*Cloud Call*) : une marque violette sur un joueur au hasard, puis un nuage de foudre reste là où il se trouve et frappe en cercle à répétition (Éclair de foudre, *Lightning Bolt*), avec Vulnérabilité augmentée à chaque coup `[V]` (CGW, Thonky, TheGamer ; données : rayon 8). Où le poser : à mi-longueur, contre un mur ou le sol électrifié, pour laisser les deux bouts libres `[V]` (CGW, Thonky) ; de préférence près d'un mur déjà détruit, car le nuage casse les murs voisins `[R]` (CGW). Le tank éloigne le boss du nuage `[R]` (CGW).
 - Ruade (*Rear Hoof*) : une cible, immédiat ; relevée par le Pocket Guide seul : non reprise.
 
