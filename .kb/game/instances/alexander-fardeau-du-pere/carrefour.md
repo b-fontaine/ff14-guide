@@ -25,7 +25,7 @@ Les pattes, dans les deux versions : tout le groupe frappe la même, parce que l
 
 | Moment | Normal | Sadique |
 |---|---|---|
-| 1re patte | sphères à toucher, deux joueurs aspirés ailleurs `[V]` | la même chose, plus des frappes sur le tank et une patte à étourdir `[V]` |
+| 1re patte | sphères à toucher, deux joueurs aspirés ailleurs `[V]` | la même chose, en plus fort : le tank frappé durement, une patte à étourdir à temps `[V]` |
 | 2e patte | lignes à couper et trois poupées à tuer, plus de sphères `[R]` | lignes à couper, plus de sphères `[V]` |
 | 3e patte | il n'y en a pas | poupées à faire éclater, plus de Quarantaine `[V]` |
 | 4e patte | il n'y en a pas | deux joueurs marqués de couleurs opposées, retour des sphères `[V]` |

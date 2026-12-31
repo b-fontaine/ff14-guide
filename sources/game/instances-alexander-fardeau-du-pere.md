@@ -102,6 +102,7 @@ Première patte :
 - Quarantaine d'urgence : le tank secondaire et un DPS sont aspirés dans une autre salle ; ils tuent l'ennemi et reviennent `[V]` (CGW, rezel, Game8, ff14a). Mort là-bas, on ne peut pas être relevé `[V]` (CGW, ff14a).
 - Rayon perpétuel : quand de la vapeur sort d'une patte, on peut l'étourdir `[V]` (PSU ; un commentaire de joueur sur Game8, qui juge que ce n'est plus nécessaire avec l'équipement actuel). Le nom de l'attaque n'est donné pour le normal que par ff14a, dans la dernière phase ; le lien avec la vapeur vient des guides du sadique `[R]`.
 - Des cercles visent aussi des joueurs au hasard `[R]` (rezel).
+- Missile hydrothermique : un coup fort et isolé sur le tank principal, garder sa vie haute `[R]` (ff14a, dans la dernière phase) ; un commentaire de joueur sur Game8 parle d'une zone sans signal sur lui et demande de ne pas s'y empiler `[R]`.
 
 Deuxième patte :
 
@@ -116,7 +117,7 @@ Le corps (dernière phase) :
 - Carnage zéro : tirs en cercle sur plusieurs joueurs au hasard, inévitables ; s'écarter `[V]` (CGW, Game8, rezel, ff14a).
 - Jugement conditionnel : les deux soigneurs reçoivent chacun une peine provisoire, l'une bleue, l'autre rouge ; elle fait des dégâts pendant un temps ; s'ils se touchent, ils meurent `[V]` (CGW, Game8, rezel, ff14a, FFXIV Guild). Elle passe à qui s'approche `[V]` (Game8, ff14a, FFXIV Guild, PSU, rezel). Les soigneurs se tiennent de part et d'autre de la salle `[V]` (CGW, Raven).
 - Carnage peut alors viser un soigneur : lui couper ses lignes sans le toucher `[R]` (ff14a).
-- Discoïde revient. ff14a : les sphères, puis trois à cinq Rayons perpétuels sur le tank principal `[R]`. CGW : quatre cercles sous des joueurs, puis quatre autres, puis un coup très fort sur le tank, de plus en plus fort `[R]`. Commun aux deux et à Raven : le tank principal est frappé très fort juste après `[V]`.
+- Discoïde revient. ff14a : les sphères, puis trois à cinq Rayons perpétuels sur le tank principal `[R]`. CGW : quatre cercles sous des joueurs, puis quatre autres, puis un coup très fort sur le tank, de plus en plus fort `[R]`. Si un soigneur est K.-O., un DPS reçoit la marque du Jugement conditionnel `[R]` (ff14a). Commun aux deux et à Raven : le tank principal est frappé très fort juste après `[V]`.
 
 ## fardeau-sadique
 
@@ -160,7 +161,7 @@ Le corps :
 
 - Le tank principal se place d'un côté, les autres loin de lui `[R]` (Death and Taxes). Reviennent Carnage, les poupées, Discoïde, Graine du ciel, Missile hydrothermique `[V]` (CGW, Death and Taxes, Segudia Orlha).
 - Carnage zéro : trois joueurs au hasard (CGW, Death and Taxes, Segudia Orlha `[V]` ; six chez Matsu Momoko, écarté), rien à couper, s'écarter.
-- Discoïde : la dernière sphère est une grosse pompe à vapeur noire. Tous s'y regroupent, sauf le tank principal, pour partager les dégâts ; elle pose Vulnérabilité augmentée, plus courte si l'on est nombreux `[V]` (CGW, Death and Taxes, les deux journaux). CGW : à quatre ou plus, 12 secondes `[R]`.
+- Discoïde : la dernière sphère est une grosse pompe à vapeur noire. Tous s'y regroupent, sauf le tank principal, pour partager les dégâts ; elle pose Vulnérabilité augmentée, plus courte si l'on est nombreux `[V]` (CGW, Death and Taxes, les deux journaux). CGW : à quatre ou plus, 12 secondes `[R]`. Ne se regrouper qu'après le dernier tir de Carnage zéro `[V]` (Death and Taxes, Matsu Momoko). Si la pompe suit le tank principal, il met le groupe entre elle et lui `[R]` (Death and Taxes).
 - Pentacle royal : cinq coups sur le tank principal puis un Missile hydrothermique `[V]` (CGW, Segudia Orlha). En même temps, six régulateurs de vapeur bleus ou rouges au centre, en nombre variable `[V]` (toutes). Un joueur qui porte la peine de la même couleur les fait disparaître sans danger, perd sa peine et prend quelques secondes de Vulnérabilité augmentée : il attend avant d'en toucher un autre `[V]`. Sans la bonne peine : il meurt, mais le régulateur disparaît `[V]`. S'il en reste, tout le groupe est K.-O. `[V]` ; délai : 20 s (CGW) ou 30 s (Matsu Momoko) `[?]`, non repris.
 - Sans les peines : trois joueurs traversent chacun deux régulateurs en Sprint, meurent, puis sont relevés `[V]` (CGW, Death and Taxes, les deux journaux). Au deuxième Pentacle, une Transcendance de soigneur de niveau 3 les relève `[V]` (CGW, Death and Taxes). Death and Taxes y envoie chaque fois le tank secondaire `[R]`.
 - La suite d'attaques recommence jusqu'à la limite de temps, où Révolution mortelle se répète `[V]` (CGW, Segudia Orlha).
