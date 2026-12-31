@@ -127,7 +127,7 @@ Lecture des deux cartes du jeu (`l1r1/01` et `l1r1/02`, 2048 × 2048, SizeFactor
 Les salles d'ennemis avant le calcidragon (Cloaque de la Folie, des Défunts, des Oubliés).
 
 - Le sol se remplit de poison par moments ; des dalles vertes surélevées restent hors du poison : s'y tenir `[V]` (CGW ; Thonky ; Prima ; Millenium). Le poison inflige des dégâts continus à qui reste dedans `[R]` (Thonky).
-- Les Valefor frappent en cône devant et derrière eux : la queue (grand cône arrière annoncé) et un cône avant sans annonce `[V]` (CGW ; Prima ; Millenium). Le tank les tient tournés de façon à n'avoir personne devant ni derrière.
+- Les Valefors frappent en cône devant et derrière eux : la queue (grand cône arrière annoncé) et un cône avant sans annonce `[V]` (CGW ; Prima ; Millenium). Le tank les tient tournés de façon à n'avoir personne devant ni derrière.
 - Les Dira frappent en cône devant eux sans annonce ; les grands démons repoussent leur cible `[R]` (CGW). Non repris dans la fiche.
 - Répartition d'époque : l'équipe A prend le Valefor de gauche, C le second, B les autres ennemis du milieu `[R]` (Millenium, 2014).
 
@@ -150,7 +150,7 @@ Le Couloir des Lamentations : trois atomos, un par équipe.
 - Dans chaque couloir, une dalle près de l'entrée et un atomos au fond `[V]` (Prima ; Gamer Escape ; Millenium). Quatre joueurs au moins doivent se tenir sur la dalle : elle s'illumine et retire la protection de l'atomos d'une autre équipe `[V]` (CGW ; Gamer Escape ; Thonky ; Prima).
 - Rester sur la dalle tant qu'elle brille : quand elle s'éteint, l'atomos qu'elle commandait est mort `[V]` (Gamer Escape ; Thonky ; Prima).
 - Qui va sur la dalle : les deux soigneurs et deux DPS à distance selon Thonky, FFXIV Info/Prima et Gamer Escape `[V]` ; CGW propose plutôt les deux soigneurs, le tank et un DPS : divergence, la fiche retient la majorité et dit de suivre son équipe.
-- L'atomos n'attaque pas et n'a pas besoin d'être tenu ; il fait apparaître sans cesse des ennemis (Valefor, Dira) que le tank prend et que l'on tue `[V]` (CGW ; FFXIV Info ; Gamer Escape). Les DPS qui ne sont pas sur la dalle frappent l'atomos `[V]` (CGW ; Gamer Escape ; Prima).
+- L'atomos n'attaque pas et n'a pas besoin d'être tenu ; il fait apparaître sans cesse des ennemis (Valefors, Dira) que le tank prend et que l'on tue `[V]` (CGW ; FFXIV Info ; Gamer Escape). Les DPS qui ne sont pas sur la dalle frappent l'atomos `[V]` (CGW ; Gamer Escape ; Prima).
 - Le tank tient ces ennemis à mi-chemin entre l'atomos et la dalle, de profil : ils frappent en cône devant ou derrière `[V]` (Gamer Escape ; Millenium).
 - S'il manque du monde sur une dalle : des géants d'acier apparaissent et balaient l'alliance (CGW) ; un ennemi très puissant apparaît (Gamer Escape) `[V]` sur le fond, détails divergents.
 - Si son atomos reste invulnérable, demander aux autres équipes de monter sur leur dalle `[R]` (Thonky).
@@ -169,16 +169,16 @@ Le Couloir des Lamentations : trois atomos, un par équipe.
 
 ## dedale-antique-flammes
 
-Le Couloir des Flammes : trois vassago et un bombo allagois au centre.
+Le Couloir des Flammes : trois vassagos et un bombo allagois au centre.
 
 - Chaque équipe prend un vassago : A celui de gauche (sud-ouest), B celui du nord, C celui de droite (sud-est) `[V]` (CGW ; Gamer Escape ; Thonky).
-- Ne pas attaquer le bombo allagois du centre tant que les trois vassago vivent `[V]` (Gamer Escape ; Thonky ; Prima). On ne peut le blesser qu'ensuite selon CGW et FFXIV Info ; il explose s'il est trop frappé selon Gamer Escape : même consigne.
+- Ne pas attaquer le bombo allagois du centre tant que les trois vassagos vivent `[V]` (Gamer Escape ; Thonky ; Prima). On ne peut le blesser qu'ensuite selon CGW et FFXIV Info ; il explose s'il est trop frappé selon Gamer Escape : même consigne.
 - Le bombo grossit et finit par exploser et mettre toute l'alliance K.-O. `[V]` (CGW ; Millenium). Pourquoi il grossit diverge : avec le temps (Millenium), quand un ballon atteint le centre (CGW).
-- Tenir les vassago éloignés les uns des autres et du centre `[V]` (Gamer Escape ; Thonky). Le tank se place devant le sien pour qu'il ne parte pas au centre `[R]` (CGW).
-- Les vassago frappent en cône devant eux sans annonce : seuls les tanks se tiennent devant `[R]` (CGW).
-- Par deux fois, les vassago lancent une grande zone qui laisse une flaque de lave : le tank déplace alors le sien, dans le sens des aiguilles d'une montre `[V]` pour la flaque et le déplacement (Gamer Escape ; FFXIV Info), `[R]` pour « deux fois » et pour le sens (Gamer Escape seul).
+- Tenir les vassagos éloignés les uns des autres et du centre `[V]` (Gamer Escape ; Thonky). Le tank se place devant le sien pour qu'il ne parte pas au centre `[R]` (CGW).
+- Les vassagos frappent en cône devant eux sans annonce : seuls les tanks se tiennent devant `[R]` (CGW).
+- Par deux fois, les vassagos lancent une grande zone qui laisse une flaque de lave : le tank déplace alors le sien, dans le sens des aiguilles d'une montre `[V]` pour la flaque et le déplacement (Gamer Escape ; FFXIV Info), `[R]` pour « deux fois » et pour le sens (Gamer Escape seul).
 - Des ballons allagois et des napalmos allagois apparaissent : les tuer en priorité, napalmo d'abord, ballon ensuite, vassago en dernier `[V]` (CGW ; FFXIV Info/Prima). Ce qu'ils font diverge (ils gagnent le centre et font grossir ou exploser le bombo) ; la consigne est la même.
-- Une fois les trois vassago morts, tuer vite le bombo `[V]` (CGW ; Gamer Escape ; Thonky ; FFXIV Info).
+- Une fois les trois vassagos morts, tuer vite le bombo `[V]` (CGW ; Gamer Escape ; Thonky ; FFXIV Info).
 - Un vassago dont la vie est très en dessous de celle du mieux portant devient invulnérable : extrêmement rare `[R]` (CGW).
 
 ## dedale-antique-behemoth
@@ -212,5 +212,5 @@ Le Couloir des Flammes : trois vassago et un bombo allagois au centre.
 ## dedale-antique-limites
 
 - Salles : centres et côtés mesurés sur les images des cartes. Hall du Putride (5,9 %, 52,4 %), Hall de la Décadente (93,3 %, 77,1 %), Couloir des Lamentations (72,7 %, 77,3 %), Couloir des Flammes (39,3 %, 33,7 %), Hall du Sauvage (39,3 %, 14,2 %) sur `l1r1/01` ; Hall du Valeureux (39,3 %, 67,9 %) sur `l1r1/02`. Les noms viennent des repères du jeu `[O]` ; le rattachement des combats aux salles est discuté dans #dedale-antique-trajet.
-- Schémas : indicatifs. La place des pots, des vassago, des dalles, des tours et des comètes vient des points cardinaux ou des « gauche, fond, droite » des guides, reportés sur la carte : `[?]` pour toute position précise.
+- Schémas : indicatifs. La place des pots, des vassagos, des dalles, des tours et des comètes vient des points cardinaux ou des « gauche, fond, droite » des guides, reportés sur la carte : `[?]` pour toute position précise.
 - Non vérifié en jeu : rien de cette fiche n'a été joué ; tout vient des sources ci-dessus.
