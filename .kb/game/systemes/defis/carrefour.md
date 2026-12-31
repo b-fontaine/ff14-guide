@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#defis
-liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour", "game.instances.arbre-du-jugement.carrefour", "game.instances.briseur-de-marees.carrefour", "game.instances.thok-ast-thok.carrefour", "game.instances.reacteur-de-singularite.carrefour", "game.instances.immensite-bleue.carrefour"]
+liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour", "game.instances.arbre-du-jugement.carrefour", "game.instances.briseur-de-marees.carrefour", "game.instances.thok-ast-thok.carrefour", "game.instances.reacteur-de-singularite.carrefour", "game.instances.immensite-bleue.carrefour", "game.instances.unite-de-contention-p1p6.carrefour"]
 ---
 
 Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
@@ -34,5 +34,6 @@ Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
 - [[game.instances.thok-ast-thok.carrefour]] : Thok ast Thok (Ravana), avec son guide de combat sur le site.
 - [[game.instances.reacteur-de-singularite.carrefour]] : le Réacteur de singularité (défi final de l'épopée de Heavensward), avec son guide de combat sur le site.
 - [[game.instances.immensite-bleue.carrefour]] : L'Immensité bleue (Bismarck), avec son guide de combat sur le site.
+- [[game.instances.unite-de-contention-p1p6.carrefour]] : l'Unité de contention P1P6 (Sophia), avec son guide de combat sur le site.
 
 Voir aussi : [[game.systemes.donjons.carrefour]], [[game.systemes.roulettes.carrefour]], [[game.systemes.raids.carrefour]].
