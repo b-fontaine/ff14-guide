@@ -9,7 +9,7 @@ Le raid date du patch 3.1 (novembre 2015). Les notes officielles, de 2.1 à 7.58
 |---|---|---|---|---|
 | Lodestone FR — notes de la mise à jour 3.1 | https://fr.finalfantasyxiv.com/lodestone/topics/detail/6f2a8c191fb77c45b711fdee13414a027fb57a2c | 2026-12-31 | 3.1 | Officiel : ajout du raid, niveau, IL, durée, quêtes, PNJ, composition des équipes |
 | Lodestone FR — notes des mises à jour 2.1 à 7.58 (136 pages) | liste : https://fr.finalfantasyxiv.com/lodestone/special/patchnote_log/ | 2026-12-31 | 2.1 à 7.58 | Officiel : toutes les pages téléchargées et cherchées sur « Arche du néant » ; neuf la citent, voir `adn-patchs` |
-| Lodestone FR — Base de données d'Éorzéa, la mission | https://fr.finalfantasyxiv.com/lodestone/playguide/db/duty/07fc9cb5bc8/ | 2026-12-31 | « mise à jour 7.58 » | Officiel : niveau 60, Heavensward, Raids ; nomme Cetus parmi les boss |
+| Lodestone FR — Base de données d'Éorzéa, la mission | https://fr.finalfantasyxiv.com/lodestone/playguide/db/duty/07fc9cb5bc8/ | 2026-12-31 | « mise à jour 7.58 » | Officiel : niveau 60, Heavensward, Raids ; nomme les boss : Cetus, Irminsul, Dentata, Cúchulainn, Echidna |
 | CGW — The Void Ark, et pages des quêtes et des boss | https://ffxiv.consolegameswiki.com/wiki/The_Void_Ark ; `…/Sky_Pirates`, `…/To_Rule_the_Skies`, `…/Cetus_(Boss)`, `…/Irminsul`, `…/Sawtooth_(Enemy)`, `…/Cuchulainn`, `…/Echidna` (`action=raw`) | 2026-12-31 | page actuelle | Objectifs, mécaniques de tous les boss, coordonnées des boss, quêtes |
 | Gamer Escape — The Void Ark | https://ffxiv.gamerescape.com/wiki/The_Void_Ark (lu par `w/index.php?title=The_Void_Ark&action=raw`) | 2026-12-31 | page actuelle | Mécaniques, passages, places des équipes au ventilateur |
 | FFXIV100 — Raid Visual Guide: Void Ark | https://www.ffxiv100.com/2015/11/16/final-fantasy-xiv-raid-visual-guide-void-ark/ | 2026-12-31 | 16 novembre 2015 (3.1) | Quatre boss et le passage du ventilateur ; les images n'ont pas été lues |
@@ -35,7 +35,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Forward Port Ventilator | Ventilateur bâbord arrière | MapMarker 201:4 |
 | Modification Cell | Salle de culture cellulaire | MapMarker 203:2 |
 | Central Conveyance Unit | Cœur de l'unité de convoyage | MapMarker 203:3 |
-| Conversion Chamber / The Queen's Bedchamber | Chambre de conversion / Chambre de la Reine | MapMarker 204:2, 204:3 |
+| Conversion Chamber / The Queen's Bedchamber | Chambre de conversion / Chambre de la Reine (SPOILER possible : nom de lieu absent de la fiche) | MapMarker 204:2, 204:3 |
 | Ark anzu, cloudlarker, hydrosprite | anzu de l'Arche, rôdeur des nuages, hydro-élémentaire | BNpcName 4607, 4608, 4611 |
 | Cetus | Cetus | BNpcName 4613 |
 | hybodus, hybodus pup | hybodus, jeune hybodus | BNpcName 4609, 4610 |
@@ -82,10 +82,11 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 - ContentFinderCondition 120 : niveau requis 60, niveau d'objet requis 175, InstanceContent 30029, territoire 508. `ItemLevelSync` 0, donc pas de plafond propre ; le niveau 60 plafonne à 270 (ParamGrow 60) `[O]`.
 - ContentMemberType 4 : trois équipes de 8, chacune de 1 tank, 2 soigneurs, 5 DPS `[O]` (même composition dans les notes 3.1).
 - Objectifs (InstanceContentTextData 9600 à 9606) `[O]` : Franchir la Dunette ; Vaincre Cetus ; Passer le ventilateur bâbord arrière ; Franchir la salle de culture cellulaire ; Franchir le cœur de l'unité de convoyage ; Vaincre Cúchulainn ; Vaincre Echidna.
-- Libellés de jauge : 9607 « Niveau de toxicité de l'air », 9609 « Croissance d'Irminsul » `[O]`. Les objectifs ne nomment pas le boss de la salle de culture cellulaire, mais la jauge nomme Irminsul et les notes 4.4 citent « Irminsul / Dentata » : le nom n'est pas masqué, la fiche l'emploie.
+- Libellés de jauge : 9607 « Niveau de toxicité de l'air », 9609 « Croissance d'Irminsul » `[O]`. Les objectifs ne nomment pas le boss de la salle de culture cellulaire, mais la page officielle de la mission nomme Irminsul et Dentata, la jauge nomme Irminsul et les notes 4.4 citent « Irminsul / Dentata » : le nom n'est pas masqué, la fiche l'emploie.
 - Les lignes 9610 à 9621 sont des répliques et la description officielle de la mission raconte l'intrigue : non reprises (SPOILER). CGW reproduit ces répliques et résume l'histoire : non repris non plus.
 - CGW : les coffres sont propres à chaque équipe ; durée limite de 120 minutes `[R]`, confirmée par les notes 3.1 `[O]`.
-- Forum : les ennemis sont là dès la fin de la cinématique d'entrée, et le groupe part aussitôt `[R]`.
+- Ce qui peut faire échouer toute l'alliance, d'après les guides `[V]` : le poison des nœuds au ventilateur (`adn-ventilateur`) ; Onde de sol, qui tue tous ceux qui ne sont pas cachés, et la croissance d'Irminsul à 100 % (`adn-irminsul`) ; les trois morceaux d'Echidna tués trop tard (`adn-echidna`). CGW y ajoute Parterre de bile, mortel dans toute la salle hors des estrades `[R]`.
+- Forum : les ennemis sont là dès la fin de la cinématique d'entrée, et le groupe part aussitôt ; l'auteur, parti en sprint derrière son tank, a été tué d'un coup par un ennemi pas encore affiché `[R]`.
 
 ## adn-deblocage
 
@@ -99,7 +100,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 Recherche de « Arche du néant » dans les 136 pages de notes officielles `[O]` :
 
 - 3.1 : ajout du raid ; butin limité à une fois par semaine. 3.2 : limite levée ; un défaut du compte à rebours corrigé. 3.3 : récompenses.
-- 3.5 : défaut corrigé, le Saignement du combat contre Cúchulainn restait parfois de façon permanente. 4.1 : changement de l'Outil de mission (équipe réduite). 4.4 : l'icône d'immunité (magique ou à distance) d'Irminsul et de Dentata, qui n'apparaissait pas, est rétablie.
+- 3.5 : défaut corrigé, le Saignement du combat contre Cúchulainn restait parfois de façon permanente (la note ne précise pas ; CGW, tenu à jour, et les autres guides décrivent toujours un Saignement qui dure tout le combat, et la fiche les suit). 4.1 : changement de l'Outil de mission (équipe réduite). 4.4 : l'icône d'immunité (magique ou à distance) d'Irminsul et de Dentata, qui n'apparaissait pas, est rétablie.
 - 6.5 et 7.2 : récompenses et points d'expérience. 7.0 : rangement dans « Raids en alliance (Heavensward) ».
 - Aucune note ne parle de refonte, de boss retouché ni de Renforts : les guides de 2015 valent encore pour les mécaniques.
 
@@ -131,10 +132,10 @@ Recherche de « Arche du néant » dans les 136 pages de notes officielles `[O]`
 
 ## adn-ventilateur
 
-- Lieu en anneau, trois ronds-points reliés par des couloirs (carte `[O]` ; Gamer Escape, forum) `[V]`. Une équipe par rond-point (CGW, Gamer Escape, forum) `[V]`. Gamer Escape précise : A à gauche, B au milieu, C à droite, chaque équipe s'occupant du nœud à sa droite `[R]`. CGW : attaquer les ennemis de chaque côté.
-- Nœuds d'Irminsul dans les couloirs : priorité absolue ; laissés en vie, ils empoisonnent toute l'alliance (CGW, Gamer Escape, FFXIV100, forum) `[V]` et deviennent des lierres (Gamer Escape). Forum : deux DPS suffisent par nœud `[R]`.
+- Lieu en anneau, trois ronds-points reliés par des couloirs (carte `[O]` ; Gamer Escape, forum) `[V]`. Une équipe par rond-point (CGW, Gamer Escape, forum) `[V]`. Gamer Escape précise : A à gauche, B au milieu, C à droite, chaque équipe s'occupant du nœud à sa droite `[R]`. Il ne dit pas d'où l'on regarde : à quel rond-point de la carte correspondent gauche, milieu et droite reste `[?]`. CGW : attaquer les ennemis de chaque côté.
+- Nœuds d'Irminsul dans les couloirs : priorité absolue ; laissés en vie, ils empoisonnent toute l'alliance (CGW, Gamer Escape, forum ; FFXIV100 dit seulement que le passage peut tuer tout le monde) `[V]` et deviennent des lierres (Gamer Escape). Forum : deux DPS suffisent par nœud `[R]`.
 - Dalles rondes (*buttons*, *circular pads*) : s'y tenir met la ventilation en marche et chasse le poison ; ensuite elles se chargent de foudre un moment et blessent qui s'y tient (Gamer Escape), tuent (CGW) `[V]` pour ne pas y rester. Le jeu affiche « Niveau de toxicité de l'air » `[O]`.
-- Wamouras et wamouracampas au début, puis trois morbols de l'Arche à la fin (Gamer Escape ; forum : un morbol comme boss du passage) `[V]`.
+- Wamouras et wamouracampas au début, puis trois morbols de l'Arche à la fin (Gamer Escape) `[R]`. Le forum parle d'un seul morbol, boss du passage. Gamer Escape : les traiter comme n'importe quel morbol ; la page de CGW sur le morbol de l'Arche lui prête *Bad Breath* `[R]`. Nom français, Mauvaise haleine : Action 3303 `[O]`. La forme (un cône devant lui) est celle des autres morbols du jeu, non vérifiée pour celui-ci `[M]`.
 
 ## adn-irminsul
 
@@ -144,24 +145,25 @@ Recherche de « Arche du néant » dans les 136 pages de notes officielles `[O]`
 - Souffle blanc : cône large devant Dentata (CGW, données) `[R]`. Attaque vicieuse : cône derrière lui, repousse (Gamer Escape) ; Mmogah parle d'un coup de queue `[V]` pour l'arrière.
 - Impulsion du néant : autour d'Irminsul, Poison (CGW, Gamer Escape, Mmogah) `[V]`.
 - Le sol qui tremble : des zones apparaissent sous les poux de l'Arche ou sous des joueurs ; qui s'y trouve est avalé (cinq guides) `[V]`. Chaque proie fait grandir Irminsul (Gamer Escape, FFXIV100, Mmogah, forum) `[V]` ; à 100 % de croissance, toute l'alliance meurt (Gamer Escape, FFXIV100, Mmogah) `[V]`. Les joueurs avalés ressortent avec Parasite : ils attaquent leurs alliés sans contrôle, une quinzaine de secondes (CGW) ou dix (FFXIV100), et le transmettent `[V]`. Tuer les poux avant (quatre guides) `[V]`.
-- Bombe de mucus : cercle jaune sur des joueurs (trois d'après CGW, un d'après FFXIV100) ; ceux qui sont touchés ensemble sont reliés et immobilisés ; un joueur libre traverse le lien pour le rompre (cinq guides) `[V]`. Aspersion de mucus : même effet autour de Dentata (CGW, Gamer Escape ; le forum le place derrière lui) `[V]`.
+- Tempête de racines : peu après, gros dégâts sur toute l'alliance, et les proies sont recrachées ; répétée sans fin à 100 % de croissance (Gamer Escape) `[R]`. CGW dit au contraire que l'Impulsion du néant est la seule attaque directe d'Irminsul `[?]`.
+- Bombe de mucus : cercle jaune sur des joueurs (trois d'après CGW, un d'après FFXIV100) ; ceux qui sont touchés ensemble sont reliés et immobilisés ; un joueur libre traverse le lien pour le rompre (CGW, Gamer Escape, FFXIV100, Mmogah ; le forum pour le lien seulement) `[V]`. Aspersion de mucus : même effet autour de Dentata (CGW, Gamer Escape ; le forum le place derrière lui) `[V]`.
 - Onde de sol : longue incantation de Dentata (15 s) ; se cacher derrière Irminsul, du côté opposé à Dentata, sinon mort (cinq guides) `[V]`. Irminsul s'entoure d'un bouclier à ce moment (CGW, FFXIV100). Forum : deux fois dans le combat, vers 70 % puis 15 à 20 %, et Irminsul fait échouer l'alliance peu après la seconde s'il est encore en vie `[R]`.
 
 ## adn-convoyage
 
-- Trois limiers des enfers d'abord, puis un Garde noir descend avec deux gargouilles sacrales, et d'autres gargouilles suivent (Gamer Escape). FFXIV100, forum et CGW citent les mêmes ennemis, sans mécanique `[V]`.
+- Trois limiers des enfers d'abord, puis un Garde noir descend avec deux gargouilles sacrales, et d'autres gargouilles suivent (Gamer Escape). FFXIV100 et CGW citent les mêmes ennemis, le forum les Gardes noirs et d'autres, tous sans mécanique `[V]`. Le partage entre les trois tanks est un conseil éditorial.
 
 ## adn-cuchulainn
 
 - Saignement permanent sur tout le monde dès le début, impossible à retirer (CGW, FFXIV100, Mmogah ; Gamer Escape : renouvelé pendant tout le combat) `[V]`.
 - Bile corrosive : cône devant lui, sans annonce, en plusieurs vagues ; sortir (CGW, Gamer Escape, FFXIV100, Mmogah, forum) `[V]`.
 - Bombardement bilieux : flaque empoisonnée visée sur un joueur ; ne pas la poser sur une estrade (Gamer Escape, Mmogah). Le nom vient des données `[V]`.
-- Tentacules flagellants : quatre lignes en diagonale de la direction où il regarde (CGW) ; se tenir entre les tentacules (CGW, Gamer Escape, FFXIV100, Mmogah) `[V]`.
-- Gyrotours : quatre (CGW), cinq (Mmogah) ; chacune ajoute un cran de Saignement tant qu'elle est debout ; à détruire vite (cinq guides) `[V]`. Sur les estrades pour Gamer Escape, dans l'arène pour CGW et le forum `[?]`.
+- Tentacules flagellants : quatre lignes en diagonale de la direction où il regarde (CGW) ; se tenir entre les tentacules (CGW, Gamer Escape, FFXIV100, Mmogah) `[V]`. Dégâts et Concussion (CGW : retirable ; Gamer Escape) `[V]`.
+- Gyrotours : quatre (CGW), cinq (Mmogah) ; chacune ajoute un cran de Saignement tant qu'elle est debout ; à détruire vite (cinq guides) `[V]` ; sinon elles explosent (Mmogah) `[R]`. Sur les estrades pour Gamer Escape, dans l'arène pour CGW et le forum `[?]`.
 - Pacte du néant : des Cruors sortent sur les estrades, deux vagues par portail (CGW) ; à tuer avant que le boss ne les attire (Attirance, un cône) et ne les dévore, ce qui le renforce (CGW, Gamer Escape, Mmogah) `[V]`. Pendant ce temps Cúchulainn est protégé : bouclier (CGW), invincible jusqu'à leur mort (Gamer Escape) `[?]`. Un joueur pris dans le cône est aussi attiré (CGW) `[R]`. Celui que les Cruors attaquent peut les éloigner du cône (Mmogah) `[R]`.
-- Parterre de bile : le sol se couvre de vert, monter sur une des quatre estrades (cinq guides) `[V]`. Mortel hors des estrades pour CGW, gros dégâts pour Gamer Escape et Mmogah `[?]`. Après la seconde vague de Cruors (CGW) `[R]`.
+- Parterre de bile : le sol se couvre de vert, monter sur une des quatre estrades (cinq guides) `[V]`. Mortel hors des estrades pour CGW, gros dégâts pour Gamer Escape et Mmogah `[?]`. Après la seconde vague de Cruors (CGW) `[R]` ; Gamer Escape place Pestilence une fois les Cruors vaincus.
 - Pestilence : dégâts à tous, plus forts s'il a dévoré des Cruors (CGW, Gamer Escape) `[V]` ; les estrades les réduisent (CGW) `[R]`.
-- Poumon noir : huit glaires noires autour de la salle ; les toucher avec toute sa vie ou à plusieurs (CGW, Gamer Escape, FFXIV100, Mmogah, forum) `[V]`. Oubliées, elles explosent en Grande putréfaction : tout le monde blessé et immobilisé (CGW, Mmogah) `[V]`.
+- Poumon noir : huit glaires noires autour de la salle ; il faut toutes les toucher (CGW, Gamer Escape, FFXIV100, Mmogah, forum) `[V]`, avec toute sa vie (Gamer Escape, FFXIV100) `[V]` ou à plusieurs (FFXIV100) `[R]` ; un tank protégé peut en prendre plusieurs (Gamer Escape) `[R]`. CGW : un cran de Saignement de plus. Mmogah : deux fois dans le combat `[R]`. Oubliées, elles explosent en Grande putréfaction : tout le monde blessé et immobilisé (CGW, Mmogah) `[V]`.
 
 ## adn-echidna
 
@@ -172,6 +174,7 @@ Recherche de « Arche du néant » dans les 136 pages de notes officielles `[O]`
 - Elle quitte la salle, puis soit un marqueur de partage sur un joueur, à rejoindre à plusieurs (Descente démoniaque), soit de grands cercles au sol, à éviter (Récolte sanglante) (CGW, Gamer Escape, Mmogah ; FFXIV100 pour le partage) `[V]`.
 - Séparation en trois, vers 70 % puis 40 % (Gamer Escape, Mmogah) : Echidna et deux serpents, Senestre et Dextre ; chacun attaque de lui-même le tank d'une équipe (CGW, Gamer Escape, FFXIV100, Mmogah) `[V]`. Echidna va au tank de l'équipe A (CGW, Gamer Escape) `[V]`. Pour B et C, CGW donne Senestre à B et Dextre à C, Gamer Escape l'inverse `[?]`.
 - Les tenir loin les uns des autres : proches, ils se relient et encaissent mieux (CGW, Gamer Escape, FFXIV100, Mmogah ; le forum dit seulement « aux extrémités ») `[V]`. Si on tarde, l'alliance échoue (FFXIV100, Mmogah) `[V]`. Forum : les achever en même temps `[R]`.
+- Frappe serpentine : Senestre et Dextre frappent en cercle autour d'eux, vulnérabilité à la magie (CGW, Gamer Escape) `[V]`.
 - Pendant ce temps, Echidna garde Pétrification (Gamer Escape, FFXIV100, Mmogah) et incante Volute de flammes, une grande zone de feu à interrompre par un étourdissement ou à quitter (Gamer Escape, FFXIV100) `[V]`. Conseil de Gamer Escape : se placer entre elle et son serpent, donc dos à elle `[R]`.
 - Géhenne : quand les trois sont vaincus, elle se reforme et blesse tout le monde (CGW, Gamer Escape ; FFXIV100 et forum sans la nommer) `[V]`, d'autant plus que les trois ont duré (Gamer Escape) `[R]`.
 - Gardes de sang : deux, plusieurs fois, à prendre et à tuer (CGW, Gamer Escape, Mmogah) `[V]`.
