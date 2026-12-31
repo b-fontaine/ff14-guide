@@ -1,0 +1,305 @@
+# L'Antitour : donjon d'épopée de niveau 60 (IL 180), Heavensward (patch 3.2), une seule version.
+# Sources : sources/game/instances-antitour.md (antitour-noms, antitour-normal).
+# Le patch 6.3 a ouvert le donjon aux Renforts et ajusté les combats de Ziggy et de Calcabrina, pas celui de Zuro
+# Roggo. Les trois guides lus (Console Games Wiki, Thonky, TheGamer) décrivent cette version ; leurs textes sont
+# rédigés séparément.
+# Pas de spoiler : la fiche dit quoi faire, sans rien raconter de l'intrigue, du lieu ni de ce qui attend au bout.
+# Les objectifs du jeu nomment les salles, pas les boss, et ne masquent aucun nom (« Franchir le Manifeste »…). La
+# page officielle de la mission donne les trois noms : la fiche les emploie (choix à relire).
+# Trois cartes (d2d5/01 à 03), chacune ne montrant que sa partie. Limite du format : un seul trajet, sur une seule
+# carte ; il est tracé sur la première, la suite est décrite en mots.
+# Trajet et salles : aucune source ne donne le tracé ni les coordonnées des boss. Ils sont lus sur les cartes, d'après
+# les salles que nomment les objectifs, la forme des lieux et la place des coffres. Interprétation, « ? ».
+# Schémas indicatifs : positions en % du recadrage de la salle. La taille des zones suit les données du jeu
+# (1 unité ≈ 1,22 % du recadrage) ; leur place, leur nombre et leur orientation ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: antitour
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 141
+    renforts: true
+    deblocage:
+      - {quete: 67768}
+      - {texte: "L'entrée est dans la Caverne de Matoya (Matoya's Cave), vers 6.8, 6.4. On entre dans cette caverne depuis l'Arrière-pays dravanien (The Dravanian Hinterlands), vers 12.8, 37.1.", fiab: R, source: "sources/game/instances-antitour.md#antitour-normal"}
+    trajet:
+      points:
+        - [20.7, 82.8]   # 0 bout sud de la première plateforme : départ supposé
+        - [20.7, 70.0]
+        - [19.3, 67.3]
+        - [19.2, 63.1]   # 3 rond du bout : saut vers la plateforme suivante
+        - [18.7, 56.9]
+        - [15.6, 50.2]   # 5 rond du bout : saut
+        - [14.3, 44.6]
+        - [14.3, 37.1]   # 7 rond du bout : saut
+        - [14.3, 29.5]
+        - [14.3, 25.6]   # 9 le Manifeste : Zuro Roggo
+      consignes:
+        tous: "Ce tracé est lu sur la carte du jeu, sans guide pour le confirmer : fiez-vous d'abord aux objectifs affichés à l'écran. Il ne montre que la première des trois parties du donjon. Le déroulé qui suit vient d'un seul guide. Première partie, jusqu'à Zuro Roggo : battez chaque groupe d'ennemis, puis activez le tremplin pour sauter vers la plateforme suivante. Deuxième partie, jusqu'à Ziggy : des portes apparaissent au bord du chemin et laissent sortir de petits ennemis de feu ; battez-les au fur et à mesure. Troisième partie, jusqu'à Calcabrina : des ennemis tombent du plafond ; rassemblez-les avec les autres et battez-les ensemble."
+        tank: "Attrapez vite les ennemis qui surgissent en cours de route (portes de la deuxième partie, plafond de la troisième), pour qu'ils ne s'en prennent pas au soigneur."
+      fiab: "?"
+      source: "sources/game/instances-antitour.md#antitour-normal"
+    boss:
+      - id: zuro-roggo
+        nom: {fr: "Zuro Roggo le Ténor", en: "Zuro Roggo"}
+        # Le Manifeste : salle ronde, centre 14.3, 25.6, rayon ≈ 2,0 % ; dans le recadrage, un disque de rayon ≈ 24 %.
+        salle: {x: 14.3, y: 25.6, cote: 8}
+        point: 9
+        phases: [zuro-bulles, zuro-casseroles, zuro-marteau, zuro-chant]
+      - id: ziggy
+        nom: {fr: "Ziggy", en: "Ziggy"}
+        # Où-les-cœurs-bondissent : grande salle ronde, même taille.
+        salle: {x: 68.1, y: 63.4, cote: 8, carte: "d2d5/02"}
+        phases: [ziggy-coups, ziggy-roches, ziggy-cone, ziggy-lien, ziggy-fracture]
+      - id: calcabrina
+        nom: {fr: "Calcabrina", en: "Calcabrina"}
+        # Où-tous-sont-témoins : salle ronde, même taille.
+        salle: {x: 72.6, y: 32.2, cote: 8, carte: "d2d5/03"}
+        phases: [calcabrina-poupees, calcabrina-coup, calcabrina-regard, calcabrina-protection, calcabrina-maison]
+
+phases:
+  zuro-bulles:
+    titre: "Les cercles et les bulles"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Deux bulles ; leur place, comme celle des bombes, est indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 38, y: 62, r: 7.3}
+        - {forme: cercle, x: 63, y: 61, r: 7.3}
+        - {forme: cercle, x: 37, y: 38, r: 7.3}
+        - {forme: cercle, x: 63, y: 38, r: 7.3}
+      objets:
+        - {x: 37, y: 38, etiquette: "bulle"}
+        - {x: 63, y: 38, etiquette: "bulle"}
+    consignes:
+      tous: {long: "Bombe à eau (Water Bomb) dessine des cercles au sol : sortez-en. Des bulles de musique apparaissent aussi dans la salle et explosent après un court délai, sans que rien ne se dessine au sol, Harmonie dissonante (Discordant Harmony). Éloignez-vous des bulles jusqu'à l'explosion : sinon vous prenez des dégâts et vos attaques font moins mal pendant un moment.", court: "Loin des cercles et des bulles"}
+
+  zuro-casseroles:
+    titre: "Le souffle devant lui"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Longueur du cône : données du jeu. Ouverture et orientation : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 13.4}
+      fleches: [[50, 40, 61, 48]]
+      roles: {tank: [[50, 40]], soin: [[50, 68]], dps: [[40, 60], [60, 60]]}
+    consignes:
+      tank: {long: "Chœur de casseroles (Odious Croak) frappe en continu, en cône devant Zuro Roggo, et rien ne se dessine au sol. Quittez l'avant du boss dès qu'il commence et attendez la fin sur le côté : une dizaine de secondes d'après un guide.", court: "Quittez l'avant du boss"}
+      soin: {long: "Chœur de casseroles (Odious Croak) frappe en continu, en cône devant Zuro Roggo, et rien ne se dessine au sol. Ne restez pas devant lui et attendez la fin : une dizaine de secondes d'après un guide.", court: "Jamais devant le boss"}
+      dps: {long: "Chœur de casseroles (Odious Croak) frappe en continu, en cône devant Zuro Roggo, et rien ne se dessine au sol. Ne restez pas devant lui : attaquez de côté ou de dos jusqu'à la fin, une dizaine de secondes d'après un guide.", court: "Jamais devant le boss"}
+
+  zuro-marteau:
+    titre: "Le tank assommé"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 13.4}
+      roles: {tank: [[50, 40]], soin: [[50, 68]], dps: [[40, 60], [60, 60]]}
+    consignes:
+      tank: {long: "Jouet marteau (Toy Hammer) est un gros coup sur vous, qui vous assomme une dizaine de secondes, Commotion cérébrale (Concussion) : utilisez une action de protection avant. D'après un guide, Zuro Roggo enchaîne avec son souffle en cône sur vous : dès que le soigneur vous libère, quittez l'avant du boss.", court: "Protégez-vous, puis sortez du cône"}
+      soin: {long: "Jouet marteau (Toy Hammer) frappe fort le tank et l'assomme une dizaine de secondes, Commotion cérébrale (Concussion). Lancez aussitôt Guérison (Esuna) sur lui pour le libérer, puis soignez-le. D'après un guide, Zuro Roggo enchaîne avec son souffle en cône sur le tank : plus vite il est libéré, moins il en prend.", court: "Guérison (Esuna) sur le tank"}
+      dps: {long: "Jouet marteau (Toy Hammer) assomme le tank une dizaine de secondes. Rien à faire pour vous : continuez d'attaquer, sans passer devant le boss.", court: "Continuez, jamais devant le boss"}
+
+  zuro-chant:
+    titre: "Deux joueurs changés en crapauds"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Place des choristes : indicative. Les joueurs changés sont ici le soigneur et un DPS (CGW).
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 30, y: 44, etiquette: "choriste"}
+        - {x: 70, y: 44, etiquette: "choriste"}
+      dangers:
+        - {forme: cercle, x: 41, y: 64, r: 7.3}
+        - {forme: cercle, x: 59, y: 64, r: 7.3}
+      fleches: [[41, 64, 32, 57], [59, 64, 68, 57]]
+      roles: {tank: [[42, 34]], soin: [[41, 64]], dps: [[58, 34], [59, 64]]}
+    consignes:
+      tank: {long: "Chant batracien (Frog Song) change deux joueurs en crapauds, qui ne peuvent plus attaquer ni soigner, et fait venir deux poroggos choristes (Poroggo Choirtoad). Tant que la chanson dure, tout le groupe perd de la vie. Aidez à tuer les deux choristes : les joueurs redeviennent normaux et la chanson s'arrête.", court: "Tuez les deux choristes"}
+      soin: {long: "Chant batracien (Frog Song) change deux joueurs en crapauds et fait venir deux poroggos choristes (Poroggo Choirtoad). Tout le groupe perd de la vie tant que la chanson dure. D'après un guide, vous êtes l'un des deux crapauds : vous ne pouvez ni attaquer ni soigner, mais vous pouvez bouger ; évitez sans arrêt les cercles qui vous visent. Si vous n'êtes pas changé, gardez le groupe en vie et aidez à tuer les choristes. Dès que les choristes sont morts, soignez tout le monde.", court: "En crapaud : évitez les cercles"}
+      dps: {long: "Chant batracien (Frog Song) change deux joueurs en crapauds et fait venir deux poroggos choristes (Poroggo Choirtoad). Tout le groupe perd de la vie tant que la chanson dure. Si vous êtes normal, tuez les deux choristes en priorité : cela arrête la chanson. Si vous êtes en crapaud, vous ne pouvez pas attaquer, mais vous pouvez bouger : évitez les cercles qui vous visent.", court: "Choristes d'abord ; crapaud : bougez"}
+
+  ziggy-coups:
+    titre: "Les dégâts sur tous, le coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[39, 60], [61, 60]]}
+    consignes:
+      tank: {long: "Coup ardent (Jittering Jab) est un gros coup sur vous, après une incantation : utilisez une action de protection. Lumière tournoyante (Gyrating Glare) touche tout le groupe : on ne peut pas l'éviter.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Coup ardent (Jittering Jab) frappe fort le tank : soignez-le aussitôt. Lumière tournoyante (Gyrating Glare) touche tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Lumière tournoyante (Gyrating Glare) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  ziggy-roches:
+    titre: "Les quatre roches qui explosent"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Taille des cercles : données du jeu (rayon 12). Place des roches : choisie pour laisser quatre petites places
+      # sûres contre le mur, comme le décrit le Console Games Wiki ; leur orientation est indicative.
+      dangers:
+        - {forme: cercle, x: 41, y: 41, r: 14.6}
+        - {forme: cercle, x: 59, y: 41, r: 14.6}
+        - {forme: cercle, x: 41, y: 59, r: 14.6}
+        - {forme: cercle, x: 59, y: 59, r: 14.6}
+      objets:
+        - {x: 41, y: 41, etiquette: "roche"}
+        - {x: 59, y: 41, etiquette: "roche"}
+        - {x: 41, y: 59, etiquette: "roche"}
+        - {x: 59, y: 59, etiquette: "roche"}
+      surs: [{x: 50, y: 27.2, r: 1.6}, {x: 50, y: 72.8, r: 1.6}, {x: 27.2, y: 50, r: 1.6}, {x: 72.8, y: 50, r: 1.6}]
+    consignes:
+      tous: {long: "Ziggy fait venir quatre roches, les poussières d'étoile (Stardust), qu'on ne peut pas attaquer. Chacune lance Lumière mystique (Mystic Light), un grand cercle autour d'elle. Éloignez-vous des roches : d'après un guide, il ne reste que quatre petites places sûres, contre le mur. Les roches restent ensuite dans la salle : retenez où elles sont, elles servent d'abri juste après.", court: "Contre le mur, loin des roches"}
+
+  ziggy-cone:
+    titre: "Le cône vers un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Ouverture de 30° et longueur (toute la salle) : données du jeu. Joueur visé : pris au hasard, ici un DPS.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 30, rayon: 24}
+      fleches: [[61, 61, 63, 49]]
+      roles: {tank: [[50, 38]], soin: [[42, 65]], dps: [[36, 50], [61, 61]]}
+    consignes:
+      tous: {long: "Lumière ardente (Jittering Glare) est un cône étroit qui part de Ziggy vers un joueur pris au hasard et traverse la salle. Faites un pas de côté pour en sortir.", court: "Un pas de côté, hors du cône"}
+
+  ziggy-lien:
+    titre: "Le lien : se cacher derrière une roche"
+    quand: "Après les quatre roches"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Joueur lié : ici un DPS. Place des roches : indicative.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 59, y: 41, etiquette: "roche"}
+        - {x: 41, y: 41, etiquette: "roche"}
+        - {x: 41, y: 59, etiquette: "roche"}
+        - {x: 59, y: 59, etiquette: "roche"}
+      surs: [{x: 65, y: 35, r: 3}]
+      fleches: [[70, 48, 66, 38]]
+      roles: {dps: [[70, 48]]}
+    consignes:
+      tous: {long: "Vague ardente (Jittering Jounce) : Ziggy vise un joueur, relié à lui par un lien. Si c'est vous, placez une roche entre Ziggy et vous avant la fin : c'est elle qui prend le tir à votre place. Si ce n'est pas vous, ne restez pas près de la roche choisie. D'après un guide, l'attaque peut revenir une ou plusieurs fois de suite.", court: "Lié : une roche entre Ziggy et vous"}
+
+  ziggy-fracture:
+    titre: "La roche touchée explose"
+    quand: "Juste après le lien"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Taille du cercle : données du jeu (rayon 11). Suite du schéma précédent : la même roche.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 59, y: 41, etiquette: "roche"}
+      dangers:
+        - {forme: cercle, x: 59, y: 41, r: 13.4}
+      fleches: [[65, 35, 72, 53]]
+      roles: {dps: [[65, 35]]}
+    consignes:
+      tous: {long: "La roche qui a pris le tir explose, Fracture profonde (Deep Fracture) : un grand cercle autour d'elle. Écartez-vous-en dès qu'elle est touchée. Deux guides disent que Lumière tournoyante (Gyrating Glare), les dégâts sur tout le groupe, fait aussi exploser des roches : restez loin de celles qui sont encore là.", court: "Loin de la roche touchée"}
+
+  calcabrina-poupees:
+    titre: "Les six poupées"
+    quand: "Au début du combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Une poupée de chaque sorte sur les six ; place et orientation indicatives. Tailles : données du jeu.
+      objets:
+        - {x: 36, y: 40, etiquette: "Calca"}
+        - {x: 58, y: 58, etiquette: "Brina"}
+      dangers:
+        - {forme: cone, x: 36, y: 40, angle: 80, ouverture: 60, rayon: 23.2}
+        - {forme: anneau, x: 58, y: 58, r_int: 6.1, r_ext: 12.2}
+    consignes:
+      tank: {long: "Le combat commence contre six poupées : trois Calca et trois Brina (bleues et rouges, d'après un guide). Avec Regard de chaleur (Heat Gaze), les Calca frappent en cône devant elles, les Brina en anneau autour d'elles : sortez des zones dessinées ; tout contre une Brina, le dessin au sol laisse une petite place sûre. D'après un guide, elles changent de place au fil du combat. Tuez-les toutes : Calcabrina arrive ensuite, prenez-la aussitôt sur vous.", court: "Tuez les six, évitez cônes et anneaux"}
+      soin: {long: "Le combat commence contre six poupées : trois Calca et trois Brina (bleues et rouges, d'après un guide). Avec Regard de chaleur (Heat Gaze), les Calca frappent en cône devant elles, les Brina en anneau autour d'elles : sortez des zones dessinées ; tout contre une Brina, le dessin au sol laisse une petite place sûre. Quand les six sont vaincues, Calcabrina arrive.", court: "Hors des cônes et des anneaux"}
+      dps: {long: "Le combat commence contre six poupées : trois Calca et trois Brina (bleues et rouges, d'après un guide). Avec Regard de chaleur (Heat Gaze), les Calca frappent en cône devant elles, les Brina en anneau autour d'elles : sortez des zones dessinées ; tout contre une Brina, le dessin au sol laisse une petite place sûre. D'après un guide, elles changent de place au fil du combat. Tuez-les toutes : Calcabrina arrive ensuite. D'après un guide, si la jauge de transcendance (Limit Break) est prête, un DPS à distance peut la lancer quand les poupées sont proches les unes des autres.", court: "Tuez les six, évitez cônes et anneaux"}
+
+  calcabrina-coup:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[39, 60], [61, 60]]}
+    consignes:
+      tank: {long: "Coup de grosse tête (Knockout) est un gros coup sur vous, après une incantation : utilisez une action de protection.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Coup de grosse tête (Knockout) frappe fort le tank : soignez-le aussitôt.", court: "Soignez le tank aussitôt"}
+      dps: {long: "Coup de grosse tête (Knockout) ne vise que le tank. Continuez d'attaquer.", court: "Coup sur le tank : continuez"}
+
+  calcabrina-regard:
+    titre: "L'œil rouge : tournez le dos"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Longueur (toute la salle) : données du jeu. Ouverture : indicative. Joueur visé : pris au hasard, ici le soigneur.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 24}
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[36, 48], [64, 48]]}
+    consignes:
+      tous: {long: "Un œil rouge s'affiche au-dessus d'un joueur : Calcabrina va lancer Yeux terrifiants (Terrifying Glance) vers lui, un large cône qui ne se dessine pas au sol. Dès que l'œil apparaît, tournez votre personnage dos à elle : même dans le cône, rien ne vous arrive. Sinon vous êtes pris de Confusion (Confused) : pendant une dizaine de secondes, vous frappez vos alliés sans pouvoir l'empêcher.", court: "Œil rouge : dos au boss"}
+
+  calcabrina-protection:
+    titre: "Les boucliers : frapper du bon côté"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Côté ouvert : le devant d'après TheGamer ; les deux autres guides disent seulement qu'un côté reste libre.
+      # Ici Calcabrina regarde le tank, au sud.
+      boss: {x: 50, y: 50}
+      # En rouge, les trois côtés protégés, à ne pas frapper.
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 14}
+      surs: [{x: 50, y: 62, r: 6}]
+      fleches: [[33, 60, 42, 64], [67, 60, 58, 64]]
+      roles: {tank: [[50, 62]], soin: [[50, 71]], dps: [[33, 60], [67, 60]]}
+    consignes:
+      tank: {long: "Protection (Brace) entoure Calcabrina de boucliers sur trois côtés. Frapper un côté protégé vous blesse et vous repousse, Entame (Breach). N'attaquez que par le côté resté ouvert ; d'après un guide, c'est son devant. Évitez alors de la faire pivoter, pour que les autres trouvent ce côté.", court: "Côté sans bouclier, boss immobile"}
+      soin: {long: "Protection (Brace) entoure Calcabrina de boucliers sur trois côtés. Frapper un côté protégé vous blesse et vous repousse, Entame (Breach) : si vous attaquez, passez du côté resté ouvert, son devant d'après un guide. Sinon, contentez-vous de soigner jusqu'à la fin.", court: "N'attaquez que du côté ouvert"}
+      dps: {long: "Protection (Brace) entoure Calcabrina de boucliers sur trois côtés. Frapper un côté protégé vous blesse et vous repousse, Entame (Breach). Passez du côté resté ouvert avant d'attaquer ; d'après un guide, c'est son devant. Si vous ne le trouvez pas, arrêtez de frapper jusqu'à ce que les boucliers disparaissent.", court: "Frappez du côté sans bouclier"}
+
+  calcabrina-maison:
+    titre: "Deux joueurs changés en poupées"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-antitour.md#antitour-normal"
+    schema:
+      # Les deux joueurs changés sont pris au hasard : ici le soigneur et un DPS. Place et orientation indicatives.
+      boss: {x: 50, y: 34}
+      objets:
+        - {x: 36, y: 50, etiquette: "Calca"}
+        - {x: 60, y: 48, etiquette: "Brina"}
+      dangers:
+        - {forme: cone, x: 36, y: 50, angle: 135, ouverture: 60, rayon: 23.2}
+        - {forme: anneau, x: 60, y: 48, r_int: 6.1, r_ext: 12.2}
+      roles: {tank: [[40, 40]], dps: [[31, 63]]}
+    consignes:
+      tank: {long: "Maison de poupée (Dollhouse) change deux joueurs en poupées, une Calca et une Brina, qui dérivent dans la salle sans rien pouvoir faire. Tant qu'elles sont là, Férule (Slapstick) blesse tout le groupe sans arrêt. Si vous êtes libre, frappez les poupées pour délivrer vos équipiers, en évitant leurs cônes et leurs anneaux. D'après un guide, si le soigneur est changé, délivrez-le en premier. Si vous êtes la poupée, attendez.", court: "Délivrez les poupées, soigneur d'abord"}
+      soin: {long: "Maison de poupée (Dollhouse) change deux joueurs en poupées, une Calca et une Brina, et Férule (Slapstick) blesse tout le groupe sans arrêt tant qu'elles sont là. Si vous êtes libre, gardez tout le monde en vie et, dès que possible, frappez aussi les poupées pour délivrer vos équipiers. Si vous êtes la poupée, vous ne contrôlez plus rien : attendez, puis soignez tout le groupe dès que vous êtes délivré.", court: "Soignez, aidez à délivrer les poupées"}
+      dps: {long: "Maison de poupée (Dollhouse) change deux joueurs en poupées, une Calca et une Brina, qui dérivent dans la salle sans rien pouvoir faire. Tant qu'elles sont là, Férule (Slapstick) blesse tout le groupe sans arrêt. Si vous êtes libre, quittez Calcabrina et frappez les poupées : c'est ainsi qu'on délivre vos équipiers. Évitez leurs cônes et leurs anneaux. D'après un guide, si le soigneur est changé, délivrez-le en premier. Si vous êtes la poupée, attendez.", court: "Délivrez les poupées, soigneur d'abord"}
