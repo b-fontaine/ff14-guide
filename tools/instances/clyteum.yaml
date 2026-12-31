@@ -1,0 +1,421 @@
+# Le Clyteum : donjon d'épopée de niveau 100 (IL 750), Dawntrail (patch 7.5), une seule version.
+# Sources : sources/game/instances-clyteum.md (clyteum-noms, clyteum-normal).
+# Quatre guides rédigés séparément (Console Games Wiki, Thonky, Icy Veins, Game8), recoupés avec les feuilles Action et
+# Status du jeu. EpicCarry et DVING reprennent en grande partie les deux premiers : ils ne comptent pas comme recoupement.
+# Pas de spoiler : la fiche nomme les trois boss comme les objectifs français du jeu et ne dit rien de ce qui s'y passe,
+# de ce qu'est le lieu, ni de la nature des ennemis. Le titre complet du dernier boss n'est pas repris.
+# Trois cartes (m6d2/01 à 03), une par boss. Limite du format : un seul trajet, sur une seule carte. C'est la première,
+# celle que le jeu donne à la mission ; la suite est décrite en mots. Point de départ (bout du sud) supposé : « ? ».
+# Salles : le jeu marque chacune d'un repère à icône (Forum Floricomum, Site de dépôt des ressources, Site d'essai
+# sécurisé). Celle du chort est confirmée par les coordonnées du Console Games Wiki.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle. La taille des cercles, l'ouverture des cônes du
+# boss et la largeur des bandes suivent les données du jeu quand elles y figurent (1 unité ≈ 1,22 % du recadrage) ; leur
+# place, leur nombre et leur orientation ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: clyteum
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1011
+    renforts: true
+    deblocage:
+      - {quete: 71007}
+      - {texte: "Cette quête d'épopée vous envoie au donjon : il faut avoir suivi l'épopée jusque-là. L'entrée est à Garlemald, vers 32.1, 16.4.", fiab: R, source: "sources/game/instances-clyteum.md#clyteum-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 750 ou plus. Le donjon se fait aussi avec des PNJ, en Renforts (Duty Support) ou en Adjuration (Trust).", fiab: O, source: "sources/game/instances-clyteum.md#clyteum-normal"}
+    trajet:
+      points:
+        - [38.6, 69.7]   # 0 bout du sud : départ supposé
+        - [38.6, 61.9]
+        - [38.6, 57.5]
+        - [38.6, 54.7]
+        - [39.9, 54.4]
+        - [46.6, 54.4]
+        - [53.8, 54.2]
+        - [56.7, 53.4]
+        - [57.1, 51.5]
+        - [57.1, 48.1]
+        - [57.0, 44.0]
+        - [57.1, 39.8]   # 11 Forum Floricomum : l'œil blindé
+      consignes:
+        tous: "La carte montre la première partie, jusqu'à l'œil blindé : un seul chemin, sans embranchement. Le point de départ est supposé. Après ce boss, une deuxième zone mène au chort, puis une troisième à Malphas ; chacune a sa propre carte. Entre le premier et le deuxième boss, des trappeurs visiteurs (Visitant Trapper) posent de grands cercles au sol, Toile d'Arachné (Arachne Web), sur un chemin étroit : sortez-en sans vous bloquer les uns les autres."
+        tank: "D'après deux guides, les autres groupes d'ennemis n'ont rien de dangereux. Protégez-vous à chaque groupe ; si le passage est étroit, avancez jusqu'à un endroit plus large avant de vous arrêter."
+      fiab: R
+      source: "sources/game/instances-clyteum.md#clyteum-normal"
+    boss:
+      - id: oeil-blinde
+        nom: {fr: "Œil blindé", en: "Eye of the Scorpion"}
+        # Forum Floricomum : grande salle, centre 57.1, 39.8, rayon ≈ 3,1 % ; le combat se tient dans un carré plus petit,
+        # dont la taille n'est donnée par aucune source.
+        salle: {x: 57.1, y: 39.8, cote: 8}
+        point: 11
+        phases: [oeil-degats, oeil-rayon, oeil-missiles, oeil-balayage, oeil-partage, oeil-ecart]
+      - id: chort
+        nom: {fr: "Chort", en: "Chort"}
+        # Site de dépôt des ressources : salle ronde, centre 52.7, 35.5, rayon ≈ 1,9 % ; dans le recadrage, ≈ 24 %.
+        salle: {x: 52.7, y: 35.5, cote: 8, carte: "m6d2/02"}
+        phases: [chort-degats, chort-boule, chort-projection, chort-vomi, chort-tours, chort-ecart, chort-partage]
+      - id: malphas
+        nom: {fr: "Malphas", en: "Malphas"}
+        # Site d'essai sécurisé : salle ronde, centre 61.8, 24.1, rayon ≈ 2,4 % ; dans le recadrage, ≈ 30 %.
+        salle: {x: 61.8, y: 24.1, cote: 8, carte: "m6d2/03"}
+        phases: [malphas-coups, malphas-vide, malphas-bandes, malphas-fils, malphas-jeu, malphas-bouger, malphas-maitrise, malphas-partage]
+
+phases:
+  oeil-degats:
+    titre: "Dégâts sur tous, et la salle rétrécit"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[38, 56], [62, 56]]}
+    consignes:
+      tank: {long: "Œil sur moi (Eyes on Me) frappe tout le groupe : on ne peut pas l'éviter. D'après un guide, la première fois, le bord de la salle devient dangereux et il ne reste qu'un carré : ne combattez pas près du bord. Dans tout le donjon, chaque erreur vous fait subir plus de dégâts pendant une minute.", court: "Inévitable ; loin du bord"}
+      soin: {long: "Œil sur moi (Eyes on Me) frappe tout le groupe et ne s'évite pas : soignez tout le monde. D'après un guide, la première fois, le bord de la salle devient dangereux et il ne reste qu'un carré : ne restez pas près du bord. Dans tout le donjon, chaque erreur fait subir plus de dégâts pendant une minute.", court: "Soignez le groupe ; loin du bord"}
+      dps: {long: "Œil sur moi (Eyes on Me) frappe tout le groupe : on ne peut pas l'éviter. D'après un guide, la première fois, le bord de la salle devient dangereux et il ne reste qu'un carré : ne combattez pas près du bord. Dans tout le donjon, chaque erreur vous fait subir plus de dégâts pendant une minute.", court: "Inévitable ; loin du bord"}
+
+  oeil-rayon:
+    titre: "Le grand cône qui hésite"
+    quand: "Il va se placer au bord nord"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Boss au nord d'après un guide. Cône de 100° d'après les données ; ici il finit vers le sud-ouest.
+      boss: {x: 50, y: 27}
+      dangers:
+        - {forme: cone, x: 50, y: 27, angle: 215, ouverture: 100, rayon: 46}
+      surs: [{x: 66, y: 38, r: 10}]
+      fleches: [[50, 36, 59, 36]]
+      roles: {tank: [[62, 34]], soin: [[70, 44]], dps: [[63, 42], [70, 35]]}
+    consignes:
+      tous: {long: "L'œil blindé va au bord nord et prépare Rayon pétrifiant (Petrifying Beam), un très grand cône rouge. Le cône bouge avant de se fixer à gauche ou à droite. Attendez tout près de lui, là où le cône est étroit, puis passez de l'autre côté dès que la direction se précise. Si le cône vous touche, vous êtes pétrifié : vous ne pouvez plus rien faire pendant un moment.", court: "Près de lui, puis côté opposé au cône"}
+
+  oeil-missiles:
+    titre: "Des petits cercles en plus"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Place et nombre des cercles : indicatifs.
+      boss: {x: 50, y: 27}
+      dangers:
+        - {forme: cone, x: 50, y: 27, angle: 145, ouverture: 100, rayon: 46}
+        - {forme: cercle, x: 30, y: 58, r: 6.1}
+        - {forme: cercle, x: 46, y: 66, r: 6.1}
+        - {forme: cercle, x: 40, y: 45, r: 6.1}
+        - {forme: cercle, x: 66, y: 60, r: 6.1}
+      surs: [{x: 33, y: 36, r: 9}]
+      fleches: [[50, 36, 40, 35]]
+      roles: {tank: [[38, 33]], soin: [[29, 41]], dps: [[29, 32]]}
+    consignes:
+      tous: {long: "Des petits cercles, Missiles sol-sol (Surface Missile), apparaissent un peu partout dans la salle. D'après un guide, c'est pendant le deuxième Rayon pétrifiant (Petrifying Beam). Choisissez d'abord le bon côté du cône, puis une place hors des cercles.", court: "Hors du cône, puis hors des cercles"}
+
+  oeil-balayage:
+    titre: "La bande qui avance : ne bougez plus"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Largeur et sens de la bande : indicatifs. Elle arrive de la gauche ou de la droite d'après un guide.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 36, y1: 26, x2: 36, y2: 74, largeur: 12}
+      fleches: [[43, 30, 56, 30]]
+      roles: {tank: [[50, 39]], soin: [[60, 64]], dps: [[36, 58], [62, 50]]}
+    consignes:
+      tank: {long: "Avec Balayage de scanner (Motion Scanner), une bande rouge traverse la salle ; on ne peut pas y échapper. Tant qu'elle est sur vous, ne bougez pas et n'utilisez aucune action, sinon une explosion vous blesse et vous projette en l'air. Un guide conseille de rengainer votre arme pour arrêter aussi les attaques automatiques. Dès que la bande est passée, reprenez.", court: "Bande sur vous : ni pas ni action"}
+      soin: {long: "Avec Balayage de scanner (Motion Scanner), une bande rouge traverse la salle ; on ne peut pas y échapper. Tant qu'elle est sur vous, ne bougez pas et ne lancez aucun sort, même un soin, sinon une explosion vous blesse et vous projette en l'air. Soignez avant qu'elle arrive ou juste après son passage.", court: "Bande sur vous : ni pas ni sort"}
+      dps: {long: "Avec Balayage de scanner (Motion Scanner), une bande rouge traverse la salle ; on ne peut pas y échapper. Tant qu'elle est sur vous, ne bougez pas et n'utilisez aucune action, sinon une explosion vous blesse et vous projette en l'air. Un guide conseille de rengainer votre arme pour arrêter aussi les attaques automatiques. Dès que la bande est passée, reprenez.", court: "Bande sur vous : ni pas ni action"}
+
+  oeil-partage:
+    titre: "Une marque : tous ensemble"
+    quand: "Autour d'un balayage"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Joueur marqué : un soigneur d'après un guide, au hasard d'après un autre ; ici le soigneur.
+      boss: {x: 50, y: 45}
+      surs: [{x: 50, y: 63, r: 7.3}]
+      fleches: [[50, 34, 57, 57], [36, 54, 44, 61], [66, 56, 57, 62]]
+      roles: {tank: [[50, 34]], soin: [[50, 63]], dps: [[36, 54], [66, 56]]}
+    consignes:
+      tous: {long: "Missile à énergie cinétique (Penetrator Missile) pose une marque de regroupement sur un joueur, sans incantation affichée d'après un guide. Venez tous sur lui pour partager les dégâts. Si c'est vous, restez près des autres.", court: "Marque sur un joueur : tous dessus"}
+
+  oeil-ecart:
+    titre: "Un cercle sur chacun, avec la bande"
+    quand: "Autour d'un balayage"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 7.3}
+        - {forme: cercle, x: 50, y: 68, r: 7.3}
+        - {forme: cercle, x: 32, y: 52, r: 7.3}
+        - {forme: cercle, x: 68, y: 52, r: 7.3}
+      roles: {tank: [[50, 33]], soin: [[50, 68]], dps: [[32, 52], [68, 52]]}
+    consignes:
+      tous: {long: "Missile antipersonnel (Anti-personnel Missile) pose un cercle sur chaque joueur : écartez-vous pour que les cercles ne se touchent pas. D'après un guide, il se combine avec Balayage de scanner (Motion Scanner) : prenez votre place avant que la bande vous atteigne, puis ne bougez plus.", court: "Écartés tôt, puis immobiles"}
+
+  chort-degats:
+    titre: "Dégâts sur tous, et la salle rétrécit"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Largeur de l'anneau du bord : indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+      roles: {tank: [[50, 39]], soin: [[50, 64]], dps: [[39, 56], [61, 56]]}
+    consignes:
+      tank: {long: "Onde des ténèbres (Ripples of Gloom) frappe tout le groupe : on ne peut pas l'éviter. La première fois, tout le bord de la salle devient dangereux : restez dans le cercle du milieu jusqu'à la fin du combat.", court: "Inévitable ; loin du bord"}
+      soin: {long: "Onde des ténèbres (Ripples of Gloom) frappe tout le groupe et ne s'évite pas : soignez tout le monde. La première fois, tout le bord de la salle devient dangereux : restez dans le cercle du milieu jusqu'à la fin du combat.", court: "Soignez le groupe ; loin du bord"}
+      dps: {long: "Onde des ténèbres (Ripples of Gloom) frappe tout le groupe : on ne peut pas l'éviter. La première fois, tout le bord de la salle devient dangereux : restez dans le cercle du milieu jusqu'à la fin du combat.", court: "Inévitable ; loin du bord"}
+
+  chort-boule:
+    titre: "Il roule autour de la salle et la traverse"
+    quand: "Quand il se met à tourner sur lui-même"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Moment dessiné : le retour. Bande de 16 unités de large d'après les données ; direction indicative.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 19.5}
+      fleches: [[45, 46, 37, 46], [55, 54, 63, 54]]
+      roles: {tank: [[35, 46]], soin: [[35, 56]], dps: [[65, 46], [65, 56]]}
+    consignes:
+      tous: {long: "Avec Boule de chair (Mortifying Flesh), le chort tourne sur lui-même puis fonce tout droit devant lui : ne soyez pas en face. Il sort de la salle et roule tout autour. Suivez-le des yeux : quand il s'arrête, il traverse la salle par le milieu sur une large bande. Écartez-vous de cette ligne, sur un côté. Plus tard dans le combat, il traverse deux fois de suite : après la première, cherchez-le tout de suite dehors.", court: "Suivez-le des yeux, hors de sa ligne"}
+
+  chort-projection:
+    titre: "Il retombe au centre et vous repousse"
+    quand: "Juste après sa traversée"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+      surs: [{x: 50, y: 50, r: 10}]
+      fleches: [[37, 44, 43, 47], [63, 44, 57, 47], [38, 58, 43, 54], [62, 58, 57, 54]]
+      roles: {tank: [[37, 43]], soin: [[37, 59]], dps: [[63, 43], [63, 59]]}
+    consignes:
+      tous: {long: "Dès que la traversée est finie, courez vers le centre : le chort y retombe avec Chair écraseuse (Bodyweight Exorcism) et repousse tout le monde vers l'extérieur. Partir du centre vous évite de finir dans le bord dangereux. Une action qui empêche d'être repoussé convient aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job.", court: "Après la traversée : vite au centre"}
+
+  chort-vomi:
+    titre: "Le cône devant lui"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Joueur visé : indicatif, ici un DPS. Cône de 120° d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 120, rayon: 19}
+      surs: [{x: 50, y: 37, r: 6}]
+      fleches: [[56, 60, 64, 50]]
+      roles: {tank: [[45, 38]], soin: [[37, 47]], dps: [[56, 60], [55, 38]]}
+    consignes:
+      tous: {long: "Pour Vomi basique (Basic Vomit), le chort se tourne vers un joueur, pas forcément le tank d'après un guide, et frappe un large cône devant lui. La zone se dessine tard : regardez vers qui il se tourne et passez sur son côté ou dans son dos.", court: "Sur son côté ou dans son dos"}
+
+  chort-tours:
+    titre: "Quatre tours, tous ensemble"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Place et ordre des tours : indicatifs. Rayon 4 d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+      surs: [{x: 50, y: 37, r: 4.9}, {x: 63, y: 50, r: 4.9}, {x: 50, y: 63, r: 4.9}, {x: 37, y: 50, r: 4.9}]
+      objets:
+        - {x: 50, y: 37, etiquette: "1"}
+        - {x: 63, y: 50, etiquette: "2"}
+        - {x: 50, y: 63, etiquette: "3"}
+        - {x: 37, y: 50, etiquette: "4"}
+      fleches: [[54, 40, 60, 46], [60, 54, 54, 60], [46, 60, 40, 54]]
+    consignes:
+      tank: {long: "Chair écraseuse (Bodyweight Exorcism) sert aussi à autre chose : quatre tours, des cercles au sol, apparaissent l'une après l'autre. Retenez l'ordre. Tout le groupe va dans la première, attend qu'elle frappe, puis passe à la suivante, dans le même ordre. Ne vous séparez pas : les dégâts se partagent. Le rythme est rapide : Sprint aide.", court: "Tous dans chaque tour, dans l'ordre"}
+      soin: {long: "Chair écraseuse (Bodyweight Exorcism) sert aussi à autre chose : quatre tours, des cercles au sol, apparaissent l'une après l'autre. Retenez l'ordre. Tout le groupe va dans la première, attend qu'elle frappe, puis passe à la suivante, dans le même ordre. Ne vous séparez pas : les dégâts se partagent. Ils sont élevés : soignez tout le monde entre les tours. Sprint aide à suivre.", court: "Tous dans chaque tour ; soignez"}
+      dps: {long: "Chair écraseuse (Bodyweight Exorcism) sert aussi à autre chose : quatre tours, des cercles au sol, apparaissent l'une après l'autre. Retenez l'ordre. Tout le groupe va dans la première, attend qu'elle frappe, puis passe à la suivante, dans le même ordre. Ne vous séparez pas : les dégâts se partagent. Le rythme est rapide : Sprint aide.", court: "Tous dans chaque tour, dans l'ordre"}
+
+  chort-ecart:
+    titre: "Un cercle sur chacun"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+        - {forme: cercle, x: 50, y: 37, r: 6.1}
+        - {forme: cercle, x: 50, y: 63, r: 6.1}
+        - {forme: cercle, x: 37, y: 50, r: 6.1}
+        - {forme: cercle, x: 63, y: 50, r: 6.1}
+      roles: {tank: [[50, 37]], soin: [[50, 63]], dps: [[37, 50], [63, 50]]}
+    consignes:
+      tous: {long: "Geyser de ténèbres (Evil Emission) pose sur chaque joueur un cercle qui le suit. Écartez-vous les uns des autres pour que les cercles ne se touchent pas, sans reculer jusqu'au bord dangereux.", court: "Écartés, sans toucher le bord"}
+
+  chort-partage:
+    titre: "Une marque : tous ensemble"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Joueur marqué : le soigneur d'après deux guides, au hasard d'après un autre.
+      boss: {x: 50, y: 45}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19, r_ext: 24}
+      surs: [{x: 50, y: 60, r: 7.3}]
+      fleches: [[60, 42, 56, 55], [38, 50, 44, 57], [63, 54, 57, 58]]
+      roles: {tank: [[60, 40]], soin: [[50, 60]], dps: [[37, 48], [65, 53]]}
+    consignes:
+      tank: {long: "Détonation ténébreuse (Profane Pressure) pose une marque de regroupement sur un joueur, le soigneur d'après deux guides. Venez tous sur lui pour partager les dégâts.", court: "Tous sur le joueur marqué"}
+      soin: {long: "Détonation ténébreuse (Profane Pressure) pose une marque de regroupement sur un joueur, vous d'après deux guides. Ne vous éloignez pas : les autres viennent sur vous pour partager les dégâts. Soignez ensuite tout le monde.", court: "Restez près des autres, puis soignez"}
+      dps: {long: "Détonation ténébreuse (Profane Pressure) pose une marque de regroupement sur un joueur, le soigneur d'après deux guides. Venez tous sur lui pour partager les dégâts.", court: "Tous sur le joueur marqué"}
+
+  malphas-coups:
+    titre: "Dégâts sur tous, et le gros coup sur le tank"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Moment dessiné : le coup sur le tank, cercle de rayon 6 d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 36, r: 7.3}
+      roles: {tank: [[50, 36]], soin: [[50, 67]], dps: [[39, 58], [61, 58]]}
+    consignes:
+      tank: {long: "Mise au rebut (Rubbish Disposal) frappe tout le groupe : on ne peut pas l'éviter. D'après un guide, la première fois, le bord de la salle devient dangereux : restez dans le cercle du milieu. Jeu d'ombres (Shadow Play) est un gros coup sur vous, qui touche aussi autour de vous : écartez-vous des autres et utilisez une action de protection.", court: "Jeu d'ombres : seul et protégé"}
+      soin: {long: "Mise au rebut (Rubbish Disposal) frappe tout le groupe et ne s'évite pas : soignez tout le monde. D'après un guide, la première fois, le bord de la salle devient dangereux : restez dans le cercle du milieu. Jeu d'ombres (Shadow Play) est un gros coup sur le tank, qui touche aussi autour de lui : ne soyez pas à côté, et préparez un soin.", court: "Soignez ; pas à côté du tank"}
+      dps: {long: "Mise au rebut (Rubbish Disposal) frappe tout le groupe : on ne peut pas l'éviter. D'après un guide, la première fois, le bord de la salle devient dangereux : restez dans le cercle du milieu. Jeu d'ombres (Shadow Play) est un gros coup sur le tank, qui touche aussi autour de lui : ne soyez pas à côté.", court: "Jeu d'ombres : pas à côté du tank"}
+
+  malphas-vide:
+    titre: "La moitié de la salle devant lui"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Joueur visé : indicatif, ici un DPS. Demi-cercle de 180° d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 30}
+      surs: [{x: 50, y: 36, r: 9}]
+      fleches: [[60, 58, 61, 42]]
+      roles: {tank: [[43, 38]], soin: [[50, 32]], dps: [[60, 58], [57, 38]]}
+    consignes:
+      tous: {long: "Pour Vide ténébreux (Void Dark), Malphas se tourne vers un joueur et frappe toute la moitié de la salle qui est devant lui. La zone se dessine tard : passez vite dans son dos. Restez près de lui pendant le combat, vous aurez moins de chemin à faire.", court: "Vite dans son dos"}
+
+  malphas-bandes:
+    titre: "Les bandes qui laissent des marionnettes"
+    quand: "Avant chaque attaque des marionnettes"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Nombre, place, sens et largeur des bandes : indicatifs.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 33, y1: 25, x2: 33, y2: 75, largeur: 6}
+        - {forme: bande, x1: 58, y1: 22, x2: 58, y2: 78, largeur: 6}
+        - {forme: bande, x1: 25, y1: 36, x2: 75, y2: 36, largeur: 6}
+        - {forme: bande, x1: 25, y1: 66, x2: 75, y2: 66, largeur: 6}
+      surs: [{x: 44, y: 57, r: 5}, {x: 68, y: 51, r: 5}]
+      roles: {tank: [[44, 57]], dps: [[68, 51]]}
+    consignes:
+      tous: {long: "Récupération de déchets (Scrap Meddle) trace plusieurs bandes au sol : trouvez un espace libre entre elles. Elles laissent dans la salle des tas de ferraille, les marionnettes : des petites et une grande, puis deux grandes plus tard dans le combat. Repérez tout de suite où sont les grandes, elles vont attaquer.", court: "Entre les bandes ; repérez les grandes"}
+
+  malphas-fils:
+    titre: "Les marionnettes attaquent"
+    quand: "Après les bandes"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Moment dessiné : la grande marionnette. Place des marionnettes et ouverture du cône : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 24, angle: 180, ouverture: 70, rayon: 54}
+      objets:
+        - {x: 50, y: 24, etiquette: "grande"}
+        - {x: 30, y: 62, etiquette: "petite"}
+        - {x: 71, y: 60, etiquette: "petite"}
+      surs: [{x: 68, y: 36, r: 6}]
+      fleches: [[56, 42, 65, 37]]
+      roles: {dps: [[55, 43]]}
+    consignes:
+      tous: {long: "Avec Fils de marionnette (Puppet Strings), Malphas tire les fils : une barre de marionnettiste apparaît au-dessus de celles qui vont attaquer. Une grande marionnette frappe un long cône qui passe par le milieu de la salle : mettez-vous sur son côté. Les petites frappent un cercle autour d'elles : éloignez-vous-en. D'après un guide, la grande attaque d'abord, puis les petites. Les zones se dessinent tard : décidez d'après la barre.", court: "Grande : côté ; petites : loin"}
+
+  malphas-jeu:
+    titre: "Grandes et petites en même temps"
+    quand: "Quand il y a deux grandes marionnettes"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Place et nombre des marionnettes, ouverture des cônes et taille des cercles : indicatifs.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 24, angle: 180, ouverture: 60, rayon: 54}
+        - {forme: cone, x: 50, y: 76, angle: 0, ouverture: 60, rayon: 54}
+        - {forme: cercle, x: 72, y: 46, r: 7}
+        - {forme: cercle, x: 30, y: 62, r: 7}
+      objets:
+        - {x: 50, y: 24, etiquette: "grande"}
+        - {x: 50, y: 76, etiquette: "grande"}
+        - {x: 72, y: 46, etiquette: "petite"}
+        - {x: 30, y: 62, etiquette: "petite"}
+      surs: [{x: 28, y: 43, r: 6}]
+      fleches: [[42, 46, 33, 44]]
+      roles: {dps: [[43, 47]]}
+    consignes:
+      tous: {long: "Jeu de marionnettes (Puppet Pair) lance toutes les marionnettes à la fois. Sortez d'abord des cônes des deux grandes : ne restez pas entre elles, ni en face de l'une ou de l'autre. Puis vérifiez que vous êtes loin des petites. D'après un guide, Vide ténébreux (Void Dark) suit aussitôt : soyez prêt à courir dans le dos de Malphas.", court: "Pas entre les grandes, loin des petites"}
+
+  malphas-bouger:
+    titre: "Le compte à rebours : bougez"
+    quand: "Un symbole au-dessus de votre tête"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      fleches: [[50, 35, 60, 38], [50, 65, 40, 62], [35, 50, 38, 40], [65, 50, 62, 60]]
+      roles: {tank: [[50, 35]], soin: [[50, 65]], dps: [[35, 50], [65, 50]]}
+    consignes:
+      tous: {long: "Ensecrètement (String Up) affiche un compte à rebours au-dessus de chaque joueur. Marchez sans vous arrêter jusqu'à ce qu'il soit fini. Si vous êtes immobile à la fin, vous perdez le contrôle de votre personnage pendant un moment et il attaque vos alliés. Un seul guide parle aussi d'un symbole « pause », à l'inverse : si vous le voyez, arrêtez-vous avant la fin.", court: "Bougez jusqu'à la fin du décompte"}
+
+  malphas-maitrise:
+    titre: "Les marionnettes s'envolent et tournent"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Moment dessiné : les marionnettes tournent encore. Sens et place : indicatifs.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 25, etiquette: "grande"}
+        - {x: 50, y: 75, etiquette: "grande"}
+        - {x: 68, y: 40, etiquette: "petite"}
+        - {x: 32, y: 60, etiquette: "petite"}
+      fleches: [[56, 27, 67, 32], [44, 73, 33, 68]]
+    consignes:
+      tous: {long: "Avec Maîtrise du marionnettiste (Puppet Mastery), les marionnettes s'élèvent et tournent autour de la salle, puis attaquent de l'endroit où elles s'arrêtent. L'incantation est longue : suivez les deux grandes des yeux. Restez à côté de l'une d'elles, là où son cône est étroit, et passez sur son côté quand elle s'arrête ; évitez aussi les petites. Fils lubriques (Wrathful Wire) pose ensuite un cercle sur chaque joueur : écartez-vous les uns des autres.", court: "Suivez les grandes, puis écartez-vous"}
+
+  malphas-partage:
+    titre: "Une marque : tous ensemble"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-clyteum.md#clyteum-normal"
+    schema:
+      # Joueur marqué : le soigneur d'après deux guides, au hasard d'après un autre.
+      boss: {x: 50, y: 45}
+      surs: [{x: 50, y: 62, r: 7.3}]
+      fleches: [[50, 34, 57, 56], [36, 52, 44, 60], [66, 54, 57, 61]]
+      roles: {tank: [[50, 34]], soin: [[50, 62]], dps: [[36, 52], [66, 54]]}
+    consignes:
+      tank: {long: "Fils gloutons (Gluttonous Wire) pose une marque de regroupement sur un joueur, le soigneur d'après deux guides. Venez tous sur lui pour partager les dégâts.", court: "Tous sur le joueur marqué"}
+      soin: {long: "Fils gloutons (Gluttonous Wire) pose une marque de regroupement sur un joueur, vous d'après deux guides. Ne vous éloignez pas : les autres viennent sur vous pour partager les dégâts. Soignez ensuite tout le monde.", court: "Restez près des autres, puis soignez"}
+      dps: {long: "Fils gloutons (Gluttonous Wire) pose une marque de regroupement sur un joueur, le soigneur d'après deux guides. Venez tous sur lui pour partager les dégâts.", court: "Tous sur le joueur marqué"}
