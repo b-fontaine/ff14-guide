@@ -6,11 +6,11 @@ resume: "Point d'entrée sur les raids : à 8 par extension, en alliance à 24, 
 tags: ["raids", "sommaire"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-30
+maj: 2026-12-31
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.dedale-antique.carrefour"]
 ---
 
 Les raids sont les contenus de groupe les plus longs. Notes du sujet :
@@ -23,5 +23,6 @@ Les raids sont les contenus de groupe les plus longs. Notes du sujet :
 - [[game.systemes.raids.sadique-et-fatal]] : les deux difficultés au-dessus ; le sadique, difficile et facultatif, est guidé sur le site, le fatal reste hors périmètre.
 - [[game.systemes.raids.butin-hebdomadaire]] : limites par semaine.
 - [[game.instances.alexander-poing-du-pere.carrefour]] : le guide d'Alexander - Le Poing du Père, normal et sadique.
+- [[game.instances.dedale-antique.carrefour]] : le guide de La Tour de Cristal - Dédale antique, premier raid en alliance.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.donjons.carrefour]].
