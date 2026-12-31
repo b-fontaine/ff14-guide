@@ -139,7 +139,7 @@ Non repris dans la fiche, ni dans la note, ni dans l'index : qui sont ces advers
 
 ### Déblocage et suite
 
-- Quête « Heavensward », niveau 60, qui ouvre le donjon : CGW (quête et donjon), Thonky `[V]`. Donnée à Azys Lla, 16.1, 22.4 `[R]`.
+- Quête « Heavensward », niveau 60, qui ouvre le donjon : CGW (quête et donjon), Thonky `[V]`. Donnée à Azys Lla, 16.1, 22.4 (CGW) `[R]` ; 16.2, 22.5 dans les données du jeu, que la page affiche `[O]`.
 - Entrée : Azys Lla, 21.4, 22.5 (CGW) `[R]`.
 - La même quête demande ensuite un défi puis une conversation (étapes de la quête, CGW) `[R]` ; une scène suit le donjon, que Thonky recommande de regarder `[R]`.
 - Le donjon ne donne pas d'équipement (CGW, GameSkinny) `[V]`.
