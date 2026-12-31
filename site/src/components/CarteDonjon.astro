@@ -1,7 +1,7 @@
 ---
-// Carte d'une instance : l'image du jeu, le trajet en pointillés, l'entrée et un numéro par boss. Rien si la carte manque.
+// Carte d'une instance : l'image du jeu, le trajet en pointillés, l'entrée et un numéro par boss ou passage. Rien si la carte manque.
 import { cartePrete, urlCarte } from '../lib/site';
-import type { Boss, Difficulte } from '../lib/instances';
+import { libelleReperes, type Boss, type Difficulte } from '../lib/instances';
 interface Props {
   carte: string | null;
   trajet: NonNullable<Difficulte['trajet']>;
@@ -15,7 +15,7 @@ const reperes = boss
   .filter((r): r is { n: number; p: [number, number] } => r.p !== undefined);
 ---
 {visible && (
-  <svg class="carte-donjon" viewBox="0 0 100 100" role="img" aria-label={`Carte de l'instance : trajet depuis l'entrée${reperes.length ? `, ${reperes.length} boss numérotés` : ''}`}>
+  <svg class="carte-donjon" viewBox="0 0 100 100" role="img" aria-label={`Carte de l'instance : trajet depuis l'entrée${libelleReperes(reperes.length, boss)}`}>
     <image href={urlCarte(carte!)} width="100" height="100" preserveAspectRatio="none" />
     <polyline class="carte-donjon-trajet" points={trajet.points.map(([x, y]) => `${x},${y}`).join(' ')} />
     <circle class="carte-donjon-entree" cx={entree[0]} cy={entree[1]} r="1.6" />

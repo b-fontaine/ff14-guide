@@ -4,8 +4,10 @@ interface Props {
   schema: Schema;
   fond: string | null;
   alt: string;
+  /** Mission à plusieurs équipes : le boss porte une couronne au lieu de la lettre « B ». */
+  alliance?: boolean;
 }
-const { schema, fond, alt } = Astro.props;
+const { schema, fond, alt, alliance = false } = Astro.props;
 ---
 
-<Fragment set:html={svgSchema(schema, { fond, alt })} />
+<Fragment set:html={svgSchema(schema, { fond, alt, alliance })} />
