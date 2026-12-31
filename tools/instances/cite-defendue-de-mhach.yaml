@@ -1,0 +1,548 @@
+# La Cité défendue de Mhach (The Weeping City of Mhach) : raid en alliance, 24 joueurs en trois équipes de 8, une seule version.
+# Sources : sources/game/instances-cite-defendue-de-mhach.md.
+# Le raid a six cartes (z2r2/01 à /06, 2048 × 2048, SizeFactor 200) ; le jeu ne rattache à la mission que la première.
+# Chaque rencontre est recadrée dans la carte de son étage (`salle.carte`). Les passages sont nommés à la fois par les
+# objectifs et par la carte ; les salles de boss sont déduites de l'ordre des objectifs et des salles nommées
+# ([?] dans les sources, ancre mhach-salles).
+#   Arachné mère : z2r2/01, cercle centré en 47.6, 40.7 ; Forgall : z2r2/02, 49.8, 43.4 ; Calofisteri : z2r2/06, 49.5, 46.7.
+#     Rayon ≈ 2,9 % : avec un recadrage de côté 10, la salle a un rayon de 29 % du cadre, et 1 % vaut environ un mètre du jeu.
+#   Ozma : z2r2/04, anneau et trois plates-formes, centre 50.8, 42.5 ; recadrage de côté 8 centré en 50.7, 42.3.
+# Pas de trajet : le parcours traverse cinq cartes et aucun guide lu ne le décrit.
+# Les schémas sont indicatifs : le côté de la lame, la place des fleurs, des toiles et des joueurs sont des exemples.
+# Équipes placées seulement chez Ozma (Gamer Escape : A à gauche, B au milieu, C à droite), lues en arrivant par le sud.
+slug: cite-defendue-de-mhach
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+brouillon: true
+
+difficultes:
+  normal:
+    mission: 168
+    deblocage:
+      - texte: "Chaque équipe compte 1 tank, 2 soigneurs et 5 DPS. C'est le deuxième des trois raids de la série Ombre de Mhach (The Shadow of Mhach)."
+        fiab: O
+        source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-deblocage"
+      - texte: "Il faut d'abord avoir fini le premier raid de la série, L'Arche du néant (The Void Ark), et la quête « À l'abordage ! » (To Rule the Skies)."
+        fiab: V
+        source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-deblocage"
+      - {quete: 67821}
+      - texte: "Niveau 60 et niveau d'objet moyen de 205 au moins. On s'inscrit par l'Outil de mission."
+        fiab: O
+        source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-deblocage"
+    boss:
+      - id: tourbieres
+        passage: true
+        nom: {fr: "les tourbières", en: "The Peat Bogs"}
+        salle: {x: 50, y: 57, cote: 24, carte: "z2r2/01"}
+        phases: [essentiel-raid, chemin-tourbieres]
+      - id: arachne-mere
+        nom: {fr: "Arachné mère", en: "Arachne Eve"}
+        salle: {x: 47.6, y: 40.7, cote: 10, carte: "z2r2/01"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [arachne-essentiel]
+          - titre: "Au sol"
+            phases: [arachne-attaques, arachne-projectile, arachne-enfouissement]
+          - titre: "Sur la toile"
+            phases: [arachne-toile, arachne-noeuds]
+          - titre: "De retour au sol"
+            phases: [arachne-regard, arachne-attraction]
+      - id: memorial
+        passage: true
+        nom: {fr: "le mémorial de Shatotto", en: "The Shatotto Memorial"}
+        salle: {x: 53, y: 58, cote: 28, carte: "z2r2/02"}
+        phases: [chemin-memorial]
+      - id: forgall
+        nom: {fr: "Forgall", en: "Forgall"}
+        salle: {x: 49.8, y: 43.4, cote: 10, carte: "z2r2/02"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [forgall-essentiel]
+          - titre: "Première phase"
+            phases: [forgall-depouilles, forgall-megiddo, forgall-rayon, forgall-marque, forgall-brume]
+          - titre: "Les trois renforts"
+            phases: [forgall-renforts]
+          - titre: "Après les renforts"
+            phases: [forgall-megamort, forgall-eruption, forgall-vent]
+      - id: couloir-de-securite
+        passage: true
+        nom: {fr: "le couloir de sécurité", en: "The Security Corridor"}
+        salle: {x: 61.8, y: 45.2, cote: 14, carte: "z2r2/03"}
+        phases: [couloir-cotes, couloir-bouclier]
+      - id: ozma
+        nom: {fr: "Ozma", en: "Ozma"}
+        salle: {x: 50.7, y: 42.3, cote: 8, carte: "z2r2/04"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [ozma-essentiel, ozma-plateformes]
+          - titre: "Les trois formes"
+            phases: [ozma-sphere, ozma-regroupement, ozma-pyramide, ozma-bombe, ozma-cube]
+          - titre: "Aspirés par Ozma"
+            phases: [ozma-echos, ozma-ombre]
+          - titre: "La fin"
+            phases: [ozma-fin]
+      - id: calofisteri
+        nom: {fr: "Calofisteri", en: "Calofisteri"}
+        salle: {x: 49.5, y: 46.7, cote: 10, carte: "z2r2/06"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [calofisteri-essentiel]
+          - titre: "Le combat"
+            phases: [calofisteri-coupe, calofisteri-extension, calofisteri-bijoux, calofisteri-fleurs, calofisteri-penetration, calofisteri-charge]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : ce qui fait échouer le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-essentiel"
+    consignes:
+      tank: {long: "À sa sortie, en 2016, ce raid à 24 passait pour difficile. Quatre erreurs peuvent tuer tout le monde ou presque : ne pas porter l'effet Zombification progressive pendant la Mégamort (Mega Death) de Forgall, rester hors du bouclier dans le couloir de sécurité, poser les météores d'Ozma trop près les uns des autres, et tarder à tuer l'ombre d'Ozma. Lisez « L'essentiel » avant chaque boss. Vous êtes le seul tank de votre équipe de 8 : restez avec elle.", court: "Lisez « L'essentiel » avant chaque boss"}
+      soin: {long: "À sa sortie, en 2016, ce raid à 24 passait pour difficile. Quatre erreurs peuvent tuer tout le monde ou presque : ne pas porter l'effet Zombification progressive pendant la Mégamort (Mega Death) de Forgall, rester hors du bouclier dans le couloir de sécurité, poser les météores d'Ozma trop près les uns des autres, et tarder à tuer l'ombre d'Ozma. Lisez « L'essentiel » avant chaque boss. Gardez Guérison (Esuna) sous la main : elle sert à chaque boss.", court: "Guérison (Esuna) sert à chaque boss"}
+      dps: {long: "À sa sortie, en 2016, ce raid à 24 passait pour difficile. Quatre erreurs peuvent tuer tout le monde ou presque : ne pas porter l'effet Zombification progressive pendant la Mégamort (Mega Death) de Forgall, rester hors du bouclier dans le couloir de sécurité, poser les météores d'Ozma trop près les uns des autres, et tarder à tuer l'ombre d'Ozma. Lisez « L'essentiel » avant chaque boss, et tuez toujours les renforts avant le boss.", court: "Les renforts d'abord, le boss ensuite"}
+
+  chemin-tourbieres:
+    titre: "Les tourbières"
+    quand: "Premier passage"
+    fiab: R
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-chemin"
+    consignes:
+      tank: {long: "Deux groupes de trois sarcosuchus (Sarcosuchus) : leur Morsure critique (Critical Bite) est un cône devant eux, sortez de la zone affichée. Viennent ensuite trois filles premières (First Daughter), qui frappent en ligne, et six araignées qui laissent une flaque de poison en mourant : ne restez pas dedans.", court: "Rassemblez ; sortez des flaques"}
+      soin: {long: "Deux groupes de trois sarcosuchus (Sarcosuchus), qui mordent en cône devant eux. Viennent ensuite trois filles premières (First Daughter), qui frappent en ligne, et six araignées qui laissent une flaque de poison en mourant : ne marchez pas dedans.", court: "Évitez les flaques des araignées"}
+      dps: {long: "Deux groupes de trois sarcosuchus (Sarcosuchus), qui mordent en cône devant eux : frappez-les de côté. Viennent ensuite trois filles premières (First Daughter), qui frappent en ligne, et six araignées qui laissent une flaque de poison en mourant : écartez-vous-en.", court: "Évitez les flaques des araignées"}
+
+  chemin-memorial:
+    titre: "Le mémorial de Shatotto"
+    quand: "Entre Arachné mère et Forgall"
+    fiab: R
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-chemin"
+    consignes:
+      tous: {long: "Trois groupes d'ennemis. Méfiez-vous des fantômes mhachois (Mhachi Ghost) : Démons intérieurs (Inner Demons) frappe autour d'eux et terrorise ceux qui sont pris dedans, Extra Ténèbres (Dark II) est un cône qui ralentit. Sortez des zones affichées.", court: "Fantômes : sortez des zones affichées"}
+
+  # --- Arachné mère
+  arachne-essentiel:
+    titre: "Arachné mère en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    consignes:
+      tous: {long: "Un repère orange sur vous ? Allez au bord de la salle : il y laisse une toile. Arachné mère disparaît sous terre et tout est aspiré vers le centre ? Montez sur une toile du bord et n'en bougez plus. Elle vous hisse sur sa grande toile ? Une équipe tue la petite araignée et saute dans le trou pour détruire les nœuds en bas ; les autres restent en haut et se mettent devant les orbes bleus.", court: "Aspirés ? Montez sur une toile du bord"}
+
+  arachne-attaques:
+    titre: "Les attaques courantes"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    consignes:
+      tank: {long: "Pointe ténébreuse (Dark Spike) frappe fort le tank qui tient Arachné mère : réduisez les dégâts. Aspersion de soie (Silken Spray) part de l'arrière d'Arachné mère : gardez son dos loin du groupe.", court: "Pointe ténébreuse : réduisez les dégâts"}
+      soin: {long: "Pointe ténébreuse (Dark Spike) frappe fort le tank : soignez-le. Ne restez pas derrière Arachné mère : Aspersion de soie (Silken Spray), un cône vers l'arrière, repousse et ralentit. Guérison (Esuna) enlève ce ralentissement.", court: "Jamais derrière elle ; soignez le tank"}
+      dps: {long: "Ne restez pas derrière Arachné mère : Aspersion de soie (Silken Spray), un cône vers l'arrière, repousse et ralentit. Placez-vous sur ses flancs.", court: "Sur ses flancs, jamais derrière elle"}
+
+  arachne-projectile:
+    titre: "Les cercles à écarter"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    consignes:
+      tous: {long: "Projectile collant (Sticky Wicket) : un grand cercle se pose sur plusieurs joueurs. Si c'est vous, écartez-vous des autres. Ceux qui sont pris ensemble restent immobilisés, reliés par des fils : si vous êtes libre, traversez les fils en courant pour les libérer.", court: "Cercle : écart ; fils : traversez-les"}
+
+  arachne-enfouissement:
+    titre: "Elle s'enfouit"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    schema:
+      dangers:
+        - {forme: cercle, x: 51, y: 50, r: 10}
+        - {forme: anneau, x: 51, y: 50, r_int: 10, r_ext: 20}
+        - {forme: anneau, x: 51, y: 50, r_int: 20, r_ext: 29}
+    consignes:
+      tous: {long: "Arachné mère s'enfonce dans le sol et des anneaux de plus en plus grands éclatent l'un après l'autre, du centre jusqu'au bord : sortez de chacun à son tour. Aussitôt après, un repère orange montre où elle va ressortir : éloignez-vous-en le plus possible.", court: "Anneaux, puis fuyez le repère orange"}
+
+  arachne-toile:
+    titre: "Rester sur la toile"
+    quand: "Quand elle hisse tout le monde"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    consignes:
+      tank: {long: "Tout le raid est hissé sur une toile géante. Marchez sur les fils clairs : les parties jaunes ralentissent et blessent. Mettez-vous sur la route des orbes bleus (éther de terre) pour qu'ils n'atteignent pas Arachné mère, qui frapperait plus fort. Les orbes violets se détruisent à coups d'attaques. Si vous restez en haut, continuez à tenir Arachné mère.", court: "Orbes bleus : devant ; violets : frappez"}
+      soin: {long: "Tout le raid est hissé sur une toile géante. Arachné mère lance sans arrêt Implosion, des dégâts sur tout le raid : soignez en continu. Marchez sur les fils clairs, car les parties jaunes ralentissent et blessent. Chaque orbe qui atteint Arachné mère rend Implosion plus forte : mettez-vous sur la route des bleus.", court: "Implosion : soignez tout le raid"}
+      dps: {long: "Tout le raid est hissé sur une toile géante. Marchez sur les fils clairs : les parties jaunes ralentissent et blessent. Tuez les orbes violets (éther de terre profonde) et mettez-vous sur la route des bleus (éther de terre) : chaque orbe qui atteint Arachné mère la rend plus forte.", court: "Tuez les violets, bloquez les bleus"}
+
+  arachne-noeuds:
+    titre: "Descendre détruire les nœuds"
+    quand: "Pendant la toile, pour une équipe"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    consignes:
+      tank: {long: "Une équipe tue l'araignée cracheuse (Spitting Spider) : sa mort ouvre un trou, qui se referme vite. Sautez dedans avec elle, prenez les vierges des toiles (Webmaiden) et aidez à détruire les nœuds connectifs (Keyknot) autour de la salle. Demandez quelle équipe descend : les guides de 2016 ne donnent pas la même. Un repère jaune en fleur, ou orange en sablier selon les guides, annonce que vous allez être remonté.", court: "En bas : prenez les vierges des toiles"}
+      soin: {long: "Une équipe tue l'araignée cracheuse (Spitting Spider) : sa mort ouvre un trou, qui se referme vite. Si c'est votre équipe, sautez avec elle et soignez-la pendant qu'elle détruit les nœuds connectifs (Keyknot). Sinon, restez en haut. Demandez quelle équipe descend : les guides de 2016 ne donnent pas la même. Un repère jaune en fleur, ou orange en sablier selon les guides, annonce que vous allez être remonté.", court: "Suivez votre équipe, en haut ou en bas"}
+      dps: {long: "Une équipe tue l'araignée cracheuse (Spitting Spider) : sa mort ouvre un trou, qui se referme vite. Si c'est la vôtre, sautez et détruisez tous les nœuds connectifs (Keyknot) autour de la salle : la toile cède et le combat reprend au sol. Demandez quelle équipe descend : les guides de 2016 ne donnent pas la même. Un repère jaune en fleur, ou orange en sablier selon les guides, annonce que vous allez être remonté.", court: "En bas : détruisez tous les nœuds"}
+
+  arachne-regard:
+    titre: "Se regrouper, se détourner"
+    quand: "Après la toile"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    consignes:
+      tous: {long: "Salve ténébreuse (Shadow Burst) : des dégâts à partager. Regroupez-vous sur le joueur marqué ; si c'est vous, restez au contact d'Arachné mère pour qu'on vous rejoigne. Fronde effrayante (Frond Affeared) : tournez le dos à Arachné mère avant la fin de l'incantation, sinon vous perdez le contrôle de votre personnage.", court: "Salve : groupés ; Fronde : dos tourné"}
+
+  arachne-attraction:
+    titre: "L'aspiration vers le centre"
+    quand: "Après la toile"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-arachne"
+    schema:
+      dangers:
+        - {forme: cercle, x: 51, y: 50, r: 16}
+      surs:
+        - {x: 51, y: 27, r: 6}
+        - {x: 31, y: 61, r: 6}
+        - {x: 71, y: 61, r: 6}
+      objets:
+        - {x: 51, y: 27, etiquette: "toile"}
+        - {x: 31, y: 61, etiquette: "toile"}
+        - {x: 71, y: 61, etiquette: "toile"}
+    consignes:
+      tous: {long: "Trois joueurs portent un repère orange : allez au bord, il y laisse une toile. Puis Arachné mère plonge et Attraction arachnéenne (the Widow's Kiss) aspire tout le monde vers le centre, où elle retombe avec Embûche (Pitfall), mortelle de près. Montez sur une toile du bord : elle vous retient. Vous y perdez un peu de vie, c'est normal : n'en sortez qu'après Embûche. Une toile trop proche du centre ne vous sauvera pas.", court: "Montez sur une toile du bord"}
+
+  # --- Forgall
+  forgall-essentiel:
+    titre: "Forgall : la règle qui s'inverse"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tous: {long: "Au début, évitez les flaques vertes : à force, elles vous changent en zombie. Après les trois renforts, c'est l'inverse : quand Forgall prépare Mégamort (Mega Death), entrez dans une flaque verte ou collez-vous à un orbe de brume pour prendre Zombification progressive (Gradual Zombification). Sans cet effet, on meurt.", court: "Mégamort : entrez dans une flaque verte"}
+
+  forgall-depouilles:
+    titre: "Les dépouilles et les flaques vertes"
+    quand: "Première phase"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tank: {long: "Des dépouilles (Shriveled Talon) se relèvent : prenez-les. Il faut les tuer avant la fin de l'incantation de Nécropurge (Necropurge), sinon elles explosent. Des flaques vertes apparaissent ensuite : restez dehors, car plusieurs doses vous changent en zombie qui attaque ses alliés.", court: "Prenez les dépouilles ; hors des flaques"}
+      soin: {long: "Des dépouilles (Shriveled Talon) se relèvent : si elles vivent encore à la fin de l'incantation de Nécropurge (Necropurge), elles explosent et blessent lourdement. Des flaques vertes apparaissent ensuite : restez dehors, car plusieurs doses vous changent en zombie qui attaque ses alliés.", court: "Hors des flaques vertes"}
+      dps: {long: "Des dépouilles (Shriveled Talon) se relèvent : tuez-les avant la fin de l'incantation de Nécropurge (Necropurge), sinon elles explosent. Des flaques vertes apparaissent ensuite : restez dehors, car plusieurs doses vous changent en zombie qui attaque ses alliés.", court: "Tuez les dépouilles avant Nécropurge"}
+
+  forgall-megiddo:
+    titre: "Flamme de Megiddo"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tous: {long: "Flamme de Megiddo (Megiddo Flame) : de larges bandes partent de Forgall et traversent la salle. Sortez-en tout de suite, elles peuvent tuer. Elles tombent aussi pendant les colonnes de lumière et les flaques de feu : la bande d'abord, le reste ensuite.", court: "Larges bandes : sortez-en tout de suite"}
+
+  forgall-rayon:
+    titre: "Un joueur dans chaque colonne de lumière"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tous: {long: "Rayon punitif (Punishing Ray) : de petits cercles roses surmontés d'un rayon violet apparaissent dans la salle. Il faut un joueur dans chacun ; chaque cercle vide blesse tout le raid. On y perd un peu de vie, c'est normal. Si une large bande de Flamme de Megiddo (Megiddo Flame) couvre le cercle, laissez-la passer avant d'entrer.", court: "Rayons violets : un joueur dans chacun"}
+
+  forgall-marque:
+    titre: "La marque rouge"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tous: {long: "Marque des déchus (Brand of the Fallen) : une grosse flèche rouge apparaît sur plusieurs joueurs. Si vous l'avez, rejoignez tout de suite les autres joueurs marqués ; un guide de 2016 donne rendez-vous au milieu de la salle. Plus vous êtes loin d'eux, plus vous avez mal, et trop loin vous finissez en crapaud.", court: "Flèche rouge : rejoignez les marqués"}
+
+  forgall-brume:
+    titre: "Brume maléfique"
+    quand: "Première phase"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tank: {long: "Brume maléfique (Evil Mist) blesse tout le raid et laisse des orbes de brume. À ce stade du combat, restez loin d'eux : ils éclatent et donnent Zombification progressive.", court: "Loin des orbes de brume"}
+      soin: {long: "Brume maléfique (Evil Mist) blesse tout le raid : soignez. Elle laisse des orbes de brume : à ce stade du combat, restez loin d'eux, ils éclatent et donnent Zombification progressive.", court: "Soignez le raid ; loin des orbes"}
+      dps: {long: "Brume maléfique (Evil Mist) blesse tout le raid et laisse des orbes de brume. À ce stade du combat, restez loin d'eux : ils éclatent et donnent Zombification progressive.", court: "Loin des orbes de brume"}
+
+  forgall-renforts:
+    titre: "La succube, le haagenti, le dahaka"
+    quand: "Intermède, une fois"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tank: {long: "Trois renforts à prendre et à tenir. On les tue dans cet ordre : la succube d'abord, le haagenti ensuite, le dahaka à la fin. Étourdissez la succube quand elle incante Brume lugubre (Beguiling Mist), qui fait marcher les joueurs vers elle. Tournez le dos au haagenti pendant Rayon mortel (Mortal Ray). Les colonnes de lumière continuent : il faut toujours quelqu'un dedans.", court: "Étourdissez la succube sur sa Brume"}
+      soin: {long: "Trois renforts, à tuer dans cet ordre : la succube, le haagenti, le dahaka. Quand le haagenti incante Rayon mortel (Mortal Ray), tournez-lui le dos. Ceux qui l'ont regardé reçoivent Glas (Doom), un compte à rebours mortel : enlevez-le tout de suite avec Guérison (Esuna). Brume lugubre (Beguiling Mist), de la succube, fait marcher les joueurs malgré eux. Une fois les trois morts, Explosion de mana (Mana Explosion) blesse tout le raid : soignez.", court: "Glas (Doom) : Guérison tout de suite"}
+      dps: {long: "Trois renforts, à tuer dans cet ordre : la succube, le haagenti, le dahaka. Étourdissez la succube si vous le pouvez quand elle incante Brume lugubre (Beguiling Mist), qui fait marcher les joueurs vers elle. Tournez le dos au haagenti pendant Rayon mortel (Mortal Ray), sinon vous recevez un compte à rebours mortel.", court: "Succube, haagenti, puis dahaka"}
+
+  forgall-megamort:
+    titre: "Mégamort"
+    quand: "Après les renforts, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tous: {long: "Mégamort (Mega Death), une incantation de 11 secondes, tue tous ceux qui n'ont pas Zombification progressive. Une dose suffit : entrez dans une flaque verte, ou tenez-vous contre un orbe de brume dès qu'il apparaît, sans attendre la fin de l'incantation. D'après deux guides sur trois, les flaques naissent là où sont les corps au sol : repérez-en un d'avance. Un joueur déjà changé en zombie survit aussi.", court: "Mégamort : vite, dans une flaque verte"}
+
+  forgall-eruption:
+    titre: "Les flaques de feu"
+    quand: "Après les renforts"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tous: {long: "Éruption ténébreuse (Dark Eruption) : trois joueurs portent un repère et le feu tombe plusieurs fois sous leurs pieds. Si c'est vous, éloignez-vous du groupe et marchez sans vous arrêter. Ne confondez pas avec la grosse flèche rouge, qui demande au contraire de se regrouper.", court: "Feu sous vous : à l'écart, en marchant"}
+
+  forgall-vent:
+    titre: "Vent infernal"
+    quand: "Après les renforts"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-forgall"
+    consignes:
+      tank: {long: "Vent infernal (Hell Wind) laisse tout le monde avec très peu de vie, sans qu'on puisse l'éviter. Évitez les attaques au sol en attendant les soins ; les colonnes de lumière, elles, doivent toujours être occupées.", court: "Presque plus de vie : attendez les soins"}
+      soin: {long: "Vent infernal (Hell Wind), 5 secondes d'incantation, laisse tout le monde avec très peu de vie. Lancez aussitôt vos plus gros soins de groupe : il faut être prêt pour l'attaque suivante.", court: "Gros soins de groupe juste après"}
+      dps: {long: "Vent infernal (Hell Wind) laisse tout le monde avec très peu de vie, sans qu'on puisse l'éviter. Restez à portée des soigneurs et évitez les attaques au sol ; les colonnes de lumière, elles, doivent toujours être occupées.", court: "Restez près des soigneurs"}
+
+  # --- Couloir de sécurité
+  couloir-cotes:
+    titre: "Une équipe de chaque côté"
+    quand: "Entre Forgall et Ozma"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-couloir"
+    schema:
+      boss: {x: 50, y: 52}
+      objets:
+        - {x: 39, y: 32, etiquette: "côté"}
+        - {x: 62, y: 70, etiquette: "côté"}
+    consignes:
+      tank: {long: "Un gardien de pierre, la pierre tombale (Headstone), tient la salle centrale. Les trois équipes se répartissent : une au centre, une dans chaque salle latérale. Au centre, tenez la pierre tombale. Sur les côtés, un feu du néant (Void Fire) apparaît, puis une parthénope (Parthenope) que le tank de l'équipe prend ; un mur ferme la salle jusqu'à ce que les parthénopes soient mortes.", court: "Centre : la pierre ; côté : parthénope"}
+      soin: {long: "Un gardien de pierre, la pierre tombale (Headstone), tient la salle centrale. Les trois équipes se répartissent : une au centre, une dans chaque salle latérale. Entrez avec la vôtre sans traîner : un mur ferme chaque salle latérale jusqu'à la mort des ennemis qui y sont.", court: "Entrez à temps avec votre équipe"}
+      dps: {long: "Un gardien de pierre, la pierre tombale (Headstone), tient la salle centrale. Les trois équipes se répartissent : une au centre, une dans chaque salle latérale. Sur les côtés, détruisez vite le feu du néant (Void Fire), avant la fin de Grande explosion (Big Burst), puis la parthénope (Parthenope).", court: "Le feu d'abord, la parthénope ensuite"}
+
+  couloir-bouclier:
+    titre: "Les trois cercles rouges et le bouclier"
+    quand: "Épigraphe embrasé"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-couloir"
+    schema:
+      surs: [{x: 50, y: 52, r: 12}]
+      objets:
+        - {x: 39, y: 32, etiquette: "cercle"}
+        - {x: 50, y: 52, etiquette: "cercle"}
+        - {x: 62, y: 70, etiquette: "cercle"}
+      fleches: [[41, 36, 47, 46], [60, 66, 53, 58]]
+    consignes:
+      tous: {long: "Quand la pierre tombale incante Épigraphe embrasé (Flaring Epigraph), pendant 30 secondes, un joueur marche sur le cercle rouge de chaque salle : un à gauche, un à droite, un au centre. Un bouclier se lève alors au centre. Tout le raid court dedans : dehors, on meurt.", court: "3 cercles rouges, puis tous au centre"}
+
+  # --- Ozma
+  ozma-essentiel:
+    titre: "Ozma : regardez sa forme"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    consignes:
+      tous: {long: "D'après un guide, le jeu n'affiche pas la zone des attaques liées à sa forme : c'est la forme qu'il faut regarder. Pyramide : quittez la plate-forme, allez sur l'anneau. Cube : quittez l'anneau, collez-vous à Ozma sur la plate-forme. Sphère : c'est le moment de frapper, et les joueurs marqués vont poser leur météore loin des autres. Attention au bord : aucun mur ne vous retient, et tomber tue.", court: "Pyramide : anneau. Cube : près d'Ozma"}
+
+  ozma-plateformes:
+    titre: "La plate-forme de votre équipe"
+    quand: "Avant de lancer le combat"
+    fiab: R
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    schema:
+      boss: {x: 51, y: 53}
+      equipes: {A: [[25, 38]], B: [[51, 82]], C: [[77, 38]]}
+    consignes:
+      tous: {long: "Trois plates-formes rectangulaires, reliées par un anneau étroit : une par équipe. Gagnez la vôtre avant le début du combat et revenez-y après chaque déplacement.", court: "Chaque équipe sur sa plate-forme"}
+    equipes:
+      A: {long: "D'après Gamer Escape, votre plate-forme est celle de gauche en arrivant, face à Ozma.", court: "plate-forme de gauche"}
+      B: {long: "D'après Gamer Escape, vous restez sur celle du milieu, par où l'on arrive.", court: "plate-forme du milieu"}
+      C: {long: "D'après Gamer Escape, votre plate-forme est celle de droite en arrivant, face à Ozma.", court: "plate-forme de droite"}
+
+  ozma-sphere:
+    titre: "Sphère : poser les météores"
+    quand: "Forme de départ, puis entre les autres"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    schema:
+      boss: {x: 51, y: 53}
+      objets:
+        - {x: 27, y: 67, etiquette: "météore"}
+        - {x: 51, y: 26, etiquette: "météore"}
+        - {x: 75, y: 67, etiquette: "météore"}
+    consignes:
+      tank: {long: "Un joueur par équipe porte un grand cercle sombre. Si c'est vous, posez-le sur l'anneau, à gauche de votre plate-forme en regardant Ozma (consigne de deux guides sur trois), puis éloignez-vous. Deux météores trop proches explosent ensemble et peuvent tuer tout le raid. Un fragment de singularité (Singularity Fragment) naît du météore de votre équipe : prenez-le.", court: "Prenez le fragment de votre équipe"}
+      soin: {long: "Un joueur par équipe porte un grand cercle sombre. Si c'est vous, posez-le sur l'anneau, à gauche de votre plate-forme en regardant Ozma (consigne de deux guides sur trois), puis éloignez-vous. Deux météores trop proches explosent ensemble et peuvent tuer tout le raid. Plus on est près d'un météore, plus il blesse : soignez l'équipe juste après.", court: "Météore à gauche ; soignez après"}
+      dps: {long: "Ozma ne se protège pas sous cette forme : frappez fort. Un joueur par équipe porte un grand cercle sombre. Si c'est vous, posez-le sur l'anneau, à gauche de votre plate-forme en regardant Ozma (consigne de deux guides sur trois), puis éloignez-vous. Deux météores trop proches peuvent tuer tout le raid. Tuez vite le fragment de singularité (Singularity Fragment) qui en sort.", court: "Météore à gauche, puis tuez le fragment"}
+
+  ozma-regroupement:
+    titre: "Le repère de regroupement"
+    quand: "Sous la forme de sphère"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    consignes:
+      tous: {long: "Un repère de regroupement apparaît sur un joueur : rejoignez-le pour partager les dégâts de Météore (Meteor). Le choc vous rend ensuite plus sensible à la magie : en subir un second avec cet effet tue. C'est pour cela qu'il ne faut pas faire traîner le combat.", court: "Regroupez-vous pour partager Météore"}
+
+  ozma-pyramide:
+    titre: "Pyramide : tous sur l'anneau"
+    quand: "Dès qu'il devient pyramide"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    schema:
+      boss: {x: 51, y: 53}
+      dangers:
+        - {forme: bande, x1: 51, y1: 66, x2: 51, y2: 97, largeur: 12}
+        - {forme: bande, x1: 40, y1: 47, x2: 13, y2: 31, largeur: 12}
+        - {forme: bande, x1: 62, y1: 47, x2: 89, y2: 31, largeur: 12}
+      surs:
+        - {x: 51, y: 26, r: 5}
+        - {x: 27, y: 67, r: 5}
+        - {x: 75, y: 67, r: 5}
+    consignes:
+      tank: {long: "Quittez aussitôt la plate-forme pour l'anneau, à gauche ou à droite : un large rayon balaie les trois plates-formes. Revenez ensuite, en gardant vos distances avec les autres : des éclairs frappent des joueurs au hasard et leur saignement se transmet aux voisins.", court: "Sur l'anneau, puis restez écartés"}
+      soin: {long: "Quittez aussitôt la plate-forme pour l'anneau, à gauche ou à droite : un large rayon balaie les trois plates-formes. Ensuite, des éclairs donnent Saignement (Bleeding), qui se transmet aux voisins et s'aggrave : enlevez-le vite avec Guérison (Esuna), comme le poison laissé par le rayon.", court: "Anneau ; puis Guérison sur Saignement"}
+      dps: {long: "Quittez aussitôt la plate-forme pour l'anneau, à gauche ou à droite : un large rayon balaie les trois plates-formes. Revenez ensuite, en gardant vos distances avec les autres : des éclairs frappent des joueurs au hasard et leur saignement se transmet aux voisins.", court: "Sur l'anneau, puis restez écartés"}
+
+  ozma-bombe:
+    titre: "Bombe accélératrice : ne plus bouger"
+    quand: "Surtout sous la forme de pyramide"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    consignes:
+      tous: {long: "Bombe accélératrice (Acceleration Bomb) : un dé apparaît au-dessus de votre tête et compte à rebours. Repérez d'avance, dans vos raccourcis, la touche qui rengaine l'arme. À 3, rengainez pour couper les attaques automatiques, puis ne faites plus rien : ni pas, ni action, ni changement de cible. Bouger à zéro blesse très lourdement ou tue.", court: "Dé à 3 : arme rengainée, plus un geste"}
+
+  ozma-cube:
+    titre: "Cube : tous contre Ozma"
+    quand: "Dès qu'il devient cube"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    schema:
+      boss: {x: 51, y: 53}
+      dangers:
+        - {forme: anneau, x: 51, y: 53, r_int: 22, r_ext: 44}
+      surs:
+        - {x: 51, y: 71, r: 4}
+        - {x: 35, y: 44, r: 4}
+        - {x: 67, y: 44, r: 4}
+    consignes:
+      tank: {long: "Avancez au bout de la plate-forme, tout contre Ozma : l'anneau entier est frappé. Aussitôt après, écartez-vous de votre équipe, car un rayon vous vise et touche tous ceux qui sont sur sa route. Allez ensuite sur l'anneau, à droite de la plate-forme, pour encaisser les sphères d'Ozma (Ozmasphere) avant qu'elles n'atteignent les autres : elles frappent fort, réduisez les dégâts.", court: "Contre Ozma, puis seul face aux orbes"}
+      soin: {long: "Avancez au bout de la plate-forme, tout contre Ozma : l'anneau entier est frappé. Laissez ensuite le tank s'écarter et ne le suivez pas : un rayon le vise. Il encaisse les sphères d'Ozma (Ozmasphere), qui frappent très fort : soignez-le sans arrêt. Miracle (Holy) repousse un peu : restez loin du vide.", court: "Contre Ozma ; soignez le tank isolé"}
+      dps: {long: "Avancez au bout de la plate-forme, tout contre Ozma : l'anneau entier est frappé. Laissez ensuite le tank s'écarter et ne le suivez pas : un rayon le vise. Miracle (Holy) repousse un peu : restez près d'Ozma, loin du vide. Sous cette forme, il subit moins de dégâts.", court: "Contre Ozma, à l'écart du tank"}
+
+  ozma-echos:
+    titre: "Trois plates-formes, trois échos"
+    quand: "Après Trou noir"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    consignes:
+      tank: {long: "Trou noir (Black Hole) aspire tout le monde et chaque équipe arrive sur sa plate-forme, face à un écho de singularité (Singularity Echo). Un compte à rebours commence. Prenez les ennemis qui apparaissent. Un joueur de l'équipe doit rester sur le cercle au sol tant qu'il est allumé : c'est lui qui permet à une autre équipe de blesser son écho. Tout est mort ? Sautez en bas.", court: "Prenez les ennemis ; cercle occupé"}
+      soin: {long: "Trou noir (Black Hole) aspire tout le monde et chaque équipe arrive sur sa plate-forme, face à un écho de singularité (Singularity Echo). Un compte à rebours commence. Un joueur de l'équipe doit rester sur le cercle au sol tant qu'il est allumé : c'est lui qui permet à une autre équipe de blesser son écho. Si personne n'y va, allez-y. Tout est mort ? Sautez en bas.", court: "Personne sur le cercle ? Allez-y"}
+      dps: {long: "Trou noir (Black Hole) aspire tout le monde et chaque équipe arrive sur sa plate-forme, face à un écho de singularité (Singularity Echo). Un compte à rebours commence : tuez l'écho, puis les ennemis, et sautez en bas. Un joueur doit rester sur le cercle au sol tant qu'il est allumé : c'est lui qui permet à une autre équipe de blesser son écho.", court: "Tuez l'écho ; un joueur sur le cercle"}
+
+  ozma-ombre:
+    titre: "L'ombre d'Ozma"
+    quand: "En bas, avant Fin du monde"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    consignes:
+      tous: {long: "Tuez l'ombre d'Ozma (Ozmashade) avant Fin du monde (Doomsday), qui anéantit le raid. Érosion (Assimilation) : tournez-lui le dos ; si l'effet vous prend quand même, gardez le dos tourné jusqu'à ce qu'il parte, sinon une geôle vous enferme et les autres doivent la briser. Un cercle sur vous : posez-le contre un bord, loin des autres. L'ombre morte, courez au centre dans le portail : vous avez une trentaine de secondes.", court: "Érosion : dos tourné ; puis le portail"}
+
+  ozma-fin:
+    titre: "Six météores au lieu de trois"
+    quand: "De retour sur l'anneau"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-ozma"
+    schema:
+      boss: {x: 51, y: 53}
+      objets:
+        - {x: 27, y: 67, etiquette: "météore"}
+        - {x: 51, y: 26, etiquette: "météore"}
+        - {x: 75, y: 67, etiquette: "météore"}
+        - {x: 51, y: 94, etiquette: "météore"}
+        - {x: 16, y: 33, etiquette: "météore"}
+        - {x: 86, y: 33, etiquette: "météore"}
+    consignes:
+      tank: {long: "Les trois formes reviennent, avec deux joueurs marqués par équipe : l'un pose son météore sur l'anneau, à gauche, l'autre au fond de la plate-forme, à l'opposé d'Ozma. Ne tombez pas : un météore dont le porteur tombe se pose au fond, sur l'autre. Le reste de l'équipe attend au bout de la plate-forme, près d'Ozma. Prenez ensuite les deux fragments.", court: "Un à gauche, un au fond ; 2 fragments"}
+      soin: {long: "Les trois formes reviennent, avec deux joueurs marqués par équipe : l'un pose son météore sur l'anneau, à gauche, l'autre au fond de la plate-forme, à l'opposé d'Ozma. Ne tombez pas : un météore dont le porteur tombe se pose au fond, sur l'autre. Le reste de l'équipe attend au bout de la plate-forme, près d'Ozma. Six météores tombent : préparez vos soins de groupe.", court: "Un à gauche, un au fond ; soins prêts"}
+      dps: {long: "Les trois formes reviennent, avec deux joueurs marqués par équipe : l'un pose son météore sur l'anneau, à gauche, l'autre au fond de la plate-forme, à l'opposé d'Ozma. Ne tombez pas : un météore dont le porteur tombe se pose au fond, sur l'autre. Le reste de l'équipe attend au bout de la plate-forme, près d'Ozma. Tuez les deux fragments, puis Ozma, avant le second Météore partagé.", court: "Un à gauche, un au fond ; tuez vite"}
+
+  # --- Calofisteri
+  calofisteri-essentiel:
+    titre: "Calofisteri : regardez ses cheveux"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    consignes:
+      tous: {long: "Ses cheveux deviennent une lame, à sa gauche ou à sa droite ? Passez de l'autre côté. Des bijoux flottent dans la salle ? Tuez les petits d'abord, puis les grands. Des fleurs sortent du sol ? Collez-vous au pied de la hache, fuyez les bulbes.", court: "Lame : autre côté ; hache : collez-vous"}
+
+  calofisteri-coupe:
+    titre: "La lame d'un côté"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    schema:
+      boss: {x: 51, y: 49}
+      dangers:
+        - {forme: cone, x: 51, y: 49, angle: 90, ouverture: 180, rayon: 29}
+      surs: [{x: 36, y: 49, r: 8}]
+    consignes:
+      tank: {long: "Coupe de cheveux (Haircut) balaie toute la moitié de la salle où se trouve la lame. Gardez Calofisteri au milieu : contre un bord, il ne resterait presque plus de place sûre. Si vous êtes rapide, pivotez-la pour envoyer la lame loin du groupe. Son attaque de base frappe devant elle : ne la tournez pas face au raid.", court: "Au milieu ; lame tournée loin du raid"}
+      soin: {long: "Coupe de cheveux (Haircut) balaie toute la moitié de la salle où se trouve la lame : passez de l'autre côté dès que ses cheveux changent. Les joueurs touchés saignent beaucoup : enlevez Blessure physique (Flesh Wound) avec Guérison (Esuna).", court: "Autre côté ; Guérison sur les blessés"}
+      dps: {long: "Coupe de cheveux (Haircut) balaie toute la moitié de la salle où se trouve la lame : passez de l'autre côté dès que ses cheveux changent. Ne restez pas non plus devant elle : son attaque de base touche tous ceux qui s'y trouvent.", court: "Du côté sans lame, jamais devant"}
+
+  calofisteri-extension:
+    titre: "Le piège de cheveux"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    consignes:
+      tank: {long: "Extension pose au sol une petite zone violette : passer à côté suffit à la déclencher, et elle happe tous les joueurs proches. Faites un large détour. Si quelqu'un est pris, aidez à détruire l'emmêlement (Entanglement).", court: "Large détour autour du violet"}
+      soin: {long: "Extension pose au sol une petite zone violette : passer à côté suffit à la déclencher, et elle happe tous les joueurs proches. Faites un large détour. Les joueurs pris meurent si l'emmêlement (Entanglement) n'est pas détruit à temps.", court: "Large détour autour du violet"}
+      dps: {long: "Extension pose au sol une petite zone violette : passer à côté suffit à la déclencher, et elle happe tous les joueurs proches. Si quelqu'un est pris, lâchez tout et détruisez l'emmêlement (Entanglement) avant Étranglement (Garrote), une incantation de 7 secondes qui tue les prisonniers.", court: "Joueur pris : détruisez l'emmêlement"}
+
+  calofisteri-bijoux:
+    titre: "Les bijoux"
+    quand: "Deuxième phase"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    consignes:
+      tank: {long: "Des bijoux, petits et grands, se chargent en flottant. Frappez les petits d'abord, puis les grands : chaque charge terminée renforce Danse effrénée (Dancing Mad), qui touche tout le raid. Si un laser vous poursuit, courez le long du bord sans traverser le groupe.", court: "Petits bijoux, puis grands"}
+      soin: {long: "Des bijoux, petits et grands, se chargent en flottant. Chaque charge terminée renforce Danse effrénée (Dancing Mad), qui touche tout le raid : remontez la vie de tous avant. Si un laser vous poursuit, courez le long du bord sans traverser le groupe.", court: "Vie de tous au plus haut avant la Danse"}
+      dps: {long: "Des bijoux, petits et grands, se chargent en flottant. Tuez les petits d'abord, leur charge finit plus tôt, puis les grands : chaque charge terminée renforce Danse effrénée (Dancing Mad), qui touche tout le raid. Si un laser vous poursuit, courez le long du bord sans traverser le groupe.", court: "Petits bijoux, puis grands"}
+
+  calofisteri-fleurs:
+    titre: "Les fleurs : hache, bulbe, lame"
+    quand: "Deuxième phase"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    schema:
+      boss: {x: 51, y: 49}
+      dangers:
+        - {forme: anneau, x: 35, y: 52, r_int: 5, r_ext: 13}
+        - {forme: cercle, x: 65, y: 40, r: 11}
+        - {forme: cercle, x: 55, y: 66, r: 11}
+      surs: [{x: 35, y: 52, r: 5}]
+      objets:
+        - {x: 35, y: 52, etiquette: "hache"}
+        - {x: 65, y: 40, etiquette: "bulbe"}
+        - {x: 55, y: 66, etiquette: "bulbe"}
+    consignes:
+      tous: {long: "Ses mèches sortent du sol en forme de fleurs, qu'on ne peut pas attaquer. La hache frappe tout autour d'elle sauf à son pied : collez-vous à sa tige. Le bulbe projette ceux qui sont près de lui : éloignez-vous. Au bord de la salle, une mèche en forme de lame tire un trait tout droit jusqu'à l'autre bord : ne restez pas dans son axe.", court: "Collé à la hache, loin des bulbes"}
+
+  calofisteri-penetration:
+    titre: "Regarder ou tourner le dos"
+    quand: "Quand elle incante Pénétration"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    consignes:
+      tous: {long: "Pénétration (Penetration), 5 secondes d'incantation, avec des bulbes dans la salle. Si vous regardez Calofisteri, elle vous attire vers elle ; si vous lui tournez le dos, elle vous repousse. Cherchez l'endroit sans bulbe et choisissez. Le plus souvent : dos tourné, un espace vide devant vous.", court: "Dos tourné, un espace vide devant vous"}
+
+  calofisteri-charge:
+    titre: "La charge vers le mur"
+    quand: "Deuxième phase"
+    fiab: V
+    source: "sources/game/instances-cite-defendue-de-mhach.md#mhach-calofisteri"
+    schema:
+      boss: {x: 51, y: 49}
+      dangers:
+        - {forme: bande, x1: 51, y1: 49, x2: 51, y2: 20, largeur: 10}
+      surs: [{x: 51, y: 62, r: 7}]
+      fleches: [[51, 45, 51, 25]]
+    consignes:
+      tank: {long: "Charge des profondeurs (Depth Charge) : elle fonce droit devant elle jusqu'au mur, puis enchaîne avec Coupe de cheveux (Haircut). Restez derrière elle, regardez de quel côté est la lame, puis ramenez-la au milieu de la salle.", court: "Derrière elle, puis ramenez-la au milieu"}
+      soin: {long: "Charge des profondeurs (Depth Charge) : elle fonce droit devant elle jusqu'au mur, puis enchaîne avec Coupe de cheveux (Haircut). Restez derrière elle et passez tout de suite du côté sans lame : on voit la lame avant même la charge.", court: "Derrière elle, du côté sans lame"}
+      dps: {long: "Charge des profondeurs (Depth Charge) : elle fonce droit devant elle jusqu'au mur, puis enchaîne avec Coupe de cheveux (Haircut). Restez derrière elle et passez tout de suite du côté sans lame : on voit la lame avant même la charge.", court: "Derrière elle, du côté sans lame"}
