@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour", "game.instances.arbre-du-jugement.carrefour", "game.instances.briseur-de-marees.carrefour", "game.instances.thok-ast-thok.carrefour", "game.instances.reacteur-de-singularite.carrefour", "game.instances.immensite-bleue.carrefour", "game.instances.derniere-avancee-de-la-foi.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.defis.types-de-defis", "game.extensions.heavensward.carrefour", "game.systemes.defis.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour", "game.instances.lisiere-de-ronces.carrefour", "game.instances.amphitheatre-d-akh-afah.carrefour", "game.instances.chrysalide.carrefour", "game.instances.arbre-du-jugement.carrefour", "game.instances.briseur-de-marees.carrefour", "game.instances.thok-ast-thok.carrefour", "game.instances.reacteur-de-singularite.carrefour", "game.instances.immensite-bleue.carrefour", "game.instances.derniere-avancee-de-la-foi.carrefour", "game.instances.unite-de-contention-s1p7.carrefour"]
 ---
 
 Liste des défis (*trials*) des deux premières extensions, patch 7.58. Les défis à 4 joueurs (Ifrit, Titan, Garuda, Porta Decumana) peuvent se faire avec des Renforts (*Duty Support*) ; tous les autres à 8 `[R]`.
@@ -64,6 +64,7 @@ Le site guide Le Cratère des tisons (extrême) : [[game.instances.cratere-des-t
 ### Défis normaux et brutaux
 Le site guide Thok ast Thok, en brutal et en extrême : [[game.instances.thok-ast-thok.carrefour]].
 Le site guide L'Immensité bleue, en brutal et en extrême : [[game.instances.immensite-bleue.carrefour]].
+Le site guide l'Unité de contention S1P7, en normal et en extrême : [[game.instances.unite-de-contention-s1p7.carrefour]].
 
 Il guide aussi le Réacteur de singularité et le règne de Thordan, sa version extrême : [[game.instances.reacteur-de-singularite.carrefour]].
 
