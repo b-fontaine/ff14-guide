@@ -1,0 +1,300 @@
+# La Muraille de Baelsar : donjon d'épopée de niveau 60 (IL 230), Heavensward (patch 3.5), une seule version.
+# Sources : sources/game/instances-muraille-de-baelsar.md (muraille-de-baelsar-noms, -normal, -spoiler).
+# Le patch 6.3 a ouvert le donjon aux Renforts et « ajusté » un seul combat, le dernier. Deux guides ont été revus
+# juste après (Thonky, TheGamer, janvier 2023) : ils font foi pour ce combat.
+# Pas de spoiler : dans le jeu en français, aucun objectif ne nomme le dernier adversaire ; la fiche ne le nomme pas
+# non plus, et `nom.en` répète `nom.fr` pour que la page n'affiche pas de nom anglais. Son nom est dans le fichier de
+# sources, sous « muraille-de-baelsar-spoiler ». Les noms d'attaques sont ceux que le jeu affiche.
+# Quatre cartes (f1da/01 à /04, 2048 × 2048, SizeFactor 200) : le format n'admet qu'un trajet, sur une seule carte. Il
+# est tracé sur la première, de l'entrée au premier boss, et lu sur la carte : aucun guide ne décrit le chemin, « ? ».
+# Salles : aucune source ne donne les coordonnées des boss. Ils sont placés aux trois repères de lieu à icône des cartes
+# (Via Praetoria, Hangar magitek, Terrain d'atterrissage) : à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle. La taille des cercles, lignes et cônes suit
+# les données du jeu (1 unité ≈ 1,22 % du recadrage) ; leur place, leur nombre et leur orientation ne viennent
+# d'aucune source, sauf mention.
+brouillon: true
+slug: muraille-de-baelsar
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 219
+    renforts: true
+    deblocage:
+      - {quete: 67890}
+      - {texte: "L'entrée est en Forêt de l'est (East Shroud), vers 22.3, 31.3.", fiab: R, source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"}
+      - {texte: "Une scène importante suit le donjon : gardez un peu de temps devant vous pour la regarder tranquillement.", fiab: R, source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"}
+    trajet:
+      points:
+        - [45.4, 35.0]   # 0 bout nord de la carte : entrée supposée
+        - [45.5, 39.3]   # 1 première porte
+        - [46.7, 40.9]
+        - [49.7, 41.7]
+        - [52.1, 42.4]   # 4 deuxième porte
+        - [53.7, 43.0]
+        - [53.7, 45.8]   # 6 passage vers le sud
+        - [52.5, 47.1]
+        - [47.9, 47.1]
+        - [47.8, 48.4]   # 9 porte de la grande salle
+        - [49.2, 50.6]
+        - [50.7, 54.8]
+        - [50.8, 57.6]   # 12 couloir
+        - [50.8, 60.3]   # 13 Via Praetoria : le prédateur magitek
+        - [55.0, 60.2]   # 14 passage vers la Strate extérieure (carte suivante)
+      consignes:
+        tous: "Les barrières s'ouvrent avec des clefs : des ennemis vaincus laissent tomber une clef d'identification impériale (Imperial Identification Key). Ramassez-la, puis n'importe quel joueur peut ouvrir le terminal de sécurité (Security Terminal) qui bloque le passage. Des armures aériennes magitek (Magitek Sky Armor) s'enchaînent à un joueur au hasard et le blessent sans arrêt ; le tank ne peut pas les attirer : tuez-les en premier. Un guide conseille aussi de tuer tôt les sagittarius de la 3e cohorte (3rd Cohort Sagittarius), qui blessent de loin. Le donjon a quatre cartes qui se suivent, celle-ci est la première ; le tracé est lu sur la carte, sans guide pour le confirmer. La deuxième est une petite salle, où il faut sans doute éliminer tous les ennemis ; la troisième mène au deuxième boss ; la quatrième, le Chemin de ronde, au dernier. Un vaisseau magitek (Magitek Gunship) peut y lâcher des bombes : sortez des cercles au sol."
+      fiab: "?"
+      source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    boss:
+      - id: predateur-magitek
+        nom: {fr: "Le prédateur magitek", en: "Magitek Predator"}
+        # Via Praetoria : salle carrée du sud de la carte f1da/01, repère officiel en 51.0, 60.4 ; x 48.9 à 52.7,
+        # y 58.3 à 62.2 ; dans le recadrage, x 26 à 74, y 26 à 74. À confirmer en jeu.
+        salle: {x: 50.8, y: 60.3, cote: 8}
+        point: 13
+        phases: [p-coups, p-armures, p-missiles]
+      - id: arme-blindee
+        nom: {fr: "L'arme blindée", en: "Armored Weapon"}
+        # Hangar magitek : salle carrée de la carte f1da/03, repère officiel en 47.9, 50.0 ; mêmes proportions.
+        salle: {x: 47.9, y: 50.0, cote: 8, carte: "f1da/03"}
+        phases: [a-roquettes, a-brouilleur, a-laser, a-drones, a-renforts]
+      - id: dernier-adversaire
+        nom: {fr: "Le dernier adversaire", en: "Le dernier adversaire"}
+        # Terrain d'atterrissage : salle ronde du sud de la carte f1da/04, repère officiel en 50.8, 59.5 ; centre
+        # 50.7, 59.5, rayon ≈ 1,9 % ; dans le recadrage, un disque de rayon ≈ 24 % centré en 50, 50. À confirmer.
+        salle: {x: 50.7, y: 59.5, cote: 8, carte: "f1da/04"}
+        phases: [d-coups, d-poudre, d-lame, d-epees, d-chasse, d-chaine]
+
+phases:
+  p-coups:
+    titre: "Le coup sur le tank et la ligne"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # La ligne vise ici un DPS, qui en sort ; joueur visé variable.
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 50, y1: 42, x2: 66, y2: 72, largeur: 7}
+      fleches: [[60, 60, 68, 54]]
+      roles: {tank: [[50, 31]], soin: [[42, 66]], dps: [[34, 54], [60, 60]]}
+    consignes:
+      tank: {long: "Griffes magitek (Magitek Claw) frappe fort celui que le boss attaque, donc vous : utilisez une action de protection pendant l'incantation. Rayon magitek (Magitek Ray) est une longue ligne bleue, tirée vers un joueur au hasard d'après un guide, devant le boss d'après un autre : sortez-en.", court: "Protégez-vous ; hors de la ligne"}
+      soin: {long: "Griffes magitek (Magitek Claw) frappe fort le tank : gardez sa vie haute pendant l'incantation. Rayon magitek (Magitek Ray) est une longue ligne bleue, tirée vers un joueur au hasard d'après un guide, devant le boss d'après un autre : sortez-en.", court: "Vie du tank haute ; hors de la ligne"}
+      dps: {long: "Rayon magitek (Magitek Ray) est une longue ligne bleue, tirée vers un joueur au hasard d'après un guide, devant le boss d'après un autre : sortez-en. Ne restez pas devant le boss.", court: "Hors de la ligne bleue"}
+
+  p-armures:
+    titre: "Les armures aériennes qui enchaînent"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Deux armures d'après deux guides ; place indicative.
+      boss: {x: 50, y: 42}
+      objets:
+        - {x: 31, y: 40, etiquette: "armure"}
+        - {x: 69, y: 40, etiquette: "armure"}
+      fleches: [[38, 58, 34, 51], [62, 58, 66, 51]]
+      roles: {tank: [[50, 31]], soin: [[50, 68]], dps: [[40, 61], [60, 61]]}
+    consignes:
+      tank: {long: "Des armures aériennes magitek de soutien (Sky Armor Reinforcement) arrivent, deux d'après deux guides, et se lient par une chaîne à des joueurs : les DPS d'après trois guides, au hasard d'après deux autres. Vous ne pouvez pas les attirer sur vous. Gardez le boss et aidez à les tuer.", court: "Gardez le boss, aidez à les tuer"}
+      soin: {long: "Des armures aériennes magitek de soutien (Sky Armor Reinforcement) arrivent et se lient par une chaîne à des joueurs, souvent les DPS. Chaque joueur enchaîné est blessé sans arrêt (Crochet magitek, Magitek Hook) jusqu'à la mort de l'armure : soignez-le en priorité. Attention si le même joueur est aussi visé par les missiles, les dégâts s'ajoutent.", court: "Soignez les joueurs enchaînés"}
+      dps: {long: "Des armures aériennes magitek de soutien (Sky Armor Reinforcement) arrivent et se lient par une chaîne à des joueurs, souvent les DPS. Tant qu'une armure est en vie, elle blesse sans arrêt le joueur enchaîné (Crochet magitek, Magitek Hook) et le tank ne peut pas l'attirer. Laissez le boss et tuez les armures tout de suite.", court: "Tuez d'abord les armures"}
+
+  p-missiles:
+    titre: "Le marqueur rouge : les missiles"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Joueur marqué : au hasard ; ici un DPS, qui s'écarte. Taille de l'explosion : non donnée par les données du jeu.
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 68, y: 66, r: 6}
+      fleches: [[58, 58, 66, 64]]
+      roles: {tank: [[50, 31]], soin: [[40, 62]], dps: [[32, 50], [68, 66]]}
+    consignes:
+      tank: {long: "Missiles magitek (Magitek Missile) : un marqueur rouge apparaît sur un joueur au hasard, puis l'explosion le frappe fort et touche ceux qui sont près de lui. S'il est sur vous, écartez-vous des autres ; sinon, éloignez-vous du joueur marqué.", court: "Marqué : loin des autres"}
+      soin: {long: "Missiles magitek (Magitek Missile) : un marqueur rouge apparaît sur un joueur au hasard, puis l'explosion le frappe fort et touche ceux qui sont près de lui. S'il est sur vous, écartez-vous des autres. Sinon, éloignez-vous du joueur marqué, gardez sa vie haute et soignez-le aussitôt après.", court: "Marqué : à l'écart ; soignez le visé"}
+      dps: {long: "Missiles magitek (Magitek Missile) : un marqueur rouge apparaît sur un joueur au hasard, puis l'explosion le frappe fort et touche ceux qui sont près de lui. S'il est sur vous, écartez-vous des autres ; sinon, éloignez-vous du joueur marqué.", court: "Marqué : loin des autres"}
+
+  a-roquettes:
+    titre: "Les roquettes sur tout le groupe"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      roles: {tank: [[50, 31]], soin: [[50, 66]], dps: [[36, 54], [64, 54]]}
+    consignes:
+      tank: {long: "Lance-roquettes (Launcher) touche tout le groupe : on ne peut pas l'éviter. D'après un guide, il retire la moitié de la vie qu'il vous reste. Continuez à tenir le boss.", court: "Dégâts sur tous : inévitables"}
+      soin: {long: "Lance-roquettes (Launcher) touche tout le groupe : on ne peut pas l'éviter. D'après un guide, il retire à chacun la moitié de la vie qui lui reste : soignez tout le monde juste après.", court: "Soignez tout le groupe après"}
+      dps: {long: "Lance-roquettes (Launcher) touche tout le groupe : on ne peut pas l'éviter. D'après un guide, il retire la moitié de la vie qu'il vous reste. Continuez à attaquer.", court: "Dégâts sur tous : inévitables"}
+
+  a-brouilleur:
+    titre: "Ne plus bouger, ne plus attaquer"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      roles: {tank: [[50, 31]], soin: [[50, 66]], dps: [[36, 54], [64, 54]]}
+    consignes:
+      tous: {long: "Brouilleur sensoriel (Dynamic Sensory Jammer) donne à tout le monde l'état Liberté réduite (Extreme Caution), qui dure 5 secondes ; trois marques rouges vous entourent. Si vous bougez, lancez une action ou attaquez encore quand il se termine, vous subissez de gros dégâts et vous êtes étourdi. Arrêtez tout dès que l'état apparaît et attendez qu'il ait disparu. Attention à l'attaque automatique : près du boss, votre personnage frappe tout seul, et cela compte. Rangez votre arme dès que l'état apparaît, ou éloignez-vous du boss pendant l'incantation (3 secondes), avant que l'état n'apparaisse ; ensuite, ne bougez plus.", court: "Stop total, arme rangée, 5 secondes"}
+
+  a-laser:
+    titre: "Le cercle sous un joueur"
+    quand: "Souvent pendant l'arrêt total"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Joueur visé : au hasard ; ici un DPS.
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 64, y: 56, r: 6}
+      fleches: [[64, 56, 66, 67]]
+      roles: {tank: [[50, 31]], soin: [[46, 66]], dps: [[36, 54], [64, 56]]}
+    consignes:
+      tous: {long: "Laser diffractif (Diffractive Laser) dessine un cercle au sol sous un joueur au hasard. Sortez-en. Le piège : il arrive souvent pendant que vous avez l'état Liberté réduite (Extreme Caution), où il ne faut pas bouger. Attendez d'abord que l'état disparaisse, puis sortez du cercle : deux guides disent que vous en avez le temps.", court: "Attendez la fin de l'état, puis sortez"}
+
+  a-drones:
+    titre: "Le quadrillage des drones"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Drones sur deux bords d'après deux guides (ici nord et ouest) ; nombre et place des lignes : indicatifs.
+      dangers:
+        - {forme: bande, x1: 32, y1: 26, x2: 32, y2: 74, largeur: 2.5}
+        - {forme: bande, x1: 44, y1: 26, x2: 44, y2: 74, largeur: 2.5}
+        - {forme: bande, x1: 56, y1: 26, x2: 56, y2: 74, largeur: 2.5}
+        - {forme: bande, x1: 68, y1: 26, x2: 68, y2: 74, largeur: 2.5}
+        - {forme: bande, x1: 26, y1: 32, x2: 74, y2: 32, largeur: 2.5}
+        - {forme: bande, x1: 26, y1: 44, x2: 74, y2: 44, largeur: 2.5}
+        - {forme: bande, x1: 26, y1: 56, x2: 74, y2: 56, largeur: 2.5}
+        - {forme: bande, x1: 26, y1: 68, x2: 74, y2: 68, largeur: 2.5}
+      surs: [{x: 50, y: 50, r: 4}, {x: 38, y: 62, r: 4}, {x: 62, y: 62, r: 4}]
+    consignes:
+      tous: {long: "Éjection de drones (Magitek Bit) fait apparaître des drones magitek sur deux bords de la salle, d'après deux guides. On ne peut pas les cibler. Chacun tire une ligne à travers la salle (Canon d'assaut, Assault Cannon), et l'ensemble forme un quadrillage au sol. Placez-vous dans une case vide, entre les lignes, et attendez les tirs.", court: "Dans une case vide du quadrillage"}
+
+  a-renforts:
+    titre: "La vague de petits ennemis"
+    quand: "Au cours du combat"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Point d'arrivée des ennemis : non décrit ; ici déjà regroupés près du tank.
+      boss: {x: 50, y: 40}
+      objets:
+        - {x: 39, y: 50, etiquette: "ennemis"}
+        - {x: 61, y: 50, etiquette: "ennemis"}
+      roles: {tank: [[50, 51]], soin: [[50, 70]], dps: [[34, 65], [66, 65]]}
+    consignes:
+      tank: {long: "Appel de renforts (Distress Beacon) fait venir un grand nombre de tailladeurs magitek (Magitek Slasher), qui ont peu de vie. Prenez-les tous sur vous et tenez-les ensemble, près du boss. Leur nombre fait mal : gardez une action de protection pour ce moment.", court: "Prenez-les tous, protégez-vous"}
+      soin: {long: "Appel de renforts (Distress Beacon) fait venir un grand nombre de tailladeurs magitek (Magitek Slasher). Le tank les prend tous et perd beaucoup de vie : soignez-le sans attendre jusqu'à ce qu'ils soient morts.", court: "Le tank prend cher : soignez-le"}
+      dps: {long: "Appel de renforts (Distress Beacon) fait venir un grand nombre de tailladeurs magitek (Magitek Slasher), qui ont peu de vie. Laissez le tank les regrouper, puis utilisez vos attaques de zone (celles qui touchent plusieurs ennemis) : plus vite ils meurent, moins le tank souffre.", court: "Attaques de zone sur la vague"}
+
+  d-coups:
+    titre: "Le coup sur le tank, les dégâts sur tous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      roles: {tank: [[50, 34]], soin: [[50, 64]], dps: [[37, 54], [63, 54]]}
+    consignes:
+      tank: {long: "Serre du Griffon (Claw of the Griffin) vous frappe fort : utilisez une action de protection pendant l'incantation. Bec du Griffon (Beak of the Griffin) touche tout le groupe : on ne peut pas l'éviter.", court: "Protégez-vous contre la Serre"}
+      soin: {long: "Bec du Griffon (Beak of the Griffin) touche tout le groupe et ne s'évite pas : soignez tout le monde juste après. Serre du Griffon (Claw of the Griffin) frappe fort le tank : gardez sa vie haute.", court: "Bec : tout le groupe ; Serre : le tank"}
+      dps: {long: "Bec du Griffon (Beak of the Griffin) touche tout le groupe : on ne peut pas l'éviter. Continuez à attaquer.", court: "Dégâts sur tous : inévitables"}
+
+  d-poudre:
+    titre: "Tourner le dos"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      roles: {tank: [[50, 34]], soin: [[50, 64]], dps: [[37, 54], [63, 54]]}
+    consignes:
+      tank: {long: "Poudre aveuglante (Flash Powder) : un œil apparaît sur le boss. Tournez votre personnage dos à lui avant la fin de l'incantation, 3 secondes. Ceux qui le regardent sont étourdis et ratent une partie de leurs coups (Malus de précision, Accuracy Down). D'après un guide, la grande attaque Lame sanguine (Sanguine Blade) suit : étourdi, vous n'auriez pas le temps de l'éviter.", court: "Dos au boss quand l'œil apparaît"}
+      soin: {long: "Poudre aveuglante (Flash Powder) : un œil apparaît sur le boss. Tournez votre personnage dos à lui avant la fin de l'incantation, 3 secondes. Ceux qui le regardent sont étourdis et ratent une partie de leurs coups (Malus de précision, Accuracy Down). D'après un guide, la grande attaque Lame sanguine (Sanguine Blade) suit : étourdi, vous n'auriez pas le temps de l'éviter.", court: "Dos au boss quand l'œil apparaît"}
+      dps: {long: "Poudre aveuglante (Flash Powder) : un œil apparaît sur le boss. Tournez votre personnage dos à lui avant la fin de l'incantation, 3 secondes. Ceux qui le regardent sont étourdis et ratent une partie de leurs coups (Malus de précision, Accuracy Down). D'après un guide, la grande attaque Lame sanguine (Sanguine Blade) suit : étourdi, vous n'auriez pas le temps de l'éviter.", court: "Dos au boss quand l'œil apparaît"}
+
+  d-lame:
+    titre: "Le saut au bord, puis la moitié de la salle"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Bord choisi par le boss : variable ; ici le nord. Il frappe tout ce qui est devant lui.
+      boss: {x: 50, y: 41}
+      dangers:
+        - {forme: cone, x: 50, y: 41, angle: 180, ouverture: 180, rayon: 35}
+      surs: [{x: 50, y: 31, r: 4}]
+      fleches: [[41, 58, 42, 34], [59, 58, 58, 34]]
+    consignes:
+      tous: {long: "Lame sanguine (Sanguine Blade) : le boss bondit vers un bord de la salle, puis frappe tout ce qui se trouve devant lui, presque toute la salle. Courez vers lui dès qu'il saute et passez dans son dos. D'après deux guides, il saute parfois plusieurs fois avant de frapper : suivez-le jusqu'à ce qu'il commence l'incantation, qui dure 4,5 secondes.", court: "Courez derrière lui"}
+
+  d-epees:
+    titre: "Les épées : en détruire une"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Neuf épées d'après un guide : une au milieu, les autres autour ; place exacte indicative. Celle du milieu est
+      # détruite : sa place est libre.
+      dangers:
+        - {forme: cercle, x: 50, y: 32, r: 11}
+        - {forme: cercle, x: 63, y: 37, r: 11}
+        - {forme: cercle, x: 68, y: 50, r: 11}
+        - {forme: cercle, x: 63, y: 63, r: 11}
+        - {forme: cercle, x: 50, y: 68, r: 11}
+        - {forme: cercle, x: 37, y: 63, r: 11}
+        - {forme: cercle, x: 32, y: 50, r: 11}
+        - {forme: cercle, x: 37, y: 37, r: 11}
+      surs: [{x: 50, y: 50, r: 6}]
+    consignes:
+      tank: {long: "Tête de lion (Lionshead) : des épées tombent tout autour de la salle et au milieu, neuf d'après un guide, et chaque chute blesse le groupe (Piqué de l'aigle, Gull Dive). Chaque épée, une lame du Griffon (Blade of the Griffin), prépare ensuite une explosion en grand cercle : Désagrégation (Corrosion), 20 secondes. Attaquez tous la même épée, celle du milieu : deux guides le conseillent, et l'un d'eux dit que son explosion touche toute la salle. Une fois détruite, sa place est le seul endroit sûr : restez-y. Le boss continue pendant ce temps : tournez-lui le dos s'il lance Poudre aveuglante (Flash Powder).", court: "Tous sur l'épée du milieu, restez-y"}
+      soin: {long: "Tête de lion (Lionshead) : des épées tombent tout autour de la salle et au milieu, et chaque chute blesse le groupe (Piqué de l'aigle, Gull Dive), puis une attaque touche tout le monde à la fin : remontez la vie de tous. Chaque épée prépare ensuite une explosion en grand cercle : Désagrégation (Corrosion), 20 secondes. Le groupe doit détruire une épée, celle du milieu : deux guides le conseillent, et l'un d'eux dit que son explosion touche toute la salle. Aidez si personne n'est en danger, puis placez-vous à l'endroit libéré. Tournez le dos au boss s'il lance Poudre aveuglante (Flash Powder).", court: "Soignez, puis à la place de l'épée"}
+      dps: {long: "Tête de lion (Lionshead) : des épées tombent tout autour de la salle et au milieu, neuf d'après un guide, et chaque chute blesse le groupe (Piqué de l'aigle, Gull Dive). Chaque épée, une lame du Griffon (Blade of the Griffin), prépare ensuite une explosion en grand cercle : Désagrégation (Corrosion), 20 secondes. Laissez le boss et attaquez tous la même épée, celle du milieu : deux guides le conseillent, et l'un d'eux dit que son explosion touche toute la salle. Une fois détruite, sa place est le seul endroit sûr : restez-y. Tournez le dos au boss s'il lance Poudre aveuglante (Flash Powder).", court: "Tous sur l'épée du milieu, restez-y"}
+
+  d-chasse:
+    titre: "Le coup qui repousse un joueur"
+    quand: "Parfois pendant les épées"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # Le joueur repoussé (ici un DPS) revient à l'endroit libéré par l'épée du milieu.
+      dangers:
+        - {forme: cercle, x: 50, y: 32, r: 11}
+        - {forme: cercle, x: 63, y: 37, r: 11}
+        - {forme: cercle, x: 68, y: 50, r: 11}
+        - {forme: cercle, x: 63, y: 63, r: 11}
+        - {forme: cercle, x: 50, y: 68, r: 11}
+        - {forme: cercle, x: 37, y: 63, r: 11}
+        - {forme: cercle, x: 32, y: 50, r: 11}
+        - {forme: cercle, x: 37, y: 37, r: 11}
+      surs: [{x: 50, y: 50, r: 6}]
+      fleches: [[64, 62, 54, 53]]
+      roles: {dps: [[64, 62]]}
+    consignes:
+      tous: {long: "Chassé destructeur (Big Boot) : un marqueur rouge apparaît sur un joueur, puis le boss le frappe et le repousse. Cela peut arriver pendant que les épées se préparent à exploser. Si vous êtes marqué, placez-vous pour ne pas être poussé dans un cercle, ou annulez la poussée, d'après un guide : Portée de bras (Arm's Length) pour les tanks et les DPS physiques, Stoïcisme (Surecast) pour les soigneurs et les DPS magiques. Si vous êtes poussé, revenez vite à l'endroit sûr.", court: "Repoussé : revenez à l'endroit sûr"}
+
+  d-chaine:
+    titre: "Le soigneur enchaîné"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-muraille-de-baelsar.md#muraille-de-baelsar-normal"
+    schema:
+      # La chaîne est posée sur le soigneur ; elle est dessinée juste à côté pour rester lisible.
+      boss: {x: 50, y: 40}
+      objets:
+        - {x: 50, y: 55, etiquette: "chaîne"}
+      fleches: [[36, 57, 45, 55], [64, 57, 55, 55]]
+      roles: {tank: [[50, 30]], soin: [[50, 69]], dps: [[34, 58], [66, 58]]}
+    consignes:
+      tank: {long: "Chaîne de fer (Restraint Collar) attache le soigneur : il ne peut plus rien faire, donc plus soigner. La chaîne se cible comme un ennemi : aidez à la détruire et utilisez une action de protection en attendant, car personne ne vous soigne.", court: "Protégez-vous, frappez la chaîne"}
+      soin: {long: "Chaîne de fer (Restraint Collar) vous attache : vous ne pouvez plus rien faire tant que les autres n'ont pas détruit la chaîne. Ce n'est pas une erreur de votre part. Gardez la vie du groupe haute avant ce moment, puis soignez tout le monde dès que vous êtes libre.", court: "Attendez, puis soignez aussitôt"}
+      dps: {long: "Chaîne de fer (Restraint Collar) attache le soigneur : il ne peut plus rien faire, donc plus soigner. La chaîne se cible comme un ennemi. Laissez tout le reste et détruisez-la tout de suite.", court: "Détruisez la chaîne tout de suite"}
