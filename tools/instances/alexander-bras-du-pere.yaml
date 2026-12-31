@@ -1,0 +1,506 @@
+# Alexander - Le Bras du Père (Alexander - The Arm of the Father) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-alexander-bras-du-pere.md.
+# Carte d2a3/00 (2048 × 2048, SizeFactor 200), la même pour les deux missions. Le condenseur, la salle du boss, est
+# le disque du nord-est, centré vers 55.7 %, 43.8 %. Avec un côté de 8, le disque central a un rayon de 25 % du
+# recadrage et la couronne va jusqu'à 38 % : la lire comme le bord électrifié est une déduction [?].
+# Les schémas sont indicatifs : l'ouverture et la portée des cônes, la taille de la mare et les places sont choisies,
+# aucune source ne les mesure. Les DPS de n-deux-mains
+# et s-deux-mains sont à l'opposé des cônes, par déduction. Les places des trois mares de Cascade ne sont pas situées : pas de schéma.
+# Le jeu nomme la forme du boss par un statut : Anthropomorphie, Chiromorphie (main), Hélicomorphie (trombe).
+brouillon: true
+slug: alexander-bras-du-pere
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 114
+    deblocage:
+      - texte: "Les combats d'Alexander s'ouvrent l'un après l'autre : il faut avoir vaincu le deuxième, Le Poignet du Père, et poursuivi la suite de quêtes commencée par « Un danger mécanique » (Disarmed)."
+        fiab: R
+        source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-noms"
+      - {quete: 67628}
+    boss:
+      - id: chemin
+        nom: {fr: "Le Stratègéion", en: "The Strategeion"}
+        passage: true
+        phases: [n-chemin]
+      - id: liquide-vivant
+        nom: {fr: "liquide vivant", en: "Living Liquid"}
+        salle: {x: 55.7, y: 43.8, cote: 8}
+        parties:
+          - titre: "Forme humaine (une silhouette debout)"
+            phases: [n-bord, n-coup, n-vague, n-ecluse, n-eclabous]
+          - titre: "Forme de main (une main géante, puis deux)"
+            phases: [n-main, n-lessivage, n-deux-mains]
+          - titre: "Forme de tornade (boss invulnérable)"
+            phases: [n-lubrifiants, n-drainage, n-aimants]
+          - titre: "Dernière phase (forme humaine et trois mares)"
+            phases: [n-cascade, n-echange, n-limite]
+
+  sadique:
+    mission: 118
+    deblocage:
+      - texte: "La quête ci-dessous demande d'avoir fini « Le trésor de Roundrox » (Enigma), la dernière de la suite du normal."
+        fiab: O
+        source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-noms"
+      - {quete: 67644}
+      - texte: "Cette quête ouvre le premier combat sadique, Le Poing du Père. Nous n'avons pas pu confirmer s'il faut encore vaincre les deux premiers combats sadiques avant celui-ci."
+        fiab: "?"
+        source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-noms"
+    boss:
+      - id: liquide-vivant
+        nom: {fr: "liquide vivant", en: "Living Liquid"}
+        salle: {x: 55.7, y: 43.8, cote: 8}
+        parties:
+          - titre: "Forme humaine (une silhouette debout)"
+            phases: [s-prep, s-coup, s-vague, s-ecluse, s-eclabous]
+          - titre: "Forme de main : une main"
+            phases: [s-main, s-lessivage, s-phalangette]
+          - titre: "Forme de main : deux mains"
+            phases: [s-deux-mains, s-paume-poing, s-nivellement]
+          - titre: "Forme de tornade (boss invulnérable)"
+            phases: [s-lubrifiants, s-drainage, s-aimants]
+          - titre: "Dernière phase (forme humaine, trois tours)"
+            phases: [s-cascade, s-tour1, s-saisi, s-tornades, s-caillot, s-limite]
+
+phases:
+  # --- normal
+  n-chemin:
+    titre: "Le chemin jusqu'au boss"
+    quand: "Avant le boss"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    consignes:
+      tous: {long: "Il n'y a qu'un chemin, mais il monte et descend : la carte est difficile à lire. Avancez ensemble et tuez les ennemis des couloirs en groupe.", court: "Un seul chemin, restez groupés"}
+
+  n-bord:
+    titre: "Le bord électrifié"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      surs: [{x: 50, y: 50, r: 22}]
+    consignes:
+      tank: {long: "Le bord de l'arène est électrifié : il étourdit, blesse et paralyse qui y tombe. Tenez le boss au centre, pour que personne n'y soit repoussé.", court: "Boss au centre, loin du bord"}
+      soin: {long: "Le bord de l'arène est électrifié : il étourdit, blesse et paralyse qui y tombe. Restez près du centre et soignez vite celui qui y est poussé.", court: "Restez loin du bord"}
+      dps: {long: "Le bord de l'arène est électrifié : il étourdit, blesse et paralyse qui y tombe. Restez près du centre.", court: "Restez loin du bord"}
+
+  n-coup:
+    titre: "Le coup devant le boss"
+    quand: "Forme humaine : le boss est une silhouette debout"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 22}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      roles: {tank: [[50, 39]], soin: [[43, 65], [57, 65]], dps: [[39, 56], [61, 56], [46, 60], [54, 60]]}
+    consignes:
+      tank: {long: "Coup fluide (Fluid Swing) : un cône devant le boss, sans annonce. Tank principal (celui qui tient le boss) : tournez-le dos au groupe.", court: "Boss dos au groupe"}
+      soin: {long: "Coup fluide (Fluid Swing) : un cône devant le boss, sans annonce, pour le tank seul. Ne passez jamais devant le boss.", court: "Jamais devant le boss"}
+      dps: {long: "Coup fluide (Fluid Swing) : un cône devant le boss, sans annonce, pour le tank seul. Frappez de derrière ou de côté.", court: "Jamais devant le boss"}
+
+  n-vague:
+    titre: "Les cônes tout autour"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 20, ouverture: 26, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 95, ouverture: 26, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 26, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 235, ouverture: 26, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 310, ouverture: 26, rayon: 25}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+    consignes:
+      tous: {long: "Vague inconstante (Protean Wave) : des cônes partent du boss dans plusieurs directions. Décalez-vous d'un pas entre deux zones : elles blessent et repoussent. Leurs directions changent à chaque fois.", court: "Entre les cônes, sinon repoussé"}
+
+  n-ecluse:
+    titre: "Quatre joueurs marqués"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    consignes:
+      tous: {long: "Éclusage (Sluice) : quatre joueurs ont une marque au-dessus de la tête, et une zone les frappera. Marqué, écartez-vous des autres. Juste après, des cercles apparaissent au sol sous des joueurs, marqués ou non : sortez-en.", court: "Marqué : seul. Puis hors des cercles"}
+
+  n-eclabous:
+    titre: "Trois coups sur tout le groupe"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    consignes:
+      tank: {long: "Éclaboussement (Splash) : trois vagues de dégâts légers sur tout le monde, impossibles à éviter. Gardez le boss dos au groupe.", court: "Dégâts sur tous, inévitables"}
+      soin: {long: "Éclaboussement (Splash) : trois vagues de dégâts légers sur tout le monde, impossibles à éviter. Lancez vos soins de groupe.", court: "3 coups sur tous : soin de groupe"}
+      dps: {long: "Éclaboussement (Splash) : trois vagues de dégâts légers sur tout le monde, impossibles à éviter. Continuez à frapper.", court: "Dégâts sur tous, inévitables"}
+
+  n-main:
+    titre: "Le gros coup à partager"
+    quand: "Forme de main : le boss devient une main géante"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 22}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      roles: {tank: [[46, 39], [54, 39]], soin: [[43, 65], [57, 65]], dps: [[39, 56], [61, 56], [46, 60], [54, 60]]}
+    consignes:
+      tank: {long: "Frappe fluide (Fluid Strike) : un très gros coup devant la main, sans annonce. Les deux tanks se tiennent ensemble devant elle pour le partager.", court: "Les 2 tanks devant, ensemble"}
+      soin: {long: "Frappe fluide (Fluid Strike) : un très gros coup devant la main, que les deux tanks partagent. Soignez-les et ne passez pas devant.", court: "Soignez les 2 tanks, pas devant"}
+      dps: {long: "Frappe fluide (Fluid Strike) : un très gros coup devant la main, que les deux tanks partagent. Restez derrière ou sur le côté.", court: "Jamais devant la main"}
+
+  n-lessivage:
+    titre: "Repoussés au hasard"
+    quand: "Forme de main"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      surs: [{x: 50, y: 50, r: 5}]
+      fleches: [[50, 44, 50, 29], [55, 53, 68, 60], [45, 53, 32, 60]]
+    consignes:
+      tous: {long: "Lessivage (Wash Away) : chacun est repoussé dans une direction au hasard, presque jusqu'au bord. Au centre, sous le boss, vous n'atteignez pas l'électricité. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent le recul.", court: "Au centre, sous le boss"}
+
+  n-deux-mains:
+    titre: "Deux mains"
+    quand: "Forme de main, après Lessivage"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 41, y: 50}
+      dangers:
+        - {forme: cone, x: 41, y: 50, angle: 270, ouverture: 90, rayon: 15}
+        - {forme: cone, x: 59, y: 50, angle: 90, ouverture: 90, rayon: 15}
+      objets: [{x: 59, y: 50, etiquette: "2e"}]
+      roles: {tank: [[33, 50], [67, 50]], soin: [[47, 60], [53, 60]], dps: [[47, 45], [53, 45], [47, 53], [53, 53]]}
+    consignes:
+      tank: {long: "La main se dédouble : un membre liquide (Liquid Limb) apparaît. Le tank secondaire (celui qui ne tient pas le boss) le prend. Un tank par main, chacune tournée loin de l'autre et du groupe. Leurs coups cumulent Résistance au contondant réduite (Blunt Resistance Down) : vous prenez de plus en plus cher, gardez des défenses.", court: "2e tank : la 2e main, vers l'extérieur"}
+      soin: {long: "La main se dédouble : un membre liquide (Liquid Limb) apparaît, et chaque tank tient une main. Leurs coups font de plus en plus mal : surveillez les deux tanks.", court: "Deux tanks à soigner, de plus en plus"}
+      dps: {long: "La main se dédouble : un membre liquide (Liquid Limb) apparaît, et chaque tank tient une main tournée vers l'extérieur. Frappez-les sans jamais passer devant une main.", court: "Frappez-les, jamais devant"}
+
+  n-lubrifiants:
+    titre: "Les gouttes à arrêter"
+    quand: "Forme de tornade : le boss tourbillonne au centre"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      objets: [{x: 50, y: 36, etiquette: "lub."}, {x: 62, y: 57, etiquette: "lub."}, {x: 38, y: 57, etiquette: "lub."}]
+      fleches: [[50, 33, 50, 27], [65, 59, 70, 62], [35, 59, 30, 62]]
+    consignes:
+      tank: {long: "Le boss est invulnérable, au centre d'une mare qui blesse : laissez-le. Des lubrifiants d'engrenage (Gear Lubricants), petits, et de piston (Piston Lubricants), plus gros, avancent du centre vers le bord ; s'ils l'atteignent, tout le groupe est durement touché. Aidez à les tuer et étourdissez ceux de piston, qui accélèrent à mi-chemin.", court: "Étourdissez les gros lubrifiants"}
+      soin: {long: "Le boss est invulnérable, au centre d'une mare qui blesse. Contamination grave (Severe Contamination) frappe tout le groupe : soignez régulièrement. Un lubrifiant (Lubricant), ennemi parti du centre, qui atteint le bord touche durement tout le monde.", court: "Soignez le groupe, évitez la mare"}
+      dps: {long: "Le boss est invulnérable, au centre d'une mare qui blesse : ne le frappez pas. Tuez les lubrifiants d'engrenage (Gear Lubricants), petits, et de piston (Piston Lubricants), plus gros, qui vont du centre vers le bord : s'ils l'atteignent, tout le groupe est durement touché. Ceux de piston accélèrent à mi-chemin : étourdissez-les si votre job le peut.", court: "Tuez les lubrifiants avant le bord"}
+
+  n-drainage:
+    titre: "Le lien orange"
+    quand: "Forme de tornade"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: cercle, x: 67, y: 50, r: 6}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      fleches: [[58, 50, 66, 50]]
+      roles: {tank: [[67, 50]], soin: [[36, 58]], dps: [[36, 42], [42, 36]]}
+    consignes:
+      tank: {long: "Drainage : un lien orange relie le boss à un joueur. Passez dedans pour le prendre, puis écartez-vous de tous : une zone vous frappera très fort quand il disparaîtra. Utilisez une défense.", court: "Prenez le lien, puis à l'écart"}
+      soin: {long: "Drainage : un lien orange relie le boss à un joueur ; un tank doit le prendre. Si c'est vous, ne bougez plus : un tank passe entre le boss et vous. Puis éloignez-vous de lui, et soignez-le après le coup.", court: "Lien : au tank, puis soignez-le"}
+      dps: {long: "Drainage : un lien orange relie le boss à un joueur ; un tank doit le prendre. Si c'est vous, ne bougez plus : un tank passe entre le boss et vous. Puis éloignez-vous de lui : le coup peut vous tuer.", court: "Lien : donnez-le au tank"}
+
+  n-aimants:
+    titre: "Les aimants : + et −"
+    quand: "Forme de tornade, puis dernière phase"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      objets: [{x: 64, y: 47, etiquette: "+"}, {x: 64, y: 53, etiquette: "+"}, {x: 34, y: 36, etiquette: "+"}, {x: 34, y: 64, etiquette: "−"}]
+    consignes:
+      tous: {long: "Ferrofluide (Ferrofluid) : deux joueurs sont liés, chacun marqué + (rouge) ou − (bleu). Même signe : rapprochez-vous, car vous serez repoussés l'un de l'autre ; ne vous mettez pas dos à une mare ni au bord. Signes opposés : éloignez-vous, car vous serez attirés. Si vous vous heurtez : des dégâts et Épuisement (Atrophy), qui vous affaiblit 40 secondes. Le schéma montre les deux cas : même signe à droite, signes opposés à gauche.", court: "Même signe : près. Opposés : loin"}
+
+  n-cascade:
+    titre: "Trois mares dans la salle"
+    quand: "Dernière phase : le boss reprend sa forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    consignes:
+      tank: {long: "Cascade : des dégâts sur tout le groupe, puis trois grandes mares restent au sol. N'y entrez pas, et ne placez pas le boss de façon que le groupe y soit repoussé.", court: "Évitez les 3 mares"}
+      soin: {long: "Cascade : des dégâts sur tout le groupe, à soigner, puis trois grandes mares restent au sol : n'y entrez pas.", court: "Soin de groupe, évitez les 3 mares"}
+      dps: {long: "Cascade : des dégâts sur tout le groupe, puis trois grandes mares restent au sol : n'y entrez pas et ne vous y faites pas repousser.", court: "Évitez les 3 mares"}
+
+  n-echange:
+    titre: "Les attaques du début, en plus fort"
+    quand: "Dernière phase"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    consignes:
+      tank: {long: "Le boss reprend ses attaques de forme humaine. Son coup de face pose maintenant Résistance au contondant réduite (Blunt Resistance Down). Le second tank reste à l'écart, jamais devant. Au bout de 4 ou 5 cumuls, il prend le boss avec Provocation (Provoke).", court: "Échangez le boss à 4 ou 5 cumuls"}
+      soin: {long: "Le boss reprend ses attaques de forme humaine : cônes, joueurs marqués, dégâts sur tous. Le tank prend de plus en plus cher, jusqu'à ce que les deux tanks échangent le boss.", court: "Comme au début, le tank souffre plus"}
+      dps: {long: "Le boss reprend ses attaques de forme humaine : cônes, joueurs marqués, dégâts sur tous. Ne passez pas devant lui et frappez fort : ce sont les dernières minutes.", court: "Comme au début, frappez fort"}
+
+  n-limite:
+    titre: "La limite de temps"
+    quand: "Si le combat dure trop"
+    fiab: R
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-normal"
+    consignes:
+      tous: {long: "Si le combat dure trop longtemps, une dernière Cascade met tout le groupe K.-O. Aucune source lue ne donne la durée.", court: "Trop long : Cascade fatale"}
+
+  # --- sadique
+  s-prep:
+    titre: "Avant de commencer"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Un combat difficile, pour un groupe préparé. Il change de forme à heures fixes, pas selon la vie du boss, et se finit par une Cascade fatale. Convenez de la place de chacun autour du boss, de qui échange avec qui pour Phalangette, et des deux côtés opposés où tenir les deux mains.", court: "Places, échanges, côtés des 2 mains"}
+      soin: {long: "Un combat difficile, pour un groupe préparé. Il change de forme à heures fixes, pas selon la vie du boss, et se finit par une Cascade fatale. Convenez de la place de chacun autour du boss et de qui échange avec qui pour Phalangette.", court: "Fixez places et échanges"}
+      dps: {long: "Un combat difficile, pour un groupe préparé. Il change de forme à heures fixes, pas selon la vie du boss, et se finit par une Cascade fatale. Convenez de la place de chacun autour du boss et de qui échange avec qui pour Phalangette.", court: "Fixez places et échanges"}
+
+  s-coup:
+    titre: "Le coup devant le boss"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 22}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      roles: {tank: [[50, 39]], soin: [[43, 65], [57, 65]], dps: [[39, 56], [61, 56], [46, 60], [54, 60]]}
+    consignes:
+      tank: {long: "Coup fluide (Fluid Swing) : un cône devant le boss, sur vous seul. Tenez-le au centre, dos au groupe. Le bord électrifié étourdit, blesse et paralyse.", court: "Boss au centre, dos au groupe"}
+      soin: {long: "Coup fluide (Fluid Swing) : un cône devant le boss, pour le tank seul. Le bord électrifié étourdit, blesse et paralyse.", court: "Jamais devant le boss"}
+      dps: {long: "Coup fluide (Fluid Swing) : un cône devant le boss, pour le tank seul. Le bord électrifié étourdit, blesse et paralyse.", court: "Jamais devant le boss"}
+
+  s-vague:
+    titre: "Deux séries de cônes"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      roles: {tank: [[50, 34], [61.3, 38.7]], soin: [[38.7, 61.3], [50, 66]], dps: [[34, 50], [66, 50], [38.7, 38.7], [61.3, 61.3]]}
+    consignes:
+      tous: {long: "Vague inconstante (Protean Wave) : esquivez d'abord les cônes affichés, qui repoussent très fort. Dès qu'ils disparaissent, prenez chacun votre place en cercle autour du boss : six cônes invisibles partent aussitôt sur six joueurs. À deux dans la même direction, vous prenez deux coups, souvent mortels.", court: "Esquivez, puis chacun sa direction"}
+
+  s-ecluse:
+    titre: "Marques, puis cercles"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tous: {long: "Éclusage (Sluice) : quatre à six joueurs sont marqués et doivent s'écarter des autres. Aussitôt après, des cercles apparaissent au sol sous des joueurs : sortez-en, ils frappent deux fois plus fort que les marques.", court: "Marqué : seul. Puis hors des cercles"}
+
+  s-eclabous:
+    titre: "Trois coups sur tout le groupe"
+    quand: "Forme humaine"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Éclaboussement (Splash) : trois coups magiques de suite sur tout le groupe, impossibles à éviter.", court: "Dégâts sur tous, inévitables"}
+      soin: {long: "Éclaboussement (Splash) : trois coups magiques de suite sur tout le groupe, impossibles à éviter. Gardez vos soins de groupe prêts.", court: "3 coups sur tous : soin de groupe"}
+      dps: {long: "Éclaboussement (Splash) : trois coups magiques de suite sur tout le groupe, impossibles à éviter.", court: "Dégâts sur tous, inévitables"}
+
+  s-main:
+    titre: "Le coup à partager"
+    quand: "Forme de main : une seule main"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      roles: {tank: [[47, 41], [53, 41]], soin: [[44, 37], [56, 37]], dps: [[47, 34], [53, 34], [50, 37]]}
+    consignes:
+      tank: {long: "Frappe fluide (Fluid Strike) : un énorme coup devant la main, sans annonce, divisé entre ceux qui s'y tiennent. Tout le groupe vient avec vous ; sinon, les deux tanks ensemble, avec leurs défenses. N'y restez pas avec Vulnérabilité physique augmentée (Physical Vulnerability Up).", court: "Devant la main, à partager"}
+      soin: {long: "Frappe fluide (Fluid Strike) : un énorme coup devant la main, sans annonce, divisé entre ceux qui s'y tiennent. Venez avec les tanks, sauf si votre groupe laisse les deux tanks le prendre, ou si vous avez Vulnérabilité physique augmentée (Physical Vulnerability Up).", court: "Partagez devant, sauf si vulnérable"}
+      dps: {long: "Frappe fluide (Fluid Strike) : un énorme coup devant la main, sans annonce, divisé entre ceux qui s'y tiennent. Venez avec les tanks, sauf si votre groupe laisse les deux tanks le prendre, ou si vous avez Vulnérabilité physique augmentée (Physical Vulnerability Up).", court: "Partagez devant, sauf si vulnérable"}
+
+  s-lessivage:
+    titre: "Repoussés au hasard"
+    quand: "Forme de main"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      surs: [{x: 50, y: 50, r: 5}]
+      fleches: [[50, 44, 50, 29], [55, 53, 68, 60], [45, 53, 32, 60]]
+    consignes:
+      tous: {long: "Lessivage (Wash Away) : chacun est repoussé dans une direction au hasard. Courez au centre, ou annulez le recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Au second Lessivage, la main se dédouble juste après.", court: "Au centre, ou annulez le recul"}
+
+  s-phalangette:
+    titre: "Les marques à échanger"
+    quand: "Forme de main"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Phalangette (Digititis) : un tank, un soigneur et un DPS reçoivent une marque « Cible ». Touchez un autre joueur pour la lui passer, une seule fois, avant la fin de l'incantation (6 à 7 secondes). La vôtre augmente les dégâts physiques subis : donnez-la à un DPS.", court: "Votre marque : à un DPS"}
+      soin: {long: "Phalangette (Digititis) : un tank, un soigneur et un DPS reçoivent une marque « Cible ». Touchez un autre joueur pour la lui passer, une seule fois, avant la fin de l'incantation (6 à 7 secondes). La vôtre affaiblit vos soins : donnez-la au rôle convenu, DPS ou tank. Prenez celle du DPS, qui réduit les dégâts infligés.", court: "Donnez la vôtre, prenez celle du DPS"}
+      dps: {long: "Phalangette (Digititis) : un tank, un soigneur et un DPS reçoivent une marque « Cible ». Touchez un autre joueur pour la lui passer, une seule fois, avant la fin de l'incantation (6 à 7 secondes). La vôtre réduit vos dégâts : donnez-la à un soigneur. Le DPS convenu d'avance, sans marque et plutôt au corps à corps, prend celle du tank, puis reste hors du coup à partager.", court: "La vôtre : à un soigneur"}
+
+  s-deux-mains:
+    titre: "Un tank par main"
+    quand: "Deux mains, après le second Lessivage"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 34, y: 50}
+      dangers:
+        - {forme: cone, x: 34, y: 50, angle: 270, ouverture: 90, rayon: 10}
+        - {forme: cone, x: 66, y: 50, angle: 90, ouverture: 90, rayon: 10}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      objets: [{x: 66, y: 50, etiquette: "2e"}]
+      roles: {tank: [[28, 50], [72, 50]], soin: [[47, 60], [53, 60]], dps: [[40, 46], [40, 54], [60, 46], [60, 54]]}
+    consignes:
+      tank: {long: "Un membre liquide (Liquid Limb) apparaît. Tank secondaire : prenez-le aussitôt avec Provocation (Provoke) et emmenez-le du côté opposé. Tournez chaque main vers l'extérieur. Leurs coups cumulent Résistance au contondant réduite (Blunt Resistance Down). Gardez de quoi vous rapprocher ou vous éloigner vite.", court: "Provoquez la 2e, chacun son côté"}
+      soin: {long: "Un membre liquide (Liquid Limb) apparaît et chaque tank tient une main, loin de l'autre. Les coups ne se partagent plus : ne restez pas devant, et soignez les deux tanks, de plus en plus touchés.", court: "Plus de partage : jamais devant"}
+      dps: {long: "Un membre liquide (Liquid Limb) apparaît et chaque tank tient une main, loin de l'autre. Les coups ne se partagent plus : ne restez pas devant. Gardez les deux mains à la même vie.", court: "Plus de partage : jamais devant"}
+
+  s-paume-poing:
+    titre: "Paume ou poing"
+    quand: "Deux mains, quand l'une luit en bleu"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Une main luit en bleu : regardez sa forme. Paume ouverte, Main de séparation (Hand of Parting) : rapprochez les deux mains au centre. Poing fermé, Main de prière (Hand of Prayer) : écartez-les jusqu'aux bords opposés, sans toucher l'électricité. Raté : tout le groupe est frappé très fort et affaibli.", court: "Paume : au centre. Poing : écartez"}
+      soin: {long: "Une main luit en bleu. Paume ouverte, Main de séparation (Hand of Parting) : les tanks rapprochent les mains. Poing fermé, Main de prière (Hand of Prayer) : ils les écartent. Raté : très gros dégâts sur tous et Épuisement (Atrophy). Suivez-les et préparez un soin de groupe.", court: "Paume : près. Poing : loin. Soin prêt"}
+      dps: {long: "Une main luit en bleu. Paume ouverte, Main de séparation (Hand of Parting) : les tanks rapprochent les mains. Poing fermé, Main de prière (Hand of Prayer) : ils les écartent. Suivez votre cible sans gêner leur passage ni vous trouver devant.", court: "Paume : près. Poing : loin"}
+
+  s-nivellement:
+    titre: "Égaliser la vie des deux mains"
+    quand: "Deux mains"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Nivellement aqueux (Equal Concentration) : une main donne un peu de sa vie à l'autre. Main de douleur (Hand of Pain) suit : plus leurs vies diffèrent, plus elle frappe tout le groupe. Ramenez l'écart sous 3 %. Si vous tenez la main la plus basse, retenez vos coups.", court: "Main la plus basse : ne la tapez pas"}
+      soin: {long: "Nivellement aqueux (Equal Concentration) : une main donne un peu de sa vie à l'autre. Main de douleur (Hand of Pain) suit : plus leurs vies diffèrent, plus elle frappe tout le groupe, jusqu'à le tuer. Préparez un soin de groupe.", court: "Main de douleur : soin de groupe"}
+      dps: {long: "Nivellement aqueux (Equal Concentration) : une main donne un peu de sa vie à l'autre. Frappez tous, tout de suite, celle qui a le plus de vie, sans zones qui touchent les deux. Main de douleur (Hand of Pain) suit : au-delà de 3 à 5 % d'écart, elle tue le groupe.", court: "Tous sur la main la plus haute"}
+
+  s-lubrifiants:
+    titre: "Six vagues de gouttes"
+    quand: "Forme de tornade : le boss est invulnérable"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      objets: [{x: 50, y: 36, etiquette: "lub."}, {x: 50, y: 64, etiquette: "lub."}]
+      fleches: [[50, 33, 50, 27], [50, 67, 50, 73]]
+    consignes:
+      tank: {long: "Six vagues de lubrifiants d'engrenage (Gear Lubricants), petits, et de piston (Piston Lubricants), plus gros, vont du centre vers le bord. Au bord, ils blessent tout le groupe et renforcent le boss. Ceux de piston lancent Mucilage pour accélérer : étourdissez-les ou interrompez-les. Deux gros à la première vague, quatre à la dernière.", court: "Étourdissez les gros lubrifiants"}
+      soin: {long: "Six vagues de lubrifiants d'engrenage (Gear Lubricants), petits, et de piston (Piston Lubricants), plus gros, vont du centre vers le bord. Contamination et Contamination grave (Severe Contamination) frappent sans cesse, et chaque lubrifiant tué blesse un peu tout le monde : soins de groupe réguliers. Évitez la mare du centre.", court: "Soins de groupe, évitez la mare"}
+      dps: {long: "Six vagues de lubrifiants d'engrenage (Gear Lubricants), petits, et de piston (Piston Lubricants), plus gros, vont du centre vers le bord. Au bord, ils blessent tout le groupe et renforcent le boss. Tuez-les ; ceux de piston lancent Mucilage pour accélérer : étourdissez-les ou interrompez-les si votre job le peut. Deux gros à la première vague, quatre à la dernière.", court: "Tuez-les avant le bord, étourdissez"}
+
+  s-drainage:
+    titre: "Deux liens"
+    quand: "Forme de tornade"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: cercle, x: 67, y: 50, r: 6}
+        - {forme: cercle, x: 33, y: 50, r: 6}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      roles: {tank: [[67, 50], [33, 50]], soin: [[46, 67], [54, 67]], dps: [[44, 34], [48, 32], [52, 32], [56, 34]]}
+    consignes:
+      tank: {long: "Drainage : deux joueurs sont liés. Chaque tank passe dans un lien pour le prendre, puis s'écarte de tous, avec une forte défense : une zone le frappe très fort après 6 secondes.", court: "Un lien chacun, puis à l'écart"}
+      soin: {long: "Drainage : deux joueurs sont liés, et chaque tank prend un lien. Si vous en avez un, laissez passer le tank. Ne repassez pas dans un lien, et soignez les deux tanks aussitôt après le coup.", court: "Soignez les 2 tanks après le coup"}
+      dps: {long: "Drainage : deux joueurs sont liés, et chaque tank prend un lien. Si vous en avez un, laissez passer le tank. Ne repassez pas dans un lien et restez loin des tanks.", court: "Lien : au tank, puis loin de lui"}
+
+  s-aimants:
+    titre: "Deux paires d'aimants"
+    quand: "Forme de tornade"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 8}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 38}
+      objets: [{x: 63, y: 47, etiquette: "+"}, {x: 63, y: 53, etiquette: "+"}, {x: 34, y: 38, etiquette: "+"}, {x: 34, y: 62, etiquette: "−"}]
+    consignes:
+      tous: {long: "Ferrofluide (Ferrofluid) : deux paires de joueurs liés, marqués + ou −. Même signe : placez-vous côte à côte, la mare sur le côté et jamais dans le dos, car vous serez repoussés l'un de l'autre. Signes opposés : allez aux deux bouts de l'arène, sans la tornade entre vous, car vous serez attirés. Si vous vous heurtez : Épuisement (Atrophy). Le schéma montre les deux cas : même signe à droite, signes opposés à gauche.", court: "Même signe : près. Opposés : loin"}
+
+  s-cascade:
+    titre: "Cascade, et l'échange des tanks"
+    quand: "Au début de chaque tour"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Cascade : de très gros dégâts sur tous, puis trois mares au sol. Le coup de face du boss pose Résistance au contondant réduite (Blunt Resistance Down) : l'autre tank prend le boss avec Provocation (Provoke) à chaque Cascade.", court: "Cascade : échangez le boss"}
+      soin: {long: "Cascade : de très gros dégâts sur tous, puis trois mares au sol. Préparez boucliers et soins de groupe avant chacune.", court: "Gros soins de groupe, 3 mares"}
+      dps: {long: "Cascade : de très gros dégâts sur tous, puis trois mares au sol. Aidez le groupe avec vos réductions de dégâts et restez hors des mares.", court: "Réduisez les dégâts, évitez les mares"}
+
+  s-tour1:
+    titre: "Premier tour : les attaques combinées"
+    quand: "Après la première Cascade"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tous: {long: "Ferrofluide (Ferrofluid) revient, et lie cette fois les huit joueurs, en quatre paires, d'après une source : placez-vous pour n'être ni poussé dans une mare ni tiré à travers. Puis Éclusage (Sluice) est suivi aussitôt de Vague inconstante (Protean Wave) : reculez tout droit, loin du boss, puis reprenez votre place autour de lui. Un second Éclusage arrive avec Phalangette (Digititis), qui marque davantage de joueurs, dont deux DPS : convenez d'une répartition pour cette phase, elle revient au deuxième tour.", court: "Reculez droit, puis votre direction"}
+
+  s-saisi:
+    titre: "Deuxième tour : le soigneur saisi"
+    quand: "Après la deuxième Cascade"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Un soigneur est marqué, puis saisi par un membre liquide (Liquid Limb) qui l'emporte vers le bord. Étourdissez cette main à tour de rôle et aidez à la tuer. Si elle arrive au bord, elle y lâche le soigneur, puis attaque le tank principal.", court: "Étourdissez la main qui le tient"}
+      soin: {long: "Un soigneur est marqué : si c'est vous, écartez-vous des autres, près du centre, face à un bord sans mare. Un membre liquide (Liquid Limb) vous saisit et vous emporte vers le bord. L'autre soigneur tient seul le groupe jusqu'à votre libération.", court: "Marqué : près du centre, à l'écart"}
+      dps: {long: "Un soigneur est marqué, puis saisi par un membre liquide (Liquid Limb) qui l'emporte vers le bord. Ne restez pas collé à lui au moment de la saisie. Tuez la main tout de suite ; étourdissez-la, ralentissez-la, par exemple avec Écorche-jambe (Leg Graze). Elle regagne de la vie dans les mares.", court: "Tuez la main, étourdissez-la"}
+
+  s-tornades:
+    titre: "Troisième tour : trois tornades"
+    quand: "Après la troisième Cascade"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Des tornades sortent des trois mares. L'une envoie un lien Drainage : le tank secondaire le prend et s'écarte. Une autre envoie un cône Vague inconstante (Protean Wave) : sortez-en. Ferrofluide et Éclusage reviennent en même temps.", court: "2e tank : prenez le lien"}
+      soin: {long: "Des tornades sortent des trois mares. L'une envoie un lien Drainage au tank secondaire, une autre un cône Vague inconstante (Protean Wave) à esquiver. Geôle liquide (Liquid Gaol) pose Suffocation (Throttle) sur deux joueurs : retirez-la vite avec Guérison (Esuna), sinon ils meurent. Ferrofluide et Éclusage reviennent en même temps : marqué, écartez-vous.", court: "Suffocation : Guérison tout de suite"}
+      dps: {long: "Des tornades sortent des trois mares. L'une envoie un lien Drainage, à laisser au tank secondaire, une autre un cône Vague inconstante (Protean Wave) à esquiver. Suffocation (Throttle) tue en 15 secondes : restez à portée des soigneurs, qui la retirent. Ferrofluide et Éclusage reviennent en même temps : marqué, écartez-vous.", court: "Lien au tank, hors du cône"}
+
+  s-caillot:
+    titre: "Les bulles bleues"
+    quand: "Troisième tour"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tank: {long: "Un caillot (Embolus), une bulle bleue, avance lentement vers le boss. S'il touche un joueur ou le boss, il éclate : dégâts sur tous, et le boss frappe plus fort. Déplacez donc le boss hors de sa trajectoire. Une source conseille : à côté de la tornade d'où part la première bulle, puis retour au centre à la seconde.", court: "Écartez le boss de la bulle"}
+      soin: {long: "Un caillot (Embolus), une bulle bleue, avance lentement vers le boss. S'il touche un joueur ou le boss, il éclate : dégâts sur tous, et le boss frappe plus fort. Écartez-vous de son chemin.", court: "Ne touchez pas la bulle"}
+      dps: {long: "Un caillot (Embolus), une bulle bleue, avance lentement vers le boss. S'il touche un joueur ou le boss, il éclate : dégâts sur tous, et le boss frappe plus fort. Écartez-vous de son chemin et suivez le boss, que le tank déplace.", court: "Ne touchez pas la bulle"}
+
+  s-limite:
+    titre: "La boucle et la limite de temps"
+    quand: "Jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-alexander-bras-du-pere.md#bras-du-pere-sadique"
+    consignes:
+      tous: {long: "Les trois tours recommencent jusqu'à la victoire. Au bout d'environ 13 minutes de combat, une dernière Cascade met tout le groupe K.-O.", court: "Environ 13 minutes en tout"}
