@@ -12,7 +12,7 @@ sources:
   - sources/game/systemes-c.md#raids
   - sources/recherche/2026-12-06-verification-faits-de-jeu.md
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-normaux-fonctionnement", "game.extensions.a-realm-reborn.carrefour", "game.extensions.heavensward.carrefour", "game.extensions.stormblood.carrefour", "game.systemes.raids.carrefour", "game.instances.alexander-poignet-du-pere.carrefour"]
+liens: ["game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-normaux-fonctionnement", "game.extensions.a-realm-reborn.carrefour", "game.extensions.heavensward.carrefour", "game.extensions.stormblood.carrefour", "game.systemes.raids.carrefour", "game.instances.alexander-poignet-du-pere.carrefour", "game.instances.alexander-bras-du-pere.carrefour"]
 ---
 
 Les raids à 8 sont des suites de combats de boss, à 8 joueurs (2 groupes de 4 : 1 tank, 1 soigneur, 2 DPS). Cette note liste les trois premières séries, de niveau 50 à 70 ; la suite est dans [[game.systemes.raids.liste-raids-a-8-recents]]. Fonctionnement : [[game.systemes.raids.raids-normaux-fonctionnement]].
@@ -38,6 +38,7 @@ Piège : Bahamut est exclu de la Mission aléatoire : raids normaux (*Duty Roule
 | Alexander : le Créateur | Alexander: The Creator | 4 | 230 |
 
 Quête de départ : « Un danger mécanique » (*Disarmed*), Slowfix, Idyllée (*Idyllshire*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.heavensward.carrefour]]. Guide du deuxième combat du Père : [[game.instances.alexander-poignet-du-pere.carrefour]].
+Quête de départ : « Un danger mécanique » (*Disarmed*), Slowfix, Idyllée (*Idyllshire*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.heavensward.carrefour]]. Guide d'un combat : [[game.instances.alexander-bras-du-pere.carrefour]] (Le Bras du Père).
 
 ## Stormblood (niveau 70)
 | Palier (FR) | EN | Combats | IL min |
