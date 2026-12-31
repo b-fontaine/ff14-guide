@@ -1,0 +1,516 @@
+# Le Phare de Sirius : donjon facultatif de niveau 50 (normal) et donjon de niveau 60 (brutal), deux instances distinctes.
+# Sources : sources/game/instances-phare-de-sirius.md (phare-noms, phare-normal, phare-brutal).
+# Aucune des deux versions n'a été refaite : le normal a seulement été ajusté au patch 2.2 (chiffres, pas mécaniques).
+# Normal, six cartes (s1d4/01 à /06, une par étage) ; le format n'a qu'un trajet, sur une seule carte : seul le
+# Sous-sol inondé (s1d4/01, la carte que le jeu donne à la mission) est tracé, repères posés à l'œil (2048 × 2048,
+# SizeFactor 200). L'entrée au bout est du couloir est déduite de la carte, pas d'une source.
+# Salles du normal : aucune source ne dit quelle salle occupe chacun des trois premiers boss (les objectifs du jeu
+# nomment quatre salles pour trois boss) : pas de fond de carte pour eux. La sirène est placée dans la Salle du fanal
+# (s1d4/06), seule salle du dernier étage, d'après le journal de la quête et la carte : à confirmer en jeu.
+# Brutal, cinq cartes (s1d9/01 à /05) : pas de trajet (aucune source ne décrit le chemin). Les trois salles sont
+# placées d'après les objectifs du jeu, Gamer Escape et les étiquettes des cartes : à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle, ou d'un carré sans fond.
+brouillon: true
+slug: phare-de-sirius
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 17
+    deblocage:
+      - {texte: "Donjon facultatif : il n'est pas sur le chemin de l'épopée. Sa quête n'apparaît qu'après la quête d'épopée « L'ultime passe d'armes » (The Ultimate Weapon), la dernière de A Realm Reborn 2.0.", fiab: V, source: "sources/game/instances-phare-de-sirius.md#phare-normal"}
+      - {quete: 66744}
+      - {texte: "La quête vous envoie parler à Mimidoa à Port-aux-Ales (Aleport), puis à Davyd, le garde posté devant le phare : le donjon s'ouvre après cette conversation.", fiab: V, source: "sources/game/instances-phare-de-sirius.md#phare-normal"}
+    trajet:
+      points:
+        - [61.3, 56.7]   # 0 entrée : bout est du couloir du Sous-sol inondé (déduit de la carte)
+        - [58.0, 56.7]
+        - [54.0, 56.7]
+        - [50.0, 56.7]   # 3 angle du couloir
+        - [50.0, 54.0]
+        - [50.0, 52.0]
+        - [50.0, 49.8]   # 6 Pompe à éther (salle ronde)
+        - [50.0, 48.0]
+        - [48.8, 47.4]   # 8 sortie vers le Rez-de-sol
+      consignes:
+        tous: "La carte ne montre que le Sous-sol inondé, le premier des six niveaux : on entre par les caves et on monte jusqu'au sommet du phare, où attend la sirène. Le chemin ne se perd pas : à chaque niveau, une seule suite de salles mène au suivant. Le jeu vous demande tour à tour de nettoyer la Pompe à éther (la salle ronde de cette carte), la Deuxième tour, le Réservoir d'éther et le Compresseur d'éther. Deux passages méritent d'être connus. Après le premier boss, des cristaux corrompus tombent du plafond et explosent régulièrement autour d'eux : ne vous attardez pas à côté. Après le deuxième boss, un grand escalier porte deux valves d'éthéroduc (Aether Valve), une en bas et une en haut. Elles lâchent des nuages d'éther corrompu qui explosent au contact. Touchez chaque valve pour la fermer : tant que les deux ne sont pas fermées, le troisième boss n'apparaît pas."
+        tank: "Dans les salles où tombent les cristaux, entraînez les ennemis à l'écart avant de vous arrêter pour les combattre."
+      fiab: R
+      source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    boss:
+      - id: symond
+        nom: {fr: "Symond l'insubmersible", en: "Symond the Unsinkable"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        phases: [symond-cristaux, symond-chiens, symond-flaques, symond-taillade]
+      - id: zu
+        nom: {fr: "zu", en: "Zu"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        phases: [zu-oeufs, zu-petits, zu-envol, zu-coups]
+      - id: tyran
+        nom: {fr: "Tyran", en: "Tyrant"}
+        # Salle non située par les sources : pas de fond de carte pour ce boss.
+        phases: [tyran-valves, tyran-zombis, tyran-zones]
+      - id: sirene
+        nom: {fr: "sirène", en: "Siren"}
+        # Salle du fanal : seule salle du 4e étage (s1d4/06), ronde, centre 50, 50, rayon 2.4 de l'image.
+        # Dans le recadrage (côté 8), la salle occupe x 20 à 80, y 20 à 80.
+        salle: {x: 49.8, y: 50.2, cote: 8, carte: "s1d4/06"}
+        phases: [sirene-vers, sirene-agonie, sirene-zombis, sirene-cadence, sirene-ruee, sirene-voix]
+
+  brutal:
+    mission: 40
+    autre_instance: true
+    deblocage:
+      - {texte: "Il faut avoir terminé l'épopée de Heavensward jusqu'à « Les yeux rivés au ciel » (Heavensward), et les deux quêtes du phare données par Diamanda en Noscea occidentale : « Le chant des naufrages » (Sirius Business), qui ouvre le donjon normal, puis « Une lumière pour le phare » (Why So Sirius), qui demande de l'avoir terminé.", fiab: V, source: "sources/game/instances-phare-de-sirius.md#phare-brutal"}
+      - {quete: 67737}
+      - {texte: "Parlez ensuite à l'officier du Maelstrom (Storm Flyer) que la quête vous désigne : le donjon s'ouvre après cette conversation.", fiab: R, source: "sources/game/instances-phare-de-sirius.md#phare-brutal"}
+    # Pas de trajet : aucune source lue ne décrit le chemin sur les cinq cartes. On descend le phare, du sommet aux tunnels.
+    boss:
+      - id: ghrah
+        nom: {fr: "ghrah virtuose", en: "Ghrah Luminary"}
+        # Réservoir d'éther : salle ronde de la carte s1d9/02, centre 49.9, 50.0, rayon 2.4 de l'image.
+        salle: {x: 49.8, y: 50.2, cote: 8, carte: "s1d9/02"}
+        phases: [ghrah-avant, ghrah-liens, ghrah-formes, ghrah-coups]
+      - id: be-gu
+        nom: {fr: "Be Gu patriarche du 8e ordre", en: "8th Order Patriarch Be Gu"}
+        # Deuxième tour : salle ronde du nord-est de la carte s1d9/04, centre 54.0, 44.4, rayon 1.8 de l'image.
+        salle: {x: 54.2, y: 44.2, cote: 8, carte: "s1d9/04"}
+        phases: [begu-avant, begu-excavation, begu-moteurs, begu-coups]
+      - id: bombos
+        nom: {fr: "Maman bombo, puis Papa bombo", en: "Progenitrix and Progenitor"}
+        # Salle d'incubation SI-66 : salle ronde au bout des tunnels, carte s1d9/05, centre 42.0, 33.0, rayon 1.9.
+        salle: {x: 41.9, y: 33.4, cote: 8, carte: "s1d9/05"}
+        parties:
+          - titre: "Avant le combat"
+            phases: [bombos-avant]
+          - titre: "D'abord : Maman bombo"
+            phases: [maman-coups, maman-bombos, maman-explosion]
+          - titre: "Ensuite : Papa bombo"
+            phases: [papa-flamme, papa-remede]
+
+phases:
+  # --- normal
+  symond-cristaux:
+    titre: "Les cristaux qui s'accumulent"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: bande, x1: 50, y1: 30, x2: 62, y2: 92, largeur: 7}
+      fleches: [[60, 78, 74, 74]]
+      roles: {tank: [[50, 18]], soin: [[60, 78]], dps: [[26, 52], [78, 44]]}
+    consignes:
+      tank: {long: "Plusieurs attaques de ce combat posent sur vous Cristaux corrompus (Corrupted Crystal), un effet qui s'accumule. À trois charges, les cristaux explosent : vous êtes blessé, vos voisins aussi, et ils reçoivent Vulnérabilité augmentée (ils subissent plus de dégâts). Tout le combat consiste donc à éviter les charges. Tir corrupteur (Corrupting Shot) est un tir en ligne longue et étroite, qui en pose une : faites un pas de côté. Si vous arrivez à trois charges, écartez-vous du groupe avant l'explosion.", court: "3 charges : loin des autres"}
+      soin: {long: "Plusieurs attaques posent Cristaux corrompus (Corrupted Crystal), un effet qui s'accumule. À trois charges, les cristaux explosent : le joueur est blessé, ses voisins aussi, et ils reçoivent Vulnérabilité augmentée (ils subissent plus de dégâts). Restez à distance des autres et surveillez les charges de chacun. Tir corrupteur (Corrupting Shot) est un tir en ligne longue et étroite, qui pose une charge : faites un pas de côté. Soignez tout de suite celui qui vient d'exploser.", court: "Écartés ; ligne : pas de côté"}
+      dps: {long: "Plusieurs attaques posent Cristaux corrompus (Corrupted Crystal), un effet qui s'accumule. À trois charges, les cristaux explosent : vous êtes blessé, vos voisins aussi, et ils reçoivent Vulnérabilité augmentée (ils subissent plus de dégâts). Ne restez pas collés les uns aux autres. Tir corrupteur (Corrupting Shot) est un tir en ligne longue et étroite, qui pose une charge : faites un pas de côté. À trois charges, courez loin de tout le monde avant l'explosion, quitte à marcher dans une flaque de cristal.", court: "3 charges : loin des autres"}
+
+  symond-chiens:
+    titre: "Les chiens de guerre"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tank: {long: "Symond appelle des chiens de guerre envoûtés (Zombie War Hound), par petits groupes. Leur Crachat corrupteur (Corrupting Spit) pose un petit cercle sous leur cible, qui part en une seconde environ et donne une charge de Cristaux corrompus : dès qu'un cercle apparaît sous vous, sortez-en. Gardez Symond et laissez les DPS abattre les chiens.", court: "Cercle sous vous : sortez tout de suite"}
+      soin: {long: "Symond appelle des chiens de guerre envoûtés (Zombie War Hound), par petits groupes. Leur Crachat corrupteur (Corrupting Spit) pose un petit cercle sous leur cible, qui part en une seconde environ et donne une charge de Cristaux corrompus. Sortez du cercle s'il est sous vous, et soignez celui que les chiens poursuivent.", court: "Cercle sous vous : sortez tout de suite"}
+      dps: {long: "Symond appelle des chiens de guerre envoûtés (Zombie War Hound), par petits groupes. Lâchez le boss et tuez-les aussitôt : leur Crachat corrupteur (Corrupting Spit), un petit cercle qui part en une seconde environ, donne une charge de Cristaux corrompus à chaque fois. D'après un guide, une dernière meute, plus nombreuse, arrive quand il reste peu de vie au boss : si la transcendance est prête, c'est le moment de l'utiliser.", court: "Chiens : tuez-les tout de suite"}
+
+  symond-flaques:
+    titre: "Les flaques de cristal"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    # Le schéma montre le cas des deux flaques, de part et d'autre de la salle.
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 24, y: 50, r: 21}
+        - {forme: cercle, x: 76, y: 50, r: 21}
+      roles: {tank: [[50, 40]], soin: [[40, 86]], dps: [[44, 16], [62, 84]]}
+    consignes:
+      tous: {long: "Tir cristallin (Crystalline Shot) pose au sol soit une très grande flaque au centre, soit deux grandes flaques de part et d'autre de la salle. Chaque flaque s'agrandit encore deux fois : éloignez-vous largement dès qu'elle apparaît. Tant que vous êtes dedans, vous recevez une charge de Cristaux corrompus toutes les quelques secondes. Avec une seule flaque, tenez-vous au bord de la salle. Avec deux flaques, il reste deux zones sûres : un guide conseille de vous répartir entre les deux, pour qu'une explosion ne touche pas tout le groupe.", court: "Flaque : loin, elle grandit 2 fois"}
+
+  symond-taillade:
+    titre: "Le coup qui repousse"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 30}
+      fleches: [[50, 66, 50, 88], [34, 44, 12, 38], [66, 44, 88, 38]]
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[34, 44], [66, 44]]}
+    consignes:
+      tank: {long: "Taillade tournoyante (Giga Slash) frappe une grande zone tout autour de Symond et repousse ceux qu'elle touche ; elle ne pose pas de charge de cristaux. L'incantation dure quatre secondes. D'anciens guides conseillent au tank de s'adosser à un mur pour ne pas être repoussé. Sinon, placez-vous de façon à être projeté vers un endroit sans flaque.", court: "Taillade : dos au mur, loin des flaques"}
+      soin: {long: "Taillade tournoyante (Giga Slash) frappe une grande zone tout autour de Symond et repousse ceux qu'elle touche ; elle ne pose pas de charge de cristaux. L'incantation dure quatre secondes : éloignez-vous du boss, et vérifiez qu'il n'y a pas de flaque de cristal derrière vous, là où le coup vous enverrait. Soignez ensuite ceux qui ont été touchés.", court: "Taillade : loin, pas de flaque derrière"}
+      dps: {long: "Taillade tournoyante (Giga Slash) frappe une grande zone tout autour de Symond et repousse ceux qu'elle touche ; elle ne pose pas de charge de cristaux. L'incantation dure quatre secondes : éloignez-vous du boss, et vérifiez qu'il n'y a pas de flaque de cristal derrière vous, là où le coup vous enverrait.", court: "Taillade : loin, pas de flaque derrière"}
+
+  zu-oeufs:
+    titre: "Les œufs"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      objets:
+        - {x: 14, y: 30, etiquette: "œuf"}
+        - {x: 86, y: 30, etiquette: "œuf"}
+        - {x: 12, y: 66, etiquette: "œuf"}
+        - {x: 88, y: 66, etiquette: "œuf"}
+        - {x: 50, y: 92, etiquette: "œuf tacheté"}
+      fleches: [[58, 72, 52, 86]]
+      roles: {tank: [[50, 34]], soin: [[36, 70]], dps: [[58, 72], [64, 54]]}
+    consignes:
+      tank: {long: "Des œufs de zu (Zu Egg) sont posés tout autour de la salle. Laissez-les tranquilles. De temps en temps, un message annonce qu'un œuf va éclore et deux ou trois œufs se mettent à luire. Chaque œuf détruit et chaque petit tué met le zu en colère : Colère maternelle (Brood Rage) augmente ses dégâts, puis retombe peu à peu. Si le groupe casse trop d'œufs d'un coup, le zu lance Démence (Flying Frenzy) : il s'abat sur un joueur, souvent vous, l'étourdit et lui pose Vulnérabilité augmentée (vous subissez plus de dégâts). Gardez une action défensive pour ce moment.", court: "Œufs : n'en cassez qu'un par éclosion"}
+      soin: {long: "Des œufs de zu (Zu Egg) sont posés tout autour de la salle. Quand un message annonce une éclosion, deux ou trois œufs se mettent à luire : le groupe n'en détruit qu'un. Chaque œuf détruit et chaque petit tué augmente Colère maternelle (Brood Rage), donc les dégâts du zu, pendant un moment. Si trop d'œufs sont cassés, le zu lance Démence (Flying Frenzy) : il s'abat sur un joueur, l'étourdit et lui pose Vulnérabilité augmentée. Soignez-le aussitôt.", court: "Démence : soignez le joueur écrasé"}
+      dps: {long: "Des œufs de zu (Zu Egg) sont posés tout autour de la salle. N'y touchez pas tant qu'ils ne luisent pas, et attention à vos attaques de zone, qui en cassent plusieurs d'un coup. Quand un message annonce une éclosion, deux ou trois œufs se mettent à luire : n'en détruisez qu'un seul, l'œuf tacheté s'il y en a un (il donnerait le petit le plus dangereux). Avec plus d'un œuf cassé, le zu lance Démence (Flying Frenzy), qui peut tuer un joueur. Un guide propose aussi de ne casser aucun œuf et de tuer les petits à leur sortie.", court: "Un seul œuf, le tacheté d'abord"}
+
+  zu-petits:
+    titre: "Les petits du zu"
+    quand: "Après chaque éclosion"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tank: {long: "Un œuf tacheté donne un coquelet zu (Zu Cockerel), un œuf uni une poulette zu (Zu Pullet). La poulette vient au contact : prenez-la sur vous si vous le pouvez. Le coquelet reste à distance, relié à un joueur qu'il mitraille avec Vomi caustique (Caustic Vomit) : c'est lui que les DPS tuent en premier.", court: "Prenez la poulette ; coquelet d'abord"}
+      soin: {long: "Un œuf tacheté donne un coquelet zu (Zu Cockerel), un œuf uni une poulette zu (Zu Pullet). Le coquelet se relie à un joueur et le frappe de loin, coup sur coup, avec Vomi caustique (Caustic Vomit) : soignez ce joueur jusqu'à la mort du coquelet. La poulette lance Aile déferlante (Breath Wing), une petite attaque de zone.", court: "Soignez le joueur relié au coquelet"}
+      dps: {long: "Un œuf tacheté donne un coquelet zu (Zu Cockerel), un œuf uni une poulette zu (Zu Pullet). Tuez le coquelet en premier : il se relie à un joueur et le frappe de loin, coup sur coup, avec Vomi caustique (Caustic Vomit). La poulette ensuite : elle lance Aile déferlante (Breath Wing), une petite attaque de zone. Ils ont peu de vie.", court: "Coquelet d'abord, poulette ensuite"}
+
+  zu-envol:
+    titre: "L'envol et les trois cercles"
+    quand: "Vers la moitié de sa vie, d'après deux guides"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 30, y: 36, r: 11}
+        - {forme: cercle, x: 46, y: 52, r: 11}
+        - {forme: cercle, x: 62, y: 66, r: 11}
+      fleches: [[30, 36, 46, 52], [46, 52, 62, 66], [62, 66, 80, 76]]
+      roles: {tank: [[80, 76]], soin: [[26, 74]], dps: [[74, 26], [50, 16]]}
+    consignes:
+      tank: {long: "Le zu s'envole : on ne peut plus le cibler. Il lâche alors trois Tempête sonique (Sonic Storm) de suite, des cercles posés sous le joueur qui a son attention, donc en général sous vous. Ils partent en une seconde environ : mettez-vous à courir dès qu'il décolle et ne vous arrêtez pas avant le troisième, en restant loin des autres. Pendant qu'il est en l'air, aidez à tuer les petits encore en vie.", court: "Il s'envole : courez, 3 cercles"}
+      soin: {long: "Le zu s'envole : on ne peut plus le cibler. Il lâche trois Tempête sonique (Sonic Storm) de suite, des cercles posés sous le joueur qui a son attention, en général le tank. Ne restez pas près de lui pendant qu'il court, et soignez-le s'il est touché.", court: "Il s'envole : loin du tank"}
+      dps: {long: "Le zu s'envole : on ne peut plus le cibler. Il lâche trois Tempête sonique (Sonic Storm) de suite, des cercles posés sous le joueur qui a son attention, en général le tank : écartez-vous de lui. Profitez-en pour tuer les petits encore en vie.", court: "Il s'envole : tuez les petits"}
+
+  zu-coups:
+    titre: "Les coups du zu"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 100, rayon: 28}
+      roles: {tank: [[50, 30]], soin: [[50, 80]], dps: [[36, 58], [64, 58]]}
+    consignes:
+      tank: {long: "Les coups ordinaires du zu frappent en cône devant lui : choisissez un endroit, tournez-le dos au groupe et n'en bougez plus. Aile déferlante (Breath Wing) frappe toute la salle et Bang supersonique (Sonic Boom) vise un joueur : rien à éviter.", court: "Zu dos au groupe, sans bouger"}
+      soin: {long: "Ne passez pas devant le zu : ses coups frappent en cône. Aile déferlante (Breath Wing) blesse tout le groupe : soignez tout le monde. Bang supersonique (Sonic Boom) vise un joueur et lui laisse Brûlure du vent, une perte de vie continue : soignez-le un peu plus longtemps.", court: "Aile déferlante : soignez le groupe"}
+      dps: {long: "Ne passez pas devant le zu : ses coups frappent en cône. Restez derrière lui ou sur ses flancs. Aile déferlante (Breath Wing) blesse tout le groupe et Bang supersonique (Sonic Boom) vise un joueur : rien à éviter, continuez à frapper.", court: "Jamais devant le zu"}
+
+  tyran-valves:
+    titre: "Avant le boss : les deux valves"
+    quand: "Dans l'escalier qui mène au boss"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tous: {long: "Le Tyran n'apparaît pas tant que les deux valves d'éthéroduc (Aether Valve) du grand escalier ne sont pas fermées : une en bas, une en haut. Touchez chacune pour la fermer. Tant qu'une valve est ouverte, elle lâche des nuages d'éther corrompu qui explosent au contact : ne les touchez pas. Si la salle du boss est vide, c'est qu'une valve a été oubliée.", court: "Fermez les 2 valves de l'escalier"}
+
+  tyran-zombis:
+    titre: "Les timoniers zombis"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tank: {long: "Tournez le Tyran dos au groupe. Il appelle plusieurs fois des timoniers zombis (Zombie Sailor), par petits groupes : prenez-les sur vous et gardez-les près du boss, pour que les attaques de zone touchent tout le monde.", court: "Boss dos au groupe ; prenez les zombis"}
+      soin: {long: "Le Tyran appelle plusieurs fois des timoniers zombis (Zombie Sailor), par petits groupes. Le tank les prend tous sur lui : il subit alors bien plus de dégâts, soignez-le en conséquence. Si un zombi vous suit, amenez-le près du tank.", court: "Zombis sur le tank : soignez-le"}
+      dps: {long: "Le Tyran appelle plusieurs fois des timoniers zombis (Zombie Sailor), par petits groupes. Le boss a peu de vie : le plus simple est de frapper le Tyran et les zombis ensemble avec vos attaques de zone, ou de tuer le Tyran sans vous occuper d'eux si vos dégâts suffisent. S'il résiste, tuez d'abord les zombis.", court: "Attaques de zone : boss et zombis"}
+
+  tyran-zones:
+    titre: "Le cercle autour du boss et le souffle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 50, y: 46, r: 17}
+      fleches: [[50, 34, 50, 22], [38, 56, 28, 66], [62, 56, 72, 66]]
+      roles: {tank: [[50, 34]], soin: [[50, 82]], dps: [[38, 56], [62, 56]]}
+    consignes:
+      tank: {long: "Vrombissement (Bombination) : une zone en cercle s'allume autour du Tyran. Reculez de quelques pas pendant l'incantation, trois secondes : elle blesse et pose Lenteur (vos actions deviennent plus lentes). Souffle éthéréen (Aero Blast) frappe toute la salle : rien à éviter.", court: "Cercle autour du boss : reculez"}
+      soin: {long: "Vrombissement (Bombination) : une zone en cercle s'allume autour du Tyran ; restez-en à distance. Souffle éthéréen (Aero Blast) blesse tout le groupe et laisse Brûlure du vent, une perte de vie continue : soignez tout le monde, un peu plus longtemps que d'habitude.", court: "Souffle éthéréen : soignez le groupe"}
+      dps: {long: "Vrombissement (Bombination) : une zone en cercle s'allume autour du Tyran. Écartez-vous pendant l'incantation, trois secondes, puis revenez : elle blesse et pose Lenteur (vos actions deviennent plus lentes). Souffle éthéréen (Aero Blast) frappe toute la salle : rien à éviter.", court: "Cercle autour du boss : écartez-vous"}
+
+  sirene-vers:
+    titre: "Le joueur à soigner à fond"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tank: {long: "Tenez la sirène près du centre de la salle. Vers mortel (Deathly Verse) pose Chant de la sirène (Siren Song) sur un joueur au hasard. S'il n'est pas remonté à toute sa vie avant la fin de l'effet, il attaque ses alliés pendant quelques secondes (Confusion). Si c'est vous, lancez une action défensive pour aider le soigneur. Si c'est le soigneur, il ne pourra peut-être pas se soigner à temps : gardez vos meilleures défenses pour ce cas.", court: "Chant de la sirène : défense"}
+      soin: {long: "Vers mortel (Deathly Verse) pose Chant de la sirène (Siren Song) sur un joueur au hasard. C'est votre priorité absolue : remontez ce joueur à toute sa vie avant la fin de l'effet, une douzaine de secondes d'après deux guides. Sinon il attaque ses alliés pendant quelques secondes (Confusion). Si c'est vous, soignez-vous d'abord.", court: "Chant de la sirène : vie à 100 %"}
+      dps: {long: "Vers mortel (Deathly Verse) pose Chant de la sirène (Siren Song) sur un joueur au hasard. S'il n'est pas remonté à toute sa vie avant la fin de l'effet, il attaque ses alliés pendant quelques secondes (Confusion). Si c'est vous, sortez de toute zone dangereuse et aidez le soigneur si vous avez un soin sur vous-même.", court: "Chant sur vous : évitez tout dégât"}
+
+  sirene-agonie:
+    titre: "Le saignement du tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tank: {long: "Chant de l'agonie (Song of Torment) vous pose Saignement, une perte de vie continue. Le soigneur peut le retirer avec Guérison (Esuna).", court: "Saignement : le soigneur le retire"}
+      soin: {long: "Chant de l'agonie (Song of Torment) pose Saignement sur le tank, une perte de vie continue. Retirez-le avec Guérison (Esuna), sauf si un joueur porte Chant de la sirène : celui-là passe avant.", court: "Saignement du tank : Guérison"}
+      dps: {long: "Chant de l'agonie (Song of Torment) ne vise que le tank. Rien à faire : continuez à frapper.", court: "Chant de l'agonie : rien pour vous"}
+
+  sirene-zombis:
+    titre: "Les marins et les soldats"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      objets:
+        - {x: 26, y: 62, etiquette: "soldat (rampe)"}
+        - {x: 68, y: 36, etiquette: "marin"}
+      fleches: [[26, 62, 36, 68], [68, 36, 56, 36]]
+      roles: {tank: [[50, 34]], soin: [[40, 70]], dps: [[60, 56], [62, 68]]}
+    consignes:
+      tank: {long: "La sirène appelle des zombis de deux sortes. Les marins envoûtés (Zombie Storm Private) courent et frappent : prenez-les sur vous. Les soldats envoûtés (Zombie Storm Sergeant) rampent lentement vers un joueur : s'ils le touchent, Affres de la mort le cloue sur place, incapable de bouger ou d'agir, jusqu'à la mort du soldat. Ne laissez pas un soldat vous atteindre : éloignez-vous de lui pendant que les DPS le tuent.", court: "Prenez les marins, fuyez les soldats"}
+      soin: {long: "La sirène appelle des zombis. Les soldats envoûtés (Zombie Storm Sergeant) rampent lentement vers un joueur : s'ils le touchent, Affres de la mort le cloue sur place, incapable de bouger ou d'agir, jusqu'à la mort du soldat. Si un soldat rampe vers vous, éloignez-vous : un soigneur immobilisé ne soigne plus. Si un marin envoûté (Zombie Storm Private) vous frappe, amenez-le au tank.", court: "Un soldat rampe vers vous : fuyez"}
+      dps: {long: "La sirène appelle des zombis de deux sortes. Tuez d'abord les soldats envoûtés (Zombie Storm Sergeant), ceux qui rampent, en gardant vos distances : s'ils touchent un joueur, Affres de la mort le cloue sur place, incapable de bouger ou d'agir, jusqu'à la mort du soldat. Ensuite les marins envoûtés (Zombie Storm Private), que le tank regroupe ; leur Rossée (Wallop) frappe en courte ligne devant eux.", court: "Soldats qui rampent d'abord, de loin"}
+
+  sirene-cadence:
+    titre: "Elle disparaît et revient au centre"
+    quand: "Quand la sirène disparaît"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 9, r_ext: 30}
+      surs: [{x: 50, y: 50, r: 8}]
+      fleches: [[50, 32, 50, 44], [32, 58, 45, 52], [68, 58, 55, 52], [50, 70, 50, 56]]
+      roles: {tank: [[50, 32]], soin: [[50, 70]], dps: [[32, 58], [68, 58]]}
+    consignes:
+      tous: {long: "La sirène disparaît par moments, puis reparaît à l'un de deux endroits. Dès qu'elle disparaît, allez au centre de la salle, sur le cercle de grilles de métal, et regardez où elle revient. Si elle reparaît au centre, restez-y, collé à elle : Cadence mortelle (Deathly Cadenza) frappe toute la salle sauf ce petit cercle central, et pose Chant de la sirène sur ceux qu'elle touche. Si elle reparaît au bord, voir la phase suivante.", court: "Elle disparaît : tous au centre"}
+
+  sirene-ruee:
+    titre: "Elle disparaît et revient au bord"
+    quand: "Quand la sirène disparaît"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: bande, x1: 50, y1: 22, x2: 50, y2: 80, largeur: 14}
+      fleches: [[45, 44, 30, 44], [55, 52, 70, 52], [45, 62, 30, 62], [55, 36, 70, 36]]
+      roles: {tank: [[45, 44]], soin: [[55, 52]], dps: [[45, 62], [55, 36]]}
+    consignes:
+      tous: {long: "Si la sirène reparaît au bord de la salle, elle prépare Ruée féroce (Feral Lunge) : une charge en ligne droite, large, qui traverse le centre. Vous avez environ trois secondes : quittez le centre par le côté, à angle droit de sa trajectoire. Revenez ensuite près du milieu.", court: "Elle est au bord : quittez le centre"}
+
+  sirene-voix:
+    titre: "La voix qui affaiblit les soins"
+    quand: "À partir de la moitié de sa vie environ"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-normal"
+    consignes:
+      tank: {long: "Voix ensorcelante (Lunatic Voice) pose Immunité réduite sur tout le groupe : les soins reçus sont réduits, ce qui rend Chant de la sirène bien plus dangereux. L'incantation dure quatre secondes et peut être interrompue : utilisez Interjection (Interject) dès que la barre apparaît.", court: "Voix ensorcelante : Interjection"}
+      soin: {long: "Voix ensorcelante (Lunatic Voice) pose Immunité réduite sur tout le groupe : vos soins sont réduits, ce qui rend Chant de la sirène bien plus dangereux. Si personne n'a interrompu l'incantation, retirez l'effet avec Guérison (Esuna), en commençant par le joueur qui porte Chant de la sirène, puis le tank.", court: "Immunité réduite : Guérison"}
+      dps: {long: "Voix ensorcelante (Lunatic Voice) pose Immunité réduite sur tout le groupe : les soins reçus sont réduits. L'incantation dure quatre secondes et peut être interrompue : si vous attaquez à distance avec des armes, Écorche-tête (Head Graze) fait l'affaire quand le tank n'a pas pu le faire.", court: "Voix ensorcelante : interrompez-la"}
+
+  # --- brutal
+  ghrah-avant:
+    titre: "Avant le premier boss"
+    quand: "Dès l'entrée"
+    fiab: R
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tous: {long: "Cette fois, on descend le phare, du sommet vers les fondations. Des nuages jaunes de corruption flottent sur le chemin : s'en approcher blesse, contournez-les. Dans le Compresseur d'éther, des rochers corrompus tombent du plafond et explosent : ne restez pas à côté. D'après un guide, on saute ensuite en contrebas pour atteindre le Réservoir d'éther, où attend le premier boss.", court: "Contournez les nuages jaunes"}
+
+  ghrah-liens:
+    titre: "Le lien à passer à un animal"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      objets:
+        - {x: 24, y: 30, etiquette: "corruption"}
+        - {x: 76, y: 32, etiquette: "oiseau"}
+        - {x: 30, y: 72, etiquette: "araignée"}
+      fleches: [[60, 60, 72, 38]]
+      roles: {tank: [[50, 34]], soin: [[44, 68]], dps: [[60, 60], [38, 52]]}
+    consignes:
+      tank: {long: "Des oiseaux et des araignées qu'on ne peut pas cibler se promènent au bord de la salle : repérez-les. Par moments, des corruptions, des orbes jaunes, apparaissent au bord et se relient chacune à un joueur, qui reçoit Marquage (Prey). Si c'est vous, courez contre un oiseau avant la fin de l'incantation de l'orbe, une dizaine de secondes : le lien passe à l'animal. Sinon Imitation éthéréenne (Aetheric Mimicry) vous blesse lourdement, une corruption à forme humaine apparaît et le boss frappe plus fort. Emmenez le boss avec vous plutôt que de le laisser se retourner vers le groupe.", court: "Lien sur vous : courez à un oiseau"}
+      soin: {long: "Des oiseaux et des araignées qu'on ne peut pas cibler se promènent au bord de la salle : repérez-les. Par moments, des corruptions, des orbes jaunes, se relient chacune à un joueur, qui reçoit Marquage (Prey). Si c'est vous, courez contre un oiseau avant la fin de l'incantation de l'orbe, une dizaine de secondes : le lien passe à l'animal. Sinon Imitation éthéréenne (Aetheric Mimicry) vous blesse lourdement et le boss frappe plus fort. Soignez à fond tout joueur qui a gardé son lien.", court: "Lien sur vous : courez à un oiseau"}
+      dps: {long: "Des oiseaux et des araignées qu'on ne peut pas cibler se promènent au bord de la salle : repérez-les. Par moments, des corruptions, des orbes jaunes, se relient chacune à un joueur, qui reçoit Marquage (Prey). Si c'est vous, cessez de frapper et courez contre un oiseau avant la fin de l'incantation de l'orbe, une dizaine de secondes : le lien passe à l'animal. Préférez un oiseau à une araignée, qui laisse du poison. Sinon Imitation éthéréenne (Aetheric Mimicry) vous blesse lourdement, une corruption à forme humaine apparaît et le boss frappe plus fort.", court: "Lien sur vous : courez à un oiseau"}
+
+  ghrah-formes:
+    titre: "Les corruptions transformées"
+    quand: "Après chaque lien"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tank: {long: "Une corruption qui a reçu le lien d'un animal prend sa forme et devient ciblable. Elle a peu de vie. En oiseau, elle frappe en courte ligne devant elle avec Plongeon de damnation (Damnation Dive). En araignée, elle laisse une flaque de poison en mourant : attirez-la au bord de la salle avant que les DPS la tuent. Une corruption à forme humaine, née d'un lien resté sur un joueur, frappe en cône devant elle.", court: "Araignée : tuez-la au bord"}
+      soin: {long: "Une corruption qui a reçu le lien d'un animal prend sa forme et devient ciblable ; les DPS la tuent vite. L'araignée laisse une flaque de poison en mourant : n'y marchez pas. Tant qu'une corruption à forme humaine est en vie, le boss frappe plus fort : surveillez le tank.", court: "Ne marchez pas dans le poison"}
+      dps: {long: "Une corruption qui a reçu le lien d'un animal prend sa forme et devient ciblable : tuez-la tout de suite, elle a peu de vie. En oiseau, elle frappe en courte ligne devant elle avec Plongeon de damnation (Damnation Dive) : ne restez pas face à elle. En araignée, elle laisse une flaque de poison en mourant : tuez-la au bord de la salle, pas au milieu. Une corruption à forme humaine passe avant le boss : tant qu'elle vit, il frappe plus fort.", court: "Tuez la corruption transformée"}
+
+  ghrah-coups:
+    titre: "Le cône et les cercles"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 0, ouverture: 120, rayon: 14}
+        - {forme: cercle, x: 40, y: 66, r: 8}
+        - {forme: cercle, x: 64, y: 62, r: 8}
+        - {forme: cercle, x: 50, y: 34, r: 8}
+      fleches: [[40, 66, 28, 72], [64, 62, 76, 68]]
+      roles: {tank: [[50, 34]], soin: [[40, 66]], dps: [[64, 62], [38, 50]]}
+    consignes:
+      tank: {long: "Lame vorpale (Vorpal Blade) frappe en cône devant le ghrah, sans marque au sol : tournez-le dos au groupe. Lancette lumineuse (Luminous Lancet) pose des cercles sous des joueurs : sortez du vôtre sans faire tourner le boss.", court: "Boss dos au groupe ; cercle : sortez"}
+      soin: {long: "Ne passez jamais devant le ghrah : Lame vorpale (Vorpal Blade) frappe en cône, sans marque au sol. Lancette lumineuse (Luminous Lancet) pose des cercles sous des joueurs : sortez du vôtre.", court: "Jamais devant ; cercle : sortez"}
+      dps: {long: "Ne passez jamais devant le ghrah : Lame vorpale (Vorpal Blade) frappe en cône, sans marque au sol. Lancette lumineuse (Luminous Lancet) pose des cercles sous des joueurs : sortez du vôtre.", court: "Jamais devant ; cercle : sortez"}
+
+  begu-avant:
+    titre: "Avant le deuxième boss"
+    quand: "Sur le chemin"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tous: {long: "La suite du donjon est tenue par des kobolds et leurs bombes. Les bombocubateurs simplifiés (Simple Bomb Incubator) fabriquent sans fin des bombos à retardement (Time Bomb) : détruisez toujours le bombocubateur en premier. D'après un guide, un bombo à retardement lance Auto-destruction dès qu'on le cible, une grande zone autour de lui : écartez-vous de la zone qui s'allume.", court: "Bombocubateur d'abord"}
+
+  begu-excavation:
+    titre: "Le grand coup et la brèche à sceller"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    # Recadrage de la Deuxième tour : la salle occupe x 27 à 73, y 27 à 73.
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9}
+      objets:
+        - {x: 50, y: 50, etiquette: "brèche"}
+        - {x: 62, y: 62, etiquette: "gelée"}
+      fleches: [[62, 62, 53, 53], [40, 56, 31, 64]]
+      roles: {tank: [[50, 32]], soin: [[40, 56]], dps: [[58, 44], [64, 56]]}
+    consignes:
+      tank: {long: "Excavation (Strip Mine) : une marque apparaît au sol, au centre de la salle d'après un guide. Le coup frappe toute la salle, d'autant plus fort qu'on est près de la marque : courez à l'opposé pendant les cinq secondes d'incantation. Il ouvre une brèche dans le sol, d'où sortent des gelées corrompues (Corrupted Gel) tant qu'elle n'est pas scellée. Pour la sceller, il faut tuer une gelée posée dessus : attirez une gelée sur la brèche et tenez-la là.", court: "Marque : loin ; gelée sur la brèche"}
+      soin: {long: "Excavation (Strip Mine) : une marque apparaît au sol. Le coup frappe toute la salle, d'autant plus fort qu'on est près de la marque : courez à l'opposé, puis soignez tout le groupe. Il ouvre une brèche d'où sortent des gelées corrompues (Corrupted Gel), qui attaquent des joueurs au hasard. Une gelée laissée en vie trop longtemps lance Corrupture, qui blesse lourdement tout le monde.", court: "Marque : loin, puis soignez tous"}
+      dps: {long: "Excavation (Strip Mine) : une marque apparaît au sol. Le coup frappe toute la salle, d'autant plus fort qu'on est près de la marque : courez à l'opposé. Il ouvre une brèche d'où sortent des gelées corrompues (Corrupted Gel) tant qu'elle n'est pas scellée. Amenez une gelée sur la brèche et tuez-la dessus : c'est ce qui la scelle. Ne laissez pas traîner une gelée : au bout d'un moment elle lance Corrupture, qui blesse lourdement tout le groupe.", court: "Tuez une gelée sur la brèche"}
+
+  begu-moteurs:
+    titre: "Les moteurs alchimiques"
+    quand: "De temps en temps pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 34, y: 36, etiquette: "moteur"}
+        - {x: 66, y: 36, etiquette: "moteur"}
+        - {x: 36, y: 66, etiquette: "kobold"}
+        - {x: 64, y: 66, etiquette: "kobold"}
+      fleches: [[56, 56, 64, 40], [44, 56, 36, 40]]
+      roles: {tank: [[50, 60]], soin: [[50, 70]], dps: [[56, 56], [44, 56]]}
+    consignes:
+      tank: {long: "Be Gu appelle deux chaudiéristes du 8e ordre (8th Order Furnaceman) et des moteurs alchimiques (Alchemy Engine), violets, reliés à lui par un rayon. Tant qu'un moteur tourne, Be Gu frappe plus fort et renvoie les coups : qui le frappe est étourdi. Cessez de l'attaquer et aidez à détruire les moteurs, puis les chaudiéristes. Pendant ce temps il enchaîne Boulon desserré (Loose Screw), des charges à travers la salle : sortez de sa trajectoire quand il se tourne vers vous.", court: "Moteurs : ne frappez plus le boss"}
+      soin: {long: "Be Gu appelle deux chaudiéristes du 8e ordre (8th Order Furnaceman) et des moteurs alchimiques (Alchemy Engine), reliés à lui par un rayon. Tant qu'un moteur tourne, il frappe plus fort et enchaîne Boulon desserré (Loose Screw), des charges à travers la salle : sortez de sa trajectoire. Les chaudiéristes posent Courroux de Titan (Titan's Anger), un petit cercle sous un joueur : sortez-en. Les dégâts montent pendant cette phase : soignez large.", court: "Charges et cercles : écartez-vous"}
+      dps: {long: "Be Gu appelle deux chaudiéristes du 8e ordre (8th Order Furnaceman) et des moteurs alchimiques (Alchemy Engine), violets, reliés à lui par un rayon. Tant qu'un moteur tourne, Be Gu frappe plus fort et renvoie les coups : qui le frappe est étourdi. Lâchez le boss, détruisez les moteurs d'abord, puis tuez les chaudiéristes. Ceux-ci posent Courroux de Titan (Titan's Anger), un petit cercle sous un joueur : sortez-en. Écartez-vous aussi des charges du boss, Boulon desserré (Loose Screw).", court: "Moteurs, puis chaudiéristes"}
+
+  begu-coups:
+    titre: "Les coups de Be Gu"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tank: {long: "Fracturation (Frack) frappe en courte ligne devant Be Gu, sans prévenir : tournez-le dos au groupe et gardez une action défensive si votre vie baisse vite. D'après un guide, Battage (Batter) frappe en cercle autour de lui, plus fort de près : reculez de quelques pas pendant l'incantation, trois secondes.", court: "Boss dos au groupe ; Battage : reculez"}
+      soin: {long: "Fracturation (Frack) frappe en courte ligne devant Be Gu : ne restez pas devant lui, et soignez le tank. D'après un guide, Battage (Batter) frappe en cercle autour de lui, plus fort de près : gardez vos distances.", court: "Ni devant ni contre le boss"}
+      dps: {long: "Fracturation (Frack) frappe en courte ligne devant Be Gu : restez derrière lui ou sur le côté. D'après un guide, Battage (Batter) frappe en cercle autour de lui, plus fort de près : écartez-vous pendant l'incantation, trois secondes, puis revenez.", court: "Pas devant ; Battage : écartez-vous"}
+
+  bombos-avant:
+    titre: "La salle des parois"
+    quand: "Juste avant la salle du boss"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tous: {long: "Dans la dernière salle avant le boss, des bombocubateurs et d'autres ennemis s'en prennent aux parois du phare (Pharos Wall). Si une paroi cède, des ennemis de plus en sortent. Détruisez d'abord les bombocubateurs, puis les ennemis qui frappent les parois.", court: "Bombocubateurs, puis ceux des parois"}
+
+  maman-coups:
+    titre: "Le cône et le grand cercle"
+    quand: "Pendant les deux combats"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    # Recadrage de la Salle d'incubation : la salle occupe x 26 à 74, y 26 à 74.
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 120, rayon: 14}
+        - {forme: cercle, x: 60, y: 62, r: 11}
+      fleches: [[60, 62, 44, 66]]
+      roles: {tank: [[50, 33]], soin: [[60, 62]], dps: [[38, 52], [62, 48]]}
+    consignes:
+      tank: {long: "Admonition ardente (Scalding Scolding) frappe en large cône devant le boss, sans incantation ni marque au sol : tournez-le dos au groupe dès le début et gardez-le ainsi. Sapement (Sap) pose un grand cercle sous un joueur ; il met cinq secondes à partir : sortez-en sans faire tourner le boss. Papa bombo garde ces deux attaques.", court: "Boss dos au groupe ; cercle : sortez"}
+      soin: {long: "Ne passez jamais devant le boss : Admonition ardente (Scalding Scolding) frappe en large cône, sans marque au sol. Sapement (Sap) pose un grand cercle sous un joueur ; il met cinq secondes à partir : sortez-en. Papa bombo garde ces deux attaques.", court: "Jamais devant ; cercle : sortez"}
+      dps: {long: "Ne passez jamais devant le boss : Admonition ardente (Scalding Scolding) frappe en large cône, sans marque au sol. Sapement (Sap) pose un grand cercle sous un joueur ; il met cinq secondes à partir : sortez-en. Papa bombo garde ces deux attaques.", court: "Jamais devant ; cercle : sortez"}
+
+  maman-bombos:
+    titre: "Les bombos gris et les bombos magma"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    schema:
+      boss: {x: 50, y: 48}
+      objets:
+        - {x: 50, y: 30, etiquette: "bombo irascible"}
+        - {x: 32, y: 62, etiquette: "magma"}
+        - {x: 68, y: 62, etiquette: "magma"}
+      fleches: [[58, 52, 53, 36], [42, 52, 47, 36]]
+      roles: {tank: [[50, 60]], soin: [[50, 70]], dps: [[58, 52], [42, 52]]}
+    consignes:
+      tank: {long: "Bombordement (Bombshell Drop) fait apparaître des bombos au bord de la salle. Le bombo irascible (Grey Bomb), gris, grossit peu à peu ; à sa taille maximale il lance Grosse explosion (Big Burst) sur tout le groupe. Il passe avant tout : aidez à le tuer. Les bombos magma (Lava Bomb) viennent ensuite : ils frappent, puis explosent en petit cercle autour d'eux.", court: "Bombo gris d'abord"}
+      soin: {long: "Bombordement (Bombshell Drop) fait apparaître des bombos au bord de la salle. Le bombo irascible (Grey Bomb), gris, grossit, puis lance Grosse explosion (Big Burst) sur tout le groupe s'il n'est pas tué à temps : préparez de gros soins si vous le voyez très gros. Les bombos magma (Lava Bomb) lancent Feu sur un joueur au hasard et explosent en petit cercle : écartez-vous d'eux quand un cercle s'allume.", court: "Bombo gris très gros : gros soins"}
+      dps: {long: "Bombordement (Bombshell Drop) fait apparaître des bombos au bord de la salle. Lâchez le boss et tuez d'abord le bombo irascible (Grey Bomb), le gris : il grossit peu à peu, et à sa taille maximale il lance Grosse explosion (Big Burst) sur tout le groupe. Les bombos magma (Lava Bomb) ensuite : ils frappent, puis explosent en petit cercle autour d'eux ; écartez-vous quand le cercle s'allume.", court: "Bombo gris d'abord, magma ensuite"}
+
+  maman-explosion:
+    titre: "La grosse explosion et le changement de boss"
+    quand: "Quand il ne reste presque plus de vie à Maman bombo"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tank: {long: "À la fin de sa vie, Maman bombo incante longuement Grosse explosion (Big Burst), qui frappe très fort toute la salle. On ne peut pas l'éviter, et la tuer pendant l'incantation ne l'empêche pas : l'explosion est seulement moins forte. Lancez une action défensive. Plusieurs bombos irascibles et bombos magma apparaissent ensuite : même ordre que d'habitude, les gris d'abord. Puis Papa bombo (Progenitor), bleu, arrive et ouvre par Terre brûlée (Scorched Earth), qui frappe toute la salle et, d'après un guide, repousse le groupe : reprenez-le aussitôt et retournez-le dos au groupe.", court: "Grosse explosion : action défensive"}
+      soin: {long: "À la fin de sa vie, Maman bombo incante longuement Grosse explosion (Big Burst), qui frappe très fort toute la salle. On ne peut pas l'éviter : remontez tout le groupe à fond pendant l'incantation et posez vos protections. Soignez de nouveau juste après : Papa bombo (Progenitor) arrive et ouvre par Terre brûlée (Scorched Earth), qui frappe encore toute la salle.", court: "Grosse explosion : groupe à 100 %"}
+      dps: {long: "À la fin de sa vie, Maman bombo incante longuement Grosse explosion (Big Burst), qui frappe très fort toute la salle. On ne peut pas l'éviter, et la tuer pendant l'incantation ne l'empêche pas : l'explosion est seulement moins forte. Plusieurs bombos irascibles et bombos magma apparaissent ensuite : tuez les gris d'abord, comme avant. Puis Papa bombo (Progenitor), bleu, prend la suite.", court: "Après l'explosion : bombos gris"}
+
+  papa-flamme:
+    titre: "La flamme bleue"
+    quand: "Tout le combat contre Papa bombo"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    consignes:
+      tank: {long: "Flamme bleue (Blue Flame) frappe toute la salle et laisse à chaque fois un effet qui s'accumule : le feu fait de plus en plus mal. Rien à éviter, mais le combat ne doit pas traîner : gardez le boss bien placé pour que les DPS ne perdent pas de temps.", court: "Flamme bleue : ne traînez pas"}
+      soin: {long: "Flamme bleue (Blue Flame) frappe toute la salle et laisse à chaque fois un effet qui s'accumule : le feu fait de plus en plus mal. Soignez tout le groupe après chaque Flamme bleue ; plus le combat dure, plus il faut de soins.", court: "Flamme bleue : soignez le groupe"}
+      dps: {long: "Flamme bleue (Blue Flame) frappe toute la salle et laisse à chaque fois un effet qui s'accumule : le feu fait de plus en plus mal. Rien à éviter, mais le combat ne doit pas traîner : revenez sur le boss dès que les bombos sont réglés.", court: "Flamme bleue : ne traînez pas"}
+
+  papa-remede:
+    titre: "Le bombo remède à repousser"
+    quand: "Plusieurs fois pendant le combat contre Papa bombo"
+    fiab: V
+    source: "sources/game/instances-phare-de-sirius.md#phare-brutal"
+    schema:
+      boss: {x: 50, y: 48}
+      objets:
+        - {x: 36, y: 32, etiquette: "bombo irascible"}
+        - {x: 66, y: 62, etiquette: "remède"}
+      fleches: [[66, 62, 44, 38], [50, 68, 62, 64], [44, 52, 38, 38]]
+      roles: {tank: [[50, 58]], soin: [[50, 68]], dps: [[44, 52], [54, 40]]}
+    consignes:
+      tank: {long: "Papa bombo lance à son tour Grosse explosion (Big Burst), qui frappe toute la salle, puis fait apparaître un bombo irascible (Grey Bomb), gris, et un bombo remède (Remedy Bomb), bleu, relié à lui. Le remède flotte lentement vers le gris : s'il l'atteint, une explosion frappe tout le groupe, souvent mortelle. Un coup porté au remède le repousse, à l'opposé de celui qui frappe. Aidez à tuer le gris : le remède disparaît avec lui. Plus tard, plusieurs paires apparaissent à la fois.", court: "Tuez le gris, repoussez le bleu"}
+      soin: {long: "Papa bombo lance à son tour Grosse explosion (Big Burst), qui frappe toute la salle : soignez le groupe. Un bombo irascible (Grey Bomb), gris, et un bombo remède (Remedy Bomb), bleu, apparaissent, reliés l'un à l'autre. Le remède flotte vers le gris : s'il l'atteint, une explosion frappe tout le groupe, souvent mortelle. Un guide vous confie le remède : placez-vous entre les deux bombos et frappez le bleu pour le repousser, pendant que les DPS tuent le gris.", court: "Frappez le bleu pour le repousser"}
+      dps: {long: "Papa bombo lance à son tour Grosse explosion (Big Burst), puis fait apparaître un bombo irascible (Grey Bomb), gris, et un bombo remède (Remedy Bomb), bleu, relié à lui. Le remède flotte lentement vers le gris : s'il l'atteint, une explosion frappe tout le groupe, souvent mortelle. Tuez le gris au plus vite : le remède disparaît avec lui. Si le bleu est tout près, frappez-le d'abord en vous plaçant entre les deux : chaque coup le repousse. Plus tard, plusieurs paires apparaissent à la fois : réglez-les une par une.", court: "Tuez le gris ; bleu trop près : tapez"}
