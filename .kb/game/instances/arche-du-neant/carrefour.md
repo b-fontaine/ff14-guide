@@ -32,7 +32,7 @@ L'Arche du néant (*The Void Ark*) est le premier raid en alliance d'Ombre de Mh
 - Tâches par équipe : un rond-point chacune au ventilateur `[V]`, A à gauche, B au milieu, C à droite d'après un seul wiki `[R]` ; quand Echidna se sépare, le tank de l'équipe A reçoit Echidna `[V]`, ceux de B et de C un serpent chacun, sans accord des sources sur lequel `[?]`.
 - Le raid tient sur quatre cartes : la fiche situe chaque salle, mais n'a pas de trajet.
 
-Le guide du raid (déblocage, salles sur la carte, phases, consignes par rôle et par équipe) est une fiche du site, rédigée dans `tools/instances/arche-du-neant.yaml` et publiée sur la page `/instances/arche-du-neant/` une fois relue. Les faits et leurs sources sont dans `sources/game/instances-arche-du-neant.md`.
+Le guide du raid (déblocage, salles sur la carte, phases, consignes par rôle et par équipe) est une fiche du site, rédigée dans `tools/instances/arche-du-neant.yaml` et publiée sur la page `/instances/arche-du-neant/`. Les faits et leurs sources sont dans `sources/game/instances-arche-du-neant.md`.
 
 Voir aussi :
 
