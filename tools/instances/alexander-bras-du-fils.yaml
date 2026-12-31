@@ -1,0 +1,442 @@
+# Alexander - Le Bras du Fils (Alexander - The Arm of the Son) : raid à 8, normal et sadique.
+# Ne pas confondre avec Le Bras du Père (The Arm of the Father), troisième combat de l'aile précédente.
+# Sources : sources/game/instances-alexander-bras-du-fils.md (bras-fils-noms, bras-fils-normal, bras-fils-sadique).
+# Carte d2a7/00 (2048 × 2048, SizeFactor 200), la même pour les deux missions.
+# Salle : le « Square d'exécution publique », le carré du haut de la carte, x 36.4 à 42.2, y 30.5 à 36.3 de l'image
+# (repère du jeu à 39.1, 33.3). Dans le recadrage, la salle occupe environ 14 à 86 sur les deux axes ; 1 mètre du jeu y vaut 1,2.
+# La carte ne dessine ni le cercle central, ni les quatre carrés : leur taille dans les schémas est indicative.
+# Place des cages : sourcée pour le normal, inconnue en sadique (les schémas du sadique ne la donnent donc pas).
+# Le coin choisi dans s-sol est un exemple : c'est au groupe de décider.
+brouillon: true
+slug: alexander-bras-du-fils
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 138
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Doutes et regrets » (The Folly of Youth), la quête du combat précédent, Le Poignet du Fils."
+        fiab: O
+        source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-noms"
+      - {quete: 67787}
+    boss:
+      - id: quickthinx
+        nom: {fr: "Quickthinx le Cerveau", en: "Quickthinx Allthoughts"}
+        salle: {x: 39.3, y: 33.4, cote: 8}
+        parties:
+          - titre: "Tout au long du combat"
+            phases: [n-piques, n-rayon, n-punition, n-fusillade, n-etincelle]
+          - titre: "Les cages : chacun son épreuve"
+            phases: [n-capture, n-rouge, n-violette, n-blanche, n-verte, n-poupees]
+          - titre: "Le chat et les bombes"
+            phases: [n-coeur, n-boulets, n-bombes]
+
+  sadique:
+    mission: 149
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Une question de temps » (A Gob in the Machine), qui suit le quatrième combat de l'aile du Fils en normal."
+        fiab: O
+        source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-noms"
+      - {quete: 67790}
+      - texte: "Depuis le patch 3.4, les quatre combats sadiques du Fils se font dans l'ordre de votre choix."
+        fiab: O
+        source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-retouches"
+    boss:
+      - id: quickthinx
+        nom: {fr: "Quickthinx le Cerveau", en: "Quickthinx Allthoughts"}
+        salle: {x: 39.3, y: 33.4, cote: 8}
+        parties:
+          - titre: "Tout au long du combat"
+            phases: [s-avant, s-punition, s-rayon, s-etincelle, s-fusillade, s-bombes]
+          - titre: "Les cages : deux à la fois"
+            phases: [s-annonce, s-capture, s-rouge, s-violette, s-blanche, s-verte, s-poupees]
+          - titre: "Le chat, le napalm et la fin"
+            phases: [s-coeur, s-boulets, s-napalm, s-sol, s-ronde, s-fin]
+
+phases:
+  # --- normal : tout au long du combat
+  n-piques:
+    titre: "La salle et ses piques"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 50, r: 21}, {x: 22, y: 22, r: 7}, {x: 78, y: 22, r: 7}, {x: 22, y: 78, r: 7}, {x: 78, y: 78, r: 7}]
+    consignes:
+      tous: {long: "Le grand cercle du centre et les quatre carrés des coins sont sûrs. Entre eux, le sol est couvert de piques : tant que vous êtes dessus, vous saignez et vous subissez plus de dégâts. Cela s'arrête dès que vous en sortez. Traversez-les vite, et n'y restez jamais quand une bombe explose ou quand le boss vient chercher un joueur : l'explosion vous tuerait.", court: "Restez au centre, pas sur les piques"}
+
+  n-rayon:
+    titre: "La marque violette"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 86, y2: 50, largeur: 7}
+      objets: [{x: 70, y: 50, etiquette: "marqué"}]
+      roles: {tank: [[50, 38]], soin: [[36, 56]], dps: [[42, 62], [54, 64]]}
+    consignes:
+      tous: {long: "Gobrayon (Sizzlebeam) : un joueur reçoit une marque violette, puis le boss tire une longue ligne vers lui, avec des dégâts qui durent (Électrocution, Electrocution). Marqué : écartez-vous pour être seul dans la ligne, vous ne pourrez pas l'éviter. Les autres : ne restez pas entre le boss et lui.", court: "Marqué : à l'écart. Les autres : loin"}
+
+  n-punition:
+    titre: "Les cercles au sol"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    consignes:
+      tous: {long: "Punition corporelle (Corporal Punishment) : des cercles apparaissent au sol sous des joueurs, l'un après l'autre. Sortez-en tout de suite : ils font perdre des PM et posent un Saignement (Bleeding) d'une minute.", court: "Sortez des cercles, l'un après l'autre"}
+
+  n-fusillade:
+    titre: "La fusillade sur le tank"
+    quand: "Tout le combat, de plus en plus longue"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    consignes:
+      tank: {long: "Fusillade (Uplander Doom) : plusieurs coups à la suite, et chacun augmente les dégâts physiques que vous subissez. Utilisez vos défenses. Vers 4 cumuls, le tank secondaire (celui qui ne tient pas le boss) reprend le boss.", court: "Vers 4 cumuls, changez de tank"}
+      soin: {long: "Fusillade (Uplander Doom) : plusieurs coups à la suite sur le tank qui tient le boss, et chacun augmente les dégâts qu'il subit. Soignez-le sans attendre la fin de la série.", court: "Gros soins sur le tank"}
+      dps: {long: "Fusillade (Uplander Doom) : plusieurs coups à la suite sur le tank qui tient le boss. Les tanks peuvent échanger le boss pendant la série.", court: "Le tank encaisse, les tanks échangent"}
+
+  n-etincelle:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    consignes:
+      tank: {long: "Gobétincelle (Sizzlespark) : des dégâts sur tout le groupe. Les soigneurs remontent la vie de chacun.", court: "Dégâts sur tous"}
+      soin: {long: "Gobétincelle (Sizzlespark) : des dégâts sur tout le groupe. Remontez la vie de tout le monde.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Gobétincelle (Sizzlespark) : des dégâts sur tout le groupe. Les soigneurs remontent la vie de chacun.", court: "Dégâts sur tous"}
+
+  # --- normal : les cages
+  n-capture:
+    titre: "Le boss emporte un joueur"
+    quand: "Avant chaque cage"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 22, y: 22, etiquette: "rouge"}
+        - {x: 78, y: 22, etiquette: "violette"}
+        - {x: 22, y: 78, etiquette: "blanche"}
+        - {x: 78, y: 78, etiquette: "verte"}
+    consignes:
+      tank: {long: "Gobroquette (Zoomdoom) : le boss marque un joueur d'un cercle orange, s'envole, l'étourdit et l'emporte dans une cage, dans un coin. Marqué : restez à l'écart des autres, sur le sol sûr, jamais sur les piques. Les autres : éloignez-vous de lui, sinon vous partez avec lui et sa cage devient plus dure. C'est le tank secondaire (celui qui ne tient pas le boss) que le boss emporte dans la cage blanche.", court: "Loin du marqué (cercle orange)"}
+      soin: {long: "Gobroquette (Zoomdoom) : le boss marque un joueur d'un cercle orange, s'envole, l'étourdit et l'emporte dans une cage, dans un coin. Marqué : restez à l'écart des autres, sur le sol sûr, jamais sur les piques. Les autres : éloignez-vous de lui, sinon vous partez avec lui et sa cage devient plus dure. Dans la cage verte, il emporte un soigneur. Aucun soin n'atteint un joueur enfermé : soignez-le avant et après.", court: "Loin du marqué (cercle orange)"}
+      dps: {long: "Gobroquette (Zoomdoom) : le boss marque un joueur d'un cercle orange, s'envole, l'étourdit et l'emporte dans une cage, dans un coin. Marqué : restez à l'écart des autres, sur le sol sûr, jamais sur les piques. Les autres : éloignez-vous de lui, sinon vous partez avec lui et sa cage devient plus dure. Dans la cage rouge, puis dans la violette, il emporte un DPS.", court: "Loin du marqué (cercle orange)"}
+
+  n-rouge:
+    titre: "Cage rouge : le prisonnier ne fait rien"
+    quand: "Un DPS enfermé, au nord-ouest"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 20, y: 20, etiquette: "prisonnier"}
+        - {x: 31, y: 31, etiquette: "cadenas"}
+      fleches: [[47, 45, 36, 35]]
+      roles: {dps: [[42, 34], [34, 42]]}
+    consignes:
+      tank: {long: "Le prisonnier, un DPS, prend des dégâts dès qu'il bouge ou agit (effet Pyretic). Dehors : le cadenas (Padlock), à l'extérieur de la cage, le retient. Gardez le boss pendant que les autres le cassent, et frappez-le si vous êtes le tank libre.", court: "Dehors : cassez le cadenas"}
+      soin: {long: "Le prisonnier, un DPS, prend des dégâts dès qu'il bouge ou agit (effet Pyretic), et vos soins ne l'atteignent pas. Dehors : le groupe casse le cadenas (Padlock), à l'extérieur de la cage. Aidez à le frapper, puis soignez le joueur libéré.", court: "Dehors : cadenas, puis soignez-le"}
+      dps: {long: "Enfermé : ne touchez plus à rien. Ni pas, ni action : chacun vous blesse (effet Pyretic). Attendez qu'on vous libère. Dehors : frappez tout de suite le cadenas (Padlock), à l'extérieur de la cage. C'est lui qui retient votre équipier.", court: "Dedans : immobile. Dehors : cadenas"}
+
+  n-violette:
+    titre: "Cage violette : tuer l'alarum"
+    quand: "Un DPS enfermé, au nord-est"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 78, y: 18, etiquette: "prisonnier"}
+        - {x: 78, y: 28, etiquette: "alarum"}
+    consignes:
+      tank: {long: "Le prisonnier, un DPS, doit tuer seul l'alarum enfermé avec lui. Dehors : vous ne pouvez rien pour lui. Tenez le boss et la poupée qui apparaît au centre.", court: "Dehors : tenez le boss et la poupée"}
+      soin: {long: "Le prisonnier, un DPS, doit tuer seul l'alarum enfermé avec lui. Dehors : vos soins ne l'atteignent pas. Occupez-vous du reste du groupe.", court: "Dehors : soignez le groupe"}
+      dps: {long: "Enfermé : tuez l'alarum au plus vite. Suffocation (Throttle) compte le temps : à la fin, vous mourez. Gardez vos grosses attaques pour lui. Dehors : tuez la poupée qui apparaît au centre.", court: "Dedans : alarum, vite. Dehors : poupée"}
+
+  n-blanche:
+    titre: "Cage blanche : loin des murs"
+    quand: "Le tank secondaire enfermé, au sud-ouest"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 17, y: 78, etiquette: "ennemi"}
+      fleches: [[21, 78, 28, 78]]
+      roles: {tank: [[22, 78]]}
+    consignes:
+      tank: {long: "Enfermé : tuez vite l'ennemi sans toucher les murs, qui vous gèlent (Congélation, Deep Freeze). Il repousse : placez-le entre vous et un mur, pour être poussé vers le côté libre. Dehors : le tank principal tient le boss et la poupée.", court: "Dedans : tuez-le vite, loin des murs"}
+      soin: {long: "Le prisonnier, le tank secondaire, tue seul un ennemi sans toucher les murs, qui gèlent. Dehors : vos soins ne l'atteignent pas ; il prend des dégâts de glace continus. Remontez-le dès que la cage s'ouvre.", court: "Dehors : soignez-le à la sortie"}
+      dps: {long: "Le prisonnier, le tank secondaire, tue seul un ennemi sans toucher les murs, qui gèlent. Dehors : tuez la poupée qui apparaît au centre. Si c'est vous qu'on enferme, placez l'ennemi entre vous et un mur : il repousse.", court: "Dehors : la poupée"}
+
+  n-verte:
+    titre: "Cage verte : rester sur le gaz"
+    quand: "Un soigneur enfermé, au sud-est"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 78, y: 84, etiquette: "gaz"}]
+      roles: {soin: [[78, 78]]}
+    consignes:
+      tank: {long: "Le prisonnier, un soigneur, bouche le gaz avec son corps : il est seul empoisonné. Dehors : si tout le groupe est empoisonné, c'est qu'il n'est pas sur la bouche. Il vous manque un soigneur : utilisez vos défenses.", court: "Dehors : un soigneur en moins"}
+      soin: {long: "Enfermé : cherchez la bouche qui crache la fumée verte et restez dessus, en vous soignant. Vous prenez seul le poison ; si vous l'évitez, tout le groupe est empoisonné. Attendez la fin. Dehors : vous soignez seul le groupe.", court: "Dedans : restez sur la bouche de gaz"}
+      dps: {long: "Le prisonnier, un soigneur, bouche le gaz avec son corps : il est seul empoisonné. Dehors : tuez la poupée qui apparaît au centre, et évitez les dégâts, car il vous manque un soigneur.", court: "Dehors : la poupée"}
+
+  n-poupees:
+    titre: "Les poupées, au centre"
+    quand: "Pendant les cages"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    consignes:
+      tank: {long: "Une poupée panzer (Panzer Doll) ou une poupée sturm (Sturm Doll) apparaît au centre. Prenez-la et aidez à la tuer vite : elle finit par exploser. Étourdissez la sturm (une action qui assomme brièvement l'ennemi) quand elle prépare Kugelblitz, qui frappe tout le groupe.", court: "Étourdissez la sturm (Kugelblitz)"}
+      soin: {long: "Une poupée panzer (Panzer Doll) ou une poupée sturm (Sturm Doll) apparaît au centre. Si elle vit trop longtemps, elle explose sur tout le groupe. La sturm prépare aussi Kugelblitz, qui frappe tout le monde s'il n'est pas interrompu.", court: "Kugelblitz : dégâts sur tous"}
+      dps: {long: "Une poupée panzer (Panzer Doll) ou une poupée sturm (Sturm Doll) apparaît au centre. Tuez-la vite, avant qu'elle explose. Si vous avez un étourdissement (une action qui assomme brièvement l'ennemi), gardez-le pour Kugelblitz, l'attaque de la sturm sur tout le groupe.", court: "Tuez la poupée avant qu'elle explose"}
+
+  # --- normal : le chat et les bombes
+  n-coeur:
+    titre: "Le cœur du chat"
+    quand: "Vers 75 % puis 25 % de sa vie, d'après un guide"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      boss: {x: 68, y: 62}
+      objets:
+        - {x: 24, y: 30, etiquette: "chat"}
+        - {x: 40, y: 42, etiquette: "cœur"}
+      fleches: [[45, 45, 60, 56]]
+      roles: {tank: [[76, 68]], dps: [[36, 50], [48, 37]]}
+    consignes:
+      tank: {long: "Les piques rentrent dans le sol et un petit chat noir, Chat-noir (Shanoa), se promène. Un cœur, l'affection féline (True Heart), en part vers le boss et le renforce s'il l'atteint. Tank principal : éloignez le boss du chat. Tank secondaire : étourdissez le cœur (une action qui assomme brièvement l'ennemi) et frappez-le. Une Fusillade arrive vers ce moment.", court: "Boss loin du cœur ; étourdissez-le"}
+      soin: {long: "Les piques rentrent dans le sol et un petit chat noir, Chat-noir (Shanoa), se promène. Un cœur, l'affection féline (True Heart), en part vers le boss. S'il l'atteint, le boss se soigne et frappe plus fort. Aidez à le détruire, et gardez un œil sur le tank : une Fusillade arrive vers ce moment.", court: "Aidez à tuer le cœur ; tank à soigner"}
+      dps: {long: "Les piques rentrent dans le sol et un petit chat noir, Chat-noir (Shanoa), se promène. Un cœur, l'affection féline (True Heart), en part vers le boss. Laissez tout et détruisez-le : s'il atteint le boss, celui-ci se soigne et frappe plus fort. Le chat, lui, ne peut pas être frappé. Il avance lentement, puis accélère : ne tardez pas. Un étourdissement (une action qui assomme brièvement l'ennemi) le retarde.", court: "Le cœur d'abord, avant le boss"}
+
+  n-boulets:
+    titre: "Les boulets qui roulent"
+    quand: "En même temps que le chat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 18, y1: 40, x2: 60, y2: 82, largeur: 9}
+      objets: [{x: 18, y: 40, etiquette: "boulet"}]
+      fleches: [[60, 82, 82, 60]]
+    consignes:
+      tous: {long: "Boulet de canon (Weight of the World) : une ou deux grosses boules de métal roulent en ligne droite et rebondissent sur les murs. Elles blessent très fort et repoussent. On ne peut pas les détruire : regardez d'où elles viennent et sortez de leur chemin.", court: "Hors du chemin des boulets"}
+
+  n-bombes:
+    titre: "Cinq bombes enchaînées"
+    quand: "Après le retour des piques"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 22, y: 22, r: 12}
+        - {forme: cercle, x: 78, y: 22, r: 12}
+        - {forme: cercle, x: 22, y: 78, r: 12}
+        - {forme: cercle, x: 78, y: 78, r: 12}
+        - {forme: cercle, x: 50, y: 50, r: 12}
+      fleches: [[43, 43, 31, 31], [57, 43, 69, 31], [43, 57, 31, 69], [57, 57, 69, 69]]
+    consignes:
+      tous: {long: "Cinq joueurs sont enchaînés chacun à une bombe, qui explose peu après. Quatre d'entre eux l'emmènent dans les carrés des coins, un par carré ; le cinquième reste au centre. Sans bombe, écartez-vous d'eux. Ne soyez pas sur les piques à l'explosion.", court: "Une bombe par coin, une au centre"}
+
+  # --- sadique : tout au long du combat
+  s-avant:
+    titre: "Un combat pour groupe préparé"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tous: {long: "Ce combat est difficile et demande un groupe qui a réparti les rôles à l'avance : qui va dans quelle cage, où chacun pose sa bombe, dans quel coin tout le monde se réfugie. Chaque joueur mis K.-O. donne au boss Excitation (High Wire) : il frappe plus fort pendant 30 secondes.", court: "Rôles répartis avant ; aucun K.-O."}
+
+  s-punition:
+    titre: "Les cercles au sol"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tous: {long: "Punition corporelle (Corporal Punishment) : deux cercles à la fois, sous des joueurs, plusieurs fois de suite. Continuez à bouger pour en sortir. Touché, vous perdez 5 000 PM et vous saignez pendant 80 secondes.", court: "Deux cercles à la fois : bougez"}
+
+  s-rayon:
+    titre: "La marque violette"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Gobrayon (Sizzlebeam) : une longue ligne vers le joueur marqué en violet. Marqué : écartez-vous pour être seul dans la ligne. Il fait bien plus mal juste après une Gobétincelle.", court: "Marqué : seul, à l'écart"}
+      soin: {long: "Gobrayon (Sizzlebeam) : une longue ligne vers le joueur marqué en violet, qui la prend seul, à l'écart. Il fait bien plus mal juste après une Gobétincelle : protégez le marqué d'un bouclier.", court: "Bouclier sur le marqué, à l'écart"}
+      dps: {long: "Gobrayon (Sizzlebeam) : une longue ligne vers le joueur marqué en violet. Marqué : écartez-vous pour être seul dans la ligne. Il fait bien plus mal juste après une Gobétincelle.", court: "Marqué : seul, à l'écart"}
+
+  s-etincelle:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Tout le combat, de plus en plus souvent"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Gobétincelle (Sizzlespark) : des dégâts sur tout le groupe, qui réduisent aussi la résistance à la foudre : la suivante fait plus mal. Quand plusieurs s'enchaînent, réduisez les dégâts du boss.", court: "Séries : réduisez ses dégâts"}
+      soin: {long: "Gobétincelle (Sizzlespark) : des dégâts sur tout le groupe, qui réduisent aussi la résistance à la foudre : la suivante fait plus mal. Elles viennent seules, puis par deux ou trois : gardez vos gros soins de groupe pour ces séries.", court: "Gardez vos gros soins pour les séries"}
+      dps: {long: "Gobétincelle (Sizzlespark) : des dégâts sur tout le groupe, qui réduisent aussi la résistance à la foudre : la suivante fait plus mal. Quand plusieurs s'enchaînent, réduisez les dégâts du boss si vous le pouvez.", court: "Séries : réduisez ses dégâts"}
+
+  s-fusillade:
+    titre: "La fusillade sur le tank"
+    quand: "Tout le combat : 4, 5 puis 6 coups"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Fusillade (Uplander Doom) : 4 coups, puis 5, puis 6 plus tard dans le combat. Chacun augmente les dégâts physiques que vous subissez, sauf si un bouclier l'absorbe en entier. Changez de tank vers 3 cumuls. Pour une série de 6, gardez votre invulnérabilité (l'action qui vous empêche de mourir pendant quelques secondes).", court: "Vers 3 cumuls, changez de tank"}
+      soin: {long: "Fusillade (Uplander Doom) : 4 coups, puis 5, puis 6 sur le tank qui tient le boss. Un coup entièrement absorbé par un bouclier n'augmente pas les dégâts suivants : posez vos boucliers avant.", court: "Boucliers sur le tank avant la série"}
+      dps: {long: "Fusillade (Uplander Doom) : 4 coups, puis 5, puis 6 sur le tank qui tient le boss. Les deux tanks échangent le boss pendant ou après la série.", court: "Les tanks échangent le boss"}
+
+  s-bombes:
+    titre: "Une bombe pour chacun"
+    quand: "Au début, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      surs:
+        - {x: 50, y: 31, r: 5}
+        - {x: 69, y: 50, r: 5}
+        - {x: 50, y: 69, r: 5}
+        - {x: 31, y: 50, r: 5}
+        - {x: 20, y: 20, r: 5}
+        - {x: 80, y: 20, r: 5}
+        - {x: 20, y: 80, r: 5}
+        - {x: 80, y: 80, r: 5}
+    consignes:
+      tous: {long: "Chaque joueur est enchaîné à une bombe. Chacun va à une place fixée d'avance : quatre au bord du cercle central (nord, est, sud, ouest), quatre dans les carrés des coins. Deux explosions sur le même joueur le tuent souvent.", court: "Chacun à sa place, une seule bombe"}
+
+  # --- sadique : les cages
+  s-annonce:
+    titre: "Deviner les deux cages"
+    quand: "Juste avant chaque Gobroquette"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tous: {long: "Deux cages s'ouvrent à la fois, et l'attaque qui précède dit lesquelles. Dans chaque série, les quatre couleurs passent, par deux, dans un ordre qui change. Première série : bombe sur un DPS, rouge et violette ; sur un soigneur, blanche et verte. Deuxième série : bombe sur un soigneur, rouge et verte ; sur un DPS, blanche et violette. Dernière série : Gobrayon sur le tank secondaire, rouge et blanche ; deux bombes, violette et verte. Si vous avez la bombe, emmenez-la loin des autres.", court: "L'attaque d'avant annonce les cages"}
+
+  s-capture:
+    titre: "Le lien et la marque"
+    quand: "À chaque Gobroquette"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Gobroquette (Zoomdoom) : un joueur est relié à une cage par un lien, un autre porte Marquage (Prey) ; il faut les passer aux bons joueurs. Cage blanche : c'est au tank secondaire. Le lien part de la cage où il mène ; Marquage mène à l'autre cage. Prenez le lien en vous plaçant dessus, ou Marquage en touchant le marqué, au centre. Sinon, allez au bord. Un seul joueur par cage. Si vous venez de prendre une bombe, n'entrez dans aucune cage et restez loin de celle du lien : l'arrivée vous tuerait. Éloignez-vous aussi du boss quand il s'envole.", court: "2e tank : prenez la cage blanche"}
+      soin: {long: "Gobroquette (Zoomdoom) : un joueur est relié à une cage par un lien, un autre porte Marquage (Prey) ; il faut les passer aux bons joueurs. Cage verte : c'est au soigneur qui n'a pas eu la bombe. Le lien part de la cage où il mène ; Marquage mène à l'autre cage. Prenez le lien en vous plaçant dessus, ou Marquage en touchant le marqué, au centre. Sinon, allez au bord. Un seul joueur par cage. Si vous venez de prendre une bombe, n'entrez dans aucune cage et restez loin de celle du lien : l'arrivée vous tuerait. Éloignez-vous aussi du boss quand il s'envole.", court: "Soigneur sans bombe : cage verte"}
+      dps: {long: "Gobroquette (Zoomdoom) : un joueur est relié à une cage par un lien, un autre porte Marquage (Prey) ; il faut les passer aux bons joueurs. Cage rouge : un DPS magique. Cage violette : un DPS de mêlée sans bombe. Le lien part de la cage où il mène ; Marquage mène à l'autre cage. Prenez le lien en vous plaçant dessus, ou Marquage en touchant le marqué, au centre. Sinon, allez au bord. Un seul joueur par cage. Si vous venez de prendre une bombe, n'entrez dans aucune cage et restez loin de celle du lien : l'arrivée vous tuerait. Éloignez-vous aussi du boss quand il s'envole.", court: "Magie : rouge. Mêlée : violette"}
+
+  s-rouge:
+    titre: "Cage rouge : immobile, puis la magie"
+    quand: "Un DPS magique enfermé"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Le prisonnier, un DPS magique, ne peut ni bouger ni agir (effet Pyretic) tant que le cadenas (Padlock) tient. Dehors : c'est la priorité du groupe, à l'extérieur de la cage.", court: "Dehors : le cadenas d'abord"}
+      soin: {long: "Le prisonnier, un DPS magique, ne peut ni bouger ni agir (effet Pyretic) tant que le cadenas (Padlock) tient. Dehors : aidez à le casser, à l'extérieur de la cage.", court: "Dehors : le cadenas d'abord"}
+      dps: {long: "Enfermé : ne bougez pas et n'agissez pas (effet Pyretic) tant que le cadenas (Padlock) tient. Une fois qu'il est cassé, tuez l'huile de moteur (Engine Oil) avec vos sorts : elle résiste aux coups physiques. Dehors : cassez le cadenas avant tout, à l'extérieur de la cage.", court: "Dedans : immobile. Dehors : cadenas"}
+
+  s-violette:
+    titre: "Cage violette : 20 secondes"
+    quand: "Un DPS de mêlée enfermé"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Le prisonnier, un DPS de mêlée, a 20 secondes pour tuer seul l'alarum. Dehors : vous ne pouvez rien pour lui. S'il y a une cage rouge, cassez son cadenas ; sinon, occupez-vous du boss et des poupées.", court: "Dehors : le boss et les poupées"}
+      soin: {long: "Le prisonnier, un DPS de mêlée, a 20 secondes pour tuer seul l'alarum. Dehors : soignez le reste du groupe.", court: "Dehors : soignez le groupe"}
+      dps: {long: "Enfermé : vous avez 20 secondes pour tuer l'alarum, sinon Suffocation (Throttle) vous tue. Gardez vos grosses attaques pour lui. Dehors : le cadenas d'abord s'il y a une cage rouge, puis les poupées.", court: "Dedans : l'alarum en 20 secondes"}
+
+  s-blanche:
+    titre: "Cage blanche : loin des murs"
+    quand: "Le tank secondaire enfermé"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Enfermé : tuez l'ennemi. Il donne un grand coup, puis cherche à vous pousser contre un mur, qui gèle 10 secondes. Utilisez une défense et gardez de la place derrière vous. Dehors : le tank principal prend aussi les poupées.", court: "Dedans : une défense, loin des murs"}
+      soin: {long: "Le prisonnier, le tank secondaire, tue seul un ennemi qui frappe fort et repousse vers des murs qui gèlent. Dehors : soignez le reste du groupe, puis lui dès qu'il sort.", court: "Dehors : soignez-le à la sortie"}
+      dps: {long: "Le prisonnier, le tank secondaire, tue seul un ennemi qui frappe fort et repousse vers des murs qui gèlent. Dehors : le cadenas d'abord s'il y a une cage rouge, puis les poupées.", court: "Dehors : cadenas, puis poupées"}
+
+  s-verte:
+    titre: "Cage verte : rester sur le gaz"
+    quand: "Un soigneur enfermé"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Le prisonnier, un soigneur, se tient sur la bouche de gaz pour être seul empoisonné, pendant 20 secondes. Dehors : il vous manque un soigneur, utilisez vos défenses.", court: "Dehors : un soigneur en moins"}
+      soin: {long: "Enfermé : une seule des bouches crache le gaz. Trouvez-la et restez dessus 20 secondes, en vous soignant. Si vous l'évitez, tout le groupe est empoisonné et reçoit moins de soins. Dehors : vous soignez seul le groupe.", court: "Dedans : restez sur la bouche de gaz"}
+      dps: {long: "Le prisonnier, un soigneur, se tient sur la bouche de gaz pour être seul empoisonné, pendant 20 secondes. Dehors : le cadenas d'abord s'il y a une cage rouge, puis les poupées. Évitez les dégâts.", court: "Dehors : cadenas, puis poupées"}
+
+  s-poupees:
+    titre: "Les poupées, au centre"
+    quand: "Pendant les cages"
+    fiab: R
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "C'est au tank secondaire de prendre les poupées, ou au tank principal si l'autre est en cage : la panzer (Panzer Doll) frappe fort en magie. Étourdissez la sturm (Sturm Doll) (une action qui assomme brièvement l'ennemi) quand elle prépare Kugelblitz, qui blesse et paralyse tout le groupe. Elles explosent au bout de 30 secondes.", court: "Prenez-les ; étourdissez la sturm"}
+      soin: {long: "La poupée panzer (Panzer Doll) frappe fort en magie, la sturm (Sturm Doll) prépare Kugelblitz, qui blesse et paralyse tout le groupe s'il n'est pas interrompu. Elles explosent au bout de 30 secondes.", court: "Kugelblitz : dégâts et Paralysie"}
+      dps: {long: "Tuez les poupées, une fois le cadenas de la cage rouge cassé s'il y en a un : elles explosent au bout de 30 secondes. Étourdissez la sturm (Sturm Doll) (une action qui assomme brièvement l'ennemi) quand elle prépare Kugelblitz, qui blesse et paralyse tout le groupe.", court: "30 secondes pour tuer les poupées"}
+
+  # --- sadique : le chat, le napalm, la fin
+  s-coeur:
+    titre: "Les cœurs du chat"
+    quand: "Piques rétractées : deux cœurs par passage"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Affection éternelle (Undying Affection) : Chat-noir (Shanoa) envoie un cœur, l'affection féline (True Heart), vers le boss. Tank principal : éloignez le boss du chat. Tank secondaire : étourdissez le cœur (une action qui assomme brièvement l'ennemi). S'il arrive, le boss se soigne et frappe bien plus fort. Après le second cœur, ramenez le boss au centre : les piques vont ressortir.", court: "Boss loin du chat ; étourdissez le cœur"}
+      soin: {long: "Affection éternelle (Undying Affection) : Chat-noir (Shanoa) envoie un cœur, l'affection féline (True Heart), vers le boss. S'il arrive, le boss se soigne et frappe bien plus fort pendant 30 secondes.", court: "Le cœur doit mourir en route"}
+      dps: {long: "Affection éternelle (Undying Affection) : Chat-noir (Shanoa) envoie un cœur, l'affection féline (True Heart), vers le boss. Laissez tout et détruisez-le. S'il arrive, le boss se soigne et frappe bien plus fort.", court: "Le cœur d'abord, avant le boss"}
+
+  s-boulets:
+    titre: "Les boulets qui roulent"
+    quand: "En même temps que le chat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tous: {long: "Boulet de canon (Weight of the World) : au moins deux grosses boules de métal roulent en ligne droite et rebondissent sur les murs. Elles blessent fort et repoussent : sortez de leur chemin. D'après un guide, elles ne vous touchent pas tout au fond d'un coin de la salle.", court: "Hors du chemin des boulets"}
+
+  s-napalm:
+    titre: "Le napalm sur un soigneur"
+    quand: "Avec le chat, puis avant le sol électrifié"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tank: {long: "Napalm (Thrown Flames) : une ligne de feu vers un soigneur marqué. Ne soyez pas dedans : elle pose Fournaise (Searing Wind), des explosions répétées autour du porteur. Restez loin de ce soigneur pendant 20 secondes.", court: "Loin du soigneur marqué"}
+      soin: {long: "Napalm (Thrown Flames) : une ligne de feu vers un soigneur marqué. Marqué : éloignez-vous de tous avant le tir et restez loin pendant 20 secondes. Vous portez alors Fournaise (Searing Wind), des explosions répétées qui blessent et repoussent vos voisins. L'autre soigneur s'occupe du groupe.", court: "Marqué : loin de tous, 20 secondes"}
+      dps: {long: "Napalm (Thrown Flames) : une ligne de feu vers un soigneur marqué. Ne soyez pas dedans : elle pose Fournaise (Searing Wind), des explosions répétées autour du porteur. Restez loin de ce soigneur pendant 20 secondes.", court: "Loin du soigneur marqué"}
+
+  s-sol:
+    titre: "Le centre électrifié"
+    quand: "Après le deuxième lot de cages"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    schema:
+      dangers: [{forme: cercle, x: 50, y: 50, r: 22}]
+      surs: [{x: 22, y: 78, r: 8}, {x: 22, y: 22, r: 8}]
+      roles: {tank: [[18, 74], [26, 74]], soin: [[18, 82], [22, 22]], dps: [[26, 82], [22, 78]]}
+    consignes:
+      tank: {long: "Le cercle central s'électrifie : allez dans le carré de coin choisi d'avance (celui du schéma est un exemple), et emmenez le boss. Le soigneur qui porte Fournaise va dans un autre coin.", court: "Tous dans le coin choisi"}
+      soin: {long: "Le cercle central s'électrifie : allez dans le carré de coin choisi d'avance (celui du schéma est un exemple), serrés. Si vous portez Fournaise, allez seul dans un autre coin.", court: "Coin choisi ; Fournaise : seul ailleurs"}
+      dps: {long: "Le cercle central s'électrifie : allez dans le carré de coin choisi d'avance (celui du schéma est un exemple), serrés. Le soigneur qui porte Fournaise va dans un autre coin.", court: "Tous dans le coin choisi"}
+
+  s-ronde:
+    titre: "La ronde dans le coin"
+    quand: "Pendant que le centre est électrifié"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tous: {long: "Punition corporelle (Corporal Punishment), quatre fois de suite, puis encore quatre. Serrés les uns contre les autres, tournez le long des bords du carré, toujours dans le même sens : chaque cercle tombe là où vous étiez. Le soigneur qui portait Fournaise peut revenir entre les deux séries. Plusieurs Gobétincelles suivent.", court: "Groupés, tournez dans le même sens"}
+
+  s-fin:
+    titre: "La dernière Gobétincelle"
+    quand: "Fin du combat"
+    fiab: V
+    source: "sources/game/instances-alexander-bras-du-fils.md#bras-fils-sadique"
+    consignes:
+      tous: {long: "Après la dernière série de cages, le boss prépare une Gobétincelle (Sizzlespark) pendant 10 secondes : c'est la limite de temps. S'il la termine, le combat est perdu. Mettez tout ce que vous avez avant.", court: "Tuez-le avant la fin des 10 secondes"}
