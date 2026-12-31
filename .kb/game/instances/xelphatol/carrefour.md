@@ -20,8 +20,8 @@ Xelphatol est un donjon des suites de l'épopée de Heavensward (patch 3.4) `[V]
 - Jouable avec des Renforts depuis le patch 6.3 `[O]`. Ce patch a aussi ajusté le déroulement des combats de Nuzal Hueloc et de Dotoli Ciloc `[O]` : un guide d'avant janvier 2023 décrit l'ancienne version de ces deux combats.
 - Sur le chemin : des pierres qui tombent `[V]`, puis des pointes au sol, une porte à ouvrir avec une clef et un monte-charge `[R]`, enfin deux places où des ballons amènent des ennemis ; les battre fait apparaître une pierre de vent qui ouvre la suite `[V]`.
 - Boss : Nuzal Hueloc, Dotoli Ciloc, puis Tozol Huatotl `[V]`.
-- Contre Nuzal Hueloc, quand il s'envole : on détruit la tourelle volante (*Floating Turret*), puis on court sous lui pour le faire tomber ; les tours du vent (*Airstone*) qui le protègent passent avant tout `[V]`.
-- Contre Dotoli Ciloc, qui projette tout le monde vers des pointes : on se met dos à une barrière, sans tourbillon devant `[V]`.
+- Contre Nuzal Hueloc, quand il s'envole : on détruit la tourelle volante (*Floating Turret*), puis on court sous lui pour le faire tomber ; les tours du vent (*Airstone*) qui le protègent, lui ou la tourelle, passent avant tout `[V]`.
+- Contre Dotoli Ciloc, qui projette tout le monde vers des pointes : on se met dos à une barrière sans tourbillon `[V]`.
 - Contre Tozol Huatotl : marques vertes, on s'écarte ; marque de regroupement, on se rassemble ; Invocation de Garuda (*Summon Garuda*), on reste hors de l'anneau du bord `[V]`.
 - Sur le guide, les salles des boss sont placées par les repères du jeu ; celle du dernier boss, le point de départ et le monte-charge sont déduits de la carte et restent à confirmer en jeu `[?]`.
 
