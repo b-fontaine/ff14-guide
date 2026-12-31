@@ -1,0 +1,320 @@
+# Le Briseur de marées (the Whorleater) : Léviathan en brutal (version de l'épopée) et en extrême.
+# Il n'existe pas de version normale. Sources : sources/game/instances-briseur-de-marees.md.
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent le texte des sources.
+# La carte du jeu montre la barge comme un rectangle au centre de l'image, plus long du nord au sud :
+# dans le recadrage (côté 10), elle va à peu près de 21 à 79 en largeur et de 10 à 90 en hauteur.
+# Les gerbes d'eau changent de place d'une fois à l'autre : chaque schéma prend un côté en exemple.
+brouillon: true
+slug: briseur-de-marees
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  brutal:
+    mission: 72
+    deblocage:
+      - texte: "Ce défi est sur le chemin de l'épopée, au niveau 50, dans les quêtes qui suivent la fin de A Realm Reborn. Il n'a pas de version normale : « brutal » est ici la version de l'histoire, et un guide la dit pas plus difficile qu'un autre défi de l'épopée."
+        fiab: R
+        source: "sources/game/instances-briseur-de-marees.md#briseur-noms"
+      - {quete: 66897}
+    boss:
+      - id: leviathan
+        nom: {fr: "Léviathan", en: "Leviathan"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Le combat ordinaire"
+            phases: [brutal-debut, brutal-charge, brutal-tete-queue, brutal-sahuagins]
+          - titre: "Le Raz-de-marée"
+            phases: [brutal-ecumes, brutal-pique, brutal-barriere, brutal-suite]
+
+  extreme:
+    mission: 73
+    deblocage:
+      - texte: "La quête demande d'avoir vaincu Léviathan en brutal et fini les deux quêtes d'épopée qui suivent, jusqu'à « La spirale du chaos » (Through the Maelstrom). D'après un guide, elle ouvre le défi sans obliger à le réussir."
+        fiab: O
+        source: "sources/game/instances-briseur-de-marees.md#briseur-noms"
+      - {quete: 66949}
+      - texte: "D'après un guide, un extrême se lance par la Recherche d'équipe plutôt que par l'Outil de mission ; pour une réussite facile, il conseille une équipe « sans restriction », c'est-à-dire sans synchronisation de niveau."
+        fiab: R
+        source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    boss:
+      - id: leviathan
+        nom: {fr: "Léviathan", en: "Leviathan"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Tant que les rambardes tiennent"
+            phases: [extreme-tete-queue, extreme-reflets, extreme-charge, extreme-piques, extreme-sahuagins, extreme-barriere]
+          - titre: "Sans rambardes"
+            phases: [extreme-rambardes, extreme-ondulantes, extreme-fin]
+
+phases:
+  # --- brutal
+  brutal-debut:
+    titre: "Avant le premier plongeon"
+    quand: "Dès le début, jusqu'à 90 % de sa vie environ"
+    fiab: R
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      boss: {x: 50, y: 6}
+      objets:
+        - {x: 50, y: 86, etiquette: "activateur"}
+      roles: {tank: [[50, 18], [64, 22]], soin: [[32, 60], [68, 60]], dps: [[38, 24], [50, 32], [40, 44], [60, 44]]}
+    consignes:
+      tous: {long: "Le combat se passe sur une barge rectangulaire, plus longue du nord au sud. Au début, Léviathan se tient à un bout (le schéma le montre au nord, en exemple) : attaquez-le, il n'y a rien à esquiver. Vers 90 % de sa vie, ou au bout d'un moment, il plonge sous l'eau : c'est là que le combat commence vraiment. Repérez dès maintenant l'activateur de la barrière (elemental converter), l'appareil posé au bout sud de la barge : il servira plus tard.", court: "Attaquez ; repérez l'activateur au sud"}
+
+  brutal-charge:
+    titre: "La gerbe d'eau : la barge va pencher"
+    quand: "Chaque fois que Léviathan plonge, tout le combat"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 21, y1: 22, x2: 79, y2: 22, largeur: 22}
+      objets:
+        - {x: 14, y: 22, etiquette: "gerbe"}
+      surs:
+        - {x: 50, y: 76, r: 12}
+      fleches: [[38, 36, 38, 54], [62, 36, 62, 54]]
+      roles: {tank: [[36, 66], [64, 66]], soin: [[30, 82], [70, 82]], dps: [[50, 62], [50, 74], [42, 86], [58, 86]]}
+    consignes:
+      tous: {long: "Quand Léviathan disparaît sous l'eau, cherchez la gerbe d'eau qui jaillit au bord de la barge : elle montre où il va ressortir. Si elle est sur un grand côté, près d'un coin, c'est Charge physique (Body Slam) : il s'abat sur le pont, la barge penche et tout le monde glisse vers ce bout-là. Courez à l'autre bout de la barge, le plus loin possible de la gerbe : être sous lui quand il retombe fait mal. Aucun des guides lus ne parle de chute dans cette version, et la note de patch qui traite des chutes ne cite que l'extrême : on glisse, a priori sans tomber à l'eau. Le schéma montre la gerbe au nord-ouest, en exemple.", court: "Gerbe d'eau : courez à l'autre bout"}
+
+  brutal-tete-queue:
+    titre: "La tête d'un côté, la queue de l'autre"
+    quand: "Après la première Charge physique, tout le combat"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      boss: {x: 12, y: 22}
+      objets:
+        - {x: 88, y: 78, etiquette: "queue"}
+      roles: {tank: [[26, 22], [74, 78]], soin: [[34, 58], [66, 42]], dps: [[40, 26], [30, 36], [60, 74], [70, 62]]}
+    consignes:
+      tank: {long: "Léviathan reparaît en deux morceaux : sa tête d'un côté de la barge, sa queue à l'autre bout. Les deux partagent la même vie. Il faut un tank sur chacune. Celui de la tête reçoit Onde terrifiante (Dread Tide), un gros coup : gardez une action qui réduit les dégâts pour elle. La queue ne lance qu'Écaille transperçante (Scale Darts) sur son tank.", court: "Un tank sur la tête, un sur la queue"}
+      soin: {long: "Tête et queue partagent la même vie : attaquez la tête, car la queue renvoie les sorts. Inondation (Waterspout) vise un soigneur au hasard, plusieurs coups de suite, et blesse ceux qui sont près de lui : tenez-vous loin de l'autre soigneur. Vague rugissante (Tidal Roar) blesse tout le groupe et ne s'esquive pas : soignez tout le monde après.", court: "Soigneurs écartés ; frappez la tête"}
+      dps: {long: "Tête et queue partagent la même vie : frappez celle qui ne vous renvoie pas vos coups. La tête renvoie les attaques physiques à distance, la queue renvoie la magie. Donc : DPS magiques sur la tête, DPS physiques à distance (barde, machiniste, danseur) sur la queue. Au corps à corps, rien n'est renvoyé ; un guide conseille la queue. Autour de la tête, écartez-vous d'Aquasouffle (Aqua Breath). Ne vous collez pas aux soigneurs, qu'Inondation (Waterspout) vise.", court: "Magie : la tête. À distance : la queue"}
+
+  brutal-sahuagins:
+    titre: "Les Sahuagins et leurs flaques"
+    quand: "Régulièrement, tout le combat"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      boss: {x: 12, y: 22}
+      dangers:
+        - {forme: cercle, x: 56, y: 64, r: 10}
+      objets:
+        - {x: 88, y: 78, etiquette: "queue"}
+        - {x: 44, y: 42, etiquette: "Sahuagin"}
+        - {x: 60, y: 38, etiquette: "Sahuagin"}
+      roles: {tank: [[26, 22], [52, 50]], soin: [[32, 70], [70, 20]], dps: [[34, 44], [48, 30], [70, 46], [62, 26]]}
+    consignes:
+      tank: {long: "Des Sahuagins montent sur la barge : les épine-du-ressac (Wavespine Sahagin) par deux, le dent-du-ressac (Wavetooth Sahagin) seul. Les DPS doivent les tuer vite ; un guide de la version extrême confie au tank de la queue le soin d'aller les chercher, pendant que celui de la tête ne bouge pas. Sortez de toute flaque posée au sol.", court: "Tanks : attirez les Sahuagins à vous"}
+      soin: {long: "Des Sahuagins montent sur la barge et posent des flaques. Celle du dent-du-ressac, Tempête d'effroi (Dreadstorm), donne Hystérie (Hysteria) : on court au hasard sans pouvoir rien faire, et on peut retraverser la flaque, ce qui relance l'effet. Un guide attribue aussi aux épine-du-ressac une flaque, qui donne Œdème (Dropsy) : d'après lui, on craint alors davantage les attaques d'eau. Ne restez dans aucune flaque.", court: "Sortez de toute flaque"}
+      dps: {long: "Laissez Léviathan et tuez tout de suite les Sahuagins. S'il y a un dent-du-ressac (Wavetooth Sahagin), c'est lui d'abord : sa flaque, Tempête d'effroi (Dreadstorm), donne Hystérie (Hysteria), qui fait courir au hasard. Les épine-du-ressac (Wavespine Sahagin), qui viennent par deux, passent après. Ne restez dans aucune flaque.", court: "Dent-du-ressac d'abord, puis les autres"}
+
+  brutal-ecumes:
+    titre: "Les quatre écumes qui vident la jauge"
+    quand: "Vers le milieu du combat, avant le Raz-de-marée"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      boss: {x: 12, y: 22}
+      objets:
+        - {x: 27, y: 16, etiquette: "écume"}
+        - {x: 73, y: 16, etiquette: "écume"}
+        - {x: 27, y: 84, etiquette: "écume"}
+        - {x: 73, y: 84, etiquette: "écume"}
+        - {x: 50, y: 86, etiquette: "activateur"}
+      roles: {tank: [[26, 30], [74, 70]], soin: [[42, 50], [58, 50]], dps: [[40, 18], [60, 18], [38, 74], [62, 72]]}
+    consignes:
+      tank: {long: "Quatre écumes concentriques (Gyre Spumes) apparaissent, une à chaque coin de la barge. Elles n'attaquent pas, mais vident la jauge de l'activateur de la barrière tant qu'elles vivent. Gardez la tête et la queue : ce sont les DPS qui tuent les écumes.", court: "Gardez la tête et la queue"}
+      soin: {long: "Quatre écumes concentriques (Gyre Spumes) apparaissent aux coins de la barge et vident la jauge de l'activateur de la barrière. Sans jauge, le Raz-de-marée (Tidal Wave) qui approche met tout le groupe K.-O. : ce sont elles que les DPS doivent tuer d'abord.", court: "Les écumes passent avant tout"}
+      dps: {long: "Priorité absolue : laissez tout le reste et tuez les quatre écumes concentriques (Gyre Spumes), une à chaque coin de la barge. Tant qu'elles vivent, elles vident la jauge de l'activateur de la barrière ; il faut qu'elle soit à 30 au moins pour survivre au Raz-de-marée (Tidal Wave).", court: "Les quatre écumes avant tout le reste"}
+
+  brutal-pique:
+    titre: "Le cercle, puis Léviathan traverse la barge"
+    quand: "Quand Léviathan saute par-dessus la barge"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 35, y1: 10, x2: 35, y2: 90, largeur: 29}
+        - {forme: cercle, x: 62, y: 30, r: 9}
+      objets:
+        - {x: 35, y: 4, etiquette: "gerbe"}
+        - {x: 50, y: 86, etiquette: "activateur"}
+      fleches: [[36, 50, 52, 52]]
+      surs:
+        - {x: 65, y: 62, r: 10}
+      roles: {tank: [[56, 46], [70, 44]], soin: [[54, 76], [74, 74]], dps: [[58, 58], [70, 58], [64, 70], [74, 86]]}
+    consignes:
+      tous: {long: "Léviathan saute par-dessus la barge et lance Chute grandiose (Grand Fall) : une grande zone au sol, là où se tenait un joueur. Sortez-en : elle donne Pesanteur (Heavy), qui ralentit beaucoup. Puis il plonge, et la gerbe d'eau paraît cette fois sur un petit côté de la barge, au nord ou au sud : c'est Piqué tournant (Spinning Dive). Il traverse la barge dans sa longueur, sur la moitié de sa largeur, et frappe fort en projetant. Ne restez pas dans l'axe de la gerbe : passez sur l'autre moitié. Le schéma montre la gerbe au nord, côté ouest, en exemple.", court: "Hors du cercle et de l'axe de la gerbe"}
+
+  brutal-barriere:
+    titre: "Activer la barrière avant le Raz-de-marée"
+    quand: "Quand Léviathan a disparu, avant le Raz-de-marée"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    schema:
+      objets:
+        - {x: 50, y: 86, etiquette: "activateur"}
+      fleches: [[50, 46, 50, 70]]
+      roles: {tank: [[36, 56], [64, 56]], soin: [[32, 72], [68, 72]], dps: [[44, 78], [56, 78], [42, 64], [58, 64]]}
+    consignes:
+      tous: {long: "Léviathan prépare Raz-de-marée (Tidal Wave), qui met tout le groupe K.-O. si rien ne l'arrête. La parade est l'activateur de la barrière (elemental converter), l'appareil au bout sud de la barge : un message annonce qu'il est utilisable, et il suffit qu'un joueur le touche. N'y touchez pas dès le message : un guide prévient qu'il peut s'afficher trop tôt et que la barrière est alors gaspillée. Attendez que Léviathan ait disparu. Les guides ne s'accordent pas sur l'instant exact : dès sa disparition pour l'un, pendant ses Piqués tournants (Spinning Dive) pour un autre. Au plus tard, juste après le Piqué. Un guide conseille de convenir d'avance de qui s'en charge.", court: "Léviathan disparu : activateur au sud"}
+
+  brutal-suite:
+    titre: "Après le Raz-de-marée"
+    quand: "Jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-briseur-de-marees.md#briseur-brutal"
+    consignes:
+      tous: {long: "Léviathan retombe sur un bout de la barge par une Charge physique (Body Slam), et le combat reprend avec les mêmes attaques. D'après un guide, il saute désormais de temps en temps par-dessus la barge avec Chute grandiose (Grand Fall), et ressort de côtés au hasard : regardez chaque fois la gerbe d'eau. Gerbe près d'un coin : courez à l'autre bout. Gerbe au nord ou au sud : sortez de son axe. Les Sahuagins continuent d'arriver : tuez-les dès qu'ils paraissent, le dent-du-ressac d'abord.", court: "Regardez la gerbe à chaque plongeon"}
+
+  # --- extrême
+  extreme-tete-queue:
+    titre: "Tête, queue, et où se tenir"
+    quand: "Après la première Charge physique, vers 90 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      boss: {x: 12, y: 22}
+      dangers:
+        - {forme: bande, x1: 24, y1: 13, x2: 30, y2: 2, largeur: 8}
+      objets:
+        - {x: 88, y: 78, etiquette: "queue"}
+      roles: {tank: [[24, 13], [74, 78]], soin: [[36, 58], [66, 40]], dps: [[40, 26], [30, 38], [60, 74], [70, 62]]}
+    consignes:
+      tank: {long: "Rien à esquiver jusqu'à 90 % de sa vie ; puis Léviathan plonge et revient en deux morceaux, tête d'un côté, queue à l'autre bout, qui partagent la même vie. Un tank sur chacune. Celui de la tête se tient dans le coin de la barge, à côté de la tête : Onde terrifiante (Dread Tide) part en ligne de lui vers l'extérieur, et ne doit toucher personne d'autre. Celui de la queue est libre de bouger : c'est lui qui ira chercher les Sahuagins.", court: "Tank de la tête : dans le coin"}
+      soin: {long: "Tête et queue partagent la même vie : frappez la tête, la queue renvoie les sorts. Inondation (Waterspout) frappe les deux soigneurs, sans marque au sol : tenez-vous loin l'un de l'autre et loin du groupe. Vague rugissante (Tidal Roar) blesse tout le monde et ne s'esquive pas.", court: "Soigneurs loin l'un de l'autre"}
+      dps: {long: "La tête renvoie les attaques physiques à distance, la queue renvoie la magie : DPS magiques sur la tête, DPS physiques à distance (barde, machiniste, danseur) sur la queue. Au corps à corps, les guides divergent : la plupart vous placent sur la queue, un autre sur la tête, parce que Coup caudal (Tail Whip) frappe autour de la queue. Suivez ce que décide votre groupe. Ne vous collez pas aux soigneurs.", court: "Magie : la tête. À distance : la queue"}
+
+  extreme-reflets:
+    titre: "Soigner le tank de la queue sans se bloquer"
+    quand: "Tant que la queue est là"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    consignes:
+      tank: {long: "Le tank qui tient la queue porte Reflets d'eau libérés (Briny Mirror) : chaque soin direct qu'il reçoit gêne le soigneur qui l'a lancé. Si c'est vous, un guide conseille de vous tenir un peu à l'écart, pour ne pas recevoir les soins de zone destinés aux autres.", court: "Tank de la queue : à l'écart"}
+      soin: {long: "Le tank de la queue porte Reflets d'eau libérés (Briny Mirror). Chaque soin direct que vous lui lancez vous donne un cumul de Reflet d'eau (Briny Veil), 45 secondes, qui raccourcit la portée de vos sorts ; à 16 cumuls, vous ne pouvez plus rien lancer. Les soins qui n'agissent que dans la durée ne donnent pas de cumul : servez-vous-en d'abord ; d'après un guide, ceux qui soignent aussi sur le coup en donnent. Un autre conseille qu'un seul soigneur à la fois s'occupe de ce tank, et de se relayer avant 16 cumuls. Attention à vos soins de zone quand il est près de vous.", court: "Soins dans la durée ; relais à temps"}
+      dps: {long: "Rien à faire pour vous ici, mais sachez-le : le tank de la queue est difficile à soigner, à cause de l'effet Reflets d'eau libérés (Briny Mirror). Tuez vite ce qui le frappe, les Sahuagins surtout.", court: "Tuez vite ce qui frappe ce tank"}
+
+  extreme-charge:
+    titre: "La gerbe près d'un coin : la barge penche"
+    quand: "À la fin de chaque plongeon, tout le combat"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 21, y1: 22, x2: 79, y2: 22, largeur: 22}
+      objets:
+        - {x: 14, y: 22, etiquette: "gerbe"}
+      surs:
+        - {x: 50, y: 78, r: 11}
+      fleches: [[38, 36, 38, 54], [62, 36, 62, 54]]
+      roles: {tank: [[36, 66], [64, 66]], soin: [[30, 82], [70, 82]], dps: [[50, 62], [50, 74], [42, 86], [58, 86]]}
+    consignes:
+      tous: {long: "Charge physique (Body Slam) : une gerbe d'eau jaillit près d'un des quatre coins, Léviathan s'abat à cet endroit et la barge penche. Tout le monde glisse vers le bout où était la gerbe, au nord ou au sud, sur un peu plus de la moitié de la longueur de la barge. Dès que vous voyez la gerbe, courez tout au bout opposé : vous glisserez sans arriver jusqu'à lui. Être sous lui quand il retombe fait très mal. Tant que les rambardes sont là, une erreur se rattrape ; plus tard, elle vous jette à l'eau. Le schéma montre la gerbe au nord-ouest, en exemple.", court: "Gerbe au coin : tout au bout opposé"}
+
+  extreme-piques:
+    titre: "Les cercles, puis deux traversées"
+    quand: "À chaque plongeon, sauf le premier"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 35, y1: 10, x2: 35, y2: 90, largeur: 29}
+        - {forme: cercle, x: 66, y: 22, r: 8}
+        - {forme: cercle, x: 68, y: 82, r: 9}
+      objets:
+        - {x: 35, y: 4, etiquette: "gerbe"}
+      fleches: [[36, 50, 52, 52]]
+      surs:
+        - {x: 65, y: 54, r: 10}
+      roles: {tank: [[56, 44], [70, 40]], soin: [[54, 66], [76, 64]], dps: [[60, 54], [72, 52], [65, 64], [56, 34]]}
+    consignes:
+      tous: {long: "En plongeant, Léviathan lance Chute grandiose (Grand Fall) : plusieurs grands cercles au sol. Sortez-en : ils donnent Pesanteur (Heavy), qui ralentit pendant 30 secondes, au pire moment ; un guide dit que Guérison (Esuna) la retire. Puis vient Piqué tournant (Spinning Dive) : une gerbe d'eau sur un côté, et Léviathan traverse la barge en ligne droite depuis la gerbe, en frappant fort et en projetant. Venu du nord ou du sud, il couvre la moitié de la barge ; venu de l'est ou de l'ouest, un tiers. Sortez de l'axe de la gerbe. Il y a d'habitude deux Piqués de suite, le second parti de l'autre bout de la barge (nord puis sud, ou l'inverse), de face ou de côté, puis une Charge physique (Body Slam). Le schéma montre une gerbe au nord, côté ouest, en exemple.", court: "Hors des cercles et de l'axe de la gerbe"}
+
+  extreme-sahuagins:
+    titre: "Les Sahuagins : le dent-du-ressac d'abord"
+    quand: "Deux épine-du-ressac, un dent-du-ressac vers 80 %, puis d'autres"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      boss: {x: 12, y: 22}
+      dangers:
+        - {forme: cercle, x: 56, y: 64, r: 10}
+      objets:
+        - {x: 88, y: 78, etiquette: "queue"}
+        - {x: 46, y: 40, etiquette: "Sahuagin"}
+      roles: {tank: [[24, 13], [56, 46]], soin: [[32, 70], [70, 22]], dps: [[36, 46], [48, 28], [68, 44], [60, 30]]}
+    consignes:
+      tank: {long: "Le tank de la queue va chercher les Sahuagins. Le dent-du-ressac (Wavetooth Sahagin) est le plus dangereux. D'après un guide, étourdissez-le quand sa vie passe sous 80 %, avant qu'il n'incante Tempête d'effroi (Dreadstorm), pendant laquelle il ne peut plus l'être ; puis relayez-vous avec les DPS au corps à corps pour l'étourdir encore. Les épine-du-ressac (Wavespine Sahagin) lancent Tir tétanisant (Stun Shot), qui donne Paralysie (Paralysis).", court: "Étourdissez le dent-du-ressac"}
+      soin: {long: "Le dent-du-ressac (Wavetooth Sahagin) lance Ablution fatale (Dreadwash), qui donne Hystérie (Hysteria) à tout le groupe quelques secondes : personne ne contrôle plus son personnage. Sa flaque, Tempête d'effroi (Dreadstorm), la donne pour 10 secondes à qui marche dedans. Les flaques des épine-du-ressac, Hydro-coup (Hydro Shot), donnent Œdème (Dropsy), des dégâts qui durent. Ne restez dans aucune flaque.", court: "Hors des flaques ; Hystérie à prévoir"}
+      dps: {long: "Dès qu'un Sahuagin paraît, laissez Léviathan. Le dent-du-ressac (Wavetooth Sahagin) passe avant tout : tous sur lui, et étourdissez-le si votre job le permet. Tant qu'il vit, il rend le groupe incontrôlable avec Hystérie (Hysteria). Les épine-du-ressac (Wavespine Sahagin), par deux, ensuite. Ne restez dans aucune flaque.", court: "Tous sur le dent-du-ressac"}
+
+  extreme-barriere:
+    titre: "Les écumes, puis la barrière"
+    quand: "À 70 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 35, y1: 10, x2: 35, y2: 90, largeur: 29}
+      objets:
+        - {x: 35, y: 4, etiquette: "gerbe"}
+        - {x: 50, y: 86, etiquette: "activateur"}
+      fleches: [[66, 58, 58, 74]]
+      roles: {tank: [[58, 42], [72, 44]], soin: [[58, 66], [74, 68]], dps: [[66, 54], [62, 78], [74, 82], [56, 54]]}
+    consignes:
+      tank: {long: "Quatre écumes concentriques (Gyre Spumes) apparaissent et vident la jauge de l'activateur de la barrière. Gardez la tête et la queue pendant que les DPS les tuent. Une fois les quatre mortes, Léviathan plonge : Chute grandiose (Grand Fall), puis un seul Piqué tournant (Spinning Dive), venu du nord ou du sud, annonce Raz-de-marée (Tidal Wave). D'après un guide, s'il plonge alors qu'il reste des écumes, il fait d'abord son enchaînement habituel : deux Piqués, puis une Charge physique.", court: "Écumes mortes, un Piqué : barrière"}
+      soin: {long: "Chaque écume concentrique (Gyre Spume) blesse tout le groupe en mourant, avec Éclaboussement (Splash) : soignez entre deux. Puis un seul Piqué tournant (Spinning Dive), venu du nord ou du sud, annonce Raz-de-marée (Tidal Wave) : sans la barrière, toute l'équipe est K.-O.", court: "Soignez après chaque écume tuée"}
+      dps: {long: "Tuez les quatre écumes concentriques (Gyre Spumes) ; un guide conseille de les prendre une par une, tous sur la même. L'activateur de la barrière, au bout sud de la barge, ne marche qu'une fois les quatre mortes. Une fois les quatre mortes, Léviathan plonge : esquivez l'unique Piqué tournant (Spinning Dive), venu du nord ou du sud, et qu'un joueur désigné touche l'activateur juste après. Trop tôt ou trop tard, le Raz-de-marée (Tidal Wave) met toute l'équipe K.-O. D'après un guide, s'il plonge alors qu'il reste des écumes, il fait d'abord son enchaînement habituel, deux Piqués puis une Charge physique : n'activez rien à ce moment-là. Le schéma montre le Piqué venu du nord, côté ouest, en exemple.", court: "Écumes, un Piqué, puis l'activateur"}
+
+  extreme-rambardes:
+    titre: "Ne pas tomber à l'eau"
+    quand: "Après le premier Raz-de-marée, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 21, y1: 78, x2: 79, y2: 78, largeur: 22}
+      objets:
+        - {x: 86, y: 78, etiquette: "gerbe"}
+      surs:
+        - {x: 50, y: 22, r: 11}
+      fleches: [[38, 64, 38, 46], [62, 64, 62, 46]]
+      roles: {tank: [[36, 34], [64, 34]], soin: [[30, 18], [70, 18]], dps: [[50, 38], [50, 26], [42, 14], [58, 14]]}
+    consignes:
+      tank: {long: "Le premier Raz-de-marée (Tidal Wave) casse les rambardes. Désormais, glisser trop loin pendant Charge physique (Body Slam) ou être projeté par Piqué tournant (Spinning Dive), c'est tomber à l'eau et être mis K.-O. La règle ne change pas : gerbe près d'un coin, tout au bout opposé ; gerbe sur un côté, hors de son axe. Un guide signale que Portée de bras (Arm's Length) annule la glissade de la Charge physique. En dernier recours pendant un Piqué, d'après un autre guide, le milieu de la barge : le Piqué vous touchera peut-être, mais ne vous jettera pas à l'eau. Le schéma montre la gerbe au sud-est, en exemple.", court: "Gerbe au coin : tout au bout opposé"}
+      soin: {long: "Sans rambardes, glisser trop loin ou être projeté, c'est tomber à l'eau et être mis K.-O. Gerbe près d'un coin : tout au bout opposé. Gerbe sur un côté : hors de son axe. Depuis le patch 6.1, un joueur tombé peut être ranimé pendant le combat ; un guide conseille au joueur ranimé d'attendre que la Charge physique (Body Slam) soit passée pour se relever, sinon il retombe aussitôt. Le même guide signale que Stoïcisme (Surecast) annule la glissade, et que Secours (Rescue) peut tirer à vous un joueur qui va tomber. Le schéma montre la gerbe au sud-est, en exemple.", court: "Gerbe au coin : tout au bout opposé"}
+      dps: {long: "Sans rambardes, glisser trop loin pendant Charge physique (Body Slam) ou être projeté par Piqué tournant (Spinning Dive), c'est tomber à l'eau et être mis K.-O. Gerbe près d'un coin : courez tout au bout opposé. Gerbe sur un côté : sortez de son axe. Un guide signale que Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, annule la glissade. Si l'on vous ranime pendant un plongeon, attendez que la barge ait fini de pencher pour accepter. En dernier recours pendant un Piqué, d'après un autre guide, le milieu de la barge : le Piqué vous touchera peut-être, mais ne vous jettera pas à l'eau. Le schéma montre la gerbe au sud-est, en exemple.", court: "Gerbe au coin : tout au bout opposé"}
+
+  extreme-ondulantes:
+    titre: "Les écumes qu'on ne tue pas"
+    quand: "À 35 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 28, y: 80, r: 16}
+      objets:
+        - {x: 28, y: 82, etiquette: "écumes"}
+      surs:
+        - {x: 62, y: 26, r: 12}
+      fleches: [[46, 52, 36, 66]]
+      roles: {tank: [[32, 70], [66, 14]], soin: [[52, 30], [74, 34]], dps: [[60, 22], [72, 22], [56, 42], [68, 44]]}
+    consignes:
+      tank: {long: "Après quatre écumes concentriques (Gyre Spumes), quatre écumes ondulantes (Wave Spumes) apparaissent, reliées au centre de la barge. Le premier qui en frappe une se la voit attachée, et elle le suit lentement : c'est le travail des tanks, deux chacun ou toutes sur le tank de la queue. Prenez-les vite : d'après un guide, tant qu'elles ne suivent personne, elles vident la jauge. Esquivez d'abord le plongeon : un seul Piqué tournant (Spinning Dive) cette fois, puis la Charge physique (Body Slam). Emmenez ensuite les écumes dans un coin, loin du groupe (un coin chacun si vous vous les partagez), et lancez vos meilleures protections : elles explosent seules, une trentaine de secondes après avoir été prises. Le schéma montre un seul tank qui les emmène toutes au sud-ouest, en exemple.", court: "Écumes ondulantes : dans un coin"}
+      soin: {long: "Quatre écumes ondulantes (Wave Spumes) suivent les tanks, puis explosent seules au bout d'une trentaine de secondes : Explosion aquatique (Aqua Burst) fait d'autant plus mal qu'on est près. Restez loin du coin où les tanks les emmènent, et soignez-les juste après, en vous souvenant que le tank de la queue se soigne d'abord par des soins dans la durée. Ensuite un Piqué tournant (Spinning Dive), puis le second Raz-de-marée (Tidal Wave).", court: "Loin des écumes ; tanks à soigner"}
+      dps: {long: "Tuez les quatre écumes concentriques (Gyre Spumes), mais ne perdez pas de temps sur les écumes ondulantes (Wave Spumes) : elles ont trop de vie et explosent seules. D'après un guide, si les écumes concentriques meurent en moins de 30 secondes, les ondulantes ne viennent pas : Léviathan passe tout de suite au Piqué nord-sud puis au Raz-de-marée, et il faut activer la barrière. Attention au plongeon : un seul Piqué tournant (Spinning Dive) cette fois, puis la Charge physique (Body Slam). Tenez-vous le plus loin possible du coin où les tanks emmènent les écumes. Après l'explosion vient un Piqué tournant, puis le second Raz-de-marée (Tidal Wave) : l'activateur de la barrière, juste après le Piqué.", court: "N'attaquez pas les écumes ondulantes"}
+
+  extreme-fin:
+    titre: "La fin du combat"
+    quand: "Après le second Raz-de-marée"
+    fiab: V
+    source: "sources/game/instances-briseur-de-marees.md#briseur-extreme"
+    consignes:
+      tous: {long: "Un dernier Sahuagin dent-du-ressac (Wavetooth Sahagin) arrive : tuez-le tout de suite, en l'étourdissant autant que possible. Sans rambardes, Hystérie (Hysteria) peut faire courir tout le monde dans l'eau. D'autres épine-du-ressac viennent encore ; un guide dit qu'on peut alors les laisser. Ensuite Léviathan enchaîne ses attaques habituelles : cercles, Piqués tournants (Spinning Dive), Charge physique (Body Slam), jusqu'à sa mort. Ne traînez pas : si le combat dure trop, il met toute l'équipe K.-O. ; d'après un guide, c'est un nouveau Raz-de-marée (Tidal Wave) qui s'en charge.", court: "Dent-du-ressac d'abord, puis Léviathan"}
