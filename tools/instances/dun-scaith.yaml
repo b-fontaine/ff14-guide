@@ -1,0 +1,634 @@
+# Dun Scaith : raid en alliance de Heavensward, 24 joueurs en trois équipes de 8 (A, B, C), niveau 60, niveau d'objet 235.
+# Troisième et dernier raid de la série Ombre de Mhach, facultative. Une seule version : clé `normal`.
+# Sources : sources/game/instances-dun-scaith.md (scaith-noms, -mission, -deblocage, -patchs, -salles, -mortalis,
+# -passages, -ferdiad, -proto, -scathach, -diabolos, -nihil, -limites).
+# Aucune refonte dans les notes officielles (3.5 à 7.58) : Proto-Ultima ajouté en 3.55a, indices visuels changés en 6.2.
+# Cinq cartes : z2r3/01 (le vaisseau, carte de la mission), /02 (les ruines, qui portent le trajet, les deux passages et
+# deux boss), /03 (Scáthach), /04 (les deux Diabolos), /05 (petite salle annexe, non montrée).
+# Trajet (fiab ?) : sur la carte /02 seulement ; il suit les plates-formes dans l'ordre des salles nommées. Aucun guide ne
+# dit comment on passe d'une plate-forme à la suivante : ces sauts sont des segments droits.
+# Salles : Rostrum et Grâces de la Reine nommés par les objectifs ([O]) ; Proto-Ultima et les deux Diabolos déduits ([?]).
+# Proto-Ultima : combat décrit par une seule source (R) ; sa présence dépend peut-être d'une quête ([?]).
+# Aucune consigne par équipe (`equipes`) : aucune source ne donne une tâche à A, B ou C.
+# Schémas : indicatifs, en % du recadrage. Orientation du pont, places des gueules, des glaces et des cercles : [?].
+slug: dun-scaith
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+brouillon: true
+
+difficultes:
+  normal:
+    mission: 220
+    carte: "z2r3/02"
+    deblocage:
+      - texte: "Raid facultatif : l'épopée ne le demande pas. Il faut d'abord avoir fini le deuxième raid de la série, La Cité défendue de Mhach (The Weeping City of Mhach), puis la quête « Le combat pour la liberté » (Freedom for Our Skies)."
+        fiab: O
+        source: "sources/game/instances-dun-scaith.md#scaith-deblocage"
+      - {quete: 67909}
+      - texte: "Niveau 60 et niveau d'objet moyen de 235 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe."
+        fiab: O
+        source: "sources/game/instances-dun-scaith.md#scaith-deblocage"
+    trajet:
+      points:
+        - [84.5, 79.3]   # 0 arrivée, après le combat sur le vaisseau
+        - [82.7, 74.8]
+        - [78.8, 74.8]   # 2 bout de la première plate-forme
+        - [70.3, 74.8]
+        - [66.9, 74.8]
+        - [66.9, 72.2]
+        - [65.2, 70.6]
+        - [62.3, 70.6]   # 7 bout de la deuxième plate-forme
+        - [51.5, 70.6]   # 8 Marché lugubre
+        - [38.4, 70.6]   # 9 Passage lugubre
+        - [31.2, 70.6]   # 10 Beffroi
+        - [27.5, 70.6]
+        - [25.6, 68.8]
+        - [25.6, 62.1]   # 13 le Rostrum (« Scène » sur la carte) : Ferdiad nihil
+        - [25.6, 52.1]   # 14 Cirque de la Rose noire
+        - [25.6, 41.8]   # 15 Hall de la Rose noire
+        - [25.6, 35.3]   # 16 Fierté de la Reine : Proto-Ultima
+        - [25.6, 28.9]
+        - [25.6, 16.7]   # 18 Donjon délabré, vers la salle de Scáthach
+      consignes:
+        tous: "Un seul chemin, sans embranchement. Le premier boss se combat sur le pont d'un vaisseau, qui a sa propre carte. La carte ci-contre montre la suite : deux salles d'ennemis (le Marché et le Passage lugubres), Ferdiad nihil, puis Proto-Ultima. Scáthach et les deux combats de Diabolos ont chacun lieu sur une autre carte, plus haut dans le château. Suivez le groupe d'une plate-forme à l'autre."
+      fiab: "?"   # tracé déduit de la carte et de l'ordre des objectifs
+      source: "sources/game/instances-dun-scaith.md#scaith-salles"
+    boss:
+      - id: mortalis-nihil
+        nom: {fr: "mortalis nihil", en: "Deathgaze Hollow"}
+        salle: {x: 46.1, y: 50.9, cote: 8, carte: "z2r3/01"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [essentiel-raid, mortalis-essentiel]
+          - titre: "Le combat"
+            phases: [mortalis-mort, mortalis-tornades, mortalis-eventail, mortalis-mega-vent, mortalis-giga-vent, mortalis-glas, mortalis-carres, mortalis-elementaires]
+      - id: marche-lugubre
+        passage: true
+        nom: {fr: "le Marché lugubre", en: "The Mercantile"}
+        salle: {x: 51.5, y: 70.6, cote: 8}
+        point: 8
+        phases: [marche-cristaux]
+      - id: passage-lugubre
+        passage: true
+        nom: {fr: "le Passage lugubre", en: "The Thoroughfare"}
+        salle: {x: 38.4, y: 70.6, cote: 8}
+        point: 9
+        phases: [passage-yeux]
+      - id: ferdiad-nihil
+        nom: {fr: "Ferdiad nihil", en: "Ferdiad Hollow"}
+        salle: {x: 25.6, y: 62.1, cote: 8}
+        point: 13
+        parties:
+          - titre: "L'essentiel"
+            phases: [ferdiad-essentiel]
+          - titre: "Le combat"
+            phases: [ferdiad-placement, ferdiad-vortex, ferdiad-flaques, ferdiad-noir, ferdiad-fous, ferdiad-moitie]
+      - id: proto-ultima
+        nom: {fr: "Proto-Ultima", en: "Proto Ultima"}
+        salle: {x: 25.6, y: 35.3, cote: 8}
+        point: 16
+        phases: [proto-ou-servante, proto-lasers, proto-orbe, proto-renforts, proto-fin, servante]
+      - id: scathach
+        nom: {fr: "Scáthach", en: "Scathach"}
+        salle: {x: 50.0, y: 45.1, cote: 8, carte: "z2r3/03"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [scathach-essentiel]
+          - titre: "Le combat"
+            phases: [scathach-epines, scathach-ailes, scathach-ombres, scathach-lignes, scathach-connla, scathach-nox, scathach-mains, scathach-cocon]
+      - id: diabolos
+        nom: {fr: "Diabolos", en: "Diabolos"}
+        salle: {x: 50.0, y: 45.6, cote: 8, carte: "z2r3/04"}
+        phases: [diabolos-cauchemar, diabolos-terreur, diabolos-presage, diabolos-portes]
+      - id: diabolos-nihil
+        nom: {fr: "Diabolos nihil", en: "Diabolos Hollow"}
+        salle: {x: 50.0, y: 45.6, cote: 8, carte: "z2r3/04"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [nihil-essentiel]
+          - titre: "Le combat"
+            phases: [nihil-bouclier, nihil-porte, nihil-nuit, nihil-cauchemar, nihil-marques, nihil-regroupement, nihil-cercles, nihil-orbes]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune : vous êtes le tank de la vôtre, et un seul des trois tient le boss. Les autres prennent les ennemis qui arrivent en renfort. Beaucoup d'attaques sont rapides et peu annoncées au sol, surtout chez Scáthach : regardez les gestes du boss autant que le sol, et déplacez-vous avec le groupe.", court: "Un tank au boss, deux aux renforts"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Gardez Guérison (Esuna) sous la main : le premier et le dernier boss lancent Glas (Doom), qui tue si personne ne l'enlève. Beaucoup d'attaques sont rapides et peu annoncées au sol : déplacez-vous avec le groupe.", court: "Guérison prête : Glas tue"}
+      dps: {long: "Trois équipes de 8. Beaucoup d'attaques sont rapides et peu annoncées au sol, surtout chez Scáthach : regardez les gestes du boss et déplacez-vous avec le groupe. Presque chaque boss fait venir des ennemis en renfort : tuez-les avant de revenir à lui, c'est ce qui fait échouer le plus souvent quand on l'oublie.", court: "Avec le groupe ; renforts d'abord"}
+
+  # --- mortalis nihil
+  mortalis-essentiel:
+    titre: "Ne pas tomber, en quatre gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    consignes:
+      tous: {long: "Vous êtes sur le pont d'un vaisseau : on peut en tomber, et tomber tue. 1) Zone rouge et noire au centre : courez loin d'elle, sans vous arrêter. 2) Tornade au centre : allez à un bout du pont fermé par un mur et mettez-vous dos au mur. 3) Des blocs de glace apparaissent : placez-vous devant l'un d'eux, le bloc derrière vous et le boss en face. 4) Ne restez jamais sur un carré gris quand le boss incante Giga Mort du néant (Void Death IV).", court: "Rouge : fuir. Vent : mur ou glace"}
+
+  mortalis-mort:
+    titre: "Mort du néant : fuir le centre"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+      fleches: [[36, 50, 14, 50], [64, 50, 86, 50]]
+    consignes:
+      tous: {long: "Mort du néant (Void Death) : une grande zone rouge et noire s'ouvre au centre et vous attire plusieurs fois. Courez à l'opposé et continuez de courir même après avoir été attiré : ceux qui sont dedans à la fin meurent. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent l'attraction ; d'après le wiki, le mieux est de les lancer après la première.", court: "Zone rouge et noire : courez loin"}
+
+  mortalis-tornades:
+    titre: "Marques vertes : poser la tornade à l'écart"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    consignes:
+      tank: {long: "Extra Vent du néant (Void Aero II) : trois joueurs reçoivent une marque verte, et une tornade naît à l'endroit où chacun se tient. Marqué, éloignez-vous des autres et du milieu du passage. Ensuite, ne traversez pas les tornades.", court: "Marque verte : à l'écart"}
+      soin: {long: "Extra Vent du néant (Void Aero II) : trois joueurs reçoivent une marque verte, et une tornade naît à l'endroit où chacun se tient. Marqué, éloignez-vous des autres. Un joueur qui entre dans une tornade reçoit Brûlure du vent (Windburn), que Guérison (Esuna) enlève.", court: "Marque verte : à l'écart"}
+      dps: {long: "Extra Vent du néant (Void Aero II) : trois joueurs reçoivent une marque verte, et une tornade naît à l'endroit où chacun se tient. Marqué, éloignez-vous des autres et du milieu du passage. Ensuite, ne traversez pas les tornades.", court: "Marque verte : à l'écart"}
+
+  mortalis-eventail:
+    titre: "L'éventail de glace"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    consignes:
+      tous: {long: "Méga Glace du néant (Void Blizzard III) : un grand éventail rayé part du boss. Mettez-vous sur les côtés, ou dans un des intervalles entre les bandes. Touché, vous prenez de gros dégâts et l'effet Gelure (Frostbite), qu'un soigneur peut enlever.", court: "Entre les bandes de l'éventail"}
+
+  mortalis-mega-vent:
+    titre: "Méga Vent : dos au mur"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+      surs:
+        - {x: 16, y: 50, r: 7}
+        - {x: 84, y: 50, r: 7}
+      objets:
+        - {x: 7, y: 50, etiquette: "mur"}
+        - {x: 93, y: 50, etiquette: "mur"}
+      fleches: [[36, 50, 24, 50], [64, 50, 76, 50]]
+    consignes:
+      tous: {long: "Méga Vent du néant (Void Aero III) : une tornade grandit au centre, puis repousse tout le monde en ligne droite. Allez à l'un des deux bouts du pont, fermés par un mur violet, et mettez-vous juste devant le mur, face au centre : c'est lui qui vous arrête. Sur les longs côtés, il n'y a rien : vous tombez. Dans la seconde moitié du combat, le boss vient aussitôt près d'un des murs et tire Éclair des ténèbres (Bolt of Darkness), une colonne aussi large que la moitié du pont : choisissez le mur où il n'est pas.", court: "Dos au mur violet, loin du boss"}
+
+  mortalis-giga-vent:
+    titre: "Giga Glace, puis Giga Vent : devant un bloc"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    schema:
+      boss: {x: 50, y: 25}
+      objets:
+        - {x: 30, y: 65, etiquette: "glace"}
+        - {x: 70, y: 65, etiquette: "glace"}
+      surs:
+        - {x: 30, y: 55, r: 6}
+        - {x: 70, y: 55, r: 6}
+      fleches: [[50, 34, 50, 60]]
+    consignes:
+      tous: {long: "Giga Glace du néant (Void Blizzard IV) : deux marques clignotent d'un côté du pont, une seule dans la seconde moitié du combat d'après le wiki. Plus on est près, plus ça fait mal : reculez, mais restez en face de l'une d'elles. Un gros bloc de glace la remplace. Aussitôt, le boss passe de l'autre côté et lance Giga Vent du néant (Void Aero IV), qui souffle tout le monde par-dessus bord. Mettez-vous devant un bloc, entre lui et le boss : vous serez arrêté par la glace. S'il est trop loin, Portée de bras (Arm's Length) ou Stoïcisme (Surecast) lancés au dernier moment vous retiennent.", court: "Entre le boss et un bloc de glace"}
+
+  mortalis-glas:
+    titre: "Glas : à dissiper tout de suite"
+    quand: "Au hasard, plus souvent vers la fin"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    consignes:
+      tank: {long: "Malédiction funeste (Doomsay) donne Glas (Doom) à un ou deux joueurs : un compte à rebours mortel que seul un soigneur peut enlever. D'après un guide, le tank qui tient le boss reçoit aussi un coup appuyé, Pointes des ténèbres (Spike of Darkness) : gardez une action défensive pour lui.", court: "Glas : un soigneur l'enlève"}
+      soin: {long: "Malédiction funeste (Doomsay) donne Glas (Doom) à un ou deux joueurs : à la fin du compte à rebours, ils meurent. Lancez Guérison (Esuna) sur eux tout de suite, même s'ils ne sont pas de votre équipe. Cela revient plus souvent dans la seconde moitié.", court: "Glas : Guérison tout de suite"}
+      dps: {long: "Malédiction funeste (Doomsay) donne Glas (Doom) à un ou deux joueurs : un compte à rebours mortel que les soigneurs enlèvent. Si c'est vous, restez à portée d'un soigneur.", court: "Glas : restez près d'un soigneur"}
+
+  mortalis-carres:
+    titre: "Les carrés gris"
+    quand: "Seconde moitié du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    consignes:
+      tous: {long: "Depuis le début, des carrés gris se posent sur le pont. On peut marcher dessus sans risque, sauf quand le boss incante Giga Mort du néant (Void Death IV) : ils se mettent à battre, puis tuent ceux qui s'y trouvent. Dès que l'incantation commence, sortez du carré. D'après un guide, ils finissent par couvrir tout le pont si le combat traîne.", court: "Giga Mort : hors des carrés gris"}
+
+  mortalis-elementaires:
+    titre: "Les élémentaires du vide"
+    quand: "Seconde moitié du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-mortalis"
+    consignes:
+      tank: {long: "Deux élémentaires du vide (Void Sprite) apparaissent. Les tanks qui ne tiennent pas le boss les prennent. Leur Extra Ténèbres (Dark II) est un très grand cône devant eux : tournez-les loin du groupe.", court: "Autres tanks : tournez-les"}
+      soin: {long: "Deux élémentaires du vide (Void Sprite) apparaissent. Leur Extra Ténèbres (Dark II) est un très grand cône devant eux : sortez-en.", court: "Sortez de leur grand cône"}
+      dps: {long: "Deux élémentaires du vide (Void Sprite) apparaissent : laissez le boss et tuez-les vite. Leur Extra Ténèbres (Dark II) est un très grand cône devant eux : sortez-en.", court: "Tuez-les vite, hors de leur cône"}
+
+  # --- les deux passages
+  marche-cristaux:
+    titre: "Trois cristaux à briser"
+    quand: "Dès qu'on en touche un"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-passages"
+    consignes:
+      tank: {long: "Trois cristaux du vide (Void Crystal). Dès qu'on en touche un, tous incantent lentement Appel du néant (Void Call) : frappez-les avec les autres. Un cristal qui va au bout devient une parthénope : prenez-la.", court: "Brisez les cristaux"}
+      soin: {long: "Trois cristaux du vide (Void Crystal), à briser avant la fin de leur incantation, Appel du néant (Void Call). Un cristal qui va au bout devient un ennemi de plus, sans danger particulier. Aidez à frapper.", court: "Aidez à briser les cristaux"}
+      dps: {long: "Trois cristaux du vide (Void Crystal). Dès qu'on en touche un, tous incantent lentement Appel du néant (Void Call) : répartissez-vous et brisez-les avant la fin. Un cristal qui va au bout devient un ennemi de plus.", court: "Brisez les trois cristaux, vite"}
+
+  passage-yeux:
+    titre: "Les yeux d'abord"
+    quand: "Dès l'entrée"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-passages"
+    consignes:
+      tank: {long: "Quatre cristaux et deux yeux imperturbables (Unblinking Eye), qui ne bougent pas. Quand un œil incante Œil pétrifiant (Petrifying Eye), tournez-lui le dos, sinon vous êtes changé en pierre d'après le wiki. Prenez les ennemis qui sortent des cristaux, puis le dragon de Dun Scaith, dont Vague de ténèbres (Dark Wave) frappe autour de lui.", court: "Dos aux yeux ; prenez le dragon"}
+      soin: {long: "Quatre cristaux et deux yeux imperturbables (Unblinking Eye), qui ne bougent pas. Quand un œil incante Œil pétrifiant (Petrifying Eye), tournez-lui le dos, sinon vous êtes changé en pierre d'après le wiki. Un dragon arrive ensuite : écartez-vous de lui quand il incante Vague de ténèbres (Dark Wave).", court: "Dos aux yeux ; loin du dragon"}
+      dps: {long: "Quatre cristaux et deux yeux imperturbables (Unblinking Eye), qui ne bougent pas. Tuez d'abord les yeux, puis le reste, et finissez par le dragon. Quand un œil incante Œil pétrifiant (Petrifying Eye), tournez-lui le dos, sinon vous êtes changé en pierre d'après le wiki. Vague de ténèbres (Dark Wave) frappe autour du dragon : écartez-vous.", court: "Les yeux d'abord, dos tourné"}
+
+  # --- Ferdiad nihil
+  ferdiad-essentiel:
+    titre: "Ferdiad en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    consignes:
+      tous: {long: "1) Quand des gueules apparaissent, repérez celle qui est reliée à quelque chose, puis cherchez sa jumelle, de la même couleur : un anneau jaune veut dire « allez sous la jumelle », une boule bleue veut dire « fuyez la jumelle ». 2) Quand des flaques rouges et bleues couvrent le sol, marchez dessus pour les mettre toutes de la bonne couleur : rouges si vous êtes fragile à l'eau, bleues si vous êtes fragile au feu. 3) Quand il disparaît, tuez vite ses fous.", court: "Anneau : sous la jumelle. Boule : fuir"}
+
+  ferdiad-placement:
+    titre: "Où se mettre, et les faux"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 90, rayon: 13}
+      roles: {tank: [[50, 34]], soin: [[40, 64], [60, 64]], dps: [[44, 53], [56, 53]]}
+    consignes:
+      tank: {long: "Tenez-le dos au groupe : Bouffon du roi (Jester's Reap) est un cône devant lui. Jongleur fou (Jongleur's X) est un gros coup sur vous : servez-vous d'une action défensive. Si une marque apparaît sur vous, une faux va se planter là où vous êtes et y rester : ne la laissez pas au milieu du groupe.", court: "Dos au groupe ; défense sur Jongleur"}
+      soin: {long: "Restez derrière lui. Jongleur fou (Jongleur's X) est un gros coup sur le tank. Trois joueurs sont marqués : une faux se plante là où ils sont et blesse ceux qui s'en approchent. Si c'est vous, éloignez-vous des autres. L'effet Blessure physique (Flesh Wound) s'enlève avec Guérison (Esuna).", court: "Marqué : faux à l'écart du groupe"}
+      dps: {long: "Restez derrière lui : il frappe en cône devant. Trois joueurs sont marqués : une faux se plante là où ils sont, y reste et blesse ceux qui s'en approchent. Si c'est vous, éloignez-vous des autres jusqu'à ce qu'elle tombe.", court: "Marqué : faux à l'écart du groupe"}
+
+  ferdiad-vortex:
+    titre: "Vortex : chercher la gueule jumelle"
+    quand: "Plusieurs fois ; un lien d'abord, deux ensuite"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 24, y: 34, etiquette: "gueule liée à l'anneau"}
+        - {x: 74, y: 66, etiquette: "sa jumelle"}
+      surs:
+        - {x: 74, y: 66, r: 7}
+      fleches: [[56, 54, 66, 61]]
+    consignes:
+      tous: {long: "Vortex (Wormhole) : des gueules flottantes apparaissent par paires, bleues et jaunes. Tout ce qui entre dans l'une sort par l'autre de la même couleur. Regardez à quoi une gueule est reliée. À un anneau jaune : courez sous sa jumelle, celle qui n'est pas reliée ; tout le reste de la salle est frappé. À une boule bleue : éloignez-vous de sa jumelle, une grande explosion part d'elle. Avec deux liens : s'il y a un anneau, allez sous la jumelle de celui-là ; s'il y a deux boules, mettez-vous à l'écart des deux jumelles, jamais au centre, où les deux explosions se croisent et tuent. (Schéma : cas de l'anneau ; les places changent.)", court: "Anneau : sous la jumelle. Boule : fuir"}
+
+  ferdiad-flaques:
+    titre: "Débilitant : changer la couleur des flaques"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    consignes:
+      tous: {long: "Débilitant (Debilitator) rend tout le monde fragile à l'eau ou au feu : regardez l'effet que vous avez reçu. Des flaques rouges et bleues couvrent la salle ; marcher sur une flaque change sa couleur. Il les faut toutes de l'élément opposé : fragile à l'eau, toutes rouges ; fragile au feu, toutes bleues. Allez toucher une flaque de la mauvaise couleur, une seule fois, puis ne repassez pas dessus. Ensuite, Flot de flammes (Flameflow) blesse tout le raid, d'autant plus fort qu'il reste des flaques de la mauvaise couleur.", court: "Fragile eau : rouge. Fragile feu : bleu"}
+
+  ferdiad-noir:
+    titre: "Éclair noir et Feu noir"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    consignes:
+      tous: {long: "Deux attaques au nom proche. Éclair noir (Blackbolt) pose une marque de regroupement sur un joueur : serrez-vous tous sur lui pour partager les dégâts. Feu noir (Blackfire) pose des cercles qui grandissent lentement : cherchez un grand espace vide, loin de leurs bords, et restez-y jusqu'à l'explosion.", court: "Éclair : groupez. Feu : espace vide"}
+
+  ferdiad-fous:
+    titre: "Il disparaît : tuer les fous"
+    quand: "Vers 60 % de sa vie d'après le wiki, la moitié d'après un autre guide"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    consignes:
+      tank: {long: "Ferdiad ne peut plus être touché et des gueules crachent des fous de Ferdiad (Ferdiad's Fool). Ne restez pas devant une gueule. Prenez les fous et rassemblez-les si vous le pouvez : ils se déplacent sans cesse. Si l'un d'eux incante Œil pétrifiant (Petrifying Eye), tournez-lui le dos.", court: "Rassemblez les fous ; dos à l'œil"}
+      soin: {long: "Ferdiad ne peut plus être touché et des gueules crachent des fous de Ferdiad (Ferdiad's Fool). Ne restez pas devant une gueule. Si un fou incante Œil pétrifiant (Petrifying Eye), tournez-lui le dos. Quand ils sont tous morts, Gigue du bouffon (Jester's Jig) blesse tout le raid : préparez un soin de zone.", court: "Dos à l'œil ; puis soin de zone"}
+      dps: {long: "Ferdiad ne peut plus être touché et des gueules crachent des fous de Ferdiad (Ferdiad's Fool). Ne restez pas devant une gueule et tuez les fous le plus vite possible : tant qu'il en reste, tout recommence. Si l'un d'eux incante Œil pétrifiant (Petrifying Eye), tournez-lui le dos.", court: "Tuez les fous, vite ; dos à l'œil"}
+
+  ferdiad-moitie:
+    titre: "La moitié de salle qui tue"
+    quand: "Pendant la phase des fous"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-ferdiad"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 34}
+      surs:
+        - {x: 50, y: 70, r: 9}
+    consignes:
+      tous: {long: "Les fous encore en vie foncent dans des gueules au bord de la salle et ressortent par celle du centre : ne vous tenez pas sur leur route. Une petite zone de glace peut aussi apparaître sous vous : bougez. Puis Ferdiad incante Récompense du bouffon (Jester's Reward) : toute une moitié de la salle est frappée, et ceux qui y sont meurent. Passez dans l'autre moitié. (Schéma : le côté frappé change.)", court: "Moitié de salle marquée : sortez-en"}
+
+  # --- Proto-Ultima, ou la servante
+  proto-ou-servante:
+    titre: "Quel ennemi vous attend ?"
+    quand: "En entrant dans la salle"
+    fiab: "?"
+    source: "sources/game/instances-dun-scaith.md#scaith-proto"
+    consignes:
+      tous: {long: "Les sources ne s'accordent pas sur l'ennemi de cette salle. D'après le wiki, c'est toujours Proto-Ultima depuis le patch 3.55a. D'après un article de 2021, il n'apparaît que si au moins un joueur du raid a accepté la quête facultative « Objet volant non identifié » (Unidentified Flying Object), donnée par Slipslix à Idyllée. Sinon, ce serait la servante de la Cour des ombres (Shadowcourt Handmaiden), l'ennemi d'origine, à lire en dernier ici.", court: "Proto-Ultima, ou parfois la servante"}
+
+  proto-lasers:
+    titre: "Trois lasers en éventail"
+    quand: "Début du combat, puis entre les autres phases"
+    fiab: R
+    source: "sources/game/instances-dun-scaith.md#scaith-proto"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 16, largeur: 10}
+        - {forme: bande, x1: 50, y1: 50, x2: 26, y2: 26, largeur: 10}
+        - {forme: bande, x1: 50, y1: 50, x2: 74, y2: 26, largeur: 10}
+      roles: {soin: [[38, 66], [62, 66]], dps: [[44, 60], [56, 60]]}
+    consignes:
+      tank: {long: "Tenez-le dos au groupe : il frappe en cône devant lui, sans prévenir, et c'est un gros coup. Il tire aussi trois lasers annoncés au sol (Laser magismologique, Aetherochemical Laser) : un dans une direction au hasard, puis un de chaque côté, en biais. Écartez-vous des lignes et des petits cercles qui suivent des joueurs.", court: "Dos au groupe ; évitez les lignes"}
+      soin: {long: "Ne restez jamais devant lui : il frappe en cône, sans prévenir. Il tire trois lasers annoncés au sol : un dans une direction au hasard, puis un de chaque côté, en biais. Des petits cercles, Colonne lumineuse (Light Pillar), poursuivent des joueurs : continuez de marcher. Brasier magismologique (Aetherochemical Flare) blesse tout le raid.", court: "Derrière lui ; soignez le raid"}
+      dps: {long: "Ne restez jamais devant lui : il frappe en cône, sans prévenir. Il tire trois lasers annoncés au sol : un dans une direction au hasard, puis un de chaque côté, en biais. Placez-vous derrière lui et vous les évitez tous. Des petits cercles, Colonne lumineuse (Light Pillar), poursuivent des joueurs : continuez de marcher.", court: "Derrière lui : hors des trois lasers"}
+
+  proto-orbe:
+    titre: "L'orbe, puis les astres"
+    quand: "Quand il ne peut plus être touché, la première fois"
+    fiab: R
+    source: "sources/game/instances-dun-scaith.md#scaith-proto"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 31, r_ext: 36}
+      surs:
+        - {x: 50, y: 50, r: 7}
+      objets:
+        - {x: 50, y: 50, etiquette: "orbe"}
+      fleches: [[50, 59, 50, 76]]
+    consignes:
+      tous: {long: "1) Une orbe apparaît au milieu avec une marque de regroupement (Casse-Primordial, Eikonizer) : tout le monde dessus. 2) Aussitôt après, un Astre flamboyant (Flare Star) tombe : plus on est près, plus ça fait mal. Courez vers le bord, mais sans toucher la bande extérieure, devenue dangereuse, qui vous projetterait. 3) Deux autres astres apparaissent face à face : mettez-vous entre les deux, le plus loin possible de chacun. 4) Casse-citadelle (Citadel Buster) trace une ligne au milieu de la salle : écartez-vous-en.", court: "Tous sur l'orbe, puis loin de l'astre"}
+
+  proto-renforts:
+    titre: "Cuirassés et proto-forets"
+    quand: "Après les astres"
+    fiab: R
+    source: "sources/game/instances-dun-scaith.md#scaith-proto"
+    consignes:
+      tank: {long: "Deux cuirassés Dreadnaughts allagois arrivent : les tanks les prennent aussitôt et les tournent loin du groupe, car ils frappent en cône devant eux. Ensuite viennent des proto-forets (Proto Bit), des machines immobiles : aidez à les détruire, et reprenez Proto-Ultima dès qu'il redevient attaquable.", court: "Prenez les deux cuirassés"}
+      soin: {long: "Deux cuirassés Dreadnaughts allagois arrivent, pris par les tanks : soignez-les. Ensuite viennent des proto-forets (Proto Bit), des machines immobiles : chacun frappe en anneau étroit autour de lui, puis en grand cône devant. Ne restez pas devant.", court: "Soignez les tanks ; évitez les cônes"}
+      dps: {long: "Tuez les deux cuirassés Dreadnaughts allagois une fois que les tanks les tiennent. Ensuite viennent des proto-forets (Proto Bit), des machines immobiles : détruisez-les vite. Chacun frappe en anneau étroit autour de lui, puis en grand cône devant.", court: "Cuirassés, puis proto-forets"}
+
+  proto-fin:
+    titre: "Les accumulateurs et le compte à rebours"
+    quand: "Quand il ne peut plus être touché, la seconde fois"
+    fiab: R
+    source: "sources/game/instances-dun-scaith.md#scaith-proto"
+    consignes:
+      tous: {long: "Trois accumulateurs d'éther (Aether Collector) apparaissent et ne bougent pas : tant qu'il en reste un, Proto-Ultima ne peut pas être blessé. Pendant ce temps, il incante Démence spatiale (Supernova), une minute, avec un compte à rebours à l'écran : à la fin, tout le raid meurt. Détruisez les trois accumulateurs, puis achevez-le. D'après le wiki, le temps suffit largement.", court: "3 accumulateurs, puis achevez-le"}
+
+  servante:
+    titre: "Si c'est la servante de la Cour des ombres"
+    quand: "À la place de Proto-Ultima, peut-être"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-proto"
+    consignes:
+      tank: {long: "Épée sanglante (Blood Sword) est un gros coup sur vous. Des gluants arrivent et laissent en mourant une flaque de poison : tenez le boss à l'écart des flaques. Elle charme les joueurs, qui marchent alors vers elle : aucune flaque ne doit se trouver entre le groupe et elle. Un étourdissement peut empêcher le charme.", court: "Boss loin des flaques ; étourdissez"}
+      soin: {long: "Pluie de sang (Blood Rain) blesse tout le raid : soignez. Des gluants laissent en mourant une flaque de poison. Elle charme les joueurs, qui marchent alors vers elle : placez-vous pour qu'aucune flaque ne soit entre elle et vous.", court: "Pas de flaque entre elle et vous"}
+      dps: {long: "Tuez vite les gluants qu'elle appelle ; ils laissent une flaque de poison. Elle charme les joueurs, qui marchent alors vers elle : placez-vous pour qu'aucune flaque ne soit entre elle et vous. Un étourdissement peut empêcher le charme.", court: "Gluants d'abord ; loin des flaques"}
+
+  # --- Scáthach
+  scathach-essentiel:
+    titre: "Scáthach en quatre gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tous: {long: "Peu d'attaques sont annoncées au sol : regardez-la. 1) La salle s'assombrit et des ombres couvrent le sol : ne bougez plus et n'attaquez plus. 2) Ses ailes s'agrandissent : ne restez pas sous une aile. 3) Elle bondit quelque part : éloignez-vous de l'endroit où elle retombe. 4) Une main géante est liée à vous : regardez-la, elle s'arrête. Et quand des cercles apparaissent au sol pendant l'arrivée des renforts, il faut quelqu'un dans chacun.", court: "Sol noir : plus un geste"}
+
+  scathach-epines:
+    titre: "Trente épines : trois coups, puis une zone"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11}
+      fleches: [[50, 63, 50, 76], [37, 50, 24, 50], [63, 50, 76, 50]]
+    consignes:
+      tank: {long: "Trente épines (Thirty Thorns) : trois coups de suite sur vous, sans annonce, puis elle saute et frappe tout autour d'elle presque aussitôt. Encaissez les trois coups avec une action défensive, puis reculez.", court: "Trois coups, puis reculez"}
+      soin: {long: "Trente épines (Thirty Thorns) : trois coups de suite sur le tank, sans annonce, puis une zone autour d'elle presque aussitôt. Restez à distance et remontez le tank.", court: "À distance ; remontez le tank"}
+      dps: {long: "Trente épines (Thirty Thorns) : trois coups de suite sur le tank, puis elle saute et frappe tout autour d'elle presque aussitôt. Au corps à corps, comptez les trois coups et reculez dès le troisième, sans attendre la zone au sol. À distance, vous ne risquez rien.", court: "Après le 3e coup, reculez"}
+
+  scathach-ailes:
+    titre: "Les ailes et le bond"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tank: {long: "Tourbillon ombral (Shadespin) : ses ailes s'agrandissent et balaient deux côtés opposés autour d'elle. D'après trois guides, on est à l'abri devant et derrière ; d'après le wiki, les ailes frappent en diagonale. Regardez où elles s'étendent et tenez-vous entre les deux : devant elle, c'est votre place. Elle peut ensuite bondir ailleurs et frapper très largement autour d'elle : éloignez-vous avant de la reprendre.", court: "Entre les ailes ; loin de son bond"}
+      soin: {long: "Tourbillon ombral (Shadespin) : ses ailes s'agrandissent et balaient deux côtés opposés autour d'elle. D'après trois guides, on est à l'abri devant et derrière ; d'après le wiki, les ailes frappent en diagonale. Regardez où elles s'étendent et tenez-vous entre les deux. Elle peut ensuite bondir ailleurs et frapper très largement autour d'elle : éloignez-vous d'elle dès qu'elle retombe.", court: "Entre les ailes ; loin de son bond"}
+      dps: {long: "Tourbillon ombral (Shadespin) : ses ailes s'agrandissent et balaient deux côtés opposés autour d'elle. D'après trois guides, on est à l'abri devant et derrière ; d'après le wiki, les ailes frappent en diagonale. Regardez où elles s'étendent et tenez-vous entre les deux. Elle peut ensuite bondir ailleurs et frapper très largement autour d'elle : ne la suivez pas tout de suite, attendez que la zone soit passée.", court: "Entre les ailes ; loin de son bond"}
+
+  scathach-ombres:
+    titre: "Le sol noircit : ne plus bouger"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tous: {long: "Un message s'affiche, la salle s'assombrit et des ombres couvrent le sol. Arrêtez-vous net : ne marchez plus et n'attaquez plus, car certaines attaques vous déplacent. Si vous bougez, des mains sortent du sol, vous ralentissent et vous font perdre de la vie. Repartez quand le sol redevient clair. Une seule exception, d'après un guide : si elle bondit sur vous à ce moment-là, sortez de sa zone quand même.", court: "Sol noir : ni bouger, ni attaquer"}
+
+  scathach-lignes:
+    titre: "Les attaques en ligne"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tous: {long: "Transpercement ombral (Shadethrust) : elle se détourne du tank, se tourne vers un joueur et frappe en ligne droite devant elle. Un cercle sombre apparaît dans son dos : si elle vous regarde, faites un pas de côté. Trente flèches (Thirty Arrows) : une flaque bleue apparaît, puis des lignes en partent, en étoile ou l'une après l'autre. Éloignez-vous de la flaque et mettez-vous entre les lignes.", court: "Elle vous regarde : pas de côté"}
+
+  scathach-connla:
+    titre: "Connla : le tenir loin d'elle"
+    quand: "Au cours du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tank: {long: "Embûche (Pitfall) : une marque apparaît, puis Connla en sort. Éloignez-vous de la marque, car plus on est près, plus ça fait mal. Un tank qui ne tient pas Scáthach le prend aussitôt et l'emmène loin d'elle : s'il en est proche, il se lie à elle et elle frappe plus fort.", court: "Autre tank : Connla loin d'elle"}
+      soin: {long: "Embûche (Pitfall) : une marque apparaît, puis Connla en sort. Éloignez-vous de la marque, car plus on est près, plus ça fait mal. Un tank l'emmène loin de Scáthach : quelqu'un doit soigner ce tank.", court: "Loin de la marque ; soignez ce tank"}
+      dps: {long: "Embûche (Pitfall) : une marque apparaît, puis Connla en sort. Éloignez-vous de la marque, car plus on est près, plus ça fait mal. Laissez alors Scáthach et tuez Connla le plus vite possible : d'après le wiki, le laisser en vie finit par faire échouer tout le raid.", court: "Tuez Connla en priorité"}
+
+  scathach-nox:
+    titre: "Nox, et les dégâts sur tout le raid"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tank: {long: "Nox : un joueur marqué de rouge et de noir est poursuivi par de grosses boules sombres. Si c'est vous, courez le long du bord, loin des autres, sans vous arrêter. D'après un guide, Trente cris (Thirty Cries) pose une marque de regroupement sur le tank principal : le groupe vient sur vous, ne bougez pas.", court: "Marqué : courez le long du bord"}
+      soin: {long: "Trente âmes (Thirty Souls) blesse tout le raid, parfois plusieurs fois de suite : soignez entre les coups. Nox : un joueur marqué de rouge et de noir est poursuivi par de grosses boules sombres. Si c'est vous, courez le long du bord, loin des autres, sans vous arrêter. D'après un guide, il faut aussi se regrouper sur le tank principal pour Trente cris (Thirty Cries).", court: "Trente âmes : soignez tout le raid"}
+      dps: {long: "Nox : un joueur marqué de rouge et de noir est poursuivi par de grosses boules sombres. Si c'est vous, courez le long du bord, loin des autres, sans vous arrêter, jusqu'à ce que ce soit fini. D'après un guide, il faut aussi se regrouper sur le tank principal quand Trente cris (Thirty Cries) y pose une marque.", court: "Marqué : courez le long du bord"}
+
+  scathach-mains:
+    titre: "Les mains ombrales"
+    quand: "Au cours du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tank: {long: "Des mains géantes, les mains ombrales (Shadow Limb), se lient à des joueurs par un trait et avancent vers eux : si une main atteint sa cible, elle la tue. Si elle est liée à vous, tournez-vous vers elle : elle s'arrête tant que vous la regardez.", court: "Main liée à vous : regardez-la"}
+      soin: {long: "Des mains géantes, les mains ombrales (Shadow Limb), se lient à des joueurs par un trait et avancent vers eux : si une main atteint sa cible, elle la tue. Si elle est liée à vous, tournez-vous vers elle : elle s'arrête tant que vous la regardez.", court: "Main liée à vous : regardez-la"}
+      dps: {long: "Des mains géantes, les mains ombrales (Shadow Limb), se lient à des joueurs par un trait et avancent vers eux : si une main atteint sa cible, elle la tue. Si elle est liée à vous, tournez-vous vers elle : elle s'arrête tant que vous la regardez. Sinon, laissez Scáthach et tuez les mains ; d'après le wiki, elles peuvent changer de cible.", court: "Tuez les mains ; liée : regardez-la"}
+
+  scathach-cocon:
+    titre: "Le cocon : renforts et cercles"
+    quand: "Vers 50 % de sa vie d'après le wiki"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-scathach"
+    consignes:
+      tank: {long: "Elle s'enferme et des ennemis arrivent : prenez-les. Le dernier, le familier de la Reine (Shadowcourt Hound), attaque comme une chimère : Voix du bélier (the Ram's Voice), éloignez-vous de lui ; Voix du dragon (the Dragon's Voice), collez-vous à lui ; les deux peuvent être interrompues. Des cercles apparaissent au sol : il faut au moins un joueur dans chacun, et plus de monde dans celui du centre d'après un guide.", court: "Prenez les renforts ; cercles occupés"}
+      soin: {long: "Elle s'enferme et des ennemis arrivent. Des cercles apparaissent au sol : il faut au moins un joueur dans chacun, sinon tout le raid est blessé ; si vous en voyez un vide, allez-y. Le familier de la Reine (Shadowcourt Hound) attaque comme une chimère : Voix du bélier (the Ram's Voice), éloignez-vous de lui ; Voix du dragon (the Dragon's Voice), collez-vous à lui.", court: "Cercle vide près de vous : allez-y"}
+      dps: {long: "Elle s'enferme et des ennemis arrivent : tuez-les tous avant qu'elle ne ressorte, sinon, d'après le wiki, tout le raid meurt. Des cercles apparaissent au sol : il faut au moins un joueur dans chacun ; si vous en voyez un vide, allez-y. Le familier de la Reine (Shadowcourt Hound) attaque comme une chimère : Voix du bélier (the Ram's Voice), éloignez-vous de lui ; Voix du dragon (the Dragon's Voice), collez-vous à lui.", court: "Tuez tout ; un joueur par cercle"}
+
+  # --- Diabolos
+  diabolos-cauchemar:
+    titre: "Cauchemar : tourner le dos"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-diabolos"
+    consignes:
+      tank: {long: "Cauchemar (Nightmare) : pendant l'incantation, tournez votre personnage dos au boss, sinon vous vous endormez. D'après le wiki, on peut arrêter la plupart de ses incantations en l'étourdissant : essayez votre action qui étourdit.", court: "Cauchemar : dos au boss"}
+      soin: {long: "Cauchemar (Nightmare) : pendant l'incantation, tournez votre personnage dos au boss, sinon vous vous endormez.", court: "Cauchemar : dos au boss"}
+      dps: {long: "Cauchemar (Nightmare) : pendant l'incantation, tournez votre personnage dos au boss, sinon vous vous endormez. Au corps à corps, d'après le wiki, une action qui étourdit peut arrêter la plupart de ses incantations.", court: "Cauchemar : dos au boss"}
+
+  diabolos-terreur:
+    titre: "Terreur ultime : tout près ou très loin"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-diabolos"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 8, r_ext: 24}
+      surs:
+        - {x: 50, y: 56, r: 4}
+        - {x: 50, y: 80, r: 5}
+    consignes:
+      tous: {long: "Terreur ultime (Ultimate Terror) : un anneau autour du boss. Collez-vous à lui, ou allez jusqu'au bord de la salle. Entre les deux, vous êtes touché.", court: "Collé à lui, ou au bord"}
+
+  diabolos-presage:
+    titre: "Mauvais présage et Terreur nocturne"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-diabolos"
+    consignes:
+      tank: {long: "Mauvais présage (Ruinous Omen), longue incantation : gros dégâts sur tout le raid, qu'on ne peut pas éviter. Terreur nocturne (Night Terror) : une marque de regroupement sur un joueur ; venez partager les dégâts.", court: "Marque de groupe : partagez"}
+      soin: {long: "Mauvais présage (Ruinous Omen), longue incantation : gros dégâts sur tout le raid, qu'on ne peut pas éviter. Posez vos boucliers pendant l'incantation, soignez tout le monde après. Terreur nocturne (Night Terror) : une marque de regroupement sur un joueur ; venez partager les dégâts.", court: "Présage : boucliers, puis soins"}
+      dps: {long: "Mauvais présage (Ruinous Omen), longue incantation : gros dégâts sur tout le raid, qu'on ne peut pas éviter. Terreur nocturne (Night Terror) : une marque de regroupement sur un joueur ; venez partager les dégâts.", court: "Marque de groupe : partagez"}
+
+  diabolos-portes:
+    titre: "Porte de vie et portes de mort"
+    quand: "Portes de mort tout du long ; porte de vie vers la moitié du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-diabolos"
+    consignes:
+      tank: {long: "Des portes de mort (Deathgate) apparaissent : si on ne les détruit pas vite, des molosses nocturnes en sortent, à prendre. Puis une immense porte de vie (Lifegate) : il faut la détruire quatre ou cinq fois selon les guides. Elle se remplit à chaque fois, avec plus de vie : c'est normal.", court: "Portes de mort, puis porte de vie"}
+      soin: {long: "Des portes de mort (Deathgate) apparaissent, à détruire vite : sinon des molosses nocturnes en sortent. Puis une immense porte de vie (Lifegate), à détruire quatre ou cinq fois selon les guides : elle se remplit à chaque fois, avec plus de vie. Aidez à frapper si personne n'est en danger.", court: "Aidez à détruire les portes"}
+      dps: {long: "Des portes de mort (Deathgate) apparaissent : détruisez-les toujours en premier, sinon des molosses nocturnes en sortent. Puis une immense porte de vie (Lifegate) : détruisez-la, quatre ou cinq fois selon les guides. Elle se remplit à chaque fois, avec plus de vie : c'est normal, continuez.", court: "Portes de mort avant porte de vie"}
+
+  # --- Diabolos nihil
+  nihil-essentiel:
+    titre: "Diabolos nihil en quatre gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    consignes:
+      tous: {long: "Si le groupe échoue ici, on reprend à ce combat, pas au précédent. 1) Une grande porte entourée d'un cercle lumineux s'ouvre au centre : plusieurs joueurs doivent y entrer et tuer l'ennemi qui s'y trouve, sinon tout le raid perd. 2) Une marque de regroupement avec un œil : serrez-vous près du joueur marqué, mais en lui tournant le dos. 3) Des cercles au sol : quelqu'un dans chacun. 4) Cauchemar nihil (Hollow Nightmare) : dos au boss.", court: "Porte au centre : il faut y entrer"}
+
+  nihil-bouclier:
+    titre: "Le bouclier du début"
+    quand: "Dès le début, jusqu'à ce que le bouclier cède"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 50, y1: 42, x2: 50, y2: 14, largeur: 7}
+      roles: {tank: [[50, 32]], soin: [[38, 64], [62, 64]], dps: [[43, 54], [57, 54]]}
+    consignes:
+      tank: {long: "Le boss commence avec un bouclier. Tant qu'il tient, tous ses coups sont critiques : Camisado nihil (Hollow Camisado), un gros coup sur vous, peut vous tuer. Servez-vous de vos meilleures actions défensives dès le début, une à la fois. Tenez-le dos au groupe : Transpercement ténèbreux (Shadethrust) frappe en ligne devant lui.", court: "Défenses fortes dès le début"}
+      soin: {long: "Le boss commence avec un bouclier. Tant qu'il tient, tous ses coups sont critiques et Camisado nihil (Hollow Camisado) peut tuer le tank : gardez sa vie au maximum, avec un bouclier avant chaque coup. Ne restez pas devant le boss : il frappe aussi en ligne, parfois vers un joueur au hasard.", court: "Vie du tank au maximum"}
+      dps: {long: "Le boss commence avec un bouclier. Tant qu'il tient, il frappe beaucoup plus fort : faites-le céder au plus vite. Ne restez pas devant le boss : Transpercement ténèbreux (Shadethrust) frappe en ligne, parfois vers un joueur au hasard. S'il se tourne vers vous, faites un pas de côté.", court: "Brisez le bouclier ; jamais devant"}
+
+  nihil-porte:
+    titre: "La porte du centre"
+    quand: "Au cours du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    schema:
+      objets:
+        - {x: 50, y: 50, etiquette: "grande porte : entrer"}
+        - {x: 24, y: 50, etiquette: "porte de mort"}
+        - {x: 76, y: 50, etiquette: "porte de mort"}
+    consignes:
+      tank: {long: "Trois portes : deux portes de mort (Deathgate) sur les côtés et, au centre, une grande porte d'outre-monde (Diabolic Gate) entourée d'un cercle lumineux. Une partie du raid entre dans celle du centre et tue le dahaka ombral (Shadow Dahak) ; un tank qui ne tient pas le boss peut y aller. Dedans, ne sortez pas de l'arène, on y meurt, et d'après un guide des zones rouges détruisent le sol : restez collé à l'ennemi. Le tank du boss reste dehors.", court: "Tank du boss : dehors"}
+      soin: {long: "Trois portes : deux portes de mort (Deathgate) sur les côtés et, au centre, une grande porte d'outre-monde (Diabolic Gate) entourée d'un cercle lumineux, où une partie du raid doit entrer. Rien n'est attribué d'avance, d'après le wiki : si aucun soigneur n'y va, suivez les DPS. Dedans, ne sortez pas de l'arène, on y meurt, et restez près de l'ennemi.", court: "Un soigneur suit ceux qui entrent"}
+      dps: {long: "Trois portes : deux portes de mort (Deathgate) sur les côtés et, au centre, une grande porte d'outre-monde (Diabolic Gate) entourée d'un cercle lumineux. Personne n'est désigné d'avance, d'après le wiki : si peu de monde y va, entrez, et tuez vite le dahaka ombral (Shadow Dahak). Si on échoue, tout le raid perd. Dedans, ne sortez pas de l'arène, on y meurt, et d'après un guide des zones rouges détruisent le sol : restez collé à l'ennemi. Si vous restez dehors, détruisez les deux portes de mort.", court: "Entrez et tuez, ou portes de mort"}
+
+  nihil-nuit:
+    titre: "Nuit nihil : ensemble, mais dos tourné"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    schema:
+      boss: {x: 50, y: 36}
+      surs:
+        - {x: 50, y: 56, r: 7}
+      objets:
+        - {x: 50, y: 68, etiquette: "joueur marqué"}
+      fleches: [[50, 62, 50, 48]]
+    consignes:
+      tous: {long: "Nuit nihil (Hollow Night) : un joueur reçoit une marque de regroupement et un œil. Il faut partager les dégâts sans le regarder. Si c'est vous, écartez-vous un peu du boss et ne bougez plus. Sinon, mettez-vous entre lui et le boss, tout près de lui, tourné vers le boss : vous lui tournez ainsi le dos. Ceux qui le regardent perdent le contrôle de leur personnage. (Un guide de 2017 dit de tourner le dos au boss ; deux autres disent au joueur marqué.)", court: "Près du marqué, dos tourné à lui"}
+
+  nihil-cauchemar:
+    titre: "Cauchemar nihil et Terreur nihil"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    consignes:
+      tank: {long: "Les attaques du premier combat, en pire. Cauchemar nihil (Hollow Nightmare) : dos au boss, sinon vous recevez Glas (Doom), un compte à rebours mortel. Terreur nihil (Hollow Terror) : un anneau ; restez collé au boss, ou allez jusqu'au bord.", court: "Dos au boss ; collé ou au bord"}
+      soin: {long: "Les attaques du premier combat, en pire. Cauchemar nihil (Hollow Nightmare) : dos au boss, sinon on reçoit Glas (Doom), un compte à rebours mortel ; enlevez-le tout de suite avec Guérison (Esuna). Terreur nihil (Hollow Terror) : un anneau ; collez-vous au boss, ou allez jusqu'au bord.", court: "Dos au boss ; Glas : Guérison"}
+      dps: {long: "Les attaques du premier combat, en pire. Cauchemar nihil (Hollow Nightmare) : dos au boss, sinon vous recevez Glas (Doom), un compte à rebours mortel que seul un soigneur enlève. Terreur nihil (Hollow Terror) : un anneau ; collez-vous au boss, ou allez jusqu'au bord.", court: "Dos au boss ; collé ou au bord"}
+
+  nihil-marques:
+    titre: "Marqué : Nox ou Secousse"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    consignes:
+      tous: {long: "Deux marques où il faut s'éloigner des autres. Nox : de grosses boules sombres vous poursuivent ; courez le long du bord, loin du groupe, sans vous arrêter. Secousse (Earth Shaker) : le boss frappe en cône vers chaque joueur marqué (deux ou trois selon les guides) ; écartez-vous les uns des autres, chacun dans sa direction, sans que votre cône traverse le groupe. Si vous n'êtes pas marqué, laissez-leur la place.", court: "Marqué : loin des autres"}
+
+  nihil-regroupement:
+    titre: "Dégâts sur tout le raid, regroupement sur le tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    consignes:
+      tank: {long: "Mystification (Blindside) : une marque de regroupement sur le tank principal. Si c'est vous, restez en place et laissez le groupe venir partager les dégâts. D'après le wiki, le boss lance vers la fin Double tranchant (Double Edge) : il frappe plus fort, mais perd de la vie peu à peu.", court: "Mystification : le groupe vient à vous"}
+      soin: {long: "Présage nihil (Hollow Omen) et Pavor inanis blessent tout le raid : posez vos boucliers pendant l'incantation et soignez après. Mystification (Blindside) : une marque de regroupement sur le tank principal ; allez partager les dégâts avec lui.", court: "Présage : boucliers, puis soins"}
+      dps: {long: "Mystification (Blindside) : une marque de regroupement sur le tank principal ; allez partager les dégâts avec lui. Présage nihil (Hollow Omen) et Pavor inanis blessent tout le raid et ne s'évitent pas : restez près des soigneurs.", court: "Marque sur le tank : partagez"}
+
+  nihil-cercles:
+    titre: "Un joueur par cercle, plus au centre"
+    quand: "À partir de la moitié du combat d'après un guide"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    consignes:
+      tank: {long: "Rayon explosif (Particle Beam) : des cercles apparaissent au sol, et il faut quelqu'un dans chacun. Allez dans celui du centre : d'après le wiki, il est réservé aux tanks ; d'après les autres guides, il demande plusieurs joueurs. Servez-vous d'une action défensive.", court: "Tanks : le cercle du centre"}
+      soin: {long: "Rayon explosif (Particle Beam) : des cercles apparaissent au sol, et il faut au moins un joueur dans chacun. Si vous en voyez un vide sur le pourtour, allez-y. Celui du centre revient aux tanks d'après le wiki, à plusieurs joueurs d'après les autres guides.", court: "Cercle vide au bord : allez-y"}
+      dps: {long: "Rayon explosif (Particle Beam) : des cercles apparaissent au sol, et il faut au moins un joueur dans chacun. Prenez un cercle vide du pourtour. Celui du centre revient aux tanks d'après le wiki, à plusieurs joueurs d'après les autres guides ; n'y allez pas seul.", court: "Cercle vide au bord : allez-y"}
+
+  nihil-orbes:
+    titre: "Les orbes rouges"
+    quand: "Au cours du combat"
+    fiab: V
+    source: "sources/game/instances-dun-scaith.md#scaith-nihil"
+    consignes:
+      tank: {long: "Des orbes rouges apparaissent dans la salle (Gravitation critique, Critical Gravity). D'après un guide, les tanks qui ne tiennent pas le boss s'en chargent : allez toucher une orbe loin du groupe pour la faire éclater, attendez d'être soigné, puis passez à la suivante. Chacune fait mal.", court: "Autres tanks : orbes, une par une"}
+      soin: {long: "Des orbes rouges apparaissent dans la salle (Gravitation critique, Critical Gravity). Un joueur, souvent un tank, va les toucher loin du groupe pour les faire éclater : chacune lui fait mal, soignez-le entre deux. N'en touchez pas une vous-même par accident.", court: "Soignez celui qui touche les orbes"}
+      dps: {long: "Des orbes rouges apparaissent dans la salle (Gravitation critique, Critical Gravity). Un joueur, souvent un tank, va les toucher loin du groupe pour les faire éclater : écartez-vous de l'orbe qu'il va toucher et n'en touchez pas une par accident.", court: "Orbes rouges : éloignez-vous"}
