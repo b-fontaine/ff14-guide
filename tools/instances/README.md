@@ -32,6 +32,7 @@ difficultes:                      # ordre = ordre d'affichage ; la première est
         salle: {x: 50.0, y: 50.0, cote: 9.3}   # facultatif : centre et côté du recadrage carré ; cote ≥ 8
                                   # salle.carte, facultatif : la carte d'un autre étage pour ce recadrage
         point: 11                 # facultatif (donjons) : indice dans trajet.points
+        passage: false            # facultatif ; true = rencontre sans boss (voir « Passages sans boss »)
         phases: [souffle, eruption, clou]       # ou : parties: [{titre: "…", phases: […]}]
 phases:
   souffle:
@@ -50,13 +51,30 @@ phases:
       objets: [{x: 50, y: 80, etiquette: "clou"}]
       fleches: [[45, 55, 50, 75]]
       roles: {tank: [[50, 28]], soin: [[70, 58]], dps: [[45, 55], [55, 55]]}
+      equipes: {A: [[12, 24]], B: [[12, 49]], C: [[12, 74]]}   # facultatif (raid en alliance) : places des équipes
     consignes:                    # les trois rôles, ou « tous » seul
       tank: {long: "…", court: "…"}
       soin: {long: "…", court: "…"}
       dps:  {long: "…", court: "…"}
+    equipes:                      # facultatif (raid en alliance) : la tâche propre à chaque équipe, les trois ou rien
+      A: {long: "Prenez le couloir de gauche.", court: "couloir de gauche"}
+      B: {long: "Prenez le couloir du milieu.", court: "couloir du milieu"}
+      C: {long: "Prenez le couloir de droite.", court: "couloir de droite"}
 ```
 
 Les phases sont définies une fois, sous `phases`, et citées par leur identifiant : un boss peut les partager avec une autre difficulté.
+
+## Raids en alliance (24 joueurs)
+
+Un raid en alliance réunit trois équipes de 8, nommées A, B et C par le jeu. Rien n'est à écrire dans la fiche pour le dire : l'effectif vient des données du jeu (`joueurs` = effectif d'une équipe × `equipes`, le nombre d'équipes de la mission), et la page affiche « 24 joueurs (3 équipes de 8) ». Trois champs facultatifs servent à ces raids ; une fiche qui ne s'en sert pas ne change pas.
+
+- **Consignes par équipe** : `equipes`, dans une phase, à côté de `consignes`. À n'écrire que pour une phase où les équipes n'ont pas la même tâche (un couloir, un ennemi, une dalle par équipe, un ordre de passage). Les consignes par rôle restent obligatoires et disent ce qui vaut pour tous ; `equipes` ne dit que ce qui change d'une équipe à l'autre, sans le répéter dans le texte des rôles. La page montre les trois équipes à la fois, sous la consigne du rôle (« Selon votre équipe » en vue Lire, trois lignes A, B, C en vue Rappel) : il n'y a pas de réglage d'équipe, parce qu'un joueur ne connaît sa lettre qu'une fois entré et qu'elle change à chaque passage.
+- **Places des équipes dans un schéma** : `schema.equipes`, des losanges marqués A, B, C, distincts des jetons ronds des rôles (T, S, D). On peut n'y placer que les équipes qu'une source situe. Ne plus écrire les équipes en `objets` étiquetés « A », « B », « C ».
+- **Repère du boss** : dans une mission à plusieurs équipes, `schema.boss` s'affiche avec une couronne au lieu de la lettre « B », qui serait prise pour l'équipe B. C'est automatique (nombre d'équipes de la mission) ; les missions à 4 et à 8 gardent la lettre.
+
+## Passages sans boss
+
+Une rencontre qui n'est pas un boss (une salle d'ennemis, un couloir à mécanique entre deux boss) se décrit comme une entrée de la liste `boss`, avec `passage: true`. Son `nom` est alors celui du lieu ou de la rencontre (« le couloir des Lamentations »), pas celui d'un ennemi ; `salle`, `point`, `phases` et `parties` s'emploient comme pour un boss. La page la numérote à sa place dans l'ordre du parcours, la marque « Passage sans boss », et ne parle ni de « sa salle » ni de « ce boss » ; la carte annonce des « étapes » au lieu de « boss » dès qu'une fiche a un passage.
 
 ## Ce que `valider` contrôle
 
@@ -74,11 +92,14 @@ Chaque message commence par l'endroit (`phase souffle : …`, `normal / boss ifr
 - Un boss a soit `phases`, soit `parties`, jamais les deux. Une liste de phases (boss ou partie) en compte 8 au plus : au-delà, découper en `parties`.
 - Chaque phase citée est définie, et chaque phase définie est citée par un boss (pas de phase orpheline).
 - `consignes` : les trois rôles `tank`, `soin`, `dps`, ou `tous` seul. Chacun a un `long` et un `court` ; le `court` tient en 40 caractères (affichage de la vue Rappel).
+- `equipes` d'une phase est facultatif. Présent, il porte les trois équipes `A`, `B` et `C`, sans autre clé ; chacune a un `long` et un `court`, et ce `court` tient en 30 caractères (trois lignes de plus dans la vignette de la vue Rappel).
+- `schema.equipes` est facultatif : un dictionnaire dont les clés sont parmi `A`, `B`, `C`, chacune une liste de positions `[x, y]`.
+- `passage` d'un boss, s'il est présent, est un booléen.
 - `brouillon`, s'il est présent, est un booléen.
 
 ## Ce que `assembler` produit
 
-`assembler` (dans `tools/instances.py`, appelé par `tools/site_data.py`) joint une fiche validée aux données du jeu (missions de `data/cache/missions.json`, quêtes de déblocage prêtes à afficher, coches du parcours, chapitre d'épopée) et produit son entrée de `site/src/data/instances.json`. Une `carte` d'étage n'est acceptée que si elle est du même territoire que la carte du jeu (même préfixe avant `/`) ; sinon elle est ignorée, avec un avertissement. Une difficulté dont la mission est inconnue du jeu est omise, avec un avertissement ; une fiche dont aucune difficulté n'est connue n'est pas produite.
+`assembler` (dans `tools/instances.py`, appelé par `tools/site_data.py`) joint une fiche validée aux données du jeu (missions de `data/cache/missions.json`, quêtes de déblocage prêtes à afficher, coches du parcours, chapitre d'épopée) et produit son entrée de `site/src/data/instances.json`. Une `carte` d'étage n'est acceptée que si elle est du même territoire que la carte du jeu (même préfixe avant `/`) ; sinon elle est ignorée, avec un avertissement. Une difficulté dont la mission est inconnue du jeu est omise, avec un avertissement ; une fiche dont aucune difficulté n'est connue n'est pas produite. Chaque difficulté porte `joueurs` (effectif total) et `equipes` (nombre d'équipes), lus dans `missions.json` ; une phase qui a des consignes ou des places d'équipe dans une mission à une seule équipe donne un avertissement.
 
 ## `brouillon`
 

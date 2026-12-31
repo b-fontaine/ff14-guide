@@ -35,7 +35,7 @@ Ne chercher ailleurs que si la base ne répond pas, et le dire.
 | `tools/site_catalogue.yaml` | choix éditoriaux du site : quels déblocages, quelle priorité, quel conseil ; la section `ce_soir` (horaires de remise à zéro, plafonds de niveau, rendez-vous, paliers, liste du Gold Saucer) alimente `/ce-soir/` |
 | `tools/collections_catalogue.yaml` | choix éditoriaux de la page des montures et mascottes : quelles entrées, quel palier, quelle phrase « comment l'obtenir » ; `tools/montures_mascottes.py` en résout les noms, quêtes, PNJ et lieux dans les données du jeu |
 | `tools/jobs/` | fiches éditoriales des jobs : sorts, rotations par palier, mode d'emploi ; `brouillon: true` tant que le propriétaire n'a pas relu |
-| `tools/instances/` | fiches éditoriales des donjons, défis et raids : déblocage, trajet, boss, phases et consignes par rôle ; `brouillon: true` tant que le propriétaire n'a pas relu |
+| `tools/instances/` | fiches éditoriales des donjons, défis et raids : déblocage, trajet, boss et passages, phases et consignes par rôle (et par équipe pour les raids à 24) ; `brouillon: true` tant que le propriétaire n'a pas relu |
 | `tools/equipement.yaml` | choix éditoriaux de la rubrique Équipement : escalier d'équipement, ordre des statistiques par rôle, fiches de job ; chaque affirmation cite une note de la base et en recopie l'extrait ; `brouillon: true` par rôle tant que le propriétaire n'a pas relu |
 | `tools/equipement.py` | valide ce fichier contre la base et les données du jeu, calcule les effets chiffrés et les paliers de Vivacité, signale la péremption (`alerte_peremption`) |
 | `data/` | données personnelles du joueur et caches du jeu : ignoré par git, ne jamais le commiter ni le citer dans la base |
