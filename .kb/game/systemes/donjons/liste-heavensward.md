@@ -6,7 +6,7 @@ resume: "Tous les donjons de Heavensward : du Vigile du Crépuscule à Sohm Al (
 tags: ["donjons", "heavensward", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-29
+maj: 2026-12-31
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
@@ -41,8 +41,8 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 | Sohm Al (brutal) — Sohm Al (Hard) | 60 | 230 | donjons avancés | optionnel : « Pour le repos des dragons » (The Fires of Sohm Al), Mog duveteux, Idyllée |
 
 Repères :
-- Cinq donjons de montée de niveau (Vigile du Crépuscule, Sohm Al, L'Aire, La Voûte, Grande bibliothèque de Gubal) suivent l'épopée `[O]`.
+- Cinq donjons servent à monter de niveau : Sohm Al, L'Aire, La Voûte et la Grande bibliothèque de Gubal suivent l'épopée ; le Vigile du Crépuscule est optionnel `[O]`.
 - Au niveau 60, la plupart des donjons restent sans Renforts (PNJ) : il faut des joueurs ou un groupe `[R]`.
-- Les quêtes des optionnels se prennent à Ishgard, Idyllée ou Mor Dhona ; elles apparaissent dans le journal quand le niveau est atteint `[R]`.
+- Les quêtes des optionnels se prennent au lieu indiqué dans le tableau, pas toujours en ville ; elles apparaissent dans le journal quand le niveau est atteint `[R]`.
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.heavensward.carrefour]], [[game.systemes.donjons.carrefour]].
