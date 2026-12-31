@@ -24,7 +24,7 @@ Sohr Khai est un donjon de l'épopée, dans les suites de Heavensward (patch 3.3
 - Hraesvelgr : se placer à l'opposé de l'aile qui brille ; quand le sol gèle, ne bouger que si l'on est dans une zone dangereuse `[V]`.
 - Aucune source lue ne décrit le tracé ni ne donne les coordonnées des boss : sur le guide, le trajet de la première carte est lu sur la carte et les boss sont placés d'après les objectifs et les repères du jeu, ce qui reste à confirmer en jeu `[?]`.
 
-Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/sohr-khai.yaml` et publiée sur la page `/instances/sohr-khai/` une fois relue. Les faits et leurs sources sont dans `sources/game/instances-sohr-khai.md`.
+Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/sohr-khai.yaml` et publiée sur la page `/instances/sohr-khai/`. Les faits et leurs sources sont dans `sources/game/instances-sohr-khai.md`.
 
 Voir aussi :
 
