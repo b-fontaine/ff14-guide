@@ -1,0 +1,548 @@
+# La Dernière avancée de la Foi (the Final Steps of Faith) : défi d'épopée des suites de Heavensward (3.3), et sa version
+# extrême, « L'ire de Nidhogg » (the Minstrel's Ballad: Nidhogg's Rage), mission distincte.
+# Sources : sources/game/instances-derniere-avancee-de-la-foi.md. Combats non refaits ; la 6.3 a seulement modifié les
+# indices visuels de certaines attaques.
+# Pas de spoiler : la fiche nomme l'adversaire comme la description française de la mission (« Nidhogg »). À mi-combat il
+# « change de forme » : la fiche ne dit ni laquelle ni pourquoi (voir #avancee-spoiler).
+# Les schémas sont indicatifs. Arène : carré de 44 unités du jeu, soit 8,6 % de la carte ; dans le recadrage (côté 10,4),
+# elle va de 9 à 91 et une unité vaut environ 1,9. Les tailles d'attaque suivent les données du jeu à cette échelle.
+brouillon: true
+slug: derniere-avancee-de-la-foi
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 169
+    deblocage:
+      - {quete: 67781}
+      - texte: "Le défi s'ouvre pendant cette quête d'épopée, dans les suites de Heavensward. Il se joue à 8 : le jeu n'y propose pas de Renforts."
+        fiab: V
+        source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+      - texte: "Votre niveau y est ramené à 60, mais votre équipement n'est pas ramené à un niveau d'objet maximum."
+        fiab: O
+        source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-noms"
+    boss:
+      - id: nidhogg
+        nom: {fr: "Nidhogg", en: "Nidhogg"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Première forme"
+            phases: [normal-devant, normal-aile, normal-cauterisation]
+          - titre: "Les ombres, puis il change de forme"
+            phases: [normal-ombres, normal-chants, normal-lance, normal-sauts, normal-supersaut]
+          - titre: "Dernière forme"
+            phases: [normal-rage, normal-akh, normal-boules, normal-queue]
+
+  extreme:
+    mission: 170
+    deblocage:
+      - texte: "Avoir terminé la quête d'épopée « Un chant pour l'avenir » (Litany of Peace), deux quêtes après celle du défi d'épopée : la quête qui suit la demande."
+        fiab: O
+        source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-noms"
+      - {quete: 67825}
+      - texte: "Il suffit de parler au ménestrel errant (the Wandering Minstrel), à côté, pour finir la quête et ouvrir le défi : elle ne demande pas de le réussir."
+        fiab: V
+        source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+      - texte: "C'est un combat à préparer avec un groupe organisé. Avant de commencer, décidez qui va dans quelle tour, qui prend quel coin et quel tank prend quelle ombre."
+        fiab: V
+        source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    boss:
+      - id: nidhogg
+        nom: {fr: "Nidhogg", en: "Nidhogg"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Première forme, puis les ombres"
+            phases: [extreme-devant, extreme-cauterisation, extreme-aile-queue, extreme-ombres, extreme-allosaure, extreme-chants]
+          - titre: "Il a changé de forme"
+            phases: [extreme-sauts, extreme-croc, extreme-oeil, extreme-tours, extreme-supersaut]
+          - titre: "Dernière forme : dès 40 % de sa vie"
+            phases: [extreme-rage, extreme-akh, extreme-boules-coins, extreme-boules-diagonale]
+
+phases:
+  normal-devant:
+    titre: "Personne devant lui, sauf le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cone, x: 50, y: 46, angle: 0, ouverture: 90, rayon: 26}
+      roles: {tank: [[50, 27], [66, 46]], soin: [[40, 68], [60, 68]], dps: [[42, 58], [58, 58], [50, 62], [50, 74]]}
+    consignes:
+      tank: {long: "Souffle écarlate (the Scarlet Whisper) brûle tout ce qui est devant Nidhogg, sans prévenir : amenez-le au centre et tournez-le dos au groupe. Cri assourdissant (Deafening Bellow) blesse tout le monde, sans qu'on puisse l'éviter.", court: "Au centre, dos au groupe"}
+      soin: {long: "Restez derrière Nidhogg : Souffle écarlate (the Scarlet Whisper) brûle devant lui, sans prévenir, et vise le tank. Cri assourdissant (Deafening Bellow) blesse tout le groupe, sans qu'on puisse l'éviter ; il vient parfois deux fois de suite : un soin de groupe après chacun.", court: "Soin de groupe après chaque cri"}
+      dps: {long: "Restez derrière Nidhogg : Souffle écarlate (the Scarlet Whisper) brûle tout ce qui est devant lui, sans prévenir. D'après un guide, se regrouper dans son dos rend aussi les attaques suivantes plus faciles à éviter. Cri assourdissant (Deafening Bellow) ne s'évite pas : restez à portée des soigneurs.", court: "Derrière lui, près des soigneurs"}
+
+  normal-aile:
+    titre: "Des yeux au sol, puis le feu de chaque côté"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Largeur de la bande sûre : lue sur le schéma des tailles d'attaque, indicative. L'œil est un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 22, y1: 9, x2: 22, y2: 91, largeur: 26}
+        - {forme: bande, x1: 78, y1: 9, x2: 78, y2: 91, largeur: 26}
+        - {forme: cercle, x: 50, y: 72, r: 11}
+      surs:
+        - {x: 50, y: 24, r: 8}
+      fleches: [[24, 34, 40, 26], [76, 34, 60, 26]]
+      roles: {tank: [[45, 31], [57, 20]], soin: [[45, 20], [54, 13]], dps: [[41, 84], [59, 84], [50, 87], [42, 56]]}
+    consignes:
+      tous: {long: "Rugissement horrible (Horrid Roar) ouvre de grands yeux noirs sous plusieurs joueurs et explose très vite : quittez le cercle dès que le sol bouge sous vos pieds. Aile calorifique (Hot Wing) couvre ensuite les deux côtés de l'arène. Seule la ligne de Nidhogg est sûre : placez-vous devant lui, derrière lui ou sous lui.", court: "Quittez l'œil ; dans l'axe de Nidhogg"}
+
+  normal-cauterisation:
+    titre: "Il s'envole, puis traverse l'arène"
+    quand: "Après Aile calorifique, puis à chaque envol"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Bord et moitié touchée : pris en exemple.
+      dangers:
+        - {forme: bande, x1: 9, y1: 30, x2: 91, y2: 30, largeur: 41}
+        - {forme: cercle, x: 36, y: 66, r: 11}
+        - {forme: cercle, x: 66, y: 72, r: 11}
+      objets:
+        - {x: 5, y: 30, etiquette: "Nidhogg"}
+      fleches: [[50, 42, 50, 58]]
+      roles: {tank: [[52, 60], [84, 60]], soin: [[52, 82], [84, 84]], dps: [[14, 60], [16, 82], [34, 84], [50, 71]]}
+    consignes:
+      tank: {long: "Nidhogg s'envole et se pose au bord de l'arène. Repérez-le et sortez de la large bande qui part devant lui, environ la moitié de l'arène : c'est Cautérisation (Cauterize). Des yeux noirs s'ouvrent en même temps sous des joueurs : quittez-les. Il retombe ensuite (Atterrissage, Touchdown) et blesse tout le monde : reprenez-le au centre, dos au groupe.", court: "Hors de sa ligne, puis reprenez-le"}
+      soin: {long: "Nidhogg s'envole et se pose au bord de l'arène. Repérez-le et sortez de la large bande qui part devant lui, environ la moitié de l'arène : c'est Cautérisation (Cauterize). Des yeux noirs s'ouvrent en même temps sous des joueurs : quittez-les. Il retombe ensuite (Atterrissage, Touchdown) et blesse tout le monde : préparez un soin de groupe.", court: "Hors de sa ligne, puis soin de groupe"}
+      dps: {long: "Nidhogg s'envole et se pose au bord de l'arène. Repérez-le et sortez de la large bande qui part devant lui, environ la moitié de l'arène : c'est Cautérisation (Cauterize). Des yeux noirs s'ouvrent en même temps sous des joueurs : quittez-les. D'après un guide, attendez au centre pendant son envol : vous serez à temps d'un côté ou de l'autre. Le schéma le place à l'ouest, en exemple.", court: "Repérez-le, sortez de sa ligne"}
+
+  normal-ombres:
+    titre: "Trois ombres à vaincre vite"
+    quand: "Vers 75 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Places de l'épopée : l'ouest et l'est viennent de la version extrême et des « deux côtés » des guides. Orientation de l'allosaure : exemple.
+      dangers:
+        - {forme: cone, x: 18, y: 52, angle: 270, ouverture: 90, rayon: 15}
+        - {forme: cone, x: 82, y: 52, angle: 90, ouverture: 90, rayon: 15}
+        - {forme: cone, x: 50, y: 26, angle: 150, ouverture: 90, rayon: 18}
+      objets:
+        - {x: 18, y: 52, etiquette: "brobinyak"}
+        - {x: 82, y: 52, etiquette: "falak"}
+        - {x: 50, y: 26, etiquette: "allosaure"}
+      roles: {tank: [[10, 62], [90, 62]], soin: [[33, 66], [67, 66]], dps: [[38, 18], [62, 18], [36, 32], [46, 13]]}
+    consignes:
+      tank: {long: "Nidhogg laisse la place à trois ombres. Prenez chacun une des deux qui se laissent retenir, le brobinyak des ombres (Shadow Brobinyak) et le falak des ombres (Shadow Falak), une de chaque côté. Elles frappent devant elles sans prévenir : tournez-les vers l'extérieur. Laissez l'allosaure des ombres (Shadow Dragon) : personne ne peut le retenir.", court: "Un chacun, tourné vers l'extérieur"}
+      soin: {long: "Trois ombres apparaissent. Les deux tanks en retiennent une chacun, sur les côtés : d'après un guide, un soigneur suit chaque tank. La troisième, l'allosaure des ombres (Shadow Dragon), attaque n'importe qui : quand il lève le bras, sortez de devant lui. Aidez à frapper si tout le monde va bien : le temps est compté.", court: "Un soigneur par tank ; aidez à frapper"}
+      dps: {long: "Trois ombres apparaissent, et il faut toutes les vaincre vite. Trois guides ne disent pas par laquelle commencer ; deux autres conseillent l'allosaure des ombres (Shadow Dragon), parce que personne ne peut le retenir. Quand il lève le bras, sortez de devant lui : Griffe éventreuse (Ripper Claw) réduit vos dégâts. Ne passez pas devant les deux autres.", court: "Tuez-les vite ; bras levé : écartez-vous"}
+
+  normal-chants:
+    titre: "Il vous repousse, puis blesse tout le groupe"
+    quand: "Quand les ombres sont vaincues, ou au bout du temps"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    consignes:
+      tank: {long: "Chant mortel (Mortal Chorus) repousse tout le monde. Nidhogg change alors de forme et lance Chant ultime (Final Chorus), une forte attaque sur tout le groupe. S'il reste une ombre en vie, elle met presque sûrement tout le groupe K.-O. Servez-vous de vos protections de groupe, puis reprenez-le au centre.", court: "Protections, puis reprenez-le"}
+      soin: {long: "Chant mortel (Mortal Chorus) repousse tout le monde. Nidhogg change alors de forme et lance Chant ultime (Final Chorus), une forte attaque sur tout le groupe : remontez la vie de tous et posez vos boucliers entre les deux. S'il reste une ombre en vie, elle met presque sûrement tout le groupe K.-O.", court: "Vie haute et boucliers entre les deux"}
+      dps: {long: "Chant mortel (Mortal Chorus) repousse tout le monde. Nidhogg change alors de forme et lance Chant ultime (Final Chorus), une forte attaque sur tout le groupe. S'il reste une ombre en vie, elle met presque sûrement tout le groupe K.-O. : achevez-les avant. Regroupez-vous près des soigneurs.", court: "Ombres mortes avant ; près des soins"}
+
+  normal-lance:
+    titre: "Il a changé de forme : coups devant et lignes"
+    quand: "Dès qu'il a changé de forme"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 0, ouverture: 90, rayon: 22}
+        - {forme: bande, x1: 50, y1: 44, x2: 76, y2: 88, largeur: 15}
+      fleches: [[64, 64, 52, 72]]
+      roles: {tank: [[50, 28], [34, 40]], soin: [[36, 68], [24, 58]], dps: [[42, 55], [34, 54], [47, 60], [50, 76]]}
+    consignes:
+      tank: {long: "Tenez-le au centre, dos au groupe : Drachenlance frappe tout ce qui est devant lui, sans prévenir. Ala Morn est un coup très fort sur vous : gardez une action qui réduit les dégâts pour cette incantation. Geirskögul (Geirskogul) trace une bande vers un joueur au hasard : sortez-en.", court: "Dos au groupe ; protection sur Ala Morn"}
+      soin: {long: "Ala Morn est un coup très fort sur le tank : bouclier avant, soin juste après. Geirskögul (Geirskogul) trace une bande de Nidhogg vers un joueur au hasard : sortez-en. Restez derrière lui, car Drachenlance frappe tout ce qui est devant.", court: "Ala Morn : soignez le tank"}
+      dps: {long: "Restez derrière lui : Drachenlance frappe tout ce qui est devant. Geirskögul (Geirskogul) trace une bande de Nidhogg vers un joueur au hasard : faites un pas de côté, hors de la bande.", court: "Derrière lui ; hors des bandes"}
+
+  normal-sauts:
+    titre: "Marques rouges : posez-les au bord"
+    quand: "Plusieurs fois dans cette forme"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Les cinq marques : nombre donné par deux guides, places en exemple.
+      dangers:
+        - {forme: cercle, x: 20, y: 20, r: 15}
+        - {forme: cercle, x: 80, y: 20, r: 15}
+        - {forme: cercle, x: 20, y: 80, r: 15}
+        - {forme: cercle, x: 80, y: 80, r: 15}
+        - {forme: cercle, x: 50, y: 84, r: 15}
+      fleches: [[42, 42, 31, 31], [58, 42, 69, 31], [42, 58, 31, 69], [58, 58, 69, 69], [50, 60, 50, 71]]
+      roles: {tank: [[46, 38], [56, 38]], soin: [[20, 80], [80, 80]], dps: [[20, 20], [80, 20], [50, 84], [50, 50]]}
+    consignes:
+      tous: {long: "Nidhogg saute hors de l'arène. Grand saut (High Jump) marque plusieurs joueurs d'un grand cercle : courez au bord, loin des autres, et attendez l'impact. Le cercle laisse une flaque au sol : sortez-en aussitôt, elle fait saigner. Les flaques au bord laissent le milieu libre pour la suite. Le schéma en place cinq en exemple.", court: "Marqué : au bord, puis sortez"}
+
+  normal-supersaut:
+    titre: "Le grand impact : partez à l'opposé"
+    quand: "Juste après les marques rouges"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Point d'impact et bandes : exemple.
+      dangers:
+        - {forme: cercle, x: 20, y: 24, r: 28}
+        - {forme: bande, x1: 80, y1: 20, x2: 46, y2: 91, largeur: 15}
+        - {forme: bande, x1: 20, y1: 80, x2: 91, y2: 62, largeur: 15}
+      objets:
+        - {x: 20, y: 24, etiquette: "impact"}
+      fleches: [[40, 40, 58, 54]]
+      roles: {tank: [[84, 46], [87, 31]], soin: [[86, 82], [70, 86]], dps: [[70, 52], [78, 84], [58, 48], [76, 76]]}
+    consignes:
+      tous: {long: "Une marque au sol montre où Nidhogg va retomber : Super saut (Super Jump). Plus on est loin du point d'impact, moins on est blessé : traversez l'arène à l'opposé. En même temps, des bandes de Geirskögul (Geirskogul) partent vers des joueurs : éloignez-vous sans rester dedans. Le schéma place l'impact au nord-ouest, en exemple.", court: "Loin de l'impact, hors des bandes"}
+
+  normal-rage:
+    titre: "Dernière forme : il plonge tout de suite"
+    quand: "Vers 25 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    consignes:
+      tank: {long: "Foudre du ressentiment (Bloodrage) blesse tout le groupe, puis Nidhogg reprend sa première forme. Il plonge aussitôt à travers l'arène (Cautérisation, Cauterize) pendant que des yeux s'ouvrent au sol : sortez de sa ligne et des cercles. Quand il retombe, reprenez-le au centre, dos au groupe.", court: "Hors de sa ligne, puis reprenez-le"}
+      soin: {long: "Foudre du ressentiment (Bloodrage) blesse tout le groupe, puis Nidhogg reprend sa première forme. Il plonge aussitôt à travers l'arène (Cautérisation, Cauterize) pendant que des yeux s'ouvrent au sol, puis retombe et blesse encore tout le monde : esquivez d'abord, soignez ensuite.", court: "Esquivez, puis soin de groupe"}
+      dps: {long: "Foudre du ressentiment (Bloodrage) blesse tout le groupe, puis Nidhogg reprend sa première forme. Il plonge aussitôt à travers l'arène (Cautérisation, Cauterize) pendant que des yeux s'ouvrent au sol : repérez le bord où il se pose et sortez de sa ligne.", court: "Repérez-le, sortez de sa ligne"}
+
+  normal-akh:
+    titre: "Tous ensemble, et on ne bouge plus"
+    quand: "Plusieurs fois en dernière forme"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Lieu du regroupement : exemple.
+      boss: {x: 50, y: 34}
+      surs:
+        - {x: 50, y: 66, r: 13}
+      fleches: [[24, 54, 36, 61], [76, 54, 64, 61]]
+      roles: {tank: [[43, 60], [57, 60]], soin: [[43, 72], [57, 72]], dps: [[50, 58], [50, 66], [50, 75], [61, 66]]}
+    consignes:
+      tank: {long: "Akh Morn pose une marque de regroupement sur un joueur : placez-vous tous sur lui, tanks compris, et restez-y. L'attaque frappe plusieurs fois de suite, une fois de plus à chaque nouvelle incantation. Attendez le dernier coup, puis retournez Nidhogg dos au groupe.", court: "Tous sur la marque jusqu'au bout"}
+      soin: {long: "Akh Morn pose une marque de regroupement sur un joueur : placez-vous tous sur lui et restez-y. L'attaque frappe plusieurs fois de suite, une fois de plus à chaque nouvelle incantation : boucliers avant, soins de groupe pendant et après. Si le joueur marqué tombe, les coups suivants en visent un autre : ne vous séparez pas.", court: "Tous sur la marque ; soins de groupe"}
+      dps: {long: "Akh Morn pose une marque de regroupement sur un joueur : placez-vous tous sur lui et restez-y. L'attaque frappe plusieurs fois de suite, une fois de plus à chaque nouvelle incantation : n'en sortez qu'après le dernier coup. Si le joueur marqué tombe, les coups suivants en visent un autre : ne vous séparez pas.", court: "Tous sur la marque jusqu'au bout"}
+
+  normal-boules:
+    titre: "Boules de feu : pensez en diagonale"
+    quand: "En dernière forme"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      # Boules au centre : exemple ; elles peuvent tomber dans un coin.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 9, y1: 50, x2: 91, y2: 50, largeur: 32}
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 32}
+      surs:
+        - {x: 21, y: 21, r: 10}
+        - {x: 79, y: 21, r: 10}
+        - {x: 21, y: 79, r: 10}
+        - {x: 79, y: 79, r: 10}
+      objets:
+        - {x: 50, y: 57, etiquette: "boules"}
+      roles: {tank: [[18, 17], [82, 17]], soin: [[18, 83], [82, 83]], dps: [[24, 26], [76, 26], [24, 74], [76, 74]]}
+    consignes:
+      tous: {long: "Trois boules de feu tombent côte à côte. Au bout de quelques secondes, chacune explose en croix : Fournaise (Flame Blast) part vers le nord, le sud, l'est et l'ouest. Ne restez pas en face d'une boule, placez-vous en diagonale. Des yeux s'ouvrent aussi sous des joueurs : ne quittez pas l'un pour l'autre. Quand les boules sont au centre, comme ici, les quatre coins sont sûrs.", court: "En diagonale des boules"}
+
+  normal-queue:
+    titre: "Les côtés brûlent, puis le milieu"
+    quand: "Juste après les boules de feu"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 30}
+      fleches: [[44, 30, 28, 30], [56, 30, 72, 30], [44, 72, 28, 72], [56, 72, 72, 72]]
+      roles: {tank: [[26, 34], [74, 34]], soin: [[24, 64], [76, 64]], dps: [[18, 46], [82, 46], [27, 52], [73, 52]]}
+    consignes:
+      tous: {long: "Courez d'abord dans l'axe de Nidhogg : Aile calorifique (Hot Wing) couvre les deux côtés de l'arène. Dès qu'elle est passée, sortez sur un côté : Queue calorifique (Hot Tail) suit aussitôt et couvre la ligne où vous étiez à l'abri. Le schéma montre ce second temps. Ces attaques reviennent ensuite en boucle jusqu'à la victoire.", court: "Aile : au milieu. Queue : sur un côté"}
+
+  extreme-devant:
+    titre: "Dos au groupe, au centre"
+    quand: "Jusqu'à 80 % de sa vie, puis en dernière forme"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      boss: {x: 50, y: 48}
+      dangers:
+        - {forme: cone, x: 50, y: 48, angle: 0, ouverture: 90, rayon: 26}
+      roles: {tank: [[50, 29], [68, 48]], soin: [[41, 70], [59, 70]], dps: [[42, 60], [58, 60], [50, 64], [50, 77]]}
+    consignes:
+      tank: {long: "Tenez Nidhogg au centre, dos au groupe : Souffle écarlate (the Scarlet Whisper) frappe très fort devant lui, sans prévenir, et alterne avec Cri assourdissant (Deafening Bellow), qui blesse tout le monde. Gardez toujours une action qui réduit les dégâts en réserve.", court: "Au centre, dos au groupe"}
+      soin: {long: "Souffle écarlate (the Scarlet Whisper) frappe très fort le tank, sans prévenir, et alterne avec Cri assourdissant (Deafening Bellow), qui blesse tout le monde. Remontez la vie de tous entre les deux et restez derrière Nidhogg.", court: "Tank, groupe, tank, groupe"}
+      dps: {long: "Restez groupés derrière Nidhogg : Souffle écarlate (the Scarlet Whisper) brûle tout ce qui est devant lui. D'après un guide, gardez vos plus fortes actions pour les trois ombres qui suivent : c'est là que le temps manque.", court: "Derrière lui ; économisez vos bonus"}
+
+  extreme-cauterisation:
+    titre: "Il plonge deux fois : yeux au sol, puis marques"
+    quand: "Pendant ses envols"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Bord du plongeon : exemple. Quatre joueurs marqués (Guide Strats, gameranbu).
+      dangers:
+        - {forme: bande, x1: 9, y1: 30, x2: 91, y2: 30, largeur: 41}
+        - {forme: cercle, x: 18, y: 62, r: 11}
+        - {forme: cercle, x: 18, y: 86, r: 11}
+        - {forme: cercle, x: 82, y: 62, r: 11}
+        - {forme: cercle, x: 82, y: 86, r: 11}
+      objets:
+        - {x: 5, y: 30, etiquette: "Nidhogg"}
+      fleches: [[42, 66, 31, 62], [42, 78, 31, 84], [58, 66, 69, 62], [58, 78, 69, 84]]
+      roles: {tank: [[45, 60], [55, 60]], soin: [[18, 86], [82, 86]], dps: [[18, 62], [82, 62], [44, 85], [56, 85]]}
+    consignes:
+      tous: {long: "Regroupez-vous au milieu, puis regardez à quel bord Nidhogg se pose : Cautérisation (Cauterize) couvre environ la moitié de l'arène devant lui. Sous le groupe s'ouvrent les yeux de Rugissement horrible (Horrid Roar) : sortez-en, sinon Hystérie (Hysteria) vous fait courir au hasard. Aussitôt, des flèches au-dessus de plusieurs têtes annoncent un cercle qu'on ne peut pas éviter : écartez-vous les uns des autres. Il plonge deux fois. Le schéma montre les marques du premier plongeon, en exemple.", court: "Groupés, puis écartés, hors de la ligne"}
+
+  extreme-aile-queue:
+    titre: "L'aile et la queue, dans un ordre inconnu"
+    quand: "Jusqu'à 80 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 22, y1: 9, x2: 22, y2: 91, largeur: 26}
+        - {forme: bande, x1: 78, y1: 9, x2: 78, y2: 91, largeur: 26}
+      fleches: [[40, 36, 26, 36], [60, 36, 74, 36]]
+      roles: {tank: [[44, 30], [57, 22]], soin: [[43, 72], [57, 72]], dps: [[43, 60], [57, 62], [50, 68], [50, 82]]}
+    consignes:
+      tous: {long: "Aile calorifique (Hot Wing) couvre les deux côtés : restez dans l'axe de Nidhogg, devant, derrière ou sous lui. Queue calorifique (Hot Tail) couvre cet axe : allez sur un de ses côtés. Les deux se suivent, mais on ne sait pas laquelle vient en premier : lisez le nom de l'incantation, la seconde sera l'autre. Entre les deux, d'autres yeux s'ouvrent au sol. Le schéma montre l'aile ; les flèches, où aller pour la queue.", court: "Aile : dans l'axe. Queue : sur un côté"}
+
+  extreme-ombres:
+    titre: "Trois ombres : l'ordre compte"
+    quand: "À 80 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Ouest, est et nord : donnés par le wiki et l'aide-mémoire japonais.
+      dangers:
+        - {forme: cone, x: 18, y: 54, angle: 270, ouverture: 90, rayon: 15}
+        - {forme: cone, x: 82, y: 54, angle: 90, ouverture: 90, rayon: 15}
+      objets:
+        - {x: 18, y: 54, etiquette: "1 brobinyak"}
+        - {x: 82, y: 54, etiquette: "2 falak"}
+        - {x: 50, y: 18, etiquette: "3 allosaure"}
+      roles: {tank: [[10, 64], [90, 64]], soin: [[50, 58], [50, 86]], dps: [[30, 46], [31, 56], [30, 66], [24, 72]]}
+    consignes:
+      tank: {long: "Un tank prend le brobinyak des ombres (Shadow Brobinyak), à l'ouest, l'autre le falak des ombres (Shadow Falak), à l'est, loin l'un de l'autre et tournés vers l'extérieur. Le premier ajoute à chaque coup une fragilité aux attaques physiques, le second aux attaques magiques : au troisième coup de la même sorte, on tombe. Quand le brobinyak est vaincu, son tank reprend le falak. Ne retenez pas l'allosaure (Shadow Dragon) : c'est impossible.", court: "Ouest et est, puis échange sur le falak"}
+      soin: {long: "Les deux tanks encaissent de plus en plus : leurs ombres les fragilisent à chaque coup. Placez-vous à portée des deux. Si le brobinyak (Shadow Brobinyak), à l'ouest, vit trop longtemps, Péché originel (Original Sin) donne Maladie (Disease) à son tank : vos soins sur lui sont alors moins efficaces.", court: "À portée des deux tanks"}
+      dps: {long: "Tous sur le brobinyak des ombres (Shadow Brobinyak), à l'ouest, puis sur le falak des ombres (Shadow Falak), à l'est, enfin sur l'allosaure des ombres (Shadow Dragon). C'est une course contre la montre, environ 90 secondes d'après un guide : lancez vos plus fortes actions ici. Ne passez pas devant les ombres.", court: "Ouest, puis est, puis l'allosaure"}
+
+  extreme-allosaure:
+    titre: "L'allosaure : ni devant, ni tout au loin"
+    quand: "Pendant tout le combat contre les ombres"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Place du joueur le plus éloigné : exemple.
+      dangers:
+        - {forme: cone, x: 50, y: 22, angle: 200, ouverture: 90, rayon: 20}
+        - {forme: cercle, x: 80, y: 84, r: 11}
+      objets:
+        - {x: 50, y: 22, etiquette: "allosaure"}
+      fleches: [[72, 76, 58, 66]]
+      roles: {tank: [[14, 46], [86, 46]], soin: [[80, 84], [52, 54]], dps: [[22, 50], [23, 60], [30, 64], [18, 66]]}
+    consignes:
+      tous: {long: "L'allosaure des ombres (Shadow Dragon) attaque qui il veut, sans dessin au sol. S'il lève le bras, sortez de devant lui : c'est Griffe éventreuse (Ripper Claw). S'il se cambre, il crache une Boule de feu (Fireball) sur le joueur le plus éloigné de lui : ce joueur, un soigneur ou un DPS à distance, se tient à l'écart des autres. Les deux réduisent vos dégâts. Plus tard, son rugissement vous fragilise tous : dès lors, ces deux attaques sont mortelles.", court: "Bras levé : fuyez ; le plus loin, seul"}
+
+  extreme-chants:
+    titre: "Il vous repousse, puis blesse tout le groupe"
+    quand: "Quand les ombres sont vaincues, ou au bout du temps"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    consignes:
+      tank: {long: "Chant mortel (Mortal Chorus) repousse tout le monde, puis Nidhogg change de forme et lance Chant ultime (Final Chorus), un très gros coup sur tout le groupe. S'il reste une ombre en vie, tout le groupe est K.-O. Sinon il se supporte, avec vos protections de groupe. Reprenez-le ensuite au centre.", court: "Protections de groupe, puis au centre"}
+      soin: {long: "Chant mortel (Mortal Chorus) repousse tout le monde, puis Nidhogg change de forme et lance Chant ultime (Final Chorus), un très gros coup sur tout le groupe. S'il reste une ombre en vie, tout le groupe est K.-O. Sinon, remontez la vie de tous et posez vos boucliers entre les deux.", court: "Vie haute et boucliers entre les deux"}
+      dps: {long: "Chant mortel (Mortal Chorus) repousse tout le monde, puis Nidhogg change de forme et lance Chant ultime (Final Chorus), un très gros coup sur tout le groupe. S'il reste une ombre en vie, tout le groupe est K.-O. : achevez-les avant, puis restez près des soigneurs.", court: "Les trois ombres mortes avant"}
+
+  extreme-sauts:
+    titre: "Marques au bord, et un lien pour le tank"
+    quand: "Après son changement de forme"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Cercles au sud : Guide Strats ; le wiki dit seulement « au bord ». Place du lien : exemple.
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 18, y: 82, r: 15}
+        - {forme: cercle, x: 40, y: 84, r: 15}
+        - {forme: cercle, x: 62, y: 84, r: 15}
+        - {forme: cercle, x: 83, y: 82, r: 15}
+        - {forme: cercle, x: 84, y: 34, r: 9}
+      objets:
+        - {x: 84, y: 34, etiquette: "lien"}
+      fleches: [[62, 54, 77, 40]]
+      roles: {tank: [[50, 31], [84, 34]], soin: [[40, 84], [60, 60]], dps: [[18, 82], [62, 84], [83, 82], [42, 58]]}
+    consignes:
+      tank: {long: "Tenez Nidhogg au centre, dos au groupe : Drachenlance frappe devant lui et Ala Morn est un coup très fort sur le tank. Le second tank surveille le lien violet de Bride de l'âme (Soul Tether), qui s'attache à un autre joueur, souvent un soigneur : passez entre les deux pour le prendre, puis emmenez-le loin du groupe avant qu'il explose. Seul un tank y survit à coup sûr.", court: "2e tank : prenez le lien, loin du groupe"}
+      soin: {long: "Grand saut (High Jump) marque quatre joueurs, jamais les tanks : posez votre cercle au bord et sortez de la flaque, qui fait saigner. Aussitôt, des bandes de Geirskögul (Geirskogul) partent des flaques et de Nidhogg : sortez-en. Si le lien violet de Bride de l'âme (Soul Tether) s'attache à vous, laissez un tank vous le prendre. Ala Morn suit : soignez le tank.", court: "Cercle au bord ; donnez le lien au tank"}
+      dps: {long: "Grand saut (High Jump) marque quatre joueurs, jamais les tanks : posez votre cercle au bord, à l'écart des autres, et sortez de la flaque, qui fait saigner. Aussitôt, des bandes de Geirskögul (Geirskogul) partent des flaques et de Nidhogg vers des joueurs : sortez-en. Le schéma groupe les cercles au sud, comme le conseille un guide.", court: "Cercle au bord, puis hors des bandes"}
+
+  extreme-croc:
+    titre: "Le croc bleu, la griffe rouge"
+    quand: "Quand il jette ses deux armes"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Places des armes et des boules : exemple. En bas à droite, les joueurs en rouge.
+      boss: {x: 50, y: 20}
+      objets:
+        - {x: 30, y: 50, etiquette: "croc"}
+        - {x: 70, y: 50, etiquette: "griffe"}
+        - {x: 86, y: 78, etiquette: "astre"}
+        - {x: 60, y: 86, etiquette: "astre"}
+        - {x: 88, y: 30, etiquette: "astre"}
+      fleches: [[76, 60, 83, 72], [66, 62, 62, 79], [78, 44, 85, 35]]
+      roles: {tank: [[42, 12], [14, 38]], soin: [[46, 62], [62, 64]], dps: [[22, 58], [30, 64], [76, 58], [77, 43]]}
+    consignes:
+      tank: {long: "Deux armes se plantent au sol et vont exploser. Trois joueurs sont reliés en bleu au croc (Nidhogg's Fang), trois en rouge à la griffe (Nidhogg's Claw). Un joueur en bleu ne doit prendre aucun dégât, sinon le croc se soigne. Si celui qui tient Nidhogg est en bleu, l'autre tank le reprend aussitôt. Les liens changent en cours de route : échangez de nouveau. Ala Morn tombe entre les deux.", court: "Tank en bleu : échangez aussitôt"}
+      soin: {long: "Deux armes se plantent au sol et vont exploser. Relié en bleu au croc (Nidhogg's Fang), évitez tout dégât, sinon le croc se soigne. Relié en rouge à la griffe (Nidhogg's Claw), blessez-vous exprès : touchez les boules bleues, les Astres flamboyants (Flare Star), car vos dégâts lui sont transmis. Soignez les joueurs en rouge, qui ne cessent d'en prendre. Les liens changent en cours de route.", court: "Bleu : esquivez. Rouge : aux boules"}
+      dps: {long: "Deux armes se plantent au sol et vont exploser : frappez le croc (Nidhogg's Fang), la griffe (Nidhogg's Claw) étant invulnérable. Relié en bleu au croc, évitez tout dégât, sinon il se soigne. Relié en rouge à la griffe, blessez-vous exprès : touchez les boules bleues, les Astres flamboyants (Flare Star), car vos dégâts lui sont transmis. Les liens changent en cours de route : regardez la couleur du vôtre.", court: "Frappez le croc. Rouge : aux boules"}
+
+  extreme-oeil:
+    titre: "Œil du tyran : les rouges seulement"
+    quand: "Deux fois, tant que les armes sont là"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Lieu du regroupement : exemple.
+      boss: {x: 50, y: 18}
+      objets:
+        - {x: 28, y: 50, etiquette: "croc"}
+        - {x: 72, y: 46, etiquette: "griffe"}
+      surs:
+        - {x: 74, y: 76, r: 13}
+      fleches: [[56, 58, 65, 69]]
+      roles: {tank: [[42, 10], [14, 36]], soin: [[40, 34], [74, 72]], dps: [[20, 58], [30, 62], [68, 79], [80, 79]]}
+    consignes:
+      tank: {long: "Œil du tyran (Eye of the Tyrant) pose une marque de regroupement sur un joueur. Seuls les joueurs reliés en rouge à la griffe (Nidhogg's Claw) vont sur lui, loin du croc (Nidhogg's Fang). Relié en bleu, restez à l'écart. La griffe disparaît à force de dégâts reçus par les rouges.", court: "Rouge : sur la marque. Bleu : loin"}
+      soin: {long: "Œil du tyran (Eye of the Tyrant) pose une marque de regroupement sur un joueur. Seuls les joueurs reliés en rouge à la griffe (Nidhogg's Claw) vont sur lui, loin du croc (Nidhogg's Fang) : boucliers et soins pour eux. Relié en bleu, restez à l'écart.", court: "Rouge : sur la marque. Soignez-les"}
+      dps: {long: "Œil du tyran (Eye of the Tyrant) pose une marque de regroupement sur un joueur. Relié en rouge à la griffe (Nidhogg's Claw), allez sur lui, loin du croc (Nidhogg's Fang). Relié en bleu, restez à l'écart et continuez de frapper le croc. Les deux armes doivent être détruites avant leur explosion, sinon tout le groupe est K.-O.", court: "Rouge : sur la marque. Bleu : le croc"}
+
+  extreme-tours:
+    titre: "Quatre tours, deux soigneurs marqués"
+    quand: "Après la destruction des deux armes"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Tanks au nord, DPS au sud : Guide Strats. Soigneurs entre deux tours, vers l'ouest et l'est : Tuufless. Les guides divergent.
+      surs:
+        - {x: 26, y: 26, r: 9}
+        - {x: 74, y: 26, r: 9}
+        - {x: 26, y: 74, r: 9}
+        - {x: 74, y: 74, r: 9}
+      dangers:
+        - {forme: cercle, x: 12, y: 46, r: 13}
+        - {forme: cercle, x: 88, y: 46, r: 13}
+      roles: {tank: [[26, 26], [74, 26]], soin: [[12, 46], [88, 46]], dps: [[26, 74], [74, 74], [45, 60], [55, 60]]}
+    consignes:
+      tank: {long: "Nidhogg disparaît : on ne peut plus l'attaquer. Piqué du dragon sombre (Darkdragon Dive) dessine quatre tours, une vers chaque coin : il faut au moins un joueur dans chacune, sinon tout le groupe est blessé. Convenez des places avant : deux guides y envoient les deux tanks et deux DPS, un aide-mémoire japonais les quatre DPS. Une flaque de feu reste au sol : sortez-en après l'impact.", court: "Un joueur par tour, puis sortez"}
+      soin: {long: "Nidhogg disparaît : on ne peut plus l'attaquer. Vous n'allez pas dans les tours : vous êtes marqués tous les deux par Grand saut (High Jump). Posez votre cercle au bord, entre deux tours, chacun d'un côté et près d'un tank : il prendra dans un instant le lien qui va s'attacher à vous.", court: "Marqué : au bord, près d'un tank"}
+      dps: {long: "Nidhogg disparaît : on ne peut plus l'attaquer. Piqué du dragon sombre (Darkdragon Dive) dessine quatre tours, une vers chaque coin : il faut au moins un joueur dans chacune, sinon tout le groupe est blessé. Convenez des places avant : deux guides y envoient les deux tanks et deux DPS, un aide-mémoire japonais les quatre DPS. Une flaque de feu reste au sol : sortez-en après l'impact.", court: "Un joueur par tour, puis sortez"}
+
+  extreme-supersaut:
+    titre: "Quatre marques, deux liens, un grand impact"
+    quand: "Juste après les tours"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Impact au nord et bandes : exemple.
+      dangers:
+        - {forme: cercle, x: 50, y: 16, r: 28}
+        - {forme: bande, x1: 16, y1: 50, x2: 50, y2: 91, largeur: 15}
+        - {forme: bande, x1: 84, y1: 50, x2: 50, y2: 91, largeur: 15}
+      objets:
+        - {x: 50, y: 14, etiquette: "impact"}
+      fleches: [[40, 48, 34, 66], [60, 48, 66, 66]]
+      roles: {tank: [[13, 82], [87, 82]], soin: [[33, 87], [67, 87]], dps: [[23, 85], [77, 85], [14, 70], [86, 70]]}
+    consignes:
+      tank: {long: "Prenez chacun le lien violet d'un soigneur (Bride de l'âme, Soul Tether) et écartez-vous du groupe jusqu'à l'explosion. Des bandes de Geirskögul (Geirskogul) traversent l'arène en même temps. Puis une marque montre où Nidhogg va retomber (Super saut, Super Jump) : courez à l'opposé. Il enchaîne avec Drachenlance et Ala Morn : reprenez-le vite, dos au groupe.", court: "Un lien chacun, puis loin de l'impact"}
+      soin: {long: "Un lien violet (Bride de l'âme, Soul Tether) s'attache à chacun de vous : laissez les tanks le prendre et éloignez-vous d'eux. Évitez les bandes de Geirskögul (Geirskogul). Puis une marque montre où Nidhogg va retomber (Super saut, Super Jump) : courez à l'opposé, puis soignez tout le groupe.", court: "Donnez le lien, loin de l'impact, soins"}
+      dps: {long: "Quatre joueurs reçoivent la marque de Grand saut (High Jump) : posez-la au bord et sortez de la flaque. Évitez les bandes de Geirskögul (Geirskogul). Puis l'une des quatre marques devient le point où Nidhogg retombe (Super saut, Super Jump) : courez à l'opposé de l'arène. Le schéma montre ce dernier temps, l'impact au nord en exemple.", court: "Marques au bord, puis loin de l'impact"}
+
+  extreme-rage:
+    titre: "Il plonge, et tout le monde est marqué"
+    quand: "À 40 % de sa vie, ou après le grand impact"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Six marques, comme le dit un guide ; bord du plongeon : exemple.
+      dangers:
+        - {forme: bande, x1: 9, y1: 71, x2: 91, y2: 71, largeur: 41}
+        - {forme: cercle, x: 17, y: 17, r: 11}
+        - {forme: cercle, x: 17, y: 40, r: 11}
+        - {forme: cercle, x: 50, y: 17, r: 11}
+        - {forme: cercle, x: 50, y: 40, r: 11}
+        - {forme: cercle, x: 83, y: 17, r: 11}
+        - {forme: cercle, x: 83, y: 40, r: 11}
+      objets:
+        - {x: 5, y: 71, etiquette: "Nidhogg"}
+      roles: {tank: [[50, 17], [34, 29]], soin: [[50, 40], [66, 29]], dps: [[17, 17], [17, 40], [83, 17], [83, 40]]}
+    consignes:
+      tous: {long: "Foudre du ressentiment (Bloodrage) blesse tout le groupe et Nidhogg reprend sa première forme. Il plonge aussitôt : même réponse qu'au début, mais plus serrée. Repérez le bord où il se pose, sortez des yeux de Rugissement horrible (Horrid Roar), puis écartez-vous les uns des autres du côté sûr : six joueurs sont marqués d'après un guide, tous d'après un autre. S'il est tombé à 40 % plus tôt que prévu, il passe directement ici.", court: "Du côté sûr, chacun son espace"}
+
+  extreme-akh:
+    titre: "Tous ensemble, puis les tanks échangent"
+    quand: "Avant chaque série de boules de feu"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Lieu du regroupement : exemple.
+      boss: {x: 50, y: 34}
+      surs:
+        - {x: 50, y: 64, r: 13}
+      fleches: [[24, 52, 36, 59], [76, 52, 64, 59]]
+      roles: {tank: [[43, 58], [57, 58]], soin: [[43, 70], [57, 70]], dps: [[50, 56], [50, 64], [50, 73], [61, 64]]}
+    consignes:
+      tank: {long: "Akh Morn : tous sur le joueur marqué, tanks compris, jusqu'au dernier coup ; il y en a un de plus à chaque fois. Surveillez aussi Haine amère (Bitter Hate), un effet qui s'accumule sur celui qui tient Nidhogg : à 8, il le met K.-O. Échangez vers 5. Un guide conseille de le faire juste après Akh Morn.", court: "Tous sur la marque ; échangez vers 5"}
+      soin: {long: "Akh Morn : tous sur le joueur marqué, jusqu'au dernier coup ; il y en a un de plus à chaque fois. Boucliers avant, soins de groupe pendant et après. Souffle écarlate (the Scarlet Whisper) et Cri assourdissant (Deafening Bellow) s'enchaînent ensuite : ne laissez personne à mi-vie.", court: "Tous sur la marque ; soins de groupe"}
+      dps: {long: "Akh Morn : tous sur le joueur marqué, jusqu'au dernier coup ; il y en a un de plus à chaque fois. N'en sortez pas avant la fin. D'après un guide, le combat a une limite de 11 minutes, puis un dernier Cri assourdissant (Deafening Bellow) met tout le groupe K.-O. : ne ménagez plus rien.", court: "Tous sur la marque jusqu'au bout"}
+
+  extreme-boules-coins:
+    titre: "Boules de feu, cas 1 : au centre, puis aux coins"
+    quand: "Première série, puis une fois sur deux"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Géométrie vérifiée : boules dans deux coins opposés, tout le tour est couvert, seul le centre reste. Coins : exemple.
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 23, y1: 9, x2: 23, y2: 91, largeur: 28}
+        - {forme: bande, x1: 9, y1: 23, x2: 91, y2: 23, largeur: 28}
+        - {forme: bande, x1: 77, y1: 9, x2: 77, y2: 91, largeur: 28}
+        - {forme: bande, x1: 9, y1: 77, x2: 91, y2: 77, largeur: 28}
+      surs:
+        - {x: 50, y: 50, r: 12}
+      objets:
+        - {x: 23, y: 23, etiquette: "1"}
+        - {x: 77, y: 77, etiquette: "1"}
+        - {x: 50, y: 54, etiquette: "2"}
+      fleches: [[40, 40, 27, 33], [60, 40, 73, 27], [40, 60, 27, 73], [60, 60, 73, 67]]
+      roles: {tank: [[44, 46], [56, 46]], soin: [[44, 58], [56, 58]], dps: [[50, 61], [38, 52], [62, 52], [50, 48]]}
+    consignes:
+      tous: {long: "Des boules tombent dans deux coins opposés, d'autres au centre. Nidhogg lance Aile calorifique (Hot Wing) : tous ensemble dans son axe, devant ou derrière lui. Dès que les yeux s'ouvrent sous vos pieds, allez au centre : les boules des coins explosent en croix (Fournaise, Flame Blast) et tout le tour brûle. Aussitôt, courez par deux vers les quatre coins, chacun assez loin de l'autre : tout le monde est marqué et les boules du centre explosent. Le schéma montre le moment au centre ; les flèches, le suivant.", court: "Dans son axe, au centre, puis aux coins"}
+
+  extreme-boules-diagonale:
+    titre: "Boules de feu, cas 2 : une diagonale"
+    quand: "Deuxième série, puis une fois sur deux"
+    fiab: V
+    source: "sources/game/instances-derniere-avancee-de-la-foi.md#avancee-extreme"
+    schema:
+      # Numéros = ordre d'explosion. Coins : exemple. Le bord sûr (ici le nord ou l'ouest) se déduit des croix.
+      dangers:
+        - {forme: bande, x1: 9, y1: 50, x2: 91, y2: 50, largeur: 28}
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 28}
+      surs:
+        - {x: 80, y: 80, r: 11}
+      objets:
+        - {x: 50, y: 50, etiquette: "1"}
+        - {x: 21, y: 21, etiquette: "2"}
+        - {x: 68, y: 68, etiquette: "3"}
+      fleches: [[72, 72, 56, 56], [46, 40, 50, 22]]
+      roles: {tank: [[76, 77], [84, 77]], soin: [[76, 84], [84, 84]], dps: [[80, 74], [80, 81], [80, 88], [88, 81]]}
+    consignes:
+      tous: {long: "Les boules tombent en trois temps, en diagonale : au centre, dans un coin, puis dans le coin opposé. Elles explosent en croix dans le même ordre. Regroupez-vous dans le coin tombé en dernier. Quand les yeux s'ouvrent, bougez un peu sans entrer dans la croix ; le centre explose : allez-y. Le deuxième groupe explose : filez au bord voisin du deuxième coin, à côté de la diagonale. Le dernier explose et Queue calorifique (Hot Tail) couvre la ligne de Nidhogg, tournée vers un joueur. Le schéma montre le départ.", court: "Dernier coin, centre, puis bord sûr"}
