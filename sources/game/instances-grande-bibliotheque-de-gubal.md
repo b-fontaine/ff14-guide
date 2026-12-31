@@ -130,13 +130,13 @@ Mur de livres démonique (*Demon Tome*) :
 - Repoussement : projette les joueurs loin du mur (Thonky) `[R]` ; l'action existe et est relevée sur ce boss (akurosia).
 - Divulgation : le livre se referme, il faut passer derrière lui, sinon on meurt (CGW, Thonky) `[V]` ; 8 s d'incantation `[O]`.
 - Mots d'hiver : le sol gèle, on glisse d'une certaine distance dans la direction prise ; Divulgation revient pendant ce temps (CGW, Thonky) `[V]`. Méthode de CGW : glisser de côté contre la barrière, puis deux fois vers l'avant ; pas de barrière juste à côté du livre, mais on n'y tombe pas `[R]`.
-- Position du livre au milieu de la plate-forme, et retournement après Divulgation : déduits de la carte et de la portée de l'action 4818 (20 yalms, la moitié de la plate-forme) `[?]`.
+- Position du livre au milieu de la plate-forme : déduite de la carte et de la portée de l'action 4818 (20 yalms, la moitié de la plate-forme) `[?]`.
 
 Byblos :
 
 - Charge bestiale : ligne sur un joueur au hasard, inévitable pour lui (CGW, Thonky) ; largeur 8 yalms, 4 s `[O]`. **Divergence** `[?]` : Thonky conseille au joueur visé de se rapprocher du boss pour raccourcir la ligne et épargner les autres ; CGW dit que les dégâts se partagent entre les joueurs touchés et conseille de s'aligner. La fiche suit Thonky (texte daté d'après l'ajustement de 6.3) et signale l'autre avis.
 - Coup de queue en cône derrière lui, apparemment seulement si quelqu'un s'y trouve (CGW) `[R]` ; cône de 90°, 9 yalms, 2,5 s `[O]`.
-- Aérocoupure : CGW la décrit comme un coup de face modéré ; Thonky dit qu'elle crée des nuages toxiques `[R]`. Dans les deux, des nuages restent dans la salle, blessent et repoussent qui les touche, et détruisent les orbes `[V]`. Toucher un nuage le fait disparaître (Thonky) ; les prendre chacun son tour (CGW) `[R]`.
+- Aérocoupure : CGW la décrit comme un coup de face modéré, sans indication au sol, et fait apparaître les nuages après la première invulnérabilité ; Thonky dit qu'elle crée les nuages toxiques `[R]`. Dans les deux, des nuages restent dans la salle, blessent et repoussent qui les touche, et détruisent les orbes `[V]`. Toucher un nuage le fait disparaître (Thonky) ; les prendre chacun son tour (CGW) `[R]`.
 - Invulnérabilité : il retourne sur son livre, deux livres apparaissent (des pages soixante-quatre d'après Thonky), qui tirent Rayon de la mort ; morts, ils laissent un orbe lié à un joueur, qu'il faut faire passer à travers Byblos pour lever l'invulnérabilité (CGW, Thonky) `[V]`. Orbe lié au joueur le plus proche (Thonky) `[R]`. Il rugit pendant ce temps : Vulnérabilité augmentée, qui s'accumule (Thonky) `[R]` ; Secousse de carcasse et ce statut sont relevés sur lui (akurosia).
 - Orbes détruits : une nouvelle paire de livres est nécessaire (CGW) `[R]`.
 - Non repris : huile de baleine (*whale oil*), présente dans les données et relevée après 6.3 avec Bibliocide (petit cercle, brûlure) ; aucun guide n'explique son rôle `[?]`.
@@ -161,11 +161,11 @@ Avant Strix, Apanda, un ennemi seul (TheGamer, ffxiv.guide) `[V]`. Marteau magiq
 Démon du Tome :
 
 - Triclip : trois coups rapides sur le tank (TheGamer, ffxiv.guide) `[V]`. Rugissement effroyable : petit cercle autour du boss (mêmes sources) `[V]` ; 4 yalms, 3 s `[O]`.
-- Réimpression : des livres tombent et couvrent des bandes, en motifs qui changent et s'enchaînent vite (TheGamer, ffxiv.guide) `[V]`. CGW : bandes étroites au bord, puis une grande zone entre elles ; tenir le boss de côté `[R]`. Un joueur (Games Galore FTW) : on est poussé hors d'une zone vers une autre `[R]`. Vulnérabilité augmentée (TheGamer) `[R]`.
+- Réimpression : des livres tombent et couvrent des bandes, en motifs qui changent et s'enchaînent vite (TheGamer, ffxiv.guide) `[V]`. CGW : bandes étroites au bord, puis une grande zone entre elles ; tenir le boss de côté `[R]`. Eorzean Tavern, qui réécrit CGW, comprend au contraire que l'espace entre les bandes est sûr : place sûre `[?]`, la fiche n'a donc pas de schéma pour cette phase. Un joueur (Games Galore FTW) : on est poussé hors d'une zone vers une autre `[R]`. Vulnérabilité augmentée (TheGamer) `[R]`.
 
 Flamme liquide :
 
-- Carbonisation : cône devant le boss, sans indication au sol, tank dos au groupe (TheGamer, ffxiv.guide) `[V]`. Bibliocide : dégâts de groupe inévitables (CGW, TheGamer, ffxiv.guide) `[V]`.
+- Carbonisation : cône devant le boss, à tourner dos au groupe (TheGamer, ffxiv.guide) `[V]` ; sans indication au sol (ffxiv.guide) `[R]`. Bibliocide : dégâts de groupe inévitables (CGW, TheGamer, ffxiv.guide) `[V]`.
 - Mer de flammes : cercles successifs sous les joueurs, bouger et s'écarter (les trois) `[V]` ; rayon 6 yalms `[O]`.
 - Ruée : lien, puis charge sur le joueur lié, qui court au loin (les trois) `[V]` ; largeur 4 yalms, 5 s `[O]`.
 - Gravure (forme de main) : rejoindre le dessin, soleil ou lune, qui correspond au sien (les trois) `[V]` ; sinon dégâts et vulnérabilité (ffxiv.guide) `[R]`.
@@ -173,9 +173,9 @@ Flamme liquide :
 
 Strix :
 
-- Anthologie : des livres laissent des cercles de trois sortes (les trois) `[V]`. Couleurs selon les guides : Lévitation, blanc (CGW) ou bleu (TheGamer) ; kappa, vert (CGW, TheGamer) ou bleu (ffxiv.guide) ; Plombé, noir ou sombre (tous). La fiche écrit « clair », « vert » et « noir ». Ordre : quatre clairs, puis deux noirs et deux verts, puis, après le béhémoth, un de chaque (CGW) `[R]` ; TheGamer confirme les trois sortes ensemble à la fin.
+- Anthologie : des livres laissent des cercles de trois sortes (les trois) `[V]`. Couleurs selon les guides : Lévitation, blanc (CGW) ou bleu (TheGamer) ; kappa, vert (CGW, TheGamer) ou bleu (ffxiv.guide, Games Galore FTW, qui le dit plus petit) ; Plombé, noir ou sombre (tous). La fiche écrit « clair », « vert » et « noir ». Ordre : quatre clairs, puis deux noirs et deux verts, puis, après le béhémoth, un de chaque (CGW) `[R]` ; TheGamer confirme les trois sortes ensemble à la fin.
 - Méga Séisme : être en Lévitation (les trois) `[V]` ; sinon étourdi 3 s et vulnérable (CGW) `[R]`.
 - Tornade : être Plombé (les trois) `[V]` ; compte au moment du coup, pas à la fin de l'incantation (CGW) `[R]`.
 - Coup du kappa, puis Méga Foudre sur chacun : reprendre sa forme dans un cercle vert entre les deux (les trois) `[V]` ; y entrer trop tôt retransforme, attendre d'être changé (CGW) `[R]` ; chaque cercle de foudre qui vous touche compte (CGW), d'où le conseil de s'écarter ; rayon 3 yalms `[O]`.
 - Extra Obscurité : dégâts de groupe (les trois) `[V]` ; Obscurité : petit coup sur le tank (CGW) `[R]` ; rester hors des cercles pendant ce temps (Games Galore FTW) `[R]`.
-- Béhémoth : Météore écliptique, se cacher derrière un rocher tombé pendant l'incantation (les trois) `[V]` ; deux chutes plus fortes de près, béhémoth non ciblable, vers 1 min 40 de combat, évitable si le boss meurt avant (CGW) `[R]` ; 24 s d'incantation `[O]`. Moment exact et place du béhémoth et des rochers `[?]` (TheGamer : livre au centre, Strix au fond de la salle).
+- Béhémoth : Météore écliptique, se cacher derrière un rocher tombé pendant l'incantation (les trois) `[V]` ; d'autres zones tombent pendant ce temps (TheGamer, ffxiv.guide) `[V]` ; deux chutes plus fortes de près, béhémoth non ciblable, vers 1 min 40 de combat, évitable si le boss meurt avant (CGW) `[R]` ; 24 s d'incantation `[O]`. Moment exact et place du béhémoth et des rochers `[?]` (TheGamer : livre au centre, Strix au fond de la salle).
