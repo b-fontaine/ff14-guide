@@ -24,13 +24,13 @@ Aucune des deux n'a été refaite ; depuis le patch 6.1 on peut être ranimé ap
 
 Ce qui distingue ce combat :
 
-- On se bat sur une île flottante sans bord, qui a sa propre jauge : si elle est détruite, le groupe perd `[V]`.
+- On se bat sur une île flottante sans barrière, qui a sa propre jauge : si elle est détruite, le groupe perd `[V]`.
 - Un joueur actionne le générateur du milieu quand Bismarck plonge, pour amortir le choc `[V]`.
 - Deux joueurs actionnent les deux harpons, que le jeu appelle balistes anti-dragon (*dragonkillers*), dès qu'un message les annonce prêts ; Bismarck est alors tiré contre l'île `[V]`.
 - Tout le monde saute sur son dos : on ne peut le blesser que debout sur lui `[V]`. En brutal il vous rejette sur l'île ; en extrême il faut redescendre soi-même quand il tremble `[V]`.
 - Sur la fin, le temps qu'il fait décide quoi faire des bulles : on les détruit sous la pluie, on les laisse par temps d'orage `[V]`.
 
-Le guide du combat (déblocage, phases, consignes par rôle, schémas sur la carte de l'île) est une fiche du site, rédigée dans `tools/instances/immensite-bleue.yaml` et publiée sur la page `/instances/immensite-bleue/`. Les faits et leurs sources sont dans `sources/game/instances-immensite-bleue.md`. Les guides de l'extrême lus vont de 2015 à 2021 pour ceux qui sont datés. En extrême, l'ordre dans lequel tuer les trois derniers ennemis varie d'un guide à l'autre `[?]`.
+Le guide du combat (déblocage, phases, consignes par rôle, schémas sur la carte de l'île) est une fiche du site, rédigée dans `tools/instances/immensite-bleue.yaml` et publiée sur la page `/instances/immensite-bleue/`. Les faits et leurs sources sont dans `sources/game/instances-immensite-bleue.md`. Les guides de combat datés vont de 2015 à 2021. En extrême, l'ordre dans lequel tuer les trois derniers ennemis varie d'un guide à l'autre `[?]`.
 
 Voir aussi :
 
