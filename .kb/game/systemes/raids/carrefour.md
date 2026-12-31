@@ -10,7 +10,7 @@ maj: 2026-12-31
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.alexander-poignet-du-pere.carrefour", "game.instances.dedale-antique.carrefour", "game.instances.tour-de-syrcus.carrefour", "game.instances.monde-des-tenebres.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.cite-defendue-de-mhach.carrefour", "game.instances.dun-scaith.carrefour", "game.instances.alexander-bras-du-pere.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.alexander-poignet-du-pere.carrefour", "game.instances.dedale-antique.carrefour", "game.instances.tour-de-syrcus.carrefour", "game.instances.monde-des-tenebres.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.cite-defendue-de-mhach.carrefour", "game.instances.dun-scaith.carrefour", "game.instances.alexander-bras-du-pere.carrefour", "game.instances.alexander-fardeau-du-pere.carrefour"]
 ---
 
 Les raids sont les contenus de groupe les plus longs. Notes du sujet :
@@ -25,6 +25,7 @@ Les raids sont les contenus de groupe les plus longs. Notes du sujet :
 - [[game.instances.alexander-poing-du-pere.carrefour]] : le guide d'Alexander - Le Poing du Père, normal et sadique.
 - [[game.instances.alexander-poignet-du-pere.carrefour]] : le guide d'Alexander - Le Poignet du Père, normal et sadique : des vagues d'ennemis et une armure à piloter.
 - [[game.instances.alexander-bras-du-pere.carrefour]] : le guide d'Alexander - Le Bras du Père, troisième combat, normal et sadique.
+- [[game.instances.alexander-fardeau-du-pere.carrefour]] : le guide d'Alexander - Le Fardeau du Père, normal et sadique.
 - [[game.instances.dedale-antique.carrefour]] : le guide de La Tour de Cristal - Dédale antique, premier raid en alliance.
 - [[game.instances.tour-de-syrcus.carrefour]] : le guide de La Tour de Cristal - Tour de Syrcus, raid en alliance.
 - [[game.instances.monde-des-tenebres.carrefour]] : le guide de La Tour de Cristal - Monde des Ténèbres, dernier raid en alliance de la série.
