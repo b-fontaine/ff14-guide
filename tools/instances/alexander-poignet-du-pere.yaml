@@ -1,0 +1,305 @@
+# Alexander - Le Poignet du Père (Alexander - The Cuff of the Father) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-alexander-poignet-du-pere.md (poignet-noms, poignet-normal, poignet-sadique).
+# Aucun boss : les deux rencontres sont des passages (passage: true). Le combat a lieu dans le grand hangar GH-12,
+# sur la carte d2a2/02 (« Niveau cubital »), alors que le jeu donne d2a2/01 (« Niveau radial ») aux deux missions.
+# Salle : rectangle x 47.1 à 52.9, y 40.7 à 44.7 de l'image. Avec le recadrage (x 50, y 42.7, côté 8), le hangar
+# occupe x 14 à 86, y 25 à 75 du recadrage ; l'entrée est au sud, au milieu.
+# Échelle : SizeFactor 200, 1 % de l'image = 10,24 unités du jeu, donc 1 unité = 1,22 % du recadrage.
+# Rayon des bombes : Explosion (action 4060), 24 unités, soit 29 % du recadrage.
+# Les schémas sont indicatifs : les sources ne donnent que des directions (nord, sud-ouest…), jamais une place exacte.
+brouillon: true
+slug: alexander-poignet-du-pere
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 113
+    deblocage:
+      - texte: "Il faut avoir fini « Un danger mécanique » (Disarmed), la quête qui ouvre le combat précédent, Le Poing du Père, et qui demande de le terminer."
+        fiab: V
+        source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-noms"
+      - {quete: 67627}
+    boss:
+      - id: coursives
+        passage: true
+        nom: {fr: "les coursives d'entretien", en: "Serviceways"}
+        phases: [n-coursives]
+      - id: hangar
+        passage: true
+        nom: {fr: "le grand hangar GH-12", en: "Hangar 12"}
+        salle: {x: 50, y: 42.7, cote: 8, carte: "d2a2/02"}
+        parties:
+          - titre: "L'essentiel : piloter, viser, éviter"
+            phases: [n-pilote, n-ordre, n-blindages, n-bombes]
+          - titre: "Les huit vagues"
+            phases: [n-v1a3, n-v4, n-v5, n-v6a7, n-v8]
+
+  sadique:
+    mission: 117
+    carte: "d2a2/02"
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Le trésor de Roundrox » (Enigma), donc les quatre combats d'Alexander : le Père en normal. Elle ouvre le premier combat en sadique, Le Poing du Père : il faut le terminer avant celui-ci."
+        fiab: R
+        source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-noms"
+      - {quete: 67644}
+    boss:
+      - id: hangar
+        passage: true
+        nom: {fr: "le grand hangar GH-12", en: "Hangar 12"}
+        salle: {x: 50, y: 42.7, cote: 8}
+        parties:
+          - titre: "Les règles du combat"
+            phases: [s-regles, s-pilote, s-blindages, s-bombes]
+          - titre: "Les neuf vagues"
+            phases: [s-v1a3, s-v4, s-v5, s-v6, s-v7, s-v8, s-v9]
+
+phases:
+  # --- normal
+  n-coursives:
+    titre: "Jusqu'au hangar"
+    quand: "Au début"
+    fiab: O
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-noms"
+    consignes:
+      tous: {long: "Les objectifs du jeu : franchir la coursive d'entretien CE-542, puis la coursive CE-539, et atteindre le grand hangar GH-12. C'est là que tout se joue : il n'y a pas de boss, mais des vagues d'ennemis à vaincre jusqu'à la dernière.", court: "Deux coursives, puis le grand hangar"}
+
+  n-pilote:
+    titre: "Piloter un gobblindé"
+    quand: "Dès l'arrivée dans le hangar"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    consignes:
+      tank: {long: "Deux gobblindés magitek G-VII (Magitek Gobwalker G-VII), des armures sur pattes, attendent dans le hangar : un joueur peut monter dedans pour aider le groupe. Laissez-les à un DPS et tenez les ennemis. Attention à son Tir foudroyant (Cracklyplume) : il paralyse les gobelins, mais à la fin de l'effet ils oublient qui les tenait. Reprenez-les aussitôt.", court: "Pas vous ; reprenez les paralysés"}
+      soin: {long: "Deux gobblindés magitek G-VII (Magitek Gobwalker G-VII), des armures sur pattes, attendent dans le hangar : un joueur peut monter dedans pour aider le groupe. Laissez-les à un DPS et soignez. Quand il paralyse les gobelins, ils oublient ensuite qui les tenait : ils peuvent venir sur vous le temps que le tank les reprenne.", court: "Pas vous : laissez piloter un DPS"}
+      dps: {long: "Deux gobblindés magitek G-VII (Magitek Gobwalker G-VII), des armures sur pattes, attendent dans le hangar. Un ou deux DPS y montent. Le pilote a trois tâches, par ordre d'importance : attirer les bombes loin du groupe avec Électroaimant (Stickyloom) ; tirer Obus superacide (Meltyspume) sur l'ennemi que le groupe frappe, jusqu'à cinq fois, pour qu'il subisse plus de dégâts ; paralyser les gobelins avec Tir foudroyant (Cracklyplume), un cône devant lui, sans effet sur les machines. Obus gravitationnel (Heavydoom) ralentit et sert peu. Chaque action coûte de l'énergie, et le gobblindé disparaît quand il n'en a plus ou quand on en descend : prenez alors l'autre. Personne ne veut piloter ? Le combat reste faisable, il est seulement plus long.", court: "Pilote : bombes, puis Obus superacide"}
+
+  n-ordre:
+    titre: "Qui frapper d'abord"
+    quand: "À chaque vague"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    consignes:
+      tank: {long: "Rassemblez les ennemis dès qu'ils arrivent, sans que toutes les grosses machines soient au même endroit. Les autres les abattent dans cet ordre : le gobblindé Boumbardier (Boomtype Gobwalker), rouge ; les poupées jagd (Jagd Dolls), de grands robots ; les gros gobelins casque-dur (Hardhelm) et cerveau-dur (Hardmind) ; puis le reste. Le Boumbardier augmente les dégâts que subit celui qui le tient.", court: "Prenez tout, Boumbardier abattu d'abord"}
+      soin: {long: "L'ordre pour le groupe : le gobblindé Boumbardier (Boomtype Gobwalker), rouge ; les poupées jagd (Jagd Dolls), de grands robots ; les gros gobelins casque-dur (Hardhelm) et cerveau-dur (Hardmind) ; puis le reste. Le Boumbardier augmente les dégâts que subit le tank qui le tient, et les poupées jagd frappent fort : ce sont les moments où il a le plus besoin de vous.", court: "À surveiller : Boumbardier, jagd"}
+      dps: {long: "Frappez dans cet ordre : le gobblindé Boumbardier (Boomtype Gobwalker), rouge ; les poupées jagd (Jagd Dolls), de grands robots ; les gros gobelins casque-dur (Hardhelm) et cerveau-dur (Hardmind) ; puis le reste. Les guides ne s'accordent pas sur la fin (petits gobelins ou gobmygales) : suivez le groupe. Ne restez pas devant un ennemi que tient un tank.", court: "Boumbardier, jagd, gros gobelins, reste"}
+
+  n-blindages:
+    titre: "Les gros gobelins"
+    quand: "Vagues 2, 3 et 6"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    consignes:
+      tank: {long: "Au bout d'un moment, le casque-dur gordien (Gordian Hardhelm) protège les ennemis proches contre les coups physiques, et le cerveau-dur gordien (Gordian Hardmind) contre la magie. Le groupe les tue avant les petits gobelins. S'ils sont seuls dans leur coin, laissez-les loin des autres : ils n'auront personne à protéger.", court: "Loin des autres : ils les protègent"}
+      soin: {long: "Au bout d'un moment, le casque-dur gordien (Gordian Hardhelm) protège les ennemis proches contre les coups physiques, et le cerveau-dur gordien (Gordian Hardmind) contre la magie. Tant qu'ils sont debout, la vague dure plus longtemps : attendez-vous à soigner davantage.", court: "Debout, ils font durer la vague"}
+      dps: {long: "Au bout d'un moment, le casque-dur gordien (Gordian Hardhelm) protège les ennemis proches contre les coups physiques, et le cerveau-dur gordien (Gordian Hardmind) contre la magie. Tuez-les avant les petits gobelins. Pilote : le Tir foudroyant (Cracklyplume) les paralyse.", court: "Tuez-les avant les petits gobelins"}
+
+  n-bombes:
+    titre: "Les bombes"
+    quand: "À partir de la vague 4"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 24, y: 64, r: 29}
+      objets:
+        - {x: 24, y: 64, etiquette: "bombe"}
+      roles: {tank: [[74, 34]], soin: [[78, 42]], dps: [[70, 42], [74, 48]]}
+    consignes:
+      tank: {long: "De grosses bombes tombent dans le hangar et explosent quelques secondes plus tard, très loin autour d'elles. Le pilote les attire à l'écart ; combattre d'un seul côté du hangar l'aide à les emmener à l'opposé. Sans pilote, éloignez-vous : chaque explosion subie rend les suivantes plus fortes.", court: "Combattez d'un côté, bombes à l'autre"}
+      soin: {long: "De grosses bombes tombent dans le hangar et explosent quelques secondes plus tard, très loin autour d'elles. Le pilote les attire à l'écart ; sans pilote, éloignez-vous. Chaque explosion subie rend les suivantes plus fortes. Avec l'équipement d'aujourd'hui, une explosion fait peu de dégâts, d'après un guide.", court: "Éloignez-vous ; soignez si ça explose"}
+      dps: {long: "De grosses bombes tombent dans le hangar et explosent quelques secondes plus tard, très loin autour d'elles. Pilote : c'est votre priorité. Mettez-vous à l'opposé du groupe et attirez la bombe avec Électroaimant (Stickyloom). Les autres : loin de la bombe. Chaque explosion subie rend les suivantes plus fortes.", court: "Pilote : attirez-la. Autres : loin"}
+
+  n-v1a3:
+    titre: "Vagues 1 à 3 : la mise en route"
+    quand: "Au début"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    schema:
+      objets:
+        - {x: 40, y: 33, etiquette: "groupe"}
+        - {x: 27, y: 66, etiquette: "gros gobelin"}
+    consignes:
+      tank: {long: "Vague 1 : deux soldats gordiens (Gordian Soldiers). Vagues 2 et 3 : un groupe arrive vers le nord et un gros gobelin seul vers le sud-ouest, d'abord un casque-dur, puis un cerveau-dur ; une poupée jagd (Jagd Doll) accompagne la vague 3. Prenez le groupe du nord, l'autre tank prend le gros gobelin. Le sniper (Gordian Sniper) tire de loin : amenez les autres ennemis près de lui.", court: "Un tank au nord, l'autre au sud-ouest"}
+      soin: {long: "Vague 1 : deux soldats gordiens (Gordian Soldiers). Vagues 2 et 3 : un groupe arrive vers le nord et un gros gobelin seul vers le sud-ouest. La poupée jagd (Jagd Doll) de la vague 3 frappe fort celui qui la tient, et vise parfois un joueur au hasard d'un petit cercle : sortez-en.", court: "Vague 3 : la poupée jagd frappe fort"}
+      dps: {long: "Vague 1 : deux soldats gordiens (Gordian Soldiers). Vague 2 : le casque-dur, vers le sud-ouest, d'abord, puis le groupe du nord. Vague 3 : la poupée jagd (Jagd Doll), au nord, puis le cerveau-dur, au sud-ouest. La poupée vise parfois un joueur au hasard d'un petit cercle : sortez-en.", court: "Casque-dur ; vague 3 : jagd d'abord"}
+
+  n-v4:
+    titre: "Vague 4 : le premier Boumbardier"
+    quand: "Les bombes commencent"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    consignes:
+      tank: {long: "Un gobblindé Boumbardier (Boomtype Gobwalker) arrive au centre, avec quatre soldats répartis du nord au sud. L'un des tanks prend le Boumbardier, l'autre les soldats. Le Boumbardier augmente peu à peu les dégâts que vous subissez.", court: "Boumbardier à un tank, soldats à l'autre"}
+      soin: {long: "Un gobblindé Boumbardier (Boomtype Gobwalker) arrive au centre, avec quatre soldats. Il augmente peu à peu les dégâts que subit le tank qui le tient : c'est lui qu'il faut surveiller. Les bombes commencent aussi.", court: "Surveillez le tank du Boumbardier"}
+      dps: {long: "Un gobblindé Boumbardier (Boomtype Gobwalker) arrive au centre, avec quatre soldats : abattez-le d'abord. Pilote : sous 15 % de sa vie, Recharge vous rend de l'énergie si vous êtes collé à lui, mais l'occasion est rare, d'après un guide. Les bombes commencent : gardez un œil dessus.", court: "Le Boumbardier d'abord, puis soldats"}
+
+  n-v5:
+    titre: "Vague 5 : les deux gobmygales"
+    quand: "Après le premier Boumbardier"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    schema:
+      objets:
+        - {x: 42, y: 34, etiquette: "gobmygale"}
+        - {x: 58, y: 66, etiquette: "gobmygale"}
+      roles: {tank: [[34, 30], [66, 70]]}
+    consignes:
+      tank: {long: "Deux gobmygales magitek G-IX (Magitek Gobwidow G-IX), d'énormes araignées mécaniques, arrivent l'une vers le nord, l'autre vers le sud. Une par tank, et gardez-les séparées : leurs attaques touchent tout ce qui est autour d'elles.", court: "Une gobmygale chacun, séparées"}
+      soin: {long: "Deux gobmygales magitek G-IX (Magitek Gobwidow G-IX), d'énormes araignées mécaniques, une par tank. Leurs attaques touchent tout ce qui est autour d'elles : restez à distance et gardez les deux tanks en vie.", court: "À distance ; soignez les deux tanks"}
+      dps: {long: "Deux gobmygales magitek G-IX (Magitek Gobwidow G-IX), d'énormes araignées mécaniques. Tuez-les l'une après l'autre. Leurs attaques touchent tout ce qui est autour d'elles. Pilote : c'est le bon moment pour empiler Obus superacide (Meltyspume) sur celle que le groupe frappe.", court: "L'une après l'autre ; pilote : obus"}
+
+  n-v6a7:
+    titre: "Vagues 6 et 7 : on recommence"
+    quand: "Après les gobmygales"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    consignes:
+      tank: {long: "Vague 6 : deux gros gobelins au nord, un cerveau-dur et un casque-dur, puis une poupée jagd (Jagd Doll) et deux soldats au sud. Un tank de chaque côté. Vague 7 : comme la vague 4, un Boumbardier et quatre soldats, tous au centre.", court: "6 : un tank par côté ; 7 : au centre"}
+      soin: {long: "Vague 6 : deux gros gobelins au nord, une poupée jagd (Jagd Doll) et deux soldats au sud ; les tanks sont donc séparés, placez-vous pour atteindre les deux. Vague 7 : comme la vague 4, un Boumbardier et quatre soldats au centre.", court: "6 : soignez les deux tanks, séparés"}
+      dps: {long: "Vague 6 : la poupée jagd (Jagd Doll), au sud, puis les deux gros gobelins, au nord. Vague 7 : comme la vague 4, le Boumbardier au centre d'abord, puis les quatre soldats.", court: "6 : jagd ; 7 : Boumbardier"}
+
+  n-v8:
+    titre: "Vague 8 : tout à la fois"
+    quand: "Dernière vague"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-normal"
+    schema:
+      objets:
+        - {x: 50, y: 32, etiquette: "gobmygale"}
+        - {x: 77, y: 50, etiquette: "jagd"}
+        - {x: 50, y: 66, etiquette: "Boumbardier"}
+    consignes:
+      tank: {long: "Une gobmygale au nord, une poupée jagd à l'est, un Boumbardier et deux soldats au sud. Par exemple, un tank prend le Boumbardier et les soldats, l'autre la poupée et la gobmygale ; tenez cette dernière à l'écart du reste. Quand tout est vaincu, le raid est fini.", court: "Partagez-vous-les, gobmygale à l'écart"}
+      soin: {long: "Une gobmygale, une poupée jagd, un Boumbardier et deux soldats en même temps : les deux tanks prennent cher. Gardez vos plus gros soins pour cette vague. Quand tout est vaincu, le raid est fini.", court: "Vos plus gros soins ici"}
+      dps: {long: "Une gobmygale au nord, une poupée jagd à l'est, un Boumbardier et deux soldats au sud. Toujours le même ordre : le Boumbardier, la poupée jagd, puis la gobmygale et les soldats. Quand tout est vaincu, le raid est fini.", court: "Boumbardier, jagd, puis le reste"}
+
+  # --- sadique
+  s-regles:
+    titre: "Neuf vagues, un temps limité"
+    quand: "Tout le combat"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tous: {long: "Le sadique est une version difficile et facultative, pour un groupe qui s'est préparé et qui se parle. Neuf vagues à vaincre en 10 min 30 s : au-delà, le combat est perdu. Une vague vaincue, la suivante arrive aussitôt ; certaines arrivent même si des ennemis sont encore debout. La quatrième et la neuvième, elles, attendent que tout soit vaincu : on peut souffler juste avant.", court: "9 vagues en 10 min 30 s, sans traîner"}
+
+  s-pilote:
+    titre: "Les pilotes et leur énergie"
+    quand: "À décider avant le combat"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tank: {long: "Trois gobblindés magitek G-VII (Magitek Gobwalker G-VII) attendent dans un coin. Un ou deux DPS les pilotent. Votre rôle : rassembler les gobelins pour que le pilote les paralyse tous d'un seul Tir foudroyant (Cracklyplume), un cône devant lui. À la fin de l'effet, ils oublient qui les tenait : reprenez-les.", court: "Groupez les gobelins pour le pilote"}
+      soin: {long: "Trois gobblindés magitek G-VII (Magitek Gobwalker G-VII) attendent dans un coin. Un ou deux DPS, choisis avant le combat, les pilotent. Les gobelins paralysés par le Tir foudroyant (Cracklyplume) ne frappent plus pendant ce temps : profitez-en pour remonter tout le monde.", court: "Gobelins paralysés : remontez le groupe"}
+      dps: {long: "Trois gobblindés magitek G-VII (Magitek Gobwalker G-VII) attendent dans un coin. Choisissez un ou deux pilotes avant le combat ; le troisième gobblindé sert de réserve d'énergie. L'énergie ne remonte pas seule : économisez-la. Électroaimant (Stickyloom) attire les bombes ; Tir foudroyant (Cracklyplume), un cône, paralyse les gobelins mais pas les machines ; Obus superacide (Meltyspume), jusqu'à cinq fois, augmente les dégâts subis par la cible ; Obus gravitationnel (Heavydoom) la ralentit. Recharge reprend de l'énergie à un Boumbardier passé sous 15 % de vie.", court: "1 ou 2 pilotes ; énergie limitée"}
+
+  s-blindages:
+    titre: "Les gros gobelins"
+    quand: "Vagues 2, 3, 6 et 8"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tank: {long: "Le cerveau-dur gordien (Gordian Hardmind) réduit de 80 % les dégâts magiques subis par les ennemis proches ; le casque-dur gordien (Gordian Hardhelm), les dégâts physiques. Tenez-les à l'écart des autres, sauf si le pilote va tous les paralyser. Leur coup, Choc cervical (Brainshaker), réduit aussi la puissance des soins que lance celui qui les tient.", court: "À l'écart des autres, ou paralysés"}
+      soin: {long: "Le cerveau-dur gordien (Gordian Hardmind) réduit de 80 % les dégâts magiques subis par les ennemis proches ; le casque-dur gordien (Gordian Hardhelm), les dégâts physiques. Tant qu'ils sont debout, la vague dure plus longtemps et vous soignez plus.", court: "Debout, ils font durer la vague"}
+      dps: {long: "Le cerveau-dur gordien (Gordian Hardmind) réduit de 80 % les dégâts magiques subis par les ennemis proches ; le casque-dur gordien (Gordian Hardhelm), les dégâts physiques. Tuez-les dès qu'ils arrivent. Pilote : paralysés par le Tir foudroyant (Cracklyplume), ils ne peuvent plus protéger personne.", court: "Tuez-les en premier"}
+
+  s-bombes:
+    titre: "Les bombes"
+    quand: "Vagues 4 à 8"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 24, y: 64, r: 29}
+      objets:
+        - {x: 24, y: 64, etiquette: "bombe"}
+      roles: {tank: [[74, 34]], soin: [[78, 42]], dps: [[70, 42], [74, 48]]}
+    consignes:
+      tank: {long: "Des bombes tombent sur des joueurs au hasard et explosent 15 secondes plus tard, très loin autour d'elles. On ne peut pas les détruire. Le pilote les attire à l'écart : gardez les ennemis loin de l'endroit où il les emmène.", court: "Ennemis loin du coin des bombes"}
+      soin: {long: "Des bombes tombent sur des joueurs au hasard et explosent 15 secondes plus tard, très loin autour d'elles. Chaque explosion subie pose Résistance au feu réduite (Fire Resistance Down) : la suivante fait 25 % de dégâts en plus par cumul. Le pilote les attire à l'écart ; soignez le groupe si l'une explose trop près.", court: "Loin des bombes ; soignez si raté"}
+      dps: {long: "Des bombes tombent sur des joueurs au hasard et explosent 15 secondes plus tard, très loin autour d'elles. On ne peut pas les détruire. Pilote : allez loin du groupe et attirez-les avec Électroaimant (Stickyloom). Chaque explosion subie pose Résistance au feu réduite (Fire Resistance Down) : la suivante fait 25 % de dégâts en plus par cumul.", court: "Pilote : attirez-les loin du groupe"}
+
+  s-v1a3:
+    titre: "Vagues 1 à 3 : la mise en route"
+    quand: "Au début"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    schema:
+      objets:
+        - {x: 50, y: 33, etiquette: "groupe"}
+        - {x: 27, y: 66, etiquette: "gros gobelins"}
+    consignes:
+      tank: {long: "Vague 1 : deux soldats, serrés l'un contre l'autre. Vague 2 : un tank prend les deux soldats et le sniper au nord, l'autre le cerveau-dur au sud-ouest ; gardez ce dernier loin des autres. Vague 3 : mêmes places, avec un casque-dur en plus. Cette fois, rassemblez tout le monde pour que le pilote les paralyse ensemble.", court: "2 : séparez ; 3 : rassemblez tout"}
+      soin: {long: "Vague 1 : deux soldats. Vague 2 : les tanks sont séparés, l'un au nord, l'autre au sud-ouest : placez-vous pour atteindre les deux. Vague 3 : tous les ennemis sont rassemblés, puis paralysés par le pilote.", court: "Vague 2 : tanks séparés"}
+      dps: {long: "Vague 1 : tuez les deux soldats ; les pilotes peuvent déjà monter. Vague 2 : le cerveau-dur d'abord, au sud-ouest, puis le groupe du nord. Vague 3 : attendez que tout soit rassemblé et paralysé par le Tir foudroyant (Cracklyplume), puis frappez en zone.", court: "2 : cerveau-dur ; 3 : tout en zone"}
+
+  s-v4:
+    titre: "Vague 4 : recharger l'énergie"
+    quand: "Les bombes commencent"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tank: {long: "Un tank prend le gobblindé Boumbardier (Boomtype Gobwalker), l'autre les deux soldats et les deux snipers. Le Boumbardier augmente à chaque Obus superacide (Meltyspume) les dégâts que vous subissez, jusqu'à cinq cumuls. Il ralentit la cible trop éloignée : restez collé à lui.", court: "Un tank : Boumbardier ; l'autre : reste"}
+      soin: {long: "Le tank qui tient le gobblindé Boumbardier (Boomtype Gobwalker) subit de plus en plus de dégâts, jusqu'à cinq cumuls de Vulnérabilité augmentée (Vulnerability Up). Les premières bombes arrivent en même temps.", court: "Le tank du Boumbardier souffre"}
+      dps: {long: "Tout sur le gobblindé Boumbardier (Boomtype Gobwalker), mais arrêtez-vous à 15 % de sa vie : il s'immobilise et se vide tout seul. Pilote : collez-vous à lui et lancez Recharge, plusieurs fois si le groupe le laisse en vie. Finissez ensuite les gobelins.", court: "Boumbardier : arrêtez à 15 %"}
+
+  s-v5:
+    titre: "Vague 5 : les deux gobmygales"
+    quand: "Après la recharge"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tank: {long: "Une gobmygale magitek G-IX (Magitek Gobwidow G-IX) par tank ; celui qui n'a pas de Vulnérabilité augmentée (Vulnerability Up) prend aussi les deux soldats. Double canon (Boomcannon) vous marque, puis vous retire 10 secondes plus tard autant de vie qu'il vous en manque : sous la moitié de votre vie, c'est la mort. Ayez donc toute votre vie quand le coup part.", court: "Marqué : il faut toute votre vie"}
+      soin: {long: "Double canon (Boomcannon) : la gobmygale (Gobwidow) pose Marquage (Prey) sur le tank qui la tient, puis lui retire 10 secondes plus tard autant de vie qu'il lui en manque. À pleine vie, il ne subit presque rien ; sous la moitié, il meurt. Remontez les deux tanks à 100 % dès que la marque apparaît.", court: "Tank marqué : remontez-le à 100 %"}
+      dps: {long: "Tuez une gobmygale (Gobwidow) le plus vite possible, pour libérer un tank avant la vague suivante. Pilote : cinq Obus superacide (Meltyspume) sur celle que le groupe frappe, et toujours les bombes. Attention aux soldats restés près d'une gobmygale : son Ordre d'attaque (Bangyzoom) les fait exploser à leur mort ; le Tir foudroyant (Cracklyplume) annule cet effet.", court: "Une gobmygale d'abord, très vite"}
+
+  s-v6:
+    titre: "Vague 6 : trois ennemis, un ordre"
+    quand: "Peut arriver avant la fin de la vague 5"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tank: {long: "Un tank prend le Boumbardier, l'autre la poupée jagd (Jagd Doll), qu'il tourne dos au groupe : elle frappe devant elle. S'il reste une gobmygale, le tank qui la tient prend aussi le Boumbardier, et le tank libre la poupée.", court: "Poupée jagd : dos au groupe"}
+      soin: {long: "Un Boumbardier, un casque-dur et une poupée jagd (Jagd Doll), avec parfois une gobmygale restée de la vague 5. La poupée pose sous des joueurs au hasard un cercle qui fait très mal, Blitzstrahl : sortez-en tout de suite.", court: "Cercle sous vous : sortez-en"}
+      dps: {long: "Dans l'ordre : le casque-dur, que le pilote paralyse d'abord ; le Boumbardier ; la poupée jagd (Jagd Doll) ; la gobmygale s'il en reste une. La poupée pose sous des joueurs au hasard un cercle qui fait très mal, Blitzstrahl : sortez-en tout de suite.", court: "Casque-dur, Boumbardier, jagd"}
+
+  s-v7:
+    titre: "Vague 7 : quatre poupées jagd"
+    quand: "Avant la grande vague de gobelins"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    schema:
+      objets:
+        - {x: 27, y: 66, etiquette: "poupées"}
+      fleches: [[50, 50, 33, 62]]
+    consignes:
+      tank: {long: "Deux poupées jagd (Jagd Dolls) par tank, tournées dos au groupe : elles frappent devant elles. Amenez-les vers le coin sud-ouest, pour préparer la vague suivante.", court: "Deux chacun, vers le sud-ouest"}
+      soin: {long: "Quatre poupées jagd (Jagd Dolls), deux par tank : les tanks prennent beaucoup de coups. Restez derrière elles et sortez des cercles, Blitzstrahl, qu'elles posent sous des joueurs au hasard.", court: "Gros soins sur les deux tanks"}
+      dps: {long: "Tuez d'abord les deux poupées jagd (Jagd Dolls) d'un même tank, pour le libérer avant la vague suivante. Restez derrière elles et sortez des cercles, Blitzstrahl, qu'elles posent sous des joueurs au hasard.", court: "Les deux poupées d'un même tank"}
+
+  s-v8:
+    titre: "Vague 8 : tous les gobelins"
+    quand: "Peut arriver avant la fin de la vague 7"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    consignes:
+      tank: {long: "Deux soldats, deux snipers, un cerveau-dur et un casque-dur. Le tank libre amène les deux gros gobelins sur les petits, pour que le pilote les paralyse tous ensemble. L'autre garde les poupées jagd qui restent.", court: "Tank libre : regroupez les gobelins"}
+      soin: {long: "Deux soldats, deux snipers et deux gros gobelins. Une fois que le pilote les a paralysés, ils ne frappent plus : occupez-vous alors du tank qui tient encore des poupées jagd.", court: "Tenez bon jusqu'à la paralysie"}
+      dps: {long: "Pilote : attendez que les six gobelins soient rassemblés, puis Tir foudroyant (Cracklyplume). Les autres : frappez-les en zone aussitôt, et finissez par les poupées jagd de la vague 7.", court: "Gobelins en zone, puis les poupées"}
+
+  s-v9:
+    titre: "Vague 9 : l'assaut final"
+    quand: "Dernière vague, sans bombes"
+    fiab: R
+    source: "sources/game/instances-alexander-poignet-du-pere.md#poignet-sadique"
+    schema:
+      surs: [{x: 74, y: 64, r: 9}]
+      objets:
+        - {x: 50, y: 32, etiquette: "tank 1"}
+        - {x: 50, y: 68, etiquette: "tank 2"}
+      fleches: [[54, 36, 69, 57], [56, 68, 64, 66]]
+    consignes:
+      tank: {long: "Un tank prend une gobmygale et le Boumbardier au nord, l'autre la seconde gobmygale et la poupée jagd au sud. Amenez tout vers le sud-est, où sont les gobelins. Utilisez vos capacités de défense : c'est la vague la plus dure.", court: "Tout au sud-est, défenses activées"}
+      soin: {long: "Tout arrive en même temps : deux soldats, deux snipers, deux gobmygales, un Boumbardier et une poupée jagd. Gardez vos plus gros soins pour cette vague, et les deux tanks à pleine vie à chaque Double canon (Boomcannon).", court: "Vos plus gros soins maintenant"}
+      dps: {long: "Pilote : Tir foudroyant (Cracklyplume) sur les gobelins au sud-est, puis cinq Obus superacide (Meltyspume) sur les gobmygales. Les autres : Transcendance (Limit Break) de zone quand tout est rassemblé, puis le Boumbardier et les petits gobelins, la poupée jagd, et les gobmygales en dernier. Il n'y a plus de bombes : à la fin, le pilote peut quitter son gobblindé avec Auto-atomisation (Self-detonate), qui explose 10 secondes plus tard.", court: "Transcendance de zone, Boumbardier"}
