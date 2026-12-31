@@ -1,0 +1,363 @@
+# Le Sillage brumeux : donjon d'épopée de niveau 100 (IL 735), Dawntrail (patch 7.4), une seule version.
+# Sources : sources/game/instances-sillage-brumeux.md (sillage-brumeux-noms, sillage-brumeux-normal).
+# Cinq guides lus, rédigés différemment (Console Games Wiki, Thonky, Gamer Escape, Game8, Icy Veins), et les formes
+# d'attaques des données du jeu. Aucune note officielle de 7.41 à 7.58 ne signale de changement de ces combats.
+# Pas de spoiler : la fiche nomme les boss et les lieux comme les objectifs et la carte du jeu, et ne raconte rien.
+# Le déblocage est un texte, sans `quete: 70964` : la page afficherait le PNJ et le lieu de la quête, et ce lieu
+# dévoile l'histoire ; les notes officielles masquent d'ailleurs la quête (« ??? »). Choix à relire.
+# Trois cartes (x6d9/01 à 03, SizeFactor 200) ; le jeu ne rattache à la mission que la première. Limite du format :
+# un seul trajet, sur une seule carte. La troisième est retenue (`carte`) : elle porte deux des trois boss.
+# Tracé posé à l'œil sur la carte : un seul chemin, et l'ordre des lieux est celui d'un guide (Overgear).
+# Salles : un guide (CGW) et un autre (Overgear) nomment la salle de chaque boss, et la carte porte ces noms.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle (cote 8 : un yalm vaut environ 1,2 %). La
+# taille des zones suit les données du jeu ; leur place et leur nombre ne viennent d'aucune source, sauf mention.
+# Griffon : la salle dessinée sur la carte a un rayon de 29 yalms ; l'aire de combat de 20 yalms, entourée de foudre,
+# est déduite de la longueur des charges (40 yalms) : à confirmer en jeu.
+brouillon: true
+slug: sillage-brumeux
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1064
+    renforts: true
+    carte: "x6d9/03"
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 100, pendant les quêtes ajoutées par la mise à jour 7.4. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 735 pour s'inscrire.", fiab: O, source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"}
+    trajet:
+      points:
+        - [51.8, 74.0]   # 0 Grande Porte de Tréno : départ de cette carte
+        - [51.8, 71.4]
+        - [51.8, 68.6]   # 2 Parvis de Tréno : Amdusias
+        - [51.8, 66.4]
+        - [51.5, 65.3]
+        - [49.7, 65.7]
+        - [48.1, 63.9]
+        - [47.3, 61.6]   # Quartier périphérique
+        - [47.3, 57.9]
+        - [51.8, 57.9]
+        - [51.8, 52.0]   # Avenue principale de Tréno
+        - [47.5, 51.9]
+        - [47.2, 49.7]   # Allée pavée de Tréno
+        - [48.2, 47.4]
+        - [48.3, 44.9]
+        - [51.8, 44.9]
+        - [51.8, 41.4]
+        - [51.8, 35.9]   # 17 Place de l'hôtel de ville : griffon de foudre
+      consignes:
+        tous: "Le donjon a trois parties, chacune avec sa carte, et un seul chemin. Ce plan montre la troisième, avec les deux derniers boss. Avant elle, vous traversez la grotte de Kwane jusqu'au catoblépas de Tréno, puis vous descendez le long d'une voie ferroviaire vers la plaine de Tréno, où la foudre tombe par endroits : évitez les cercles au sol. Les ennemis ordinaires sont peu dangereux d'après un guide ; écartez-vous surtout de leurs cônes et de leurs lignes. Après Amdusias, les âmes de foudre brumeuses (Mistwake Spirits) lancent Coup de tonnerre (Thunderstrike), un grand cercle : elles sont trois, leurs cercles peuvent se superposer, sortez-en vite."
+        tank: "La plupart des cônes et des lignes des ennemis ordinaires vous visent, d'après un guide : tournez-les dos au groupe. Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Coup de tonnerre peut être interrompu, d'après un guide : essayez Interjection (Interject)."
+        soin: "Ne restez pas devant les ennemis ordinaires : leurs attaques partent surtout vers le tank."
+        dps: "Ne restez pas devant les ennemis ordinaires. À distance physique, essayez Écorche-tête (Head Graze) sur Coup de tonnerre : il peut être interrompu, d'après un guide."
+      fiab: R
+      source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    boss:
+      - id: catoblepas
+        nom: {fr: "catoblépas de Tréno", en: "Treno Catoblepas"}
+        # Territoire des fauves : salle carrée, 42.3 à 46.2 et 37.8 à 41.7, de l'image x6d9/01.
+        salle: {x: 44.3, y: 39.8, cote: 8, carte: "x6d9/01"}
+        phases: [cato-seisme, cato-foudre, cato-lumiere, cato-mega, cato-rayon, cato-haleine]
+      - id: amdusias
+        nom: {fr: "Amdusias", en: "Amdusias"}
+        # Parvis de Tréno : salle ronde, centre 51.8, 68.6, rayon 1.9 de l'image x6d9/03.
+        salle: {x: 51.8, y: 68.6, cote: 8}
+        point: 2
+        phases: [amdu-concerto, amdu-galop, amdu-giga, amdu-arc, amdu-concerto-foudre, amdu-mega]
+      - id: griffon
+        nom: {fr: "griffon de foudre", en: "Thundergust Griffin"}
+        # Place de l'hôtel de ville : salle ronde, centre 51.8, 35.9, rayon 2.9 de l'image x6d9/03.
+        salle: {x: 51.8, y: 35.9, cote: 8}
+        point: 17
+        phases: [grif-etincelle, grif-voltage, grif-rugissement, grif-serres, grif-chute, grif-chute-suite, grif-tempete]
+
+phases:
+  # --- catoblépas de Tréno
+  cato-seisme:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis après chaque Lumière du diable"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    consignes:
+      tank: {long: "Tremblement de terre (Earthquake) blesse tout le groupe et ne s'évite pas. Profitez du début du combat pour repérer les rochers de la salle : ils vous serviront d'abri.", court: "Coup de groupe ; repérez les rochers"}
+      soin: {long: "Tremblement de terre (Earthquake) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après. Repérez aussi les rochers de la salle : ils vous serviront d'abri.", court: "Coup de groupe : soignez"}
+      dps: {long: "Tremblement de terre (Earthquake) blesse tout le groupe et ne s'évite pas. Continuez à frapper, et repérez les rochers de la salle : ils vous serviront d'abri.", court: "Coup de groupe ; repérez les rochers"}
+
+  cato-foudre:
+    titre: "Les cercles de foudre : épargnez les rochers"
+    quand: "Avant chaque Lumière du diable"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 34, y: 34, r: 6}
+        - {forme: cercle, x: 58, y: 36, r: 6}
+        - {forme: cercle, x: 36, y: 66, r: 6}
+        - {forme: cercle, x: 50, y: 62, r: 6}
+      objets: [{x: 34, y: 42, etiquette: "rocher"}, {x: 68, y: 40, etiquette: "rocher"}, {x: 66, y: 66, etiquette: "rocher"}, {x: 38, y: 68, etiquette: "rocher"}]
+      roles: {tank: [[47, 42]], soin: [[31, 54]], dps: [[60, 52], [56, 70]]}
+    consignes:
+      tous: {long: "Extra Foudre (Thunder II) : chacun porte un cercle de foudre qui le suit, et d'autres cercles tombent dans la salle. Écartez-vous les uns des autres et sortez des cercles au sol. Surtout, tenez-vous loin des rochers : tout rocher touché par la foudre se brise, et il vous en faut un pour vous abriter juste après. Si vous êtes coincé, touchez plutôt un rocher déjà visé par un cercle au sol.", court: "Écartez-vous, loin des rochers"}
+
+  cato-lumiere:
+    titre: "Lumière du diable : derrière un rocher"
+    quand: "Après les cercles de foudre"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      objets: [{x: 58, y: 56, etiquette: "rocher"}]
+      surs: [{x: 63, y: 66, r: 7}]
+      fleches: [[47, 48, 57, 65], [38, 60, 56, 68]]
+      roles: {tank: [[60, 63]], soin: [[67, 63]], dps: [[61, 70], [68, 70]]}
+    consignes:
+      tank: {long: "Lumière du diable (Bedeviling Light) couvre toute la salle. Avant la fin de l'incantation, placez-vous derrière un rocher intact : le rocher doit être entre le boss et vous. Sinon, vous êtes changé en pierre, et le coup suivant vous met K.O. Tremblement de terre (Earthquake) arrive juste après.", court: "Un rocher entre le boss et vous"}
+      soin: {long: "Lumière du diable (Bedeviling Light) couvre toute la salle. Avant la fin de l'incantation, placez-vous derrière un rocher intact : le rocher doit être entre le boss et vous. Sinon, vous êtes changé en pierre, et le coup suivant vous met K.O. Tremblement de terre (Earthquake) arrive juste après : soignez le groupe.", court: "Derrière un rocher, puis soignez"}
+      dps: {long: "Lumière du diable (Bedeviling Light) couvre toute la salle. Arrêtez de frapper à temps : avant la fin de l'incantation, placez-vous derrière un rocher intact, qui doit être entre le boss et vous. Sinon, vous êtes changé en pierre, et le coup suivant vous met K.O. Plus le combat dure, moins il reste de rochers.", court: "Un rocher entre le boss et vous"}
+
+  cato-mega:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 50, y: 36, r: 5}
+      roles: {tank: [[50, 36]], soin: [[50, 64]], dps: [[42, 54], [58, 54]]}
+    consignes:
+      tank: {long: "Méga Foudre (Thunder III) : un gros coup sur vous, dans un petit cercle autour de vous. Lancez une action qui réduit les dégâts et restez à l'écart des autres.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Méga Foudre (Thunder III) : un gros coup sur le tank, dans un petit cercle autour de lui. Restez hors de ce cercle et soignez le tank aussitôt après.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Méga Foudre (Thunder III) : un gros coup sur le tank, dans un petit cercle autour de lui. Restez hors de ce cercle.", court: "Restez loin du tank"}
+
+  cato-rayon:
+    titre: "La ligne à partager"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 50, y1: 42, x2: 50, y2: 74, largeur: 7}
+      objets: [{x: 34, y: 38, etiquette: "rocher"}, {x: 66, y: 62, etiquette: "rocher"}]
+      roles: {tank: [[50, 49]], soin: [[50, 65]], dps: [[50, 57], [50, 72]]}
+    consignes:
+      tous: {long: "Rayon d'éclair (Ray of Lightning) : une ligne part du boss vers un joueur. Rejoignez-la tous et restez dedans : les dégâts se partagent. Le joueur visé la dirige là où il n'y a pas de rocher, car elle brise ceux qu'elle traverse.", court: "Tous dans la ligne, loin des rochers"}
+
+  cato-haleine:
+    titre: "Le grand cône qui change en pierre"
+    quand: "Pendant le combat ; la zone ne se dessine qu'à la fin"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 120, rayon: 33}
+      surs: [{x: 40, y: 40, r: 7}]
+      fleches: [[56, 60, 43, 46]]
+      roles: {tank: [[45, 37]], soin: [[33, 40]], dps: [[36, 48], [38, 57]]}
+    consignes:
+      tous: {long: "Pétrihaleine (Petribreath) : le boss se tourne vers un joueur, pas forcément le tank, et souffle un très grand cône devant lui. La zone n'apparaît au sol qu'au dernier moment. Dès que vous lisez le nom de l'attaque, regardez où il se tourne et passez sur son côté ou derrière lui. Si vous êtes touché, vous êtes changé en pierre, et le coup suivant vous met K.O.", court: "Passez derrière lui, sans attendre"}
+
+  # --- Amdusias
+  amdu-concerto:
+    titre: "Trouvez le côté sans orbe"
+    quand: "Dès le début, puis pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 300, rayon: 24}
+      surs: [{x: 50, y: 63, r: 5}]
+      fleches: [[42, 42, 47, 59]]
+      roles: {tank: [[50, 58]], soin: [[50, 71]], dps: [[45, 65], [55, 65]]}
+    consignes:
+      tous: {long: "Concerto fracassant (Thunderclap Concerto) : le boss se met au centre et s'entoure d'orbes de foudre. L'attaque touche presque toute la salle, sauf un étroit couloir là où il n'y a pas d'orbe : soit devant lui, soit derrière lui. Cherchez ce trou dans le cercle d'orbes et placez-vous-y. Sur le schéma, le trou est au sud ; en jeu, il peut être de l'autre côté.", court: "Là où il n'y a pas d'orbe"}
+
+  amdu-galop:
+    titre: "Les bulles de poison et les charges"
+    quand: "Après les premiers concertos, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 34, y1: 32, x2: 34, y2: 68, largeur: 6}
+        - {forme: cercle, x: 34, y: 40, r: 11}
+        - {forme: cercle, x: 34, y: 60, r: 11}
+      boss: {x: 34, y: 31}
+      objets: [{x: 34, y: 40, etiquette: "bulle"}, {x: 34, y: 60, etiquette: "bulle"}, {x: 62, y: 38, etiquette: "bulle"}, {x: 62, y: 62, etiquette: "bulle"}]
+      surs: [{x: 52, y: 50, r: 5}]
+      fleches: [[48, 50, 39, 50]]
+      roles: {tank: [[52, 40]], soin: [[52, 60]], dps: [[48, 50], [57, 50]]}
+    consignes:
+      tank: {long: "Extra Bactérie (Bio II) blesse un peu tout le groupe et laisse des bulles de poison. Puis Galop tonnant (Galloping Thunder) montre plusieurs lignes, que le boss parcourt l'une après l'autre. Chaque bulle qu'il touche change de couleur, puis éclate dans un grand cercle. Attendez hors de la première ligne ; quand ses bulles ont éclaté, allez à leur place, à l'abri des explosions suivantes.", court: "Allez où les bulles ont éclaté"}
+      soin: {long: "Extra Bactérie (Bio II) blesse un peu tout le groupe et laisse des bulles de poison : soignez. Puis Galop tonnant (Galloping Thunder) montre plusieurs lignes, que le boss parcourt l'une après l'autre. Chaque bulle qu'il touche change de couleur, puis éclate dans un grand cercle. Attendez hors de la première ligne ; quand ses bulles ont éclaté, allez à leur place.", court: "Soignez ; allez où ça a éclaté"}
+      dps: {long: "Extra Bactérie (Bio II) blesse un peu tout le groupe et laisse des bulles de poison. Puis Galop tonnant (Galloping Thunder) montre plusieurs lignes, que le boss parcourt l'une après l'autre. Chaque bulle qu'il touche change de couleur, puis éclate dans un grand cercle. Attendez hors de la première ligne ; quand ses bulles ont éclaté, allez à leur place. Ne le poursuivez pas pendant ses charges.", court: "Allez où les bulles ont éclaté"}
+
+  amdu-giga:
+    titre: "Les dernières bulles éclatent"
+    quand: "Après les charges"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 62, y: 38, r: 11}
+        - {forme: cercle, x: 62, y: 62, r: 11}
+      objets: [{x: 62, y: 38, etiquette: "bulle"}, {x: 62, y: 62, etiquette: "bulle"}]
+      surs: [{x: 37, y: 52, r: 8}]
+      roles: {tank: [[42, 42]], soin: [[34, 58]], dps: [[34, 47], [43, 54]]}
+    consignes:
+      tank: {long: "Giga Foudre (Thunder IV) blesse tout le groupe et fait éclater toutes les bulles de poison qui restent. Éloignez-vous de ces bulles.", court: "Loin des bulles qui restent"}
+      soin: {long: "Giga Foudre (Thunder IV) blesse tout le groupe et fait éclater toutes les bulles de poison qui restent. Éloignez-vous de ces bulles, puis soignez le groupe.", court: "Loin des bulles, puis soignez"}
+      dps: {long: "Giga Foudre (Thunder IV) blesse tout le groupe et fait éclater toutes les bulles de poison qui restent. Éloignez-vous de ces bulles.", court: "Loin des bulles qui restent"}
+
+  amdu-arc:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    consignes:
+      tank: {long: "Arc d'éclair (Shockbolt) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Arc d'éclair (Shockbolt) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Arc d'éclair (Shockbolt) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  amdu-concerto-foudre:
+    titre: "Le concerto, avec un cercle sur chacun"
+    quand: "À partir du troisième concerto"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 300, rayon: 24}
+      surs: [{x: 50, y: 63, r: 5}]
+      fleches: [[45, 65, 37, 65], [55, 65, 63, 65], [50, 71, 50, 76]]
+      roles: {tank: [[50, 58]], soin: [[50, 71]], dps: [[45, 65], [55, 65]]}
+    consignes:
+      tous: {long: "Le même Concerto fracassant (Thunderclap Concerto), mais chacun porte en plus un cercle de Foudre (Thunder) qui le suit. Allez d'abord là où il n'y a pas d'orbe. D'après un guide, les cercles n'éclatent qu'un peu après le concerto : une fois le premier coup parti, écartez-vous les uns des autres.", court: "Côté sans orbe, puis écartez-vous"}
+
+  amdu-mega:
+    titre: "Trois coups à partager"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 40}
+      surs: [{x: 50, y: 60, r: 7}]
+      fleches: [[36, 52, 43, 57], [64, 52, 57, 57]]
+      roles: {tank: [[46, 57]], soin: [[54, 57]], dps: [[46, 64], [54, 64]]}
+    consignes:
+      tank: {long: "Méga Foudre (Thunder III) : un cercle à partager, posé sur un joueur, frappe trois fois de suite. Rejoignez-le et ne bougez plus avant le troisième coup.", court: "Regroupez-vous : trois coups"}
+      soin: {long: "Méga Foudre (Thunder III) : un cercle à partager, posé sur un joueur (vous, d'après un guide), frappe trois fois de suite. Regroupez-vous, soignez pendant les coups et ne bougez plus avant le troisième.", court: "Regroupez-vous : trois coups, soignez"}
+      dps: {long: "Méga Foudre (Thunder III) : un cercle à partager, posé sur un joueur, frappe trois fois de suite. Rejoignez-le et ne bougez plus avant le troisième coup.", court: "Regroupez-vous : trois coups"}
+
+  # --- griffon de foudre
+  grif-etincelle:
+    titre: "Le coup de groupe, et le bord dangereux"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 36}
+      roles: {tank: [[50, 40]], soin: [[50, 66]], dps: [[41, 56], [59, 56]]}
+    consignes:
+      tank: {long: "Étincelle de foudre (Thunderspark) blesse tout le groupe. La première fois, elle entoure aussi la salle de foudre pour tout le combat : ne touchez plus le bord, il vous ferait perdre beaucoup de PV pendant un moment.", court: "Coup de groupe ; évitez le bord"}
+      soin: {long: "Étincelle de foudre (Thunderspark) blesse tout le groupe : soignez. La première fois, elle entoure aussi la salle de foudre pour tout le combat : ne touchez plus le bord. Celui qui y touche perd beaucoup de PV pendant un moment, et Guérison (Esuna) ne retire pas cet effet d'après un guide.", court: "Soignez ; évitez le bord"}
+      dps: {long: "Étincelle de foudre (Thunderspark) blesse tout le groupe. La première fois, elle entoure aussi la salle de foudre pour tout le combat : ne touchez plus le bord, il vous ferait perdre beaucoup de PV pendant un moment.", court: "Coup de groupe ; évitez le bord"}
+
+  grif-voltage:
+    titre: "Les cercles qui laissent des orbes"
+    quand: "Avant chaque série de lignes, ou presque"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 38, y: 42, r: 6}
+        - {forme: cercle, x: 62, y: 60, r: 6}
+        - {forme: cercle, x: 42, y: 65, r: 6}
+      roles: {tank: [[50, 36]], soin: [[32, 54]], dps: [[63, 44], [52, 68]]}
+      fleches: [[56, 48, 61, 45], [44, 52, 36, 54]]
+    consignes:
+      tous: {long: "Haut voltage (High Volts) : chacun porte un cercle qui le suit, et trois autres apparaissent au sol. Écartez-vous les uns des autres et sortez des cercles au sol. Une orbe de foudre reste à la place de chacun des trois : retenez où elles sont, elles servent à l'attaque suivante.", court: "Écartez-vous ; repérez les orbes"}
+
+  grif-rugissement:
+    titre: "Le réseau de lignes"
+    quand: "Juste après les orbes, souvent deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 27}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 7}
+        - {forme: bande, x1: 27, y1: 44, x2: 73, y2: 44, largeur: 7}
+        - {forme: bande, x1: 27, y1: 60, x2: 73, y2: 60, largeur: 7}
+      objets: [{x: 38, y: 44, etiquette: "orbe"}, {x: 62, y: 60, etiquette: "orbe"}]
+      surs: [{x: 39, y: 52, r: 4}, {x: 61, y: 52, r: 4}]
+      roles: {tank: [[59, 52]], soin: [[33, 52]], dps: [[41, 52], [67, 52]]}
+    consignes:
+      tous: {long: "Rugissement foudroyant (Thundering Roar) : le boss saute au bord de la salle. De minces éclairs partent de lui et de chaque orbe : ils montrent où des lignes vont frapper. Regardez d'abord ceux du boss, puis ceux des orbes, et placez-vous dans un espace que rien ne traverse. Le boss recommence souvent aussitôt depuis un autre bord : cherchez une nouvelle place.", court: "Entre les lignes, puis recommencez"}
+
+  grif-serres:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    consignes:
+      tank: {long: "Serres dorées (Golden Talons) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Serres dorées (Golden Talons) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Serres dorées (Golden Talons) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  grif-chute:
+    titre: "La charge qui repousse"
+    quand: "Quand le boss s'envole au bord de la salle"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 27, y: 50}
+      dangers:
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 12}
+      surs: [{x: 50, y: 41, r: 3}, {x: 50, y: 59, r: 3}]
+      fleches: [[50, 40, 50, 31], [50, 60, 50, 69]]
+      roles: {tank: [[46, 41]], soin: [[46, 59]], dps: [[54, 41], [54, 59]]}
+    consignes:
+      tous: {long: "Chute fulgurante (Fulgurous Fall) : le boss va traverser la salle en ligne droite et repousser tout le monde de part et d'autre de cette ligne. Sortez de la ligne, mais restez tout près d'elle, vers le milieu de la salle : trop près du bord, vous seriez poussé dans la foudre. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) empêchent la poussée.", court: "Juste à côté de la ligne, au milieu"}
+
+  grif-chute-suite:
+    titre: "La seconde ligne, puis les orbes"
+    quand: "Aussitôt après la charge"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 22}
+      surs: [{x: 34, y: 50, r: 5}, {x: 66, y: 50, r: 5}]
+      fleches: [[46, 34, 37, 40], [54, 34, 63, 40], [46, 66, 37, 60], [54, 66, 63, 60]]
+      roles: {tank: [[36, 42]], soin: [[36, 58]], dps: [[64, 42], [64, 58]]}
+    consignes:
+      tous: {long: "Dès que vous avez été repoussé, une seconde ligne, plus large, coupe la première à angle droit : marchez tout de suite sur le côté pour en sortir. De nouvelles orbes apparaissent, et le boss relance Rugissement foudroyant (Thundering Roar), cette fois depuis le centre d'après un guide : cherchez l'espace que les lignes ne traversent pas.", court: "Sortez de la ligne, puis lisez les orbes"}
+
+  grif-tempete:
+    titre: "Le tourbillon qui fait le tour"
+    quand: "Après la Chute fulgurante"
+    fiab: V
+    source: "sources/game/instances-sillage-brumeux.md#sillage-brumeux-normal"
+    schema:
+      boss: {x: 27, y: 50}
+      dangers:
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 12}
+      objets: [{x: 80, y: 50, etiquette: "tourbillon"}]
+      fleches: [[79, 55, 71, 71]]
+      surs: [{x: 50, y: 36, r: 5}, {x: 50, y: 64, r: 5}]
+      roles: {tank: [[42, 36]], soin: [[42, 64]], dps: [[58, 36], [58, 64]]}
+    consignes:
+      tous: {long: "Tempête voltaïque (Storm Surge) : le boss trace une ligne en travers de la salle ; sortez-en. Un tourbillon de foudre naît en face de lui et tourne autour de la salle. Suivent Haut voltage (High Volts), puis deux Rugissement foudroyant (Thundering Roar) : le tourbillon s'arrête alors et lance lui aussi une ligne, comme une orbe de plus. Vérifiez toujours où il est avant de choisir votre place.", court: "Le tourbillon compte comme une orbe"}
