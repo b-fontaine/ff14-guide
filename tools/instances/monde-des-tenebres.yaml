@@ -1,0 +1,570 @@
+# La Tour de Cristal - Monde des Ténèbres (The World of Darkness) : raid en alliance de A Realm Reborn,
+# 24 joueurs en trois équipes de 8 (A, B, C), niveau 50, niveau d'objet 90. Une seule version : clé `normal`.
+# Sources : sources/game/instances-monde-des-tenebres.md (mdt-noms, -mission, -deblocage, -patchs, -salles, -oeil,
+# -angra, -cous, -dragon, -gueules, -cerbere, -nuage, -limites).
+# Aucune refonte dans les notes officielles (2.5 à 7.58) : seuls des indices visuels ont changé en 6.1 et 6.2.
+# Le raid ne synchronise pas le niveau d'objet, mais ses mécaniques comptent encore (CGW) : la fiche les décrit toutes.
+# Sept rencontres : les objectifs du jeu nomment quatre boss et trois passages à « franchir » (îlet de l'Œil, îlet
+# des Cous, îlet des Gueules), saisis avec `passage: true` ; leurs noms sont ceux des repères de la carte.
+# Une seule carte, l1r3/00 (2048 × 2048). Positions en % de l'image, relevées à l'œil sur la carte.
+# Trajet (fiab ?) : aucune source ne le décrit ; il suit les couloirs de la carte dans l'ordre des objectifs. Les segments
+# 11 → 12 → 13 (plates-formes des Gueules, disjointes) et 15 → 16 (vers le Trou noir, que la carte ne relie à rien)
+# figurent un saut ou un transport, pas un couloir.
+# Salles des passages : nommées par les objectifs et par la carte ([O]). Salles des boss : déduites de l'ordre des
+# objectifs et du chemin unique ([?], ancre mdt-salles) : Angra Mainyu au Belvédère, le dragon au Terrain de chasse,
+# Cerbère au Plutonium, le Nuage de Ténèbres au Trou noir.
+# Consignes par équipe (`equipes`) : seulement là où les sources donnent à A, B et C une tâche propre (plates-formes
+# des Gueules, méthode « A, B, C » de Cerbère, nuages palpitants).
+# Schémas : indicatifs, en % du recadrage de la salle. Places des équipes, côté des couleurs, orientation : [?].
+# Dans une alliance, chaque équipe n'a qu'un tank : « le tank qui tient le boss » est l'un des trois.
+brouillon: true
+slug: monde-des-tenebres
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 111
+    deblocage:
+      - texte: "Chaque équipe compte 1 tank, 2 soigneurs et 5 DPS. C'est le troisième et dernier raid de la Tour de Cristal, une série que l'épopée oblige à finir depuis le patch 5.3."
+        fiab: O
+        source: "sources/game/instances-monde-des-tenebres.md#mdt-deblocage"
+      - texte: "Il faut d'abord avoir fini le deuxième raid, La Tour de Cristal - Tour de Syrcus (Syrcus Tower). Rammbroes donne alors la quête à Mor Dhona ; elle ne demande que de parler à deux personnages avant d'entrer."
+        fiab: V
+        source: "sources/game/instances-monde-des-tenebres.md#mdt-deblocage"
+      - {quete: 66030}
+      - texte: "Niveau 50 et niveau d'objet moyen de 90 au moins. On s'inscrit par l'Outil de mission."
+        fiab: O
+        source: "sources/game/instances-monde-des-tenebres.md#mdt-deblocage"
+    trajet:
+      points:
+        - [50.0, 93.7]   # 0 La Marée noire : entrée, au sud
+        - [42.5, 87.4]   # 1 Îlet de l'Œil
+        - [35.4, 88.0]
+        - [35.6, 78.8]   # 3 Le Belvédère : Angra Mainyu
+        - [57.2, 79.1]
+        - [57.2, 75.8]
+        - [62.6, 75.8]   # 6 Îlet des Cous
+        - [69.4, 75.8]
+        - [69.4, 67.5]   # 8 Terrain de chasse : dragon à cinq têtes
+        - [54.5, 67.5]
+        - [51.4, 65.4]
+        - [49.9, 61.0]   # 11 bout du couloir, au pied des plates-formes
+        - [49.9, 52.9]   # 12 Îlet des Gueules
+        - [49.9, 43.0]
+        - [49.9, 30.7]   # 14 Plutonium : Cerbère
+        - [49.9, 19.7]   # 15 Les Limbes
+        - [20.7, 10.8]   # 16 Le Trou noir : Nuage de Ténèbres
+      consignes:
+        tous: "Un seul chemin, sans embranchement : trois salles d'ennemis à « franchir » (les îlets de l'Œil, des Cous et des Gueules) alternent avec les boss. Aux Gueules, chaque équipe saute sur sa propre plate-forme ; d'après un guide, des cercles lumineux mènent ensuite à l'escalier de la salle suivante. La dernière salle, le Trou noir, est à part sur la carte."
+      fiab: "?"   # tracé déduit de la carte et de l'ordre des objectifs ; aucune source ne décrit le trajet
+      source: "sources/game/instances-monde-des-tenebres.md#mdt-salles"
+    boss:
+      - id: oeil
+        passage: true
+        nom: {fr: "l'îlet de l'Œil", en: "The Eye"}
+        salle: {x: 42.5, y: 87.4, cote: 8}
+        point: 1
+        phases: [essentiel-raid, oeil-garms, oeil-suite]
+      - id: angra-mainyu
+        nom: {fr: "Angra Mainyu", en: "Angra Mainyu"}
+        salle: {x: 35.4, y: 78.8, cote: 8}
+        point: 3
+        parties:
+          - titre: "L'essentiel"
+            phases: [angra-essentiel]
+          - titre: "Le combat"
+            phases: [angra-placement, angra-vision, angra-regard, angra-cercles, angra-sabliers, angra-daevas]
+      - id: cous
+        passage: true
+        nom: {fr: "l'îlet des Cous", en: "The Nape"}
+        salle: {x: 62.6, y: 75.8, cote: 8}
+        point: 6
+        phases: [cous-scylla, cous-clone]
+      - id: dragon-a-cinq-tetes
+        nom: {fr: "dragon à cinq têtes", en: "Five-headed Dragon"}
+        salle: {x: 69.1, y: 67.8, cote: 8}
+        point: 8
+        parties:
+          - titre: "L'essentiel"
+            phases: [dragon-essentiel]
+          - titre: "Le combat"
+            phases: [dragon-placement, dragon-glace, dragon-poison, dragon-proeminences, dragon-draguepe, dragon-marques, dragon-dissonance, dragon-canicule]
+      - id: gueules
+        passage: true
+        nom: {fr: "l'îlet des Gueules", en: "The Jaws"}
+        salle: {x: 49.9, y: 52.3, cote: 13}
+        point: 12
+        phases: [gueules-equipes, gueules-aspiration, gueules-onde, gueules-soldat]
+      - id: cerbere
+        nom: {fr: "Cerbère", en: "Cerberus"}
+        salle: {x: 49.9, y: 30.7, cote: 9}
+        point: 14
+        parties:
+          - titre: "L'essentiel"
+            phases: [cerbere-essentiel]
+          - titre: "Le combat"
+            phases: [cerbere-attaques, cerbere-mini, cerbere-ventre, cerbere-chaines, cerbere-tue-loups, cerbere-repartition, cerbere-ululement]
+      - id: nuage-de-tenebres
+        nom: {fr: "Nuage de Ténèbres", en: "Cloud of Darkness"}
+        salle: {x: 20.7, y: 10.8, cote: 8}
+        point: 16
+        parties:
+          - titre: "L'essentiel"
+            phases: [nuage-essentiel]
+          - titre: "Le combat"
+            phases: [nuage-placement, nuage-rayon-zero, nuage-rayon-penetrant, nuage-cometes, nuage-nuages, nuage-rodeurs, nuage-palpitants]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre son équipe"
+    quand: "Avant d'entrer"
+    fiab: R
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-mission"
+    consignes:
+      tank: {long: "Vous êtes le seul tank de votre équipe, et il y a trois équipes, A, B et C. D'après le wiki, les trois tanks gardent active leur posture de tank (l'action qui attire les ennemis sur eux). Ce raid pardonne moins que les deux premiers de la série : d'après le wiki, la plupart de ses mécaniques doivent encore être jouées correctement, et certaines font recommencer le combat à toute l'alliance.", court: "Posture active ; les mécaniques comptent"}
+      soin: {long: "Trois équipes de 8 : A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un nuage par équipe) : restez avec la vôtre et soignez-la d'abord. Ce raid pardonne moins que les deux premiers de la série : d'après le wiki, la plupart de ses mécaniques doivent encore être jouées correctement, et certaines font recommencer le combat à toute l'alliance.", court: "Restez avec votre équipe, soignez-la"}
+      dps: {long: "Trois équipes de 8 : A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un nuage par équipe) : restez avec la vôtre et faites comme elle. Ce raid pardonne moins que les deux premiers de la série : d'après le wiki, la plupart de ses mécaniques doivent encore être jouées correctement, et certaines font recommencer le combat à toute l'alliance.", court: "Restez avec votre équipe"}
+
+  # --- l'îlet de l'Œil
+  oeil-garms:
+    titre: "Les trois garms"
+    quand: "Premier groupe d'ennemis"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-oeil"
+    consignes:
+      tank: {long: "Trois garms : rassemblez-les. Ils ont deux incantations, qu'on peut interrompre. Voix du bélier (the Ram's Voice) frappe autour du garm : éloignez-vous. Voix du dragon (the Dragon's Voice) frappe en anneau et épargne le pied du garm : collez-vous à lui. Aucune des deux n'est annoncée au sol. Trois grandes zones restent au sol et brûlent ceux qui y entrent : restez en dehors.", court: "Bélier : loin. Dragon : collé au garm"}
+      soin: {long: "Trois garms, que les tanks rassemblent. Voix du bélier (the Ram's Voice) frappe autour du garm : éloignez-vous. Voix du dragon (the Dragon's Voice) frappe en anneau et épargne le pied du garm : collez-vous à lui. Aucune des deux n'est annoncée au sol. Trois grandes zones restent au sol et infligent Brûlure à ceux qui y entrent : restez en dehors.", court: "Bélier : loin. Dragon : collé au garm"}
+      dps: {long: "Trois garms, que les tanks rassemblent. Voix du bélier (the Ram's Voice) frappe autour du garm : éloignez-vous. Voix du dragon (the Dragon's Voice) frappe en anneau et épargne le pied du garm : collez-vous à lui. Aucune des deux n'est annoncée au sol ; si votre job a une action qui interrompt une incantation, servez-vous-en. Trois grandes zones restent au sol et infligent Brûlure : restez en dehors. Évitez aussi le petit cône d'Absorption de l'âme (Marrow Drain).", court: "Bélier : loin. Dragon : collé au garm"}
+
+  oeil-suite:
+    titre: "La seconde vague"
+    quand: "Après les garms"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-oeil"
+    consignes:
+      tank: {long: "Un dragon à deux têtes arrive avec des shinobis sacrifiés et des kunoichis sacrifiées, sans mécanique particulière : rassemblez-les au centre.", court: "Rassemblez tout au centre"}
+      soin: {long: "Un dragon à deux têtes arrive avec des shinobis sacrifiés et des kunoichis sacrifiées, sans mécanique particulière : les tanks les rassemblent, soignez les tanks.", court: "Ennemis rassemblés : soignez les tanks"}
+      dps: {long: "Un dragon à deux têtes arrive avec des shinobis sacrifiés et des kunoichis sacrifiées, sans mécanique particulière : une fois rassemblés par les tanks, frappez-les avec vos attaques de zone.", court: "Attaques de zone sur le paquet"}
+
+  # --- Angra Mainyu
+  angra-essentiel:
+    titre: "Angra Mainyu en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    consignes:
+      tous: {long: "1) Le sol se partage en deux couleurs, rouge et blanc : à chaque fois, changez de couleur par rapport à la fois précédente. 2) Quand le boss incante Regard mortel (Mortal Gaze), tournez-lui le dos jusqu'à la fin de l'incantation. 3) Quand un joueur se retrouve immobilisé au milieu d'un grand cercle, sortez de ce cercle. Et ne restez jamais devant le boss.", court: "Changer de couleur ; dos au Regard"}
+
+  angra-placement:
+    titre: "Où se mettre"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 14, largeur: 9}
+      roles: {tank: [[50, 34]], soin: [[36, 66], [64, 66]], dps: [[40, 56], [60, 56]]}
+    consignes:
+      tank: {long: "Un seul tank tient Angra Mainyu, au milieu de la salle et dos au groupe : le boss tire un rayon en ligne droite devant lui. D'après un guide, il faut le garder au milieu parce que la ligne qui partage le sol en deux couleurs passe par lui : près d'un mur, une des deux couleurs deviendrait hors d'atteinte.", court: "Boss au milieu, dos au groupe"}
+      soin: {long: "Ne vous tenez jamais devant le boss : il tire un rayon en ligne droite devant lui. Seul le tank qui le tient reste de ce côté.", court: "Jamais devant le boss"}
+      dps: {long: "Ne vous tenez jamais devant le boss : il tire un rayon en ligne droite devant lui. Seul le tank qui le tient reste de ce côté.", court: "Jamais devant le boss"}
+
+  angra-vision:
+    titre: "Vision double : changer de couleur"
+    quand: "Peu après le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 26, y: 50, etiquette: "une couleur"}
+        - {x: 74, y: 50, etiquette: "l'autre"}
+      fleches: [[36, 62, 64, 62]]
+    consignes:
+      tous: {long: "Vision double (Double Vision) : tout le sol se partage en deux moitiés, une rouge et une blanche, et on ne peut pas l'éviter. Chaque couleur vous donne un effet qui se cumule si vous reprenez la même : Marque de la fureur pour le rouge, Marque de la désolation pour le blanc. La première fois, peu importe la couleur. Ensuite, changez de moitié à chaque fois : rouge, blanc, rouge… Deux fois de suite la même couleur fait déjà mal ; trois fois de suite tue, d'après les guides. La ligne de partage passe par le boss, dans l'axe de son regard : restez près d'elle pour n'avoir que quelques pas à faire.", court: "Changez de couleur à chaque fois"}
+
+  angra-regard:
+    titre: "Regard mortel : tourner le dos"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    consignes:
+      tous: {long: "Regard mortel (Mortal Gaze) : pendant l'incantation, tournez votre personnage dos au boss, et ne vous retournez qu'une fois l'incantation finie. Si vous le regardiez, vous recevez Glas (Doom), qui tue au bout d'une dizaine de secondes : courez alors vous placer sur le cercle lumineux au sol. Il y a quatre emplacements et un seul est allumé à la fois ; il change de place.", court: "Dos au boss ; Glas : cercle lumineux"}
+
+  angra-cercles:
+    titre: "Brasier niveau 100 et Mort niveau 150"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    consignes:
+      tous: {long: "Brasier niveau 100 (Level 100 Flare) et Mort niveau 150 (Level 150 Death) se jouent de la même façon. Un joueur est immobilisé au centre d'un grand cercle (rouge orangé pour le Brasier, violet pour la Mort) et des joueurs proches lui sont reliés par un trait. Si vous êtes immobilisé, il n'y a rien à faire. Sinon, sortez du cercle. Selon les guides, tout dépend du nombre de joueurs restés dans le cercle (un nombre pair pour le Brasier, un multiple de trois pour la Mort, qui tue) : le plus simple est que tout le monde en sorte.", court: "Sortez du grand cercle"}
+
+  angra-sabliers:
+    titre: "Les sabliers de la mort"
+    quand: "Deux fois dans le combat d'après un guide"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 36}
+      objets:
+        - {x: 50, y: 16, etiquette: "sablier"}
+        - {x: 84, y: 50, etiquette: "sablier"}
+        - {x: 50, y: 84, etiquette: "sablier"}
+        - {x: 16, y: 50, etiquette: "sablier"}
+    consignes:
+      tank: {long: "Quatre sabliers de la mort (Final Hourglass) apparaissent au bord de la salle, et une grande part de la salle s'allume et se met à tourner. Il faut tuer les quatre sabliers. Quand la part s'arrête, sortez-en aussitôt : ceux qui y restent sont immobilisés puis tués. Si les sabliers ne sont pas tous tués à temps, la part s'arrête quand même et, d'après un guide, on ne peut plus en sortir.", court: "Sabliers ; hors de la part allumée"}
+      soin: {long: "Quatre sabliers de la mort (Final Hourglass) apparaissent au bord de la salle, et une grande part de la salle s'allume et se met à tourner. Les DPS tuent les sabliers. Quand la part s'arrête, sortez-en aussitôt : ceux qui y restent sont immobilisés puis tués.", court: "Sortez de la part allumée"}
+      dps: {long: "Quatre sabliers de la mort (Final Hourglass) apparaissent au bord de la salle, et une grande part de la salle s'allume et se met à tourner. Laissez le boss et tuez les quatre sabliers, vite : s'ils sont tous morts à temps, la part s'arrête et vous avez encore le temps d'en sortir ; sinon, d'après un guide, tous ceux qui s'y trouvent meurent. Dans tous les cas, ne restez pas dans la part allumée quand elle s'arrête.", court: "Tuez les 4 sabliers, vite"}
+
+  angra-daevas:
+    titre: "Les daevas"
+    quand: "Après les sabliers d'après un guide"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-angra"
+    consignes:
+      tank: {long: "Des daevas d'Angra Mainyu apparaissent (deux d'après les guides) : les tanks qui ne tiennent pas le boss les prennent. D'après le wiki, les laisser en vie coûte de gros dégâts à tout le raid.", court: "Autres tanks : prenez les daevas"}
+      soin: {long: "Des daevas d'Angra Mainyu apparaissent : ils sont pris par les tanks qui ne tiennent pas le boss. D'après le wiki, les laisser en vie coûte de gros dégâts à tout le raid.", court: "Daevas : soignez leurs tanks"}
+      dps: {long: "Des daevas d'Angra Mainyu apparaissent : laissez le boss et tuez-les d'abord. D'après le wiki, les laisser en vie coûte de gros dégâts à tout le raid. D'après un guide, on peut les étourdir quand ils incantent Paralysie.", court: "Tuez les daevas avant le boss"}
+
+  # --- l'îlet des Cous
+  cous-scylla:
+    titre: "La reine Scylla et les portes"
+    quand: "Premier groupe d'ennemis"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cous"
+    consignes:
+      tank: {long: "La reine Scylla attend au centre. Elle incante Brasier ancien (Ancient Flare), de gros dégâts sur tout le raid : interrompez l'incantation si votre job a une action pour cela. Peu après, six portes interdites (Forbidden Gate) apparaissent sur les côtés et incantent lentement Appel du néant (Void Call) : chaque porte qui va au bout fait venir un ennemi de plus, un Thor, à prendre.", court: "Interrompez Brasier ancien"}
+      soin: {long: "La reine Scylla incante Brasier ancien (Ancient Flare), de gros dégâts sur tout le raid si personne ne l'interrompt : soignez alors tout le monde. Six portes interdites apparaissent sur les côtés ; celles qui finissent leur incantation font venir un ennemi de plus.", court: "Brasier ancien : soignez le raid"}
+      dps: {long: "La reine Scylla incante Brasier ancien (Ancient Flare), de gros dégâts sur tout le raid : interrompez l'incantation si votre job a une action pour cela. Peu après, six portes interdites (Forbidden Gate) apparaissent sur les côtés, trois de chaque côté, et incantent lentement Appel du néant (Void Call). Tuez-en le plus possible avant la fin : chaque porte qui va au bout fait venir un ennemi de plus.", court: "Tuez les portes interdites"}
+
+  cous-clone:
+    titre: "Le faux coffre"
+    quand: "Après la reine Scylla"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cous"
+    consignes:
+      tank: {long: "Un coffre apparaît au milieu : c'est un piège. Dès qu'un joueur le touche, il devient un clone de Xande, qui incante Méga Séisme ancien (Ancient Quaga) : à interrompre, comme le Brasier de Scylla. Six nouvelles portes interdites apparaissent ; d'après le wiki, deux sont plus grandes et font venir un ennemi plus gênant, un Jörmungand.", court: "Coffre piégé : clone de Xande"}
+      soin: {long: "Un coffre apparaît au milieu : c'est un piège, il devient un clone de Xande dès qu'on le touche. Son Méga Séisme ancien (Ancient Quaga) blesse tout le raid s'il n'est pas interrompu. Six nouvelles portes interdites apparaissent.", court: "Méga Séisme : soignez le raid"}
+      dps: {long: "Un coffre apparaît au milieu : c'est un piège, il devient un clone de Xande dès qu'on le touche. Interrompez son Méga Séisme ancien (Ancient Quaga) si vous le pouvez. Six nouvelles portes interdites apparaissent : d'après le wiki, deux sont plus grandes et font venir un ennemi plus gênant si elles vont au bout ; un autre guide demande de détruire au moins celle du centre.", court: "Clone de Xande, puis les portes"}
+
+  # --- dragon à cinq têtes
+  dragon-essentiel:
+    titre: "Le dragon en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tous: {long: "1) Quand le dragon incante longuement Dissonance (Discordance), ses têtes deviennent des cibles : tout le monde les tue, sinon c'est l'échec pour toute l'alliance. 2) Tuez tout ce qui apparaît (boules, gluants) avant de revenir au dragon. 3) Quand il lance Canicule (Heat Wave), ne faites plus rien du tout pendant cinq secondes : ni attaque, ni soin, ni déplacement.", court: "Dissonance : tuez les têtes"}
+
+  dragon-placement:
+    titre: "Où se mettre"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cone, x: 50, y: 24, angle: 0, ouverture: 90, rayon: 22}
+      roles: {tank: [[50, 14]], soin: [[38, 64], [62, 64]], dps: [[40, 40], [60, 40]]}
+    consignes:
+      tank: {long: "Emmenez le dragon au bord de la salle (au nord, d'après un guide) et tenez-le dos au groupe : son Souffle blanc (White Breath) est un grand cône devant lui, et au milieu de la salle il gênerait tout le monde.", court: "Dragon au bord, dos au groupe"}
+      soin: {long: "Les tanks tiennent le dragon au bord de la salle, dos au groupe. Restez derrière lui ou sur ses côtés : son Souffle blanc (White Breath) est un grand cône devant lui.", court: "Jamais devant le dragon"}
+      dps: {long: "Les tanks tiennent le dragon au bord de la salle, dos au groupe. Restez derrière lui ou sur ses côtés : son Souffle blanc (White Breath) est un grand cône devant lui.", court: "Jamais devant le dragon"}
+
+  dragon-glace:
+    titre: "Les cercles de glace"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tous: {long: "Un cercle blanc, givré, apparaît au sol : éloignez-vous franchement, sans passer devant le dragon. Le cercle s'agrandit ensuite, deux fois d'après un guide, et il peut y en avoir plusieurs. Y entrer vous inflige Congélation : plusieurs secondes sans pouvoir bouger ni agir.", court: "Cercle de glace : il grandit, fuyez"}
+
+  dragon-poison:
+    titre: "La flaque de poison et les gluants"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tank: {long: "Une attaque laisse au sol une flaque de poison, d'où sort un gluant de poison (Poison Slime). Il faut le tuer vite. En mourant, il donne Résistance au poison accrue aux joueurs proches : l'un d'eux va alors se tenir dans la flaque, ce qui empêche d'autres gluants d'en sortir. Si on laisse faire, les guides annoncent un gluant toxique (Toxic Slime), qui réduit le raid au silence et explose.", court: "Tuez le gluant, puis flaque occupée"}
+      soin: {long: "Une attaque laisse au sol une flaque de poison, d'où sort un gluant de poison. En mourant, il donne Résistance au poison accrue aux joueurs proches : l'un d'eux va alors se tenir dans la flaque pour empêcher d'autres gluants d'en sortir. Soignez ce joueur. Si on laisse faire, les guides annoncent un gluant toxique, qui réduit le raid au silence (plus de sorts) et explose.", court: "Soignez le joueur dans la flaque"}
+      dps: {long: "Une attaque laisse au sol une flaque de poison, d'où sort un gluant de poison (Poison Slime). Tuez-le vite, en restant près de lui : en mourant, il donne Résistance au poison accrue aux joueurs proches. Si vous l'avez reçue, allez vous tenir dans la flaque : cela empêche d'autres gluants d'en sortir. Si on laisse faire, les guides annoncent un gluant toxique (Toxic Slime), qui réduit le raid au silence et explose.", court: "Tuez le gluant, puis dans la flaque"}
+
+  dragon-proeminences:
+    titre: "Les proéminences"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tank: {long: "Des cercles rouges au sol, puis des boules : ce sont des proéminences (Prominence). Sortez des cercles. Les DPS doivent tuer les boules avant qu'elles n'explosent (Irradiation, Radiance), ce qui blesse tout le raid.", court: "Sortez des cercles rouges"}
+      soin: {long: "Des cercles rouges au sol, puis des boules : ce sont des proéminences (Prominence). Chaque boule qui explose (Irradiation, Radiance) blesse tout le raid et le rend plus fragile : une explosion se rattrape, plusieurs peuvent faire échouer. Soignez tout le monde.", court: "Boule qui explose : soignez le raid"}
+      dps: {long: "Des cercles rouges au sol, puis des boules : ce sont des proéminences (Prominence). Laissez le dragon et tuez-les aussitôt, avant qu'elles n'explosent (Irradiation, Radiance) : chaque explosion blesse tout le raid et le rend plus fragile.", court: "Tuez les boules avant l'explosion"}
+
+  dragon-draguepe:
+    titre: "La draguêpe de feu"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tous: {long: "Un cercle de feu apparaît et une draguêpe de feu (Dragonfire Fly) en sort. On ne peut pas la cibler. Elle se relie à un joueur par un trait et lui inflige un effet qui s'aggrave, jusqu'à le tuer. Si le trait est sur vous, courez toucher un autre joueur : le trait passe sur lui. On se le repasse ainsi de joueur en joueur jusqu'à ce que la draguêpe disparaisse. D'après un guide, celui qui vient de le donner ne peut pas le reprendre pendant 30 secondes.", court: "Trait de feu : passez-le à un voisin"}
+
+  dragon-marques:
+    titre: "Les deux marques"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tous: {long: "Deux marques au-dessus de la tête d'un joueur, à ne pas confondre. La première (un repère bleu ou violet selon les guides) annonce un éclair dont les dégâts se partagent : quelques joueurs, trois à cinq, se regroupent sur le joueur marqué, sinon il prend seul de quoi le tuer. La seconde (un repère qui tourne, en forme de soleil d'après un guide) demande l'inverse : le joueur marqué va au bord, loin de tous, et les autres s'écartent de lui.", court: "Une marque regroupe, l'autre écarte"}
+
+  dragon-dissonance:
+    titre: "Dissonance : tuer les têtes"
+    quand: "Une ou deux fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    schema:
+      boss: {x: 50, y: 24}
+      objets:
+        - {x: 50, y: 36, etiquette: "têtes"}
+      roles: {tank: [[50, 14]], soin: [[38, 66], [62, 66]], dps: [[34, 50], [66, 50]]}
+    consignes:
+      tank: {long: "Le dragon incante Dissonance (Discordance), 25 secondes : ses têtes deviennent des cibles à part. Frappez-les avec vos attaques de zone. Il faut les tuer avant la fin de l'incantation, sinon toute l'alliance meurt.", court: "Attaques de zone sur les têtes"}
+      soin: {long: "Le dragon incante Dissonance (Discordance), 25 secondes : ses têtes deviennent des cibles à part, que tout le monde doit tuer avant la fin de l'incantation, sinon toute l'alliance meurt. Si personne n'est en danger, aidez à frapper les têtes.", court: "Aidez à tuer les têtes"}
+      dps: {long: "Le dragon incante Dissonance (Discordance), 25 secondes : ses têtes deviennent des cibles à part. Laissez tout le reste et tuez-les, avec vos attaques de zone (un guide conseille de viser la tête du milieu pour toucher les autres). Si elles ne sont pas mortes à la fin de l'incantation, toute l'alliance meurt. Cela revient en général une seconde fois.", court: "Tout sur les têtes, en zone"}
+
+  dragon-canicule:
+    titre: "Canicule : ne plus rien faire"
+    quand: "Quand la vie du dragon est basse d'après le wiki"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-dragon"
+    consignes:
+      tank: {long: "Canicule (Heat Wave) donne à tout le raid l'effet Pyromanie pendant cinq secondes : chaque action vous blesse, et d'après deux guides chaque déplacement aussi. Arrêtez tout : ne frappez plus, ne bougez plus, jusqu'à ce que l'effet disparaisse.", court: "Pyromanie : ne faites plus rien"}
+      soin: {long: "Canicule (Heat Wave) donne à tout le raid l'effet Pyromanie pendant cinq secondes : chaque action vous blesse, et d'après deux guides chaque déplacement aussi. Arrêtez tout, soins compris, sauf urgence pour le tank : chaque sort lancé vous coûte de la vie.", court: "Pyromanie : ne faites plus rien"}
+      dps: {long: "Canicule (Heat Wave) donne à tout le raid l'effet Pyromanie pendant cinq secondes : chaque action vous blesse, et d'après deux guides chaque déplacement aussi. Arrêtez tout : ne frappez plus, ne bougez plus, jusqu'à ce que l'effet disparaisse. Les dégâts viennent très vite et peuvent vous tuer.", court: "Pyromanie : ne faites plus rien"}
+
+  # --- l'îlet des Gueules
+  gueules-equipes:
+    titre: "Une plate-forme par équipe"
+    quand: "À l'arrivée"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-gueules"
+    schema:
+      equipes: {A: [[26, 58]], B: [[50, 15]], C: [[73, 58]]}
+      objets:
+        - {x: 26, y: 70, etiquette: "gueule"}
+        - {x: 50, y: 27, etiquette: "gueule"}
+        - {x: 73, y: 70, etiquette: "gueule"}
+    consignes:
+      tank: {long: "Au bout du couloir, trois points lumineux au sol : chacun envoie une équipe sur une plate-forme ronde, isolée des deux autres, avec une gueule géante immobile en son centre. Prenez le point de votre équipe. La vie des gueules remonte quand elle arrive au bout, et d'après le wiki les trois s'égalisent : c'est normal, continuez à frapper la vôtre. D'après un guide, c'est la jauge rouge affichée avec les objectifs qui montre l'avancée.", court: "Votre plate-forme, votre gueule"}
+      soin: {long: "Au bout du couloir, trois points lumineux au sol : chacun envoie une équipe sur une plate-forme ronde, isolée des deux autres, avec une gueule géante immobile en son centre. Prenez le point de votre équipe : vous ne pourrez soigner qu'elle. Chaque plate-forme a un anneau en contrebas, où l'on peut tomber.", court: "Vous ne soignez que votre équipe"}
+      dps: {long: "Au bout du couloir, trois points lumineux au sol : chacun envoie une équipe sur une plate-forme ronde, isolée des deux autres, avec une gueule géante immobile en son centre. Prenez le point de votre équipe. La vie des gueules remonte quand elle arrive au bout, et d'après le wiki les trois s'égalisent : c'est normal, continuez à frapper la vôtre.", court: "Votre plate-forme, votre gueule"}
+    equipes:
+      A: {long: "Prenez le point lumineux de gauche : votre plate-forme est celle de gauche.", court: "plate-forme de gauche"}
+      B: {long: "Prenez le point lumineux du milieu : votre plate-forme est celle du milieu.", court: "plate-forme du milieu"}
+      C: {long: "Prenez le point lumineux de droite : votre plate-forme est celle de droite.", court: "plate-forme de droite"}
+
+  gueules-aspiration:
+    titre: "Le viseur : descendre d'un cran"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-gueules"
+    consignes:
+      tous: {long: "Un joueur reçoit un viseur : la gueule va se tourner vers lui et aspirer tout ce qui se trouve dans un large cône, sans rien afficher au sol. Si c'est vous, écartez-vous des autres et sautez sur l'anneau en contrebas. Sinon, allez du côté opposé au joueur marqué, sans quitter la plate-forme. Ceux qui sont aspirés sont recrachés en bas, et d'après le wiki cela renforce la gueule. Pour faire remonter ceux d'en bas, il faut qu'un joueur resté en haut se tienne sur le cercle lumineux qui s'allume sur la plate-forme : il active le tremplin. Allez-y dès que vous le voyez. S'il ne reste plus personne en haut dans toute l'alliance, le combat recommence.", court: "Viseur : sautez en bas. Cercle : montez"}
+
+  gueules-onde:
+    titre: "Onde de choc"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-gueules"
+    consignes:
+      tous: {long: "Onde de choc (Shockwave) : la gueule repousse tout le monde, assez loin pour vous jeter hors de la plate-forme. Pendant l'incantation, venez vous coller au centre, juste sous la gueule : de là, vous ne tombez pas. Les actions qui annulent les repoussements, Portée de bras (Arm's Length) ou Stoïcisme (Surecast), marchent aussi.", court: "Onde de choc : sous la gueule"}
+
+  gueules-soldat:
+    titre: "Le soldat sacrifié et le disque"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-gueules"
+    consignes:
+      tank: {long: "Un soldat sacrifié (Sacrificed Soldier) apparaît régulièrement sur votre plate-forme : prenez-le. Un disque jaune tournant se promène sur la plate-forme et blesse ceux qu'il touche : évitez-le. D'après un guide, tuer le soldat arrête le disque.", court: "Prenez le soldat ; évitez le disque"}
+      soin: {long: "Un soldat sacrifié apparaît régulièrement sur votre plate-forme, pris par votre tank. Un disque jaune tournant se promène sur la plate-forme et blesse ceux qu'il touche : évitez-le.", court: "Évitez le disque jaune"}
+      dps: {long: "Un soldat sacrifié (Sacrificed Soldier) apparaît régulièrement sur votre plate-forme : tuez-le, puis revenez à la gueule. Un disque jaune tournant se promène sur la plate-forme et blesse ceux qu'il touche : évitez-le. D'après un guide, tuer le soldat arrête le disque.", court: "Tuez le soldat ; évitez le disque"}
+
+  # --- Cerbère
+  cerbere-essentiel:
+    titre: "Cerbère en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tous: {long: "1) N'entrez jamais dans la flaque violette si votre personnage n'a pas été rapetissé (effet Mini) : Cerbère vous tuerait net. 2) Cerbère brise ses chaînes ; pour le renchaîner, une partie du groupe doit se faire rapetisser puis avaler, et tuer les parois de son estomac. Si personne ne vous a rien demandé, restez dehors. 3) Ne restez ni devant lui ni derrière lui, et restez près d'un coéquipier. Lisez le canal de discussion : le groupe annonce souvent qui fait quoi.", court: "Flaque violette interdite sans Mini"}
+
+  cerbere-attaques:
+    titre: "Ni devant, ni derrière"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 8, largeur: 16}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 20}
+      roles: {tank: [[50, 38]], soin: [[22, 46], [78, 46]], dps: [[32, 54], [68, 54]]}
+    consignes:
+      tank: {long: "Un seul tank tient Cerbère, dos au groupe. Il fonce par moments droit devant lui (Charge infernale, Hound out of Hell) et un guide lui prête un souffle en ligne devant lui : les autres joueurs n'ont rien à faire de ce côté. D'après un guide, mieux vaut le tenir près des piliers où l'on prend les chaînes.", court: "Cerbère dos au groupe"}
+      soin: {long: "Restez sur les flancs de Cerbère. Devant lui : sa Charge infernale (Hound out of Hell), une ruée en ligne droite dans la direction où il regarde, à surveiller quand il se tourne. Derrière lui : Queue ravageuse (Tail Blow), un cône.", court: "Sur ses flancs : ni devant, ni derrière"}
+      dps: {long: "Restez sur les flancs de Cerbère. Devant lui : sa Charge infernale (Hound out of Hell), une ruée en ligne droite dans la direction où il regarde, à surveiller quand il se tourne. Derrière lui : Queue ravageuse (Tail Blow), un cône.", court: "Sur ses flancs : ni devant, ni derrière"}
+
+  cerbere-mini:
+    titre: "Se faire rapetisser, puis avaler"
+    quand: "Quand Cerbère a brisé ses chaînes (vers 90 % de sa vie d'après un guide)"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tank: {long: "Cerbère brise ses chaînes : il frappe plus vite et plus fort tant qu'on ne l'a pas renchaîné. Un joueur marqué d'un viseur laisse à sa place un suc gastrique (Gastric Juice), puis un autre, marqué d'un grand cercle, laisse une flaque violette. Ne marchez pas dans la flaque : sans l'effet Mini, elle tue. Dans la plupart des groupes, les tanks restent dehors.", court: "Restez dehors, hors de la flaque"}
+      soin: {long: "Cerbère brise ses chaînes : il frappe plus vite et plus fort tant qu'on ne l'a pas renchaîné. Un joueur marqué d'un viseur laisse à sa place un suc gastrique (Gastric Juice), puis un autre, marqué d'un grand cercle, laisse une flaque violette. Ne marchez pas dans la flaque : sans l'effet Mini, elle tue. Si c'est à vous d'entrer (voir « Qui fait quoi »), faites comme les DPS : d'abord le suc gastrique, ensuite la flaque.", court: "Flaque violette : jamais sans Mini"}
+      dps: {long: "Cerbère brise ses chaînes. Un joueur marqué d'un viseur laisse à sa place un suc gastrique (Gastric Juice) : ne l'attaquez pas. Un autre joueur est marqué d'un grand cercle, qui laisse au sol une flaque violette ; si c'est vous, posez-la loin du suc gastrique. Pour entrer dans le ventre, dans cet ordre : 1) tenez-vous près du suc gastrique jusqu'à être rapetissé (effet Mini) ; 2) seulement alors, allez dans la flaque violette, où Cerbère vous avale. Dans la flaque sans l'effet Mini, vous mourez.", court: "1) suc gastrique 2) flaque violette"}
+
+  cerbere-ventre:
+    titre: "Dans le ventre"
+    quand: "Une fois avalé"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tank: {long: "Si vous êtes entré : des ennemis nommés « inconnu » (Unknown) s'y trouvent, prenez-les pendant que les DPS frappent les parois de l'estomac (Stomach Wall). Quand les parois sont détruites, tout le monde est recraché.", court: "Dedans : prenez les inconnus"}
+      soin: {long: "Si vous êtes entré : soignez ceux qui sont avec vous pendant qu'ils détruisent les parois de l'estomac (Stomach Wall). Quand elles sont détruites, tout le monde est recraché.", court: "Dedans : soignez le groupe avalé"}
+      dps: {long: "Dans le ventre, laissez les ennemis nommés « inconnu » (Unknown) et frappez seulement les parois de l'estomac (Stomach Wall), réparties sur le pourtour : elles n'attaquent pas. Quand elles sont détruites, tout le monde est recraché et Cerbère s'affaisse.", court: "Frappez les parois, rien d'autre"}
+
+  cerbere-chaines:
+    titre: "Remettre les chaînes"
+    quand: "Quand Cerbère s'affaisse"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tous: {long: "Cerbère s'affaisse et incante longuement Résurrection (Reawakening). Les joueurs restés dehors ont ce temps pour le renchaîner : allez à l'un des piliers de la salle, interagissez avec l'entrave qui s'y trouve (Magicked Fetters) pour prendre une chaîne, revenez à Cerbère sans traîner et interagissez avec l'une des deux entraves ouvertes (Open Fetters), de chaque côté de lui. Il faut fermer les deux. Si ce n'est pas fait à la fin de l'incantation, ses bonus de vitesse et de dégâts s'emballent et toute l'alliance meurt. D'après le wiki, s'il reste moins de cinq joueurs vivants dehors, Cerbère recrache tout de suite ceux qu'il a avalés, sans s'affaisser.", court: "Chaîne au pilier, puis sur Cerbère"}
+
+  cerbere-tue-loups:
+    titre: "Les tue-loups"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tank: {long: "Des tue-loups (Wolfsbane) apparaissent dehors au fil du combat. Les tanks qui ne tiennent pas Cerbère les prennent : d'après le wiki, leur attaque est un grand cône de poison, dangereux pour les autres rôles.", court: "Autres tanks : prenez les tue-loups"}
+      soin: {long: "Des tue-loups (Wolfsbane) apparaissent dehors au fil du combat, pris par les tanks qui ne tiennent pas Cerbère. Leur attaque est un grand cône de poison : ne restez pas devant eux.", court: "Pas devant les tue-loups"}
+      dps: {long: "Des tue-loups (Wolfsbane) apparaissent dehors au fil du combat. Si vous êtes resté dehors, tuez-les une fois qu'un tank les tient, sans vous mettre devant eux : leur attaque est un grand cône de poison. Laissés seuls, ils débordent le groupe.", court: "Dehors : tuez les tue-loups"}
+
+  cerbere-repartition:
+    titre: "Qui fait quoi : deux méthodes"
+    quand: "À lire dans le canal de discussion au début du combat"
+    fiab: R
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tank: {long: "Les groupes suivent l'une de deux méthodes, et l'annoncent d'habitude dans le canal de discussion. La plus courante aujourd'hui, d'après le wiki : tous les DPS se font avaler avec un seul soigneur, et les tanks restent dehors avec les autres soigneurs pour tenir Cerbère, prendre les tue-loups et remettre les chaînes. L'ancienne, « A, B, C », donne une tâche à chaque équipe (ci-dessous). Dans le doute, restez dehors.", court: "Dans le doute, restez dehors"}
+      soin: {long: "Les groupes suivent l'une de deux méthodes, et l'annoncent d'habitude dans le canal de discussion. La plus courante aujourd'hui, d'après le wiki : tous les DPS se font avaler avec un seul soigneur, les autres soigneurs restent dehors avec les tanks. L'ancienne, « A, B, C », donne une tâche à chaque équipe (ci-dessous). Dans le doute, restez dehors : il y faut des soigneurs, et quelqu'un pour les chaînes.", court: "Dans le doute, restez dehors"}
+      dps: {long: "Les groupes suivent l'une de deux méthodes, et l'annoncent d'habitude dans le canal de discussion. La plus courante aujourd'hui, d'après le wiki : tous les DPS se font avaler, avec un seul soigneur, pour détruire les parois au plus vite. L'ancienne, « A, B, C », donne une tâche à chaque équipe (ci-dessous). Si rien n'est annoncé et que vous découvrez le combat, vous pouvez rester dehors : tuez les tue-loups et aidez aux chaînes.", court: "Souvent : tous les DPS dans le ventre"}
+    equipes:
+      A: {long: "Si le groupe annonce « A, B, C » : votre équipe s'occupe des tue-loups (« A = adds », les ennemis en renfort).", court: "A, B, C : les tue-loups"}
+      B: {long: "Si le groupe annonce « A, B, C » : votre équipe se fait rapetisser puis avaler (« B = belly », le ventre).", court: "A, B, C : dans le ventre"}
+      C: {long: "Si le groupe annonce « A, B, C » : votre équipe tient Cerbère et remet les chaînes (« C = chains »).", court: "A, B, C : Cerbère et chaînes"}
+
+  cerbere-ululement:
+    titre: "Ululement : ne pas rester seul"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-cerbere"
+    consignes:
+      tous: {long: "Ululement (Ululation) vous donne l'effet Isolement, signalé d'après un guide par un gros orbe au-dessus de la tête. Tenez-vous tout près d'un autre joueur, de votre équipe d'après ce guide, avant la fin du compte à rebours. Sinon l'effet devient Hystérie : votre personnage court au hasard et vous n'en avez plus le contrôle pendant une quinzaine de secondes.", court: "Ululement : collez-vous à un voisin"}
+
+  # --- Nuage de Ténèbres
+  nuage-essentiel:
+    titre: "Le Nuage en quatre gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    consignes:
+      tous: {long: "1) Restez sur les bords de la salle, jamais au milieu ni en face du boss : il tire un énorme rayon à travers le centre chaque fois qu'il change de place. 2) Quand des cercles jaunes apparaissent au sol, il faut un joueur dans chacun avant que la comète ne tombe. 3) Quand de petits nuages flottent vers le boss, tout le monde les tue avant qu'ils ne l'atteignent. 4) Quand trois nuages apparaissent en triangle, courez dans le cadre de l'un d'eux avec votre équipe et tuez-le.", court: "Au bord ; cercles ; tuez les nuages"}
+
+  nuage-placement:
+    titre: "Où se mettre"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: bande, x1: 50, y1: 16, x2: 50, y2: 86, largeur: 28}
+      surs:
+        - {x: 24, y: 44, r: 9}
+        - {x: 76, y: 44, r: 9}
+      roles: {tank: [[50, 26]], soin: [[24, 46], [76, 46]], dps: [[28, 34], [72, 34]]}
+    consignes:
+      tank: {long: "Le Nuage de Ténèbres se tient au bord de la salle et on ne peut pas le déplacer : c'est lui qui change de place, en faisant le tour. Un seul tank le tient. Son attaque de base frappe fort et laisse un Saignement : vous aurez besoin de beaucoup de soins.", court: "Un tank ; il frappe fort et fait saigner"}
+      soin: {long: "Le Nuage de Ténèbres se tient au bord de la salle et change de place tout seul. Restez sur les côtés, assez près de lui. Le tank qui le tient demande beaucoup de soins : l'attaque de base du boss frappe fort et laisse un Saignement.", court: "Sur les côtés ; gros soins au tank"}
+      dps: {long: "Le Nuage de Ténèbres se tient au bord de la salle et change de place tout seul. Restez sur les côtés, assez près de lui pour ne pas avoir à courir quand il se déplace, et jamais au milieu de la salle.", court: "Sur les côtés, jamais au milieu"}
+
+  nuage-rayon-zero:
+    titre: "Rayon zéro absolu"
+    quand: "Chaque fois que le boss change de place"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    consignes:
+      tous: {long: "Le boss disparaît puis reparaît ailleurs au bord de la salle, et tire aussitôt Rayon zéro absolu (Zero-form Particle Beam) : un rayon très large, droit devant lui, à travers le centre de la salle, sans rien d'affiché au sol d'après le wiki. Dès qu'il disparaît, cherchez où il reparaît et écartez-vous sur le côté : ni devant lui, ni au milieu. Le rayon blesse et rend plus fragile.", court: "Il reparaît : écartez-vous sur le côté"}
+
+  nuage-rayon-penetrant:
+    titre: "Rayon pénétrant : courir le long du bord"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    consignes:
+      tous: {long: "Un joueur reçoit un viseur rouge : c'est Rayon pénétrant (Feint Particle Beam). Des explosions vont le poursuivre, à la vitesse d'un joueur qui court. Si c'est vous, allez au bord de la salle et courez le long du bord, loin des autres, sans vous arrêter (Sprint aide) : chaque explosion qui vous touche vous rend plus fragile à la suivante. Si ce n'est pas vous, laissez-lui le passage.", court: "Viseur rouge : courez le long du bord"}
+
+  nuage-cometes:
+    titre: "Un joueur par cercle"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    consignes:
+      tank: {long: "Des cercles jaunes apparaissent au sol (cinq d'après un guide) et une comète tombe lentement sur chacun. Il faut un joueur dans chaque cercle avant l'impact : chaque cercle vide blesse tout le raid, et plusieurs cercles vides font échouer. Le tank qui tient le boss ne bouge pas ; les autres peuvent prendre un cercle.", court: "Autres tanks : prenez un cercle"}
+      soin: {long: "Des cercles jaunes apparaissent au sol (cinq d'après un guide) et une comète tombe lentement sur chacun. Il faut un joueur dans chaque cercle avant l'impact : chaque cercle vide blesse tout le raid, et plusieurs cercles vides font échouer. Le joueur du cercle ne prend qu'un petit coup.", court: "Cercle vide près de vous : allez-y"}
+      dps: {long: "Des cercles jaunes apparaissent au sol (cinq d'après un guide) et une comète tombe lentement sur chacun. Il faut un joueur dans chaque cercle avant l'impact : si vous en voyez un vide près de vous, entrez-y. Chaque cercle vide blesse tout le raid, et plusieurs cercles vides font échouer. Un seul joueur par cercle suffit, et il ne prend qu'un petit coup.", court: "Cercle vide près de vous : allez-y"}
+
+  nuage-nuages:
+    titre: "Les nuages qui vont vers le boss"
+    quand: "Quand le sol s'allume, vers la mi-combat"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    consignes:
+      tank: {long: "Le sol s'allume et le boss ne prend plus de dégâts. De l'autre côté de la salle naissent des nuages sombres (Dark Cloud), petits, et des nuages ténébreux (Dark Storm), gros, qui flottent vers lui. Chaque nuage qu'il avale le renforce (un gros compte pour trois, d'après le wiki) et trop de nuages avalés font échouer. Allez vous mettre sur leur chemin : d'après deux guides, un joueur placé devant eux les ralentit beaucoup. Frappez-les aussi.", court: "Barrez la route aux nuages"}
+      soin: {long: "Le sol s'allume et le boss ne prend plus de dégâts. Des nuages flottent vers lui depuis l'autre côté de la salle ; chaque nuage qu'il avale le renforce. La phase se termine par une attaque sur tout le raid, d'autant plus forte qu'il en a avalé : regroupez le raid et préparez vos soins de zone.", court: "Fin de phase : gros soin de zone"}
+      dps: {long: "Le sol s'allume et le boss ne prend plus de dégâts. De l'autre côté de la salle naissent des nuages sombres (Dark Cloud), petits, et des nuages ténébreux (Dark Storm), gros, qui flottent vers lui. Tuez-les tous avant qu'ils ne l'atteignent : chaque nuage avalé renforce le boss (un gros compte pour trois, d'après le wiki), et trop de nuages avalés font échouer. Ensuite, rapprochez-vous des soigneurs pour l'attaque qui clôt la phase.", court: "Tuez les nuages avant le boss"}
+
+  nuage-rodeurs:
+    titre: "Les rôdeurs des ombres"
+    quand: "Autour de la phase des nuages, selon les guides"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    consignes:
+      tank: {long: "De petits ennemis, les rôdeurs des ombres (Shadowlurker), apparaissent autour de la salle. Ne vous en approchez pas : ils couvrent d'effets néfastes ceux qui sont près d'eux. Un ou deux coups suffisent à les faire disparaître, de préférence portés de loin.", court: "Rôdeurs : n'approchez pas"}
+      soin: {long: "De petits ennemis, les rôdeurs des ombres (Shadowlurker), apparaissent autour de la salle. Ne vous en approchez pas : ils couvrent d'effets néfastes ceux qui sont près d'eux. Un sort d'attaque lancé de loin suffit à en faire disparaître un.", court: "Rôdeurs : un coup, de loin"}
+      dps: {long: "De petits ennemis, les rôdeurs des ombres (Shadowlurker), apparaissent autour de la salle. Un ou deux coups suffisent à les faire disparaître : si vous attaquez à distance, c'est votre travail, un coup sur chacun. Au corps à corps, ne vous en approchez pas : ils couvrent d'effets néfastes ceux qui sont près d'eux. D'après le wiki, laissés trop longtemps, ils lancent Orage noir (Black Thunder) sur des joueurs.", court: "À distance : un coup par rôdeur"}
+
+  nuage-palpitants:
+    titre: "Trois nuages palpitants, un par équipe"
+    quand: "Quand le boss disparaît, après les nuages"
+    fiab: V
+    source: "sources/game/instances-monde-des-tenebres.md#mdt-nuage"
+    schema:
+      objets:
+        - {x: 50, y: 30, etiquette: "nuage"}
+        - {x: 28, y: 68, etiquette: "nuage"}
+        - {x: 72, y: 68, etiquette: "nuage"}
+      equipes: {A: [[28, 57]], B: [[50, 19]], C: [[72, 57]]}
+    consignes:
+      tous: {long: "Le boss disparaît et trois nuages palpitants (Hypercharged Cloud) apparaissent en triangle, chacun dans un cadre tracé au sol. Courez tout de suite dans un cadre : au bout de quelques secondes une barrière se ferme, et de l'extérieur on ne peut plus blesser le nuage. Tuez-le avant la fin de sa longue incantation (Aura rayonnante, Particle Beam, 20 secondes) : chaque nuage qui explose fait de gros dégâts à tout le raid, et deux ou trois font échouer. L'important est que les trois cadres aient du monde ; si le groupe a posé des marques au sol, suivez-les. Ensuite le boss reparaît et tire : retournez sur les côtés.", court: "Vite dans un cadre, tuez le nuage"}
+    equipes:
+      A: {long: "D'après un guide, votre nuage est celui du sud-ouest.", court: "nuage du sud-ouest"}
+      B: {long: "D'après un guide, votre nuage est celui du nord.", court: "nuage du nord"}
+      C: {long: "D'après un guide, votre nuage est celui du sud-est.", court: "nuage du sud-est"}
