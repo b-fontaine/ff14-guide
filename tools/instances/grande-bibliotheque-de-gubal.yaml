@@ -1,0 +1,527 @@
+# La Grande bibliothèque de Gubal : donjon d'épopée de Heavensward, niveau 59 (normal), et donjon facultatif de
+# niveau 60 (brutal), deux instances distinctes, aux boss différents.
+# Sources : sources/game/instances-grande-bibliotheque-de-gubal.md (ancres gubal-noms, gubal-normal, gubal-brutal).
+# Normal : le patch 6.3 lui a ouvert les Renforts et a « ajusté » les combats contre Byblos et le bibliotaphe. La fiche
+# décrit la version actuelle d'après Thonky (janvier 2023, après 6.3) et le Console Games Wiki, rédigés différemment.
+# Le texte du wiki n'est pas daté : là où les deux divergent (Charge bestiale), la phase est « ? » et suit Thonky.
+# Brutal : aucun changement relevé dans les notes officielles ; Console Games Wiki, TheGamer et ffxiv.guide.
+# Pas de spoiler : les boss du normal portent le nom que les objectifs du jeu leur donnent. Les objectifs du brutal
+# nomment les salles, pas les boss ; ils ne sont pas masqués et leurs noms ne dévoilent rien : la fiche les nomme.
+# Cartes : une seule pour le normal (d2d3/00), deux pour le brutal (d2d7/01 et /02). Limite du format : un seul trajet
+# sur une seule carte, donc le trajet du brutal s'arrête au passage vers les étages supérieurs (d2d7/02).
+# Repères posés à l'œil sur les cartes (2048 × 2048, SizeFactor 200) d'après les salles nommées par le jeu, le
+# parcours de Thonky et les coffres du wiki : « ? ». Salles du brutal : nommées par les objectifs du jeu.
+# Les schémas sont indicatifs : positions en % du recadrage (environ 1,2 % par yalm). La place des joueurs, des dalles,
+# des livres et des cercles ne vient d'aucune source ; largeurs et rayons viennent des données du jeu quand elles existent.
+brouillon: true
+slug: grande-bibliotheque-de-gubal
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 31
+    renforts: true
+    deblocage:
+      - {quete: 67196}
+      - {texte: "Donjon de l'épopée de Heavensward : la quête est sur votre chemin et le donjon est obligatoire pour continuer. L'entrée est dans l'Arrière-pays dravanien, d'après un guide.", fiab: R, source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"}
+    trajet:
+      points:
+        - [6.5, 49.9]    # 0 départ supposé : bout du couloir ouest
+        - [12.2, 49.9]   # Salle de lecture
+        - [16.7, 49.9]
+        - [20.5, 49.9]
+        - [23.7, 49.9]   # 4 Labyrinthe de fantasmagorie, première plate-forme
+        - [26.8, 46.9]
+        - [30.0, 43.6]   # 6 plate-forme du nord
+        - [33.2, 46.9]
+        - [36.4, 49.9]   # 8 troisième plate-forme
+        - [40.5, 50.0]
+        - [43.0, 50.0]
+        - [46.5, 50.0]
+        - [50.0, 50.0]   # 12 Puits des magies : le mur de livres démonique
+        - [54.5, 50.0]
+        - [59.8, 50.0]
+        - [59.8, 53.5]
+        - [57.5, 53.5]
+        - [57.5, 57.0]   # 17 croisement : à l'ouest, le cul-de-sac au coffre
+        - [60.0, 57.0]
+        - [62.4, 57.0]
+        - [62.4, 59.4]
+        - [64.2, 59.4]   # Salle d'histoire naturelle
+        - [67.3, 59.4]
+        - [67.3, 56.0]
+        - [67.3, 52.7]   # 24 Dôme d'astrologie et d'astromancie : Byblos
+        - [67.3, 48.0]
+        - [67.3, 43.6]
+        - [71.0, 43.6]
+        - [75.5, 44.2]   # 28 salle en contrebas (Chambre des fantaisies)
+        - [79.5, 44.2]
+        - [83.0, 44.2]
+        - [87.0, 44.2]   # 31 Crypte des manuscrits interdits : le bibliotaphe éternel
+      consignes:
+        tous: "Le donjon se traverse d'ouest en est, sur une seule carte. Le tracé est lu sur la carte ; la description du chemin vient d'un seul guide. Tuez les ennemis en route : les barrières s'ouvrent quand ils tombent. Après le premier boss, un couloir est gardé par des spandules (Spandule), de petits démons. Ils infligent Désolation (Misery) : vous subissez plus de dégâts. Ce n'est pas un sort qui la retire, mais un geste : placez-vous à moins de 10 yalms du joueur touché et faites l'emote « Consoler » (/consoler). Des livres volants, les pages soixante-quatre (Page 64), se lient à un joueur et tirent devant eux Rayon de la mort (Death Ray), une ligne : si c'est vous, déplacez-vous pour que le livre tourne le dos aux autres. Au bout du couloir, deux portes : celle de gauche est la bonne, celle de droite mène à un cul-de-sac avec un coffre. Après Byblos, le chemin descend dans une grande salle, avec un coffre du côté ouest. Tuez tous les ennemis de cette salle : la grande porte de l'est s'ouvre sur le dernier boss."
+        soin: "Guérison (Esuna) ne retire pas Désolation : seul le geste « Consoler » le fait."
+      fiab: "?"
+      source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    boss:
+      - id: mur-de-livres
+        nom: {fr: "mur de livres démonique", en: "Demon Tome"}
+        # Puits des magies : plate-forme rectangulaire, x 48 à 51.9, y 49 à 50.9 de l'image d2d3/00 (« ? »).
+        salle: {x: 50.0, y: 50.0, cote: 8}
+        point: 12
+        phases: [mur-bandes, mur-sorts, mur-divulgation, mur-verglas]
+      - id: byblos
+        nom: {fr: "Byblos", en: "Byblos"}
+        # Dôme d'astrologie et d'astromancie : salle ronde, centre 67.3, 52.7, rayon 2.4 (« ? »).
+        salle: {x: 67.3, y: 52.7, cote: 8}
+        point: 24
+        phases: [byblos-queue, byblos-charge, byblos-nuages, byblos-livres]
+      - id: bibliotaphe
+        nom: {fr: "bibliotaphe éternel", en: "The Everliving Bibliotaph"}
+        # Crypte des manuscrits interdits : salle ronde, centre 87.0, 44.2, rayon 2.4 (« ? »).
+        salle: {x: 87.0, y: 44.2, cote: 8}
+        point: 31
+        phases: [biblio-etincelles, biblio-appel, biblio-aura]
+
+  brutal:
+    mission: 196
+    autre_instance: true
+    deblocage:
+      - {texte: "Donjon facultatif. Il faut avoir terminé l'épopée de Heavensward jusqu'à la quête « Les yeux rivés au ciel » (Heavensward).", fiab: V, source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"}
+      - {quete: 67922}
+      - {texte: "Pas de Renforts pour cette version : elle se fait avec d'autres joueurs, par l'outil de mission.", fiab: O, source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"}
+      - {texte: "L'entrée est dans l'Arrière-pays dravanien, d'après un guide.", fiab: R, source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"}
+    trajet:
+      points:
+        - [17.8, 49.9]   # 0 départ supposé : bout du couloir ouest
+        - [23.5, 49.9]   # Salle de lecture
+        - [28.0, 49.9]
+        - [31.8, 49.9]
+        - [35.0, 49.9]   # 4 Labyrinthe de fantasmagorie
+        - [38.1, 46.9]
+        - [41.3, 43.6]
+        - [44.5, 46.9]
+        - [47.7, 49.9]
+        - [51.8, 50.0]
+        - [54.3, 50.0]
+        - [57.8, 50.0]
+        - [61.3, 50.0]   # 12 Puits des magies : le démon du Tome
+        - [65.8, 50.0]
+        - [71.2, 49.9]
+        - [71.2, 53.5]
+        - [68.8, 53.5]
+        - [68.8, 57.0]   # 17 croisement : à l'ouest, un coffre
+        - [71.3, 57.0]   # Antichambre de convocation
+        - [73.7, 57.0]
+        - [73.7, 52.5]
+        - [75.4, 52.3]
+        - [76.4, 50.6]
+        - [77.6, 49.7]
+        - [78.7, 49.7]
+        - [78.7, 52.7]   # 25 Dôme d'astrologie et d'astromancie : la flamme liquide
+        - [78.7, 56.0]
+        - [78.7, 59.4]
+        - [82.3, 59.4]   # 28 passage vers les étages supérieurs (repère du jeu)
+      consignes:
+        tous: "Ce plan montre les étages intermédiaires, avec les deux premiers boss, dans les salles que les objectifs du jeu nomment : le Puits des magies, puis le Dôme d'astrologie et d'astromancie. Le tracé est lu sur la carte, sans guide pour le confirmer. La suite se passe aux étages supérieurs, sur une autre carte : on y traverse plusieurs salles d'ouest en est jusqu'au Dôme des manuscrits rares, celle de Strix. Juste avant lui, vous affrontez Apanda, un gros ennemi seul. Il lance Marteau magique (Magic Hammer), un grand cercle sur un joueur au hasard qui vide aussi la moitié de ses PM : sortez-en, surtout si vous êtes soigneur ou lanceur de sorts. Secousse de carcasse (Bone Shaker) blesse tout le groupe et augmente les dégâts que vous subissez ensuite : ne traînez pas."
+        tank: "D'après un guide, les ennemis frappent fort : n'en rassemblez pas plus que votre soigneur ne peut en suivre."
+      fiab: "?"
+      source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    boss:
+      - id: demon-du-tome
+        nom: {fr: "Démon du Tome", en: "Demon of the Tome"}
+        # Puits des magies : plate-forme rectangulaire, x 59.4 à 63.2, y 49 à 50.9 de l'image d2d7/01.
+        salle: {x: 61.3, y: 50.0, cote: 8}
+        point: 12
+        phases: [tome-griffes, tome-livres]
+      - id: flamme-liquide
+        nom: {fr: "flamme liquide", en: "Liquid Flame"}
+        # Dôme d'astrologie et d'astromancie : salle ronde, centre 78.7, 52.7, rayon 2.4 de l'image d2d7/01.
+        salle: {x: 78.7, y: 52.7, cote: 8}
+        point: 25
+        phases: [flamme-souffle, flamme-mer, flamme-ruee, flamme-main, flamme-tornade]
+      - id: strix
+        nom: {fr: "Strix", en: "Strix"}
+        # Dôme des manuscrits rares : salle ronde, centre 64.1, 46.4, rayon 2.4 de l'image d2d7/02.
+        salle: {x: 64.1, y: 46.4, cote: 8, carte: "d2d7/02"}
+        phases: [strix-cercles, strix-seisme, strix-tornade, strix-kappa, strix-obscurite, strix-behemoth]
+
+phases:
+  # --- normal : le mur de livres démonique
+  mur-bandes:
+    titre: "Les bandes sombres"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 26, y1: 50, x2: 47, y2: 50, largeur: 9.8}
+      fleches: [[31, 42, 31, 48], [40, 58, 40, 52]]
+      roles: {tank: [[44, 42]], soin: [[31, 42]], dps: [[40, 58], [31, 58]]}
+    consignes:
+      tous: {long: "Liquéfaction (Liquefy) : une bande sombre couvre le milieu de la plate-forme, puis deux autres couvrent ses bords. Pour la première, tenez-vous juste à côté du milieu ; dès qu'elle a frappé, revenez au milieu pour éviter les deux suivantes. Une bande blesse et inflige Lenteur (Slow).", court: "À côté du milieu, puis au milieu"}
+
+  mur-sorts:
+    titre: "Le cercle de glace et la poussée"
+    quand: "Entre les bandes"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 32, y: 44, r: 6}
+      fleches: [[32, 44, 39, 41]]
+      roles: {tank: [[45, 53]], soin: [[32, 44]], dps: [[41, 57], [33, 57]]}
+    consignes:
+      tous: {long: "Méga Glace ténébreuse (Dark Blizzard III) : un cercle s'allume sous un joueur au hasard. Sortez-en sans l'amener sur les autres. D'après un guide, le mur lance aussi Repoussement (Repel), qui projette tout le monde loin de lui : revenez vite vers lui, pour ne pas être trop loin quand il faudra passer derrière.", court: "Sortez du cercle, restez près du mur"}
+
+  mur-divulgation:
+    titre: "Passer derrière le livre"
+    quand: "Quand le livre se referme"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 26, y1: 50, x2: 49, y2: 50, largeur: 24}
+      surs: [{x: 60, y: 50, r: 8}]
+      fleches: [[41, 41, 57, 41], [41, 59, 57, 59]]
+      roles: {tank: [[57, 46]], soin: [[62, 47]], dps: [[57, 54], [62, 54]]}
+    consignes:
+      tank: {long: "Le livre se referme et incante Divulgation (Disclosure) : il va se rouvrir et tuer sur le coup tous ceux qui sont encore devant lui. Lâchez tout et passez derrière lui, en le longeant par la gauche ou par la droite. Partez parmi les premiers : les autres vous suivront.", court: "Livre fermé : passez derrière lui"}
+      soin: {long: "Le livre se referme et incante Divulgation (Disclosure) : il va se rouvrir et tuer sur le coup tous ceux qui sont encore devant lui. Passez derrière lui, en le longeant par la gauche ou par la droite. Ne finissez pas un soin avant de partir : aucun soin ne sauve de cette attaque.", court: "Livre fermé : derrière, sans attendre"}
+      dps: {long: "Le livre se referme et incante Divulgation (Disclosure) : il va se rouvrir et tuer sur le coup tous ceux qui sont encore devant lui. Arrêtez de frapper et passez derrière lui, en le longeant par la gauche ou par la droite. L'incantation dure environ 8 secondes d'après les données du jeu : c'est assez si vous partez tout de suite.", court: "Livre fermé : passez derrière lui"}
+
+  mur-verglas:
+    titre: "Le sol gelé"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 60, y: 50, r: 8}]
+      fleches: [[42, 50, 42, 40], [42, 40, 50, 40], [50, 40, 58, 40]]
+      roles: {tank: [[42, 50]], soin: [[36, 41]], dps: [[36, 59], [43, 59]]}
+    consignes:
+      tous: {long: "Mots d'hiver (Words of Winter) : le sol gèle et chaque pas vous fait glisser de quelques yalms dans la direction choisie. Divulgation (Disclosure) revient pendant ce temps : il faut passer derrière le livre en glissant. Procédez en deux temps : d'abord un pas de côté jusqu'au bord de la plate-forme, puis tout droit le long du livre, en deux ou trois glissades. D'après un guide, on ne peut pas tomber dans le vide à cet endroit.", court: "Glissez au bord, puis tout droit"}
+
+  # --- normal : Byblos
+  byblos-queue:
+    titre: "Ne restez pas derrière lui"
+    quand: "Pendant tout le combat"
+    fiab: R
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 15}
+      roles: {tank: [[50, 38]], soin: [[33, 45]], dps: [[39, 50], [61, 50]]}
+    consignes:
+      tank: {long: "Tenez Byblos au milieu de la salle, tourné dans une direction fixe. Queue fracassante (Tail Smash) frappe en cône derrière lui, d'après un guide seulement quand quelqu'un s'y trouve : plus il bouge, plus vos équipiers risquent d'y passer.", court: "Gardez-le immobile"}
+      soin: {long: "Queue fracassante (Tail Smash) frappe en cône derrière Byblos. Restez à distance, sur le côté.", court: "Restez à distance, sur le côté"}
+      dps: {long: "Queue fracassante (Tail Smash) frappe en cône derrière Byblos, d'après un guide seulement quand quelqu'un s'y trouve. Frappez-le par les flancs ; si un coup doit se porter dans le dos, faites-le puis revenez sur le côté.", court: "Frappez par les flancs"}
+
+  byblos-charge:
+    titre: "La charge sur un joueur"
+    quand: "Régulièrement"
+    fiab: "?"
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 64, largeur: 9.8}
+      fleches: [[50, 74, 50, 66]]
+      roles: {tank: [[50, 38]], soin: [[34, 60]], dps: [[50, 64], [65, 54]]}
+    consignes:
+      tous: {long: "Charge bestiale (Head Down) : Byblos vise un joueur au hasard et fonce sur lui en ligne droite. La ligne suit le joueur visé, qui ne peut pas l'éviter. Si c'est vous, rapprochez-vous de Byblos : la ligne raccourcit et touche moins de monde. Sinon, écartez-vous de la ligne. Les deux guides lus ne sont pas d'accord : le second dit que les dégâts se partagent entre tous les joueurs touchés, et conseille au contraire de se mettre en file.", court: "Visé : collez Byblos ; sinon, écart"}
+
+  byblos-nuages:
+    titre: "Les nuages qui repoussent"
+    quand: "Après Aérocoupure (Gale Cut)"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 34, y: 38, r: 4}
+        - {forme: cercle, x: 66, y: 40, r: 4}
+        - {forme: cercle, x: 38, y: 68, r: 4}
+        - {forme: cercle, x: 65, y: 64, r: 4}
+      roles: {tank: [[50, 38]], soin: [[29, 52]], dps: [[40, 50], [60, 50]]}
+    consignes:
+      tous: {long: "Des nuages apparaissent et restent dans la salle, d'après un guide après Aérocoupure (Gale Cut). En toucher un vous blesse et vous repousse, mais le fait disparaître. Évitez-les ; s'ils deviennent trop nombreux, prenez-en un, chacun son tour, quand vous avez toute votre vie. Il faut de la place : les nuages détruisent aussi les orbes de lumière dont vous avez besoin quand Byblos devient invulnérable.", court: "Évitez-les, ou un seul chacun son tour"}
+
+  byblos-livres:
+    titre: "Byblos invulnérable : les deux livres"
+    quand: "Quand il retourne sur son livre"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 32, y: 60, etiquette: "orbe"}
+        - {x: 70, y: 40, etiquette: "livre"}
+      fleches: [[34, 59, 46, 52], [54, 48, 66, 42]]
+      roles: {tank: [[64, 36]], soin: [[52, 72]], dps: [[62, 45], [72, 47]]}
+    consignes:
+      tank: {long: "Byblos saute sur son grand livre et devient invulnérable. Deux pages soixante-quatre (Page 64) apparaissent : tuez-les, en vous écartant de leur ligne, Rayon de la mort (Death Ray). Chacune laisse un orbe de lumière qui se lie à un joueur, d'après un guide le plus proche, et le suit. Si c'est vous, passez de l'autre côté de Byblos pour que l'orbe le traverse, sans croiser de nuage. Une fois tous les orbes passés, il redevient vulnérable : reprenez-le.", court: "Tuez les livres, orbe à travers Byblos"}
+      soin: {long: "Byblos saute sur son grand livre et devient invulnérable. Deux pages soixante-quatre (Page 64) apparaissent et tirent en ligne sur des joueurs au hasard. D'après un guide, Byblos rugit pendant ce temps : chaque cri augmente les dégâts subis par le groupe, gardez donc tout le monde haut en vie. Un orbe de lumière peut vous suivre : passez alors de l'autre côté de Byblos pour qu'il le traverse, sans croiser de nuage.", court: "Vie haute ; orbe à travers Byblos"}
+      dps: {long: "Byblos saute sur son grand livre et devient invulnérable : ne le frappez plus. Tuez vite les deux pages soixante-quatre (Page 64), en vous écartant de leur ligne, Rayon de la mort (Death Ray). Chacune laisse un orbe de lumière qui se lie à un joueur et le suit. Si c'est vous, passez de l'autre côté de Byblos pour que l'orbe le traverse, sans croiser de nuage : un nuage détruit l'orbe et, d'après un guide, il faut alors recommencer avec d'autres livres.", court: "Tuez les livres, orbe à travers Byblos"}
+
+  # --- normal : le bibliotaphe éternel
+  biblio-etincelles:
+    titre: "Les sphères à poser au bord"
+    quand: "Quand une marque s'allume sur vous"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 76, y: 50, r: 8.5}
+      objets:
+        - {x: 50, y: 28, etiquette: "dalle"}
+        - {x: 69, y: 39, etiquette: "dalle"}
+        - {x: 69, y: 61, etiquette: "dalle"}
+        - {x: 50, y: 72, etiquette: "dalle"}
+        - {x: 31, y: 61, etiquette: "dalle"}
+        - {x: 31, y: 39, etiquette: "dalle"}
+      fleches: [[60, 50, 72, 50]]
+      roles: {tank: [[50, 40]], soin: [[40, 57]], dps: [[59, 50], [44, 46]]}
+    consignes:
+      tous: {long: "Une marque rouge apparaît au-dessus de certains joueurs. Si vous l'avez, courez au bord de la salle, entre deux des grandes dalles rondes du sol, puis éloignez-vous. Une sphère violette, Étincelle du néant (Void Spark), reste là où vous étiez et frappe en cercle autour d'elle, encore et encore ; d'après un guide, chaque coup augmente les dégâts que vous subissez. Ne la posez jamais sur une dalle : vous aurez besoin d'y monter.", court: "Marqué : au bord, entre deux dalles"}
+
+  biblio-appel:
+    titre: "Monter sur les dalles"
+    quand: "Trois fois : vers 85 %, 55 % et 25 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 28, etiquette: "1"}
+        - {x: 69, y: 39, etiquette: "1"}
+        - {x: 69, y: 61, etiquette: "1"}
+        - {x: 50, y: 72, etiquette: "1"}
+        - {x: 31, y: 61, etiquette: "1"}
+        - {x: 31, y: 39, etiquette: "1"}
+      fleches: [[54, 30, 64, 36], [46, 70, 36, 64]]
+      roles: {tank: [[50, 34]], soin: [[50, 66]], dps: [[64, 61], [36, 39]]}
+    consignes:
+      tank: {long: "Appel du néant (Void Call) : des colonnes de lumière s'allument sur les dalles du sol. Leur nombre dit combien de joueurs doivent se tenir ensemble sur la dalle pour l'éteindre : une, deux ou trois. Une dalle éteinte n'a plus besoin de personne : passez à la suivante. Une dalle encore allumée à la fin de l'incantation fait venir un ennemi : prenez-le sur vous et finissez-le vite.", court: "Dalles : autant de joueurs que de traits"}
+      soin: {long: "Appel du néant (Void Call) : des colonnes de lumière s'allument sur les dalles du sol. Leur nombre dit combien de joueurs doivent se tenir ensemble sur la dalle pour l'éteindre. D'après un guide, il y a d'abord six dalles à un joueur, puis quatre à deux joueurs, puis deux à trois joueurs. Vous comptez comme les autres : allez-y aussi, puis passez à la suivante. Une dalle oubliée fait venir un ennemi.", court: "Dalles : vous comptez, allez-y aussi"}
+      dps: {long: "Appel du néant (Void Call) : des colonnes de lumière s'allument sur les dalles du sol. Leur nombre dit combien de joueurs doivent se tenir ensemble sur la dalle pour l'éteindre. D'après un guide, il y a d'abord six dalles à un joueur, puis quatre à deux joueurs (faites deux paires), puis deux à trois joueurs (allez-y tous ensemble, l'une après l'autre). Une dalle oubliée fait venir un ennemi : tuez-le vite.", court: "Une chacun, puis à deux, puis tous"}
+
+  biblio-aura:
+    titre: "Le bord, puis le centre"
+    quand: "Dans la seconde moitié du combat"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 14, r_ext: 30}
+      surs: [{x: 50, y: 50, r: 11}]
+      fleches: [[42, 57, 32, 66], [58, 57, 68, 66]]
+      roles: {tank: [[50, 42]], soin: [[43, 56]], dps: [[57, 56], [50, 59]]}
+    consignes:
+      tous: {long: "Aura du néant profond (Deep Darkness) frappe tout le bord de la salle : rapprochez-vous du boss. Aussitôt après, Explosion magique (Magic Burst) frappe tout le centre : repartez vers le bord. La première ralentit ceux qu'elle touche (Pesanteur), la seconde les repousse, d'après un guide. L'ordre est parfois inversé, d'après ce même guide : lisez le nom dans la barre d'incantation du boss.", court: "Aura : au centre. Explosion : au bord"}
+
+  # --- brutal : le Démon du Tome
+  tome-griffes:
+    titre: "Les coups sur le tank et le rugissement"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 7}
+      fleches: [[45, 55, 40, 59], [55, 55, 60, 59]]
+      roles: {tank: [[50, 41]], soin: [[34, 50]], dps: [[40, 59], [60, 59]]}
+    consignes:
+      tank: {long: "Triclip (Triclip) : trois coups rapides sur vous. Gardez une action défensive pour ce moment, par exemple Rempart (Rampart). Rugissement effroyable (Frightful Roar) est un petit cercle autour du boss : reculez d'un pas. Un guide conseille de tenir le boss de côté, pour que tout le groupe voie bien les zones au sol.", court: "Triclip : défense ; cercle : reculez"}
+      soin: {long: "Triclip (Triclip) : trois coups rapides sur le tank, soignez-le aussitôt. Rugissement effroyable (Frightful Roar) est un petit cercle autour du boss : à distance, vous n'êtes pas concerné.", court: "Triclip : soignez le tank"}
+      dps: {long: "Rugissement effroyable (Frightful Roar) est un petit cercle autour du boss : si vous êtes au corps à corps, reculez d'un pas, puis revenez. Triclip (Triclip) ne vise que le tank.", court: "Petit cercle : reculez d'un pas"}
+
+  tome-livres:
+    titre: "Les livres qui tombent"
+    quand: "À chaque Réimpression (Folio)"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28, y1: 38, x2: 28, y2: 62, largeur: 4}
+        - {forme: bande, x1: 72, y1: 38, x2: 72, y2: 62, largeur: 4}
+      roles: {tank: [[50, 42]], soin: [[38, 55]], dps: [[44, 58], [57, 57]]}
+    consignes:
+      tous: {long: "Réimpression (Folio) : de grands livres tombent et balaient la plate-forme. Des bandes s'allument au sol, disposées autrement à chaque fois, et s'enchaînent vite. Regardez toute la plate-forme, pas seulement le boss. Méfiez-vous des bandes étroites au bord : d'après un guide, une grande zone frappe ensuite entre elles. Un joueur raconte qu'un livre peut vous pousser hors d'une zone et droit dans une autre : soyez prêt à repartir aussitôt. Se faire toucher augmente les dégâts que vous subissez.", court: "Regardez les bords, bougez sans arrêt"}
+
+  # --- brutal : la flamme liquide
+  flamme-souffle:
+    titre: "Le souffle devant elle"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 15}
+      roles: {tank: [[50, 39]], soin: [[40, 66]], dps: [[44, 60], [57, 60]]}
+    consignes:
+      tank: {long: "Carbonisation (Searing Wind) : la flamme frappe en cône devant elle, sans rien dessiner au sol. Tournez-la dos au groupe et gardez-la ainsi.", court: "Tournez-la dos au groupe"}
+      soin: {long: "Carbonisation (Searing Wind) frappe en cône devant la flamme, sans rien dessiner au sol : restez derrière elle. Bibliocide (Bibliocide) blesse tout le groupe et ne s'évite pas : préparez un soin de groupe.", court: "Derrière elle ; Bibliocide : soins"}
+      dps: {long: "Carbonisation (Searing Wind) frappe en cône devant la flamme, sans rien dessiner au sol : restez derrière elle ou sur ses flancs. Bibliocide (Bibliocide) blesse tout le groupe et ne s'évite pas.", court: "Restez derrière elle"}
+
+  flamme-mer:
+    titre: "Les cercles de feu"
+    quand: "À chaque Mer de flammes"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 34, y: 62, r: 7.3}
+        - {forme: cercle, x: 66, y: 62, r: 7.3}
+      fleches: [[34, 62, 30, 51], [66, 62, 71, 51]]
+      roles: {tank: [[50, 39]], soin: [[34, 62]], dps: [[66, 62], [50, 64]]}
+    consignes:
+      tous: {long: "Mer de flammes (Sea of Flames) : des cercles de feu éclatent sous les joueurs, plusieurs fois de suite. Écartez-vous des autres et continuez à marcher jusqu'à la fin de la série, sans revenir sur vos pas.", court: "Écartez-vous et marchez sans arrêt"}
+
+  flamme-ruee:
+    titre: "Le lien violet : fuyez"
+    quand: "À chaque Ruée"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 77, largeur: 5}
+      fleches: [[50, 62, 50, 74]]
+      roles: {tank: [[50, 39]], soin: [[34, 56]], dps: [[50, 77], [64, 54]]}
+    consignes:
+      tous: {long: "Ruée (Slosh) : un lien relie la flamme à un joueur au hasard, puis elle fonce sur lui. Si c'est vous, courez le plus loin possible d'elle, là où il n'y a personne : plus vous êtes loin, moins le coup fait mal. Les autres ne restent pas entre vous deux.", court: "Lié : loin ; sinon, sortez du passage"}
+
+  flamme-main:
+    titre: "En forme de main : soleil et lune"
+    quand: "Quand elle prend la forme d'une main"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 32, y: 50, etiquette: "soleil"}
+        - {x: 68, y: 50, etiquette: "lune"}
+      fleches: [[42, 60, 35, 54], [58, 60, 65, 54]]
+      roles: {tank: [[52, 39]], soin: [[42, 60]], dps: [[58, 60], [45, 64]]}
+    consignes:
+      tous: {long: "Gravure (Seal of Night and Day) : un soleil ou une lune apparaît sur chaque joueur, et les mêmes dessins s'allument au sol. Allez sur le dessin qui correspond au vôtre avant la fin de l'incantation. Sinon, vous prenez un gros coup et, d'après un guide, vous subissez ensuite plus de dégâts.", court: "Allez sur le même dessin que le vôtre"}
+
+  flamme-tornade:
+    titre: "En forme de tornade : plus et moins"
+    quand: "Quand elle prend la forme d'une tornade"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 6}
+        - {forme: anneau, x: 50, y: 50, r_int: 25, r_ext: 30}
+      objets:
+        - {x: 40, y: 58, etiquette: "="}
+        - {x: 67, y: 64, etiquette: "≠"}
+      fleches: [[40, 58, 34, 63], [67, 64, 61, 59]]
+      roles: {tank: [[41, 46]], soin: [[34, 36]], dps: [[59, 46], [66, 36]]}
+    consignes:
+      tous: {long: "La flamme met le feu au centre et au bord de la salle, puis lance Ferrofluide (Ferrofluid) : un plus ou un moins apparaît sur elle et sur chaque joueur. Même signe qu'elle : vous serez repoussé, rapprochez-vous d'elle sans entrer dans le feu du centre. Signe contraire : vous serez attiré, éloignez-vous sans entrer dans le feu du bord. Du mauvais côté, vous finissez dans les flammes.", court: "Même signe : près. Contraire : loin"}
+
+  # --- brutal : Strix
+  strix-cercles:
+    titre: "Les cercles d'Anthologie"
+    quand: "Au début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 34, y: 38, etiquette: "clair"}
+        - {x: 66, y: 38, etiquette: "noir"}
+        - {x: 50, y: 70, etiquette: "vert"}
+      roles: {tank: [[50, 40]], soin: [[42, 60]], dps: [[58, 60], [60, 50]]}
+    consignes:
+      tous: {long: "Anthologie (Check Out) : des livres tombent et laissent des cercles au sol. Ce ne sont pas des pièges à fuir, mais des outils. Clair (blanc ou bleuté) : vous flottez au-dessus du sol (Lévitation). Noir : vous devenez lourd (Plombé). Vert : il vous change en kappa, ou vous rend votre forme si vous l'êtes déjà. Repérez où ils sont, n'y entrez pas sans raison, et lisez le nom de l'attaque suivante : il dit quel cercle prendre.", court: "Clair flotte, noir alourdit, vert kappa"}
+
+  strix-seisme:
+    titre: "Le séisme : cercle clair"
+    quand: "Quand les cercles clairs sont là"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 34, y: 34, r: 7}, {x: 66, y: 34, r: 7}, {x: 34, y: 66, r: 7}, {x: 66, y: 66, r: 7}]
+      fleches: [[45, 43, 38, 37], [55, 57, 62, 63]]
+      roles: {tank: [[34, 34]], soin: [[34, 66]], dps: [[66, 34], [66, 66]]}
+    consignes:
+      tous: {long: "Des propriétés de Méga Séisme (On the Properties of Quakes) : le sol tremble dans toute la salle. Entrez dans un cercle clair pour flotter, et restez-y jusqu'à la secousse. Au sol, vous prenez un gros coup et, d'après un guide, vous êtes étourdi trois secondes.", court: "Séisme : dans un cercle clair"}
+
+  strix-tornade:
+    titre: "La tornade : cercle noir"
+    quand: "Quand les cercles noirs sont là"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 33, y: 50, r: 7}, {x: 67, y: 50, r: 7}]
+      objets:
+        - {x: 50, y: 30, etiquette: "vert"}
+        - {x: 50, y: 70, etiquette: "vert"}
+      roles: {tank: [[33, 47]], soin: [[33, 53]], dps: [[67, 47], [67, 53]]}
+    consignes:
+      tous: {long: "Des propriétés de Tornade (On the Properties of Tornados) : une tornade frappe chaque joueur. Entrez dans un cercle noir : alourdi, vous ne serez pas projeté en l'air. Attendez que la tornade ait vraiment frappé avant d'en sortir : d'après un guide, la fin de la barre d'incantation ne suffit pas.", court: "Tornade : dans un cercle noir"}
+
+  strix-kappa:
+    titre: "Changés en kappa : cercle vert"
+    quand: "Quand les cercles verts sont là"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 30, r: 7}, {x: 50, y: 70, r: 7}]
+      objets:
+        - {x: 33, y: 50, etiquette: "noir"}
+        - {x: 67, y: 50, etiquette: "noir"}
+      fleches: [[42, 38, 46, 33], [58, 62, 54, 67]]
+      roles: {tank: [[42, 38]], soin: [[42, 62]], dps: [[58, 38], [58, 62]]}
+    consignes:
+      tank: {long: "Des propriétés de Coup du kappa (On the Properties of Imps) change tout le groupe en kappas : vous ne pouvez plus rien lancer et la foudre vous fait très mal. Attendez de vous voir transformé, puis entrez dans un cercle vert pour reprendre votre forme, et ressortez aussitôt. Méga Foudre (Thunder III) frappe juste après, un cercle sur chaque joueur : écartez-vous des autres.", court: "Transformé ? Vert, puis écartez-vous"}
+      soin: {long: "Des propriétés de Coup du kappa (On the Properties of Imps) change tout le groupe en kappas : vous ne pouvez plus soigner et la foudre vous fait très mal. Attendez de vous voir transformé, puis entrez dans un cercle vert pour reprendre votre forme, et ressortez aussitôt. Méga Foudre (Thunder III) frappe juste après, un cercle sur chaque joueur : écartez-vous des autres, puis soignez le groupe.", court: "Transformé ? Vert, écart, puis soins"}
+      dps: {long: "Des propriétés de Coup du kappa (On the Properties of Imps) change tout le groupe en kappas : vous ne pouvez plus rien lancer et la foudre vous fait très mal. Attendez de vous voir transformé, puis entrez dans un cercle vert pour reprendre votre forme, et ressortez aussitôt : y entrer trop tôt vous retransforme. Méga Foudre (Thunder III) frappe juste après, un cercle sur chaque joueur : écartez-vous des autres.", court: "Transformé ? Vert, puis écartez-vous"}
+
+  strix-obscurite:
+    titre: "Les sorts d'obscurité"
+    quand: "Entre les cercles"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    consignes:
+      tank: {long: "Des propriétés d'Extra Obscurité (On the Properties of Darkness II) blesse tout le groupe et ne s'évite pas. D'après un guide, Des propriétés d'Obscurité (On the Properties of Darkness) est un coup modéré sur vous seul. Aucun cercle n'aide contre ces deux sorts : restez en dehors.", court: "Aucun cercle ne sert ici"}
+      soin: {long: "Des propriétés d'Extra Obscurité (On the Properties of Darkness II) blesse tout le groupe et ne s'évite pas : lancez un soin de groupe juste après. D'après un guide, Des propriétés d'Obscurité (On the Properties of Darkness) ne touche que le tank, modérément.", court: "Extra Obscurité : soin de groupe"}
+      dps: {long: "Des propriétés d'Extra Obscurité (On the Properties of Darkness II) blesse tout le groupe et ne s'évite pas. Aucun cercle n'aide contre ce sort : restez en dehors et continuez à frapper.", court: "Restez hors des cercles, frappez"}
+
+  strix-behemoth:
+    titre: "Le béhémoth : derrière un rocher"
+    quand: "Vers le milieu du combat"
+    fiab: V
+    source: "sources/game/instances-grande-bibliotheque-de-gubal.md#gubal-brutal"
+    schema:
+      boss: {x: 50, y: 25}
+      objets:
+        - {x: 50, y: 46, etiquette: "béhémoth"}
+        - {x: 66, y: 62, etiquette: "rocher"}
+      surs: [{x: 71, y: 67, r: 5}]
+      fleches: [[56, 68, 66, 69]]
+      roles: {tank: [[69, 66]], soin: [[73, 66]], dps: [[69, 70], [73, 70]]}
+    consignes:
+      tous: {long: "Strix s'écarte et fait sortir d'un livre un béhémoth, qu'on ne peut pas viser. Il incante longuement Météore écliptique (Ecliptic Meteor), qui fait d'énormes dégâts. Pendant ce temps, d'après un guide, deux rochers tombent : le coup est plus fort près du point de chute, éloignez-vous donc un peu, sans partir trop loin. Mettez-vous ensuite derrière un rocher, pour qu'il soit entre vous et le béhémoth, et n'en bougez plus jusqu'au météore.", court: "Rocher entre vous et le béhémoth"}
