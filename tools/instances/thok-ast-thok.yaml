@@ -1,0 +1,376 @@
+# Thok ast Thok : Ravana, le Maître des lames, en brutal et en extrême.
+# Il n'existe pas de version normale : la première difficulté de la fiche est « brutal », le combat de l'épopée.
+# Sources : sources/game/instances-thok-ast-thok.md. Aucune des deux versions n'a été refaite ; seul changement
+# officiel lu, le patch 6.1 permet d'être ranimé après une chute. Les guides de l'extrême datent de 2015 à 2017.
+# Les schémas sont indicatifs : la mécanique est sourcée, mais aucune source ne situe Ravana, les lignes de feu,
+# les brèches de la palissade ni les joueurs dans l'arène (disque centré en 50, 50, rayon d'environ 41 du
+# recadrage, soit 20 yalms). Les positions montrent le principe (derrière lui, au centre, au bord, dos à la
+# palissade), pas des emplacements exacts. Les rayons des dangers suivent ceux des données du jeu, à cette échelle.
+# La forme de Surpanakha (cône, 180° d'après un seul guide de l'extrême) est incertaine.
+brouillon: true
+slug: thok-ast-thok
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  brutal:
+    mission: 86
+    deblocage:
+      - texte: "Ce défi est sur le chemin de l'épopée de Heavensward, au niveau 53. Il n'existe pas de version normale : ce « brutal » est le combat de l'histoire."
+        fiab: V
+        source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+      - texte: "Malgré son nom, il n'est pas plus difficile qu'un autre défi de l'épopée : d'après un guide, on le réussit sans le connaître."
+        fiab: R
+        source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+      - {quete: 67152}
+    boss:
+      - id: ravana
+        nom: {fr: "Ravana", en: "Ravana"}
+        salle: {x: 50, y: 50, cote: 9.5}
+        parties:
+          - titre: "Avant l'attaque ultime : la palissade est entière"
+            phases: [brutal-face, brutal-prelude, brutal-massacre, brutal-ganas, brutal-ultime]
+          - titre: "Après : la palissade a des brèches"
+            phases: [brutal-piliers, brutal-surpanakha, brutal-orbes, brutal-massacre-rapide, brutal-rythme]
+
+  extreme:
+    mission: 87
+    deblocage:
+      - texte: "La quête demande d'avoir fini l'épopée de Heavensward (sa dernière quête, « Les yeux rivés au ciel ») et la quête « Les Dieux d'autrefois » (Gods of Eld), donnée à Ishgard."
+        fiab: O
+        source: "sources/game/instances-thok-ast-thok.md#thok-noms"
+      - texte: "Il suffit de réussir le défi pour finir la quête, de n'importe quelle façon : sans synchronisation de niveau, avec des joueurs de niveau supérieur, il devient très facile. Ce guide décrit le combat joué au niveau 60."
+        fiab: V
+        source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+      - {quete: 67652}
+    boss:
+      - id: ravana
+        nom: {fr: "Ravana", en: "Ravana"}
+        salle: {x: 50, y: 50, cote: 9.5}
+        parties:
+          - titre: "Libellule, scorpion, libellule : jusqu'à l'attaque ultime"
+            phases: [extreme-jauge, extreme-libellule, extreme-prelude, extreme-liberation, extreme-bouclier, extreme-ultime]
+          - titre: "Scarabée, scorpion, puis la boucle"
+            phases: [extreme-piliers, extreme-marquage, extreme-orbes, extreme-rapide, extreme-finale, extreme-finale-fin, extreme-boucle]
+
+phases:
+  # --- brutal
+  brutal-face:
+    titre: "Jamais devant lui"
+    quand: "Dès le début, tout le combat"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 90, rayon: 16}
+      roles: {tank: [[50, 28], [70, 42]], soin: [[36, 66], [64, 66]], dps: [[40, 50], [60, 50], [50, 56], [50, 74]]}
+    consignes:
+      tank: {long: "Ravana frappe tout ce qui est devant lui : tenez-le dos au groupe, et ne le faites pas tourner sans raison. De temps en temps il se protège quelques secondes : avec Garde latérale (the Seeing Wing), d'après un guide, sur ses deux flancs ; avec Garde axiale (the Seeing Tail), devant et derrière. Le frapper du côté protégé renvoie des dégâts, faibles d'après deux guides ; l'un ajoute qu'on peut ne pas s'en soucier.", court: "Tenez-le dos au groupe"}
+      soin: {long: "Ravana frappe tout ce qui est devant lui : restez derrière ou sur le côté, jamais devant. Une jauge s'affiche sous le nom du défi ; d'après un guide, tous les 100 points Ravana frappe plus fort, et cela se cumule : plus le combat dure, plus les soins comptent.", court: "Jamais devant Ravana"}
+      dps: {long: "Ravana frappe tout ce qui est devant lui : attaquez de dos ou de flanc, jamais de face. De temps en temps il se protège quelques secondes : avec Garde latérale (the Seeing Wing), d'après un guide, sur ses deux flancs ; avec Garde axiale (the Seeing Tail), devant et derrière. Le frapper du côté protégé renvoie de faibles dégâts, sans gravité.", court: "Jamais devant Ravana"}
+
+  brutal-prelude:
+    titre: "Prélude du massacre : lignes de feu, puis au centre"
+    quand: "Première longue incantation, avant l'attaque ultime seulement"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 20, r_ext: 41}
+      surs:
+        - {x: 50, y: 50, r: 16}
+      fleches: [[24, 30, 42, 44], [76, 30, 58, 44], [26, 72, 43, 57], [74, 72, 57, 57]]
+      roles: {tank: [[50, 42], [58, 48]], soin: [[44, 56], [56, 56]], dps: [[42, 48], [50, 58], [46, 50], [54, 50]]}
+    consignes:
+      tous: {long: "Prélude du massacre (Prelude to Slaughter) est une incantation d'une quinzaine de secondes : rien ne se passe avant la fin, continuez d'attaquer. Quand elle s'achève, trois temps. D'abord un coup près de Ravana (les guides ne s'accordent pas sur sa forme) : écartez-vous de lui. Puis il disparaît et des lignes de feu traversent l'arène : placez-vous entre deux lignes. Enfin tout le bord de l'arène est frappé : courez au centre. Le schéma montre ce dernier temps.", court: "Entre les lignes, puis au centre"}
+
+  brutal-massacre:
+    titre: "Massacre : la croix de feu et deux grands cercles"
+    quand: "Deuxième longue incantation, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 16}
+        - {forme: bande, x1: 9, y1: 50, x2: 91, y2: 50, largeur: 16}
+        - {forme: cercle, x: 28, y: 28, r: 25}
+        - {forme: cercle, x: 72, y: 72, r: 25}
+      surs:
+        - {x: 74, y: 26, r: 10}
+        - {x: 26, y: 74, r: 10}
+      roles: {tank: [[70, 24], [78, 28]], soin: [[74, 30], [26, 74]], dps: [[28, 28], [72, 72], [22, 70], [30, 78]]}
+    consignes:
+      tous: {long: "Massacre (Slaughter) est une autre longue incantation. À la fin, Ravana frappe d'abord en ligne, devant et derrière lui, d'après un guide : ne restez ni devant ni derrière. Ce coup repousse : après l'attaque ultime, n'ayez pas de brèche dans le dos. Puis une croix de lignes de feu coupe l'arène en quatre quarts ; elle explose, puis reste au sol et inflige Brûlure (Burns) à qui marche dedans. En même temps deux joueurs sont marqués au-dessus de la tête et portent un grand cercle qui les suit, et qui blesse fort tous ceux qui s'y trouvent. Marqué, allez dans un quart, à l'opposé de l'autre joueur marqué. Sinon, allez dans un des deux quarts restants. Le schéma oriente la croix en exemple ; les deux jetons dans les cercles sont les joueurs marqués.", court: "Marqués aux quarts opposés"}
+
+  brutal-ganas:
+    titre: "Les papillons : les tuer avant leur incantation"
+    quand: "Vers 60 % de la vie de Ravana"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      objets:
+        - {x: 30, y: 30, etiquette: "lunaire"}
+        - {x: 70, y: 34, etiquette: "spirituel"}
+        - {x: 60, y: 72, etiquette: "spirituel"}
+      roles: {tank: [[26, 22], [40, 26]], soin: [[40, 56], [56, 50]], dps: [[36, 36], [24, 38], [38, 24], [30, 42]]}
+    consignes:
+      tank: {long: "Des papillons arrivent : les ganas spirituels (spirit gana) et les ganas lunaires (moon gana), qui ont plus de vie. D'après un guide, Ravana ne peut plus être blessé pendant ce temps. Chaque gana finit par incanter Rire déstabilisant (Falling Laughter) : s'il y parvient, il plante une épée dans le sol, et chaque épée rendra l'attaque suivante plus dangereuse. Attaquez les ganas avec le groupe, les lunaires d'abord.", court: "Ganas lunaires d'abord"}
+      soin: {long: "Des papillons arrivent, les ganas, que le groupe doit tuer avant qu'ils ne finissent Rire déstabilisant (Falling Laughter) : sinon chacun plante une épée, et chaque épée ajoute un coup à l'attaque qui suit. Aidez à les tuer si les soins le permettent, et ramenez tout le monde à pleine vie avant la fin de cette phase (80 secondes environ, d'après un guide).", court: "Tout le monde à pleine vie"}
+      dps: {long: "Des papillons arrivent : les ganas spirituels (spirit gana) et les ganas lunaires (moon gana), qui ont plus de vie. Chaque gana finit par incanter Rire déstabilisant (Falling Laughter) : s'il y parvient, il plante une épée dans le sol. Avec trois épées ou plus, l'équipe ne survit probablement pas à l'attaque qui suit. Tuez les ganas lunaires d'abord, tous sur le même, puis les spirituels. Le schéma place les ganas en exemple.", court: "Ganas lunaires d'abord, tous ensemble"}
+
+  brutal-ultime:
+    titre: "L'attaque ultime : soulevés, puis Chandrahas"
+    quand: "À la fin de la phase des papillons"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    consignes:
+      tank: {long: "Ravana incante Entaille sanglante (Bloody Fuller) et soulève tout le groupe : personne ne peut plus agir. Il frappe une fois par épée plantée avec Éclat lunaire (Laughing Moon), chaque coup augmentant les dégâts des suivants, puis lance Chandrahas, de gros dégâts sur tous. Il n'y a rien à esquiver. À l'atterrissage, regardez la palissade : des pans ont disparu.", court: "Rien à esquiver ; regardez la palissade"}
+      soin: {long: "Ravana incante Entaille sanglante (Bloody Fuller) et soulève tout le groupe : vous ne pourrez plus soigner pendant l'attaque. Posez donc vos soins sur la durée et vos protections de groupe pendant l'incantation. Il frappe une fois par épée plantée avec Éclat lunaire (Laughing Moon), puis lance Chandrahas, de gros dégâts sur tous. Soin de groupe dès l'atterrissage.", court: "Protections avant, soin de groupe après"}
+      dps: {long: "Ravana incante Entaille sanglante (Bloody Fuller) et soulève tout le groupe : personne ne peut plus agir. Il frappe une fois par épée plantée avec Éclat lunaire (Laughing Moon), puis lance Chandrahas, de gros dégâts sur tous. Il n'y a rien à esquiver. À l'atterrissage, regardez la palissade : des pans ont disparu.", court: "Rien à esquiver ; regardez la palissade"}
+
+  brutal-piliers:
+    titre: "Piliers du ciel : dos à la palissade"
+    quand: "Après l'attaque ultime, à chaque Piliers du ciel"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 10, etiquette: "brèche"}
+      roles: {tank: [[86, 50], [14, 50]], soin: [[24, 76], [76, 76]], dps: [[18, 64], [82, 64], [36, 84], [64, 84]]}
+    consignes:
+      tous: {long: "Après l'attaque ultime, la palissade qui entoure l'arène a des brèches, et l'on peut tomber dans le vide. Piliers du ciel (Pillars of Heaven) blesse tout le groupe et projette chacun loin de Ravana : placez-vous de façon à avoir un pan de palissade intact dans le dos, jamais une brèche. D'après un guide, plus on est loin de Ravana, moins l'attaque fait mal. Depuis le patch 6.1, un joueur tombé peut être ranimé. Le schéma place la brèche en exemple.", court: "Un pan de palissade intact dans le dos"}
+
+  brutal-surpanakha:
+    titre: "Surpanakha : le joueur marqué s'écarte"
+    quand: "Après Piliers du ciel"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 60, rayon: 41}
+      roles: {tank: [[50, 36], [80, 50]], soin: [[30, 62], [36, 40]], dps: [[40, 58], [44, 64], [34, 52], [26, 46]]}
+    consignes:
+      tank: {long: "Surpanakha : un joueur reçoit une icône rouge au-dessus de la tête, et Ravana lance vers lui des coups répétés (3 la première fois, 10 la seconde, d'après un guide) qui blessent aussi ceux qui sont sur leur trajet. La cible est d'ordinaire le second tank, celui qui ne tient pas Ravana. Si c'est vous, éloignez-vous de tous les autres joueurs, restez-y, et lancez vos actions qui réduisent les dégâts.", court: "Marqué : loin des autres, protégez-vous"}
+      soin: {long: "Surpanakha : un joueur reçoit une icône rouge au-dessus de la tête, d'ordinaire le second tank (celui qui ne tient pas Ravana), et Ravana lance vers lui des coups répétés. Ne restez ni près de lui ni entre lui et Ravana, et soignez-le pendant toute la série (3 coups, puis 10 la fois suivante, d'après un guide).", court: "Soignez le joueur à l'icône rouge"}
+      dps: {long: "Surpanakha : un joueur reçoit une icône rouge au-dessus de la tête, d'ordinaire le second tank (celui qui ne tient pas Ravana), et Ravana lance vers lui des coups répétés qui blessent aussi ceux qui sont sur leur trajet. Ne restez ni près de lui ni entre lui et Ravana. Si l'icône est sur vous, éloignez-vous de tous les autres.", court: "Ni près du marqué, ni sur le trajet"}
+
+  brutal-orbes:
+    titre: "Une ligne à éviter et quatre orbes reliés à des joueurs"
+    quand: "Entre deux Surpanakha"
+    fiab: "?"
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    consignes:
+      tous: {long: "Ravana lance une attaque en ligne droite, facile à éviter : sortez de la ligne. En même temps, avec Rose de la conviction (the Rose of Conviction), quatre orbes apparaissent, chacun relié à un joueur. Un orbe touché explose, blesse fort ceux qui sont près et augmente les dégâts qu'ils subissent. Si un orbe vous est relié, éloignez-vous d'abord des autres joueurs. Ensuite les guides divergent : l'un dit de prendre soi-même son orbe, à l'écart ; deux autres de le fuir sans le toucher, l'un d'eux précisant que les orbes disparaissent au bout d'une dizaine de secondes. Dans le doute, fuyez-le loin du groupe.", court: "Orbe relié : loin des autres"}
+
+  brutal-massacre-rapide:
+    titre: "Massacre rapide : quatre charges, puis centre, puis bord"
+    quand: "Après l'attaque ultime, longue incantation"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 20, r_ext: 41}
+      surs:
+        - {x: 50, y: 50, r: 16}
+      fleches: [[50, 14, 50, 40], [86, 50, 60, 50], [50, 86, 50, 60], [14, 50, 40, 50]]
+      roles: {tank: [[50, 42], [58, 50]], soin: [[44, 54], [56, 56]], dps: [[42, 48], [50, 58], [46, 44], [54, 46]]}
+    consignes:
+      tous: {long: "Massacre rapide (Swift Slaughter) est une longue incantation. Quatre joueurs sont marqués d'épées numérotées : Ravana fonce sur chacun, dans l'ordre des numéros, et blesse aussi ceux qui sont sur son chemin. Marqué, écartez-vous des autres joueurs marqués, vers le bord mais jamais devant une brèche. Sans marque, ne restez pas entre Ravana et un joueur marqué. Ensuite tout le bord de l'arène est frappé : courez au centre (c'est ce que montre le schéma). Puis c'est le centre qui est frappé : repartez aussitôt vers le bord ; d'après un guide, ce dernier cercle projette ceux qu'il touche.", court: "Marqués écartés ; centre, puis bord"}
+
+  brutal-rythme:
+    titre: "Le rythme de la fin et Atma-Linga"
+    quand: "Après l'attaque ultime, jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-thok-ast-thok.md#thok-brutal"
+    consignes:
+      tank: {long: "D'après un guide, Ravana alterne deux séries jusqu'à la fin. Dans l'une : Massacre rapide, puis Massacre. Dans l'autre : Piliers du ciel, Surpanakha, la ligne et les orbes, Surpanakha de nouveau, Piliers du ciel. Entre les deux, il frappe le tank qui le tient : un seul guide, ancien, signale Lame aveuglante (Blinding Blade), un coup fort devant lui, et Tapasya, un coup devant lui qui repousse un peu. Un autre guide conseille de tenir Ravana au centre de l'arène dans cette partie.", court: "Ravana au centre, dos au groupe"}
+      soin: {long: "Atma-Linga blesse tout le groupe, sans qu'on puisse l'éviter, peut-être deux fois de suite d'après un guide : soin de groupe après chacun. D'après ce guide, Ravana alterne deux séries jusqu'à la fin : Massacre rapide puis Massacre ; ou Piliers du ciel, Surpanakha, la ligne et les orbes, Surpanakha, Piliers du ciel.", court: "Atma-Linga : soin de groupe"}
+      dps: {long: "D'après un guide, Ravana alterne deux séries jusqu'à la fin : Massacre rapide puis Massacre ; ou Piliers du ciel, Surpanakha, la ligne et les orbes, Surpanakha de nouveau, Piliers du ciel. Il ne lance plus Prélude du massacre. Avant chaque Piliers du ciel, vérifiez qu'il y a un pan de palissade derrière vous.", court: "Deux séries alternent jusqu'à la fin"}
+
+  # --- extrême
+  extreme-jauge:
+    titre: "La jauge, les trois incarnations et le vide"
+    quand: "À savoir avant de commencer"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    consignes:
+      tous: {long: "Ce combat ne suit pas la vie de Ravana mais une jauge affichée sous le nom du défi : à 100, il change d'incarnation et d'attaques. Elle monte avec le temps et, le plus souvent, avec les dégâts qu'on lui inflige. Incarnation de la libellule (Dragonfly Avatar) : son état de départ. Incarnation du scorpion (Scorpion Avatar) : il rougeoie, porte deux épées immenses, frappe plus fort et reçoit plus de dégâts. Incarnation du scarabée (Beetle Avatar) : il devient argenté et reçoit moins de dégâts. L'ordre est fixe : libellule, scorpion, libellule, scarabée, scorpion, puis libellule, scarabée, scorpion en boucle. La palissade qui entoure l'arène perd des pans en cours de combat : qui tombe dans le vide meurt, mais peut être ranimé depuis le patch 6.1. D'après un guide, le combat est perdu au bout de dix minutes.", court: "La jauge à 100 change ses attaques"}
+
+  extreme-libellule:
+    titre: "Libellule : le côté ouvert, et le coup à partager"
+    quand: "Dès le début, jusqu'à 87 % de sa vie environ"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 90, rayon: 16}
+      roles: {tank: [[47, 29], [53, 29]], soin: [[36, 66], [64, 66]], dps: [[40, 50], [60, 50], [50, 56], [50, 74]]}
+    consignes:
+      tank: {long: "Tenez Ravana dos au groupe. Lame aveuglante (Blinding Blade) est un coup devant lui dont les dégâts se partagent entre ceux qu'il touche : les deux tanks se tiennent ensemble devant lui. Tapasya est un fort coup devant lui, suivi deux secondes plus tard de deux autres dans la même direction, sans marque au sol : décalez-vous sur le côté après le premier. Avec Élytre gauche, Élytre droit ou Élytres bilatéraux (the Seeing Left, Right, Wings), il pare sur trois côtés : cessez de le frapper de face, sauf pour Élytres bilatéraux, où seul son devant est ouvert.", court: "Deux tanks devant ; Tapasya : de côté"}
+      soin: {long: "Atma-Linga blesse tout le groupe, sans qu'on puisse l'éviter, et revient souvent : soin de groupe après chacun. Quand Ravana pare (Élytre gauche, Élytre droit, Élytres bilatéraux), un joueur qui le frappe du mauvais côté est blessé, repoussé et reçoit Lenteur (Slow) : un guide dit qu'on peut la retirer (l'action des soigneurs qui retire un effet néfaste est Guérison, Esuna). Les deux tanks prennent ensemble Lame aveuglante (Blinding Blade) : soignez-les tous les deux.", court: "Atma-Linga : soin de groupe"}
+      dps: {long: "Avec Élytre gauche, Élytre droit ou Élytres bilatéraux (the Seeing Left, Right, Wings), Ravana pare sur trois de ses quatre côtés. Le seul côté ouvert est à l'opposé du nom : Élytre gauche, attaquez par sa droite ; Élytre droit, par sa gauche ; Élytres bilatéraux, de face. Frapper un côté protégé vous blesse, vous repousse et vous ralentit : cessez d'attaquer le temps de rejoindre le bon côté (un guide conseille de rengainer son arme). Le reste du temps, ne passez jamais devant lui.", court: "Attaquez du côté opposé au nom"}
+
+  extreme-prelude:
+    titre: "Prélude de la libération : bord, centre, puis s'écarter"
+    quand: "Premier scorpion, première longue incantation"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 31}
+      fleches: [[50, 60, 50, 86], [40, 50, 14, 50], [60, 50, 86, 50], [44, 42, 26, 22], [56, 42, 74, 22]]
+      roles: {tank: [[50, 14], [26, 22]], soin: [[14, 50], [86, 50]], dps: [[74, 22], [50, 86], [24, 76], [76, 76]]}
+    consignes:
+      tous: {long: "Prélude de la libération (Prelude to Liberation) est une incantation d'une quinzaine de secondes : Ravana, en scorpion, reçoit plus de dégâts, attaquez-le tant qu'elle dure. Juste avant la fin, courez au bord : un grand cercle frappe autour de lui (c'est ce que montre le schéma). Aussitôt après, regroupez-vous tous au centre : des lignes de feu visent les joueurs et des flaques de feu restent là où ils se tenaient ; serrés, vous les empilez au même endroit. Ne marchez jamais dans une flaque, elle inflige Brûlure (Burns). Enfin cinq joueurs portent un grand cercle : écartez-vous les uns des autres, dans la place restée libre.", court: "Bord, puis centre, puis écartés"}
+
+  extreme-liberation:
+    titre: "Libération : derrière lui, puis éviter les charges"
+    quand: "Premier scorpion, seconde longue incantation"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 41}
+      surs:
+        - {x: 50, y: 72, r: 12}
+      roles: {tank: [[46, 66], [54, 66]], soin: [[44, 76], [56, 76]], dps: [[50, 64], [50, 72], [46, 71], [54, 71]]}
+    consignes:
+      tous: {long: "Libération (Liberation) est une autre longue incantation : placez-vous tous derrière Ravana et continuez d'attaquer, car à la fin il frappe tout ce qui n'est pas dans son dos (c'est ce que montre le schéma). Il s'envole ensuite, et retombe au bord de l'arène avec des doubles, chacun dans un grand cercle : attendez au centre. Puis ils traversent l'arène par le centre, l'un après l'autre, dans l'ordre où ils sont arrivés : repérez le premier arrivé, sortez de son axe, et tournez le long du bord pour laisser passer les suivants. Les guides ne décrivent pas tous le même chemin : suivez celui que votre groupe annonce.", court: "Derrière lui, centre, puis hors des axes"}
+
+  extreme-bouclier:
+    titre: "Retour en libellule : briser le bouclier, tuer les papillons"
+    quand: "Deuxième libellule"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 46}
+      objets:
+        - {x: 24, y: 34, etiquette: "lunaire"}
+        - {x: 76, y: 60, etiquette: "spirituel"}
+      roles: {tank: [[50, 33], [30, 28]], soin: [[40, 70], [60, 70]], dps: [[40, 52], [60, 52], [28, 42], [34, 30]]}
+    consignes:
+      tank: {long: "Ravana lance Bouclier du Maître des lames (Warlord Shell) : une barrière qui absorbe les dégâts pendant 20 secondes, Bénédiction de la terre. Il faut la briser à temps, sinon il gagne Bénédiction du feu et frappe bien plus fort. Il lance deux Élytres de suite pendant ce temps : ne le frappez que du côté ouvert. Lame aveuglante, Tapasya et Atma-Linga reviennent comme au début.", court: "Brisez le bouclier en 20 secondes"}
+      soin: {long: "Ravana lance Bouclier du Maître des lames (Warlord Shell), que le groupe doit briser en 20 secondes : aidez à l'attaquer si les soins le permettent. Ensuite les papillons arrivent et Atma-Linga revient souvent. La phase se termine par deux Atma-Linga de suite, puis l'attaque ultime : tout le monde doit avoir toute sa vie à ce moment-là.", court: "Pleine vie avant l'attaque ultime"}
+      dps: {long: "Ravana lance Bouclier du Maître des lames (Warlord Shell) : une barrière à briser en 20 secondes, sinon il frappe bien plus fort. Il lance deux Élytres de suite : attaquez du côté ouvert. Le bouclier brisé, cinq vagues de papillons tombent du ciel, d'après un guide : quatre ganas spirituels ; un lunaire et un spirituel ; deux spirituels ; un lunaire et un spirituel ; deux spirituels. Tuez-les avant qu'ils ne finissent Rire déstabilisant (Falling Laughter), les ganas lunaires d'abord : chaque gana qui y parvient laisse une épée, qui aggrave l'attaque ultime. Le schéma place les ganas en exemple.", court: "Bouclier, puis ganas lunaires d'abord"}
+
+  extreme-ultime:
+    titre: "L'attaque ultime, et trois pans de palissade en moins"
+    quand: "Quand la jauge de la deuxième libellule est pleine"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    consignes:
+      tank: {long: "Ravana incante Entaille sanglante (Bloody Fuller), puis Chandrahas : le groupe est soulevé une quinzaine de secondes, sans pouvoir agir, et reçoit de gros dégâts. Chaque épée laissée par un gana ajoute un coup, Éclat lunaire (Laughing Moon), et augmente les dégâts subis ensuite. Dès l'atterrissage, cherchez un pan de palissade intact et placez-vous devant : l'attaque suivante projette tout le monde.", court: "Atterri : dos à la palissade"}
+      soin: {long: "Ravana incante Entaille sanglante (Bloody Fuller), puis Chandrahas : le groupe est soulevé une quinzaine de secondes et reçoit de gros dégâts, plus encore pour chaque épée laissée par un gana. Posez vos protections de groupe pendant l'incantation. Dès l'atterrissage, placez-vous devant un pan de palissade intact, puis soignez : l'attaque suivante projette tout le monde et blesse aussi.", court: "Protections avant ; dos à la palissade"}
+      dps: {long: "Ravana incante Entaille sanglante (Bloody Fuller), puis Chandrahas : le groupe est soulevé une quinzaine de secondes, sans pouvoir agir, et reçoit de gros dégâts. D'après un guide, trois pans de la palissade sont détruits. Dès l'atterrissage, cherchez un pan intact et placez-vous devant : l'attaque suivante projette tout le monde.", court: "Atterri : dos à la palissade"}
+
+  extreme-piliers:
+    titre: "Scarabée : dos à la palissade, puis tous au centre"
+    quand: "Au début de chaque scarabée"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 10, etiquette: "brèche"}
+      surs:
+        - {x: 50, y: 50, r: 12}
+      fleches: [[22, 74, 44, 55], [78, 74, 56, 55], [12, 50, 40, 50], [88, 50, 60, 50]]
+      roles: {tank: [[12, 50], [88, 50]], soin: [[22, 74], [78, 74]], dps: [[16, 62], [84, 62], [30, 80], [70, 80]]}
+    consignes:
+      tous: {long: "Le scarabée commence toujours de la même façon. Piliers du ciel (Pillars of Heaven) projette tout le monde loin du centre, et fait d'autant plus mal qu'on est près de Ravana : collez-vous à un pan de palissade intact, jamais devant une brèche. Aussitôt après, Rose rieuse (Laughing Rose) marque un joueur de blanc : ses dégâts se partagent, tout le groupe court se serrer au centre. Le schéma montre ce retour au centre ; la brèche y est placée en exemple.", court: "Dos à la palissade, puis tous au centre"}
+
+  extreme-marquage:
+    titre: "Surpanakha : passer le Marquage au tank"
+    quand: "Scarabée, après Rose rieuse"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 41}
+      roles: {tank: [[50, 26], [44, 70]], soin: [[40, 78], [60, 78]], dps: [[50, 70], [56, 70], [46, 82], [54, 82]]}
+    consignes:
+      tank: {long: "Un joueur au hasard reçoit Marquage (Prey), qui passe à un autre joueur dès qu'on le touche. Ravana lance ensuite Surpanakha sur le porteur : une longue série de coups qui touchent aussi autour de lui, jusqu'à la fin du scarabée. Tank principal (celui qui tient Ravana), allez toucher le joueur marqué pour prendre le Marquage (six secondes avant le premier coup, d'après un guide), puis tenez-vous à l'opposé du groupe, de l'autre côté de Ravana, à l'écart de tous les autres joueurs, et lancez vos actions qui réduisent les dégâts.", court: "Prenez le Marquage, à l'opposé du groupe"}
+      soin: {long: "Un joueur au hasard reçoit Marquage (Prey), que le tank principal, celui qui tient Ravana, vient lui prendre en le touchant. Le tank reçoit ensuite Surpanakha, une longue série de coups, jusqu'à la fin du scarabée : gardez-le en vie, sans vous approcher de lui. Si vous êtes marqué, laissez le tank venir vous toucher ; une fois le Marquage passé, vous ne pouvez plus le reprendre.", court: "Soignez le tank marqué, de loin"}
+      dps: {long: "Un joueur au hasard reçoit Marquage (Prey), qui passe à un autre joueur dès qu'on le touche. Si c'est vous, laissez le tank principal, celui qui tient Ravana, venir vous toucher pour le prendre ; l'ancien porteur reçoit Marquage impossible et ne peut plus le reprendre. Ensuite, restez groupés du côté opposé au tank, et ne le touchez jamais : Surpanakha le frappe en série, et blesse ce qui est près de lui.", court: "Marquage au tank ; restez loin de lui"}
+
+  extreme-orbes:
+    titre: "Les orbes : tourner tous ensemble le long du bord"
+    quand: "Scarabée, pendant Surpanakha"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 40, y: 62, etiquette: "orbe"}
+        - {x: 60, y: 62, etiquette: "orbe"}
+      fleches: [[50, 84, 24, 74], [24, 74, 14, 52], [50, 16, 76, 26]]
+      roles: {tank: [[50, 16], [46, 82]], soin: [[42, 84], [58, 84]], dps: [[50, 86], [54, 82], [48, 80], [52, 88]]}
+    consignes:
+      tank: {long: "Rose de la conviction (the Rose of Conviction) fait apparaître cinq orbes reliés à cinq joueurs, jamais au tank principal. Le groupe tourne le long du bord pour les fuir : tank principal, tournez dans le même sens que le groupe, de votre côté, pour que Surpanakha reste dirigé loin des autres. Ravana lance ensuite vers vous une attaque en ligne droite : sortez de la ligne.", court: "Tournez dans le même sens que le groupe"}
+      soin: {long: "Rose de la conviction (the Rose of Conviction) fait apparaître cinq orbes reliés à cinq joueurs. Un orbe touché explose, blesse ceux qui sont près et augmente les dégâts qu'ils subissent. Tout le groupe reste serré et tourne ensemble le long du bord, sans s'arrêter, dans le sens convenu (un aide-mémoire dit le sens des aiguilles d'une montre). Soignez en marchant, et gardez le tank à portée.", court: "Groupés, tournez le long du bord"}
+      dps: {long: "Rose de la conviction (the Rose of Conviction) fait apparaître cinq orbes reliés à cinq joueurs. Un orbe touché explose, blesse ceux qui sont près et augmente les dégâts qu'ils subissent. Tout le groupe reste serré et tourne ensemble le long du bord, sans s'arrêter, dans le sens convenu (un aide-mémoire dit le sens des aiguilles d'une montre). Le schéma montre le principe.", court: "Groupés, tournez le long du bord"}
+
+  extreme-rapide:
+    titre: "Libération rapide : quatre épées, quatre points du bord"
+    quand: "Second scorpion, première longue incantation"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 12, etiquette: "1"}
+        - {x: 88, y: 50, etiquette: "2"}
+        - {x: 50, y: 88, etiquette: "3"}
+        - {x: 12, y: 50, etiquette: "4"}
+      surs:
+        - {x: 50, y: 50, r: 10}
+      fleches: [[50, 16, 84, 50], [84, 50, 50, 84], [50, 84, 16, 50]]
+      roles: {tank: [[50, 18], [44, 46]], soin: [[82, 50], [56, 46]], dps: [[50, 82], [18, 50], [44, 56], [56, 56]]}
+    consignes:
+      tous: {long: "Libération rapide (Swift Liberation) est une longue incantation. Quatre joueurs sont marqués d'une à quatre épées : Ravana fonce sur eux dans cet ordre, chaque charge partant de là où la précédente a fini, et blesse aussi ceux qui sont sur son chemin. Avant le combat, convenez de quatre points du bord, un par numéro, dans l'ordre autour de l'arène (les quatre points cardinaux, d'après deux guides). Marqué, allez à votre point, puis revenez au centre dès que vous avez été touché. Sans marque, ne restez pas entre Ravana et le joueur à une épée, et gagnez le centre dès la première charge. Ensuite deux lignes de feu en croix coupent l'arène en quatre quarts (d'après un guide, elles passent par les quatre points) et quatre joueurs portent un grand cercle : écartez-vous le long du bord, entre les lignes, deux joueurs par quart au plus. Le schéma place les quatre points en exemple.", court: "Marqué : votre point ; sinon le centre"}
+
+  extreme-finale:
+    titre: "Libération finale : deux Marquages, deux charges"
+    quand: "Second scorpion, seconde longue incantation"
+    fiab: "?"
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 12, etiquette: "porteur"}
+        - {x: 50, y: 88, etiquette: "porteur"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 12, x2: 50, y2: 88, largeur: 16}
+      roles: {tank: [[50, 16], [78, 50]], soin: [[22, 44], [22, 56]], dps: [[50, 84], [78, 40], [78, 60], [18, 50]]}
+    consignes:
+      tous: {long: "Libération finale (Final Liberation) ; d'après les données du jeu, la barre d'incantation peut afficher « Libération rapide ». Deux joueurs reçoivent Marquage (Prey), qui passe à qui les touche. Ravana et un double foncent chacun sur un porteur, puis recommencent huit secondes plus tard sur ceux qui portent alors le Marquage, en repartant de là où la première charge a fini. Entre les deux, trois joueurs portent un grand cercle et s'écartent. Les deux porteurs vont à deux bords opposés ; tous les autres restent hors de la ligne qui les relie (c'est ce que montre le schéma, en exemple). Avant la seconde charge, deux autres joueurs viennent prendre les Marquages et se décalent le long du bord, et les premiers porteurs reviennent au centre. Qui prend les Marquages ? Les guides divergent (des joueurs sans cercle pour l'un, avec cercle pour l'autre) : convenez-en avec votre groupe avant de commencer.", court: "Porteurs aux bords opposés"}
+
+  extreme-finale-fin:
+    titre: "Fin de Libération finale : au centre, puis en sortir"
+    quand: "Juste après la seconde charge"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    schema:
+      surs:
+        - {x: 50, y: 50, r: 16}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 20, r_ext: 41}
+      roles: {tank: [[46, 46], [54, 46]], soin: [[44, 54], [56, 54]], dps: [[50, 42], [50, 58], [42, 50], [58, 50]]}
+    consignes:
+      tous: {long: "Pour finir, toute l'arène est frappée sauf le centre : tenez-vous au centre (c'est ce que montre le schéma). Aussitôt après, c'est le centre seul qui est frappé : sortez-en dès que la première attaque est passée.", court: "Au centre, puis sortez-en aussitôt"}
+
+  extreme-boucle:
+    titre: "La boucle : libellule, scarabée, scorpion"
+    quand: "Après Libération finale, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-thok-ast-thok.md#thok-extreme"
+    consignes:
+      tank: {long: "Le combat reprend en boucle : libellule, scarabée, scorpion. En libellule, Ravana relance Bouclier du Maître des lames (Warlord Shell), à briser en 20 secondes, mais il n'y a plus de papillons. En scarabée, reprenez le Marquage comme la première fois. En scorpion, il lance deux des quatre Libérations, au hasard : reconnaissez-les au nom de l'incantation.", court: "Bouclier, Marquage, deux Libérations"}
+      soin: {long: "Le combat reprend en boucle : libellule, scarabée, scorpion. D'après un guide, la libellule n'a plus de papillons mais davantage d'Atma-Linga : prévoyez des soins de groupe rapprochés. En scorpion, Ravana lance deux des quatre Libérations, au hasard.", court: "Davantage d'Atma-Linga à soigner"}
+      dps: {long: "Le combat reprend en boucle : libellule, scarabée, scorpion. En libellule, brisez de nouveau Bouclier du Maître des lames (Warlord Shell) en 20 secondes ; il n'y a plus de papillons. En scorpion, Ravana lance deux des quatre Libérations, au hasard : lisez le nom de l'incantation et refaites ce que vous avez fait la première fois. À chaque changement d'incarnation il frappe un peu plus fort, d'après un guide.", court: "Lisez le nom de la Libération"}
