@@ -1,0 +1,347 @@
+# L'Amphithéâtre d'Akh Afah (the Akh Afah Amphitheatre) : Shiva en brutal et en extrême. Pas de version normale.
+# Sources : sources/game/instances-amphitheatre-d-akh-afah.md. Les schémas sont indicatifs : la mécanique est
+# sourcée, les positions traduisent le texte des sources (arène : disque centré en 50, 50, rayon d'environ 41 ;
+# la carte du jeu ne dessine rien d'autre). Aucune source ne dit si les cercles d'Impact de stalactite sont aux
+# points cardinaux ou en diagonale : les schémas en montrent une disposition, en exemple.
+brouillon: true
+slug: amphitheatre-d-akh-afah
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  brutal:
+    mission: 79
+    deblocage:
+      - texte: "Le défi fait partie de l'épopée de niveau 50 : il s'ouvre pendant la quête ci-dessous, dont vaincre Shiva est un des objectifs."
+        fiab: V
+        source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+      - {quete: 65620}
+    boss:
+      - id: shiva
+        nom: {fr: "Shiva", en: "Shiva"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Jusqu'à la Poussière de diamant"
+            phases: [brutal-baton, brutal-stalactites, brutal-epee, brutal-soldats, brutal-poussiere]
+          - titre: "Sur la glace"
+            phases: [brutal-bord, brutal-verglas, brutal-ronde]
+
+  extreme:
+    mission: 80
+    deblocage:
+      - texte: "La quête demande d'avoir terminé « Climat d'incertitudes » (Let Us Cling Together), une quête de l'épopée de niveau 50 qui vient après la victoire sur Shiva en brutal."
+        fiab: O
+        source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-noms"
+      - {quete: 65626}
+    boss:
+      - id: shiva
+        nom: {fr: "Shiva", en: "Shiva"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Jusqu'à la Poussière de diamant"
+            phases: [extreme-placement, extreme-epee, extreme-baton, extreme-stalactites, extreme-soldats]
+          - titre: "Sur la glace"
+            phases: [extreme-bord, extreme-double, extreme-ronde, extreme-arc, extreme-avalanche]
+
+phases:
+  # --- brutal
+  brutal-baton:
+    titre: "Le bâton : s'écarter"
+    quand: "Chaque fois que Shiva prend son bâton"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 26, y: 56, r: 8}
+        - {forme: cercle, x: 62, y: 74, r: 8}
+        - {forme: cercle, x: 74, y: 56, r: 8}
+      roles: {tank: [[50, 33], [64, 40]], soin: [[26, 56], [74, 56]], dps: [[40, 52], [60, 53], [38, 74], [62, 74]]}
+    consignes:
+      tank: {long: "Shiva change d'arme tout au long du combat, en s'élevant un instant dans les airs, et chaque arme a ses attaques. Avec le bâton, elle lance aussitôt Averse de grêle (Hailstorm) : un cercle sur plusieurs joueurs au hasard. Gardez Shiva tournée dos au groupe, et si un cercle est sur vous, ne le posez sur personne.", court: "Shiva dos au groupe"}
+      soin: {long: "Avec le bâton, Shiva lance aussitôt Averse de grêle (Hailstorm) : un cercle sur plusieurs joueurs au hasard, qui les suit. Écartez-vous les uns des autres pour que les cercles ne se recouvrent pas. Elle lance aussi Zéro absolu (Absolute Zero), qui blesse tout le groupe sans prévenir : soignez tout le monde après chaque coup.", court: "Écartés ; soin de groupe après"}
+      dps: {long: "Avec le bâton, Shiva lance aussitôt Averse de grêle (Hailstorm) : un cercle sur plusieurs joueurs au hasard, qui les suit. Si vous en portez un, écartez-vous des autres ; sinon, n'entrez pas dans celui d'un autre. Zéro absolu (Absolute Zero) blesse tout le groupe et ne s'esquive pas.", court: "Écartez-vous : un cercle par joueur"}
+
+  brutal-stalactites:
+    titre: "Les cinq cercles de glace"
+    quand: "Quand Shiva n'a plus d'arme"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 15}
+        - {forme: cercle, x: 50, y: 23, r: 15}
+        - {forme: cercle, x: 77, y: 50, r: 15}
+        - {forme: cercle, x: 50, y: 77, r: 15}
+        - {forme: cercle, x: 23, y: 50, r: 15}
+      surs:
+        - {x: 26, y: 26, r: 6}
+        - {x: 74, y: 26, r: 6}
+        - {x: 26, y: 74, r: 6}
+        - {x: 74, y: 74, r: 6}
+      roles: {tank: [[28, 22], [72, 22]], soin: [[22, 30], [78, 30]], dps: [[22, 70], [30, 78], [78, 70], [70, 78]]}
+    consignes:
+      tous: {long: "Impact de stalactite (Icicle Impact) : cinq grands cercles apparaissent au sol, un au centre et quatre autour, puis des stalactites y tombent. Il reste quatre endroits sûrs, près du bord, entre deux cercles voisins : allez dans le plus proche. Être touché vous rend plus fragile pour la suite (Vulnérabilité augmentée). Le schéma montre une disposition, en exemple : regardez où sont les cercles.", court: "Près du bord, entre deux cercles"}
+
+  brutal-epee:
+    titre: "L'épée : jamais devant Shiva"
+    quand: "Chaque fois que Shiva prend son épée et son bouclier"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 0, ouverture: 90, rayon: 24}
+      roles: {tank: [[50, 32], [64, 46]], soin: [[40, 66], [60, 66]], dps: [[36, 50], [45, 56], [55, 56], [50, 72]]}
+    consignes:
+      tank: {long: "Dès que Shiva prend l'épée, elle frappe celui qui la tient avec Épée de glace (Icebrand), un large coup en cône, sans prévenir. Tenez-la toujours tournée dos au groupe et utilisez à ce moment une action qui réduit les dégâts. Effondrement de glacier (Glacier Bash), qu'elle incante ensuite, frappe en cône devant elle et étourdit : passez derrière elle le temps de l'incantation. Un guide note que ses coups ordinaires, quand elle n'a pas d'arme, débordent aussi un peu : dos au groupe là encore.", court: "Dos au groupe ; derrière pour le cône"}
+      soin: {long: "Ne vous tenez jamais devant Shiva quand elle a l'épée : Épée de glace (Icebrand) part en cône sur le tank dès qu'elle la prend, sans prévenir, et Effondrement de glacier (Glacier Bash) frappe devant elle et étourdit. Frappe céleste (Heavenly Strike) repousse un peu tout le monde, sans gravité : revenez en place. Le tank encaisse un gros coup au changement d'arme : surveillez-le.", court: "Jamais devant ; surveillez le tank"}
+      dps: {long: "Ne vous tenez jamais devant Shiva quand elle a l'épée : Épée de glace (Icebrand) part en cône sur le tank dès qu'elle la prend, sans prévenir, et Effondrement de glacier (Glacier Bash) frappe devant elle et étourdit. Restez derrière elle ou sur ses côtés. Frappe céleste (Heavenly Strike) repousse un peu tout le monde, sans gravité : revenez en place.", court: "Derrière Shiva ou sur ses côtés"}
+
+  brutal-soldats:
+    titre: "Les quatre soldats de glace"
+    quand: "Vers les deux tiers de sa vie, d'après un guide"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 24}
+      objets:
+        - {x: 43, y: 70, etiquette: "soldat"}
+        - {x: 57, y: 70, etiquette: "soldat"}
+        - {x: 43, y: 80, etiquette: "soldat"}
+        - {x: 57, y: 80, etiquette: "soldat"}
+      roles: {tank: [[50, 40], [50, 75]], soin: [[26, 60], [74, 60]], dps: [[33, 72], [67, 72], [36, 83], [64, 83]]}
+    consignes:
+      tank: {long: "Shiva va au centre et fait apparaître quatre soldats de glace (Ice Soldiers). Le second tank les prend tous et les regroupe ; le tank principal garde Shiva, tournée dos au groupe et aux soldats : elle prend l'épée au début de ce moment, et Épée de glace (Icebrand) part aussitôt.", court: "Second tank : les quatre soldats"}
+      soin: {long: "Quatre soldats de glace (Ice Soldiers) apparaissent : deux tanks à soigner, l'un sur Shiva, l'autre sur les soldats. Shiva continue ses attaques : ne passez pas devant elle.", court: "Deux tanks à soigner"}
+      dps: {long: "Laissez Shiva et tuez les quatre soldats de glace (Ice Soldiers), avec vos attaques de zone une fois qu'ils sont regroupés. Il faut les avoir tous tués avant que Shiva ne gèle le groupe : d'après deux guides, s'il en reste un, toute l'équipe est mise K.-O. Ne passez pas devant Shiva, qui a l'épée.", court: "Tuez les quatre soldats, vite"}
+
+  brutal-poussiere:
+    titre: "La Poussière de diamant"
+    quand: "Quand les soldats sont morts, ou après un certain temps"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    consignes:
+      tous: {long: "Shiva gèle tout le groupe sur place (Congélation), puis lance Poussière de diamant (Diamond Dust), qui blesse tout le monde et brise la glace. Il n'y a rien à faire pendant ce temps, à condition que les quatre soldats soient morts. Soigneurs : remontez la vie de tout le groupe dès que vous pouvez agir de nouveau.", court: "Rien à faire : soin de groupe après"}
+
+  brutal-bord:
+    titre: "Le bord de l'arène gèle"
+    quand: "Après la Poussière de diamant, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 37, r_ext: 41}
+      objets:
+        - {x: 82, y: 62, etiquette: "bloc"}
+      roles: {tank: [[50, 35], [62, 42]], soin: [[40, 62], [60, 64]], dps: [[38, 48], [46, 55], [56, 54], [72, 60]]}
+    consignes:
+      tank: {long: "À partir de maintenant, toucher le bord de l'arène enferme dans un bloc de glace (Ice Boulder), qui blesse le joueur pris dedans. Tenez Shiva vers le milieu, loin du bord, toujours dos au groupe. Elle garde toutes ses attaques d'avant, et se renforce peu à peu avec Illusions glacées (Dreams of Ice) : le combat ne doit pas traîner.", court: "Shiva au milieu, loin du bord"}
+      soin: {long: "Ne touchez plus le bord de l'arène : il enferme dans un bloc de glace (Ice Boulder), qui blesse le joueur pris dedans. Un guide le dit marqué par un anneau bleu plus clair. Soignez le joueur enfermé jusqu'à ce que les autres aient détruit le bloc.", court: "Loin du bord ; soignez l'enfermé"}
+      dps: {long: "Ne touchez plus le bord de l'arène : il enferme dans un bloc de glace (Ice Boulder). Si un joueur est pris, attaquez le bloc pour le libérer : sinon il y reste une vingtaine de secondes, en perdant de la vie.", court: "Loin du bord ; cassez le bloc"}
+
+  brutal-verglas:
+    titre: "Le sol gèle : ne bougez plus"
+    quand: "De temps en temps, après la Poussière de diamant"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    consignes:
+      tous: {long: "Permafrost (Permafrost) : Shiva gèle le sol un moment. Tout le monde reçoit l'effet Verglas (Thin Ice) : au moindre pas, on glisse loin, parfois jusqu'au bord qui enferme dans la glace. Dès que le sol gèle, arrêtez-vous et ne bougez plus jusqu'à ce qu'il dégèle ; vous pouvez continuer d'attaquer et de soigner. L'attaque laisse aussi Gelure (Frostbite), des dégâts qui durent : soigneurs, gardez tout le monde en vie.", court: "Sol gelé : ne bougez plus"}
+
+  brutal-ronde:
+    titre: "Les cercles l'un après l'autre"
+    quand: "Après la Poussière de diamant, quand Shiva n'a plus d'arme"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-brutal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+        - {forme: cercle, x: 69.8, y: 30.2, r: 10}
+        - {forme: cercle, x: 78, y: 50, r: 10}
+        - {forme: cercle, x: 69.8, y: 69.8, r: 10}
+        - {forme: cercle, x: 50, y: 78, r: 10}
+        - {forme: cercle, x: 30.2, y: 69.8, r: 10}
+        - {forme: cercle, x: 22, y: 50, r: 10}
+        - {forme: cercle, x: 30.2, y: 30.2, r: 10}
+      surs:
+        - {x: 50, y: 22, r: 9}
+      objets:
+        - {x: 50, y: 22, etiquette: "1er"}
+      fleches: [[50, 44, 50, 30]]
+    consignes:
+      tous: {long: "Impact de stalactite (Icicle Impact) change : les cercles apparaissent l'un après l'autre, sur le pourtour puis au centre, et finissent par couvrir toute l'arène. Les stalactites tombent dans le même ordre. Repérez le premier cercle apparu ; dès que sa stalactite est tombée, entrez à sa place : c'est le seul endroit déjà frappé. Un guide conseille d'attendre au centre, frappé en dernier. Sur le schéma, le premier cercle est au nord, en exemple.", court: "Entrez là où le 1er cercle est tombé"}
+
+  # --- extrême
+  extreme-placement:
+    titre: "Shiva au centre, un tank par arme"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 40], [50, 61]], soin: [[45, 71], [55, 71]], dps: [[41, 60], [59, 60], [36, 68], [64, 68]]}
+    consignes:
+      tank: {long: "Tenez Shiva au centre de l'arène, tournée vers le nord. Désignez un tank pour l'épée et un pour le bâton : avec l'épée, ses coups rendent leur cible plus fragile aux coups du bâton (Résistance au contondant réduite), et avec le bâton, plus fragile aux coups de l'épée (Résistance au tranchant réduite). D'après les guides, l'échange ne devient nécessaire qu'après la Poussière de diamant ; ensuite, chacun reprend Shiva quand elle sort son arme.", court: "Au centre ; un tank par arme"}
+      soin: {long: "Regroupez-vous derrière Shiva, près du centre, sans vous coller : presque toutes les parades du combat partent de là. Entre deux armes, elle se renforce avec Illusions glacées (Dreams of Ice), un bonus de dégâts qui se cumule jusqu'à la fin : les soins seront de plus en plus lourds.", court: "Groupés derrière elle, au centre"}
+      dps: {long: "Regroupez-vous derrière Shiva, près du centre, sans vous coller : presque toutes les parades du combat partent de là. Elle change d'arme en s'élevant un instant dans les airs : c'est à ce moment qu'il faut réagir, sans attendre l'attaque.", court: "Groupés derrière elle, au centre"}
+
+  extreme-epee:
+    titre: "L'épée : tous dans le cône"
+    quand: "Chaque fois que Shiva prend son épée"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 30}
+      roles: {tank: [[50, 59], [41, 63]], soin: [[44, 76], [56, 76]], dps: [[59, 63], [50, 68], [35, 71], [65, 71]]}
+    consignes:
+      tank: {long: "À l'inverse du brutal, Épée de glace (Icebrand) se partage : ses dégâts, très lourds, sont répartis entre tous ceux que le cône touche. Dès que Shiva prend l'épée, tournez-la vers le groupe, ou traversez-la pour rejoindre le groupe, puis reprenez votre place. Ensuite, quand elle incante Effondrement de glacier (Glacier Bash), un cône qui étourdit, traversez-la de nouveau le temps de l'incantation.", court: "Épée : le cône sur tout le groupe"}
+      soin: {long: "Dès que Shiva prend l'épée, restez groupés pour encaisser ensemble Épée de glace (Icebrand) : un joueur manquant alourdit la part des autres. Restez ensuite près d'elle : Fusion Glaciation (Whiteout) frappe sans prévenir toute la salle sauf ses abords. Frappe céleste (Heavenly Strike) repousse un peu : revenez en place.", court: "Groupés pour le cône, puis près d'elle"}
+      dps: {long: "Dès que Shiva prend l'épée, restez groupés pour encaisser ensemble Épée de glace (Icebrand). Restez ensuite près d'elle, derrière : Fusion Glaciation (Whiteout) frappe sans prévenir toute la salle sauf ses abords, et Effondrement de glacier (Glacier Bash) frappe en cône devant elle. Frappe céleste (Heavenly Strike) repousse un peu : revenez en place.", court: "Groupés pour le cône, puis près d'elle"}
+
+  extreme-baton:
+    titre: "Le bâton : s'écarter tout de suite"
+    quand: "Chaque fois que Shiva prend son bâton"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 22, y: 50, r: 8}
+        - {forme: cercle, x: 70, y: 28, r: 8}
+        - {forme: cercle, x: 30, y: 72, r: 8}
+        - {forme: cercle, x: 50, y: 66, r: 8}
+      roles: {tank: [[50, 40], [50, 66]], soin: [[22, 50], [78, 50]], dps: [[30, 28], [70, 28], [30, 72], [70, 72]]}
+    consignes:
+      tank: {long: "Dès que Shiva prend le bâton, elle incante Averse de grêle (Hailstorm), qui marque plusieurs joueurs et blesse autour de chacun. Le tank du bâton la garde au centre ; l'autre s'écarte comme le reste du groupe.", court: "Tank du bâton : Shiva au centre"}
+      soin: {long: "Dès que Shiva prend le bâton, écartez-vous, sans attendre de voir les marques d'Averse de grêle (Hailstorm) : deux joueurs marqués trop proches se blessent l'un l'autre. Zéro absolu (Absolute Zero) blesse ensuite tout le groupe, plusieurs fois de suite : soin de groupe après chaque coup.", court: "Écartés d'emblée ; soins de groupe"}
+      dps: {long: "Dès que Shiva prend le bâton, écartez-vous, sans attendre de voir les marques d'Averse de grêle (Hailstorm) : deux joueurs marqués trop proches se blessent l'un l'autre. Revenez vous grouper derrière elle une fois les cercles tombés.", court: "Écartez-vous sans attendre les marques"}
+
+  extreme-stalactites:
+    titre: "Un seul endroit sûr sur le pourtour"
+    quand: "Quand Shiva n'a plus d'arme, avant les soldats"
+    fiab: R
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    consignes:
+      tous: {long: "Impact de stalactite (Icicle Impact) : des cercles couvrent le sol, centre compris, et ne laissent qu'un seul endroit sûr, sur le pourtour. Les deux guides lus ne décrivent pas le dessin de la même façon ; le plus récent conseille d'attendre au centre que tous les cercles soient apparus, puis de courir vers l'endroit resté libre. Être touché rend plus fragile pour la suite (Vulnérabilité augmentée). D'après un guide ancien, qui ne trouve pas l'endroit sûr peut rester au centre et n'encaisser qu'un seul impact.", court: "Cherchez l'endroit libre, au pourtour"}
+
+  extreme-soldats:
+    titre: "Les quatre soldats de glace"
+    quand: "Vers 80 % de la vie de Shiva"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 41, y: 55, etiquette: "soldat"}
+        - {x: 59, y: 55, etiquette: "soldat"}
+        - {x: 43, y: 82, etiquette: "soldat"}
+        - {x: 57, y: 82, etiquette: "soldat"}
+      roles: {tank: [[50, 40], [50, 60]], soin: [[44, 74], [56, 74]], dps: [[40, 65], [60, 65], [32, 72], [68, 72]]}
+    consignes:
+      tank: {long: "Shiva revient au centre, fait apparaître quatre soldats de glace (Ice Soldiers) et prend l'épée. Le tank du bâton ramasse les quatre soldats et les amène dans le groupe, près du centre. Le tank de l'épée fait d'abord partager Épée de glace (Icebrand) au groupe, puis retourne Shiva. Quand elle disparaît, un guide conseille au tank qui la tenait de se placer au centre : elle reparaît sur lui.", court: "Soldats regroupés près du centre"}
+      soin: {long: "Restez groupés : Épée de glace (Icebrand) part peu après l'apparition des soldats et doit être partagée. Deux tanks à soigner, l'un sur Shiva, l'autre sur les quatre soldats.", court: "Groupés pour le cône ; deux tanks"}
+      dps: {long: "Restez groupés pour partager Épée de glace (Icebrand), puis tuez les quatre soldats de glace (Ice Soldiers) avec vos attaques de zone. Au bout d'une minute environ, Shiva disparaît, gèle le groupe et lance Poussière de diamant (Diamond Dust) : s'il reste un soldat en vie, toute l'équipe est mise K.-O.", court: "Les quatre soldats en une minute"}
+
+  extreme-bord:
+    titre: "Le bord gèle, le sol glisse"
+    quand: "Après la Poussière de diamant, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 37, r_ext: 41}
+      roles: {tank: [[50, 40], [50, 61]], soin: [[45, 71], [55, 71]], dps: [[41, 60], [59, 60], [36, 68], [64, 68]]}
+    consignes:
+      tank: {long: "Toucher le bord de l'arène enferme désormais dans un bloc de glace (Ice Boulder). Échangez-vous Shiva selon son arme : la dernière partie commence toujours par le bâton. Permafrost (Permafrost) rend le sol glissant un moment : arrêtez-vous aussitôt, vous pouvez continuer d'attaquer. Le temps est compté : au onzième cumul de son bonus de dégâts, vers onze minutes de combat d'après un guide, Shiva met toute l'équipe K.-O.", court: "Échange selon l'arme ; loin du bord"}
+      soin: {long: "Toucher le bord de l'arène enferme dans un bloc de glace (Ice Boulder), qui blesse le joueur pris dedans jusqu'à ce que les autres le détruisent. Permafrost (Permafrost) rend le sol glissant (effet Verglas, Thin Ice) et pose des dégâts qui durent : au moindre pas, on glisse en ligne droite, souvent jusqu'au bord. Arrêtez-vous aussitôt et ne bougez plus ; soignez sur place.", court: "Sol glissant : ne bougez plus"}
+      dps: {long: "Toucher le bord de l'arène enferme dans un bloc de glace (Ice Boulder) : si un joueur est pris, détruisez le bloc. Permafrost (Permafrost) rend le sol glissant un moment (effet Verglas, Thin Ice) : au moindre pas, on glisse en ligne droite, souvent jusqu'au bord. Arrêtez-vous aussitôt et ne bougez plus, vous pouvez continuer d'attaquer. Un guide dit que le sol prend l'aspect d'un tourbillon pendant l'incantation.", court: "Sol glissant : ne bougez plus"}
+
+  extreme-double:
+    titre: "Les stalactites en deux temps"
+    quand: "Avant chaque bâton ou épée, après la Poussière de diamant"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+        - {forme: cercle, x: 31, y: 31, r: 13}
+        - {forme: cercle, x: 69, y: 31, r: 13}
+        - {forme: cercle, x: 31, y: 69, r: 13}
+        - {forme: cercle, x: 69, y: 69, r: 13}
+      surs:
+        - {x: 50, y: 22, r: 7}
+        - {x: 78, y: 50, r: 7}
+        - {x: 50, y: 78, r: 7}
+        - {x: 22, y: 50, r: 7}
+      roles: {tank: [[50, 28], [50, 17]], soin: [[50, 72], [50, 83]], dps: [[28, 50], [17, 50], [72, 50], [83, 50]]}
+    consignes:
+      tank: {long: "Impact de stalactite (Icicle Impact) tombe en deux temps : quatre cercles sur le pourtour, puis cinq autres, centre compris. Restez au centre pour le premier temps ; pour le second, allez là où les premiers cercles viennent de tomber. Shiva sort son arme entre les deux. Si c'est l'épée, faites d'abord partager Épée de glace (Icebrand) au groupe, puis courez. Si c'est le bâton, un guide envoie les deux tanks dans l'emplacement du nord, l'un près du centre, l'autre près du bord. Le schéma montre le second temps, avec le bâton, en exemple.", court: "Centre, puis là où c'est tombé"}
+      soin: {long: "Impact de stalactite (Icicle Impact) tombe en deux temps : restez au centre pour le premier ; pour le second, allez là où les premiers cercles viennent de tomber. Avec le bâton, Averse de grêle (Hailstorm) tombe en même temps : pas plus de deux joueurs par emplacement, l'un près du centre, l'autre près du bord, sans le toucher. Un guide envoie les deux soigneurs au sud. Avec l'épée, restez groupés pour le cône avant de courir.", court: "Centre, puis là où c'est tombé"}
+      dps: {long: "Impact de stalactite (Icicle Impact) tombe en deux temps : restez au centre pour le premier ; pour le second, allez là où les premiers cercles viennent de tomber. Avec le bâton, Averse de grêle (Hailstorm) tombe en même temps : pas plus de deux joueurs par emplacement, et le premier arrivé va au fond, près du bord, sans le toucher. Avec l'épée, restez groupés pour partager Épée de glace (Icebrand) avant de courir.", court: "Centre, puis là où c'est tombé"}
+
+  extreme-ronde:
+    titre: "Les cercles en ronde, avant l'arc"
+    quand: "Avant chaque arc"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 22, r: 10}
+        - {forme: cercle, x: 69.8, y: 30.2, r: 10}
+        - {forme: cercle, x: 78, y: 50, r: 10}
+        - {forme: cercle, x: 69.8, y: 69.8, r: 10}
+        - {forme: cercle, x: 50, y: 78, r: 10}
+        - {forme: cercle, x: 30.2, y: 69.8, r: 10}
+        - {forme: cercle, x: 22, y: 50, r: 10}
+        - {forme: cercle, x: 30.2, y: 30.2, r: 10}
+      surs:
+        - {x: 50, y: 50, r: 11}
+      objets:
+        - {x: 50, y: 50, etiquette: "1er"}
+      fleches: [[36, 36, 46, 46]]
+    consignes:
+      tous: {long: "Cette fois les cercles d'Impact de stalactite (Icicle Impact) apparaissent l'un après l'autre : le centre d'abord, puis le pourtour, en tournant dans un sens ou dans l'autre. Un guide conseille de se placer là où apparaîtra le dernier cercle, puis de revenir au centre dès que la stalactite du centre est tombée. Ce dessin annonce toujours l'arc : une fois au centre, préparez-vous à passer derrière Shiva.", court: "Au centre dès qu'il a été frappé"}
+
+  extreme-arc:
+    titre: "L'arc : tous derrière Shiva"
+    quand: "Dès que Shiva prend son arc"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 41}
+      surs:
+        - {x: 50, y: 68, r: 12}
+      roles: {tank: [[50, 59], [41, 63]], soin: [[44, 76], [56, 76]], dps: [[59, 63], [50, 68], [35, 71], [65, 71]]}
+    consignes:
+      tank: {long: "L'arc n'existe qu'après la Poussière de diamant. Dès que Shiva le prend, Danse de glace (Glass Dance) part : des stalactites tirées tout autour d'elle, sauf dans son dos. Passez derrière elle avec le groupe, puis reprenez votre place. D'après un guide, elle ne se retourne pas : elle garde l'orientation qu'elle avait en prenant l'arc, et il reste très peu de temps pour la tourner avant.", court: "Vous aussi : derrière elle"}
+      soin: {long: "Dès que Shiva prend l'arc, passez derrière elle : Danse de glace (Glass Dance) frappe tout autour d'elle, sauf dans son dos, assez fort pour mettre K.-O. d'un coup. Avec l'arc, ses coups sur le tank sont plus forts et plus rapides : surveillez-le.", court: "Derrière elle ; le tank souffre"}
+      dps: {long: "Dès que Shiva prend l'arc, passez derrière elle : Danse de glace (Glass Dance) frappe tout autour d'elle, sauf dans son dos, assez fort pour mettre K.-O. d'un coup. Regardez de quel côté elle est tournée : d'après un guide, elle ne se retourne pas.", court: "Derrière elle, tout de suite"}
+
+  extreme-avalanche:
+    titre: "L'Avalanche : le joueur marqué derrière elle"
+    quand: "Une vingtaine de secondes après la prise de l'arc"
+    fiab: V
+    source: "sources/game/instances-amphitheatre-d-akh-afah.md#amphitheatre-extreme"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: bande, x1: 50, y1: 22, x2: 50, y2: 80, largeur: 10}
+      objets:
+        - {x: 50, y: 33, etiquette: "marque"}
+      fleches: [[50, 37, 50, 72]]
+      roles: {tank: [[50, 13], [34, 26]], soin: [[30, 40], [70, 40]], dps: [[50, 33], [66, 26], [34, 52], [66, 52]]}
+    consignes:
+      tank: {long: "Après Danse de glace, amenez Shiva près du bord nord, tournée vers l'extérieur. Avalanche (Avalanche) marque un joueur, puis le frappe d'une attaque en ligne qui le repousse très loin : placé derrière elle, il est poussé vers le sud sans atteindre le bord. Si la marque est sur vous, un guide conseille d'aller à la place du joueur marqué puis de reprendre Shiva. Ramenez-la ensuite au centre.", court: "Shiva au nord, puis retour au centre"}
+      soin: {long: "Avalanche (Avalanche) marque un joueur au hasard, puis le frappe d'une attaque en ligne qui repousse très loin, lui et ses voisins. Marqué, restez derrière Shiva, qui est près du bord nord : vous serez poussé vers le sud sans toucher le bord. Sinon, écartez-vous du joueur marqué et de la ligne.", court: "Marqué : derrière elle. Sinon : loin"}
+      dps: {long: "Avalanche (Avalanche) marque un joueur au hasard, puis le frappe d'une attaque en ligne qui repousse très loin, lui et ses voisins. Marqué, restez derrière Shiva, qui est près du bord nord : vous serez poussé vers le sud sans toucher le bord. Sinon, écartez-vous du joueur marqué et de la ligne. Un guide dit qu'une action contre les reculs annule celui-ci, un autre que ce n'est pas fiable : n'y comptez pas.", court: "Marqué : derrière elle. Sinon : loin"}
