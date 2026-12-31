@@ -1,0 +1,373 @@
+# L'Immensité bleue (the Limitless Blue) : Bismarck, en brutal et en extrême.
+# Il n'existe pas de version normale : la première difficulté de la fiche est « brutal », le combat de l'épopée.
+# Sources : sources/game/instances-immensite-bleue.md. Aucune des deux versions n'a été refaite ; seul changement
+# officiel du combat encore utile à dire, le patch 6.1 permet d'être ranimé après une chute.
+# « Harpon » est le mot courant ; le jeu dit « baliste anti-dragon » (dragonkiller).
+# Schémas : la carte du jeu ne montre que l'île, à peu près de 7 à 69 en largeur et de 12 à 90 en hauteur dans le
+# recadrage (côté 10 ; 1 yalm vaut environ 2). Un guide place les balistes au nord et au sud, le générateur au
+# milieu et Bismarck à l'est (d'où le cadrage décalé) ; deux guides mettent les bulles aux quatre coins (extrême). Le reste (joueurs,
+# ennemis, tornade) est un exemple.
+brouillon: true
+slug: immensite-bleue
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  brutal:
+    mission: 88
+    deblocage:
+      - texte: "Ce défi est sur le chemin de l'épopée de Heavensward, au niveau 57. Il n'existe pas de version normale : ce « brutal » est le combat de l'histoire."
+        fiab: V
+        source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+      - texte: "Malgré son nom, il n'est pas plus difficile qu'un autre défi de l'épopée : d'après un guide, on le réussit sans le connaître."
+        fiab: R
+        source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+      - {quete: 67183}
+    boss:
+      - id: bismarck
+        nom: {fr: "Bismarck", en: "Bismarck"}
+        salle: {x: 48.3, y: 50, cote: 10}
+        parties:
+          - titre: "Briser la carapace"
+            phases: [brutal-generateur, brutal-vundu, brutal-balistes, brutal-dos]
+          - titre: "Les deux serpents"
+            phases: [brutal-sanuwas, brutal-rupture]
+          - titre: "Atteindre le cœur"
+            phases: [brutal-retour, brutal-orage, brutal-pluie, brutal-coeur]
+
+  extreme:
+    mission: 89
+    deblocage:
+      - texte: "La quête demande d'avoir fini l'épopée de Heavensward (sa dernière quête, « Les yeux rivés au ciel ») et la quête « Les Dieux d'autrefois » (Gods of Eld), donnée à Ishgard."
+        fiab: O
+        source: "sources/game/instances-immensite-bleue.md#immensite-noms"
+      - texte: "Il suffit de réussir le défi pour finir la quête, de n'importe quelle façon. Pour une réussite facile, un guide conseille un groupe sans synchronisation de niveau, formé par la Recherche d'équipe (Party Finder). Ce guide-ci décrit le combat joué au niveau 60."
+        fiab: R
+        source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+      - {quete: 67651}
+    boss:
+      - id: bismarck
+        nom: {fr: "Bismarck", en: "Bismarck"}
+        salle: {x: 48.3, y: 50, cote: 10}
+        parties:
+          - titre: "Briser la carapace"
+            phases: [extreme-taches, extreme-vundu, extreme-dos]
+          - titre: "Les deux serpents"
+            phases: [extreme-sanuwas, extreme-dominations]
+          - titre: "Atteindre le cœur"
+            phases: [extreme-retour, extreme-vent, extreme-pluie, extreme-foudre, extreme-coeur]
+
+phases:
+  # --- brutal
+  brutal-generateur:
+    titre: "Protéger l'île : le générateur du milieu"
+    quand: "Dès le début, jusqu'à la Rupture explosive"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      boss: {x: 80, y: 50}
+      objets:
+        - {x: 38, y: 50, etiquette: "générateur"}
+        - {x: 36, y: 17, etiquette: "baliste"}
+        - {x: 38, y: 84, etiquette: "baliste"}
+      roles: {tank: [[20, 34], [20, 66]], soin: [[54, 44], [54, 58]], dps: [[34, 34], [32, 68], [16, 48], [48, 70]]}
+    consignes:
+      tank: {long: "Vous êtes sur une île sans aucune barrière : qui tombe doit être ranimé par un autre joueur. L'île a sa propre jauge, « Solidité de l'île » (Island Integrity) : trop abîmée, tout le groupe a perdu, dès un quart environ d'après un guide. Le premier choc arrive aussitôt ; guettez les suivants. Bismarck la percute avec Rage du cétacé (Cetacean Rage). Quand il plonge vers le bas, quelqu'un actionne le générateur de champ de force magitek (magitek field generator), au milieu de l'île, pour amortir le choc. Vous tenez les ennemis : laissez ce geste à un autre si vous le pouvez.", court: "Restez loin du vide"}
+      soin: {long: "L'île a sa propre jauge, « Solidité de l'île » (Island Integrity) : trop abîmée, tout le groupe a perdu, dès un quart environ d'après un guide. Le premier choc arrive aussitôt ; guettez les suivants. Bismarck la percute avec Rage du cétacé (Cetacean Rage), qui immobilise tout le monde quelques secondes. Le signal : il plonge vers le bas. Actionnez alors le générateur de champ de force magitek (magitek field generator), au milieu de l'île. D'après un guide, c'est souvent un soigneur qui s'en charge. Trop tôt, il ne sert à rien : attendez le plongeon.", court: "Il plonge : actionnez le générateur"}
+      dps: {long: "L'île a sa propre jauge, « Solidité de l'île » (Island Integrity) : trop abîmée, tout le groupe a perdu, dès un quart environ d'après un guide. Le premier choc arrive aussitôt ; guettez les suivants. Bismarck la percute avec Rage du cétacé (Cetacean Rage). Le signal : il plonge vers le bas. Quelqu'un doit alors actionner le générateur de champ de force magitek (magitek field generator), au milieu de l'île ; si personne n'y va, allez-y. Trop tôt, il ne sert à rien : attendez le plongeon. Il n'y a aucune barrière autour de l'île : gardez vos distances avec le vide.", court: "Il plonge : le générateur, si besoin"}
+
+  brutal-vundu:
+    titre: "Deux ennemis sur l'île"
+    quand: "Après le premier choc, tant que la carapace tient"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 38, y1: 68, x2: 66, y2: 68, largeur: 12}
+      objets:
+        - {x: 34, y: 28, etiquette: "mage"}
+        - {x: 38, y: 68, etiquette: "mêlée"}
+      roles: {tank: [[34, 43], [30, 56]], soin: [[58, 42], [44, 46]], dps: [[20, 28], [48, 28], [24, 68], [42, 57]]}
+    consignes:
+      tank: {long: "Deux ennemis arrivent, un vuk'maii et un lan'maii des Vundu. Prenez-en chacun un. L'un d'eux lance Aile hurlante (Howling Wing), une attaque en ligne droite qui repousse : sortez de la ligne, et ne vous tenez jamais dos au vide. D'après un guide, mieux vaut combattre vers le milieu de l'île. D'après un autre, le mage arrive au nord et le combattant de mêlée au sud.", court: "Un ennemi chacun, jamais dos au vide"}
+      soin: {long: "Deux ennemis arrivent. L'un d'eux lance Aile hurlante (Howling Wing), une attaque en ligne droite qui repousse et peut vous jeter dans le vide : sortez de la ligne et restez vers le milieu de l'île. Évitez aussi les cercles marqués au sol. Gardez un œil sur Bismarck : il plonge avant de percuter l'île.", court: "Hors des lignes ; surveillez Bismarck"}
+      dps: {long: "Deux ennemis arrivent, un vuk'maii et un lan'maii des Vundu : tuez-les vite. D'après un guide, on les laisse à leur place, ou on les réunit si le groupe a de bonnes attaques de zone. L'un d'eux lance Aile hurlante (Howling Wing), une attaque en ligne droite qui repousse et peut vous jeter dans le vide : sortez de la ligne. Évitez aussi les cercles marqués au sol.", court: "Tuez-les vite, hors des lignes"}
+
+  brutal-balistes:
+    titre: "Les deux harpons : un joueur chacun, tout de suite"
+    quand: "Au message qui annonce que les balistes sont prêtes"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      boss: {x: 80, y: 50}
+      objets:
+        - {x: 36, y: 17, etiquette: "baliste nord"}
+        - {x: 38, y: 84, etiquette: "baliste sud"}
+      fleches: [[42, 40, 46, 26], [42, 60, 48, 76]]
+      roles: {tank: [[22, 44], [22, 58]], soin: [[54, 44], [54, 58]], dps: [[48, 19], [50, 83], [30, 34], [30, 68]]}
+    consignes:
+      tank: {long: "Deux harpons, que le jeu appelle balistes anti-dragon (dragonkillers), sont au nord et au sud de l'île. Un message prévient quand elles sont prêtes : il faut actionner les deux au plus vite, sinon Bismarck les neutralise et tout recommence. N'y allez que si personne d'autre ne bouge : un guide prévient qu'un coup reçu interrompt le geste, et vous avez un ennemi sur vous.", court: "Tenez les ennemis pendant les tirs"}
+      soin: {long: "Deux harpons, que le jeu appelle balistes anti-dragon (dragonkillers), sont au nord et au sud de l'île. Un message prévient quand elles sont prêtes : un joueur va à chacune et l'actionne aussitôt. N'importe qui peut le faire, vous compris : si l'une des deux est vide, allez-y. Trop tard, Bismarck les neutralise et tout recommence.", court: "Une baliste vide ? Allez-y"}
+      dps: {long: "Deux harpons, que le jeu appelle balistes anti-dragon (dragonkillers), sont au nord et au sud de l'île. Un message prévient quand elles sont prêtes : un joueur va à chacune et l'actionne aussitôt. D'après un guide, c'est plutôt le travail des DPS à distance. Il faut les deux tirs pour tirer Bismarck contre l'île ; trop tard, il les neutralise et tout recommence.", court: "DPS à distance : un par baliste"}
+
+  brutal-dos:
+    titre: "Tous sur son dos, contre la carapace"
+    quand: "Quand Bismarck est collé à l'est de l'île"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      objets:
+        - {x: 80, y: 50, etiquette: "carapace"}
+      fleches: [[40, 42, 58, 46], [40, 50, 58, 50], [40, 58, 58, 54]]
+      roles: {tank: [[70, 38], [92, 40]], soin: [[66, 28], [70, 70]], dps: [[81, 38], [92, 52], [82, 68], [92, 64]]}
+    consignes:
+      tank: {long: "Attendez que Bismarck soit vraiment contre le bord est de l'île, puis sautez sur son dos : partir trop tôt, c'est tomber. Attaquez la carapace de chitine (chitin carapace) ; elle ne prend des dégâts que si vous êtes debout sur lui. Rester dessus blesse un peu. Inutile de redescendre vous-même : en brutal, il vous rejette sur l'île. Si la carapace tient, on recommence depuis les ennemis.", court: "Sautez dessus, frappez la carapace"}
+      soin: {long: "Attendez que Bismarck soit vraiment contre le bord est de l'île, puis sautez sur son dos avec les autres : partir trop tôt, c'est tomber. Tout le monde y va, soigneurs compris. Rester sur lui blesse le groupe peu à peu : soignez, et attaquez la carapace le reste du temps. Inutile de redescendre vous-même : en brutal, il vous rejette sur l'île.", court: "Montez aussi : soins et attaques"}
+      dps: {long: "Attendez que Bismarck soit vraiment contre le bord est de l'île, puis sautez sur son dos : partir trop tôt, c'est tomber. Attaquez la carapace de chitine (chitin carapace) avec tout ce que vous avez ; elle ne prend des dégâts que si vous êtes debout sur lui, même pour un DPS à distance. Inutile de redescendre vous-même : en brutal, il vous rejette sur l'île. Un ou deux passages suffisent.", court: "Montez, même à distance, et frappez fort"}
+
+  brutal-sanuwas:
+    titre: "Les deux serpents : loin l'un de l'autre"
+    quand: "Dès que la carapace est brisée"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      dangers:
+        - {forme: cone, x: 36, y: 33, angle: 0, ouverture: 90, rayon: 18}
+        - {forme: cone, x: 38, y: 67, angle: 180, ouverture: 90, rayon: 18}
+      objets:
+        - {x: 36, y: 33, etiquette: "serpent"}
+        - {x: 38, y: 67, etiquette: "serpent"}
+        - {x: 60, y: 50, etiquette: "tornade"}
+      roles: {tank: [[36, 22], [38, 80]], soin: [[16, 56], [28, 57]], dps: [[21, 32], [51, 32], [26, 45], [46, 45]]}
+    consignes:
+      tank: {long: "Deux grands serpents arrivent, l'ul'sanuwa et le so'sanuwa. Prenez-en un chacun, là où il apparaît, et gardez-les éloignés : trop près l'un de l'autre, ils se relient et ne prennent presque plus de dégâts. Tournez-les vers l'extérieur, car ils frappent fort devant eux. Évitez la tornade qui se promène.", court: "Un serpent chacun, loin l'un de l'autre"}
+      soin: {long: "Deux grands serpents arrivent, un par tank. Ne passez pas devant eux : ils frappent fort de face. De petites tornades se promènent sur l'île et vous soulèvent si elles vous touchent ; d'après un guide, Bismarck fait aussi apparaître des bulles qui explosent : écartez-vous-en. Soignez les deux tanks, qui sont loin l'un de l'autre.", court: "Un tank à chaque bout, à soigner"}
+      dps: {long: "Deux grands serpents arrivent, un par tank : tuez-les vite, le groupe est chronométré. D'après un guide, tout le monde attaque le même, puis passe à l'autre. Ne passez pas devant eux. Évitez les petites tornades, qui vous soulèvent et vous font perdre du temps, et les bulles qui explosent.", court: "Le même serpent, tous, et vite"}
+
+  brutal-rupture:
+    titre: "Rupture explosive : le générateur est perdu"
+    quand: "Après les serpents, ou à la fin du temps imparti"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    consignes:
+      tank: {long: "Bismarck revient et lance Rupture explosive (Breach Blast), qui blesse tout le groupe. Si les deux serpents sont morts, on y survit ; s'il en reste un, c'est très probablement la défaite. L'attaque détruit aussi le générateur : à partir de maintenant, rien n'amortit plus les chocs contre l'île.", court: "Plus de générateur après ce coup"}
+      soin: {long: "Bismarck revient et lance Rupture explosive (Breach Blast), qui blesse tout le groupe : que chacun ait sa vie pleine avant, et un soin de groupe après. S'il reste un serpent en vie, c'est très probablement la défaite. L'attaque détruit aussi le générateur : rien n'amortit plus les chocs contre l'île.", court: "Soin de groupe avant et après"}
+      dps: {long: "Bismarck revient et lance Rupture explosive (Breach Blast), qui blesse tout le groupe. Si un serpent est encore en vie, c'est très probablement la défaite : c'est la vraie limite de temps de ce combat. L'attaque détruit aussi le générateur : chaque choc abîme désormais l'île à plein, ne traînez pas.", court: "Les deux serpents morts avant ce coup"}
+
+  brutal-retour:
+    titre: "De nouveaux ennemis, puis les harpons"
+    quand: "Après la Rupture explosive"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    consignes:
+      tank: {long: "Tout reprend comme au début, avec plus d'ennemis : trois d'après deux guides, quatre d'après un autre. Répartissez-les entre tanks. S'il en reste un quand Bismarck est tiré contre l'île, le tank qui le tient reste avec, d'après un guide. Méfiez-vous d'Aile hurlante (Howling Wing) juste après un choc : vous ne pouvez plus bouger quelques secondes.", court: "Répartissez-vous les ennemis"}
+      soin: {long: "Tout reprend comme au début, avec plus d'ennemis et sans générateur : l'île encaisse chaque choc à plein. Restez vers le milieu, un choc vous immobilise quelques secondes et l'attaque en ligne Aile hurlante (Howling Wing) peut suivre. Au message, les deux balistes, au nord et au sud, doivent être actionnées tout de suite.", court: "Au milieu ; pensez aux balistes"}
+      dps: {long: "Tout reprend comme au début, avec plus d'ennemis et sans générateur : l'île encaisse chaque choc à plein, il faut faire vite. Tuez les ennemis. Au message, un joueur à chaque baliste, au nord et au sud, et on l'actionne tout de suite. Si tous les ennemis ne sont pas morts, montez quand même sur Bismarck.", court: "Ennemis, balistes, puis sur son dos"}
+
+  brutal-orage:
+    titre: "Orages violents : laissez les bulles tranquilles"
+    quand: "Troisième partie, quand l'icône du temps devient violette"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 20, y: 32, r: 10}
+        - {forme: cercle, x: 54, y: 70, r: 10}
+      objets:
+        - {x: 20, y: 32, etiquette: "bulle"}
+        - {x: 54, y: 70, etiquette: "bulle"}
+      roles: {tank: [[40, 28], [20, 56]], soin: [[38, 48], [58, 46]], dps: [[54, 32], [24, 72], [36, 64], [38, 82]]}
+    consignes:
+      tous: {long: "Bismarck change le temps. L'icône à côté de la mini-carte vous dit lequel. Orages violents (Thunderstorms, icône violette) : des bulles de vapeur (vapor bubbles) apparaissent. Ne les attaquez pas, et par prudence ne restez pas collé à elles : elles servent de paratonnerre et prennent la foudre à votre place. Si elles sont détruites, la foudre tombe sur des joueurs ; écartez-vous alors les uns des autres, car plusieurs éclairs au même endroit peuvent tuer. Un guide ancien dit de tuer toutes les bulles : les trois autres le contredisent. Le schéma les place en exemple.", court: "Violet : ne touchez pas aux bulles"}
+
+  brutal-pluie:
+    titre: "Pluie : détruisez les bulles"
+    quand: "Troisième partie, quand le temps passe à la pluie"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      objets:
+        - {x: 20, y: 32, etiquette: "bulle"}
+        - {x: 54, y: 70, etiquette: "bulle"}
+      roles: {tank: [[32, 44], [32, 58]], soin: [[42, 50], [54, 50]], dps: [[30, 28], [14, 44], [43, 64], [43, 76]]}
+    consignes:
+      tous: {long: "Sous la pluie (Rain, icône bleue à côté de la mini-carte), c'est l'inverse de l'orage : détruisez les bulles de vapeur (vapor bubbles) dès qu'elles apparaissent. Laissées en vie, elles deviennent plus fortes et font tomber de l'eau sur le groupe. D'après un guide, l'orage vient en premier, puis la pluie, et ainsi de suite. Le schéma place les bulles en exemple.", court: "Bleu : détruisez les bulles"}
+
+  brutal-coeur:
+    titre: "Sur son dos : le cœur"
+    quand: "Chaque fois que les deux harpons ont été tirés"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-brutal"
+    schema:
+      objets:
+        - {x: 80, y: 50, etiquette: "cœur"}
+      fleches: [[40, 42, 58, 46], [40, 50, 58, 50], [40, 58, 58, 54]]
+      roles: {tank: [[70, 38], [92, 40]], soin: [[66, 28], [70, 70]], dps: [[81, 38], [92, 52], [82, 68], [92, 64]]}
+    consignes:
+      tank: {long: "La carapace n'est plus là : la cible est le cœur de Bismarck (corona). Montez comme la première fois, quand il est vraiment contre l'île, et attaquez, sauf si vous tenez encore un ennemi. Le vaincre met fin au combat. S'il tient, on recommence depuis les ennemis, mais l'île s'use à chaque tour.", court: "Montez et frappez le cœur"}
+      soin: {long: "La carapace n'est plus là : la cible est le cœur de Bismarck (corona). Montez avec le groupe, soignez les petits dégâts que l'on prend sur son dos, et attaquez dès que vous le pouvez : l'île s'use à chaque tour, il faut en finir vite.", court: "Montez : soins, puis attaques"}
+      dps: {long: "La carapace n'est plus là : la cible est le cœur de Bismarck (corona). Montez dès qu'il est contre l'île et donnez tout. D'après un guide, avec la Transcendance (Limit Break) d'un DPS, un seul passage peut suffire. S'il tient, on recommence depuis les ennemis, mais l'île s'use à chaque tour.", court: "Tout sur le cœur, Transcendance comprise"}
+
+  # --- extrême
+  extreme-taches:
+    titre: "Avant de commencer : qui fait quoi"
+    quand: "À décider avant le combat"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      boss: {x: 80, y: 50}
+      objets:
+        - {x: 38, y: 50, etiquette: "générateur"}
+        - {x: 36, y: 17, etiquette: "baliste nord"}
+        - {x: 38, y: 84, etiquette: "baliste sud"}
+      roles: {tank: [[52, 36], [22, 34]], soin: [[48, 19], [50, 83]], dps: [[36, 36], [18, 50], [30, 66], [52, 62]]}
+    consignes:
+      tank: {long: "Trois appareils sur l'île, trois tâches à donner d'avance. Les deux harpons, ou balistes anti-dragon (dragonkillers), sont confiés aux soigneurs. Le générateur de champ de force magitek (magitek field generator), au milieu, va à un soigneur ou à un DPS à distance. Vous, convenez de qui prend quel ennemi. L'île a sa jauge, « Solidité de l'île » (Island Integrity) : détruite, c'est perdu. Elle n'a aucune barrière ; depuis le patch 6.1, un joueur tombé peut être ranimé.", court: "Convenez de qui prend quel ennemi"}
+      soin: {long: "Les deux harpons, ou balistes anti-dragon (dragonkillers), vous reviennent en général, d'après cinq guides : un soigneur au nord, un au sud. Un message prévient quand elles sont prêtes ; placez-vous à côté un peu avant et tirez aussitôt. Un guide donne dix secondes, après quoi Bismarck les neutralise. Le générateur du milieu, pour amortir le choc de Rage du cétacé (Cetacean Rage), va à l'un de vous ou à un DPS à distance : décidez-le avant.", court: "Un soigneur par baliste, prêt à tirer"}
+      dps: {long: "Les soigneurs tirent les deux harpons, ou balistes anti-dragon (dragonkillers), pour que vous n'arrêtiez pas d'attaquer. Le générateur du milieu va à un soigneur ou à un DPS à distance : si c'est vous, actionnez-le quand Bismarck plonge un peu, juste avant Rage du cétacé (Cetacean Rage), ni avant ni après. D'après un guide, ce choc arrive environ 35 secondes après le début.", court: "Générateur : au plongeon de Bismarck"}
+
+  extreme-vundu:
+    titre: "Deux ennemis à tuer avant les harpons"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 52, y: 68, r: 10}
+        - {forme: cercle, x: 18, y: 64, r: 10}
+      objets:
+        - {x: 36, y: 38, etiquette: "les deux ennemis"}
+      roles: {tank: [[31, 54], [42, 54]], soin: [[58, 52], [34, 68]], dps: [[24, 32], [48, 32], [14, 38], [58, 38]]}
+    consignes:
+      tank: {long: "Deux ennemis arrivent, un vuk'maii et un lan'maii des Vundu. Réunissez-les pour que le groupe les frappe ensemble : il a très peu de temps avant que les harpons soient prêts. Attention à Aile hurlante (Howling Wing), l'attaque en ligne qui repousse : jamais dos au vide.", court: "Réunissez les deux ennemis"}
+      soin: {long: "Deux ennemis arrivent. Bismarck fait tomber des Bombes-fanons (Baleen Bomb) : des cercles d'eau au sol, à éviter. Surveillez son plongeon pour le générateur, puis approchez-vous de votre baliste. Aile hurlante (Howling Wing), l'attaque en ligne d'un des ennemis, repousse : jamais dos au vide.", court: "Évitez l'eau, rejoignez votre baliste"}
+      dps: {long: "Deux ennemis arrivent : tuez-les ensemble, au plus vite. D'après un guide, les harpons sont prêts une vingtaine de secondes après leur arrivée. Évitez les cercles d'eau au sol, Bombe-fanon (Baleen Bomb), et l'attaque en ligne qui repousse, Aile hurlante (Howling Wing). Gardez vos plus grosses attaques pour la carapace.", court: "Tuez-les vite, hors des cercles"}
+
+  extreme-dos:
+    titre: "Sur son dos : redescendez s'il tremble"
+    quand: "Dès que les deux harpons ont été tirés"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      objets:
+        - {x: 80, y: 50, etiquette: "carapace"}
+      fleches: [[62, 40, 50, 40], [62, 60, 50, 60]]
+      roles: {tank: [[70, 38], [92, 40]], soin: [[66, 28], [70, 70]], dps: [[81, 38], [92, 52], [82, 68], [92, 64]]}
+    consignes:
+      tank: {long: "Montez tous sur Bismarck, collé à l'île, et attaquez la carapace de chitine (chitin carapace) : on ne la blesse que debout sur lui. Différence capitale avec le brutal : s'il se met à trembler et que la carapace tient encore, redescendez sur l'île, sinon il vous jette dans le vide. Si la carapace cède, il vous repose sur l'île. Protégez-vous : l'effet Turbulence s'accumule (le chiffre sur son icône).", court: "Il tremble : redescendez sur l'île"}
+      soin: {long: "Montez avec le groupe. L'effet Turbulence blesse sans arrêt, et plus fort à chaque cumul (le chiffre sur son icône) ; il augmente environ toutes les dix secondes d'après un guide : posez protections de groupe et soins sur la durée juste avant de monter. Si Bismarck tremble et que la carapace tient encore, redescendez sur l'île : contrairement au brutal, il vous jetterait dans le vide.", court: "Protections ; il tremble : descendez"}
+      dps: {long: "Montez tous sur Bismarck et donnez tout contre la carapace de chitine (chitin carapace) : vous avez moins de 25 secondes d'après un guide, et un seul passage devrait suffire. S'il se met à trembler et que la carapace tient encore, redescendez sur l'île : contrairement au brutal, il vous jetterait dans le vide. Si elle cède, il vous repose sur l'île et la suite commence.", court: "Frappez ; il tremble : descendez"}
+
+  extreme-sanuwas:
+    titre: "Les deux serpents : un à chaque bout"
+    quand: "Dès que la carapace est brisée"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 36, y: 33, angle: 0, ouverture: 90, rayon: 18}
+        - {forme: cone, x: 38, y: 67, angle: 180, ouverture: 90, rayon: 18}
+      objets:
+        - {x: 36, y: 33, etiquette: "serpent"}
+        - {x: 38, y: 67, etiquette: "serpent"}
+        - {x: 60, y: 50, etiquette: "tornade"}
+      roles: {tank: [[36, 22], [38, 80]], soin: [[24, 46], [24, 57]], dps: [[22, 32], [50, 32], [24, 70], [52, 70]]}
+    consignes:
+      tank: {long: "Un serpent bleu, l'ul'sanuwa (eau), et un vert, le so'sanuwa (vent), arrivent chacun à un bout de l'île, près d'une baliste. Prenez-en un chacun et laissez-le là : rapprochés, ils se relient et se renforcent. Tournez-le vers l'extérieur, car Nageoire trempée (Wet Fin) et Nageoire sèche (Dry Fin) frappent très fort devant lui. N'utilisez pas Provocation (Provoke) pour le prendre : vous en aurez besoin juste après.", court: "Un chacun ; gardez Provocation"}
+      soin: {long: "Un serpent bleu, l'ul'sanuwa (eau), et un vert, le so'sanuwa (vent), arrivent chacun à un bout de l'île. Les deux tanks sont donc loin l'un de l'autre : partagez-vous les soins. Évitez les cercles d'eau et surtout la tornade qui traverse l'île : elle blesse et vous empêche d'agir un moment.", court: "Un soigneur par tank, hors tornade"}
+      dps: {long: "Un serpent bleu, l'ul'sanuwa (eau), et un vert, le so'sanuwa (vent), arrivent chacun à un bout de l'île. Il faut les tuer tous les deux dans un temps limité, un peu plus de deux minutes d'après un guide : sinon Rupture explosive (Breach Blast) élimine le groupe. Restez dans leur dos ou sur leur flanc, et évitez la tornade, qui vous empêche d'attaquer un moment.", court: "Les deux morts en deux minutes"}
+
+  extreme-dominations:
+    titre: "Eau et vent : frappez le serpent opposé"
+    quand: "Quelques secondes après l'arrivée des serpents, puis de nouveau"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    consignes:
+      tank: {long: "Les serpents lancent Eau morte (Dead Water) et Vent mort (Dead Wind) : chacun reçoit Domination de l'eau (Will of the Water) ou Domination du vent (Will of the Wind). Frapper le serpent de votre propre élément renvoie les dégâts sur vous. Si c'est celui que vous tenez, échangez avec l'autre tank par Provocation (Provoke) : ce sont les tanks qui traversent, et tout de suite, car les serpents ne restent immobiles que quelques secondes. Refaites le point à chaque nouvelle incantation, trois au plus.", court: "Même élément : échangez les serpents"}
+      soin: {long: "Les serpents lancent Eau morte (Dead Water) et Vent mort (Dead Wind) : quatre joueurs reçoivent Domination de l'eau (Will of the Water), quatre Domination du vent (Will of the Wind). Frapper le serpent de son propre élément renvoie les dégâts. Si vous attaquez, visez l'autre. Attendez-vous à ce que les tanks échangent leurs places, et surveillez un joueur qui perd soudain sa vie : il se trompe de serpent.", court: "Les tanks peuvent changer de place"}
+      dps: {long: "À la fin de l'incantation, arrêtez-vous et lisez votre effet. Domination de l'eau (Will of the Water) : attaquez le vert, le so'sanuwa. Domination du vent (Will of the Wind) : attaquez le bleu, l'ul'sanuwa. Vous tromper renvoie vos dégâts sur vous et peut vous tuer. L'effet peut changer à l'incantation suivante, trois au plus. Dès qu'un serpent meurt, les effets disparaissent : tous sur l'autre.", court: "Eau : le vert. Vent : le bleu"}
+
+  extreme-retour:
+    titre: "Trois ennemis, et plus de générateur"
+    quand: "Après la Rupture explosive"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    consignes:
+      tank: {long: "Rupture explosive (Breach Blast) blesse tout le groupe et détruit le générateur. Trois ennemis arrivent : deux petits et un grand, le nat'maii des Vundu. D'après deux guides, un tank prend le grand et le petit qui arrive à côté, l'autre tank le dernier. Le grand abîme l'île s'il est encore en vie quand le groupe monte sur Bismarck : le tank qui le tient reste alors sur l'île pour en finir, avec quelques joueurs.", court: "Grand encore en vie : restez avec lui"}
+      soin: {long: "Rupture explosive (Breach Blast) blesse tout le groupe : vie pleine avant, soin de groupe après. Elle détruit le générateur. Trois ennemis arrivent ; leurs coups se renforcent avec le temps, d'après un guide. Les balistes vous reviennent toujours, environ une minute après leur arrivée d'après un guide. S'il reste un ennemi quand le groupe monte, un soigneur reste avec le tank, d'après un guide.", court: "Soin de groupe, puis les balistes"}
+      dps: {long: "Trois ennemis arrivent : deux petits et un grand, le nat'maii des Vundu. Les guides ne s'accordent pas sur l'ordre : deux tuent les petits d'abord et finissent par le grand, un autre insiste pour que le grand soit mort avant de monter, car il abîme l'île toutes les dix secondes. Suivez votre groupe ; dans tous les cas, s'il vit encore quand les autres montent, quelques joueurs restent l'achever.", court: "Suivez l'ordre du groupe ; aucun en vie"}
+
+  extreme-vent:
+    titre: "Pluie torrentielle : tous au centre, deux fois"
+    quand: "Ciel jaune-brun, icône « Pluie torrentielle » (Showers)"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 38, y: 50, r_int: 17, r_ext: 42}
+      surs:
+        - {x: 38, y: 50, r: 17}
+      objets:
+        - {x: 18, y: 26, etiquette: "bulle"}
+        - {x: 56, y: 28, etiquette: "bulle"}
+        - {x: 18, y: 74, etiquette: "bulle"}
+        - {x: 54, y: 76, etiquette: "bulle"}
+      roles: {tank: [[38, 38], [46.5, 41.5]], soin: [[50, 50], [46.5, 58.5]], dps: [[38, 62], [29.5, 58.5], [26, 50], [29.5, 41.5]]}
+    consignes:
+      tous: {long: "Le temps change à chaque cycle ; lisez-le à l'icône près de la mini-carte ou à la couleur du ciel. Ici, le ciel est jaune-brun. Évitez d'abord les cercles d'eau et détruisez les bulles de vapeur (vapor bubbles), aux quatre coins : les DPS à distance le font sans bouger. Puis tous au centre : Ouragan (Sharp Gust) repousse tout le monde depuis le milieu, et qui part du bord tombe. Revenez aussitôt au centre : Orage (Rain Storm) frappe tout le reste de l'île (c'est ce que montre le schéma).", court: "Centre, repoussés, retour au centre"}
+
+  extreme-pluie:
+    titre: "Pluie : les bulles d'abord, loin du centre"
+    quand: "Ciel gris clair, icône « Pluie » (Rain)"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 38, y: 50, r: 16}
+      objets:
+        - {x: 18, y: 26, etiquette: "bulle"}
+        - {x: 56, y: 28, etiquette: "bulle"}
+        - {x: 18, y: 74, etiquette: "bulle"}
+        - {x: 54, y: 76, etiquette: "bulle"}
+      roles: {tank: [[38, 26], [16, 50]], soin: [[60, 50], [38, 76]], dps: [[28, 31], [48, 32], [28, 69], [51, 64]]}
+    consignes:
+      tank: {long: "Larmes primitives (Primal Tears) frappent fort le centre de l'île, sans marque au sol, et augmentent les dégâts subis ensuite ; d'après un guide, la zone dangereuse s'élargit peu à peu. Emmenez vos ennemis vers l'extérieur, sans vous coller au vide : le groupe vous suivra. Les bulles de vapeur (vapor bubbles), aux quatre coins, doivent être détruites en priorité.", court: "Emmenez les ennemis hors du centre"}
+      soin: {long: "Larmes primitives (Primal Tears) frappent fort le centre de l'île, sans marque au sol, et augmentent les dégâts subis ensuite ; d'après un guide, la zone dangereuse s'élargit peu à peu. Restez vers l'extérieur. Aidez à détruire les bulles de vapeur (vapor bubbles), aux quatre coins : laissées en vie, elles deviennent bien plus dangereuses avec Approvisionnement (Deep Draught).", court: "Hors du centre ; aidez aux bulles"}
+      dps: {long: "Détruisez tout de suite les bulles de vapeur (vapor bubbles), aux quatre coins : elles passent avant les autres ennemis, car celles qui restent deviennent bien plus dangereuses avec Approvisionnement (Deep Draught). Restez ensuite vers l'extérieur : Larmes primitives (Primal Tears) frappent fort le centre, sans marque au sol. Évitez aussi les cercles d'eau.", court: "Bulles d'abord, puis hors du centre"}
+
+  extreme-foudre:
+    titre: "Orages violents : écartés, loin des bulles"
+    quand: "Ciel violet, icône « Orages violents » (Thunderstorms)"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 18, y: 26, r: 10}
+        - {forme: cercle, x: 56, y: 28, r: 10}
+        - {forme: cercle, x: 18, y: 74, r: 10}
+        - {forme: cercle, x: 54, y: 76, r: 10}
+      objets:
+        - {x: 18, y: 26, etiquette: "bulle"}
+        - {x: 56, y: 28, etiquette: "bulle"}
+        - {x: 18, y: 74, etiquette: "bulle"}
+        - {x: 54, y: 76, etiquette: "bulle"}
+      roles: {tank: [[38, 34], [36, 80]], soin: [[20, 50], [58, 52]], dps: [[37, 19], [52, 41], [38, 52], [31, 65]]}
+    consignes:
+      tous: {long: "Ne touchez surtout pas aux bulles de vapeur (vapor bubbles) : elles servent de paratonnerres. Éclair de foudre (Lightning Bolt) frappe d'abord quelques joueurs au hasard, sans marque au sol, et blesse aussi leurs voisins : tenez-vous écartés les uns des autres. Pointe d'éclair (Thunderhead) tombe ensuite sur les bulles, s'il en reste, et blesse aussi autour d'elles : n'en soyez pas près. Sans bulle, ce sont des joueurs qui la prennent, bien plus fort. Attention aux attaques de zone des DPS et des tanks, qui détruiraient les bulles.", court: "Écartés ; ne touchez pas aux bulles"}
+
+  extreme-coeur:
+    titre: "Le cœur : un passage sur deux pour chacun"
+    quand: "Chaque fois que les deux harpons ont été tirés"
+    fiab: V
+    source: "sources/game/instances-immensite-bleue.md#immensite-extreme"
+    schema:
+      objets:
+        - {x: 80, y: 50, etiquette: "cœur"}
+        - {x: 26, y: 50, etiquette: "ennemi restant"}
+      fleches: [[62, 40, 50, 40], [62, 60, 50, 60]]
+      roles: {tank: [[70, 38], [16, 42]], soin: [[70, 66], [22, 68]], dps: [[81, 38], [92, 46], [27, 38], [40, 46]]}
+    consignes:
+      tank: {long: "La cible est maintenant le cœur de Bismarck (corona). Turbulence dure 90 secondes d'après un guide : qui remonte avec des cumuls a toutes les chances d'y mourir. Beaucoup de groupes montent donc à tour de rôle, la moitié aux passages impairs, l'autre aux pairs ; ceux qui restent tuent l'ennemi restant. D'autres sautent un passage tous ensemble, ce qui est plus risqué pour l'île s'il reste un ennemi. Ne dépassez pas trois cumuls, et redescendez quand Bismarck tremble.", court: "À tour de rôle ; il tremble : descendez"}
+      soin: {long: "La cible est maintenant le cœur de Bismarck (corona). Turbulence dure 90 secondes d'après un guide : qui remonte avec des cumuls a toutes les chances d'y mourir. Si le groupe monte à tour de rôle, le plus simple est qu'un soigneur aille avec chaque moitié. Au-delà de trois cumuls, les soins ne suivent plus ; à cinq, c'est le plus souvent la mort. Redescendez quand Bismarck tremble.", court: "Un soigneur par moitié, 3 cumuls au plus"}
+      dps: {long: "La cible est maintenant le cœur de Bismarck (corona). Turbulence dure 90 secondes d'après un guide : ne remontez pas tant que vous en avez encore. On monte à tour de rôle, la moitié aux passages impairs, l'autre aux pairs, ou bien on saute un passage tous ensemble. Lancez-y la Transcendance (Limit Break), de préférence celle d'un DPS de mêlée. L'île ne tient guère plus de quatre passages : au quatrième, en dernier recours, tout le monde monte, même avec Turbulence, sauf le tank qui tient un ennemi. Redescendez quand Bismarck tremble.", court: "Pas de montée s'il reste Turbulence"}

@@ -1,0 +1,548 @@
+# Le Réacteur de singularité (the Singularity Reactor) : défi final de l'épopée de Heavensward, et sa version
+# extrême, « Le règne de Thordan » (the Minstrel's Ballad: Thordan's Reign), mission distincte.
+# Sources : sources/game/instances-reacteur-de-singularite.md. Combats non refaits.
+# Pas de spoiler : la fiche nomme l'adversaire comme la description française de la mission (« Thordan », « ses
+# chevaliers de la Table ronde ») et ne dit rien de plus. Les chevaliers ne sont jamais nommés un par un : les
+# objectifs français de la Voûte taisent leurs noms (voir #reacteur-spoiler). nom.en répète nom.fr pour cette raison.
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent le texte des sources (arène :
+# disque centré en 50, 50, rayon d'environ 41 du recadrage, soit 24 unités du jeu). Quand une attaque vient « d'un
+# bord », le schéma prend un bord en exemple. Les rayons suivent ceux des données du jeu, à cette échelle.
+brouillon: true
+slug: reacteur-de-singularite
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 90
+    deblocage:
+      - {quete: 67205}
+      - texte: "Le défi s'ouvre pendant cette quête, une fois terminé le donjon le Laboratoire de magismologie (the Aetherochemical Research Facility), qu'elle ouvre aussi. Il se joue à 8 : le jeu n'y propose pas de Renforts."
+        fiab: V
+        source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+      - texte: "Votre équipement n'y est pas ramené à un niveau d'objet maximum : d'après un guide, avec un bon équipement le combat est très facile et ses attaques ne menacent presque plus."
+        fiab: R
+        source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    boss:
+      - id: thordan
+        nom: {fr: "Thordan", en: "Thordan"}
+        salle: {x: 50, y: 50, cote: 11.4}
+        parties:
+          - titre: "Thordan, puis Thordan aidé de ses chevaliers"
+            phases: [normal-devant, normal-foudre, normal-lumieres, normal-charge, normal-regard, normal-tours, normal-glace]
+          - titre: "Thordan s'en va : les chevaliers, puis la fin"
+            phases: [normal-flammes, normal-croix, normal-duo, normal-poursuite, normal-sceaux, normal-fin]
+
+  extreme:
+    mission: 91
+    deblocage:
+      - texte: "Avoir terminé la quête d'épopée « Les yeux rivés au ciel » (Heavensward), celle du Réacteur de singularité : la quête qui suit la demande."
+        fiab: O
+        source: "sources/game/instances-reacteur-de-singularite.md#reacteur-noms"
+      - {quete: 67739}
+      - texte: "Il suffit de parler au ménestrel errant (the Wandering Minstrel), à côté, pour finir la quête et ouvrir le défi : elle ne demande pas de le réussir."
+        fiab: V
+        source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+      - texte: "C'est un combat long, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun une place fixe sur le bord, comme les heures d'une horloge : beaucoup d'attaques demandent d'y courir."
+        fiab: V
+        source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    boss:
+      - id: thordan
+        nom: {fr: "Thordan", en: "Thordan"}
+        salle: {x: 50, y: 50, cote: 11.4}
+        parties:
+          - titre: "Thordan seul"
+            phases: [extreme-devant, extreme-regard, extreme-foudre, extreme-estoc]
+          - titre: "Les chevaliers seuls : ne touchez plus le bord"
+            phases: [extreme-chaines, extreme-croix, extreme-duo, extreme-bonds, extreme-glace, extreme-sceaux, extreme-ultime]
+          - titre: "Thordan et ses chevaliers : restez loin du bord"
+            phases: [extreme-lance, extreme-tours, extreme-trio, extreme-derriere, extreme-fin]
+
+phases:
+  # --- défi d'épopée
+  normal-devant:
+    titre: "Personne devant lui, sauf le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 310, ouverture: 14, rayon: 36}
+        - {forme: cone, x: 50, y: 44, angle: 336, ouverture: 14, rayon: 34}
+        - {forme: cone, x: 50, y: 44, angle: 24, ouverture: 14, rayon: 34}
+        - {forme: cone, x: 50, y: 44, angle: 50, ouverture: 14, rayon: 36}
+      roles: {tank: [[50, 28], [68, 50]], soin: [[36, 68], [64, 68]], dps: [[42, 54], [58, 54], [50, 60], [50, 76]]}
+    consignes:
+      tank: {long: "Puissance d'Ascalon (Ascalon's Might) frappe fort tout ce qui est devant Thordan, sans prévenir : tenez-le dos au groupe. Grâce d'Ascalon (Ascalon's Mercy) dessine plusieurs cônes étroits : glissez-vous dans l'espace entre deux cônes. Le schéma en place quatre en exemple.", court: "Dos au groupe ; entre les cônes"}
+      soin: {long: "Restez derrière Thordan : Puissance d'Ascalon (Ascalon's Might) frappe fort tout ce qui est devant lui, le tank surtout. Méga Séisme ancien (Ancient Quaga) blesse tout le groupe, sans qu'on puisse l'éviter : un soin de groupe après chacun. Grâce d'Ascalon (Ascalon's Mercy) dessine plusieurs cônes étroits : placez-vous entre deux. D'après un guide, elle laisse une brûlure que Guérison (Esuna) retire.", court: "Méga Séisme ancien : soin de groupe"}
+      dps: {long: "Restez derrière Thordan : Puissance d'Ascalon (Ascalon's Might) frappe fort tout ce qui est devant lui, sans prévenir. Grâce d'Ascalon (Ascalon's Mercy) dessine plusieurs cônes étroits : placez-vous dans l'espace entre deux cônes, ou sur le côté. Le schéma en place quatre en exemple.", court: "Derrière lui ; entre les cônes"}
+
+  normal-foudre:
+    titre: "Foudre sur certains, cercles sous les pieds"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cercle, x: 22, y: 60, r: 9}
+        - {forme: cercle, x: 78, y: 60, r: 9}
+        - {forme: cercle, x: 50, y: 80, r: 9}
+      roles: {tank: [[50, 30], [66, 40]], soin: [[22, 60], [58, 62]], dps: [[78, 60], [50, 80], [40, 54], [34, 40]]}
+    consignes:
+      tous: {long: "Pluie d'éclairs (Lightning Storm) marque plusieurs joueurs : la foudre tombe sur eux quelques secondes plus tard et blesse aussi leurs voisins. Marqué, écartez-vous des autres ; non marqué, ne restez pas près d'un joueur marqué. Pluie de météorites (Meteorain) pose des cercles sous des joueurs : sortez-en. Le schéma place trois joueurs marqués, en exemple.", court: "Marqué : écartez-vous ; sortez des ronds"}
+
+  normal-lumieres:
+    titre: "Deux chevaliers sèment des boules de lumière"
+    quand: "Vers 80 % de la vie de Thordan"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 28, y: 36, r: 9}
+        - {forme: cercle, x: 60, y: 24, r: 9}
+        - {forme: cercle, x: 74, y: 66, r: 9}
+      objets:
+        - {x: 28, y: 36, etiquette: "boule"}
+        - {x: 60, y: 24, etiquette: "boule"}
+        - {x: 74, y: 66, etiquette: "boule"}
+      roles: {tank: [[44, 38], [54, 40]], soin: [[36, 62], [48, 70]], dps: [[44, 52], [54, 54], [30, 72], [56, 82]]}
+    consignes:
+      tank: {long: "Avec Chevaliers de la Table ronde (Knights of the Round), Thordan appelle des chevaliers qu'on ne peut pas attaquer : évitez leurs attaques et continuez de le frapper. Les deux premiers traversent l'arène en courant et laissent des boules de lumière blanche. Sortez de leur chemin et éloignez-vous des boules : elles explosent et font saigner. Le schéma place les boules en exemple.", court: "Loin des boules blanches"}
+      soin: {long: "Avec Chevaliers de la Table ronde (Knights of the Round), Thordan appelle des chevaliers qu'on ne peut pas attaquer. Les deux premiers traversent l'arène en laissant des boules de lumière blanche, qui explosent : éloignez-vous. Les joueurs touchés reçoivent Saignement (Bleeding), que vous pouvez retirer avec Guérison (Esuna).", court: "Loin des boules ; Guérison si besoin"}
+      dps: {long: "Avec Chevaliers de la Table ronde (Knights of the Round), Thordan appelle des chevaliers qu'on ne peut pas attaquer : évitez leurs attaques et continuez de le frapper. Les deux premiers traversent l'arène en courant et laissent des boules de lumière blanche. Sortez de leur chemin et éloignez-vous des boules : elles explosent et font saigner. Le schéma place les boules en exemple.", court: "Loin des boules blanches"}
+
+  normal-charge:
+    titre: "Un chevalier hors de l'arène : sortez de sa ligne"
+    quand: "Après les boules de lumière, puis de nouveau plus tard"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 9, y1: 50, x2: 91, y2: 50, largeur: 20}
+      objets:
+        - {x: 11, y: 50, etiquette: "chevalier"}
+      fleches: [[44, 56, 40, 72], [60, 44, 64, 30]]
+      roles: {tank: [[50, 22], [60, 30]], soin: [[38, 72], [56, 74]], dps: [[40, 28], [30, 30], [46, 80], [68, 70]]}
+    consignes:
+      tous: {long: "Un chevalier se tient au bord, hors de l'arène, et prépare Transpercement tournoyant (Spiral Thrust) : une large bande traverse toute l'arène par le milieu, puis il fonce. Sortez de la bande, d'un côté ou de l'autre. Le schéma le place à l'ouest, en exemple.", court: "Hors de la bande du milieu"}
+
+  normal-regard:
+    titre: "Le regard : tournez-lui le dos"
+    quand: "Vers 50 % de sa vie, puis souvent"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      fleches: [[50, 28, 50, 16], [34, 56, 24, 64], [66, 56, 76, 64], [50, 62, 50, 76]]
+      roles: {tank: [[50, 30], [64, 38]], soin: [[38, 70], [62, 70]], dps: [[42, 54], [58, 54], [50, 60], [36, 38]]}
+    consignes:
+      tous: {long: "Thordan se renforce avec Œil du dragon (the Dragon's Eye), puis se sert de Regard du dragon (the Dragon's Gaze) : quand cette incantation va finir, tournez votre personnage dos à lui. Qui le regarde est pris de Terreur (Terror), ne peut plus bouger quelques secondes, et subit ensuite plus de dégâts. Vous n'avez pas à vous éloigner, seulement à vous retourner. Les flèches du schéma montrent où regarder.", court: "Regard du dragon : dos à Thordan"}
+
+  normal-tours:
+    titre: "Trois cercles à occuper"
+    quand: "Autour de 50 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      surs:
+        - {x: 30, y: 44, r: 6}
+        - {x: 50, y: 66, r: 6}
+        - {x: 70, y: 44, r: 6}
+      roles: {tank: [[50, 30], [66, 30]], soin: [[36, 78], [64, 78]], dps: [[30, 44], [50, 66], [70, 44], [58, 54]]}
+    consignes:
+      tank: {long: "Un chevalier fait apparaître trois petits cercles, Conviction. Il faut au moins un joueur debout dans chacun quand ils explosent : si l'un reste vide, tout le groupe reçoit Paralysie (Paralysis). Gardez Thordan et laissez les autres y aller ; allez-y si un cercle proche reste vide. Le schéma les place en exemple.", court: "Un joueur dans chaque cercle"}
+      soin: {long: "Un chevalier fait apparaître trois petits cercles, Conviction. Il faut au moins un joueur debout dans chacun quand ils explosent : si l'un reste vide, tout le groupe reçoit Paralysie (Paralysis). Allez-y si le plus proche est vide : les dégâts pris dedans sont faibles.", court: "Un joueur dans chaque cercle"}
+      dps: {long: "Un chevalier fait apparaître trois petits cercles, Conviction. Il faut au moins un joueur debout dans chacun quand ils explosent : si l'un reste vide, tout le groupe reçoit Paralysie (Paralysis). Entrez dans le plus proche qui est vide et n'en sortez pas avant l'explosion : les dégâts y sont faibles.", court: "Entrez dans un cercle vide"}
+
+  normal-glace:
+    titre: "Marques de glace : allez les poser au bord"
+    quand: "Dans la seconde moitié de sa vie"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      dangers:
+        - {forme: cercle, x: 20, y: 38, r: 10}
+        - {forme: cercle, x: 24, y: 72, r: 10}
+        - {forme: cercle, x: 76, y: 72, r: 10}
+        - {forme: cercle, x: 80, y: 38, r: 10}
+      fleches: [[42, 44, 30, 40], [42, 56, 33, 64], [58, 56, 67, 64], [58, 44, 70, 40]]
+      roles: {tank: [[50, 32], [80, 38]], soin: [[24, 72], [76, 72]], dps: [[20, 38], [50, 58], [44, 62], [56, 62]]}
+    consignes:
+      tous: {long: "Tempête hiémale (Hiemal Storm) marque plusieurs joueurs d'un grand cercle de glace, qui laisse une flaque gelée là où ils se trouvent. Marqué, courez au bord de l'arène, à l'écart des autres marques, pour garder le milieu libre. Ne marchez pas dans les flaques : elles blessent et ralentissent (Pesanteur, Heavy).", court: "Marqué : posez la glace au bord"}
+
+  normal-flammes:
+    titre: "Cercles de feu, chaînes, puis trois cercles à occuper"
+    quand: "Entre 15 % et 5 % : Thordan quitte l'arène"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 7}
+        - {forme: cercle, x: 50, y: 32, r: 9}
+        - {forme: cercle, x: 35, y: 61, r: 9}
+        - {forme: cercle, x: 65, y: 61, r: 9}
+      objets:
+        - {x: 24, y: 30, etiquette: "1"}
+        - {x: 76, y: 30, etiquette: "2"}
+        - {x: 50, y: 84, etiquette: "3"}
+      roles: {tank: [[30, 40], [70, 40]], soin: [[20, 56], [80, 56]], dps: [[32, 24], [68, 24], [42, 78], [60, 80]]}
+    consignes:
+      tous: {long: "Thordan laisse la place à ses chevaliers, qui se relaient ; la plupart ne peuvent pas être attaqués. D'abord Flamme céleste (Heavensflame) : des cercles de feu explosent l'un après l'autre en partant du centre, évitez-les. D'après un guide, deux joueurs sont aussi reliés par une chaîne qui les brûle : éloignez-vous l'un de l'autre jusqu'à ce qu'elle casse. Ensuite trois cercles de Conviction apparaissent : au moins un joueur dans chacun, comme la première fois. Le schéma place tout en exemple.", court: "Évitez le feu, puis occupez les cercles"}
+
+  normal-croix:
+    titre: "Le chevalier du centre : frappez-le avant la fin"
+    quand: "Juste après les cercles"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 20}
+      objets:
+        - {x: 50, y: 50, etiquette: "à frapper"}
+        - {x: 50, y: 6, etiquette: "chevalier"}
+      roles: {tank: [[36, 44], [64, 44]], soin: [[28, 66], [72, 66]], dps: [[36, 54], [64, 54], [30, 34], [70, 34]]}
+    consignes:
+      tank: {long: "Un chevalier apparaît au centre et prépare Croix sacrée (Sacred Cross) pendant 15 secondes. On ne peut pas l'interrompre, mais moins il lui reste de vie, moins l'attaque fait mal : frappez-le. Un autre chevalier apparaît alors au bord et va traverser l'arène par le milieu : sortez de sa ligne. Le schéma le place au nord, en exemple.", court: "Frappez-le ; hors de la ligne"}
+      soin: {long: "Un chevalier apparaît au centre et prépare Croix sacrée (Sacred Cross) pendant 15 secondes : tout le groupe sera blessé, d'autant moins que ce chevalier aura perdu de vie. Remontez la vie de tous avant la fin, puis soignez. Un autre chevalier apparaît alors au bord et va traverser l'arène par le milieu : sortez de sa ligne.", court: "Vie haute avant la fin ; hors de ligne"}
+      dps: {long: "Un chevalier apparaît au centre et prépare Croix sacrée (Sacred Cross) pendant 15 secondes. On ne peut pas l'interrompre, mais moins il lui reste de vie, moins l'attaque fait mal : frappez aussi fort que possible. Un autre chevalier apparaît alors au bord et va traverser l'arène par le milieu : sortez de sa ligne. Le schéma le place au nord, en exemple.", court: "Frappez fort, puis hors de la ligne"}
+
+  normal-duo:
+    titre: "Deux chevaliers à vaincre, à tenir séparés"
+    quand: "Après Croix sacrée"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 14, r: 13}
+      objets:
+        - {x: 25, y: 56, etiquette: "chevalier"}
+        - {x: 75, y: 56, etiquette: "chevalier"}
+        - {x: 50, y: 14, etiquette: "impact"}
+      roles: {tank: [[15, 50], [85, 50]], soin: [[48, 76], [58, 76]], dps: [[40, 54], [42, 63], [28, 72], [37, 73]]}
+    consignes:
+      tank: {long: "Deux chevaliers peuvent être attaqués, et il faut les vaincre. Prenez-en un chacun, éloignez-les l'un de l'autre (proches, ils se renforcent) et tournez-les dos au groupe. Danse de la lame céleste (Holy Bladedance) est une série de coups sur le tank : gardez une action qui réduit les dégâts. Un troisième saute sur un point du bord (Bond céleste, Skyward Leap) : plus on est loin du point d'impact, moins il blesse.", court: "Un chacun, loin l'un de l'autre"}
+      soin: {long: "Deux chevaliers doivent être vaincus. Saint des saints (Holiest of Holy) blesse tout le groupe : soin de groupe. Danse de la lame céleste (Holy Bladedance) est une série de coups sur un tank : soignez-le aussitôt. Un troisième chevalier saute sur un point du bord (Bond céleste, Skyward Leap) : éloignez-vous-en le plus possible.", court: "Groupe, puis tanks ; loin de l'impact"}
+      dps: {long: "Deux chevaliers doivent être vaincus : attaquez-les, sans passer devant eux. Un troisième saute sur un point du bord (Bond céleste, Skyward Leap) : plus on est loin du point d'impact, moins il blesse. Le schéma place l'impact au nord, en exemple.", court: "Tuez-les ; loin du point d'impact"}
+
+  normal-poursuite:
+    titre: "Glace au bord, ligne qui suit, cercles noirs"
+    quand: "Après les deux chevaliers"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 10, x2: 50, y2: 34, largeur: 20}
+        - {forme: cercle, x: 20, y: 66, r: 10}
+        - {forme: cercle, x: 80, y: 66, r: 10}
+      objets:
+        - {x: 50, y: 8, etiquette: "chevalier"}
+      fleches: [[50, 56, 50, 40]]
+      roles: {tank: [[30, 40], [70, 40]], soin: [[36, 58], [64, 58]], dps: [[50, 30], [20, 66], [80, 66], [50, 74]]}
+    consignes:
+      tous: {long: "Trois attaques se suivent de près. Les marques de glace reviennent (Tempête hiémale, Hiemal Storm) : posez-les au bord. Un chevalier vise un joueur d'une large bande qui le suit (Empalement tournoyant, Spiral Pierce) : visé, rapprochez-vous de ce chevalier pour prendre moins de dégâts, d'après deux guides ; les autres sortent de la bande. Enfin des cercles noirs et rouges s'ouvrent sous les joueurs et grandissent (Effondrement dimensionnel, Dimensional Collapse) : sortez-en avant qu'ils explosent.", court: "Glace au bord ; quittez les ronds noirs"}
+
+  normal-sceaux:
+    titre: "Quatre sceaux de comète, puis celui du centre"
+    quand: "Juste avant le retour de Thordan"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 31}
+      surs:
+        - {x: 50, y: 70, r: 7}
+      objets:
+        - {x: 50, y: 14, etiquette: "comète"}
+        - {x: 86, y: 50, etiquette: "comète"}
+        - {x: 50, y: 88, etiquette: "comète"}
+        - {x: 14, y: 50, etiquette: "comète"}
+        - {x: 50, y: 50, etiquette: "météore"}
+      roles: {tank: [[41, 82], [59, 82]], soin: [[50, 73], [50, 63]], dps: [[32, 84], [68, 84], [41, 73], [59, 73]]}
+    consignes:
+      tous: {long: "Quatre sceaux de la comète (Comet Circle) apparaissent autour de l'arène et un sceau du météore (Meteor Circle) au centre. Détruisez d'abord les quatre comètes, qui tombent les premières, puis tous sur le météore : s'il tombe, le groupe est presque sûrement vaincu. Pendant ce temps un chevalier frappe depuis le centre avec Impact violent (Heavy Impact), des anneaux qui s'élargissent sur trois quarts de l'arène : d'après un guide, son dos est épargné. Sinon, attendez que l'anneau intérieur ait explosé et avancez dedans. Le schéma place le côté sûr au sud, en exemple.", court: "Les 4 comètes, puis le météore"}
+
+  normal-fin:
+    titre: "Fin ultime, puis achevez Thordan"
+    quand: "Quand le sceau du météore est détruit"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-normal"
+    consignes:
+      tank: {long: "Thordan revient. Lumière d'Ascalon (the Light of Ascalon) repousse tout le groupe plusieurs fois de suite, avec peu de dégâts. Puis Fin ultime (Ultimate End) blesse fort tout le monde, d'autant plus que des joueurs sont tombés pendant le passage des chevaliers : servez-vous de vos protections de groupe. Ensuite il est affaibli et ne donne plus que des coups simples, au hasard. Il ne reste qu'à l'achever.", court: "Protections, puis achevez-le"}
+      soin: {long: "Thordan revient. Lumière d'Ascalon (the Light of Ascalon) repousse tout le groupe plusieurs fois de suite, avec peu de dégâts. Puis Fin ultime (Ultimate End) blesse fort tout le monde, d'autant plus que des joueurs sont tombés avant : regroupez-vous et posez boucliers et soins sur la durée avant qu'il lève son épée. Ensuite il est affaibli : gardez le groupe en vie jusqu'au bout.", court: "Boucliers avant Fin ultime"}
+      dps: {long: "Thordan revient. Lumière d'Ascalon (the Light of Ascalon) repousse tout le groupe plusieurs fois de suite, avec peu de dégâts, puis Fin ultime (Ultimate End) blesse fort tout le monde. Ensuite il est affaibli et ne donne plus que des coups simples, au hasard : c'est le moment de la Transcendance (Limit Break) pour l'achever.", court: "Après Fin ultime : Transcendance"}
+
+  # --- extrême
+  extreme-devant:
+    titre: "Dos au groupe, entre les cônes"
+    quand: "Jusqu'à 70 % de sa vie, puis à son retour"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 276, ouverture: 12, rayon: 40}
+        - {forme: cone, x: 50, y: 50, angle: 304, ouverture: 12, rayon: 40}
+        - {forme: cone, x: 50, y: 50, angle: 332, ouverture: 12, rayon: 40}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 12, rayon: 40}
+        - {forme: cone, x: 50, y: 50, angle: 28, ouverture: 12, rayon: 40}
+        - {forme: cone, x: 50, y: 50, angle: 56, ouverture: 12, rayon: 40}
+        - {forme: cone, x: 50, y: 50, angle: 84, ouverture: 12, rayon: 40}
+      roles: {tank: [[45, 31], [66, 64]], soin: [[36, 74], [64, 76]], dps: [[42, 60], [58, 60], [50, 66], [50, 82]]}
+    consignes:
+      tank: {long: "Tenez Thordan au centre, dos au groupe : Puissance d'Ascalon (Ascalon's Might) frappe devant lui sans prévenir et revient sans cesse. Grâce d'Ascalon (Ascalon's Mercy) dessine sept cônes étroits devant lui : placez-vous dans un espace entre deux cônes, sinon vous êtes blessé et projeté. Pluie de météorites (Meteorain) pose un cercle sous chaque joueur : bougez dès qu'il apparaît. À chaque Œil du dragon (the Dragon's Eye), il gagne un cumul d'Égide d'Ascalon et frappe plus fort jusqu'à la fin.", court: "Au centre, dos au groupe"}
+      soin: {long: "Restez derrière Thordan : Puissance d'Ascalon (Ascalon's Might) frappe devant lui, sans prévenir et très souvent. Grâce d'Ascalon (Ascalon's Mercy) couvre aussi l'avant, en sept cônes étroits. Pluie de météorites (Meteorain) pose un cercle sous chaque joueur : bougez dès qu'il apparaît. À chaque Œil du dragon (the Dragon's Eye), il gagne un cumul d'Égide d'Ascalon et frappe plus fort jusqu'à la fin : le tank demandera de plus en plus de soins.", court: "Derrière lui ; le tank souffre"}
+      dps: {long: "Restez derrière Thordan : Puissance d'Ascalon (Ascalon's Might) et les sept cônes de Grâce d'Ascalon (Ascalon's Mercy) frappent devant lui. Pluie de météorites (Meteorain) pose un cercle sous chaque joueur : bougez dès qu'il apparaît. Frappez le plus fort possible ici : la vie retirée maintenant raccourcit la dernière partie. Il s'en va à 70 % de sa vie, ou au bout d'un temps fixe.", court: "Derrière lui ; frappez fort dès ici"}
+
+  extreme-regard:
+    titre: "Le regard : dos à Thordan, plus tard dos à deux yeux"
+    quand: "Après Œil du dragon ; avec le grand œil en dernière partie"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      boss: {x: 50, y: 24}
+      objets:
+        - {x: 50, y: 5, etiquette: "œil"}
+      fleches: [[50, 38, 50, 56], [34, 36, 28, 54], [66, 36, 72, 54]]
+      roles: {tank: [[38, 16], [66, 28]], soin: [[36, 42], [64, 42]], dps: [[42, 34], [50, 36], [58, 36], [50, 46]]}
+    consignes:
+      tank: {long: "Regard du dragon (the Dragon's Gaze) : tournez le dos à Thordan avant la fin de l'incantation, sinon vous recevez Hystérie (Hysteria) et courez au hasard. En dernière partie, un œil géant apparaît hors de l'arène et frappe en même temps (Gloire du dragon, the Dragon's Glory). Après chaque Œil du dragon (sauf au troisième appel des chevaliers, sans regard), emmenez donc Thordan devant ce grand œil, tourné vers lui : le groupe évite ainsi les deux d'un seul demi-tour.", court: "Menez Thordan devant le grand œil"}
+      soin: {long: "Regard du dragon (the Dragon's Gaze) : tournez le dos à Thordan avant la fin de l'incantation, sinon vous recevez Hystérie (Hysteria) et courez au hasard. En dernière partie, un œil géant hors de l'arène frappe en même temps (Gloire du dragon, the Dragon's Glory) : il faut tourner le dos aux deux. C'est ce que montre le schéma.", court: "Dos à Thordan et au grand œil"}
+      dps: {long: "Regard du dragon (the Dragon's Gaze) : tournez le dos à Thordan avant la fin de l'incantation, sinon vous recevez Hystérie (Hysteria) et courez au hasard. En dernière partie, un œil géant hors de l'arène frappe en même temps (Gloire du dragon, the Dragon's Glory) : il faut tourner le dos aux deux. C'est ce que montre le schéma.", court: "Dos à Thordan et au grand œil"}
+
+  extreme-foudre:
+    titre: "Tous écartés, puis tous ensemble"
+    quand: "Après le regard"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 28, r: 8}
+        - {forme: cercle, x: 24, y: 48, r: 8}
+        - {forme: cercle, x: 76, y: 48, r: 8}
+        - {forme: cercle, x: 50, y: 68, r: 8}
+        - {forme: cercle, x: 22, y: 72, r: 8}
+        - {forme: cercle, x: 78, y: 72, r: 8}
+        - {forme: cercle, x: 36, y: 84, r: 8}
+        - {forme: cercle, x: 64, y: 84, r: 8}
+      roles: {tank: [[50, 28], [50, 68]], soin: [[22, 72], [78, 72]], dps: [[24, 48], [76, 48], [36, 84], [64, 84]]}
+    consignes:
+      tous: {long: "Pluie d'éclairs (Lightning Storm) marque tout le monde : écartez-vous, chacun à sa place, pour qu'aucune foudre ne touche un voisin (c'est ce que montre le schéma, d'après les places d'un aide-mémoire). Aussitôt après, Colère du dragon (the Dragon's Rage) marque un joueur, et cette fois les dégâts se partagent : regroupez-vous sur lui. Méga Séisme ancien (Ancient Quaga) suit et blesse tout le groupe.", court: "Écartés, puis groupés sur le marqué"}
+
+  extreme-estoc:
+    titre: "Estoc céleste : le gros coup sur le tank"
+    quand: "À la fin de cette partie, puis dans la dernière"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    consignes:
+      tank: {long: "Estoc céleste (Heavenly Heel) est un très gros coup sur le tank qui tient Thordan, suivi aussitôt de Puissance d'Ascalon (Ascalon's Might). Lancez une action qui réduit les dégâts pendant l'incantation. Il annonce la fin de la partie, puis revient plus fort à chaque fois.", court: "Réduisez les dégâts à l'incantation"}
+      soin: {long: "Estoc céleste (Heavenly Heel) est un très gros coup sur le tank qui tient Thordan, suivi aussitôt de Puissance d'Ascalon (Ascalon's Might) : il doit avoir toute sa vie avant, et recevoir un soin entre les deux. Méga Séisme ancien (Ancient Quaga) vient peu avant : soignez le groupe, puis le tank.", court: "Tank à pleine vie avant l'Estoc"}
+      dps: {long: "Estoc céleste (Heavenly Heel) ne vise que le tank : continuez d'attaquer, sans passer devant Thordan. Ensuite il plante son épée au bord de l'arène et disparaît : rejoignez le centre.", court: "Attaquez, puis rejoignez le centre"}
+
+  extreme-chaines:
+    titre: "Chaînes à casser, feu à éviter, quatre cercles"
+    quand: "Dès que Thordan a disparu"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      surs:
+        - {x: 50, y: 18, r: 7}
+        - {x: 73, y: 27, r: 7}
+        - {x: 50, y: 82, r: 7}
+        - {x: 18, y: 50, r: 7}
+      fleches: [[50, 44, 50, 34], [56, 45, 64, 36], [50, 56, 50, 66], [44, 50, 34, 50]]
+      roles: {tank: [[50, 18], [50, 82]], soin: [[18, 50], [82, 50]], dps: [[27, 27], [73, 27], [27, 73], [73, 73]]}
+    consignes:
+      tous: {long: "Désormais, toucher le bord de l'arène tue. Regroupez-vous d'abord au centre. Chaîne sacrée (Holy Chain) relie des joueurs deux par deux et les brûle : éloignez-vous l'un de l'autre jusqu'à ce qu'elle casse, c'est la priorité. Flamme céleste (Heavensflame) fait tomber de grands cercles de feu : partez chacun vers votre place. Puis quatre cercles de Conviction apparaissent à quatre des huit places : le joueur le plus proche entre dedans, une fois le feu passé. Un cercle vide blesse et paralyse tout le groupe. Le schéma les place en exemple.", court: "Cassez les chaînes, puis les 4 cercles"}
+
+  extreme-croix:
+    titre: "Croix sacrée, puis trois charges croisées"
+    quand: "Après les quatre cercles"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 20}
+        - {forme: bande, x1: 14.5, y1: 29.5, x2: 85.5, y2: 70.5, largeur: 20}
+        - {forme: bande, x1: 14.5, y1: 70.5, x2: 85.5, y2: 29.5, largeur: 20}
+      roles: {tank: [[22, 50], [78, 50]], soin: [[34, 22], [66, 22]], dps: [[34, 78], [66, 78], [16, 57], [84, 57]]}
+    consignes:
+      tank: {long: "Un chevalier apparaît au centre et prépare Croix sacrée (Sacred Cross) pendant 20 secondes : l'attaque fait d'autant moins mal qu'il lui reste peu de vie. D'après un guide, il faut l'amener sous la moitié pour survivre. Aussitôt après, trois chevaliers postés hors de l'arène la traversent par le centre (Transpercement tournoyant, Spiral Thrust) et projettent ceux qu'ils touchent : tenez-vous entre deux lignes. Le schéma montre ces charges, en exemple.", court: "Sous 50 %, puis entre les lignes"}
+      soin: {long: "Un chevalier apparaît au centre et prépare Croix sacrée (Sacred Cross) pendant 20 secondes : tout le groupe sera blessé, d'autant moins que ce chevalier aura perdu de vie. Remontez tout le monde avant la fin, puis soignez. Aussitôt après, trois chevaliers traversent l'arène par le centre (Transpercement tournoyant, Spiral Thrust) et projettent ceux qu'ils touchent : tenez-vous entre deux lignes, comme sur le schéma.", court: "Pleine vie, puis entre les lignes"}
+      dps: {long: "Un chevalier apparaît au centre et prépare Croix sacrée (Sacred Cross) pendant 20 secondes : l'attaque fait d'autant moins mal qu'il lui reste peu de vie. D'après un guide, il faut l'amener sous la moitié pour survivre, ce qui est à la portée du groupe : gardez vos plus grosses actions pour la suite. Aussitôt après, trois chevaliers traversent l'arène par le centre (Transpercement tournoyant, Spiral Thrust) : tenez-vous entre deux lignes, comme sur le schéma.", court: "Sous 50 %, puis entre les lignes"}
+
+  extreme-duo:
+    titre: "Deux chevaliers : attaquez celui à l'épée"
+    quand: "Après les trois charges, jusqu'à leur défaite"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      objets:
+        - {x: 24, y: 50, etiquette: "épée"}
+        - {x: 76, y: 50, etiquette: "bouclier"}
+      roles: {tank: [[14, 44], [86, 44]], soin: [[44, 60], [54, 60]], dps: [[34, 42], [34, 60], [42, 51], [26, 66]]}
+    consignes:
+      tank: {long: "Prenez un chevalier chacun, l'un à l'ouest, l'autre à l'est : trop proches, un lien les unit et ils se protègent. Droit divin (Divine Right) donne à l'un Épée de l'Azur (il frappe plus fort) et à l'autre Bouclier de l'Azur (il résiste), puis échange les deux. Danse de la lame céleste (Holy Bladedance) est une série de six coups : face à celui à l'épée, lancez votre meilleure protection. Lacération céleste (Heavenly Slash) frappe devant eux : tournez-les dos au groupe.", court: "Un à l'ouest, un à l'est, séparés"}
+      soin: {long: "Danse de la lame céleste (Holy Bladedance), six coups de suite, frappe les deux tanks en même temps ; celui qui tient le chevalier à l'Épée de l'Azur souffre le plus. Saint des saints (Holiest of Holy) blesse tout le groupe et vient souvent juste avant : remontez tout le monde très vite entre les deux.", court: "Groupe vite soigné, puis les 2 tanks"}
+      dps: {long: "Droit divin (Divine Right) donne à un chevalier Épée de l'Azur et à l'autre Bouclier de l'Azur, qui résiste à vos coups. Attaquez tous celui à l'épée, et changez de cible quand les effets s'échangent. D'après un guide, quand l'un est vaincu, l'autre perd son effet. Une fois les deux vaincus, revenez tous au centre.", court: "Celui à l'épée ; changez s'ils échangent"}
+
+  extreme-bonds:
+    titre: "Trois joueurs marqués de bleu, l'un après l'autre"
+    quand: "Pendant le combat contre les deux chevaliers"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 16, r: 14}
+        - {forme: cercle, x: 50, y: 84, r: 14}
+      objets:
+        - {x: 22, y: 50, etiquette: "épée"}
+        - {x: 78, y: 50, etiquette: "bouclier"}
+      fleches: [[40, 40, 47, 28], [40, 60, 47, 72]]
+      roles: {tank: [[14, 44], [86, 44]], soin: [[56, 48], [56, 56]], dps: [[50, 18], [50, 82], [34, 46], [34, 54]]}
+    consignes:
+      tank: {long: "Trois DPS sont marqués de bleu l'un après l'autre et s'éloignent vers le nord ou le sud. Restez à l'est et à l'ouest avec vos chevaliers : plus on est loin d'un point d'impact, moins on est blessé.", court: "Restez à l'est et à l'ouest"}
+      soin: {long: "Bond céleste (Skyward Leap) marque trois DPS l'un après l'autre, à deux secondes environ d'écart. Chacun reçoit de gros dégâts, et les autres d'autant moins qu'ils sont loin. Restez au milieu, et soignez les joueurs marqués à leur retour.", court: "Au milieu ; soignez les marqués"}
+      dps: {long: "Bond céleste (Skyward Leap) marque trois DPS d'un cercle bleu, l'un après l'autre. Marqué, courez loin du groupe et attendez l'impact avant de revenir : le premier au nord, le deuxième au sud, le troisième au nord, d'après deux guides. Si vos tanks tiennent les chevaliers au nord et au sud, allez plutôt à l'est et à l'ouest.", court: "Marqués : nord, puis sud, puis nord"}
+
+  extreme-glace:
+    titre: "Cercles noirs, glace ou lien, puis la projection"
+    quand: "Après les deux chevaliers"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 58, etiquette: "chevalier"}
+      dangers:
+        - {forme: cercle, x: 18, y: 36, r: 10}
+        - {forme: cercle, x: 16, y: 58, r: 10}
+        - {forme: cercle, x: 30, y: 76, r: 10}
+        - {forme: cercle, x: 84, y: 42, r: 10}
+        - {forme: cercle, x: 78, y: 66, r: 10}
+      surs:
+        - {x: 50, y: 37, r: 12}
+      fleches: [[50, 24, 50, 12]]
+      roles: {tank: [[43, 42], [57, 42]], soin: [[50, 38], [50, 45]], dps: [[43, 35], [57, 35], [47, 29], [54, 29]]}
+    consignes:
+      tous: {long: "Serrez-vous au centre : les cercles noirs d'Effondrement dimensionnel (Dimensional Collapse), qui grandissent, s'ouvrent ainsi au même endroit. Dès qu'ils apparaissent, courez à votre place. Cinq joueurs portent un cercle de glace (Tempête hiémale, Hiemal Storm), qui laisse une flaque ; les trois autres sont reliés à un chevalier qui va foncer sur eux (Empalement tournoyant, Spiral Pierce) : ne restez pas près d'eux. Relié, restez à votre place, loin des autres. Puis revenez aussitôt près du centre : Foi immuable (Faith Unmoving) projette tout le monde, sans marque au sol. Placez-vous pour être projeté vers un côté sans glace (c'est ce que montre le schéma). Les soigneurs retirent Gelure (Frostbite).", court: "Centre, écartés, puis retour au centre"}
+
+  extreme-sceaux:
+    titre: "Huit sceaux de comète, puis celui du centre"
+    quand: "Aussitôt après la projection"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 11, r_ext: 21}
+      objets:
+        - {x: 50, y: 14, etiquette: "1"}
+        - {x: 76, y: 24, etiquette: "2"}
+        - {x: 86, y: 50, etiquette: "3"}
+        - {x: 76, y: 76, etiquette: "4"}
+        - {x: 50, y: 86, etiquette: "5"}
+        - {x: 24, y: 76, etiquette: "6"}
+        - {x: 14, y: 50, etiquette: "7"}
+        - {x: 24, y: 24, etiquette: "8"}
+        - {x: 50, y: 50, etiquette: "météore"}
+      roles: {tank: [[62, 24], [38, 24]], soin: [[26, 62], [74, 62]], dps: [[74, 38], [66, 74], [34, 74], [26, 38]]}
+    consignes:
+      tank: {long: "Huit sceaux de la comète (Comet Circle) entourent l'arène, un sceau du météore (Meteor Circle) est au centre. Détruisez d'abord les comètes, puis tous sur le météore : s'il tombe, le groupe est vaincu. Une seule comète manquée se supporte, mais pas deux d'après un guide. En même temps Impact violent (Heavy Impact) envoie du centre des anneaux qui étourdissent : passez dans l'anneau intérieur juste après son explosion, ou placez-vous dans le quart épargné.", court: "Les 8 comètes, puis le météore"}
+      soin: {long: "Huit sceaux de la comète (Comet Circle) entourent l'arène, un sceau du météore (Meteor Circle) est au centre : aidez à les détruire, comètes d'abord. Météore sacré (Holy Meteor) frappe en même temps des joueurs, plusieurs fois de suite : ne restez pas à deux au même endroit. Impact violent (Heavy Impact) envoie du centre des anneaux qui étourdissent. Une comète qui tombe blesse gravement tout le groupe.", court: "Aidez aux sceaux, sans vous coller"}
+      dps: {long: "Huit sceaux de la comète (Comet Circle) entourent l'arène, un sceau du météore (Meteor Circle) est au centre. Partagez-vous les comètes, puis tous sur le météore : s'il tombe, le groupe est vaincu. S'il reste trop de vie, servez-vous de la Transcendance (Limit Break). Une seule comète manquée se supporte, mais pas deux d'après un guide : un aide-mémoire conseille d'ignorer alors celle du nord, près de l'épée plantée. Évitez les anneaux d'Impact violent (Heavy Impact) et ne vous collez pas à un autre joueur.", court: "Les 8 comètes, puis le météore"}
+
+  extreme-ultime:
+    titre: "Lumière d'Ascalon et Fin ultime"
+    quand: "Quand le sceau du météore est détruit"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    consignes:
+      tank: {long: "Thordan revient. Lumière d'Ascalon (the Light of Ascalon) repousse tout le groupe sept fois de suite : ne restez pas près du bord, avancez vers lui. Puis Fin ultime (Ultimate End) blesse gravement tout le monde, d'autant plus que des joueurs sont tombés depuis son départ : servez-vous de vos protections de groupe, puis reprenez Thordan.", court: "Loin du bord ; protections de groupe"}
+      soin: {long: "Thordan revient. Lumière d'Ascalon (the Light of Ascalon) repousse tout le groupe sept fois de suite : ne restez pas près du bord, avancez vers lui. Puis Fin ultime (Ultimate End) blesse gravement tout le monde, d'autant plus que des joueurs sont tombés depuis son départ : posez boucliers et protections pendant la série, et soignez aussitôt après.", court: "Boucliers avant Fin ultime"}
+      dps: {long: "Thordan revient. Lumière d'Ascalon (the Light of Ascalon) repousse tout le groupe sept fois de suite : ne restez pas près du bord, avancez vers lui. Puis Fin ultime (Ultimate End) blesse gravement tout le monde, d'autant plus que des joueurs sont tombés depuis son départ.", court: "Avancez vers lui, loin du bord"}
+
+  extreme-lance:
+    titre: "Protéger le soigneur marqué, en file"
+    quand: "Premier appel des chevaliers, grand œil au nord"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      boss: {x: 48, y: 22}
+      objets:
+        - {x: 50, y: 50, etiquette: "lance"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 65, y2: 16, largeur: 10}
+      roles: {tank: [[34, 22], [54, 42]], soin: [[64, 19], [62, 25]], dps: [[52, 34], [59, 38], [55, 28], [63, 32]]}
+    consignes:
+      tank: {long: "Un soigneur est marqué puis assommé près du bord, et un chevalier au centre le vise de sa lance (Lance de la Conquérante, Spear of the Fury). Second tank : placez-vous le premier de la file, au plus près du centre, avec votre meilleure protection ; le premier touché prend le plus gros. Tank principal : restez de l'autre côté de Thordan, hors de la file, car Estoc céleste (Heavenly Heel) vous frappe en même temps. Si un joueur meurt ici, tout le groupe est perdu.", court: "Second tank en tête de file"}
+      soin: {long: "Coup de bouclier saint (Holy Shield Bash) marque un soigneur. Si c'est vous, courez près du bord, sans le toucher : aucun guide ne dit qu'il a cessé de tuer (un peu à droite du nord, à 1 heure, d'après un aide-mémoire) : vous serez assommé, puis visé par une lance venue du centre. L'autre soigneur se met dans la file entre le second tank et vous. Ceux que la lance touche reçoivent moins bien les soins pendant 15 secondes (Infirmité, Infirmity), alors que le tank principal vient de prendre Estoc céleste (Heavenly Heel) : boucliers avant, puis soignez-le d'abord.", court: "Marqué : près du bord, à 1 heure"}
+      dps: {long: "Un soigneur est marqué, court près du bord et se retrouve assommé ; un chevalier au centre le vise de sa lance (Lance de la Conquérante, Spear of the Fury). Mettez-vous en file entre le second tank, le plus près du centre, et ce soigneur, pour partager les dégâts. Si un joueur meurt, tout le groupe est perdu. Aussitôt après, faites demi-tour : Regard du dragon arrive, avec le grand œil.", court: "En file entre le tank et le soigneur"}
+
+  extreme-tours:
+    titre: "Quatre cercles dos au regard, puis projetés ensemble"
+    quand: "Deuxième appel des chevaliers"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 21, r_int: 21, r_ext: 31}
+      surs:
+        - {x: 14, y: 50, r: 6}
+        - {x: 40, y: 50, r: 6}
+        - {x: 60, y: 50, r: 6}
+        - {x: 86, y: 50, r: 6}
+      objets:
+        - {x: 50, y: 21, etiquette: "chevalier"}
+      roles: {tank: [[50, 78], [62, 72]], soin: [[40, 50], [60, 50]], dps: [[14, 50], [86, 50], [50, 62], [38, 72]]}
+    consignes:
+      tank: {long: "Emmenez Thordan devant le nouvel emplacement du grand œil. Quatre cercles de Conviction s'alignent en travers de l'arène : aidez à les remplir s'il en manque un. Tournez le dos à Thordan et au grand œil. Ensuite des cercles noirs (Effondrement dimensionnel) s'ouvrent sous chacun, puis tout le monde se serre au milieu : Foi immuable (Faith Unmoving) projette, et Colère du dragon (the Dragon's Rage) se partage. Éloignez alors Thordan du groupe avant Puissance d'Ascalon.", court: "Cercles, puis serrés au milieu"}
+      soin: {long: "Quatre cercles de Conviction s'alignent en travers de l'arène, un joueur au moins dans chacun ; un aide-mémoire donne les deux du milieu aux soigneurs. En même temps, tournez le dos à Thordan et au grand œil, et évitez les anneaux d'Impact violent (Heavy Impact) : la limite d'un anneau passe toujours au milieu du cercle, on l'évite sans en sortir, d'après un guide. Puis fuyez les cercles noirs et serrez-vous au milieu : projection et dégâts à partager. Le schéma place le chevalier au nord, en exemple.", court: "Cercle, dos au regard, puis au milieu"}
+      dps: {long: "Quatre cercles de Conviction s'alignent en travers de l'arène, un joueur au moins dans chacun ; convenez avant de qui prend lequel (un aide-mémoire donne les deux des bouts aux DPS à distance). En même temps, tournez le dos à Thordan et au grand œil, et évitez les anneaux d'Impact violent (Heavy Impact) sans quitter votre cercle. Puis fuyez les cercles noirs et serrez-vous au milieu : tous projetés du même côté, vous partagez aussi les dégâts de Colère du dragon (the Dragon's Rage).", court: "Cercle, dos au regard, puis au milieu"}
+
+  extreme-trio:
+    titre: "Bond, lien et charge : chacun son côté"
+    quand: "Troisième appel des chevaliers"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      boss: {x: 30, y: 30}
+      dangers:
+        - {forme: bande, x1: 50, y1: 9, x2: 50, y2: 91, largeur: 20}
+        - {forme: cercle, x: 84, y: 52, r: 11}
+      objets:
+        - {x: 50, y: 5, etiquette: "chevalier"}
+      roles: {tank: [[27, 20], [34, 41]], soin: [[22, 40], [28, 44]], dps: [[84, 52], [26, 74], [18, 34], [36, 35]]}
+    consignes:
+      tank: {long: "Ici, pas de regard : ne vous souciez pas du grand œil. Écartez-vous d'abord pour Pluie d'éclairs (Lightning Storm). Repérez ensuite le chevalier posté hors de l'arène, qui va la traverser par le centre, et placez Thordan près du bord, sans le toucher, un peu à gauche de lui quand on le regarde, hors de sa ligne. Le groupe vous rejoint pour partager Colère du dragon (the Dragon's Rage). Estoc céleste (Heavenly Heel) suit : gardez une protection.", court: "Thordan près du bord, hors de la ligne"}
+      soin: {long: "Pas de regard ici. Écartez-vous d'abord pour Pluie d'éclairs (Lightning Storm), puis soignez vite. Un chevalier hors de l'arène va la traverser par le centre. Sans marque, rejoignez Thordan et serrez-vous pour partager Colère du dragon (the Dragon's Rage). Marqué de bleu (Bond céleste, Skyward Leap), allez à l'opposé du groupe. Relié à un chevalier (Empalement tournoyant, Spiral Pierce), allez sur le côté, loin du groupe et de la ligne. Soignez ensuite le tank : Estoc céleste (Heavenly Heel) suit.", court: "Sans marque : groupez-vous sur Thordan"}
+      dps: {long: "Pas de regard ici. Écartez-vous d'abord pour Pluie d'éclairs (Lightning Storm). Puis repérez le chevalier hors de l'arène, qui va la traverser par le centre, et comptez comme s'il était au nord : sans marque, serrez-vous sur Thordan au nord-ouest ; relié à un chevalier (Empalement tournoyant, Spiral Pierce), allez au sud-ouest ; marqué de bleu (Bond céleste, Skyward Leap), allez à l'est. Ces places viennent d'un aide-mémoire ; un autre guide donne des places voisines : bleu à l'opposé du groupe, lien sur le côté.", court: "Groupe N-O, lien S-O, bleu à l'est"}
+
+  extreme-derriere:
+    titre: "Tous derrière Thordan, puis écartés"
+    quand: "Quatrième appel des chevaliers"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    schema:
+      boss: {x: 50, y: 24}
+      objets:
+        - {x: 50, y: 5, etiquette: "œil"}
+      fleches: [[44, 38, 24, 40], [56, 38, 76, 40], [45, 44, 30, 66], [55, 44, 70, 66], [50, 48, 50, 76]]
+      roles: {tank: [[38, 18], [50, 84]], soin: [[16, 44], [84, 44]], dps: [[26, 26], [74, 26], [24, 74], [76, 74]]}
+    consignes:
+      tank: {long: "Emmenez Thordan devant le grand œil. Le groupe se serre derrière lui, puis tout le monde part à sa place en comptant votre position comme le nord. Des chaînes relient des joueurs : si vous en avez une, décalez-vous sur le côté pour la casser. Tournez le dos au regard et sortez des cercles de feu. Ensuite, Méga Séisme ancien, Estoc céleste (Heavenly Heel) et de nouveau Méga Séisme ancien s'enchaînent : prenez l'Estoc avec une forte protection.", court: "Devant l'œil ; protection pour l'Estoc"}
+      soin: {long: "Serrez-vous derrière Thordan, puis courez à votre place en tournant le dos à lui et au grand œil : cela casse les chaînes (Chaîne sacrée, Holy Chain) et évite le regard. Des cercles de feu et des météores tombent aussi : restez écarté. Posez la glace (Tempête hiémale, Hiemal Storm) près du bord, entre deux cônes de Grâce d'Ascalon (Ascalon's Mercy). Remontez vite tout le monde : Méga Séisme ancien, Estoc céleste et de nouveau Méga Séisme ancien s'enchaînent, plus forts qu'au début.", court: "Écartés, puis remontez tout le monde"}
+      dps: {long: "Serrez-vous derrière Thordan, puis courez à votre place en tournant le dos à lui et au grand œil : cela casse les chaînes (Chaîne sacrée, Holy Chain), en priorité, et évite le regard. Des cercles de feu (Flamme céleste, Heavensflame), des météores ou de la glace visent alors les joueurs : restez écartés et posez la glace (Tempête hiémale, Hiemal Storm) près du bord, entre deux cônes de Grâce d'Ascalon (Ascalon's Mercy).", court: "Derrière lui, puis à votre place"}
+
+  extreme-fin:
+    titre: "Dernier appel : la course contre la montre"
+    quand: "Cinquième appel, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-reacteur-de-singularite.md#reacteur-extreme"
+    consignes:
+      tank: {long: "Les chevaliers se relaient pour blesser tout le groupe, et l'un d'eux prépare de nouveau Croix sacrée (Sacred Cross) : frappez-le dès que vos coups portent. Puis viennent un dernier regard, Méga Séisme ancien, Estoc céleste (Heavenly Heel), avec votre meilleure protection, et six Puissance d'Ascalon d'affilée. Enfin Thordan lance un Méga Séisme ancien très lent, qui met tout le groupe K.-O. : il doit être vaincu avant.", court: "Vainquez-le avant le dernier Séisme"}
+      soin: {long: "C'est le moment le plus dur à soigner. Les chevaliers blessent tout le groupe tour à tour : Saint des saints (Holiest of Holy), trois Bond divin (Heavensward Leap), puis Croix sacrée (Sacred Cross). Gardez pour ici vos protections et vos soins les plus forts. D'après un guide, Pureté d'âme (Pure of Soul) s'y ajoute pendant Croix sacrée. Suivent un regard, Méga Séisme ancien, Estoc céleste (Heavenly Heel) puis six Puissance d'Ascalon sur le tank. Le dernier Méga Séisme ancien, très lent, met tout le monde K.-O.", court: "Gardez vos plus gros soins pour ici"}
+      dps: {long: "Les chevaliers se relaient pour blesser tout le groupe. Le dernier prépare de nouveau Croix sacrée (Sacred Cross) : les guides divergent, l'un dit de le vaincre, l'autre qu'il est invulnérable jusqu'à la fin de l'incantation. Frappez-le dès que vos coups portent, avec la Transcendance (Limit Break) si elle est prête. Tournez le dos au dernier regard, puis tous sur Thordan : il finit par lancer un Méga Séisme ancien (Ancient Quaga) très lent, qui met tout le groupe K.-O. s'il n'est pas vaincu avant. Un groupe qui frappe fort ne voit pas cette fin.", court: "Le chevalier, puis Thordan, très vite"}
