@@ -1,0 +1,362 @@
+# La Lisière de ronces (Thornmarch) : Moggle Mog XII et les sept Mogs de sa garde, en brutal et en extrême.
+# Il n'existe pas de version normale : la première difficulté de la fiche est « brutal », le combat de l'épopée.
+# Sources : sources/game/instances-lisiere-de-ronces.md. Le brutal a été refait au patch 6.2 : seules les sources
+# mises à jour depuis sont retenues. L'extrême date du patch 2.2 et n'a pas changé.
+# Les schémas sont indicatifs : la mécanique est sourcée, mais aucune source ne situe les ennemis, les cercles des
+# météores ni les joueurs dans l'arène (disque centré en 50, 50, rayon d'environ 41 du recadrage). Les positions
+# montrent le principe (s'écarter, se regrouper, rester hors du milieu), pas des emplacements exacts. Les rayons
+# des dangers suivent ceux des données du jeu, à une échelle estimée d'après la carte.
+brouillon: true
+slug: lisiere-de-ronces
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  brutal:
+    mission: 66
+    deblocage:
+      - texte: "Ce défi est sur le chemin de l'épopée : sa quête fait partie des « Chroniques de la 7e ère astrale », la suite de l'histoire une fois A Realm Reborn terminé. Il n'existe pas de version normale : ce « brutal » est le combat de l'histoire."
+        fiab: V
+        source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+      - texte: "Malgré son nom, il n'est pas plus difficile qu'un autre défi de l'épopée : c'est le premier combat à 8 joueurs obligatoire, et il a été refait au patch 6.2 pour cela."
+        fiab: R
+        source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+      - {quete: 66726}
+    boss:
+      - id: moggle-mog
+        nom: {fr: "Moggle Mog XII", en: "Good King Moggle Mog XII"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "Les sept Mogs de la garde, vague après vague"
+            phases: [brutal-vague-1, brutal-vague-2, brutal-vague-3, brutal-vague-4, brutal-roi]
+          - titre: "Le roi seul, et ses trois ordres"
+            phases: [brutal-ordre-1, brutal-ronde, brutal-tanks, brutal-meteores, brutal-pierre, brutal-fin]
+
+  extreme:
+    mission: 67
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Un mauvais pressentiment » (On the Properties of Primals), la quête d'épopée qui suit la Lisière de ronces (brutal)."
+        fiab: O
+        source: "sources/game/instances-lisiere-de-ronces.md#lisiere-noms"
+      - {quete: 66948}
+    boss:
+      - id: moggle-mog
+        nom: {fr: "Moggle Mog XII", en: "Good King Moggle Mog XII"}
+        salle: {x: 50, y: 50, cote: 10.4}
+        parties:
+          - titre: "La règle du combat : tous presque à terre, puis un seul"
+            phases: [extreme-roi-seul, extreme-regle, extreme-tanks, extreme-mage-noir, extreme-delta]
+          - titre: "Après la première mise à mort : les combinaisons"
+            phases: [extreme-ronde, extreme-chaines, extreme-pluie, extreme-reprise, extreme-meteore, extreme-fin]
+
+phases:
+  # --- brutal
+  brutal-vague-1:
+    titre: "Un seul Mog pour commencer"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      objets:
+        - {x: 50, y: 36, etiquette: "épée"}
+      dangers:
+        - {forme: cercle, x: 50, y: 36, r: 11}
+      roles: {tank: [[50, 22], [30, 34]], soin: [[32, 70], [68, 70]], dps: [[68, 36], [36, 52], [64, 54], [50, 62]]}
+    consignes:
+      tank: {long: "Le roi n'est pas là au début : il faut d'abord vaincre les sept Mogs de sa garde, qui arrivent par vagues. La vague suivante n'entre que lorsque la précédente est vaincue : d'après un guide, il n'y a plus d'ordre imposé. Le premier, Kupdi Koop le moustachu (épée et bouclier), est seul : un tank le prend. Bouclier mog tournoyant (Spinning Mogshield) frappe en cercle autour de lui : sortez du cercle quand il s'allume.", court: "Kupdi Koop : sortez de son cercle"}
+      soin: {long: "Le roi n'est pas là au début : il faut d'abord vaincre les sept Mogs de sa garde, qui arrivent par vagues, la suivante quand la précédente est vaincue. Le premier, Kupdi Koop le moustachu, est seul et peu dangereux : restez hors du cercle de Bouclier mog tournoyant (Spinning Mogshield), qui s'allume autour de lui.", court: "Restez hors du cercle du Mog"}
+      dps: {long: "Le roi n'est pas là au début : il faut d'abord vaincre les sept Mogs de sa garde, qui arrivent par vagues, la suivante quand la précédente est vaincue. D'après un guide, il n'y a plus d'ordre imposé : attaquez ceux qui sont là. Le premier, Kupdi Koop le moustachu (épée et bouclier), est seul. Bouclier mog tournoyant (Spinning Mogshield) frappe en cercle autour de lui : sortez du cercle quand il s'allume.", court: "Kupdi Koop : sortez de son cercle"}
+
+  brutal-vague-2:
+    titre: "Hache et arc : un cône, puis s'écarter"
+    quand: "Quand Kupdi Koop est vaincu"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      objets:
+        - {x: 36, y: 34, etiquette: "hache"}
+        - {x: 64, y: 34, etiquette: "arc"}
+      dangers:
+        - {forme: cone, x: 36, y: 34, angle: 320, ouverture: 70, rayon: 26}
+        - {forme: cercle, x: 24, y: 62, r: 11}
+        - {forme: cercle, x: 76, y: 62, r: 11}
+        - {forme: cercle, x: 50, y: 78, r: 11}
+      roles: {tank: [[26, 22], [70, 20]], soin: [[24, 62], [76, 62]], dps: [[50, 78], [50, 54], [20, 44], [82, 44]]}
+    consignes:
+      tous: {long: "Deux Mogs entrent ensemble : Kupta Kapa l'ébouriffé (hache) et Kupqu Kogi le laineux (arc). Fauche de 100 Mogs (1000-kuponze Swipe) est un cône devant Kupta Kapa : quittez-le dès qu'il s'allume. Pluie mog mortelle (Mograin of Death) pose sur les joueurs un cercle qui les suit : écartez-vous les uns des autres pour que les cercles ne se recouvrent pas.", court: "Hors du cône ; cercles écartés"}
+
+  brutal-vague-3:
+    titre: "Harpe et mage blanc"
+    quand: "Quand la deuxième vague est vaincue"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      objets:
+        - {x: 38, y: 28, etiquette: "harpe"}
+        - {x: 66, y: 30, etiquette: "mage blanc"}
+      dangers:
+        - {forme: cone, x: 38, y: 28, angle: 180, ouverture: 100, rayon: 45}
+      roles: {tank: [[38, 14], [78, 24]], soin: [[14, 46], [84, 50]], dps: [[72, 50], [80, 36], [20, 30], [52, 20]]}
+    consignes:
+      tank: {long: "Puksi Piko le hirsute (harpe) et Kupli Kipp pieds-poilus (mage blanc) entrent. Fièvre du Mog du soir (Moggleday Night Fever) est un large cône lancé par Puksi Piko : sortez-en, sinon vous dansez quelques secondes sans pouvoir rien faire, en perdant de la vie.", court: "Sortez du large cône, sinon on danse"}
+      soin: {long: "Pompon miraculeux (Pom Holy), du mage blanc, blesse les joueurs autour de lui, et tout le groupe d'après un guide : un soin de groupe juste après. Sortez du large cône de Fièvre du Mog du soir (Moggleday Night Fever) : touché, vous dansez quelques secondes sans pouvoir soigner.", court: "Soin de groupe ; hors du cône"}
+      dps: {long: "Un guide conseille de vaincre d'abord Kupli Kipp pieds-poilus, le mage blanc : il soigne l'autre Mog avec Pompon soignant (Pom Cure). Sortez du large cône de Fièvre du Mog du soir (Moggleday Night Fever), lancé par Puksi Piko le hirsute (harpe) : touché, vous dansez quelques secondes sans pouvoir rien faire.", court: "Mage blanc d'abord ; hors du cône"}
+
+  brutal-vague-4:
+    titre: "Dagues et mage noir : un joueur par cercle"
+    quand: "Quand la troisième vague est vaincue"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      objets:
+        - {x: 50, y: 26, etiquette: "dagues"}
+        - {x: 50, y: 50, etiquette: "mage noir"}
+      surs:
+        - {x: 26, y: 38, r: 8}
+        - {x: 74, y: 38, r: 8}
+        - {x: 30, y: 70, r: 8}
+        - {x: 70, y: 70, r: 8}
+      roles: {tank: [[50, 12], [66, 18]], soin: [[30, 70], [50, 80]], dps: [[26, 38], [74, 38], [70, 70], [34, 54]]}
+    consignes:
+      tank: {long: "Pukna Pako tourne-queue (dagues) et Pukla Puki brûle-pompons (mage noir) entrent. Transpercement mog (Moogle Thrust) est un coup très fort sur le tank qui tient Pukna Pako : lancez une action qui réduit les dégâts pendant son incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Pompon météorique (Pom Meteor) fait apparaître quatre cercles, où tombent des météores en forme de tête de Mog. Il faut un joueur dans chaque cercle : sinon le météore touche le sol et blesse tout le groupe. Allez dans un cercle vide s'il en reste un. Surveillez aussi le tank qui tient Pukna Pako : Transpercement mog (Moogle Thrust) le frappe très fort.", court: "Un joueur par cercle ; tank à soigner"}
+      dps: {long: "Pompon météorique (Pom Meteor), du mage noir, fait apparaître quatre cercles, où tombent des météores en forme de tête de Mog. Il faut un joueur dans chaque cercle : sinon le météore touche le sol et blesse tout le groupe. Allez dans le cercle vide le plus proche ; d'après un guide, un cercle occupé brille davantage. Le schéma place les cercles en exemple.", court: "Un joueur dans chaque cercle"}
+
+  brutal-roi:
+    titre: "Le roi entre en scène"
+    quand: "Quand les sept Mogs sont vaincus"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      boss: {x: 50, y: 32}
+      roles: {tank: [[50, 16], [32, 24]], soin: [[32, 66], [68, 66]], dps: [[66, 36], [38, 46], [58, 54], [50, 74]]}
+    consignes:
+      tank: {long: "Les sept Mogs se relèvent, mais on ne peut plus les viser : ils appellent Moggle Mog XII. Il lance aussitôt Mémento mog (Memento Moogle), de gros dégâts sur tout le groupe, impossibles à éviter. À partir de là, seul le roi peut être attaqué : un tank le prend, et le vaincre termine le défi.", court: "Prenez le roi : lui seul compte"}
+      soin: {long: "Moggle Mog XII arrive et lance Mémento mog (Memento Moogle) : de gros dégâts sur tout le groupe, impossibles à éviter. Remontez la vie de tout le monde avant, et lancez un soin de groupe juste après.", court: "Mémento mog : soin de groupe"}
+      dps: {long: "Les sept Mogs se relèvent, mais on ne peut plus les viser : ils appellent Moggle Mog XII, qui lance Mémento mog (Memento Moogle) sur tout le groupe. À partir de là, attaquez le roi et lui seul : le vaincre termine le défi. Les gardes qu'il rappelle refont leurs attaques, avec quelques nouvelles.", court: "Attaquez le roi, et lui seul"}
+
+  brutal-ordre-1:
+    titre: "Premier ordre : poison au centre, groupés puis écartés"
+    quand: "Au premier Ordre du Mognarque"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 15}
+      roles: {tank: [[50, 11], [30, 24]], soin: [[20, 50], [80, 50]], dps: [[70, 26], [28, 70], [50, 78], [72, 70]]}
+    consignes:
+      tous: {long: "Avec Ordre du Mognarque (Good King's Decree), le roi rappelle des gardes, qu'on ne peut pas attaquer. Ils se suivent toujours de la même façon. Au premier, Pompon marécageux (Pom Bog) laisse une flaque de poison au centre : n'y restez pas. Puis Pompon giga-terrestre (Mog Stone IV) marque un joueur (deux, d'après un guide) : serrez-vous sur un joueur marqué pour partager les dégâts. S'il y a deux joueurs marqués, ils restent loin l'un de l'autre et chacun doit être rejoint par d'autres joueurs. Ensuite, d'après un guide, vient Pluie mog mortelle (Mograin of Death) : écartez-vous de nouveau. Pompon miraculeux (Pom Holy) blesse ensuite tout le groupe.", court: "Hors du poison ; groupés, puis écartés"}
+
+  brutal-ronde:
+    titre: "Deuxième ordre : les très grands cercles"
+    quand: "Au deuxième Ordre du Mognarque"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    consignes:
+      tous: {long: "Ronde mog (Moogle-Go-Round) : de très grands cercles s'allument l'un après l'autre et finissent par couvrir toute l'arène. Évitez le premier cercle, puis, dès qu'il a frappé, passez là où il était ; un guide conseille d'attendre dans le dernier cercle apparu. Juste après, Puksi Piko (harpe) lance le large cône de Fièvre du Mog du soir (Moggleday Night Fever) sur cet endroit sûr : sortez-en, sinon vous dansez sans pouvoir rien faire. Aucune source lue ne situe les cercles : il n'y a pas de schéma.", court: "Là où le premier cercle vient de frapper"}
+
+  brutal-tanks:
+    titre: "Deuxième ordre : les deux tanks ensemble"
+    quand: "Après Ronde mog"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      boss: {x: 50, y: 34}
+      surs:
+        - {x: 50, y: 17, r: 11}
+      roles: {tank: [[44, 17], [56, 17]], soin: [[30, 62], [70, 62]], dps: [[36, 46], [64, 46], [50, 58], [50, 76]]}
+    consignes:
+      tank: {long: "Pompon double météorique (Twin Pom Meteor) pose une marque de regroupement sur l'un des deux tanks : c'est un coup très fort, fait pour être partagé à deux. Rejoignez l'autre tank, et lancez chacun une action qui réduit les dégâts.", court: "Les deux tanks ensemble"}
+      soin: {long: "Pompon double météorique (Twin Pom Meteor) vise un tank : les deux tanks se mettent ensemble pour partager le coup. Restez hors de leur marque, et soignez-les tous les deux juste après. Pompon miraculeux (Pom Holy) blesse ensuite tout le groupe.", court: "Hors de la marque ; deux tanks à soigner"}
+      dps: {long: "Pompon double météorique (Twin Pom Meteor) pose une marque de regroupement sur un tank. Cette marque-là n'est pas pour vous : seuls les deux tanks la partagent. Restez en dehors.", court: "Marque des tanks : restez dehors"}
+
+  brutal-meteores:
+    titre: "Troisième ordre : comètes, puis météores"
+    quand: "Au troisième Ordre du Mognarque"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      boss: {x: 50, y: 24}
+      surs:
+        - {x: 26, y: 40, r: 8}
+        - {x: 74, y: 40, r: 8}
+        - {x: 32, y: 72, r: 8}
+        - {x: 68, y: 72, r: 8}
+      dangers:
+        - {forme: cercle, x: 18, y: 58, r: 11}
+        - {forme: cercle, x: 82, y: 58, r: 11}
+      roles: {tank: [[50, 11], [34, 16]], soin: [[32, 72], [68, 72]], dps: [[26, 40], [74, 40], [18, 58], [82, 58]]}
+    consignes:
+      tous: {long: "Pompon météorique (Pom Meteor) revient : quatre cercles, un joueur dans chacun avant que les météores tombent. Entre-temps le roi lance Comète mog (Mog Comet) : des cercles poursuivent quelques joueurs. Si vous êtes poursuivi, éloignez-vous des autres le temps que les cercles cessent, puis revenez occuper un cercle de météore vide. Le schéma place les cercles en exemple.", court: "Fuyez les comètes, puis un par cercle"}
+
+  brutal-pierre:
+    titre: "Troisième ordre : au bord du centre, puis dedans"
+    quand: "Après les météores"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 19}
+        - {forme: anneau, x: 50, y: 50, r_int: 34, r_ext: 41}
+      fleches: [[50, 28, 50, 38], [72, 50, 62, 50], [50, 72, 50, 62], [28, 50, 38, 50]]
+      roles: {tank: [[50, 23], [69, 31]], soin: [[77, 50], [23, 50]], dps: [[50, 77], [31, 31], [31, 69], [69, 69]]}
+    consignes:
+      tous: {long: "Pompon méga-terrestre (Pom Stone III) frappe d'abord le centre et le bord de l'arène, puis la bande restée libre entre les deux. Placez-vous juste au bord du cercle central ; dès qu'il a frappé, entrez-y. Aussitôt après, Pompon giga-terrestre (Mog Stone IV) : serrez-vous sur un joueur marqué, comme au premier ordre. Puis Monarchie absolue (Mog Creation), une attaque en ligne droite : écartez-vous et sortez de la ligne.", court: "Bord du centre, puis dedans"}
+
+  brutal-fin:
+    titre: "Fin du cycle : un gros coup sur le tank"
+    quand: "Après le troisième ordre, puis tout recommence"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-brutal"
+    consignes:
+      tank: {long: "Après Pompon miraculeux (Pom Holy), le roi lance Décharge de 1000 Mogs (1000-kuponze Charge), un coup très fort sur le tank qui le tient : lancez une action qui réduit les dégâts pendant l'incantation. Ensuite les trois ordres reprennent, l'un après l'autre, jusqu'à la fin.", court: "Décharge : réduisez les dégâts"}
+      soin: {long: "Pompon miraculeux (Pom Holy) blesse tout le groupe, puis Décharge de 1000 Mogs (1000-kuponze Charge) frappe très fort le tank qui tient le roi : soin de groupe, puis soignez le tank. Ensuite les trois ordres reprennent, l'un après l'autre.", court: "Soin de groupe, puis le tank"}
+      dps: {long: "Les trois ordres reprennent ensuite, l'un après l'autre, jusqu'à ce que le roi tombe : continuez de l'attaquer. D'après un guide, un groupe bien équipé peut le vaincre avant d'avoir tout vu.", court: "Les trois ordres recommencent"}
+
+  # --- extrême
+  extreme-roi-seul:
+    titre: "Le roi seul"
+    quand: "Dès le début, jusqu'à 90 % de sa vie environ"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: cone, x: 50, y: 24, angle: 0, ouverture: 90, rayon: 14}
+      roles: {tank: [[50, 11], [72, 24]], soin: [[34, 66], [66, 66]], dps: [[36, 34], [64, 38], [50, 46], [50, 78]]}
+    consignes:
+      tank: {long: "Ici le roi est là dès le début, seul. Tenez-le à l'écart des autres joueurs, tout le combat : il a deux attaques en cône, dont une vide les points de magie (PM) de ceux qu'elle touche. Monarchie absolue (Mog Creation), son attaque en ligne droite, est facile à éviter : sortez de la ligne. Vers 90 % de sa vie, les sept Mogs de sa garde arrivent.", court: "Le roi à l'écart des autres joueurs"}
+      soin: {long: "Le roi est seul au début et peu dangereux. Ne passez jamais devant lui : une de ses attaques en cône vide les points de magie (PM). Vers 90 % de sa vie, les sept Mogs de sa garde arrivent.", court: "Jamais devant le roi"}
+      dps: {long: "Le roi est seul au début : attaquez-le, sans jamais passer devant lui (ses cônes font mal, et l'un vide les points de magie, les PM). Sortez de la ligne de Monarchie absolue (Mog Creation). Vers 90 % de sa vie, les sept Mogs de sa garde arrivent.", court: "Jamais devant le roi"}
+
+  extreme-regle:
+    titre: "Tous à 10 %, puis un seul"
+    quand: "Quand les sept Mogs arrivent, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    consignes:
+      tank: {long: "Tout le combat tient à une règle. Quand un des sept Mogs meurt, le roi donne de sa propre vie pour relever et soigner tous les autres : plus les gardes étaient blessés, plus il en perd. Un guide ajoute que le roi ne peut pas être blessé tant qu'un garde vit. Il faut donc amener les sept gardes vers 10 % de leur vie, puis en achever un seul. Le roi les relève ainsi deux fois ; la troisième fois, il faut tous les tuer. Ne tuez donc jamais par mégarde le Mog que vous tenez.", court: "N'achevez pas votre Mog trop tôt"}
+      soin: {long: "Tout le combat tient à une règle. Quand un des sept Mogs meurt, le roi donne de sa propre vie pour relever et soigner tous les autres : plus les gardes étaient blessés, plus il en perd. Le groupe amène donc les sept gardes vers 10 % de leur vie avant d'en achever un seul. Le roi les relève deux fois ; la troisième fois, il faut tous les tuer.", court: "Tous à 10 %, puis un seul"}
+      dps: {long: "Tout le combat tient à une règle. Quand un des sept Mogs meurt, le roi donne de sa propre vie pour relever et soigner tous les autres : plus les gardes étaient blessés, plus il en perd. Amenez donc les sept gardes vers 10 % de leur vie, sans en tuer aucun, puis achevez-en un seul, ensemble. Il n'y a pas d'ordre imposé ; un guide conseille de baisser en dernier la vie du mage noir, du mage blanc et des deux Mogs des tanks : on les frappe déjà pour les interrompre ou les reprendre, et on risquerait de les tuer trop tôt. Le roi relève ses gardes deux fois ; la troisième fois, il faut tous les tuer.", court: "Tous à 10 %, puis un seul"}
+
+  extreme-tanks:
+    titre: "Trois ennemis à tenir, et le roi qui change de tank"
+    quand: "Tant que les gardes sont là"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    schema:
+      boss: {x: 26, y: 26}
+      objets:
+        - {x: 18, y: 46, etiquette: "épée"}
+        - {x: 82, y: 54, etiquette: "hache"}
+      roles: {tank: [[14, 34], [88, 42]], soin: [[58, 82], [74, 72]], dps: [[32, 58], [70, 40], [38, 74], [52, 18]]}
+    consignes:
+      tank: {long: "Seuls le roi, Kupdi Koop (épée et bouclier) et Kupta Kapa (hache) se laissent tenir par un tank ; les autres gardes choisissent leurs cibles. Un tank prend Kupdi Koop, l'autre Kupta Kapa, et ne les échangez jamais : d'après un lecteur d'un guide, chacun pose sur son tank un effet qui rend les coups de l'autre Mog bien plus forts. Seul le roi change de main. Il renforce les gardes proches de lui : l'effet, Mogtivation (Royal Rouse), s'additionne à chaque fois. Quand le Mog de l'autre tank le porte trois fois, reprenez le roi avec Provocation (Provoke). Restez sur le pourtour, sans traverser le milieu, et tenez le roi loin de l'archer et du Mog aux dagues.", court: "Reprenez le roi à 3 Mogtivation"}
+      soin: {long: "Les deux tanks se tiennent sur le pourtour, chacun avec son Mog, et se passent le roi. Ne restez pas près du Mog à l'épée (Kupdi Koop) : plus tard, il enchaîne sur place les trois joueurs les plus proches de lui, et il ne faut pas que ce soit vous.", court: "Loin du Mog à l'épée"}
+      dps: {long: "Les tanks tiennent le roi, le Mog à l'épée et le Mog à la hache sur le pourtour ; les autres gardes choisissent eux-mêmes leurs cibles. Fauche de 1000 Mogs (1000-kuponze Swipe) trace deux cônes étroits au sol : sortez-en. L'archer tire plusieurs fois de suite sur un joueur marqué d'un viseur, le Mog aux dagues saute sur un joueur au hasard.", court: "Sortez des deux cônes étroits"}
+
+  extreme-mage-noir:
+    titre: "Interrompre le mage noir"
+    quand: "Chaque fois qu'il incante, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    consignes:
+      tank: {long: "Pukla Puki brûle-pompons, le mage noir, incante régulièrement Pompon explosif (Pom Flare) : si l'incantation aboutit, l'équipe est mise K.-O. On l'interrompt en frappant le mage noir pendant qu'il incante ; ce sont les DPS qui s'en chargent. Il lance aussi Pompon météorique (Pom Meteor), de petits cercles au sol en deux séries rapprochées : sortez-en.", court: "Sortez des petits cercles"}
+      soin: {long: "Le mage noir incante régulièrement Pompon explosif (Pom Flare), que les DPS interrompent en le frappant. Il lance aussi Pompon météorique (Pom Meteor), de petits cercles au sol en deux séries rapprochées : sortez-en, deux touches de suite peuvent mettre K.-O.", court: "Sortez des petits cercles"}
+      dps: {long: "Pukla Puki brûle-pompons, le mage noir, incante régulièrement Pompon explosif (Pom Flare) : si l'incantation aboutit, l'équipe est mise K.-O. Pour l'interrompre, frappez-le pendant qu'il incante (cinq coups, d'après un guide) ; d'après un autre, étourdir ou réduire au silence ne marche pas. Convenez d'avance d'un ou deux DPS qui s'en chargent tout le combat. Attention à ne pas le tuer en l'interrompant, tant que les autres gardes ne sont pas à 10 %. Sortez aussi des petits cercles de Pompon météorique (Pom Meteor), qui viennent en deux séries.", court: "Frappez le mage noir quand il incante"}
+
+  extreme-delta:
+    titre: "Le triangle : ne pas rester au milieu"
+    quand: "De temps en temps, tout le combat"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 16}
+      objets:
+        - {x: 50, y: 28, etiquette: "arc"}
+        - {x: 32, y: 62, etiquette: "harpe"}
+        - {x: 68, y: 62, etiquette: "dagues"}
+      roles: {tank: [[12, 42], [88, 44]], soin: [[40, 86], [62, 84]], dps: [[24, 28], [76, 28], [16, 62], [84, 64]]}
+    consignes:
+      tous: {long: "Attaque delta mog (Delta Mog Attack) : le Mog à l'arc, le Mog à la harpe et le Mog aux dagues se placent en triangle, et tout ce qui se trouve à l'intérieur est frappé très fort, souvent assez pour mettre K.-O. Signes avant-coureurs : l'archer se déplace et les Mogs crient « Delta ». La parade est simple : ne restez jamais au milieu de l'arène, sauf quand une consigne le demande. Le schéma montre le principe, pas l'emplacement exact du triangle.", court: "Ne restez jamais au milieu"}
+
+  extreme-ronde:
+    titre: "Le sol change de couleur : mage blanc et Guérison"
+    quand: "Après la première mise à mort, sans ordre fixe"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    consignes:
+      tank: {long: "Une fois les gardes relevés pour la première fois, ils se mettent à combiner leurs attaques, sans ordre fixe. Quand tout le sol de l'arène change de couleur, le mage blanc incante Pompon miraculeux (Pom Holy) et Ronde mog (Moogle-Go-Round) se prépare. Si vous recevez l'effet néfaste Tournis mog (Bemoggled), un soigneur doit vous le retirer en quelques secondes : restez à sa portée.", court: "Sol coloré : restez à portée de soin"}
+      soin: {long: "Quand tout le sol de l'arène change de couleur, deux joueurs reçoivent un effet néfaste, Tournis mog (Bemoggled) : retirez-le avec Guérison (Esuna) en quelques secondes, sinon Ronde mog (Moogle-Go-Round) les tue. Convenez d'avance qui commence par le haut de la liste d'équipe et qui par le bas, pour ne pas viser le même joueur.", court: "Sol coloré : Guérison sur deux joueurs"}
+      dps: {long: "Quand tout le sol de l'arène change de couleur, Kupli Kipp, le mage blanc, incante Pompon miraculeux (Pom Holy) : interrompez-le comme le mage noir, en le frappant pendant l'incantation, sans le tuer. Si vous recevez l'effet néfaste Tournis mog (Bemoggled), un guide conseille de courir vers le milieu pour être à portée des soigneurs, qui doivent vous le retirer avant Ronde mog (Moogle-Go-Round).", court: "Sol coloré : frappez le mage blanc"}
+
+  extreme-chaines:
+    titre: "Les trois joueurs enchaînés par le Mog à l'épée"
+    quand: "Après la première mise à mort, sans ordre fixe"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    schema:
+      objets:
+        - {x: 18, y: 46, etiquette: "épée"}
+      surs:
+        - {x: 22, y: 46, r: 13}
+      roles: {tank: [[13, 35], [88, 48]], soin: [[70, 76], [80, 32]], dps: [[30, 38], [30, 56], [52, 84], [58, 18]]}
+    consignes:
+      tank: {long: "Kupdi Koop, le Mog à l'épée, enchaîne sur place les trois joueurs les plus proches de lui : un soigneur doit les libérer vite avec Guérison (Esuna), car une flaque de poison apparaît en même temps ; un guide parle de joueurs qui marchent malgré eux vers le poison. Si vous êtes pris, vous serez libéré en dernier : les soigneurs commencent par un soigneur, puis les DPS.", court: "Enchaîné : libéré après les autres"}
+      soin: {long: "Kupdi Koop enchaîne sur place les trois joueurs les plus proches de lui. Évitez d'en être, et surtout pas tous les deux : si les deux soigneurs sont pris, c'est perdu. Libérez les joueurs enchaînés avec Guérison (Esuna) : un soigneur d'abord si l'un est pris, puis les DPS, puis le tank.", court: "Guérison : soigneur, DPS, puis tank"}
+      dps: {long: "Kupdi Koop enchaîne sur place les trois joueurs les plus proches de lui, et il ne faut pas que ce soit un soigneur. Un guide demande qu'au moins deux joueurs qui ne sont pas soigneurs soient toujours les plus proches de lui : restez plus près de lui que les soigneurs. Enchaîné, attendez Guérison (Esuna). Selon un guide, les trois joueurs les plus éloignés reçoivent au même moment Pluie mog mortelle (Mograin of Death).", court: "Plus près de l'épée que les soigneurs"}
+
+  extreme-pluie:
+    titre: "Trois joueurs marqués : ne pas se coller"
+    quand: "Après la première mise à mort, sans ordre fixe"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 26, etiquette: "arc"}
+      dangers:
+        - {forme: cercle, x: 26, y: 36, r: 11}
+        - {forme: cercle, x: 74, y: 36, r: 11}
+        - {forme: cercle, x: 50, y: 80, r: 11}
+      roles: {tank: [[12, 50], [88, 50]], soin: [[50, 80], [30, 72]], dps: [[26, 36], [74, 36], [72, 70], [26, 54]]}
+    consignes:
+      tous: {long: "Pluie mog mortelle (Mograin of Death) : trois joueurs sont marqués au-dessus de la tête, et chacun reçoit une forte attaque de zone, qui touche aussi ses voisins. Marqué, ne vous collez à personne : deux zones qui se recouvrent peuvent mettre K.-O. Un guide ajoute que plus on est près de l'archer, moins elle fait mal.", court: "Marqué : ne vous collez à personne"}
+
+  extreme-reprise:
+    titre: "Les Mogs des tanks lâchent prise"
+    quand: "Après la première mise à mort, sans ordre fixe"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    consignes:
+      tank: {long: "Des étoiles jaillissent du sol : le Mog à l'épée et le Mog à la hache oublient leur tank et courent sur d'autres joueurs. Reprenez le vôtre tout de suite : un guide prévient qu'un soigneur peut y rester, et l'équipe avec lui. Au même moment, d'après ce guide, trois joueurs sont marqués pour Pluie mog mortelle (voir la phase précédente).", court: "Étoiles : reprenez votre Mog"}
+      soin: {long: "Des étoiles jaillissent du sol : le Mog à l'épée et le Mog à la hache oublient leur tank et courent sur d'autres joueurs. Un seul guide, ancien, conseille de retenir ses soins un instant, le temps que les tanks les reprennent ; un autre prévient qu'au même moment trois joueurs sont marqués pour Pluie mog mortelle : ceux-là, gardez-les en vie.", court: "Étoiles : les tanks reprennent leur Mog"}
+      dps: {long: "Des étoiles jaillissent du sol : le Mog à l'épée et le Mog à la hache oublient leur tank et courent sur d'autres joueurs. Un seul guide, ancien, conseille de cesser d'attaquer un instant, le temps que les tanks les reprennent.", court: "Étoiles : les tanks reprennent leur Mog"}
+
+  extreme-meteore:
+    titre: "Le météore du roi : tous au centre"
+    quand: "Juste après la deuxième mise à mort"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    schema:
+      surs:
+        - {x: 50, y: 50, r: 14}
+      fleches: [[20, 28, 40, 43], [80, 28, 60, 43], [22, 72, 41, 57], [78, 72, 59, 57], [12, 44, 37, 49], [88, 44, 63, 49], [36, 84, 46, 63], [64, 84, 54, 63]]
+      roles: {tank: [[12, 44], [88, 44]], soin: [[36, 84], [64, 84]], dps: [[20, 28], [80, 28], [22, 72], [78, 72]]}
+    consignes:
+      tank: {long: "Quand le deuxième Mog est achevé, le roi lance Météore mog (Mog Meteor) sur toute l'arène : il risque de mettre K.-O. quiconque n'a pas toute sa vie. Dès que ce deuxième garde meurt, courez au centre avec tout le groupe pour être soigné avec les autres.", court: "2e Mog achevé : tous au centre"}
+      soin: {long: "Quand le deuxième Mog est achevé, le roi lance Météore mog (Mog Meteor) sur toute l'arène : il risque de mettre K.-O. quiconque n'a pas toute sa vie. Tout le monde se regroupe au centre : remontez chacun à 100 % et posez vos protections de groupe avant l'impact.", court: "Au centre : tout le monde à 100 %"}
+      dps: {long: "Quand le deuxième Mog est achevé, le roi lance Météore mog (Mog Meteor) sur toute l'arène : il risque de mettre K.-O. quiconque n'a pas toute sa vie. Dès que ce deuxième garde meurt, courez au centre, là où les soigneurs vous attendent.", court: "2e Mog achevé : tous au centre"}
+
+  extreme-fin:
+    titre: "La fin : tout le monde tombe en même temps"
+    quand: "Après le second relèvement des gardes"
+    fiab: V
+    source: "sources/game/instances-lisiere-de-ronces.md#lisiere-extreme"
+    consignes:
+      tank: {long: "Dernière manche. Dès qu'un garde meurt, le roi incante Mémento mog (Memento Moogle), une longue incantation : si elle aboutit, toute l'équipe est mise K.-O. Le groupe amène donc les sept gardes au plus bas, puis les tue tous presque en même temps, et finit le roi avant la fin de l'incantation. Achevez votre Mog avec les autres, ni avant ni après.", court: "Achevez votre Mog avec les autres"}
+      soin: {long: "Dernière manche. Dès qu'un garde meurt, le roi incante Mémento mog (Memento Moogle) : si l'incantation aboutit, toute l'équipe est mise K.-O. Une fois les sept gardes tués, tout se joue sur le roi, qu'il faut vaincre avant la fin de l'incantation.", court: "Gardes morts : tout se joue sur le roi"}
+      dps: {long: "Dernière manche. Amenez les sept gardes au plus bas, plus bas encore que les fois précédentes, sans en tuer aucun. Puis tuez-les tous presque en même temps : dès que le premier meurt, le roi incante Mémento mog (Memento Moogle), et si l'incantation aboutit, toute l'équipe est mise K.-O. Les sept gardes morts, tout le monde sur le roi. Deux guides gardent la transcendance (Limit Break) d'un DPS de mêlée pour ce moment.", court: "Tous les Mogs ensemble, puis le roi"}
