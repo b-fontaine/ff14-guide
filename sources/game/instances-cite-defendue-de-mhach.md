@@ -111,7 +111,7 @@ Ce qui peut tuer tout le raid d'après les guides :
 - Ozma, Fin du monde : anéantit le raid si l'ombre d'Ozma n'est pas tuée à temps `[V]` (CGW, Gamer Escape, Aywren).
 - Couloir de sécurité, Épigraphe embrasé : hors du bouclier central, on meurt `[V]` (CGW, Gamer Escape).
 - Arachné mère : trop d'orbes absorbés rendent Implosion insoutenable `[R]` (Gamer Escape).
-- Guérison sert sur les quatre boss `[V]` : Pesanteur (Arachné mère, CGW), Glas (Forgall, CGW et Gamer Escape), Saignement et Poison (Ozma, CGW ; Saignement aussi Gamer Escape), Blessure physique (Calofisteri, CGW et Aywren).
+- Guérison sert sur les quatre boss : Pesanteur (Arachné mère, CGW seul) `[R]` ; `[V]` pour les autres : Glas (Forgall, CGW et Gamer Escape), Saignement et Poison (Ozma, CGW ; Saignement aussi Gamer Escape), Blessure physique (Calofisteri, CGW et Aywren).
 
 ## mhach-salles
 
@@ -168,11 +168,12 @@ Sources : CGW, Gamer Escape (GE), Aywren 2016, Crispy Chicken 2016.
 
 - Dépouilles `[V]` : à tuer avant la fin de Nécropurge, sinon elles explosent (CGW, GE, Aywren).
 - Flaques vertes `[V]` : Zombification progressive, cumulable ; trop de doses changent en zombie (CGW, GE) ; quatre doses d'après GE, qui dit aussi que le zombie attaque ses alliés `[R]`.
-- Flamme de Megiddo : larges lignes centrées sur le boss `[V]` (CGW, GE). Attendre qu'elle passe avant d'entrer dans un cercle de Rayon punitif `[R]` (CGW).
+- Origine des flaques `[?]` : GE les fait tomber des dépouilles tuées, Aywren les situe sur les corps au sol ; CGW les voit apparaître sous des joueurs au hasard, puis naître des orbes de brume.
+- Flamme de Megiddo : larges lignes centrées sur le boss `[V]` (CGW, GE) ; dégâts élevés à mortels, et elle peut tomber pendant Rayon punitif et Éruption ténébreuse (CGW) `[R]`. Attendre qu'elle passe avant d'entrer dans un cercle de Rayon punitif `[R]` (CGW).
 - Rayon punitif `[V]` : un joueur par cercle ; plus il y en a d'occupés, moins le raid est blessé (GE) ; saignement pendant qu'on y est (CGW, GE) ; Aywren et Crispy Chicken : au moins une personne dans chacun.
 - Marque des déchus `[V]` : les joueurs marqués se regroupent, sinon gros dégâts et transformation en crapaud (CGW, GE, commentaire chez Crispy Chicken) ; Aywren : au milieu de la salle.
 - Brume maléfique `[V]` : dégâts sur tout le raid et orbes de brume, à éviter à ce stade (CGW, GE).
-- Renforts `[V]` : succube, puis haagenti, puis dahaka (CGW et GE ; Aywren pour les deux premiers). Étourdir la succube pendant Brume lugubre ; se détourner de Rayon mortel ; Glas s'enlève avec Guérison (CGW ; GE : à dissiper aussitôt). Rayon punitif continue `[R]` (GE).
+- Renforts `[V]` : succube, puis haagenti, puis dahaka (CGW et GE ; Aywren pour les deux premiers). Étourdir la succube pendant Brume lugubre ; se détourner de Rayon mortel ; Glas s'enlève avec Guérison (CGW ; GE : à dissiper aussitôt). Rayon punitif continue `[R]` (GE). Brume lugubre touche tout le raid quelle que soit la distance `[R]` (GE). Après les renforts, Explosion de mana (*Mana Explosion*, Action 6088) blesse tout le raid `[R]` (CGW).
 - Mégamort `[V]` : après les renforts, mécanique principale de la fin ; il faut au moins une dose de Zombification progressive, par une flaque ou un orbe (CGW, GE, Aywren, Crispy Chicken). GE : plus on a de doses, moins on a mal, quatre annulent tout. CGW : un joueur changé en zombie survit aussi. Aywren : les corps au sol montrent où les flaques naîtront, et elles éclatent vite. Incantation de 11 secondes `[O]`.
 - Éruption ténébreuse `[V]` : des flaques de feu tombent sur des joueurs marqués, à emmener loin du groupe (CGW, GE : trois joueurs, continuer à bouger).
 - Vent infernal `[V]` : tout le monde tombe à très peu de vie ; soigner aussitôt en vue des attaques suivantes (CGW, GE).
@@ -194,10 +195,11 @@ Sources : CGW, Gamer Escape (GE), Aywren 2016, Crispy Chicken 2016.
 - Où poser `[?]` : CGW : à gauche sur l'anneau ; Aywren : dans le sens des aiguilles d'une montre, donc à gauche en regardant Ozma ; Crispy Chicken : à droite. Pour deux météores par équipe : un sur l'anneau, un au fond de la plate-forme `[V]` (CGW, GE, Aywren, Crispy Chicken).
 - Regroupement `[V]` : Météore, à partager, suivi d'une vulnérabilité à la magie ; un second coup est mortel (CGW, GE).
 - Pyramide `[V]` : large ligne le long des trois plates-formes, se mettre sur l'anneau (CGW, GE, Aywren, Crispy Chicken). Puis Saignement au hasard, transmis aux voisins, à enlever avec Guérison (CGW, GE).
-- Bombe accélératrice `[V]` : compte à rebours affiché par un dé ; rengainer, ne plus agir ni bouger (CGW, GE, Aywren) ; même changer de cible compte (GE) `[R]`. CGW donne la touche Z par défaut pour rengainer `[R]`. CGW et GE la rattachent à la pyramide, Crispy Chicken au cube `[?]`.
+- Bombe accélératrice `[V]` : compte à rebours affiché par un dé ; rengainer, ne plus agir ni bouger (CGW, GE, Aywren) ; même changer de cible compte (GE) `[R]`. CGW donne une touche par défaut du client anglais, non reprise : elle n'a pas été vérifiée sur le client français. CGW et GE la rattachent à la pyramide, Crispy Chicken au cube, Aywren à n'importe quel moment `[?]`.
 - Cube `[V]` : l'anneau entier est frappé, se coller à Ozma ; puis un rayon vise les tanks, qui s'écartent ; les tanks encaissent les sphères (CGW, GE, Aywren, Crispy Chicken), à droite de la plate-forme (GE, Aywren). Miracle repousse un peu (CGW, GE).
 - Trou noir `[V]` : chaque équipe sur sa plate-forme avec un écho ; un joueur au moins sur le cercle, qui rend vulnérable l'écho d'une autre équipe ; tuer l'écho et les ennemis, sauter en bas (CGW, GE, Aywren).
 - Ombre d'Ozma `[V]` : à tuer avant Fin du monde ; se détourner d'Érosion, et le rester tant que l'effet dure, sinon geôle à briser (CGW, GE) ; cercles à poser contre les bords (CGW : coins ; GE : bords) ; ensuite portail (CGW, GE), environ 30 secondes pour y entrer (GE) `[R]`.
+- Un joueur marqué qui tombe : son météore se pose au fond de la plate-forme, là où l'on réapparaît `[R]` (CGW).
 - La suite reprend les trois formes, avec deux météores par équipe `[V]` (CGW, GE).
 
 ## mhach-calofisteri
