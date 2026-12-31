@@ -1,5 +1,5 @@
 // État d'une page d'instance (difficulté, vue, rôle) et des pastilles du sommaire : fonctions pures, sans DOM ni stockage.
-import type { Role, Schema } from './schema.ts';
+import type { Equipe, Role, Schema } from './schema.ts';
 import type { Quete } from './site.ts';
 
 export const CLE_ROLE = 'ff14g:role';
@@ -19,10 +19,14 @@ export type PhaseInstance = {
   schema: Schema | null;
   /** Les trois rôles, ou `tous` seul. */
   consignes: Partial<Record<Role | 'tous', Consigne>>;
+  /** Raid en alliance : ce que fait chaque équipe quand elle a une tâche propre ; null sinon. */
+  equipes: Record<Equipe, Consigne> | null;
 };
 export type Boss = {
   id: string;
   nom: { fr: string; en: string };
+  /** Rencontre sans boss (salle d'ennemis, passage à mécanique) : `nom` est alors celui du lieu. */
+  passage: boolean;
   /** Indice dans `trajet.points`, ou null. */
   point: number | null;
   /** `fichier` : recadrage sous public/cartes/ (« salles/… »), null sans carte ; `salle` null si aucune source ne situe le boss. */
@@ -40,7 +44,10 @@ export type Difficulte = {
   niv: number;
   niv_sync: number;
   il: number;
+  /** Effectif total, toutes équipes comprises. */
   joueurs: number;
+  /** Nombre d'équipes d'après le jeu : 3 pour un raid en alliance, 1 sinon. */
+  equipes: number;
   carte: string | null;
   ouverture: Ouverture;
   deblocage: EtapeDeblocage[];
@@ -136,4 +143,55 @@ export function majuscule(t: string): string {
 /** Le nom anglais à afficher à côté du français, ou null s'il est vide ou le même, à la casse près. */
 export function nomAnglais(nom: { fr: string; en: string }): string | null {
   return nom.en && nom.en.localeCompare(nom.fr, 'fr', { sensitivity: 'accent' }) !== 0 ? nom.en : null;
+}
+
+/** « 8 joueurs », ou « 24 joueurs (3 équipes de 8) » quand la mission en compte plusieurs. */
+export function effectif(d: { joueurs: number; equipes: number }): string {
+  const base = `${d.joueurs} joueurs`;
+  return d.equipes > 1 ? `${base} (${d.equipes} équipes de ${d.joueurs / d.equipes})` : base;
+}
+
+const LETTRES_PARTIES = 'abcdefgh';
+
+/**
+ * Libellé d'un onglet de la vue Rappel : « 2 · Nom » pour un boss d'un seul tenant. Quand il a plusieurs parties,
+ * chaque onglet a son numéro (« 2a », « 2b »…) et le titre de sa partie, le premier précédé du nom du boss :
+ * « 2a · Nom — Titre », « 2b · Titre ». Deux onglets ne portent ainsi ni le même numéro ni le même nom.
+ */
+export function libelleOnglet(o: { rang: number; partie: number; parties: number; nom: string; titre: string | null }): string {
+  const nom = majuscule(o.nom);
+  if (o.parties < 2) return `${o.rang} · ${nom}`;
+  const numero = `${o.rang}${LETTRES_PARTIES[o.partie] ?? `.${o.partie + 1}`}`;
+  const titre = o.titre ?? `Partie ${o.partie + 1}`;
+  return `${numero} · ${o.partie === 0 && titre !== nom ? `${nom} — ${titre}` : titre}`;
+}
+
+/** Textes qui nomment une rencontre : un boss a « sa salle », un passage est un lieu. */
+export function textesSalle(b: { nom: { fr: string }; passage: boolean }): { alt: string; legende: string } {
+  const nom = majuscule(b.nom.fr);
+  return b.passage
+    ? {
+        alt: `Le passage « ${nom} » sur la carte du jeu`,
+        legende: 'Ce passage sur la carte du jeu, nord en haut. Il sert de fond aux schémas de ce passage.',
+      }
+    : {
+        alt: `La salle de ${nom} sur la carte du jeu`,
+        legende: 'Sa salle sur la carte du jeu, nord en haut. Elle sert de fond aux schémas de ce boss.',
+      };
+}
+
+/** Ce que la carte numérote : des boss, ou des étapes dès qu'un passage sans boss est du nombre. */
+export function libelleReperes(reperes: { passage: boolean }[]): string {
+  if (!reperes.length) return '';
+  return reperes.some((r) => r.passage)
+    ? `, ${reperes.length} étapes numérotées (boss et passages)`
+    : `, ${reperes.length} boss numérotés`;
+}
+
+/**
+ * Titre de l'onglet du navigateur pour la difficulté affichée : le nom de la première difficulté, par lequel le
+ * titre commence, y est remplacé par celui de la difficulté choisie. Sans ce début, le titre est rendu tel quel.
+ */
+export function titrePage(titre: string, nomPremiere: string, nom: string): string {
+  return nomPremiere && titre.startsWith(nomPremiere) ? nom + titre.slice(nomPremiere.length) : titre;
 }

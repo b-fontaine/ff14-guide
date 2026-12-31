@@ -3,7 +3,7 @@ import copy
 import pytest
 
 from instances import (
-    COTE_MIN, COURT_MAX, DIFFICILES, DIFFICULTES, ROLES, VIGNETTES_MAX,
+    COTE_MIN, COURT_EQUIPE_MAX, COURT_MAX, DIFFICILES, DIFFICULTES, EQUIPES, ROLES, VIGNETTES_MAX,
     ancres_des_sources, assembler, chemins_fiches, lire, phases_de, valider,
 )
 from cartes import nom_recadrage
@@ -561,3 +561,148 @@ def test_assembler_carte_d_etage_sans_carte_du_jeu():
     normal = inst["difficultes"][0]
     assert normal["carte"] == "" and normal["boss"][0]["salle"]["fichier"] is None
     assert any("autre territoire" in a and "aucune" in a for a in avert)
+
+
+# --- raids en alliance : consignes et repères par équipe, passages sans boss
+
+def consignes_equipes(court="à gauche"):
+    return {e: {"long": f"Équipe {e} : prenez votre couloir.", "court": court} for e in EQUIPES}
+
+
+def fiche_alliance():
+    f = fiche_valide()
+    f["phases"]["souffle"]["equipes"] = consignes_equipes()
+    f["phases"]["souffle"]["schema"]["equipes"] = {"A": [[12, 24]], "B": [[12, 49]], "C": [[12, 74], [20, 74]]}
+    f["difficultes"]["normal"]["boss"].insert(0, {
+        "id": "couloir", "passage": True, "nom": {"fr": "le couloir", "en": "The Walk"}, "phases": ["souffle"]})
+    return f
+
+
+MISSION_ALLIANCE = {56: {**MISSIONS[56], "joueurs": 24, "equipes": 3}}
+
+
+def test_constantes_alliance():
+    assert EQUIPES == ("A", "B", "C")
+    assert COURT_EQUIPE_MAX == 30
+
+
+def test_fiche_alliance_valide():
+    assert valider(fiche_alliance(), NOM, OK) == []
+
+
+def test_equipes_equipe_manquante():
+    f = fiche_alliance()
+    del f["phases"]["souffle"]["equipes"]["B"]
+    assert valider(f, NOM, OK) == ["phase souffle : equipes : équipe B manquante"]
+
+
+def test_equipes_equipe_inconnue():
+    f = fiche_alliance()
+    f["phases"]["souffle"]["equipes"]["D"] = {"long": "x", "court": "x"}
+    assert valider(f, NOM, OK) == ["phase souffle : equipes : équipe 'D' inconnue (admises : A, B, C)"]
+
+
+@pytest.mark.parametrize("valeur", [None, [], {}, "A à gauche"])
+def test_equipes_pas_un_dictionnaire(valeur):
+    f = fiche_alliance()
+    f["phases"]["souffle"]["equipes"] = valeur
+    assert valider(f, NOM, OK) == ["phase souffle : equipes doit être un dictionnaire {A, B, C}"]
+
+
+@pytest.mark.parametrize("valeur", ["à gauche", {"long": "x"}, {"court": "x"}, {"long": " ", "court": "x"}])
+def test_equipes_long_et_court_obligatoires(valeur):
+    f = fiche_alliance()
+    f["phases"]["souffle"]["equipes"]["C"] = valeur
+    assert valider(f, NOM, OK) == ["phase souffle : equipes C : « long » et « court » sont obligatoires"]
+
+
+def test_equipes_court_trop_long():
+    f = fiche_alliance()
+    f["phases"]["souffle"]["equipes"]["A"]["court"] = "x" * (COURT_EQUIPE_MAX + 1)
+    assert valider(f, NOM, OK) == ["phase souffle : equipes A : « court » dépasse 30 caractères (31)"]
+
+
+def test_equipes_court_a_la_limite():
+    f = fiche_alliance()
+    f["phases"]["souffle"]["equipes"]["A"]["court"] = "x" * COURT_EQUIPE_MAX
+    assert valider(f, NOM, OK) == []
+
+
+def test_schema_equipes_equipe_inconnue():
+    f = fiche_alliance()
+    f["phases"]["souffle"]["schema"]["equipes"]["a"] = [[1, 2]]
+    assert valider(f, NOM, OK) == ["phase souffle : schema equipes : équipe 'a' inconnue (admises : A, B, C)"]
+
+
+def test_schema_equipes_une_seule_equipe_admise():
+    """Dans un schéma, on peut ne placer que les équipes qu'une source situe."""
+    f = fiche_alliance()
+    f["phases"]["souffle"]["schema"]["equipes"] = {"B": [[50, 50]]}
+    assert valider(f, NOM, OK) == []
+
+
+def test_schema_equipes_position_hors_cadre():
+    f = fiche_alliance()
+    f["phases"]["souffle"]["schema"]["equipes"]["A"] = [[120, 24]]
+    assert valider(f, NOM, OK) == ["phase souffle : schema equipes A x = 120 hors du cadre (0 à 100)"]
+
+
+@pytest.mark.parametrize("valeur,message", [
+    ([12, 24], "phase souffle : schema equipes A doit être [x, y], pas 12"),
+    ({"x": 1}, "phase souffle : schema equipes A doit être une liste de [x, y]"),
+])
+def test_schema_equipes_mal_forme(valeur, message):
+    f = fiche_alliance()
+    f["phases"]["souffle"]["schema"]["equipes"]["A"] = valeur
+    assert valider(f, NOM, OK)[0] == message
+
+
+def test_schema_equipes_pas_un_dictionnaire():
+    f = fiche_alliance()
+    f["phases"]["souffle"]["schema"]["equipes"] = [[1, 2]]
+    assert valider(f, NOM, OK) == ["phase souffle : schema equipes doit être un dictionnaire"]
+
+
+@pytest.mark.parametrize("valeur", ["oui", 1, None])
+def test_passage_pas_booleen(valeur):
+    f = fiche_alliance()
+    f["difficultes"]["normal"]["boss"][0]["passage"] = valeur
+    assert valider(f, NOM, OK) == ["normal / boss couloir : passage doit être un booléen"]
+
+
+def test_assembler_alliance():
+    inst, avert = assembler(fiche_alliance(), MISSION_ALLIANCE, quete=lambda i: QUETE_66584,
+                            coche=lambda i: None, epopee=lambda c: None)
+    assert avert == []
+    d = inst["difficultes"][0]
+    assert (d["joueurs"], d["equipes"]) == (24, 3)
+    assert [(b["id"], b["passage"]) for b in d["boss"]] == [("couloir", True), ("ifrit", False)]
+    ph = d["boss"][0]["parties"][0]["phases"][0]
+    assert ph["equipes"] == consignes_equipes()
+    assert ph["schema"]["equipes"] == {"A": [[12, 24]], "B": [[12, 49]], "C": [[12, 74], [20, 74]]}
+
+
+def test_assembler_sans_equipes_ni_passage():
+    """Une fiche sans rien de tout cela : une équipe, aucun passage, pas de consigne d'équipe."""
+    inst, avert = assembler_trois()
+    assert avert == []
+    for d in inst["difficultes"]:
+        assert d["equipes"] == 1
+        for b in d["boss"]:
+            assert b["passage"] is False
+            assert all(ph["equipes"] is None for p in b["parties"] for ph in p["phases"])
+
+
+def test_assembler_equipes_dans_une_mission_a_une_equipe():
+    """Des consignes ou des repères d'équipe dans une mission que le jeu donne à une seule équipe : avertissement."""
+    f = fiche_valide()
+    f["phases"]["souffle"]["equipes"] = consignes_equipes()
+    f["phases"]["eruption"]["schema"]["equipes"] = {"A": [[10, 10]]}
+    inst, avert = assembler(f, MISSIONS, quete=lambda i: QUETE_66584, coche=lambda i: None, epopee=lambda c: None)
+    assert inst is not None
+    assert avert == [
+        "normal : la phase souffle parle d'équipes (A, B, C), mais la mission « le Cratère des Tisons » "
+        "n'en a qu'une d'après le jeu",
+        "normal : la phase eruption parle d'équipes (A, B, C), mais la mission « le Cratère des Tisons » "
+        "n'en a qu'une d'après le jeu",
+    ]

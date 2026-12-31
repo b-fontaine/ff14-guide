@@ -1,5 +1,8 @@
 // Dessin d'un schéma de phase : SVG pur (pourcentages, viewBox 0 0 100 100), sans Astro.
 export type Role = 'tank' | 'soin' | 'dps';
+/** Les trois équipes d'un raid en alliance. */
+export type Equipe = 'A' | 'B' | 'C';
+export const EQUIPES: Equipe[] = ['A', 'B', 'C'];
 
 export type Danger =
   | { forme: 'cercle'; x: number; y: number; r: number }
@@ -14,12 +17,17 @@ export interface Schema {
   objets?: { x: number; y: number; etiquette: string }[];
   fleches?: [number, number, number, number][];
   roles?: Partial<Record<Role, [number, number][]>>;
+  /** Places des équipes d'une alliance : des losanges, pour ne pas les prendre pour des rôles (ronds). */
+  equipes?: Partial<Record<Equipe, [number, number][]>>;
 }
 
 const LETTRES: Record<Role, string> = { tank: 'T', soin: 'S', dps: 'D' };
 const R_BOSS = 6.5;
 const R_JETON = 4.5;
 const DEMI_OBJET = 3.5;
+const DEMI_EQUIPE = 5.5;
+// Couronne du repère de boss en alliance, autour de (0, 0) : la lettre « B » y désignerait l'équipe B.
+const COURONNE = 'M-3.4 2.6 L-3.4 -2.2 L-1.6 -0.2 L0 -3 L1.6 -0.2 L3.4 -2.2 L3.4 2.6 Z';
 
 const n = (v: number): string => String(Number(v.toFixed(2)));
 
@@ -74,7 +82,11 @@ function dessinerFleche([x1, y1, x2, y2]: [number, number, number, number]): str
   return `<path class="schema-fleche" d="M${n(x1)} ${n(y1)} L${n(x2)} ${n(y2)} ${tete(cap + 155)} M${n(x2)} ${n(y2)} ${tete(cap - 155)}"/>`;
 }
 
-export function svgSchema(s: Schema, o: { fond: string | null; alt: string }): string {
+/**
+ * `alliance` : la mission compte plusieurs équipes. Le boss porte alors une couronne au lieu de la lettre « B »,
+ * que rien ne distinguerait de l'équipe B.
+ */
+export function svgSchema(s: Schema, o: { fond: string | null; alt: string; alliance?: boolean }): string {
   const fond = o.fond
     ? `<image href="${echapper(o.fond)}" width="100" height="100" preserveAspectRatio="none"/>`
     : '<rect class="schema-sans-fond" width="100" height="100"/>';
@@ -92,8 +104,18 @@ export function svgSchema(s: Schema, o: { fond: string | null; alt: string }): s
   const fleches = (s.fleches ?? []).map(dessinerFleche).join('');
   const boss = s.boss
     ? `<circle class="schema-boss" cx="${n(s.boss.x)}" cy="${n(s.boss.y)}" r="${R_BOSS}"/>` +
-      `<text class="schema-lettre schema-lettre-boss" x="${n(s.boss.x)}" y="${n(s.boss.y)}">B</text>`
+      (o.alliance
+        ? `<path class="schema-couronne" transform="translate(${n(s.boss.x)} ${n(s.boss.y)})" d="${COURONNE}"/>`
+        : `<text class="schema-lettre schema-lettre-boss" x="${n(s.boss.x)}" y="${n(s.boss.y)}">B</text>`)
     : '';
+  const equipes = EQUIPES.flatMap((e) =>
+    (s.equipes?.[e] ?? []).map(
+      ([x, y]) =>
+        `<g class="repere-equipe" data-equipe="${e}">` +
+        `<path d="M${n(x)} ${n(y - DEMI_EQUIPE)} L${n(x + DEMI_EQUIPE)} ${n(y)} L${n(x)} ${n(y + DEMI_EQUIPE)} L${n(x - DEMI_EQUIPE)} ${n(y)} Z"/>` +
+        `<text class="schema-lettre" x="${n(x)}" y="${n(y)}">${e}</text></g>`,
+    ),
+  ).join('');
   const jetons = (Object.keys(LETTRES) as Role[])
     .flatMap((r) =>
       (s.roles?.[r] ?? []).map(
@@ -105,7 +127,7 @@ export function svgSchema(s: Schema, o: { fond: string | null; alt: string }): s
     .join('');
   return (
     `<svg class="schema" viewBox="0 0 100 100" role="img" aria-label="${echapper(o.alt)}">` +
-    fond + dangers + surs + objets + fleches + boss + jetons +
+    fond + dangers + surs + objets + fleches + boss + equipes + jetons +
     '</svg>'
   );
 }

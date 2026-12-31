@@ -1,7 +1,7 @@
 """Fiches d'instance : lecture, validation (`valider`) et assemblage (`assembler`) de `tools/instances/*.yaml`.
 
-Une fiche décrit un donjon, un défi ou un raid (déblocage, trajet, boss, phases
-de combat). Le format et les règles sont dans `tools/instances/README.md`.
+Une fiche décrit un donjon, un défi ou un raid (déblocage, trajet, boss et passages,
+phases de combat, consignes par rôle et, en alliance, par équipe). Le format et les règles sont dans `tools/instances/README.md`.
 Rien ici ne lit le réseau ni `data/`.
 """
 from pathlib import Path
@@ -14,7 +14,9 @@ from kb_check import anchors_of
 DIFFICULTES = ("normal", "brutal", "extreme", "irreel", "sadique")
 DIFFICILES = {"extreme", "irreel", "sadique"}
 ROLES = ("tank", "soin", "dps")
+EQUIPES = ("A", "B", "C")   # les trois équipes d'un raid en alliance
 COURT_MAX = 40       # caractères d'une consigne courte
+COURT_EQUIPE_MAX = 30   # caractères d'une consigne courte d'équipe : trois lignes de plus dans la vignette
 VIGNETTES_MAX = 8    # phases d'une liste (boss ou partie)
 
 TYPES = ("donjon", "defi", "raid")
@@ -133,6 +135,27 @@ def _consignes(c, ou, err):
             err.append(f"{lieu} : « court » dépasse {COURT_MAX} caractères ({len(v['court'])})")
 
 
+def _equipes(e, ou, err):
+    """Consignes par équipe d'une phase (raid en alliance) : A, B et C, chacune {long, court}."""
+    if not isinstance(e, dict) or not e:
+        err.append(f"{ou} : equipes doit être un dictionnaire {{A, B, C}}")
+        return
+    for k in EQUIPES:
+        if k not in e:
+            err.append(f"{ou} : equipes : équipe {k} manquante")
+    for k in e:
+        if k not in EQUIPES:
+            err.append(f"{ou} : equipes : équipe {k!r} inconnue (admises : {', '.join(EQUIPES)})")
+    for k in EQUIPES:
+        if k not in e:
+            continue
+        v, lieu = e[k], f"{ou} : equipes {k}"
+        if not isinstance(v, dict) or not _texte(v.get("long")) or not _texte(v.get("court")):
+            err.append(f"{lieu} : « long » et « court » sont obligatoires")
+        elif len(v["court"]) > COURT_EQUIPE_MAX:
+            err.append(f"{lieu} : « court » dépasse {COURT_EQUIPE_MAX} caractères ({len(v['court'])})")
+
+
 def _schema(s, ou, err):
     if not isinstance(s, dict):
         err.append(f"{ou} : schema doit être un dictionnaire")
@@ -189,6 +212,18 @@ def _schema(s, ou, err):
         else:
             for p in pts:
                 _point(p, ou, f"roles {r}", err)
+    equipes = s.get("equipes") or {}
+    if not isinstance(equipes, dict):
+        err.append(f"{ou} : schema equipes doit être un dictionnaire")
+        equipes = {}
+    for e, pts in equipes.items():
+        if e not in EQUIPES:
+            err.append(f"{ou} : schema equipes : équipe {e!r} inconnue (admises : {', '.join(EQUIPES)})")
+        elif not isinstance(pts, list):
+            err.append(f"{ou} : schema equipes {e} doit être une liste de [x, y]")
+        else:
+            for p in pts:
+                _point(p, ou, f"schema equipes {e}", err)
 
 
 def _phase(p, ou, ancre_existe, err):
@@ -202,6 +237,8 @@ def _phase(p, ou, ancre_existe, err):
     if "schema" in p:
         _schema(p["schema"], ou, err)
     _consignes(p.get("consignes"), ou, err)
+    if "equipes" in p:
+        _equipes(p["equipes"], ou, err)
 
 
 def _etape(e, ou, ancre_existe, err):
@@ -266,6 +303,8 @@ def _boss(b, ou_diff, nb_points, phases, cites, ancre_existe, err):
     if not _texte(bid):
         err.append(f"{ou_diff} : boss sans id (texte attendu, pas {bid!r})")
         bid = None
+    if "passage" in b and not isinstance(b["passage"], bool):
+        err.append(f"{ou} : passage doit être un booléen")
     nom = b.get("nom")
     if not (isinstance(nom, dict) and _texte(nom.get("fr")) and _texte(nom.get("en"))):
         err.append(f"{ou} : nom {{fr, en}} manquant")
@@ -378,7 +417,8 @@ def valider(fiche: dict, nom: str, ancre_existe) -> list[str]:
 def _phases_exportees(liste, phases, premiere, propre_ici):
     return [{"id": pid, "titre": phases[pid]["titre"], "quand": phases[pid]["quand"], "fiab": phases[pid]["fiab"],
              "propre": propre_ici and pid not in premiere,
-             "schema": phases[pid].get("schema"), "consignes": phases[pid]["consignes"]} for pid in liste]
+             "schema": phases[pid].get("schema"), "consignes": phases[pid]["consignes"],
+             "equipes": phases[pid].get("equipes")} for pid in liste]
 
 
 def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
@@ -432,6 +472,12 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
             else:
                 avert.append(f"{cle} : carte {d['carte']} d'un autre territoire que celle du jeu "
                              f"({m['carte'] or 'aucune'}), ignorée")
+        equipes = m.get("equipes") or 1
+        if equipes < 2:
+            for pid in dict.fromkeys(pid for b in d["boss"] for liste in phases_de(b) for pid in liste):
+                if "equipes" in phases[pid] or (phases[pid].get("schema") or {}).get("equipes"):
+                    avert.append(f"{cle} : la phase {pid} parle d'équipes (A, B, C), mais la mission "
+                                 f"« {m['fr']} » n'en a qu'une d'après le jeu")
         boss = []
         for b in d["boss"]:
             s = b.get("salle")
@@ -446,14 +492,16 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
                       "fichier": "salles/" + nom_recadrage(carte_salle, s) if carte_salle else None} if s else None)
             parties = ([{"titre": p.get("titre"), "phases": p["phases"]} for p in b["parties"]]
                        if "parties" in b else [{"titre": None, "phases": b["phases"]}])
-            boss.append({"id": b["id"], "nom": b["nom"], "point": b.get("point"), "salle": salle,
+            boss.append({"id": b["id"], "nom": b["nom"], "passage": bool(b.get("passage", False)),
+                         "point": b.get("point"), "salle": salle,
                          "parties": [{"titre": p["titre"],
                                       "phases": _phases_exportees(p["phases"], phases, premiere, propre_ici)}
                                      for p in parties]})
         difficultes.append({
             "cle": cle, "difficile": cle in DIFFICILES, "autre_instance": bool(d.get("autre_instance", False)),
             "renforts": bool(d.get("renforts", False)), "nom": {"fr": m["fr"], "en": m["en"]},
-            "niv": m["niv"], "niv_sync": m["niv_sync"], "il": m["il"], "joueurs": m["joueurs"], "carte": carte,
+            "niv": m["niv"], "niv_sync": m["niv_sync"], "il": m["il"], "joueurs": m["joueurs"], "equipes": equipes,
+            "carte": carte,
             "ouverture": {"niv": m["niv"], "chapitre": max(chapitre, chap_epopee or 0), "epopee": chap_epopee,
                           "coche": derniere_coche, "quetes": nb_quetes},
             "deblocage": etapes,

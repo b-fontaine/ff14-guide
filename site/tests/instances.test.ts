@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { condition, ecrireRecherche, etatPastille, instancesVisibles, lireEtat, majuscule, nomAnglais } from '../src/lib/instances.ts';
+import { condition, ecrireRecherche, effectif, etatPastille, instancesVisibles, libelleOnglet, libelleReperes, lireEtat, majuscule, nomAnglais, textesSalle, titrePage } from '../src/lib/instances.ts';
 
 const D = ['normal', 'brutal', 'extreme'];
 test('adresse vide : première difficulté, vue Lire, tank', () =>
@@ -42,4 +42,48 @@ test('instances visibles : brouillons écartés sauf JOBS_BROUILLONS=1, comme le
   for (const valeur of ['0', 'oui', 'true', ' 1']) assert.deepEqual(instancesVisibles(liste, valeur).map((i) => i.slug), ['a']);
   assert.deepEqual(instancesVisibles(liste, '1').map((i) => i.slug), ['a', 'b']);
   assert.deepEqual(instancesVisibles([{ slug: 'b', brouillon: true }], undefined), []);
+});
+
+test('effectif : une équipe, le nombre seul ; une alliance, le total et les équipes', () => {
+  assert.equal(effectif({ joueurs: 4, equipes: 1 }), '4 joueurs');
+  assert.equal(effectif({ joueurs: 8, equipes: 1 }), '8 joueurs');
+  assert.equal(effectif({ joueurs: 24, equipes: 3 }), '24 joueurs (3 équipes de 8)');
+});
+
+test('onglet d\'un boss d\'un seul tenant : son rang et son nom', () => {
+  assert.equal(libelleOnglet({ rang: 2, partie: 0, parties: 1, nom: 'ifrit', titre: null }), '2 · Ifrit');
+});
+test('onglets d\'un boss en plusieurs parties : ni le même numéro, ni le même nom', () => {
+  const o = (partie: number, titre: string | null) => libelleOnglet({ rang: 3, partie, parties: 3, nom: 'scylla', titre });
+  assert.equal(o(0, 'L\'essentiel'), '3a · Scylla — L\'essentiel');
+  assert.equal(o(1, 'Le combat'), '3b · Le combat');
+  assert.equal(o(2, null), '3c · Partie 3');
+  assert.equal(o(0, null), '3a · Scylla — Partie 1');
+  // une partie qui porte le nom du boss : le nom n'est pas répété, et les deux onglets restent distincts
+  const f = (partie: number, titre: string) => libelleOnglet({ rang: 3, partie, parties: 2, nom: 'Ferdiad', titre });
+  assert.deepEqual([f(0, 'Avant : la salle aux murs'), f(1, 'Ferdiad')], ['3a · Ferdiad — Avant : la salle aux murs', '3b · Ferdiad']);
+  assert.equal(f(0, 'Ferdiad'), '3a · Ferdiad');
+});
+
+test('textes d\'une salle : un boss a sa salle, un passage est un lieu', () => {
+  const boss = textesSalle({ nom: { fr: 'ifrit' }, passage: false });
+  assert.equal(boss.alt, 'La salle de Ifrit sur la carte du jeu');
+  assert.match(boss.legende, /schémas de ce boss/);
+  const passage = textesSalle({ nom: { fr: 'le couloir des Lamentations' }, passage: true });
+  assert.equal(passage.alt, 'Le passage « Le couloir des Lamentations » sur la carte du jeu');
+  assert.doesNotMatch(passage.alt + passage.legende, /boss/);
+});
+
+test('repères de la carte : des boss, ou des étapes s\'il y a un passage', () => {
+  assert.equal(libelleReperes([]), '');
+  assert.equal(libelleReperes([{ passage: false }, { passage: false }]), ', 2 boss numérotés');
+  assert.equal(libelleReperes([{ passage: true }, { passage: false }, { passage: false }]), ', 3 étapes numérotées (boss et passages)');
+});
+
+test('titre de l\'onglet : il suit la difficulté affichée', () => {
+  const T = 'Le Cratère des Tisons — Une heure en Éorzéa';
+  assert.equal(titrePage(T, 'Le Cratère des Tisons', 'Le Cratère des Tisons (extrême)'), 'Le Cratère des Tisons (extrême) — Une heure en Éorzéa');
+  assert.equal(titrePage(T, 'Le Cratère des Tisons', 'Le Cratère des Tisons'), T);
+  assert.equal(titrePage('Autre titre', 'Le Cratère des Tisons', 'X'), 'Autre titre');
+  assert.equal(titrePage(T, '', 'X'), T);
 });

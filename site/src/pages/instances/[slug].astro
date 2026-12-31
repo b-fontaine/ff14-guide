@@ -5,8 +5,10 @@ import Base from '../../layouts/Base.astro';
 import Schema from '../../components/Schema.astro';
 import Deblocage from '../../components/Deblocage.astro';
 import CarteDonjon from '../../components/CarteDonjon.astro';
+import ConsignesEquipes from '../../components/ConsignesEquipes.astro';
 import { instances, u, cartePrete, urlSalle, LIBELLE_FIAB, type Instance } from '../../lib/site';
-import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, majuscule, nomAnglais, type Boss, type Difficulte, type PhaseInstance } from '../../lib/instances';
+import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, effectif, libelleOnglet, majuscule, nomAnglais, textesSalle, type Boss, type Difficulte, type PhaseInstance } from '../../lib/instances';
+import { EQUIPES } from '../../lib/schema';
 
 export function getStaticPaths() {
   return instances.map((instance) => ({ params: { slug: instance.slug }, props: { instance } }));
@@ -21,11 +23,17 @@ const ROLES = [
 const premiere = instance.difficultes[0];
 const nom = majuscule(instance.nom.fr);
 const nomEn = nomAnglais(instance.nom);
+// Des difficultés qui ne portent pas le même nom : le titre suit la difficulté affichée (CSS pour le h1, script pour l'onglet).
+const titres = new Set(instance.difficultes.map((d) => d.nom.fr)).size > 1
+  ? Object.fromEntries(instance.difficultes.map((d) => [d.cle, majuscule(d.nom.fr)]))
+  : null;
+// Raid en alliance : plusieurs équipes d'après le jeu. Le boss des schémas porte alors une couronne, pas la lettre « B ».
+const alliance = instance.difficultes.some((d) => d.equipes > 1);
 
 const faits = (d: Difficulte) => {
   const f = [d.niv_sync > d.niv ? `Niveau ${d.niv} à ${d.niv_sync}` : `Niveau ${d.niv}`];
   if (d.il) f.push(`IL ${d.il}`);
-  f.push(`${d.joueurs} joueurs`, d.renforts ? 'Renforts possibles' : 'Sans Renforts');
+  f.push(effectif(d), d.renforts ? 'Renforts possibles' : 'Sans Renforts');
   return f;
 };
 // Les phases d'un boss, numérotées de 1 à la suite à travers ses parties (même numéro en Lire et en Rappel).
@@ -33,13 +41,13 @@ const numeroter = (b: Boss) => {
   let n = 0;
   return b.parties.map((p) => ({ titre: p.titre, phases: p.phases.map((ph) => ({ ph, n: ++n })) }));
 };
-// Onglets de la vue Rappel : la carte s'il y a un trajet, puis une partie de boss par onglet.
+// Onglets de la vue Rappel : la carte s'il y a un trajet, puis une partie de boss (ou de passage) par onglet.
 const onglets = (d: Difficulte) => [
   ...(d.trajet ? [{ cle: 'carte', libelle: 'Carte', boss: null, partie: null }] : []),
   ...d.boss.flatMap((b, i) =>
     numeroter(b).map((p, k) => ({
       cle: `b${i}-${k}`,
-      libelle: k === 0 ? `${i + 1} · ${majuscule(b.nom.fr)}` : `${i + 1} · ${p.titre ?? `Partie ${k + 1}`}`,
+      libelle: libelleOnglet({ rang: i + 1, partie: k, parties: b.parties.length, nom: b.nom.fr, titre: p.titre }),
       boss: b,
       partie: p,
     })),
@@ -48,7 +56,7 @@ const onglets = (d: Difficulte) => [
 const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.titre} » : ${ph.quand}`;
 ---
 <Base titre={nom} page="instances" brouillon={instance.brouillon} description={`${nom} : comment le débloquer et que faire à chaque phase, selon votre rôle.`}>
-  <div class="instance" data-instance data-difficultes={instance.difficultes.map((d) => d.cle).join(',')} data-d={premiere.cle} data-vue="lire">
+  <div class="instance" data-instance data-difficultes={instance.difficultes.map((d) => d.cle).join(',')} data-d={premiere.cle} data-vue="lire" data-titres={titres ? JSON.stringify(titres) : undefined}>
     <nav class="fil" aria-label="Fil d'Ariane">
       <ol role="list">
         <li><a href={u('instances/')}>Donjons, raids et défis</a></li>
@@ -58,7 +66,15 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
 
     <header class="tete-page instance-tete">
       <p class="surtitre">{LIBELLE_TYPE[instance.type]} · {instance.extension}</p>
-      <h1>{nom} {nomEn && <span class="instance-en" lang="en">{nomEn}</span>}</h1>
+      {titres ? (
+        <h1>
+          {instance.difficultes.map((d) => (
+            <span data-d-titre={d.cle}>{majuscule(d.nom.fr)} {nomAnglais(d.nom) && <span class="instance-en" lang="en">{nomAnglais(d.nom)}</span>}</span>
+          ))}
+        </h1>
+      ) : (
+        <h1>{nom} {nomEn && <span class="instance-en" lang="en">{nomEn}</span>}</h1>
+      )}
       {instance.difficultes.map((d) => (
         <ul class="instance-faits" role="list" data-d-faits={d.cle}>
           {faits(d).map((f) => <li>{f}</li>)}
@@ -123,16 +139,17 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
           {d.boss.map((b, i) => {
             const salle = b.salle?.fichier ? urlSalle(b.salle.fichier) : null;
             const parties = numeroter(b);
+            const textes = textesSalle(b);
             return (
               <section class="instance-bloc instance-boss" aria-labelledby={`${d.cle}-boss-${i}`}>
                 <h2 id={`${d.cle}-boss-${i}`}>
                   <span class="instance-num">{i + 1}</span>
-                  {majuscule(b.nom.fr)} {nomAnglais(b.nom) && <span class="instance-en" lang="en">{nomAnglais(b.nom)}</span>}
+                  {majuscule(b.nom.fr)} {nomAnglais(b.nom) && <span class="instance-en" lang="en">{nomAnglais(b.nom)}</span>}{b.passage && <span class="instance-passage">Passage sans boss</span>}
                 </h2>
                 {salle && (
                   <div class="instance-salle">
-                    <img src={salle} alt={`La salle de ${majuscule(b.nom.fr)} sur la carte du jeu`} width="256" height="256" loading="lazy" />
-                    <p>Sa salle sur la carte du jeu, nord en haut. Elle sert de fond aux schémas de ce boss.</p>
+                    <img src={salle} alt={textes.alt} width="256" height="256" loading="lazy" />
+                    <p>{textes.legende}</p>
                   </div>
                 )}
                 {parties.map((p) => {
@@ -144,7 +161,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                         <article class:list={['instance-phase', { 'instance-phase--propre': ph.propre, 'instance-phase--sans-schema': !ph.schema }]}>
                           {ph.schema && (
                             <div class="instance-phase-schema">
-                              <Schema schema={ph.schema} fond={salle} alt={altSchema(ph)} />
+                              <Schema schema={ph.schema} fond={salle} alt={altSchema(ph)} alliance={d.equipes > 1} />
                               <p class="instance-indicatif">Schéma indicatif</p>
                             </div>
                           )}
@@ -158,12 +175,16 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                               {ph.propre && <> · <span class="instance-propre">propre à cette difficulté</span></>}
                             </p>
                             {ph.consignes.tous ? (
-                              <p class="consigne consigne-role" data-role="tous"><b>Tout le monde</b>{ph.consignes.tous.long}</p>
+                              <>
+                                <p class="consigne consigne-role" data-role="tous"><b>Tout le monde</b>{ph.consignes.tous.long}</p>
+                                {ph.equipes && <ConsignesEquipes equipes={ph.equipes} />}
+                              </>
                             ) : (
                               <>
                                 {ROLES.map((r) => (
                                   <p class="consigne consigne-role" data-role={r.id}><b>{r.nom}</b>{ph.consignes[r.id]?.long}</p>
                                 ))}
+                                {ph.equipes && <ConsignesEquipes equipes={ph.equipes} />}
                                 <details class="consignes-autres">
                                   <summary>Ce que font les autres rôles</summary>
                                   {ROLES.map((r) => (
@@ -189,7 +210,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
             const actif = liste.findIndex((o) => o.boss !== null);
             return (
               <>
-                <div class="instance-onglets" role="tablist" aria-label="Boss et parties">
+                <div class="instance-onglets" role="tablist" aria-label={d.boss.some((b) => b.passage) ? 'Boss, passages et parties' : 'Boss et parties'}>
                   {liste.map((o, k) => (
                     <button type="button" role="tab" id={`${d.cle}-onglet-${o.cle}`} aria-controls={`${d.cle}-panneau-${o.cle}`} aria-selected={k === actif ? 'true' : 'false'} tabindex={k === actif ? 0 : -1}>{o.libelle}</button>
                   ))}
@@ -218,13 +239,20 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                               </h3>
                               {ph.schema && (
                                 <div class="instance-vignette-schema">
-                                  <Schema schema={ph.schema} fond={salle} alt={altSchema(ph)} />
+                                  <Schema schema={ph.schema} fond={salle} alt={altSchema(ph)} alliance={d.equipes > 1} />
                                 </div>
                               )}
                               {ph.consignes.tous ? (
                                 <p class="instance-court" data-role="tous">{ph.consignes.tous.court}</p>
                               ) : (
                                 ROLES.map((r) => <p class="instance-court consigne-role" data-role={r.id}>{ph.consignes[r.id]?.court}</p>)
+                              )}
+                              {ph.equipes && (
+                                <ul class="instance-court-equipes" role="list">
+                                  {EQUIPES.map((e) => (
+                                    <li><b><span class="visuellement-cache">Équipe </span>{e}<span class="visuellement-cache"> : </span></b>{ph.equipes![e].court}</li>
+                                  ))}
+                                </ul>
                               )}
                             </div>
                           ))}
@@ -243,10 +271,10 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
     <p class="legende instance-legende">
       <span><i class="instance-pastille instance-pastille--danger"></i>Danger</span>
       <span><i class="instance-pastille instance-pastille--sur"></i>Zone sûre</span>
-      <span><i class="instance-pastille instance-pastille--boss"></i>Boss (B)</span>
+      <span><i class="instance-pastille instance-pastille--boss"></i>{alliance ? 'Boss (couronne)' : 'Boss (B)'}</span>
       <span><i class="instance-pastille instance-pastille--tank"></i>Tank (T)</span>
       <span><i class="instance-pastille instance-pastille--soin"></i>Soigneur (S)</span>
-      <span><i class="instance-pastille instance-pastille--dps"></i>DPS (D)</span>
+      <span><i class="instance-pastille instance-pastille--dps"></i>DPS (D)</span>{alliance && <span><i class="instance-pastille instance-pastille--equipe"></i>Équipe (A, B, C)</span>}
       <span><i class="instance-pastille instance-pastille--propre"></i>Phase propre à cette difficulté</span>
       <span>Fond : carte du jeu, nord en haut. Cartes © SQUARE ENIX</span>
       {instance.brouillon && <strong class="instance-legende-brouillon">Brouillon, non relu</strong>}

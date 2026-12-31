@@ -1,5 +1,5 @@
-// Page d'instance : difficulté, vue et rôle (adresse et stockage local) ; sommaire : état des pastilles.
-import { CLE_ROLE, EVT_PASTILLES, ecrireRecherche, etatPastille, lireEtat, type EtatPage, type Ouverture } from '../lib/instances';
+// Page d'instance : difficulté, vue et rôle (adresse et stockage local), titre de l'onglet ; sommaire : état des pastilles.
+import { CLE_ROLE, EVT_PASTILLES, ecrireRecherche, etatPastille, lireEtat, titrePage, type EtatPage, type Ouverture } from '../lib/instances';
 import { EVT_FAIT, EVT_PROFIL, lireFaits, lireProfil } from '../lib/profil';
 
 function roleStocke(): string | null {
@@ -15,11 +15,20 @@ if (page) {
   const difficultes = (page.dataset.difficultes ?? '').split(',').filter(Boolean);
   let etat: EtatPage = lireEtat(location.search, difficultes, roleStocke());
   const boutons = [...document.querySelectorAll<HTMLElement>('[data-regle]')];
+  // Noms par difficulté, présents seulement s'ils diffèrent : le titre de l'onglet suit alors la difficulté affichée.
+  let titres: Record<string, string> = {};
+  try {
+    titres = JSON.parse(page.dataset.titres ?? '{}') as Record<string, string>;
+  } catch {
+    /* attribut illisible : le titre reste celui de la page */
+  }
+  const titreInitial = document.title;
 
   const rendre = () => {
     document.documentElement.dataset.roleChoisi = etat.role;
     page.dataset.d = etat.d;
     page.dataset.vue = etat.vue;
+    if (titres[etat.d]) document.title = titrePage(titreInitial, titres[difficultes[0]] ?? '', titres[etat.d]);
     for (const b of boutons) {
       b.setAttribute('aria-pressed', String(etat[b.dataset.regle as 'role' | 'd' | 'vue'] === b.dataset.valeur));
     }
