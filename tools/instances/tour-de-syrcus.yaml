@@ -1,0 +1,395 @@
+# La Tour de Cristal - Tour de Syrcus (Syrcus Tower) : raid en alliance, 24 joueurs en trois équipes de 8, une seule version.
+# Sources : sources/game/instances-tour-de-syrcus.md.
+# Le raid a sept cartes (l1r2/01 à /07, 2048 × 2048, SizeFactor 200), une par étage ; le jeu ne rattache à la
+# mission que la première, où il n'y a aucun boss. Chaque boss est donc recadré dans la carte de son étage
+# (`salle.carte`). Aucune source ne situe un boss : les salles sont déduites de l'ordre des objectifs du jeu
+# et des salles nommées sur les cartes ([?] dans les sources, ancre syrcus-salles).
+#   Scylla         : L'Assemblée (l1r2/03), cercle de rayon ≈ 3,9 % centré vers 50.0, 30.9.
+#   Glasya Labolas : L'Anneau du Protecteur (l1r2/05), plate-forme centrale de rayon ≈ 2,9 % et neuf petites
+#                    plates-formes autour ; avec un recadrage de côté 12, la centrale a un rayon de 24 % du
+#                    recadrage et les petites sont à 39 % du centre.
+#   Amon           : Le Dernier rideau (l1r2/07), rayon ≈ 2,8 %.
+#   Xande          : Trône impérial (l1r2/07), rayon ≈ 2,9 %.
+# Les trois passages sans boss sont recadrés sur la salle que la carte de leur étage nomme (MapMarker, [O]) :
+#   Marches de l'ascension (l1r2/02, 50.0, 54.9), La Torsade (l1r2/04, 50.0, 30.4), Sacristie dorée (l1r2/06, 50.0, 30.4).
+# Pas de trajet : le parcours traverse sept cartes et aucun guide lu ne le décrit.
+# Les schémas sont indicatifs. Seul celui de Glasya Labolas place les équipes : A, B et C sont posées
+# sur les petites plates-formes du nord-ouest, du sud et du nord-est, lecture de « en haut à gauche, en bas au
+# centre, en haut à droite » (CGW) sur la carte du jeu.
+# Dans une alliance, chaque équipe n'a qu'un tank : « le tank qui tient le boss » est l'un des trois,
+# « les deux autres tanks » sont ceux des deux autres équipes.
+brouillon: true
+slug: tour-de-syrcus
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 102
+    deblocage:
+      - texte: "Chaque équipe compte 1 tank, 2 soigneurs et 5 DPS. C'est le deuxième des trois raids de la Tour de Cristal, une série que l'épopée oblige à finir depuis le patch 5.3."
+        fiab: O
+        source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
+      - texte: "Il faut d'abord avoir fini le premier raid, La Tour de Cristal - Dédale antique (The Labyrinth of the Ancients), puis la quête « Le point sur la Tour » (For Prosperity), donnée par G'raha Tia à Mor Dhona."
+        fiab: V
+        source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
+      - {quete: 67010}
+      - texte: "Niveau 50 et niveau d'objet moyen de 70 au moins. On s'inscrit par l'Outil de mission."
+        fiab: O
+        source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
+    boss:
+      - id: marches
+        passage: true
+        nom: {fr: "les Marches de l'ascension", en: "The Ladder of Ascension"}
+        salle: {x: 50, y: 54.9, cote: 10, carte: "l1r2/02"}
+        phases: [essentiel-raid, chemin-marches]
+      - id: scylla
+        nom: {fr: "Scylla", en: "Scylla"}
+        salle: {x: 50, y: 30.9, cote: 10, carte: "l1r2/03"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [scylla-essentiel]
+          - titre: "Le combat"
+            phases: [scylla-violette, scylla-bleue-rouge, scylla-brasier, scylla-batons, scylla-point-du-jour, scylla-renforts]
+      - id: torsade
+        passage: true
+        nom: {fr: "la Torsade", en: "The Braid"}
+        salle: {x: 50, y: 30.4, cote: 10, carte: "l1r2/04"}
+        phases: [chemin-torsade]
+      - id: glasya-labolas
+        nom: {fr: "Glasya Labolas", en: "Glasya Labolas"}
+        salle: {x: 50, y: 30.4, cote: 12, carte: "l1r2/05"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [glasya-essentiel]
+          - titre: "Le combat"
+            phases: [glasya-attaques, glasya-ouvriers, glasya-ecuyers, glasya-plateformes, glasya-fin]
+      - id: sacristie
+        passage: true
+        nom: {fr: "la Sacristie dorée", en: "The Golden Sacristy"}
+        salle: {x: 50, y: 30.4, cote: 10, carte: "l1r2/06"}
+        phases: [chemin-sacristie]
+      - id: amon
+        nom: {fr: "Amon", en: "Amon"}
+        salle: {x: 50.1, y: 30.4, cote: 9, carte: "l1r2/07"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [amon-essentiel]
+          - titre: "Le combat"
+            phases: [amon-sorts, amon-produits, amon-kumkums, amon-bombe, amon-crapauds, amon-rappel]
+      - id: xande
+        nom: {fr: "Xande", en: "Xande"}
+        salle: {x: 10.9, y: 30.4, cote: 9, carte: "l1r2/07"}
+        parties:
+          - titre: "L'essentiel"
+            phases: [xande-essentiel]
+          - titre: "Le combat"
+            phases: [xande-attaques, xande-orbes, xande-meteores, xande-levitation]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre son équipe"
+    quand: "Avant d'entrer"
+    fiab: R
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-deblocage"
+    consignes:
+      tank: {long: "Vous êtes le seul tank de votre équipe, et il y a trois équipes, A, B et C. D'après le wiki, les trois tanks gardent active leur posture de tank (l'action qui attire les ennemis sur eux). Dans les guides, l'un tient le boss et les deux autres prennent les ennemis qui arrivent en renfort. Les équipes ont parfois des tâches séparées : restez avec la vôtre.", court: "3 tanks : un au boss, deux aux renforts"}
+      soin: {long: "Trois équipes de 8 : A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un pilier, un ennemi par équipe) : restez avec la vôtre et soignez-la d'abord.", court: "Restez avec votre équipe, soignez-la"}
+      dps: {long: "Trois équipes de 8 : A, B et C. Elles ont parfois des tâches séparées (une plate-forme, un pilier, un ennemi par équipe) : restez avec la vôtre et faites comme elle.", court: "Restez avec votre équipe"}
+
+  chemin-marches:
+    titre: "Les Marches de l'ascension"
+    quand: "Premier passage"
+    fiab: R
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-chemin"
+    consignes:
+      tank: {long: "Un premier groupe d'ennemis sans mécanique particulière. Rassemblez-les pour que les DPS les frappent tous à la fois.", court: "Rassemblez les ennemis"}
+      soin: {long: "Un premier groupe d'ennemis sans mécanique particulière : les tanks les rassemblent, soignez les tanks.", court: "Ennemis rassemblés : soignez les tanks"}
+      dps: {long: "Un premier groupe d'ennemis sans mécanique particulière : les tanks les rassemblent, frappez-les avec vos attaques de zone.", court: "Attaques de zone sur le paquet"}
+
+  chemin-torsade:
+    titre: "La Torsade"
+    quand: "Entre Scylla et Glasya Labolas"
+    fiab: R
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-chemin"
+    consignes:
+      tank: {long: "Rassemblez les premiers ennemis. Ensuite, un dragon vert (Green Dragon) se pose : il blesse et repousse ceux qui sont près de son point de chute. Après lui viennent trois clones de Doga (Doga's Clone), puis trois clones d'Unéi (Unei's Clone) : un guide demande aux tanks de prendre les clones de Doga.", court: "Dragon vert, puis prenez les clones"}
+      soin: {long: "Après les premiers ennemis, un dragon vert (Green Dragon) se pose : il blesse et repousse ceux qui sont près de son point de chute. Viennent ensuite trois clones de Doga, puis trois clones d'Unéi, que les tanks prennent.", court: "Le dragon vert repousse en se posant"}
+      dps: {long: "Après les premiers ennemis, un dragon vert (Green Dragon) se pose : il blesse et repousse ceux qui sont près de son point de chute. Viennent ensuite trois clones de Doga, puis trois clones d'Unéi : laissez les tanks les prendre avant de frapper.", court: "Le dragon vert repousse en se posant"}
+
+  chemin-sacristie:
+    titre: "La Sacristie dorée"
+    quand: "Entre Glasya Labolas et Amon"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-chemin"
+    consignes:
+      tank: {long: "Rassemblez les trois azers (Azer). Un dragon rouge (Red Dragon), d'abord impossible à cibler, marque ensuite un joueur d'un grand repère vert et fonce sur lui en ligne droite, sans zone affichée au sol. Si c'est vous, allez au bord de la salle. Il se pose ensuite avec deux haokahs (Haokah) : prenez-les.", court: "Repère vert : au bord de la salle"}
+      soin: {long: "Après les trois azers, un dragon rouge (Red Dragon) marque un joueur d'un grand repère vert et fonce sur lui en ligne droite, sans zone affichée au sol : il blesse un peu et repousse ceux qui sont sur son passage. Si c'est vous, allez au bord de la salle. Il se pose ensuite avec deux haokahs.", court: "Repère vert : au bord de la salle"}
+      dps: {long: "Après les trois azers, un dragon rouge (Red Dragon) marque un joueur d'un grand repère vert et fonce sur lui en ligne droite, sans zone affichée au sol : il blesse un peu et repousse ceux qui sont sur son passage. Si c'est vous, allez au bord de la salle. Il se pose ensuite avec deux haokahs (Haokah) : tuez tout pour avancer.", court: "Repère vert : au bord de la salle"}
+
+  # --- Scylla
+  scylla-essentiel:
+    titre: "Scylla en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tous: {long: "Un orbe vous suit ? Violet : emmenez-le à un pilier de foudre. Bleu : sortez des flaques, il va vous geler. Rouge : emmenez-le sur un joueur gelé. Quand Scylla incante Brasier ancien (Ancient Flare), mettez-vous dans une flaque d'eau. Si elle incante Point du jour (Daybreak), courez sur la plate-forme de votre équipe.", court: "Orbes, flaque au Brasier, plate-forme"}
+
+  scylla-violette:
+    titre: "L'orbe violet"
+    quand: "Première phase"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tank: {long: "Le tank qui tient le boss garde Scylla au milieu de la salle (ou au nord, selon les groupes). D'après le wiki, les orbes suivent les DPS et les soigneurs. Si un orbe violet vous suit, emmenez-le à un pilier de foudre.", court: "Scylla au milieu ; orbe au pilier"}
+      soin: {long: "Un orbe violet (foudre) vous suit : emmenez-le à un pilier de foudre, ce qui le charge. D'après le wiki, chaque pilier a besoin de trois orbes et un repère rouge montre qu'il est plein ; un orbe violet qui n'atteint aucun pilier explose au bout d'une quinzaine de secondes et blesse lourdement tout le raid. Toujours d'après lui, chaque équipe a son pilier.", court: "Orbe violet : au pilier de foudre"}
+      dps: {long: "Un orbe violet (foudre) vous suit : emmenez-le à un pilier de foudre, ce qui le charge. D'après le wiki, chaque pilier a besoin de trois orbes et un repère rouge montre qu'il est plein ; un orbe violet qui n'atteint aucun pilier explose au bout d'une quinzaine de secondes et blesse lourdement tout le raid. Toujours d'après lui, chaque équipe a son pilier.", court: "Orbe violet : au pilier de foudre"}
+    equipes:
+      A: {long: "D'après le wiki, votre pilier de foudre est celui de gauche.", court: "pilier de gauche"}
+      B: {long: "D'après le wiki, votre pilier de foudre est celui du centre.", court: "pilier du centre"}
+      C: {long: "D'après le wiki, votre pilier de foudre est celui de droite.", court: "pilier de droite"}
+
+  scylla-bleue-rouge:
+    titre: "L'orbe bleu et l'orbe rouge"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tank: {long: "Un joueur gelé par un orbe bleu est dégelé par un joueur qui lui apporte un orbe rouge ; le dégel laisse une flaque d'eau au sol. Ne restez pas dans une flaque avec un joueur que suit un orbe bleu : vous seriez gelé avec lui.", court: "Hors des flaques si orbe bleu près"}
+      soin: {long: "Orbe bleu (glace) : il va vous geler, on ne peut pas l'empêcher. Sortez des flaques : dans une flaque, tous ceux qui s'y trouvent gèlent avec vous. Orbe rouge (feu) : emmenez-le sur un joueur gelé pour le dégeler, et pas dans une flaque, qu'il ferait disparaître. Si personne n'est gelé, laissez-le vous toucher, hors d'une flaque. Un joueur gelé perd de la vie tant qu'il l'est : soignez-le.", court: "Bleu : hors des flaques. Rouge : dégel"}
+      dps: {long: "Orbe bleu (glace) : il va vous geler, on ne peut pas l'empêcher. Sortez des flaques : dans une flaque, tous ceux qui s'y trouvent gèlent avec vous. Orbe rouge (feu) : emmenez-le sur un joueur gelé pour le dégeler, et pas dans une flaque, qu'il ferait disparaître. Si personne n'est gelé, laissez-le vous toucher, hors d'une flaque. Le dégel laisse au sol une flaque d'eau, utile pour la suite.", court: "Bleu : hors des flaques. Rouge : dégel"}
+
+  scylla-brasier:
+    titre: "Brasier ancien"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tank: {long: "Brasier ancien (Ancient Flare) : de gros dégâts de feu sur tout le raid. Dès que l'incantation commence, mettez-vous dans une flaque d'eau : elle réduit beaucoup ces dégâts. D'après le wiki, le sort fait disparaître la flaque.", court: "Brasier ancien : dans une flaque"}
+      soin: {long: "Brasier ancien (Ancient Flare) : de gros dégâts de feu sur tout le raid. Dès que l'incantation commence, mettez-vous dans une flaque d'eau : elle réduit beaucoup ces dégâts. D'après le wiki, le sort fait disparaître la flaque. Tant qu'un orbe vous suit, restez hors des flaques. Sombre miracle (Unholy) blesse aussi tout le raid : soignez tout le monde.", court: "Brasier : flaque. Soignez le raid"}
+      dps: {long: "Brasier ancien (Ancient Flare) : de gros dégâts de feu sur tout le raid. Dès que l'incantation commence, mettez-vous dans une flaque d'eau : elle réduit beaucoup ces dégâts. D'après le wiki, le sort fait disparaître la flaque. Tant qu'un orbe vous suit, restez hors des flaques.", court: "Brasier ancien : dans une flaque"}
+
+  scylla-batons:
+    titre: "Les bâtons"
+    quand: "Tout le combat"
+    fiab: "?"
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tous: {long: "Scylla fait apparaître des bâtons de l'ancien (Staff of Eldering) qui lancent une zone autour d'eux. Les guides ne s'accordent pas sur sa forme (un rond, ou un anneau qui épargne le pied du bâton) : sortez de la zone affichée au sol. D'après le wiki, c'est une gêne plus qu'un danger, tant que personne n'est gelé dans cette zone.", court: "Bâtons : sortez de leur zone"}
+
+  scylla-point-du-jour:
+    titre: "Point du jour"
+    quand: "Vers 25 % de vie d'après un guide, si le combat dure"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tous: {long: "Point du jour (Daybreak), une longue incantation : elle pétrifie tout le raid pendant 30 secondes, ce qui peut faire échouer le combat. Regroupez-vous avec votre équipe sur sa petite plate-forme ronde : si les piliers de foudre ont reçu assez d'orbes violets et si l'équipe est bien réunie, un bouclier bloque le sort. D'après le wiki, la plupart des groupes tuent Scylla avant ce moment.", court: "Point du jour : plate-forme d'équipe"}
+
+  scylla-renforts:
+    titre: "Les renforts"
+    quand: "Seconde phase, après Point du jour"
+    fiab: R
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-scylla"
+    consignes:
+      tank: {long: "Des ennemis apparaissent : les deux tanks qui ne tiennent pas Scylla les prennent. Brasier ancien revient régulièrement, avec une longue incantation : allez à chaque fois dans une flaque.", court: "Autres tanks : prenez les renforts"}
+      soin: {long: "Des ennemis apparaissent, pris par les deux tanks qui ne tiennent pas Scylla. Les orbes bleus et rouges continuent, il n'y a plus d'orbes violets. Brasier ancien revient régulièrement : allez à chaque fois dans une flaque.", court: "Flaque à chaque Brasier ancien"}
+      dps: {long: "Des ennemis apparaissent : tuez-les une fois qu'un tank les tient. Les orbes bleus et rouges continuent, il n'y a plus d'orbes violets. Brasier ancien revient régulièrement : allez à chaque fois dans une flaque.", court: "Tuez les renforts ; flaque au Brasier"}
+
+  # --- Glasya Labolas
+  glasya-essentiel:
+    titre: "Glasya Labolas en deux gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
+    consignes:
+      tous: {long: "Le boss incante deux fois, longuement, Rivière de la mort (Deathstream). La première fois, on la subit sur place. La seconde, des téléporteurs se sont allumés sur la grande plate-forme : prenez celui de votre équipe, car tous ceux qui restent au centre meurent. Sur les petites plates-formes, restez avec votre équipe et avancez avec elle : les tremplins ne vont que dans un sens.", court: "Téléporteurs allumés : quittez le centre"}
+
+  glasya-attaques:
+    titre: "Les attaques courantes"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
+    schema:
+      boss: {x: 50, y: 50}
+    consignes:
+      tank: {long: "Le tank qui tient le boss le garde au centre de la grande plate-forme. Vil discours (Vile Utterance) est un cône, Aura pose trois zones rondes sous des joueurs au hasard : sortez-en. D'après le wiki, Lune de sang (Blood Moon) blesse un peu tout le raid.", court: "Boss au centre ; évitez cône et ronds"}
+      soin: {long: "Vil discours (Vile Utterance) est un cône, Aura pose trois zones rondes sous des joueurs au hasard : sortez-en. D'après le wiki, Lune de sang (Blood Moon) blesse un peu tout le raid : soignez. Une jauge, Énergie accumulée, s'affiche avec les objectifs : d'après un guide de 2014, plus elle est pleine, plus Rivière de la mort (Deathstream) fait mal.", court: "Évitez cône et ronds, soignez le raid"}
+      dps: {long: "Vil discours (Vile Utterance) est un cône : sortez de la zone affichée. Aura pose trois zones rondes sous des joueurs au hasard : sortez-en. D'après le wiki, Lune de sang (Blood Moon) blesse un peu tout le raid.", court: "Sortez du cône et des ronds"}
+
+  glasya-ouvriers:
+    titre: "Les ouvriers mécaniques"
+    quand: "Après une minute environ"
+    fiab: "?"
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
+    consignes:
+      tank: {long: "Des ouvriers mécaniques (Clockwork Wright) apparaissent, chacun relié au boss par une ligne. Continuez de tenir le boss au centre. D'après le wiki, les groupes de la mission aléatoire tuent en général le boss à ce stade.", court: "Gardez le boss au centre"}
+      soin: {long: "Des ouvriers mécaniques (Clockwork Wright) apparaissent, chacun relié au boss par une ligne et entouré d'une petite zone. Les guides divergent. Le wiki et un guide de 2014 disent qu'un joueur (un DPS ou un soigneur, d'après le wiki) se place dans cette zone pour couper la ligne : il est alors immobilisé pendant que les autres tuent l'ouvrier. Un troisième guide dit de ne pas entrer dans ces zones et de tout mettre sur le boss. Faites comme votre équipe.", court: "Ouvriers : faites comme votre équipe"}
+      dps: {long: "Des ouvriers mécaniques (Clockwork Wright) apparaissent, chacun relié au boss par une ligne et entouré d'une petite zone. Les guides divergent. Le wiki et un guide de 2014 disent qu'un joueur (un DPS ou un soigneur, d'après le wiki) se place dans cette zone pour couper la ligne : il est alors immobilisé pendant que les autres tuent l'ouvrier. Un troisième guide dit de ne pas entrer dans ces zones et de tout mettre sur le boss. Faites comme votre équipe.", court: "Ouvriers : faites comme votre équipe"}
+
+  glasya-ecuyers:
+    titre: "Les écuyers mécaniques"
+    quand: "Après deux minutes environ, si le combat dure"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
+    consignes:
+      tank: {long: "Pour la première Rivière de la mort (Deathstream), de gros dégâts sur tout le raid, un guide de 2014 regroupe chaque équipe sur son repère. Ensuite, trois écuyers mécaniques (Clockwork Squire) apparaissent avec six sphères d'énergie, dont certaines se relient au boss. D'après ce guide, les deux tanks qui ne tiennent pas le boss placent chacun un écuyer sur le lien d'une sphère pour le couper, et l'équipe du tank qui tient le boss désigne un autre joueur pour le sien. L'écuyer ne peut être tué qu'une fois relié. Les trois écuyers reliés puis tués, les téléporteurs de la plate-forme s'allument.", court: "Autres tanks : un écuyer sur un lien"}
+      soin: {long: "Pour la première Rivière de la mort (Deathstream), de gros dégâts sur tout le raid à soigner, un guide de 2014 regroupe chaque équipe sur son repère. Ensuite, trois écuyers mécaniques (Clockwork Squire) apparaissent avec six sphères d'énergie, dont certaines se relient au boss. Des joueurs, surtout les tanks, placent chaque écuyer sur un lien pour le couper. D'après le wiki, tant que des sphères sont reliées au boss, il renvoie les dégâts qu'on lui fait.", court: "Soignez après la Rivière de la mort"}
+      dps: {long: "Pour la première Rivière de la mort (Deathstream), de gros dégâts sur tout le raid, un guide de 2014 regroupe chaque équipe sur son repère. Ensuite, trois écuyers mécaniques (Clockwork Squire) apparaissent avec six sphères d'énergie, dont certaines se relient au boss. D'après le wiki, tant que des sphères lui sont reliées, le boss renvoie les dégâts qu'on lui fait. Des joueurs, surtout les tanks, placent chaque écuyer sur un lien : tuez l'écuyer de votre équipe une fois qu'il est relié, pas avant. Les trois écuyers tués, les téléporteurs de la plate-forme s'allument.", court: "Tuez l'écuyer une fois relié"}
+
+  glasya-plateformes:
+    titre: "Les petites plates-formes"
+    quand: "Intermède, quand le boss revient au centre"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 24}
+      surs:
+        - {x: 16, y: 31, r: 6}
+        - {x: 50, y: 90, r: 6}
+        - {x: 84, y: 31, r: 6}
+      equipes: {A: [[16, 31]], B: [[50, 90]], C: [[84, 31]]}
+    consignes:
+      tank: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. Sur chaque petite plate-forme, prenez les drones-clefs (Spanner-rook), puis passez à la suivante avec votre équipe ; les tremplins ne vont que dans un sens. Après trois ou quatre plates-formes, tout le monde revient au centre.", court: "Téléporteur, puis drones-clefs"}
+      soin: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. Restez avec votre équipe de plate-forme en plate-forme ; les tremplins ne vont que dans un sens. Le boss frappe parfois une petite plate-forme d'une décharge électrique qui blesse lourdement : soignez aussitôt.", court: "Téléporteur ; soignez votre équipe"}
+      dps: {long: "Le boss incante de nouveau Rivière de la mort (Deathstream) : à la fin, tous ceux qui sont encore sur la grande plate-forme meurent. Prenez le téléporteur de votre équipe. Sur chaque petite plate-forme, tuez les drones-clefs (Spanner-rook), puis passez à la suivante avec votre équipe ; les tremplins ne vont que dans un sens. Après trois ou quatre plates-formes, tout le monde revient au centre.", court: "Téléporteur, puis tuez les drones"}
+    equipes:
+      A: {long: "D'après le wiki, vous arrivez sur la plate-forme en haut à gauche.", court: "en haut à gauche"}
+      B: {long: "D'après le wiki, vous arrivez sur la plate-forme en bas au centre.", court: "en bas au centre"}
+      C: {long: "D'après le wiki, vous arrivez sur la plate-forme en haut à droite.", court: "en haut à droite"}
+
+  glasya-fin:
+    titre: "La fin du combat"
+    quand: "Seconde phase, de retour au centre"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-glasya"
+    schema:
+      boss: {x: 50, y: 50}
+    consignes:
+      tous: {long: "Les attaques du début continuent. S'y ajoutent Lune du chasseur (Hunter's Moon), des disques orange qui se promènent sur la plate-forme et blessent en continu ceux qu'ils touchent : écartez-vous de leur route (un guide de 2014 en voit dès après la première Rivière de la mort). Et Vrille tournoyante (Spiral Spin), des dégâts sur tout le raid : d'après le wiki, on y échappe en se tenant sous le boss.", court: "Évitez les disques ; Vrille : sous lui"}
+
+  # --- Amon
+  amon-essentiel:
+    titre: "Amon en un geste"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    consignes:
+      tous: {long: "Quand Amon enferme des joueurs dans des blocs de glace puis incante longuement Rappel (Curtain Call), cachez-vous derrière un bloc de glace, de façon que le bloc soit entre Amon et vous, et choisissez un bloc qui n'est pas collé à Amon. Sans abri, c'est la mort. Si vous êtes changé en crapaud, ne crachez pas de feu sur les blocs : ils fondraient.", court: "Rappel : derrière un bloc de glace"}
+
+  amon-sorts:
+    titre: "Les sorts d'Amon"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    schema:
+      boss: {x: 50, y: 50}
+    consignes:
+      tank: {long: "Le tank qui tient le boss garde Amon au centre et tourné dos au raid : Colorature (Coloratura), son coup devant lui, fait très mal. Méga Glace forte (Blizzaga Forte) frappe autour de lui et ralentit, Méga Foudre forte (Thundaga Forte) pose des zones sous des joueurs.", court: "Amon au centre, dos au raid"}
+      soin: {long: "Ne vous placez jamais devant Amon : Colorature (Coloratura), son coup devant lui, fait très mal. Méga Glace forte (Blizzaga Forte) frappe autour de lui et ralentit. Méga Foudre forte (Thundaga Forte) pose des zones sous des joueurs au hasard : sortez-en sans les superposer, elles laissent Électrocution (Electrocution), des dégâts dans la durée. Méga Feu forte (Firaga Forte) blesse tout le raid et ne peut pas s'éviter : soignez.", court: "Jamais devant Amon ; sortez des zones"}
+      dps: {long: "Ne vous placez jamais devant Amon : Colorature (Coloratura), son coup devant lui, fait très mal. Méga Glace forte (Blizzaga Forte) frappe autour de lui et ralentit : écartez-vous pendant l'incantation. Méga Foudre forte (Thundaga Forte) pose des zones sous des joueurs au hasard : sortez-en sans les superposer. Méga Feu forte (Firaga Forte) blesse tout le raid et ne peut pas s'éviter.", court: "Jamais devant Amon ; sortez des zones"}
+
+  amon-produits:
+    titre: "Les produits expérimentaux"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    consignes:
+      tank: {long: "Des produits expérimentaux (Experimental By-product) apparaissent aux coins de la salle et marchent vers Amon. S'ils l'atteignent, tout le raid reçoit Pacification (plus de techniques d'arme) ou Silence (plus de sorts). Étourdissez-les si vous le pouvez et aidez à les tuer en route.", court: "Étourdissez les produits en marche"}
+      soin: {long: "Des produits expérimentaux (Experimental By-product) apparaissent aux coins de la salle et marchent vers Amon. S'ils l'atteignent, tout le raid reçoit Pacification (plus de techniques d'arme) ou Silence (plus de sorts, donc plus de soins). Les DPS doivent les tuer avant.", court: "Produits : à tuer avant Amon"}
+      dps: {long: "Des produits expérimentaux (Experimental By-product) apparaissent aux coins de la salle et marchent vers Amon. S'ils l'atteignent, tout le raid reçoit Pacification (plus de techniques d'arme) ou Silence (plus de sorts). Étourdissez-les si vous le pouvez et tuez-les avant qu'ils n'arrivent, à chaque fois qu'ils reviennent.", court: "Tuez-les avant qu'ils touchent Amon"}
+
+  amon-kumkums:
+    titre: "Les orbes violets et les kum kums"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    consignes:
+      tank: {long: "De forts ennemis, les kum kums (Kum Kum), apparaissent : les deux tanks qui ne tiennent pas Amon les prennent. En même temps, des orbes violets se lient à des joueurs ; un orbe qui touche un kum kum le rend Mini (Minimum), bien plus facile à tuer.", court: "Autres tanks : prenez les kum kums"}
+      soin: {long: "Un orbe violet lié à vous vous rendrait Mini (Minimum) en vous touchant : emmenez-le plutôt sur un kum kum (Kum Kum), un des forts ennemis qui viennent d'apparaître, pour le rétrécir. S'il est déjà rétréci, visez-en un autre.", court: "Orbe violet : sur un kum kum"}
+      dps: {long: "Un orbe violet lié à vous vous rendrait Mini (Minimum) en vous touchant : emmenez-le plutôt sur un kum kum (Kum Kum), un des forts ennemis qui viennent d'apparaître, pour le rétrécir. S'il est déjà rétréci, visez-en un autre. Tuez les kum kums rétrécis.", court: "Orbe violet : sur un kum kum"}
+
+  amon-bombe:
+    titre: "La bombe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    consignes:
+      tank: {long: "Amon pose sur un joueur un effet de bombe (Magismobombe, Aetherochemical Bomb) : il explose à intervalles réguliers, blesse un peu et repousse loin. Un soigneur l'enlève avec Guérison (Esuna).", court: "Bombe : un soigneur l'enlève"}
+      soin: {long: "Amon pose sur un joueur un effet de bombe (Magismobombe, Aetherochemical Bomb) : il explose à intervalles réguliers, blesse un peu et repousse loin. Enlevez-le vite avec Guérison (Esuna).", court: "Bombe : Guérison (Esuna) tout de suite"}
+      dps: {long: "Amon pose sur un joueur un effet de bombe (Magismobombe, Aetherochemical Bomb) : il explose à intervalles réguliers, blesse un peu et repousse loin. Un soigneur l'enlève avec Guérison (Esuna).", court: "Bombe : un soigneur l'enlève"}
+
+  amon-crapauds:
+    titre: "Les crapauds et les serpents"
+    quand: "De temps en temps"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    consignes:
+      tank: {long: "Amon gèle un joueur par équipe et en change un autre en crapaud (Pyrocrapaud, Fire Toad), qui ne peut plus que cracher du feu. Des serpents, les Kichiknebiks, apparaissent et poursuivent chacun un crapaud : ils frappent très fort s'ils le rattrapent, même une fois la transformation finie. Changé en crapaud, fuyez votre serpent. Sinon, aidez à les tuer.", court: "Crapaud : fuyez votre serpent"}
+      soin: {long: "Amon gèle un joueur par équipe et en change un autre en crapaud (Pyrocrapaud, Fire Toad), qui ne peut plus que cracher du feu. Des serpents, les Kichiknebiks, poursuivent chacun un crapaud et frappent très fort s'ils le rattrapent, même une fois la transformation finie : soignez leur cible. Changé en crapaud, fuyez votre serpent. Un guide dit que le souffle du crapaud peut dégeler un joueur, un autre dit de ne jamais souffler sur la glace : dans le doute, ne soufflez pas dessus.", court: "Crapaud : fuyez ; soignez les cibles"}
+      dps: {long: "Amon gèle un joueur par équipe et en change un autre en crapaud (Pyrocrapaud, Fire Toad), qui ne peut plus que cracher du feu. Des serpents, les Kichiknebiks, poursuivent chacun un crapaud et frappent très fort s'ils le rattrapent, même une fois la transformation finie : tuez-les vite. Changé en crapaud, fuyez votre serpent. Un guide dit que le souffle du crapaud peut dégeler un joueur, un autre dit de ne jamais souffler sur la glace : dans le doute, ne soufflez pas dessus.", court: "Tuez les serpents ; crapaud : fuyez"}
+
+  amon-rappel:
+    titre: "Rappel"
+    quand: "Vers la fin du combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-amon"
+    schema:
+      boss: {x: 50, y: 50}
+    consignes:
+      tank: {long: "Amon enferme trois joueurs au hasard dans des blocs de glace, puis incante Rappel (Curtain Call) pendant une quinzaine de secondes. Cachez-vous derrière un bloc, le bloc entre Amon et vous. Un bloc collé à Amon ne protège pas ; d'après un guide, un joueur qui porte un repère de cible ne reste pas sous le boss. Sans aucun bloc, tout le raid est vaincu.", court: "Rappel : derrière un bloc de glace"}
+      soin: {long: "Amon enferme trois joueurs au hasard dans des blocs de glace, puis incante Rappel (Curtain Call) pendant une quinzaine de secondes. Cachez-vous derrière un bloc, le bloc entre Amon et vous, et pas derrière un bloc collé à Amon. D'après un guide de 2014, les joueurs gelés perdent de la vie et leur mort détruit le bloc : soignez-les. Sans aucun bloc, tout le raid est vaincu.", court: "Derrière un bloc ; soignez les gelés"}
+      dps: {long: "Amon enferme trois joueurs au hasard dans des blocs de glace, puis incante Rappel (Curtain Call) pendant une quinzaine de secondes. Cachez-vous derrière un bloc, le bloc entre Amon et vous, et pas derrière un bloc collé à Amon. Changé en crapaud, ne crachez surtout pas de feu sur un bloc. Si un repère de cible apparaît sur vous, écartez-vous du boss. Sans aucun bloc, tout le raid est vaincu.", court: "Rappel : derrière un bloc de glace"}
+
+  # --- Xande
+  xande-essentiel:
+    titre: "Xande en trois gestes"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-xande"
+    consignes:
+      tous: {long: "Des cercles jaunes apparaissent ? Qu'un joueur se tienne dans chacun. Xande disparaît ? Tuez vite les cercles qui attirent les météores, ceux du bord d'abord, celui du centre ensuite. Un marqueur de regroupement apparaît ? Regroupez-vous dessus avec votre équipe et restez-y après l'explosion : vous flotterez, et le Méga Séisme ancien (Ancient Quaga) qui suit ne vous touchera pas.", court: "Cercles jaunes, météores, lévitation"}
+
+  xande-attaques:
+    titre: "Les attaques courantes"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-xande"
+    schema:
+      boss: {x: 50, y: 50}
+    consignes:
+      tank: {long: "Le tank qui tient le boss garde Xande au centre. Pression impitoyable (Knuckle Press) frappe autour de lui et repousse fort : attention à ne pas être projeté loin. Rayon d'aura (Aura Cannon) est une large ligne droite qui part de lui. Fahrenheit (Burning Rave) pose des cercles sous des joueurs.", court: "Xande au centre ; il repousse fort"}
+      soin: {long: "Fahrenheit (Burning Rave) pose des cercles sous des joueurs : sortez-en, deux cercles superposés peuvent tuer. Rayon d'aura (Aura Cannon) est une large ligne droite qui part de Xande : écartez-vous. Vers la fin, Séisme ancien (Ancient Quake) blesse un peu tout le raid : soignez.", court: "Sortez des cercles et de la ligne"}
+      dps: {long: "Fahrenheit (Burning Rave) pose des cercles sous des joueurs : sortez-en, deux cercles superposés peuvent tuer. Rayon d'aura (Aura Cannon) est une large ligne droite qui part de Xande : écartez-vous. Au corps à corps, Pression impitoyable (Knuckle Press) frappe autour de lui et repousse fort : reculez pendant l'incantation.", court: "Sortez des cercles et de la ligne"}
+
+  xande-orbes:
+    titre: "Les cercles jaunes"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-xande"
+    consignes:
+      tous: {long: "Explosion magismologique (Aetherochemical Explosion) : d'après le wiki, une douzaine d'orbes dorés apparaissent, chacun au milieu d'un petit cercle jaune. Ils explosent après 10 à 15 secondes et blessent tout le raid, sauf si un joueur se tient dans le cercle : l'orbe ne blesse alors que lui, très peu. Restez répartis dans la salle et entrez dans le cercle vide le plus proche.", court: "Un joueur dans chaque cercle jaune"}
+
+  xande-meteores:
+    titre: "Les météores"
+    quand: "À 70 % puis à 40 % de vie, d'après le wiki"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-xande"
+    consignes:
+      tank: {long: "Xande quitte la salle et fait tomber des météores. Des circonvolutions brûlantes (Stonefall Circle) apparaissent au bord de la salle, une par équipe la première fois, deux la seconde, et une circonvolution glacée (Starfall Circle), plus grande, au centre. Frappez celle de votre équipe, au bord, puis celle du centre avec tout le raid. Un petit météore qui tombe blesse lourdement tout le raid ; le grand anéantit le raid.", court: "Cercle du bord, puis celui du centre"}
+      soin: {long: "Xande quitte la salle et fait tomber des météores. Des circonvolutions brûlantes (Stonefall Circle) apparaissent au bord de la salle, une par équipe la première fois, deux la seconde, et une circonvolution glacée (Starfall Circle), plus grande, au centre. Personne ne prend de dégâts pendant ce temps : remontez la vie de votre équipe, puis aidez à frapper, le bord d'abord, le centre ensuite.", court: "Remontez l'équipe, puis frappez"}
+      dps: {long: "Xande quitte la salle et fait tomber des météores. Des circonvolutions brûlantes (Stonefall Circle) apparaissent au bord de la salle, une par équipe la première fois, deux la seconde, et une circonvolution glacée (Starfall Circle), plus grande, au centre. Tuez vite celle de votre équipe, au bord, puis celle du centre avec tout le raid. Un petit météore qui tombe blesse lourdement tout le raid ; le grand anéantit le raid.", court: "Cercle du bord, puis celui du centre"}
+
+  xande-levitation:
+    titre: "Le regroupement et la lévitation"
+    quand: "Après le premier départ de Xande"
+    fiab: V
+    source: "sources/game/instances-tour-de-syrcus.md#syrcus-xande"
+    consignes:
+      tank: {long: "Un joueur de chaque équipe porte un marqueur de regroupement : après une quinzaine de secondes, il inflige de gros dégâts, partagés entre tous ceux qui sont dedans. Le wiki regroupe chaque équipe à part, près de Xande, sans superposer les cercles ; deux autres guides disent que les 24 joueurs peuvent se regrouper au même endroit : faites comme votre équipe, puis restez sur place : l'explosion laisse une zone où l'on flotte (Lévitation), et le Méga Séisme ancien (Ancient Quaga) que Xande incante aussitôt ne touche pas ceux qui flottent. Écartez-vous ensuite : des zones apparaissent sous des joueurs.", court: "Regroupement, restez-y, puis écart"}
+      soin: {long: "Un joueur de chaque équipe porte un marqueur de regroupement : après une quinzaine de secondes, il inflige de gros dégâts, partagés entre tous ceux qui sont dedans. Le wiki regroupe chaque équipe à part, près de Xande, sans superposer les cercles ; deux autres guides disent que les 24 joueurs peuvent se regrouper au même endroit : faites comme votre équipe et montez sa vie avant l'explosion, puis restez sur place : la zone laissée fait flotter (Lévitation), et le Méga Séisme ancien (Ancient Quaga) qui suit ne touche pas ceux qui flottent. Écartez-vous ensuite : des zones apparaissent sous des joueurs.", court: "Regroupement, restez-y, puis écart"}
+      dps: {long: "Un joueur de chaque équipe porte un marqueur de regroupement : après une quinzaine de secondes, il inflige de gros dégâts, partagés entre tous ceux qui sont dedans. Le wiki regroupe chaque équipe à part, près de Xande, sans superposer les cercles ; deux autres guides disent que les 24 joueurs peuvent se regrouper au même endroit : faites comme votre équipe, puis restez sur place : l'explosion laisse une zone où l'on flotte (Lévitation), et le Méga Séisme ancien (Ancient Quaga) que Xande incante aussitôt ne touche pas ceux qui flottent. Écartez-vous ensuite : des zones apparaissent sous des joueurs.", court: "Regroupement, restez-y, puis écart"}
