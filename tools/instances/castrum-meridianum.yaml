@@ -1,0 +1,334 @@
+# Castrum Meridianum : donjon de l'épopée, niveau 50, niveau d'objet 42, une seule version (pas d'autre difficulté dans
+# les données du jeu).
+# Sources : sources/game/instances-castrum-meridianum.md (castrum-noms, castrum-normal).
+# Le donjon a été refait au patch 6.1 : 8 → 4 joueurs, trois combats modifiés, progression « grandement ajustée », Renforts.
+# La fiche ne décrit que cette version, d'après le Console Games Wiki et Thonky (deux guides indépendants d'après 6.1)
+# et les formes d'attaques lues dans les données du jeu. Les guides de l'ancien donjon à 8 ne sont pas repris.
+# Fin de l'épopée de A Realm Reborn : la fiche nomme les boss et dit quoi faire, sans rien dire de l'histoire ni des
+# scènes. Elle prévient seulement que le donjon contient des scènes qu'on ne peut pas passer.
+# Carte : w1d4/00, la seule du donjon (2048 × 2048, SizeFactor 200).
+# Trajet : repères posés à l'œil sur cette carte, à partir des repères du jeu (MapMarker) et de la description de
+# Thonky. Aucun guide ne situe le départ ni ne dessine le tracé : interprétation de la carte, étiquetée « ? ».
+# Le long segment droit 7 → 8 est le vide-ordures (un saut, pas un chemin). Le segment 22 → 24 traverse une cloison
+# que la carte montre fermée : passage supposé.
+# Salles : aucune coordonnée de boss dans les sources ; les trois salles sont placées d'après les repères du jeu
+# (Carrefour central, Zone V, Champ de parade), les objectifs de la mission et la forme des salles : à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle ; l'ouverture des cônes, la place des cercles,
+# l'orientation des lignes et la place des marques d'explosion ne viennent d'aucune source.
+slug: castrum-meridianum
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 15
+    renforts: true
+    deblocage:
+      - {quete: 69409}
+      - {texte: "La quête vous envoie parler à Raubahn, à Castrum Meridianum, dans le Thanalan septentrional (Northern Thanalan). Le donjon s'ouvre ensuite dans l'outil de mission et dans les Renforts : on y entre avec d'autres joueurs ou avec des PNJ.", fiab: V, source: "sources/game/instances-castrum-meridianum.md#castrum-normal"}
+      - {texte: "Le donjon contient des scènes qu'on ne peut pas passer : comptez plus de temps que pour un autre donjon.", fiab: V, source: "sources/game/instances-castrum-meridianum.md#castrum-normal"}
+    trajet:
+      points:
+        # --- Jusqu'au Carrefour central
+        - [60.8, 43.4]   # 0 repère « Via praetoria » du jeu (le vrai point de départ n'est situé par aucune source)
+        - [59.0, 43.7]
+        - [57.0, 44.3]
+        - [55.3, 44.9]
+        - [54.2, 45.4]
+        - [53.2, 45.5]   # 5 ouverture du mur est de la salle
+        - [51.4, 46.3]   # 6 Carrefour central : la faucheuse magitek type II
+        - [52.2, 48.8]   # 7 vide-ordures supposé ici (« sud-est de la zone du boss », Thonky)
+        # --- Après le vide-ordures
+        - [48.8, 70.3]   # 8 repère « Dépôt d'ordures » du jeu : arrivée supposée
+        - [48.3, 71.6]
+        - [47.0, 72.6]
+        - [45.3, 71.5]
+        - [44.2, 69.5]
+        - [43.6, 67.5]
+        - [44.2, 65.9]   # 14 repère « Via principalis » du jeu
+        - [43.6, 64.2]
+        - [43.8, 62.2]
+        - [45.0, 60.3]
+        - [46.8, 58.6]
+        - [48.4, 57.0]
+        - [49.2, 55.6]
+        - [49.2, 55.0]   # 21 porte sud de la Zone V
+        - [48.8, 53.1]   # 22 Zone V : l'avant-garde magitek d'assaut
+        # --- Vers le Champ de parade
+        - [47.5, 51.6]   # 23 coin nord-ouest de la Zone V : passage supposé (la carte y montre une cloison)
+        - [46.3, 50.0]
+        - [45.2, 48.2]
+        - [44.0, 46.9]
+        - [42.6, 46.4]   # 27 goulot d'entrée de la salle ronde
+        - [40.3, 46.6]   # 28 Champ de parade : Livia sas Junius
+      consignes:
+        tous: "Le donjon contient des scènes qu'on ne peut pas passer : il dure plus longtemps que les autres. Jusqu'au premier boss, vainquez les ennemis du chemin : d'après un guide, c'est ce qui fait tomber les barrières. Après le premier boss, actionnez le vide-ordures (Disposal Chute), au sud-est de sa salle d'après ce guide : il vous emmène dans une autre partie de la base. Sur la carte, le long trait droit est ce saut. Montez ensuite l'escalier et avancez, vers le nord-ouest d'après ce guide : de grands cercles tombent au hasard sur le chemin, sortez-en. Là encore, les barrières tombent quand les ennemis sont vaincus. Après le deuxième boss, d'autres ennemis apparaissent devant une porte ; passez ensuite par l'ouverture et continuez jusqu'au dernier boss. Aucun guide lu ne dessine le parcours ni ne situe le départ : le tracé et les salles des boss sont placés d'après la carte et les repères du jeu, ce qui reste à confirmer. Fiez-vous d'abord à la carte du jeu."
+      fiab: "?"
+      source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    boss:
+      - id: faucheuse
+        nom: {fr: "faucheuse magitek type II", en: "the Black Eft"}
+        # Carrefour central : salle rectangulaire qui porte le repère du jeu (x 49.1 à 53.3, y 42.9 à 49.7 de l'image ;
+        # dans le recadrage, x 22 à 68, y 12 à 88, bord gauche en biais). On y entre par l'est (68, 41 du recadrage).
+        # Placement sans coordonnées : à confirmer. Le libellé « Central Crossing » de la carte s'étend aussi sur la
+        # grande salle voisine, à l'ouest : le repère du jeu (51.4, 45.6) est l'ancre du libellé, pas forcément le
+        # centre de la salle du boss.
+        salle: {x: 51.6, y: 46.3, cote: 9}
+        point: 6
+        phases: [faucheuse-rayon, faucheuse-renforts, faucheuse-bombardement]
+      - id: avant-garde
+        nom: {fr: "avant-garde magitek d'assaut", en: "Magitek Vanguard F-1"}
+        # Zone V : enclos presque carré qui porte le repère du jeu (x 46.6 à 51.0, y 51.3 à 55.0 de l'image ;
+        # dans le recadrage, x 22 à 77, y 27 à 74). Porte au sud (55, 75 du recadrage).
+        # Placement sans coordonnées : à confirmer.
+        salle: {x: 48.8, y: 53.1, cote: 8}
+        point: 22
+        phases: [avant-garde-coups, avant-garde-largage, avant-garde-hypercharge, avant-garde-tir]
+      - id: livia
+        nom: {fr: "Livia sas Junius", en: "Livia sas Junius"}
+        # Champ de parade : salle ronde qui porte le repère du jeu (centre 40.3, 46.6, rayon ≈ 2,1 % de l'image) ;
+        # dans le recadrage, un disque de rayon ≈ 26 % centré en 50, 50. On y entre par l'est.
+        # Placement sans coordonnées : à confirmer.
+        salle: {x: 40.3, y: 46.6, cote: 8}
+        point: 28
+        phases: [livia-coups, livia-crochet, livia-lame, livia-balayette, livia-salamandre, livia-fin]
+
+phases:
+  faucheuse-rayon:
+    titre: "La ligne droite devant elle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      boss: {x: 48, y: 50}
+      dangers:
+        - {forme: bande, x1: 48, y1: 50, x2: 48, y2: 16, largeur: 5}
+      fleches: [[48, 40, 37, 42]]
+      roles: {tank: [[48, 40]], soin: [[48, 68]], dps: [[38, 60], [58, 60]]}
+    consignes:
+      tank: {long: "Rayon magitek surpuissant (High-powered Magitek Ray) frappe fort en ligne droite devant la machine, sans marque au sol. D'après un guide, elle se met à briller pendant qu'elle le prépare. Comme toujours, tenez-la dos au groupe ; dès qu'elle prépare ce tir, sortez de l'axe par le côté.", court: "Sortez de l'axe devant elle"}
+      soin: {long: "Rayon magitek surpuissant (High-powered Magitek Ray) frappe fort en ligne droite devant la machine, sans marque au sol. Ne vous placez jamais devant elle : restez sur le côté ou derrière.", court: "Jamais devant la machine"}
+      dps: {long: "Rayon magitek surpuissant (High-powered Magitek Ray) frappe fort en ligne droite devant la machine, sans marque au sol. Ne vous placez jamais devant elle : attaquez de côté ou de dos.", court: "Jamais devant la machine"}
+
+  faucheuse-renforts:
+    titre: "Les soldats et le cercle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Place des soldats et du cercle : indicative.
+      boss: {x: 48, y: 50}
+      dangers:
+        - {forme: cercle, x: 58, y: 62, r: 7}
+      objets:
+        - {x: 30, y: 26, etiquette: "soldats"}
+        - {x: 66, y: 26, etiquette: "soldats"}
+      fleches: [[58, 62, 46, 68]]
+      roles: {tank: [[48, 40]], dps: [[58, 62]]}
+    consignes:
+      tank: {long: "Demande de renforts (Request Assistance) fait venir des soldats impériaux. Comme toujours quand des ennemis s'ajoutent, attirez-les sur vous. Canon magitek (Magitek Cannon) dessine un grand cercle sur un joueur au hasard : sortez-en.", court: "Prenez les soldats ; hors du cercle"}
+      soin: {long: "Demande de renforts (Request Assistance) fait venir des soldats impériaux : comme toujours quand des ennemis s'ajoutent, surveillez le tank. Canon magitek (Magitek Cannon) dessine un grand cercle sur un joueur au hasard : sortez-en.", court: "Surveillez le tank ; hors du cercle"}
+      dps: {long: "Demande de renforts (Request Assistance) fait venir des soldats impériaux : un guide conseille de s'en défaire vite avec vos attaques de zone. Canon magitek (Magitek Cannon) dessine un grand cercle sur un joueur au hasard et touche tous ceux qui s'y trouvent : sortez-en.", court: "Soldats : attaques de zone"}
+
+  faucheuse-bombardement:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      boss: {x: 48, y: 50}
+      dangers:
+        - {forme: cercle, x: 48, y: 50, r: 34}
+    consignes:
+      tank: {long: "Demande de bombardement (Incendiary Support) touche tout le groupe plusieurs fois de suite : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+      soin: {long: "Demande de bombardement (Incendiary Support) touche tout le groupe plusieurs fois de suite : on ne peut pas l'éviter. Soignez tout le monde pendant et après.", court: "Soignez tout le groupe"}
+      dps: {long: "Demande de bombardement (Incendiary Support) touche tout le groupe plusieurs fois de suite : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  avant-garde-coups:
+    titre: "Le gros coup et le cône devant elle"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Ouverture et portée du cône : indicatives.
+      boss: {x: 49, y: 48}
+      dangers:
+        - {forme: cone, x: 49, y: 48, angle: 0, ouverture: 90, rayon: 16}
+      fleches: [[49, 38, 35, 43]]
+      roles: {tank: [[49, 38]], soin: [[49, 66]], dps: [[37, 58], [61, 58]]}
+    consignes:
+      tank: {long: "Forage de cermet (Cermet Drill) est un gros coup sur vous, après un temps de préparation : gardez une action défensive pour ce moment. Surcharge (Overcharge) frappe en cône devant la machine ; d'après un guide, elle fait très mal et paralyse : comme toujours, tenez-la dos au groupe, et sortez du cône.", court: "Défense sur le gros coup ; hors du cône"}
+      soin: {long: "Forage de cermet (Cermet Drill) est un gros coup sur le tank, après un temps de préparation : soignez-le aussitôt. Surcharge (Overcharge) frappe en cône devant la machine : ne vous placez pas devant elle.", court: "Soignez le tank ; jamais devant"}
+      dps: {long: "Surcharge (Overcharge) frappe en cône devant la machine ; d'après un guide, elle fait très mal et paralyse. Ne vous placez pas devant elle : attaquez de côté ou de dos.", court: "Jamais devant la machine"}
+
+  avant-garde-largage:
+    titre: "La marque dans un coin"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Le coin marqué change à chaque fois : celui du dessin est un exemple. Taille du cercle indicative :
+      # l'explosion couvre toute la salle, elle fait seulement moins mal loin de la marque.
+      boss: {x: 49, y: 48}
+      dangers:
+        - {forme: cercle, x: 28, y: 28, r: 30}
+      surs: [{x: 70, y: 68, r: 7}]
+      objets:
+        - {x: 28, y: 28, etiquette: "marque"}
+      fleches: [[49, 60, 66, 66]]
+    consignes:
+      tous: {long: "Demande de largage thermobarique (Thermobaric Strike) pose une marque dans un coin de l'arène, au hasard. L'explosion touche tout le monde, mais plus vous êtes loin de la marque, moins elle fait mal : courez dans le coin opposé, puis revenez.", court: "Marque dans un coin : coin opposé"}
+
+  avant-garde-hypercharge:
+    titre: "L'anneau sûr autour d'elle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # La largeur de l'anneau sûr n'est pas dans les sources : indicative.
+      boss: {x: 49, y: 48}
+      dangers:
+        - {forme: cercle, x: 49, y: 48, r: 12}
+        - {forme: anneau, x: 49, y: 48, r_int: 17, r_ext: 40}
+      roles: {tank: [[49, 33.5]], soin: [[49, 62.5]], dps: [[34.5, 48], [63.5, 48]]}
+    consignes:
+      tous: {long: "Hypercharge : d'après un guide, la machine se replace au centre de l'arène. Un cercle autour d'elle et un large anneau plus loin éclatent ensemble. Il ne reste qu'un mince anneau sûr entre les deux, tout autour d'elle : placez-vous entre les deux, ni contre elle ni au loin.", court: "Mince anneau sûr, près d'elle"}
+
+  avant-garde-tir:
+    titre: "Un cercle sous chaque joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      boss: {x: 49, y: 48}
+      dangers:
+        - {forme: cercle, x: 49, y: 38, r: 6}
+        - {forme: cercle, x: 49, y: 64, r: 6}
+        - {forme: cercle, x: 36, y: 56, r: 6}
+        - {forme: cercle, x: 62, y: 56, r: 6}
+      fleches: [[49, 38, 40, 34], [49, 64, 58, 68], [36, 56, 30, 48], [62, 56, 68, 48]]
+      roles: {tank: [[49, 38]], soin: [[49, 64]], dps: [[36, 56], [62, 56]]}
+    consignes:
+      tous: {long: "Demande de tir (Targeted Support) dessine un cercle sous chaque joueur : sortez du vôtre et, comme toujours, sans entrer dans celui d'un autre.", court: "Cercle sous vous : sortez-en"}
+
+  livia-coups:
+    titre: "Ses attaques ordinaires"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 26}
+      roles: {tank: [[50, 42]], soin: [[50, 64]], dps: [[41, 56], [59, 56]]}
+    consignes:
+      tank: {long: "Flambée d'Aglaia (Aglaea Climb) est un gros coup sur vous, après un temps de préparation : gardez une action défensive pour ce moment. Plasma magitek (Artificial Plasma) touche tout le groupe : on ne peut pas l'éviter.", court: "Défense sur le gros coup"}
+      soin: {long: "Flambée d'Aglaia (Aglaea Climb) est un gros coup sur le tank, après un temps de préparation : soignez-le aussitôt. Plasma magitek (Artificial Plasma) touche tout le groupe, on ne peut pas l'éviter : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Plasma magitek (Artificial Plasma) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  livia-crochet:
+    titre: "Le cercle au centre, puis le bord"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Les deux temps sont dessinés ensemble : le cercle central éclate d'abord, les cercles du bord ensuite.
+      # Nombre (huit, d'après un guide) et place des cercles du bord : indicatifs. La flèche part d'une place tenue
+      # pendant le premier temps, que les cercles du bord couvrent au second.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12}
+        - {forme: cercle, x: 50, y: 32, r: 8}
+        - {forme: cercle, x: 62.7, y: 37.3, r: 8}
+        - {forme: cercle, x: 68, y: 50, r: 8}
+        - {forme: cercle, x: 62.7, y: 62.7, r: 8}
+        - {forme: cercle, x: 50, y: 68, r: 8}
+        - {forme: cercle, x: 37.3, y: 62.7, r: 8}
+        - {forme: cercle, x: 32, y: 50, r: 8}
+        - {forme: cercle, x: 37.3, y: 37.3, r: 8}
+      fleches: [[56, 37, 52, 46]]
+    consignes:
+      tous: {long: "Crochet (Roundhouse) : Livia, replacée au centre d'après un guide, prépare un grand cercle autour d'elle, puis des cercles (Mitraillage, Discharge) se dessinent tout autour du bord de l'arène et éclatent un moment après. Écartez-vous d'abord du centre ; dès que le cercle central a éclaté, revenez au centre pour éviter ceux du bord.", court: "Loin du centre, puis au centre"}
+
+  livia-lame:
+    titre: "Les lignes et les cercles à la suite"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Un seul passage est dessiné (ligne nord-sud) ; les suivants arrivent d'autres côtés.
+      # Largeur de la ligne et place des cercles : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 24, x2: 50, y2: 76, largeur: 8}
+        - {forme: cercle, x: 37, y: 37, r: 8}
+        - {forme: cercle, x: 34, y: 50, r: 8}
+        - {forme: cercle, x: 37, y: 63, r: 8}
+        - {forme: cercle, x: 63, y: 37, r: 8}
+        - {forme: cercle, x: 66, y: 50, r: 8}
+        - {forme: cercle, x: 63, y: 63, r: 8}
+    consignes:
+      tous: {long: "Lame infinie (Infinite Reach) : une grande ligne traverse le centre de l'arène, puis des cercles (Mitraillage, Discharge) se dessinent sur ses côtés. D'après un guide, cela se répète quatre fois, depuis des côtés différents, et les marques se chevauchent. Elles éclatent dans l'ordre où elles sont apparues : tenez-vous sur des marques apparues après les premières, puis, dès que les premières ont éclaté, passez à leur place. Toujours d'après ce guide, la suite se termine par Colère de la salamandre (Angry Salamander), des lignes qui partent du centre : placez-vous entre deux lignes.", court: "Lignes et cercles : dans l'ordre"}
+
+  livia-balayette:
+    titre: "Deux marques d'explosion"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Les deux temps sont dessinés ensemble : zones sûres pendant les cercles, puis fuite loin des marques.
+      # Marques dessinées au nord et au sud, déduit d'un guide qui dit de gagner ensuite le bord ouest ou est.
+      # Place des cercles du bord : indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10}
+        - {forme: cercle, x: 34, y: 40, r: 8}
+        - {forme: cercle, x: 31, y: 51, r: 8}
+        - {forme: cercle, x: 35, y: 61, r: 8}
+        - {forme: cercle, x: 66, y: 40, r: 8}
+        - {forme: cercle, x: 69, y: 51, r: 8}
+        - {forme: cercle, x: 65, y: 61, r: 8}
+      surs: [{x: 50, y: 34, r: 5}, {x: 50, y: 66, r: 5}]
+      objets:
+        - {x: 50, y: 23, etiquette: "marque"}
+        - {x: 50, y: 77, etiquette: "marque"}
+      fleches: [[50, 34, 66, 48]]
+    consignes:
+      tous: {long: "Demande de largage thermobarique (Thermobaric Strike), puis Balayette étourdissante (Stunning Sweep) : un cercle autour de Livia et des cercles au bord éclatent ensemble. D'après un guide, il reste deux zones sûres sur deux bords opposés, et c'est là que se trouvent les deux marques d'explosion. Abritez-vous dans l'une d'elles ; dès que les cercles ont éclaté, quittez-la et éloignez-vous le plus possible des deux marques. Plus vous en êtes loin, moins l'explosion fait mal.", court: "Zone sûre, puis loin des marques"}
+
+  livia-salamandre:
+    titre: "Quatre marques d'explosion"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      # Orientation des lignes et place des quatre marques : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 5}
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 5}
+        - {forme: bande, x1: 33, y1: 33, x2: 67, y2: 67, largeur: 5}
+        - {forme: bande, x1: 67, y1: 33, x2: 33, y2: 67, largeur: 5}
+      objets:
+        - {x: 61, y: 23, etiquette: "marque"}
+        - {x: 77, y: 61, etiquette: "marque"}
+        - {x: 39, y: 77, etiquette: "marque"}
+        - {x: 23, y: 39, etiquette: "marque"}
+      fleches: [[57, 36, 52, 47]]
+    consignes:
+      tous: {long: "Demande de largage thermobarique (Thermobaric Strike), puis Colère de la salamandre (Angry Salamander) : des lignes partent du centre vers le bord. Placez-vous entre deux lignes. Quatre marques d'explosion sont posées au bord de l'arène : dès que les lignes ont éclaté, revenez au centre, le plus loin possible des quatre marques.", court: "Entre deux lignes, puis au centre"}
+
+  livia-fin:
+    titre: "La fin du combat"
+    quand: "Quand il lui reste peu de vie"
+    fiab: V
+    source: "sources/game/instances-castrum-meridianum.md#castrum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 26}
+    consignes:
+      tank: {long: "Vers la fin (18 % de sa vie d'après un guide), Livia lance Amplificateur magitek (Artificial Boost), qui renforce sa défense d'après les guides. Elle répète ensuite Plasma magitek (Artificial Plasma), inévitable, jusqu'à la fin : ne ralentissez pas, il faut la finir vite.", court: "Plasma en boucle : finissez-la vite"}
+      soin: {long: "Vers la fin (18 % de sa vie d'après un guide), Livia lance Amplificateur magitek (Artificial Boost), puis répète Plasma magitek (Artificial Plasma) jusqu'à la fin : tout le groupe prend des dégâts inévitables, coup sur coup. Enchaînez vos soins de groupe.", court: "Soins de groupe sans arrêt"}
+      dps: {long: "Vers la fin (18 % de sa vie d'après un guide), Livia lance Amplificateur magitek (Artificial Boost), qui renforce sa défense d'après les guides, puis répète Plasma magitek (Artificial Plasma), inévitable, jusqu'à la fin. Plus le combat dure, plus le groupe souffre : faites le plus de dégâts possible, le plus vite possible.", court: "Plasma en boucle : finissez-la vite"}

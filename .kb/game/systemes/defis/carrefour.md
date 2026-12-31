@@ -10,7 +10,7 @@ maj: 2026-12-06
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#defis
-liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour"]
+liens: ["game.systemes.defis.types-de-defis", "game.systemes.defis.liste-a-realm-reborn-et-heavensward", "game.systemes.defis.liste-stormblood-et-shadowbringers", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.defis.recompenses-montures", "game.systemes.defis.lancer-en-recherche-equipe", "game.systemes.donjons.carrefour", "game.systemes.roulettes.carrefour", "game.systemes.raids.carrefour", "game.instances.cratere-des-tisons.carrefour", "game.instances.le-nombril.carrefour", "game.instances.hurloeil.carrefour", "game.instances.porta-decumana.carrefour"]
 ---
 
 Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
@@ -25,5 +25,6 @@ Les défis sont des combats de boss à 4 ou 8 joueurs. Notes du sujet :
 - [[game.instances.cratere-des-tisons.carrefour]] : le Cratère des tisons (Ifrit), premier défi avec un guide de combat sur le site.
 - [[game.instances.le-nombril.carrefour]] : le Nombril (Titan), avec son guide de combat sur le site.
 - [[game.instances.hurloeil.carrefour]] : Hurlœil (Garuda), avec son guide de combat sur le site.
+- [[game.instances.porta-decumana.carrefour]] : Porta Decumana (Ultima Arma), avec son guide de combat sur le site.
 
 Voir aussi : [[game.systemes.donjons.carrefour]], [[game.systemes.roulettes.carrefour]], [[game.systemes.raids.carrefour]].
