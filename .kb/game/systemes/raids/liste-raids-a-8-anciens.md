@@ -38,7 +38,7 @@ Piège : Bahamut est exclu de la Mission aléatoire : raids normaux (*Duty Roule
 | Alexander : le Fils | Alexander: Midas | 4 | 200 |
 | Alexander : le Créateur | Alexander: The Creator | 4 | 230 |
 
-Quête de départ : « Un danger mécanique » (*Disarmed*), Slowfix, Idyllée (*Idyllshire*) `[O]` (coordonnées non vérifiées `[?]`). L'aile du Fils s'ouvre ensuite avec « Le petit monde de Roundrox » (*Rearmed*), Roundrox, Arrière-pays dravanien X:21.7 Y:18.8 `[O]` ; guide de son premier combat : [[game.instances.alexander-poing-du-fils.carrefour]]. Voir [[game.extensions.heavensward.carrefour]].
+Quête de départ : « Un danger mécanique » (*Disarmed*), Slowfix, Idyllée (*Idyllshire*) `[O]` (coordonnées non vérifiées `[?]`). L'aile du Fils s'ouvre ensuite avec « Le petit monde de Roundrox » (*Rearmed*), Roundrox, Arrière-pays dravanien X:21.7 Y:18.9 `[O]` ; guide de son premier combat : [[game.instances.alexander-poing-du-fils.carrefour]]. Voir [[game.extensions.heavensward.carrefour]].
 
 ## Stormblood (niveau 70)
 | Palier (FR) | EN | Combats | IL min |

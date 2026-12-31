@@ -17,8 +17,8 @@ liens: ["game.instances.alexander-poing-du-pere.carrefour", "game.systemes.raids
 
 Alexander - Le Poing du Fils (*Alexander - The Fist of the Son*) est le premier des quatre combats de l'aile du Fils (*Alexander: Midas*), le raid à 8 joueurs de Heavensward `[O]`. À ne pas confondre avec Le Poing du Père, premier combat de l'aile précédente. Deux versions, sur la même carte `[O]` :
 
-- Normal : niveau 60, IL 200. Quête « Le petit monde de Roundrox » (*Rearmed*), auprès de Roundrox, Arrière-pays dravanien X:21.7 Y:18.8, après « Le trésor de Roundrox » (*Enigma*), dernière quête de l'aile du Père `[O]`. Il faut pouvoir voler dans cette zone pour la suivre `[R]`.
-- Sadique : niveau 60, IL 215. Quête « Un chant mythologico-mécanique » (*A Refrain for the Undaunted*), auprès du ménestrel errant, Mor Dhona X:21.7 Y:8.7, après « Une question de temps » (*A Gob in the Machine*), dernière quête de l'aile du Fils `[O]`. Difficile, pour un groupe préparé.
+- Normal : niveau 60, IL 200. Quête « Le petit monde de Roundrox » (*Rearmed*), auprès de Roundrox, Arrière-pays dravanien X:21.7 Y:18.9, après « Le trésor de Roundrox » (*Enigma*), dernière quête de l'aile du Père `[O]`. Il faut pouvoir voler dans cette zone pour la suivre `[R]`.
+- Sadique : niveau 60, IL 215. Quête « Un chant mythologico-mécanique » (*A Refrain for the Undaunted*), auprès du ménestrel errant, Mor Dhona X:21.8 Y:8.8, après « Une question de temps » (*A Gob in the Machine*), dernière quête de l'aile du Fils `[O]`. Difficile, pour un groupe préparé.
 
 On affronte deux fausts puis l'hummelfaust (*Hummelfaust*), et enfin Ratfinx le Génie (*Ratfinx Twinkledinks*) `[V]`. À retenir en normal :
 
