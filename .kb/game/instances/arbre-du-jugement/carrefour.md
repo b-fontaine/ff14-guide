@@ -19,9 +19,9 @@ liens: ["game.systemes.defis.carrefour", "game.systemes.defis.deblocage-extremes
 L'Arbre du jugement (*the Striking Tree*) est le défi contre le Primordial Ramuh, dans A Realm Reborn. Il n'existe pas de version normale `[V]`. Deux versions, à 8 joueurs :
 
 - L'Arbre du jugement (brutal) : niveau 50, IL 65 `[O]`, ouvert par la quête d'épopée « L'éclair du jugement » (*Levin an Impression*), dans la suite de l'histoire après la fin de A Realm Reborn `[V]`. Malgré son nom, c'est le combat de l'histoire `[R]`.
-- L'Arbre du jugement (extrême) : niveau 50, IL 85 `[O]`, ouvert par « Les foudres du Patriarche fulgurant » (*Judgment Bolts and Lightning*), donnée par Scarlet à Gridania, qui demande d'avoir fini la quête d'épopée « Les protecteurs d'Éorzéa » (*Brave New Companions*) `[O]`.
+- L'Arbre du jugement (extrême) : niveau 50, IL 85 `[O]`, ouvert par « Les foudres du Patriarche fulgurant » (*Judgment Bolts and Lightning*), donnée par Scarlet à Nouvelle Gridania, qui demande d'avoir fini la quête d'épopée « Les protecteurs d'Éorzéa » (*Brave New Companions*) `[O]`.
 
-Aucune des deux versions n'a été refaite depuis le patch 2.3 : les notes officielles des mises à jour 6.1 à 7.58 n'en parlent pas `[V]`.
+Aucune des deux versions n'a été refaite, d'après trois indices : les notes officielles des mises à jour 6.1 à 7.58 n'en parlent pas, les territoires du jeu ne portent pas la marque d'une refonte, et les wikis donnent toujours le patch 2.3 `[V]`.
 
 Ce qui distingue ce combat : les orbes de foudre que la Tempête de foudre (*Thunderstorm*) laisse au sol.
 
