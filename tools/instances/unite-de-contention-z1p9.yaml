@@ -1,0 +1,486 @@
+# Unité de contention Z1P9 (Containment Bay Z1T9) : Zurvan, en normal et en extrême.
+# Sources : sources/game/instances-unite-de-contention-z1p9.md. Aucune des deux versions n'a été refaite.
+# Une version irréelle a existé (patchs 6.4 et 6.5), elle est retirée : la fiche n'en parle pas.
+# Schémas : l'arène est le disque clair de la carte du jeu, centré en 50, 50, de rayon 42 environ dans le
+# recadrage (côté 10,5 ; 1 unité du jeu vaut environ 1,9). Les rayons des dangers suivent les données du jeu.
+# Le premier sol, celui qui tombe, est montré sur la même carte : aucune source n'en donne la taille.
+# Extrême : quarts de sol, places des ennemis et zones de la Marque brisée viennent des guides (zones écartées
+# un peu pour rester lisibles). Le trou de la Cyclictite et la taille de la glace sont estimés. Normal : places d'exemple.
+slug: unite-de-contention-z1p9
+type: defi
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 223
+    deblocage:
+      - texte: "Ce défi est facultatif : c'est le troisième et dernier d'une série qui s'ouvre après l'épopée de Heavensward, avec la quête « Les Dieux d'autrefois » (Gods of Eld), à Ishgard. Il faut avoir terminé les deux défis précédents."
+        fiab: V
+        source: "sources/game/instances-unite-de-contention-z1p9.md#contention-noms"
+      - {quete: 67930}
+    boss:
+      - id: zurvan
+        nom: {fr: "Zurvan", en: "Zurvan"}
+        salle: {x: 50, y: 50, cote: 10.5}
+        parties:
+          - titre: "Le sol tombe, quart par quart"
+            phases: [normal-quarts]
+          - titre: "L'arène du bas : feu, puis glace"
+            phases: [normal-ascension, normal-plongeon, normal-canon, normal-mordante, normal-cyclictite, normal-queue]
+          - titre: "Trois vagues d'ennemis"
+            phases: [normal-vagues]
+          - titre: "Son retour : tout recommence, plus deux attaques"
+            phases: [normal-tyrfing, normal-marque]
+
+  extreme:
+    mission: 224
+    deblocage:
+      - texte: "La quête apparaît une fois la version normale terminée. Elle demande ensuite de montrer un objet à un terminal d'Azys Lla. D'après un guide, il n'est pas nécessaire de réussir l'extrême pour la finir."
+        fiab: R
+        source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+      - texte: "Pour une réussite facile, deux guides conseillent d'y aller sans synchronisation de niveau : l'un avec un groupe formé par la Recherche d'équipe (Party Finder), l'autre même seul, à partir du niveau 90. Ce guide-ci décrit le combat joué au niveau 60."
+        fiab: R
+        source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+      - {quete: 67931}
+    boss:
+      - id: zurvan
+        nom: {fr: "Zurvan", en: "Zurvan"}
+        salle: {x: 50, y: 50, cote: 10.5}
+        parties:
+          - titre: "Le sol tombe, quart par quart"
+            phases: [extreme-quarts]
+          - titre: "Le feu : jusqu'à 75 % de sa vie environ"
+            phases: [extreme-canon, extreme-etoile, extreme-moities, extreme-plongeon, extreme-griffe]
+          - titre: "La glace : ne traversez plus le milieu"
+            phases: [extreme-mordante, extreme-croix, extreme-cyclictite, extreme-queue]
+          - titre: "Trois vagues d'ennemis"
+            phases: [extreme-vague-1, extreme-vague-2, extreme-vague-3]
+          - titre: "Son retour : les liens et les zones de couleur"
+            phases: [extreme-liens, extreme-tyrfing, extreme-marque-1, extreme-marque-2, extreme-marque-3, extreme-boucle]
+
+phases:
+  # --- normal
+  normal-quarts:
+    titre: "Le sol tombe : est, nord, ouest"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 90, rayon: 42}
+      objets:
+        - {x: 82, y: 50, etiquette: "1er"}
+        - {x: 50, y: 18, etiquette: "2e"}
+        - {x: 18, y: 50, etiquette: "3e"}
+      roles: {tank: [[36, 78], [45, 68]], soin: [[56, 68], [64, 78]], dps: [[50, 77], [43, 86], [57, 86], [50, 60]]}
+    consignes:
+      tank: {long: "Le sol est coupé en quatre quarts, qui tombent l'un après l'autre : est, nord, ouest. Rester sur un quart qui tombe, c'est mourir. D'après un guide, le tank commence au nord, puis passe à l'ouest et enfin au sud, où attend le groupe. Zurvan frappe devant lui avec Métaillade (Metal Cutter) : tant qu'il reste plusieurs quarts, restez face à lui, loin des autres. Quand le quart sud tombe à son tour, c'est normal : tout le monde descend dans l'arène du bas.", court: "Nord, puis ouest, puis sud"}
+      soin: {long: "Le sol est coupé en quatre quarts, qui tombent l'un après l'autre : est, nord, ouest. Rester sur un quart qui tombe, c'est mourir : le plus simple est d'attendre au sud dès le début. Sortez des cercles au sol d'Astre flamboyant (Flare Star). Quand le quart sud tombe à son tour, c'est normal : tout le monde descend dans l'arène du bas, et Purge (the Purge) blesse le groupe. Un soin de groupe à l'arrivée.", court: "Au sud ; soin de groupe à la chute"}
+      dps: {long: "Le sol est coupé en quatre quarts, qui tombent l'un après l'autre : est, nord, ouest. Rester sur un quart qui tombe, c'est mourir : le plus simple est d'attendre au sud dès le début. Ne passez pas devant Zurvan, et sortez des cercles au sol d'Astre flamboyant (Flare Star). Quand le quart sud tombe à son tour, c'est normal : tout le monde descend dans l'arène du bas.", court: "Au sud, hors des cercles"}
+
+  normal-ascension:
+    titre: "Ascension : il traverse l'arène en croix"
+    quand: "Peu après l'arrivée dans l'arène du bas"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 20.3, y1: 20.3, x2: 79.7, y2: 79.7, largeur: 18.6}
+        - {forme: bande, x1: 79.7, y1: 20.3, x2: 20.3, y2: 79.7, largeur: 18.6}
+        - {forme: cercle, x: 14, y: 50, r: 22}
+        - {forme: cercle, x: 86, y: 50, r: 22}
+      roles: {tank: [[46, 16], [55, 16]], soin: [[45, 76], [55, 76]], dps: [[14, 50], [86, 50], [44, 86], [55, 86]]}
+    consignes:
+      tous: {long: "Zurvan lance Ascension (Soar) : des lignes partent de lui, puis il quitte l'arène. Ses copies la traversent alors de part en part, dans le prolongement de ces lignes : placez-vous entre elles. En même temps, deux joueurs portent un grand cercle qui les suit, Hallebarde de flammes (Flaming Halberd) : si c'est vous, éloignez-vous de l'autre marqué et du groupe. Une flaque de feu reste au sol ensuite. Ne touchez pas le bord de l'arène, il blesse. Le schéma montre un exemple.", court: "Entre les lignes ; marqué, à l'écart"}
+
+  normal-plongeon:
+    titre: "Plongeon du démon : tous ensemble"
+    quand: "Juste après les grands cercles de feu"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 14, y: 50, r: 13}
+        - {forme: cercle, x: 86, y: 50, r: 13}
+      surs: [{x: 50, y: 50, r: 17}]
+      objets:
+        - {x: 14, y: 50, etiquette: "feu"}
+        - {x: 86, y: 50, etiquette: "feu"}
+      fleches: [[50, 16, 50, 29], [50, 84, 50, 71], [24, 70, 33, 62], [76, 70, 67, 62]]
+      roles: {tank: [[45, 39], [55, 39]], soin: [[50, 50], [61, 50]], dps: [[39, 50], [45, 61], [55, 61], [50, 71]]}
+    consignes:
+      tank: {long: "Un joueur reçoit la marque de regroupement (des flèches qui pointent vers lui) : c'est Plongeon du démon (Demonic Dive). Rejoignez-le vite, tout le groupe partage les dégâts. D'après un guide, on se retrouve au centre. Contournez les flaques de feu laissées juste avant.", court: "Courez au centre, tous ensemble"}
+      soin: {long: "Un joueur reçoit la marque de regroupement (des flèches qui pointent vers lui) : c'est Plongeon du démon (Demonic Dive). D'après un guide, c'est toujours un soigneur : si c'est vous, allez au centre, hors des flaques de feu, et laissez le groupe venir à vous. Préparez un soin de groupe.", court: "Marqué : au centre, on vous rejoint"}
+      dps: {long: "Un joueur reçoit la marque de regroupement (des flèches qui pointent vers lui) : c'est Plongeon du démon (Demonic Dive). Rejoignez-le vite, tout le groupe partage les dégâts. D'après un guide, on se retrouve au centre. Si vous portiez un grand cercle juste avant, revenez dès qu'il a explosé.", court: "Courez au centre, tous ensemble"}
+
+  normal-canon:
+    titre: "Canon plasma : il se tourne vers vous, bougez"
+    quand: "Quand Zurvan se détourne du tank"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 92, largeur: 18.6}
+      fleches: [[50, 74, 68, 74]]
+      roles: {tank: [[50, 34], [38, 38]], soin: [[74, 60], [28, 62]], dps: [[75, 74], [66, 48], [34, 50], [32, 74]]}
+    consignes:
+      tank: {long: "Zurvan se tourne vers un joueur pris au hasard et lance Canon plasma (Wave Cannon) : une large ligne droite, sans aucune marque au sol. S'il se détourne de vous, ne courez pas vous remettre en face : restez sur son côté le temps de l'attaque.", court: "Il se détourne : restez sur son côté"}
+      soin: {long: "Zurvan se tourne vers un joueur pris au hasard et lance Canon plasma (Wave Cannon) : une large ligne droite, sans aucune marque au sol. S'il vous regarde, écartez-vous aussitôt vers son côté ou son dos. Le signal, c'est lui : seul le tank devrait l'avoir en face.", court: "Il vous regarde : passez sur son côté"}
+      dps: {long: "Zurvan se tourne vers un joueur pris au hasard et lance Canon plasma (Wave Cannon) : une large ligne droite, sans aucune marque au sol. S'il vous regarde, écartez-vous aussitôt vers son côté ou son dos. Le signal, c'est lui : seul le tank devrait l'avoir en face.", court: "Il vous regarde : passez sur son côté"}
+
+  normal-mordante:
+    titre: "Hallebarde mordante : vite dans son dos"
+    quand: "Une fois la glace apparue sous lui"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema: &mordante
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 42}
+      roles: {tank: [[50, 65], [50, 74]], soin: [[41, 73], [59, 73]], dps: [[37, 82], [46, 84], [55, 84], [64, 82]]}
+    consignes:
+      tous: {long: "Zurvan se place au milieu et une plaque de glace apparaît sous lui : elle blesse et ralentit, ne marchez pas dessus. Quand il lance Hallebarde mordante (Biting Halberd), il frappe presque toute l'arène, devant lui et sur les côtés. Le seul endroit sûr est son dos. Repérez où il regarde et contournez la glace pour passer derrière lui ; l'incantation dure cinq secondes.", court: "Derrière lui, en contournant la glace"}
+
+  normal-cyclictite:
+    titre: "Croix du sud, puis Cyclictite : près de lui"
+    quand: "Après la glace"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema: &cyclictite
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 17, r_ext: 42}
+      surs: [{x: 50, y: 50, r: 17}]
+      roles: {tank: [[50, 37.5], [41, 41]], soin: [[37.5, 50], [62.5, 50]], dps: [[41, 59], [50, 62.5], [59, 59], [59, 41]]}
+    consignes:
+      tous: {long: "Croix du sud (Southern Cross) fait apparaître des cercles sur plusieurs joueurs : serrez-vous un peu avant pour qu'ils tombent au même endroit, puis sortez-en. D'après un guide, Cyclictite (Ciclicle) suit aussitôt : un immense anneau qui couvre tout, sauf les abords de Zurvan. Rapprochez-vous de lui, juste au bord de la glace. C'est cet anneau que montre le schéma.", court: "Hors des cercles, puis collés à lui"}
+
+  normal-queue:
+    titre: "Pointe de queue : tous au bord"
+    quand: "Après la Cyclictite, d'après un guide"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema: &queue
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 28}
+      roles: {tank: [[50, 15], [74.7, 25.3]], soin: [[15, 50], [85, 50]], dps: [[25.3, 25.3], [25.3, 74.7], [50, 85], [74.7, 74.7]]}
+    consignes:
+      tous: {long: "C'est l'inverse de la Cyclictite : Pointe de queue (Tail End) est un très grand cercle autour de Zurvan. Courez vers le bord de l'arène, sans toucher le bord lui-même, qui blesse. Pour ne pas confondre, lisez le nom de l'incantation : Cyclictite, on reste près ; Pointe de queue, on s'éloigne.", court: "Loin de lui, sans toucher le bord"}
+
+  normal-vagues:
+    titre: "Les Honnis : la malice d'abord"
+    quand: "Quand Zurvan quitte l'arène"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    consignes:
+      tank: {long: "Trois vagues d'ennemis se suivent. Attrapez-les et regroupez-les pour que les autres les frappent ensemble ; d'après un guide, la première arrive au nord. S'il y a deux volontés honnies (execrated will), les plus solides, prenez-en une chacun. La malice honnie (execrated wit), qui lance un sort, est à tuer en premier : laissez les DPS s'en charger.", court: "Regroupez-les ; une volonté par tank"}
+      soin: {long: "Trois vagues d'ennemis se suivent. Soignez les tanks, et aidez à tuer la malice honnie (execrated wit), qui prépare un sort : c'est la cible prioritaire. Attention à la fin : dès que le dernier ennemi meurt, Zurvan lance Ahura Mazda (Ahura Mazda), qui blesse tout le groupe. Remontez la vie de tous quand il n'en reste qu'un.", court: "Vie pleine avant le dernier mort"}
+      dps: {long: "Trois vagues d'ennemis se suivent : tuez-les ensemble avec vos attaques de zone. Dès qu'une malice honnie (execrated wit) apparaît, elle passe avant tout le reste : son sort remplit la jauge de l'attaque ultime de Zurvan, d'après un guide. Quand le dernier ennemi meurt, Ahura Mazda (Ahura Mazda) blesse tout le groupe : c'est inévitable.", court: "La malice d'abord, puis les autres"}
+
+  normal-tyrfing:
+    titre: "Tyrfing : une série de coups sur le tank"
+    quand: "Dernière partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    consignes:
+      tank: {long: "Zurvan revient avec les mêmes attaques, plus deux. Tyrfing (Tyrfing) vous frappe plusieurs fois de suite, puis finit par Méga Feu (Fire III), une petite explosion autour de vous. Utilisez une bonne protection dès l'incantation, et tenez-vous à l'écart des autres. D'après un guide, il ajoute un coup à chaque fois : gardez de quoi tenir pour les suivantes.", court: "Protection, à l'écart des autres"}
+      soin: {long: "Zurvan revient avec les mêmes attaques, plus deux. Tyrfing (Tyrfing) frappe le tank plusieurs fois de suite, puis finit par Méga Feu (Fire III), une petite explosion autour de lui. Posez un bouclier avant, soignez pendant, et ne vous collez pas à lui. D'après un guide, il ajoute un coup à chaque fois.", court: "Bouclier sur le tank, puis gros soins"}
+      dps: {long: "Zurvan revient avec les mêmes attaques, plus deux. Tyrfing (Tyrfing) frappe le tank plusieurs fois de suite, puis finit par Méga Feu (Fire III), une petite explosion autour de lui. Rien à faire pour vous, sauf rester à distance du tank.", court: "Restez à distance du tank"}
+
+  normal-marque:
+    titre: "Marque brisée : feu avec feu, glace avec glace"
+    quand: "Dernière partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 20, etiquette: "feu"}
+        - {x: 24, y: 65, etiquette: "glace"}
+        - {x: 76, y: 65, etiquette: "feu"}
+      roles: {tank: [[40, 20], [66, 65]], soin: [[60, 20], [34, 65]], dps: [[14, 63], [24, 55], [76, 55], [86, 63]]}
+    consignes:
+      tous: {long: "Chacun reçoit une marque, visible parmi ses effets : Feu infini (Infinite Fire) ou Glace infinie (Infinite Ice). Avec Marque brisée (Broken Seal), des zones de couleur apparaissent, où tombent des météores : le feu est rouge, la glace blanche ou bleue selon les guides. Mettez-vous dans une zone de votre marque. Il faut au moins un joueur de la bonne marque dans chaque zone ; sinon, tout le groupe subit ensuite plus de dégâts. Le schéma est un exemple : il y a trois zones d'après un guide, trois ou quatre d'après un autre.", court: "Dans une zone de votre couleur"}
+
+  # --- extrême
+  extreme-quarts:
+    titre: "Le sol tombe : est, nord, ouest"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 42}
+      objets:
+        - {x: 82, y: 50, etiquette: "1er"}
+        - {x: 50, y: 14, etiquette: "2e"}
+        - {x: 18, y: 50, etiquette: "3e"}
+      fleches: [[42, 30, 32, 40], [30, 58, 38, 68]]
+      roles: {tank: [[50, 34], [40, 75]], soin: [[50, 74], [60, 75]], dps: [[36, 84], [46, 85], [55, 85], [65, 84]]}
+    consignes:
+      tank: {long: "Le sol tombe quart par quart : est, nord, ouest, puis le sud avec tout le monde. Tank principal : commencez au nord, tournez vers l'ouest, et rejoignez le sud seulement avant la chute de l'ouest. Métaillade (Metal Cutter) frappe devant Zurvan, sans incantation : tant que vous le pouvez, restez à l'opposé du groupe. Une fois tous au sud, elle ne vient plus.", court: "Nord, ouest, puis le sud en dernier"}
+      soin: {long: "Attendez au sud, groupés avec les DPS : les autres quarts tombent, est, nord, ouest. Deux fois, Astre flamboyant (Flare Star) pose des cercles sous des joueurs : serrés, ils tombent au même endroit, et vous sortez tous ensemble. Le sud tombe en dernier, avec tout le monde : Purge (the Purge) blesse tout le groupe. Soin de groupe à l'arrivée, protections avant.", court: "Groupés au sud ; soins à la chute"}
+      dps: {long: "Attendez au sud, groupés avec les soigneurs : les autres quarts tombent, est, nord, ouest. Deux fois, Astre flamboyant (Flare Star) pose des cercles sous des joueurs : serrés, ils tombent au même endroit, et vous sortez tous ensemble. Frappez le plus fort possible : la vie retirée ici peut vous épargner l'Ascension qui suit.", court: "Groupés au sud, sortez des cercles"}
+
+  extreme-canon:
+    titre: "Canon plasma : le marqué va seul sur le côté"
+    quand: "Quand un joueur porte une marque bleue"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 8, y2: 50, largeur: 18.6}
+      roles: {tank: [[50, 34], [62, 62]], soin: [[43, 70], [54, 70]], dps: [[26, 50], [38, 78], [48, 79], [58, 79]]}
+    consignes:
+      tous: {long: "Dans l'arène du bas, le bord de feu tue : 9999 points de dégâts. Zurvan vise un joueur avec Canon plasma (Wave Cannon), une large ligne droite. Le joueur à la marque bleue va seul sur le côté de Zurvan ; personne d'autre de ce côté. Il subit un Saignement (Bleeding) de vingt secondes : soignez-le. Convenez du côté avant le combat ; le schéma prend l'ouest. Cette attaque revient dans la dernière partie ; un bon groupe ne la voit souvent pas ici.", court: "Marque bleue : seul, sur son côté"}
+
+  extreme-etoile:
+    titre: "Ascension, premier dessin : une étoile"
+    quand: "Au-dessus de 75 % environ ; trois lignes à égale distance"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 8, y1: 50, x2: 92, y2: 50, largeur: 18.6}
+        - {forme: bande, x1: 29, y1: 13.6, x2: 71, y2: 86.4, largeur: 18.6}
+        - {forme: bande, x1: 71, y1: 13.6, x2: 29, y2: 86.4, largeur: 18.6}
+      roles: {tank: [[50, 13], [46, 88]], soin: [[56, 88], [51, 79]], dps: [[18, 31.5], [82, 31.5], [18, 68.5], [82, 68.5]]}
+    consignes:
+      tank: {long: "Ascension (Soar) : trois lignes partent de Zurvan, sortez-en. Trois copies partent dans ces directions, puis traversent toute l'arène. Si les trois lignes sont à égale distance, il reste six parts sûres au bord. Les six joueurs qui ne sont pas soigneurs portent un grand cercle, Hallebarde de flammes (Flaming Halberd) : une part chacun, à convenir avant. Personne ne doit prendre deux cercles.", court: "Votre part, au bord, seul"}
+      soin: {long: "Ascension (Soar) : trois lignes partent de Zurvan, puis trois copies traversent l'arène dans leur prolongement. Vous ne portez pas de cercle, mais il n'y a pas assez de place pour les éviter tous : mettez-vous dans celui d'un seul joueur, convenu d'avance, et jamais dans deux. Protection de groupe avant, soin de groupe aussitôt après. Certains groupes empilent plutôt les deux tanks et vous laissent une part libre.", court: "Dans un seul cercle, pas deux"}
+      dps: {long: "Ascension (Soar) : trois lignes partent de Zurvan, sortez-en. Trois copies partent dans ces directions, puis traversent toute l'arène. Si les trois lignes sont à égale distance, il reste six parts sûres au bord. Tanks et DPS portent un grand cercle, Hallebarde de flammes (Flaming Halberd) : une part chacun, à convenir avant. Un groupe assez fort pour passer vite sous 75 % de sa vie ne verra pas cette attaque ici.", court: "Votre part, au bord, seul"}
+
+  extreme-moities:
+    titre: "Ascension, second dessin : deux moitiés"
+    quand: "Au-dessus de 75 % environ ; trois lignes resserrées"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 8, y1: 50, x2: 92, y2: 50, largeur: 18.6}
+        - {forme: bande, x1: 11, y1: 34, x2: 89, y2: 66, largeur: 18.6}
+        - {forme: bande, x1: 11, y1: 66, x2: 89, y2: 34, largeur: 18.6}
+      roles: {tank: [[50, 12], [46, 88]], soin: [[56, 88], [51, 79]], dps: [[24, 21], [76, 21], [24, 79], [76, 79]]}
+    consignes:
+      tank: {long: "Si les trois lignes d'Ascension (Soar) sont resserrées le long d'un même axe, l'arène est coupée en deux moitiés sûres. Trois porteurs de cercle dans une moitié, trois dans l'autre, bien écartés le long du bord. L'axe change d'une fois à l'autre : le schéma le montre d'est en ouest. Décalez-vous à partir de votre place habituelle.", court: "Trois par moitié, écartés au bord"}
+      soin: {long: "Si les trois lignes d'Ascension (Soar) sont resserrées le long d'un même axe, l'arène est coupée en deux moitiés sûres. L'axe change d'une fois à l'autre : le schéma le montre d'est en ouest. Même règle que pour l'étoile : mettez-vous dans le cercle d'un seul joueur, jamais dans deux, puis soignez tout le groupe.", court: "Dans un seul cercle, pas deux"}
+      dps: {long: "Si les trois lignes d'Ascension (Soar) sont resserrées le long d'un même axe, l'arène est coupée en deux moitiés sûres. Trois porteurs de cercle dans une moitié, trois dans l'autre, bien écartés le long du bord. L'axe change d'une fois à l'autre : le schéma le montre d'est en ouest. Décalez-vous à partir de votre place habituelle.", court: "Trois par moitié, écartés au bord"}
+
+  extreme-plongeon:
+    titre: "Un soigneur au centre avec tous, l'autre seul"
+    quand: "Juste après les grands cercles de feu"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 85, r: 15}
+      surs: [{x: 50, y: 48, r: 13}]
+      roles: {tank: [[45.5, 39], [54.5, 39]], soin: [[50, 48], [50, 85]], dps: [[41, 48], [59, 48], [45.5, 57], [54.5, 57]]}
+    consignes:
+      tank: {long: "Un soigneur reçoit la marque de regroupement, Plongeon du démon (Demonic Dive) : rejoignez-le au centre, tout le groupe partage. L'autre soigneur porte une marque orange, Flamme froide (Cool Flame) : il doit rester seul, ne vous trompez pas de soigneur. Évitez les flaques de feu en revenant.", court: "Au centre, avec le soigneur marqué"}
+      soin: {long: "Vous êtes tous les deux visés. Marque de regroupement, Plongeon du démon (Demonic Dive) : allez au centre, tout le groupe vient partager. Marque orange, Flamme froide (Cool Flame) : éloignez-vous de tout le monde, hors des flaques de feu, et encaissez seul. Convenez à l'avance de l'endroit où ira le soigneur isolé.", court: "Regroupement : centre. Orange : seul"}
+      dps: {long: "Un soigneur reçoit la marque de regroupement, Plongeon du démon (Demonic Dive) : rejoignez-le au centre, tout le groupe partage. L'autre soigneur porte une marque orange, Flamme froide (Cool Flame) : il doit rester seul, ne le suivez pas. Évitez les flaques de feu en revenant.", court: "Au centre, avec le soigneur marqué"}
+
+  extreme-griffe:
+    titre: "Griffe du démon : le tank part, on fait la file"
+    quand: "Après le regroupement"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 22}
+      dangers:
+        - {forme: bande, x1: 50, y1: 24, x2: 50, y2: 84, largeur: 18.6}
+      fleches: [[64, 32, 64, 78]]
+      roles: {tank: [[50, 82], [50, 34]], soin: [[45.5, 62], [54.5, 62]], dps: [[45.5, 44], [54.5, 44], [45.5, 53], [54.5, 53]]}
+    consignes:
+      tank: {long: "Tank principal : Griffe du démon (the Demon's Claw) vous projette d'environ une demi-arène et vous étourdit. À l'incantation, passez du côté du groupe, collé à Zurvan : vous serez projeté derrière les autres, sans toucher le bord mortel. Second tank : placez-vous aussitôt en tête de file, tout près de Zurvan, avec une protection. Canon plasma (Wave Cannon) suit la ligne, et le premier prend le plus. Autre méthode : le tank principal encaisse seul, avec une action d'invulnérabilité.", court: "L'un est projeté, l'autre en tête"}
+      soin: {long: "Le tank principal est projeté et étourdi par Griffe du démon (the Demon's Claw), puis Canon plasma (Wave Cannon) part en ligne vers lui. Entrez dans cette ligne avec le groupe, vers le milieu, jamais en tête : la place du premier revient au second tank. Soignez le tank projeté, il a pris un gros coup et subit plus de dégâts magiques.", court: "Au milieu de la file, soignez le tank"}
+      dps: {long: "Le tank principal est projeté et étourdi par Griffe du démon (the Demon's Claw), puis Canon plasma (Wave Cannon) part en ligne vers lui. Entrez dans cette ligne avec le groupe pour partager les dégâts, vers le milieu, derrière le second tank : le premier de la file prend le plus et peut en mourir.", court: "Dans la file, derrière le second tank"}
+
+  extreme-mordante:
+    titre: "Hallebarde mordante : vite dans son dos"
+    quand: "Une fois la glace apparue, puis au hasard"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema: *mordante
+    consignes:
+      tank: {long: "Vers 75 % de sa vie, Zurvan s'installe au centre, sur une plaque de glace qui blesse et ralentit : contournez-la toujours. Hallebarde mordante (Biting Halberd) vise un autre joueur que vous et frappe toute l'arène, sauf son dos. Dans l'idéal, le groupe est à l'opposé de vous, et vous êtes déjà du bon côté. L'attaque passée, repartez face à lui, loin des autres : Métaillade (Metal Cutter) continue.", court: "Dans son dos, puis de nouveau en face"}
+      soin: {long: "Vers 75 % de sa vie, Zurvan s'installe au centre, sur une plaque de glace qui blesse et ralentit : contournez-la toujours. Hallebarde mordante (Biting Halberd) vise un DPS ou un soigneur et frappe toute l'arène, sauf son dos. S'il vous regarde, il faut faire tout le tour : partez dès le début de l'incantation, cinq secondes.", court: "Faites le tour, dans son dos"}
+      dps: {long: "Vers 75 % de sa vie, Zurvan s'installe au centre, sur une plaque de glace qui blesse et ralentit : contournez-la toujours. Hallebarde mordante (Biting Halberd) vise un DPS ou un soigneur et frappe toute l'arène, sauf son dos. S'il vous regarde, il faut faire tout le tour : partez dès le début de l'incantation, cinq secondes.", court: "Faites le tour, dans son dos"}
+
+  extreme-croix:
+    titre: "Croix du sud : un quart de tour, tous ensemble"
+    quand: "Juste après la Hallebarde mordante"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 72, r: 11}
+      fleches: [[40, 76, 27, 64], [60, 76, 73, 64]]
+      roles: {tank: [[70, 50], [31, 42]], soin: [[31, 51], [22, 46]], dps: [[22, 55], [30, 60], [13, 50], [22, 37]]}
+    consignes:
+      tank: {long: "Rejoignez le groupe derrière Zurvan et ne bougez plus pendant l'incantation de Croix du sud (Southern Cross). Dès qu'elle est finie, partez : la glace éclate là où vous étiez. Le tank principal va du côté opposé au groupe, car Métaillade (Metal Cutter) le vise aussitôt. Le second tank suit le groupe.", court: "Fin du sort : à l'opposé du groupe"}
+      soin: {long: "Tous serrés derrière Zurvan pendant l'incantation de Croix du sud (Southern Cross) : le jeu retient votre place à la fin du sort, sans rien montrer au sol. Dès que l'incantation est finie, faites un quart de tour autour de lui, tous ensemble, dans le sens des aiguilles d'une montre. Partir trop tôt disperse la glace.", court: "Fin du sort : un quart de tour"}
+      dps: {long: "Tous serrés derrière Zurvan pendant l'incantation de Croix du sud (Southern Cross) : le jeu retient votre place à la fin du sort, sans rien montrer au sol. Dès que l'incantation est finie, faites un quart de tour autour de lui, tous ensemble, dans le sens des aiguilles d'une montre. Partir trop tôt disperse la glace.", court: "Fin du sort : un quart de tour"}
+
+  extreme-cyclictite:
+    titre: "Au hasard, Cyclictite : près de lui"
+    quand: "Après la Croix du sud, une attaque sur trois possibles"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema: *cyclictite
+    consignes:
+      tous: {long: "Après la Croix du sud, Zurvan choisit au hasard entre trois attaques, sans marque au sol : lisez le nom de l'incantation. Hallebarde mordante (Biting Halberd) : dans son dos. Pointe de queue (Tail End) : au bord. Cyclictite (Ciclicle) : un anneau qui couvre tout sauf ses abords ; rapprochez-vous, juste au bord de la glace, sans marcher dessus. Retenez les trois : elles reviennent jusqu'à la fin.", court: "Cyclictite : collés à lui"}
+
+  extreme-queue:
+    titre: "Au hasard, Pointe de queue : au bord"
+    quand: "Après la Croix du sud, une attaque sur trois possibles"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema: *queue
+    consignes:
+      tous: {long: "Pointe de queue (Tail End) est un très grand cercle autour de Zurvan : éloignez-vous le plus possible. Si elle vous touche, elle vous repousse, et le bord de feu tue. Allez donc près du bord, sans le toucher. Pour retenir : Pointe de queue, on s'éloigne ; Cyclictite, on se rapproche ; Hallebarde mordante, on passe derrière.", court: "Pointe de queue : loin, sans le bord"}
+
+  extreme-vague-1:
+    titre: "Première vague : tout au même endroit"
+    quand: "Quand Zurvan quitte l'arène"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 20, etiquette: "volonté et muscles"}
+      roles: {tank: [[41, 14], [59, 14]], soin: [[42, 47], [58, 47]], dps: [[32, 35], [44, 37], [56, 37], [68, 35]]}
+    consignes:
+      tank: {long: "Zurvan part et la glace disparaît. Une jauge « Transcendance » se remplit : les trois vagues doivent être mortes avant 100, sinon son attaque ultime tue tout le groupe. Première vague, au nord : une volonté honnie (execrated will) et plusieurs petits muscles honnis (execrated thew). Un tank prend tout et les serre au même endroit.", court: "Prenez tout, bien serré"}
+      soin: {long: "Zurvan part et la glace disparaît. Une jauge « Transcendance » se remplit : les trois vagues doivent être mortes avant 100, sinon son attaque ultime tue tout le groupe. La première vague arrive au nord. Un tank prend tous les ennemis : soignez-le, et attaquez dès que vous le pouvez.", court: "Soignez le tank, attaquez aussi"}
+      dps: {long: "Zurvan part et la glace disparaît. Une jauge « Transcendance » se remplit : les trois vagues doivent être mortes avant 100, sinon son attaque ultime tue tout le groupe. La première vague arrive au nord : laissez un tank réunir les ennemis, puis attaques de zone.", court: "Attaques de zone, vite"}
+
+  extreme-vague-2:
+    titre: "Deuxième vague : la malice, à l'est"
+    quand: "Après la première vague"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      objets:
+        - {x: 15, y: 40, etiquette: "volonté"}
+        - {x: 15, y: 60, etiquette: "volonté"}
+        - {x: 85, y: 50, etiquette: "malice"}
+        - {x: 50, y: 86, etiquette: "ruse"}
+      roles: {tank: [[26, 40], [26, 60]], soin: [[65, 40], [65, 60]], dps: [[84, 38], [75, 42], [71, 50], [84, 66]]}
+    consignes:
+      tank: {long: "Deux volontés honnies (execrated will) à l'ouest : prenez-en une chacun. Elles frappent de plus en plus fort. Amenez-les au sud, près de la ruse honnie (execrated wile), pour que le groupe frappe tout ensemble ensuite. Tournez le dos à la ruse quand elle lance Peur méracydienne (Meracydian Fear) : sinon vous perdez le contrôle dix secondes.", court: "Une volonté chacun, dos à la ruse"}
+      soin: {long: "À l'est, la malice honnie (execrated wit) commence aussitôt Météore méracydien (Meracydian Meteor) : vingt secondes, puis défaite. Aidez les DPS à la tuer, en évitant les cercles au sol. Au sud, la ruse honnie (execrated wile) lance Peur méracydienne (Meracydian Fear) : ne la regardez pas à la fin du sort, sinon votre personnage court tout seul dix secondes, peut-être dans le feu.", court: "La malice ; ne regardez pas la ruse"}
+      dps: {long: "À l'est, la malice honnie (execrated wit) commence aussitôt Météore méracydien (Meracydian Meteor) : vingt secondes, puis défaite. Tous sur elle, tout de suite, en évitant les cercles au sol. Au sud, la ruse honnie (execrated wile) lance Peur méracydienne (Meracydian Fear) : tournez-lui le dos à la fin du sort. Pour la suite, les guides se contredisent : la ruse puis les volontés, ou l'inverse. Suivez votre groupe.", court: "La malice d'abord ; dos à la ruse"}
+
+  extreme-vague-3:
+    titre: "Troisième vague : la malice, à l'ouest"
+    quand: "Après la deuxième vague"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 14, etiquette: "ruse"}
+        - {x: 85, y: 50, etiquette: "muscles"}
+        - {x: 50, y: 86, etiquette: "volonté"}
+        - {x: 15, y: 50, etiquette: "malice"}
+      roles: {tank: [[50, 74], [74, 50]], soin: [[35, 40], [35, 60]], dps: [[16, 38], [25, 42], [29, 50], [16, 66]]}
+    consignes:
+      tank: {long: "L'un prend la volonté honnie (execrated will), au sud ; l'autre les muscles honnis (execrated thew), à l'est. Menez-les au nord, vers la ruse honnie (execrated wile), en lui tournant le dos quand elle lance Peur méracydienne (Meracydian Fear). Dès le dernier ennemi mort, Ahura Mazda (Ahura Mazda) blesse tout le groupe : posez une protection de groupe avant, car vous serez immobilisé.", court: "Sud et est, menés au nord"}
+      soin: {long: "La malice honnie (execrated wit) est cette fois à l'ouest : même urgence, elle meurt avant la fin de son sort. La ruse honnie (execrated wile) est au nord : ne la regardez pas. Dès le dernier ennemi mort, Ahura Mazda (Ahura Mazda) blesse tout le groupe : remontez tout le monde et posez vos protections avant, car vous serez immobilisé.", court: "Tous soignés avant le dernier mort"}
+      dps: {long: "La malice honnie (execrated wit) est cette fois à l'ouest : même urgence, tous sur elle. La ruse honnie (execrated wile) est au nord : tournez-lui le dos à la fin de son sort. Finissez les autres, réunis par les tanks. Dès le dernier mort, Ahura Mazda (Ahura Mazda) blesse tout le groupe : vérifiez que votre vie est pleine.", court: "La malice d'abord, à l'ouest"}
+
+  extreme-liens:
+    titre: "Un lien, une marque : restez avec votre partenaire"
+    quand: "Dernière partie, avant chaque Marque brisée"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    consignes:
+      tank: {long: "Quatre joueurs reçoivent Feu infini (Infinite Fire), quatre Glace infinie (Infinite Ice), et chacun est lié à un joueur de même marque. Trop loin, le lien devient violet et vous blesse tous les deux sans arrêt. Tank principal : votre partenaire doit rester près de Zurvan pour vous garder à portée ; ne vous éloignez pas. Canon plasma (Wave Cannon) vise aussitôt un joueur, à la marque bleue : laissez-lui un côté libre.", court: "Près de Zurvan, lien court"}
+      soin: {long: "Quatre joueurs reçoivent Feu infini (Infinite Fire), quatre Glace infinie (Infinite Ice), et chacun est lié à un joueur de même marque. Trop loin, le lien devient violet : c'est l'Agonie infinie (Infinite Anguish), qui blesse sans arrêt les deux joueurs jusqu'à ce qu'ils se rapprochent. Retenez votre marque et votre partenaire. Canon plasma (Wave Cannon) vise aussitôt un joueur : soignez-le ensuite.", court: "Lien violet : rapprochez-vous"}
+      dps: {long: "Quatre joueurs reçoivent Feu infini (Infinite Fire), quatre Glace infinie (Infinite Ice), et chacun est lié à un joueur de même marque. Trop loin, le lien devient violet : c'est l'Agonie infinie (Infinite Anguish), qui vous blesse tous les deux sans arrêt. Retenez votre marque. Si vous êtes lié au tank, restez collé à Zurvan. Marque bleue du Canon plasma (Wave Cannon) : sur son côté, comme avant, sans trop vous éloigner.", court: "Lien violet : rapprochez-vous"}
+
+  extreme-tyrfing:
+    titre: "Tyrfing sur le tank, puis Croix du sud"
+    quand: "Juste après le Canon plasma"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    consignes:
+      tank: {long: "Tyrfing (Tyrfing) : au moins cinq coups de suite, puis Méga Feu (Fire III), qui explose autour de vous. Prenez votre meilleure protection, et une plus forte la fois suivante : il ajoute un coup à chaque fois. Puis Croix du sud (Southern Cross), comme avant : derrière lui avec le groupe, puis à l'opposé du groupe. Il n'y a plus de glace : vous pouvez passer sous lui.", court: "Grosse protection ; plus fort ensuite"}
+      soin: {long: "Tyrfing (Tyrfing) frappe le tank au moins cinq fois de suite, puis finit par Méga Feu (Fire III), qui explose autour de lui. Bouclier avant, gros soins pendant ; il ajoute un coup à chaque fois. Ensuite Croix du sud (Southern Cross) : groupés derrière Zurvan jusqu'à la fin du sort, puis un quart de tour ensemble, dans le sens des aiguilles d'une montre.", court: "Soins du tank, puis quart de tour"}
+      dps: {long: "Tyrfing (Tyrfing) frappe le tank au moins cinq fois de suite, puis explose autour de lui : restez à distance, même si vous êtes son partenaire. Ensuite Croix du sud (Southern Cross) : groupés derrière Zurvan jusqu'à la fin du sort, puis un quart de tour ensemble, dans le sens des aiguilles d'une montre, sans casser votre lien.", court: "Loin du tank, puis quart de tour"}
+
+  extreme-marque-1:
+    titre: "Marque brisée, deux croix : puis dans son dos"
+    quand: "Zones groupées à l'ouest et à l'est"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 26, y: 34, etiquette: "glace"}
+        - {x: 26, y: 66, etiquette: "glace"}
+        - {x: 15, y: 50, etiquette: "feu"}
+        - {x: 37, y: 50, etiquette: "feu"}
+        - {x: 74, y: 34, etiquette: "feu"}
+        - {x: 74, y: 66, etiquette: "feu"}
+        - {x: 63, y: 50, etiquette: "glace"}
+        - {x: 85, y: 50, etiquette: "glace"}
+    consignes:
+      tous: {long: "Marque brisée (Broken Seal) : quatre zones de feu (rouges) et quatre de glace (bleues). Une zone chacun, de la couleur de votre marque, votre partenaire dans la zone d'en face. Une zone vide blesse tout le groupe et le rend plus fragile ; dans la mauvaise couleur, vous risquez de mourir. Un joueur ranimé n'a plus de marque. Pour savoir où aller, mettez deux paires à l'ouest et deux à l'est, une de chaque marque, avant l'incantation. Avec ce dessin, Hallebarde mordante (Biting Halberd) suit toujours : passez dans son dos.", court: "Votre couleur, puis dans son dos"}
+
+  extreme-marque-2:
+    titre: "Marque brisée, petit cercle : puis au bord"
+    quand: "Zones serrées autour de Zurvan"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 41, y: 29, etiquette: "glace"}
+        - {x: 29, y: 41, etiquette: "glace"}
+        - {x: 59, y: 29, etiquette: "feu"}
+        - {x: 71, y: 41, etiquette: "feu"}
+        - {x: 29, y: 59, etiquette: "feu"}
+        - {x: 41, y: 71, etiquette: "feu"}
+        - {x: 71, y: 59, etiquette: "glace"}
+        - {x: 59, y: 71, etiquette: "glace"}
+    consignes:
+      tous: {long: "Les huit zones forment un petit cercle autour de Zurvan, par paires de même couleur : prenez-en une avec votre partenaire. Avec ce dessin, Pointe de queue (Tail End) suit toujours : attendez que votre zone ait été frappée, puis courez vers le bord, sans le toucher.", court: "Votre couleur, puis au bord"}
+
+  extreme-marque-3:
+    titre: "Marque brisée, grand cercle : puis près de lui"
+    quand: "Zones près du bord de l'arène"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 41, y: 17, etiquette: "glace"}
+        - {x: 59, y: 17, etiquette: "glace"}
+        - {x: 18, y: 42, etiquette: "glace"}
+        - {x: 18, y: 58, etiquette: "glace"}
+        - {x: 82, y: 42, etiquette: "feu"}
+        - {x: 82, y: 58, etiquette: "feu"}
+        - {x: 41, y: 83, etiquette: "feu"}
+        - {x: 59, y: 83, etiquette: "feu"}
+    consignes:
+      tous: {long: "Les huit zones sont près du bord, par paires de même couleur : deux paires de glace d'un côté, deux de feu de l'autre. D'après un guide, prenez la paire de zones de votre couleur la plus proche de votre côté ; si elle est à l'opposé, passez par le nord ou le sud. Avec ce dessin, Cyclictite (Ciclicle) suit toujours : dès que votre zone a été frappée, revenez tout près de Zurvan.", court: "Votre couleur, puis près de lui"}
+
+  extreme-boucle:
+    titre: "La boucle, jusqu'à la limite de temps"
+    quand: "Après chaque deuxième Marque brisée"
+    fiab: V
+    source: "sources/game/instances-unite-de-contention-z1p9.md#contention-extreme"
+    consignes:
+      tank: {long: "Toutes les deux Marques brisées, l'enchaînement du début revient : Ascension (Soar), regroupement au centre, puis Griffe du démon (the Demon's Claw) et la file. Reprenez les mêmes places. Ensuite, nouveaux liens, et on recommence. Vers onze minutes, Zurvan commence une longue Hallebarde de flammes (Flaming Halberd) : si elle aboutit, c'est la défaite. Un guide garde la Transcendance (Limit Break) de tank pour cette Ascension.", court: "Ascension, Griffe, puis les liens"}
+      soin: {long: "Toutes les deux Marques brisées, l'enchaînement du début revient : Ascension (Soar), regroupement au centre, puis Griffe du démon (the Demon's Claw) et la file. Reprenez les mêmes places. Ensuite, nouveaux liens, et on recommence. Ranimez vite les morts : il faut huit joueurs marqués pour les huit zones. Vers onze minutes, une longue Hallebarde de flammes (Flaming Halberd) met fin au combat : c'est la défaite.", court: "Huit vivants avant chaque lien"}
+      dps: {long: "Toutes les deux Marques brisées, l'enchaînement du début revient : Ascension (Soar), regroupement au centre, puis Griffe du démon (the Demon's Claw) et la file. Reprenez les mêmes places. Ensuite, nouveaux liens, et on recommence. Vers onze minutes, Zurvan commence une longue Hallebarde de flammes (Flaming Halberd) : il doit mourir avant la fin de ce sort.", court: "Finissez-le avant onze minutes"}
