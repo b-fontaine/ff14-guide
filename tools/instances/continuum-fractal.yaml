@@ -1,0 +1,607 @@
+# Le Continuum fractal : donjon facultatif de Heavensward, niveau 60 (normal), et donjon facultatif de Stormblood,
+# niveau 70 (brutal), deux instances distinctes, aux boss et aux cartes différents.
+# Sources : sources/game/instances-continuum-fractal.md (continuum-noms, continuum-normal, continuum-brutal).
+# Normal : d'après le Console Games Wiki et GameSkinny (2015), rédigés différemment ; Gamer Escape reprend en grande
+# partie GameSkinny et ne compte à part que pour ce qu'il ajoute. Brutal : d'après le Console Games Wiki et Gamer
+# Escape, rédigés différemment. Aucune note de mise à jour officielle lue ne signale de changement de ces combats.
+# Pas de spoiler : la fiche nomme les boss comme le jeu les nomme et ne raconte rien de l'intrigue. Dans le brutal,
+# Sephirot, Sophia et Zurvan sont nommés parce que le jeu les annonce en plein combat, sans dire qui ils sont.
+# Quatre cartes pour le normal (a2d3/01 à 04), trois pour le brutal (a2d4/01 à 03), chacune ne montrant que sa
+# partie. Limite du format : un seul trajet, sur une seule carte. Normal : la deuxième carte, celle du premier boss
+# (`carte`) ; la première n'est qu'un petit hall d'entrée. Brutal : la deuxième carte, celle du deuxième boss.
+# Trajets posés à l'œil sur les cartes, d'après les repères nommés du jeu : « ? ».
+# Salles du brutal : nommées par les objectifs du jeu. Salles du normal : grandes salles que le jeu marque d'un
+# repère, d'après la carte et l'ordre du parcours : à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle (salle ronde de rayon 24 environ, ou carrée
+# de 26 à 74) ; la place, le nombre et la taille des zones ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: continuum-fractal
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 35
+    carte: "a2d3/02"
+    deblocage:
+      - {texte: "Donjon facultatif. Il faut avoir terminé l'épopée de Heavensward jusqu'à la quête « Les yeux rivés au ciel » (Heavensward).", fiab: V, source: "sources/game/instances-continuum-fractal.md#continuum-normal"}
+      - {quete: 67649}
+      - {texte: "Pas de Renforts pour ce donjon : il se fait avec d'autres joueurs, par l'outil de mission.", fiab: O, source: "sources/game/instances-continuum-fractal.md#continuum-normal"}
+      - {texte: "L'entrée est dans Azys Lla, d'après un guide.", fiab: R, source: "sources/game/instances-continuum-fractal.md#continuum-normal"}
+    trajet:
+      points:
+        - [48.1, 54.1]   # 0 départ supposé de cette carte : salle ronde du sud-ouest
+        - [50.3, 55.2]
+        - [52.6, 55.5]
+        - [54.6, 55.4]
+        - [56.4, 55.9]
+        - [57.6, 54.4]
+        - [57.0, 52.6]
+        - [56.8, 50.0]
+        - [56.4, 47.8]
+        - [56.1, 45.6]
+        - [55.2, 43.9]
+        - [53.6, 44.6]
+        - [51.0, 45.1]
+        - [48.6, 45.7]
+        - [46.0, 46.9]   # 14 Secteur d'exposition III : rayon fantomatique (salle supposée)
+        - [43.4, 48.7]
+        - [40.5, 50.3]   # 16 salle ronde du bout
+      consignes:
+        tous: "Le donjon a quatre cartes : un hall d'entrée, le pont d'exposition archéologique, le pont d'exposition polémologique et le pont de défense. Ce plan ne montre que la deuxième, avec le premier boss ; son tracé est lu sur la carte, sans guide pour le confirmer. Les objectifs du jeu donnent la suite : franchissez le pont archéologique et battez le rayon fantomatique, puis franchissez le pont polémologique et battez le minotaure. Au pont de défense, il faut activer trois unités, une par secteur de contrôle : violet, rouge, puis vert. Le dernier boss, le Conservateur, vient ensuite. Aucun guide lu ne décrit les ennemis qu'on croise en chemin."
+      fiab: "?"
+      source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    boss:
+      - id: rayon
+        nom: {fr: "rayon fantomatique", en: "Phantom Ray"}
+        # Secteur d'exposition III : salle ronde, centre 46, 46.9, rayon 1.95 de l'image a2d3/02. Supposée (« ? »).
+        salle: {x: 46.0, y: 46.9, cote: 8}
+        point: 14
+        phases: [rayon-tranchage, rayon-double, rayon-cercles, rayon-moulinet]
+      - id: minotaure
+        nom: {fr: "minotaure", en: "Minotaur"}
+        # Chambre d'incubation chimérique : salle ronde, centre 57.4, 46.4, rayon 1.95 de a2d3/03. Supposée (« ? »).
+        salle: {x: 57.4, y: 46.4, cote: 8, carte: "a2d3/03"}
+        phases: [mino-fauche, mino-swing, mino-cri, mino-incubateur]
+      - id: conservateur
+        nom: {fr: "Conservateur", en: "The Curator"}
+        # Salle de distorsion de la réalité : salle carrée, 48.1 à 52, de l'image a2d3/04. Supposée (« ? »).
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "a2d3/04"}
+        phases: [cons-sanctification, cons-alarums, cons-disciplinaire, cons-mines, cons-bombe, cons-graines]
+
+  brutal:
+    mission: 285
+    autre_instance: true
+    carte: "a2d4/02"
+    deblocage:
+      - {texte: "Donjon facultatif de Stormblood. Il faut avoir terminé la quête d'épopée « Tempête de sang » (Stormblood) et la version normale du Continuum fractal.", fiab: O, source: "sources/game/instances-continuum-fractal.md#continuum-brutal"}
+      - {quete: 68613}
+      - {texte: "Pas de Renforts pour cette version : elle se fait avec d'autres joueurs, par l'outil de mission.", fiab: O, source: "sources/game/instances-continuum-fractal.md#continuum-brutal"}
+      - {texte: "L'entrée est dans Azys Lla, d'après un guide.", fiab: R, source: "sources/game/instances-continuum-fractal.md#continuum-brutal"}
+    trajet:
+      points:
+        - [54.9, 54.6]   # 0 départ supposé de cette carte : salle ronde de l'est
+        - [52.6, 53.3]
+        - [50.8, 53.4]
+        - [49.3, 52.4]
+        - [47.7, 50.9]
+        - [48.2, 49.0]
+        - [47.3, 47.4]
+        - [45.6, 47.0]
+        - [44.2, 47.3]
+        - [42.4, 45.6]
+        - [40.8, 46.6]
+        - [39.9, 48.8]
+        - [40.0, 51.2]
+        - [41.2, 53.4]
+        - [43.2, 54.9]
+        - [44.8, 55.7]
+        - [44.7, 57.7]
+        - [43.4, 59.4]
+        - [40.0, 61.9]   # 18 Secteur d'exposition VIII : Ultima-guerrier
+        - [37.0, 61.9]
+        - [34.8, 61.9]
+        - [31.6, 61.9]   # 21 passage vers le groupe structural de la poupe (repère du jeu)
+      consignes:
+        tous: "Le donjon a trois parties, chacune avec sa carte et son boss. Ce plan ne montre que la deuxième, avec le deuxième boss ; son tracé est lu sur la carte et sur les repères du jeu, sans guide pour le confirmer. En chemin, d'après un guide, méfiez-vous surtout des minotaures et des chimères, plus dangereux que les ennemis ordinaires, surtout à plusieurs. Les minotaures lancent un grand coup devant eux qui repousse, sans zone dessinée au sol (Fauche de 11 tonz et Fauche de 16 tonz, 11-tonze et 16-tonze Swipe). Avant le premier boss, les chimères servomécaniques lancent Voix du dragon (The Dragon's Voice), un anneau qui paralyse. Après le deuxième, les protochimères lancent Voix du bélier (The Ram's Voice), un cercle autour d'elles qui inflige Gelure, et Souffle du lion (The Lion's Breath), un coup devant elles sans délai."
+        tank: "Tournez minotaures et chimères dos au groupe. Voix du dragon et Voix du bélier peuvent être interrompues : utilisez Interjection (Interject)."
+        soin: "Ne restez pas devant les minotaures ni les chimères."
+        dps: "Ne restez pas devant les minotaures ni les chimères. À distance physique, Écorche-tête (Head Graze) interrompt Voix du dragon et Voix du bélier."
+      fiab: "?"
+      source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    boss:
+      - id: drone-mere
+        nom: {fr: "drone mère", en: "Motherbit"}
+        # Salle de distorsion de la réalité : salle carrée, 48.1 à 52, de l'image a2d4/01.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "a2d4/01"}
+        phases: [drone-lignes, drone-citadelle, drone-gravite]
+      - id: ultima-guerrier
+        nom: {fr: "Ultima-guerrier", en: "The Ultima Warrior"}
+        # Secteur d'exposition VIII : salle ronde, centre 40, 61.9, rayon 1.95 de l'image a2d4/02.
+        salle: {x: 40.0, y: 61.9, cote: 8}
+        point: 18
+        phases: [guerrier-ethero, guerrier-citadelle, guerrier-exutoire, guerrier-sephirot, guerrier-geant, guerrier-sophia, guerrier-zurvan]
+      - id: ultima-monstre
+        nom: {fr: "Ultima-monstre", en: "The Ultima Beast"}
+        # Salle d'expérimentation : salle ronde, centre 50, 50, rayon 1.95 de l'image a2d4/03.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "a2d4/03"}
+        phases: [monstre-gestes, monstre-astre, monstre-colonne, monstre-brasier, monstre-ultima, monstre-fin]
+
+phases:
+  # --- normal : rayon fantomatique
+  rayon-tranchage:
+    titre: "Le gros coup sur le tank"
+    quand: "Plusieurs fois, de plus en plus fort"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    consignes:
+      tank: {long: "Tranchage rapide (Rapid Sever) : un gros coup sur vous, en quatre frappes d'après un guide. Lancez une action qui réduit les dégâts dès que l'incantation commence. D'après le même guide, il fait de plus en plus mal et finit par revenir deux fois de suite : gardez de quoi vous protéger pour la fin.", court: "Tranchage : réduisez les dégâts"}
+      soin: {long: "Tranchage rapide (Rapid Sever) : un gros coup sur le tank, en quatre frappes d'après un guide. Remontez ses PV au maximum avant, puis soignez-le aussitôt. D'après le même guide, il fait de plus en plus mal à mesure que le combat dure.", court: "Tranchage : tank au maximum de PV"}
+      dps: {long: "Tranchage rapide (Rapid Sever) ne vise que le tank : continuez à frapper. D'après un guide, les coups du boss montent avec le temps, donc plus le combat est court, plus il est facile.", court: "Continuez à frapper"}
+
+  rayon-double:
+    titre: "Devant et derrière, puis les deux côtés"
+    quand: "Tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 24}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 24}
+      surs: [{x: 38, y: 50, r: 4}, {x: 62, y: 50, r: 4}]
+      fleches: [[60, 48, 54, 41], [40, 52, 46, 59]]
+      roles: {tank: [[62, 48]], soin: [[36, 53]], dps: [[40, 48], [62, 53]]}
+    consignes:
+      tank: {long: "Double tranchage (Double Sever) : deux grands cônes partent en même temps, devant et derrière le boss, puis deux autres sur ses côtés. Placez-vous sur un côté, près de lui, et passez devant ou derrière dès que les premiers cônes ont explosé. Ne faites pas tourner le boss : chacun lit mieux les zones s'il reste dans la même direction.", court: "Un côté, puis devant ou derrière"}
+      soin: {long: "Double tranchage (Double Sever) : deux grands cônes partent en même temps, devant et derrière le boss, puis deux autres sur ses côtés. Placez-vous sur un côté, près de la limite d'un cône, et passez devant ou derrière dès que les premiers ont explosé.", court: "Un côté, puis devant ou derrière"}
+      dps: {long: "Double tranchage (Double Sever) : deux grands cônes partent en même temps, devant et derrière le boss, puis deux autres sur ses côtés. Placez-vous sur un côté, près de la limite d'un cône, et passez devant ou derrière dès que les premiers ont explosé. Plus vous êtes près du boss, moins vous avez à marcher.", court: "Un côté, puis devant ou derrière"}
+
+  rayon-cercles:
+    titre: "Les cercles en plus des cônes"
+    quand: "Une fois sur deux d'après un guide ; en avançant dans le combat d'après l'autre"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 24}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 24}
+        - {forme: cercle, x: 36, y: 46, r: 5}
+        - {forme: cercle, x: 41, y: 60, r: 5}
+        - {forme: cercle, x: 65, y: 42, r: 5}
+        - {forme: cercle, x: 68, y: 56, r: 5}
+      surs: [{x: 59, y: 50, r: 3}]
+      roles: {tank: [[58, 47]], soin: [[60, 53]], dps: [[42, 50], [57, 52]]}
+    consignes:
+      tous: {long: "Double tranchage (Double Sever) s'accompagne parfois de nombreux cercles au sol. Mettez-vous d'abord hors des cônes, puis cherchez un endroit sans cercle. D'après un guide, le boss gagne juste avant un bonus de dégâts qui s'accumule : ses coups font plus mal à chaque fois.", court: "Hors des cônes, puis hors des cercles"}
+
+  rayon-moulinet:
+    titre: "Le coup sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    consignes:
+      tank: {long: "Moulinet infernal (Atmospheric Displacement) blesse un peu tout le groupe et ne s'évite pas. Rien à faire de plus.", court: "Coup de groupe : rien à esquiver"}
+      soin: {long: "Moulinet infernal (Atmospheric Displacement) blesse un peu tout le groupe et ne s'évite pas. Remontez tout le monde avant le prochain gros coup sur le tank.", court: "Coup de groupe : soignez"}
+      dps: {long: "Moulinet infernal (Atmospheric Displacement) blesse un peu tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe : rien à esquiver"}
+
+  # --- normal : minotaure
+  mino-fauche:
+    titre: "11 tonz : le coup devant lui"
+    quand: "Pendant le combat ; aucune zone n'est dessinée au sol"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 13}
+      fleches: [[53, 41, 53, 58]]
+      roles: {tank: [[53, 41]], soin: [[50, 68]], dps: [[44, 58], [57, 60]]}
+    consignes:
+      tank: {long: "Fauche de 11 tonz (11-tonze Swipe) : un très gros coup devant le minotaure, qui repousse, sans zone dessinée au sol. Lisez le nom de l'attaque dans sa barre d'incantation : à « 11 tonz », passez à travers lui pour finir dans son dos. D'après un guide, reculer ne suffit pas.", court: "11 tonz : passez derrière lui"}
+      soin: {long: "Fauche de 11 tonz (11-tonze Swipe) : un très gros coup devant le minotaure, qui repousse, sans zone dessinée au sol. Ne passez jamais devant lui. Si le tank est touché, il perd beaucoup de PV : soignez-le aussitôt.", court: "11 tonz : jamais devant lui"}
+      dps: {long: "Fauche de 11 tonz (11-tonze Swipe) : un très gros coup devant le minotaure, qui repousse, sans zone dessinée au sol. Restez derrière lui. Le tank peut le traverser pour l'éviter : gardez un œil sur la direction du boss.", court: "11 tonz : jamais devant lui"}
+
+  mino-swing:
+    titre: "111 tonz : le coup tout autour"
+    quand: "Pendant le combat ; aucune zone n'est dessinée au sol"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14}
+      fleches: [[50, 40, 50, 31], [42, 55, 34, 60], [58, 55, 66, 60]]
+      roles: {tank: [[50, 40]], soin: [[50, 69]], dps: [[42, 55], [58, 55]]}
+    consignes:
+      tank: {long: "Swing de 111 tonz (111-tonze Swing) : un coup tout autour du minotaure, qui repousse, sans zone dessinée au sol. À « 111 tonz » dans sa barre d'incantation, éloignez-vous de lui, puis revenez.", court: "111 tonz : éloignez-vous"}
+      soin: {long: "Swing de 111 tonz (111-tonze Swing) : un coup tout autour du minotaure, qui repousse, sans zone dessinée au sol. Restez loin de lui et soignez ceux qui n'ont pas eu le temps de s'écarter.", court: "111 tonz : restez loin"}
+      dps: {long: "Swing de 111 tonz (111-tonze Swing) : un coup tout autour du minotaure, qui repousse, sans zone dessinée au sol. Au corps à corps, éloignez-vous dès que vous lisez « 111 tonz » dans sa barre d'incantation, puis revenez.", court: "111 tonz : éloignez-vous"}
+
+  mino-cri:
+    titre: "Le cri, les charges, puis la grande taillade"
+    quand: "Après le cri"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 50, y: 34}
+      dangers:
+        - {forme: cone, x: 50, y: 34, angle: 180, ouverture: 60, rayon: 40}
+      fleches: [[48, 54, 34, 52], [54, 58, 66, 54]]
+      roles: {tank: [[42, 32]], soin: [[48, 54]], dps: [[54, 58], [60, 36]]}
+    consignes:
+      tous: {long: "Cri désorientant (Disorienting Groan) blesse un peu tout le monde et repousse. Le minotaure fonce ensuite d'un joueur à l'autre (Charge, Zoom In) : chaque choc blesse et repousse. Il finit par Taillade de 10 tonz (10-tonze Slash), un coup devant lui qui traverse toute la salle. Dès qu'il s'arrête, regardez où il est tourné et allez sur son côté ou dans son dos.", court: "Après les charges : pas devant lui"}
+
+  mino-incubateur:
+    titre: "1111 tonz : ouvrir un incubateur"
+    quand: "Quand il commence sa longue incantation"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 34, y: 34, etiquette: "tube"}
+        - {x: 66, y: 34, etiquette: "tube"}
+        - {x: 34, y: 66, etiquette: "tube"}
+        - {x: 66, y: 66, etiquette: "tube"}
+      fleches: [[58, 60, 64, 64]]
+      roles: {tank: [[50, 40]], soin: [[58, 60]], dps: [[43, 56], [38, 60]]}
+    consignes:
+      tank: {long: "Swing de 1111 tonz (1111-tonze Swing) frappe toute la salle, un coup mortel d'après un guide. Pendant son incantation, un joueur doit ouvrir un des quatre incubateurs chimériques (Biomass Incubator), les tubes autour de la salle : la créature qui en sort, un chaouabti usé (Flawed Shabti), détourne le minotaure et coupe son attaque. Si personne n'y va, allez-y vous-même. Aidez ensuite à tuer la créature.", court: "1111 tonz : un tube, puis la créature"}
+      soin: {long: "Swing de 1111 tonz (1111-tonze Swing) frappe toute la salle, un coup mortel d'après un guide. Pendant son incantation, cliquez sur un des quatre incubateurs chimériques (Biomass Incubator), les tubes autour de la salle : c'est souvent le rôle du soigneur ou d'un joueur à distance. La créature qui en sort, un chaouabti usé (Flawed Shabti), détourne le minotaure et coupe son attaque. Le groupe doit la tuer aussitôt.", court: "1111 tonz : ouvrez un tube"}
+      dps: {long: "Swing de 1111 tonz (1111-tonze Swing) frappe toute la salle, un coup mortel d'après un guide. Pendant son incantation, un joueur, souvent à distance, clique sur un des quatre incubateurs chimériques (Biomass Incubator), les tubes autour de la salle. La créature qui en sort, un chaouabti usé (Flawed Shabti), détourne le minotaure et coupe son attaque : tuez-la tout de suite.", court: "1111 tonz : un tube, puis la créature"}
+
+  # --- normal : Conservateur
+  cons-sanctification:
+    titre: "Le coup devant lui"
+    quand: "Pendant tout le combat"
+    fiab: R
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 38, y: 38}
+      dangers:
+        - {forme: cone, x: 38, y: 38, angle: 315, ouverture: 90, rayon: 14}
+      roles: {tank: [[31, 31]], soin: [[56, 60]], dps: [[44, 48], [49, 42]]}
+    consignes:
+      tank: {long: "Sanctification (Sanctification) frappe en cône devant le Conservateur. Un guide conseille de le tenir dans un coin de la salle, tourné vers le mur, le groupe derrière lui. Changez de coin si des mines tombent près de vous. Attendez-vous à de gros dégâts magiques.", court: "Dans un coin, dos au groupe"}
+      soin: {long: "Sanctification (Sanctification) frappe en cône devant le Conservateur : restez derrière lui et soignez le tank, qui reçoit de gros dégâts magiques. Sombre miracle (Unholy) blesse un peu tout le groupe et ne s'évite pas.", court: "Derrière le boss ; soignez le tank"}
+      dps: {long: "Sanctification (Sanctification) frappe en cône devant le Conservateur : restez derrière lui. Sombre miracle (Unholy) blesse un peu tout le groupe et ne s'évite pas.", court: "Restez derrière le boss"}
+
+  cons-alarums:
+    titre: "Les petits automates qui salissent le sol"
+    quand: "Régulièrement, de plus en plus nombreux d'après un guide"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 38, y: 38}
+      dangers:
+        - {forme: bande, x1: 58, y1: 26, x2: 58, y2: 42, largeur: 8}
+        - {forme: bande, x1: 74, y1: 62, x2: 58, y2: 62, largeur: 8}
+      objets:
+        - {x: 58, y: 42, etiquette: "alarum"}
+        - {x: 58, y: 62, etiquette: "alarum"}
+      fleches: [[48, 48, 54, 44], [48, 58, 54, 61]]
+      roles: {tank: [[31, 31]], soin: [[40, 62]], dps: [[48, 48], [48, 58]]}
+    consignes:
+      tank: {long: "Des alarums mécaniques (Clockwork Alarum) apparaissent au bord de la salle et avancent lentement. Chaque case où ils passent devient dangereuse. Gardez le Conservateur sur vous, loin des cases touchées, pendant que les autres les tuent.", court: "Loin des cases touchées"}
+      soin: {long: "Des alarums mécaniques (Clockwork Alarum) apparaissent au bord de la salle et avancent lentement. Chaque case où ils passent devient dangereuse : ne marchez pas dessus. Si la vie de chacun est haute, aidez à les tuer.", court: "Évitez leurs cases ; aidez à les tuer"}
+      dps: {long: "Des alarums mécaniques (Clockwork Alarum) apparaissent au bord de la salle et avancent lentement. Chaque case où ils passent devient dangereuse. Lâchez le Conservateur et tuez-les tout de suite, sans marcher sur les cases touchées : plus ils avancent, moins il reste de place.", court: "Tuez les alarums tout de suite"}
+
+  cons-disciplinaire:
+    titre: "Les cases allumées"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 38, y: 38}
+      dangers:
+        - {forme: bande, x1: 42, y1: 46, x2: 42, y2: 54, largeur: 8}
+        - {forme: bande, x1: 50, y1: 54, x2: 50, y2: 62, largeur: 8}
+        - {forme: bande, x1: 58, y1: 46, x2: 58, y2: 54, largeur: 8}
+        - {forme: bande, x1: 50, y1: 38, x2: 50, y2: 46, largeur: 8}
+      surs: [{x: 50, y: 50, r: 3.5}]
+      fleches: [[57, 50, 52, 50]]
+      roles: {tank: [[31, 31]], soin: [[50, 50]], dps: [[42, 42], [57, 50]]}
+    consignes:
+      tous: {long: "Disciplinaire (The Educator) allume des cases du sol, qui explosent peu après et font très mal. Allez sur une case éteinte, sans passer sur une mine ni sur une case touchée par un alarum.", court: "Allez sur une case éteinte"}
+
+  cons-mines:
+    titre: "Les mines"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 38, y: 38}
+      dangers:
+        - {forme: cercle, x: 46, y: 58, r: 4}
+        - {forme: cercle, x: 62, y: 46, r: 4}
+        - {forme: cercle, x: 30, y: 54, r: 4}
+      roles: {tank: [[31, 31]], soin: [[56, 60]], dps: [[44, 46], [50, 40]]}
+    consignes:
+      tank: {long: "Des mines se posent sur des cases au hasard. Ne marchez pas dessus : d'après un guide, elles blessent, repoussent et infligent Vulnérabilité augmentée, qui s'accumule. Si elles tombent près du Conservateur, déplacez-le pour dégager la place de ceux qui frappent de près. D'après le même guide, Disciplinaire les fait disparaître.", court: "Pas sur les mines ; déplacez le boss"}
+      soin: {long: "Des mines se posent sur des cases au hasard. Ne marchez pas dessus : d'après un guide, elles blessent, repoussent et infligent Vulnérabilité augmentée, qui s'accumule. D'après le même guide, Disciplinaire les fait disparaître.", court: "Ne marchez pas sur les mines"}
+      dps: {long: "Des mines se posent sur des cases au hasard. Ne marchez pas dessus : d'après un guide, elles blessent, repoussent et infligent Vulnérabilité augmentée, qui s'accumule. D'après le même guide, Disciplinaire les fait disparaître.", court: "Ne marchez pas sur les mines"}
+
+  cons-bombe:
+    titre: "La bombe sur un joueur"
+    quand: "De temps en temps, sur un joueur au hasard"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 38, y: 38}
+      dangers:
+        - {forme: cercle, x: 60, y: 62, r: 9}
+      roles: {tank: [[31, 31]], soin: [[44, 60]], dps: [[60, 62], [48, 42]]}
+    consignes:
+      tank: {long: "Bombe magismologique (Aetherochemical Explosive) met Magismobombe sur un joueur au hasard : de gros dégâts à intervalles réguliers. Le soigneur la retire. D'après un guide, elle repousse aussi les voisins : ne restez pas près du joueur touché.", court: "Loin du joueur touché"}
+      soin: {long: "Bombe magismologique (Aetherochemical Explosive) met Magismobombe sur un joueur au hasard : de gros dégâts à intervalles réguliers. Retirez-la tout de suite avec Guérison (Esuna). D'après un guide, elle repousse aussi les voisins, ce qui peut les pousser sur une mine ou une case dangereuse.", court: "Guérison tout de suite"}
+      dps: {long: "Bombe magismologique (Aetherochemical Explosive) met Magismobombe sur un joueur au hasard : de gros dégâts à intervalles réguliers. Le soigneur la retire. Si c'est vous, écartez-vous des autres en attendant : d'après un guide, elle repousse les voisins.", court: "Touché : à l'écart des autres"}
+
+  cons-graines:
+    titre: "Les cercles sous les joueurs"
+    quand: "À partir de la moitié de sa vie, d'après un guide"
+    fiab: R
+    source: "sources/game/instances-continuum-fractal.md#continuum-normal"
+    schema:
+      boss: {x: 38, y: 38}
+      dangers:
+        - {forme: cercle, x: 56, y: 60, r: 6}
+        - {forme: cercle, x: 50, y: 42, r: 6}
+      fleches: [[56, 60, 65, 63], [50, 42, 58, 45]]
+      roles: {tank: [[31, 31]], soin: [[56, 60]], dps: [[50, 42], [40, 52]]}
+    consignes:
+      tous: {long: "Graines des rivières (Seed of the Rivers) : des cercles s'allument sous des joueurs. Sortez-en, en regardant où vous mettez les pieds : pas sur une mine ni sur une case dangereuse.", court: "Sortez du cercle, sans toucher de mine"}
+
+  # --- brutal : drone mère
+  drone-lignes:
+    titre: "Les drones qui tirent en ligne"
+    quand: "Après Charge éléctro-chimique, une fois sur deux d'après un guide"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 30, y1: 30, x2: 68, y2: 72, largeur: 5}
+        - {forme: bande, x1: 72, y1: 34, x2: 28, y2: 62, largeur: 5}
+      objets:
+        - {x: 30, y: 30, etiquette: "drone"}
+        - {x: 72, y: 34, etiquette: "drone"}
+      fleches: [[60, 63, 66, 57], [36, 57, 32, 48]]
+      roles: {tank: [[50, 38]], soin: [[60, 63]], dps: [[36, 57], [50, 60]]}
+    consignes:
+      tank: {long: "Charge éléctro-chimique (Electrochemical Transfer) réveille les petits drones, qui se dispersent dans la salle. On ne peut pas les attaquer. Certains tirent de longues lignes sur des joueurs : sortez-en par le côté. D'après un guide, d'autres tirent plusieurs fois sur vous : protégez-vous.", court: "Hors des lignes ; protégez-vous"}
+      soin: {long: "Charge éléctro-chimique (Electrochemical Transfer) réveille les petits drones, qui se dispersent dans la salle. On ne peut pas les attaquer. Certains tirent de longues lignes sur des joueurs : sortez-en par le côté. D'après un guide, d'autres tirent plusieurs fois sur le tank : soignez-le.", court: "Hors des lignes ; soignez le tank"}
+      dps: {long: "Charge éléctro-chimique (Electrochemical Transfer) réveille les petits drones, qui se dispersent dans la salle. On ne peut pas les attaquer. Certains tirent de longues lignes sur des joueurs : sortez-en par le côté et continuez à frapper le drone mère.", court: "Sortez des lignes par le côté"}
+
+  drone-citadelle:
+    titre: "La moitié de la salle"
+    quand: "Quand les drones s'alignent avec le boss"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 62, y1: 26, x2: 62, y2: 74, largeur: 24}
+      surs: [{x: 38, y: 50, r: 10}]
+      objets:
+        - {x: 50, y: 30, etiquette: "drone"}
+        - {x: 50, y: 40, etiquette: "drone"}
+        - {x: 50, y: 60, etiquette: "drone"}
+        - {x: 50, y: 70, etiquette: "drone"}
+      fleches: [[56, 45, 44, 45], [56, 56, 44, 56]]
+      roles: {tank: [[43, 45]], soin: [[38, 54]], dps: [[56, 45], [56, 56]]}
+    consignes:
+      tous: {long: "Casse-citadelle (Citadel Buster) : les drones s'alignent avec le drone mère et coupent la salle en deux, tous tournés du même côté. Ils vont frapper toute cette moitié, très fort. Tenez-vous près du boss dès qu'ils s'alignent, regardez où ils sont tournés et passez derrière eux tout de suite. À mi-incantation, le sol sous les drones devient dangereux : le toucher blesse et vous repousse. Si la ligne est déjà là, ne la traversez plus.", court: "Derrière les drones, tout de suite"}
+
+  drone-gravite:
+    titre: "Le grand cercle et sa flaque"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 62, r: 8}
+      fleches: [[36, 62, 47, 66]]
+      roles: {tank: [[50, 38]], soin: [[36, 62]], dps: [[60, 56], [60, 46]]}
+    consignes:
+      tank: {long: "Gravité allagoise (Allagan Gravity) : un grand cercle s'allume sous un joueur et laisse une flaque noire. Sortez du cercle, puis ne marchez pas dans la flaque : elle explose et inflige Pesanteur, qui ralentit.", court: "Hors du cercle, puis de la flaque"}
+      soin: {long: "Gravité allagoise (Allagan Gravity) : un grand cercle s'allume sous un joueur et laisse une flaque noire. Sortez du cercle, puis ne marchez pas dans la flaque : elle explose et inflige Pesanteur, qui ralentit. Retirez Pesanteur avec Guérison (Esuna) : un joueur ralenti n'aura pas le temps d'éviter Casse-citadelle.", court: "Flaque : Guérison sur le ralenti"}
+      dps: {long: "Gravité allagoise (Allagan Gravity) : un grand cercle s'allume sous un joueur et laisse une flaque noire. Sortez du cercle, puis ne marchez pas dans la flaque : elle explose et inflige Pesanteur, qui ralentit.", court: "Hors du cercle, puis de la flaque"}
+
+  # --- brutal : Ultima-guerrier
+  guerrier-ethero:
+    titre: "Le coup sur le tank et ses voisins"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 40, r: 9}
+      roles: {tank: [[50, 40]], soin: [[50, 68]], dps: [[41, 58], [59, 58]]}
+    consignes:
+      tank: {long: "Éthéroplasma (Aetheroplasm) : un gros coup sur vous, qui touche aussi vos voisins. Réduisez les dégâts et tenez-vous à l'écart du groupe.", court: "Réduisez les dégâts, à l'écart"}
+      soin: {long: "Éthéroplasma (Aetheroplasm) : un gros coup sur le tank, qui touche aussi ses voisins. Ne restez pas près de lui et soignez-le aussitôt.", court: "Loin du tank ; soignez-le"}
+      dps: {long: "Éthéroplasma (Aetheroplasm) : un gros coup sur le tank, qui touche aussi ses voisins. Frappez le boss par-derrière, loin du tank.", court: "Loin du tank"}
+
+  guerrier-citadelle:
+    titre: "Le tir droit devant lui"
+    quand: "Tout au long du combat ; aucune zone n'est dessinée au sol d'après un guide"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 65, y2: 66, largeur: 7}
+      fleches: [[59, 60, 66, 53]]
+      roles: {tank: [[50, 38]], soin: [[59, 60]], dps: [[41, 57], [40, 46]]}
+    consignes:
+      tous: {long: "Casse-citadelle (Citadel Buster) : le boss se tourne vers un joueur au hasard, puis tire en ligne droite devant lui. Regardez où il est tourné et écartez-vous sur le côté. Être touché augmente les dégâts que vous recevrez ensuite, pendant une minute d'après un guide.", court: "S'il vous regarde : pas de côté"}
+
+  guerrier-exutoire:
+    titre: "Le souffle qui repousse"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      fleches: [[50, 40, 50, 29], [42, 57, 34, 63], [58, 57, 66, 63], [50, 61, 50, 72]]
+      roles: {tank: [[50, 40]], soin: [[50, 61]], dps: [[42, 57], [58, 57]]}
+    consignes:
+      tank: {long: "Exutoire à céruleum (Ceruleum Vent) blesse tout le groupe et repousse loin. Il ne s'évite pas. Reprenez votre place aussitôt.", court: "Repoussé : revenez vite"}
+      soin: {long: "Exutoire à céruleum (Ceruleum Vent) blesse tout le groupe et repousse loin. Il ne s'évite pas. Soignez tout le monde après.", court: "Repoussé : soignez le groupe"}
+      dps: {long: "Exutoire à céruleum (Ceruleum Vent) blesse tout le groupe et repousse loin. Il ne s'évite pas. Reprenez votre place aussitôt.", court: "Repoussé : revenez vite"}
+
+  guerrier-sephirot:
+    titre: "Sephirot : les cercles verts à poser au bord"
+    quand: "Quand le jeu annonce Sephirot, après Éther primordial"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 65, r: 5}
+        - {forme: cercle, x: 45, y: 70, r: 5}
+        - {forme: cercle, x: 55, y: 70, r: 5}
+        - {forme: cercle, x: 64, y: 65, r: 5}
+      surs: [{x: 50, y: 38, r: 8}]
+      fleches: [[45, 68, 47, 45], [55, 68, 53, 45]]
+      roles: {tank: [[36, 65]], soin: [[45, 70]], dps: [[55, 70], [64, 65]]}
+    consignes:
+      tous: {long: "Éther primordial (Primordial Aether) relie le boss à l'une des trois images vertes autour de la salle : il en imite les pouvoirs. Avec Sephirot, chaque joueur reçoit une grande marque verte. Allez au bord de la salle avant qu'elle éclate (Ratzon) : elle laisse sous vous une boule verte qui grossit beaucoup. Un guide conseille de les poser pas trop loin les unes des autres, pour garder de la place. Partez ensuite et ne touchez plus les boules.", court: "Marque verte : posez-la au bord"}
+
+  guerrier-geant:
+    titre: "La marque de regroupement"
+    quand: "Après les boules vertes de Sephirot d'après un guide"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 38, r: 7}]
+      fleches: [[40, 45, 46, 40], [60, 45, 54, 40]]
+      roles: {tank: [[50, 35]], soin: [[50, 40]], dps: [[46, 38], [54, 38]]}
+    consignes:
+      tank: {long: "Éthéroplasma géant (Mass Aetheroplasm) : une marque de regroupement apparaît sur un joueur. Serrez-vous tous contre lui pour partager les dégâts, sans toucher les boules vertes.", court: "Serrez-vous contre le joueur marqué"}
+      soin: {long: "Éthéroplasma géant (Mass Aetheroplasm) : une marque de regroupement apparaît sur un joueur. Serrez-vous tous contre lui pour partager les dégâts, sans toucher les boules vertes, puis soignez le groupe.", court: "Regroupés, puis soignez"}
+      dps: {long: "Éthéroplasma géant (Mass Aetheroplasm) : une marque de regroupement apparaît sur un joueur. Serrez-vous tous contre lui pour partager les dégâts, sans toucher les boules vertes. Si c'est vous, ne vous éloignez pas des autres.", court: "Serrez-vous contre le joueur marqué"}
+
+  guerrier-sophia:
+    titre: "Sophia : un anneau noir contre un anneau blanc"
+    quand: "Quand le jeu annonce Sophia, après Éther primordial"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 36, y: 60, r: 5}]
+      fleches: [[41, 50, 37, 57], [48, 66, 40, 62]]
+      roles: {tank: [[50, 38]], soin: [[41, 50]], dps: [[48, 66], [61, 56]]}
+    consignes:
+      tous: {long: "Avec Sophia, deux joueurs sont marqués, l'un d'un anneau noir, l'autre d'un anneau blanc, qui se referment. Ces deux joueurs se collent l'un à l'autre et ne bougent plus tant que les anneaux ne sont pas fermés : les deux effets s'annulent. Les deux autres joueurs sont marqués ensuite et font pareil. Séparés, l'un reçoit moins de soins et l'autre perd des PV peu à peu. Le boss lance aussi Casse-citadelle pendant ce temps : restez collés, mais pas devant lui.", court: "Noir et blanc : collez-vous à deux"}
+
+  guerrier-zurvan:
+    titre: "Zurvan : le météore de votre couleur"
+    quand: "Quand le jeu annonce Zurvan, après Éther primordial"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 32, y: 50, r: 5}, {x: 68, y: 50, r: 5}]
+      objets:
+        - {x: 32, y: 42, etiquette: "feu"}
+        - {x: 68, y: 42, etiquette: "glace"}
+      fleches: [[44, 56, 35, 51], [56, 56, 65, 51]]
+      roles: {tank: [[32, 51]], soin: [[68, 51]], dps: [[44, 56], [56, 56]]}
+    consignes:
+      tous: {long: "Avec Zurvan, chaque joueur reçoit Feu infini (Infinite Fire), rouge, ou Glace infinie (Infinite Ice), bleue. Deux météores descendent, un rouge et un bleu, de part et d'autre de la salle. Regardez votre icône et allez sous le météore de la même couleur : feu avec feu, glace avec glace. Tous les joueurs doivent y aller, à deux par météore. Un météore que personne ne prend explose et blesse tout le groupe d'après un guide. Exutoire à céruleum peut vous repousser pendant ce temps : retournez-y.", court: "Sous le météore de votre couleur"}
+
+  # --- brutal : Ultima-monstre
+  monstre-gestes:
+    titre: "Patte levée : fuyez. Debout : approchez"
+    quand: "Tout au long du combat ; ni zone au sol ni barre d'incantation"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 16}
+      fleches: [[50, 41, 50, 31], [43, 55, 34, 61], [57, 55, 66, 61]]
+      roles: {tank: [[50, 41]], soin: [[50, 70]], dps: [[43, 55], [57, 55]]}
+    consignes:
+      tous: {long: "Deux attaques ne se lisent qu'à ses gestes. S'il lève haut la patte avant droite, c'est Tourbillon mortel (Death Spin) : un cercle autour de lui, éloignez-vous (le dessin montre ce cas). S'il se dresse sur ses pattes arrière, c'est Diffraction éthérée (Aether Bend) : tout est frappé sauf contre lui, collez-vous à lui. D'après un guide, il commence le combat par la première, puis la seconde ; l'ordre est ensuite au hasard, et le jeu affiche un message quand il se prépare.", court: "Patte levée : loin. Debout : contre lui"}
+
+  monstre-astre:
+    titre: "La boule de feu et les cercles noirs"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 30, r: 13}
+      fleches: [[42, 46, 31, 53], [58, 46, 69, 53]]
+      roles: {tank: [[31, 54]], soin: [[43, 70]], dps: [[58, 70], [69, 54]]}
+    consignes:
+      tank: {long: "Astre flamboyant (Flare Star) : une boule de feu apparaît près du bord ; plus on en est près quand elle explose, plus elle fait mal. Éloignez-vous-en. En même temps, d'après un guide, chaque joueur porte un cercle noir (Gravité allagoise, Allagan Gravity) : écartez-vous aussi les uns des autres. Une grande flaque de feu reste ensuite au sol : tenez le boss loin d'elle.", court: "Loin de la boule et loin des autres"}
+      soin: {long: "Astre flamboyant (Flare Star) : une boule de feu apparaît près du bord ; plus on en est près quand elle explose, plus elle fait mal. Éloignez-vous-en. En même temps, d'après un guide, chaque joueur porte un cercle noir (Gravité allagoise, Allagan Gravity) : écartez-vous aussi les uns des autres, puis soignez le groupe. Ne restez pas dans la grande flaque de feu qui suit.", court: "Écartés, puis soignez le groupe"}
+      dps: {long: "Astre flamboyant (Flare Star) : une boule de feu apparaît près du bord ; plus on en est près quand elle explose, plus elle fait mal. Éloignez-vous-en. En même temps, d'après un guide, chaque joueur porte un cercle noir (Gravité allagoise, Allagan Gravity) : écartez-vous aussi les uns des autres. Ne restez pas dans la grande flaque de feu qui suit.", court: "Loin de la boule et loin des autres"}
+
+  monstre-colonne:
+    titre: "Les cercles qui filent vers l'extérieur"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      dangers:
+        - {forme: cercle, x: 50, y: 58, r: 3.5}
+        - {forme: cercle, x: 50, y: 50, r: 3.5}
+        - {forme: cercle, x: 58, y: 58, r: 3.5}
+        - {forme: cercle, x: 50, y: 66, r: 3.5}
+        - {forme: cercle, x: 42, y: 58, r: 3.5}
+        - {forme: cercle, x: 56, y: 52, r: 3.5}
+        - {forme: cercle, x: 56, y: 64, r: 3.5}
+        - {forme: cercle, x: 44, y: 64, r: 3.5}
+        - {forme: cercle, x: 44, y: 52, r: 3.5}
+      fleches: [[60, 58, 70, 58], [40, 58, 30, 58], [58, 66, 64, 72], [42, 66, 36, 72]]
+      roles: {tank: [[50, 30]], soin: [[67, 66]], dps: [[33, 50], [67, 50]]}
+    consignes:
+      tous: {long: "Colonne lumineuse (Light Pillar) : un petit cercle s'allume, sur un joueur d'après un guide, au centre de la salle d'après l'autre. Huit autres l'entourent et filent vers l'extérieur, chacun en ligne droite. Sortez des cercles, puis placez-vous entre deux lignes.", court: "Placez-vous entre deux lignes"}
+
+  monstre-brasier:
+    titre: "La marque sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 30, r: 12}
+      fleches: [[50, 40, 50, 31], [44, 58, 42, 68], [56, 58, 58, 68]]
+      roles: {tank: [[50, 30]], soin: [[50, 71]], dps: [[44, 58], [56, 58]]}
+    consignes:
+      tank: {long: "Brasier allagois (Allagan Flare) : une marque apparaît sur vous. L'explosion touche toute la salle, d'autant plus fort qu'on est près de vous. Éloignez-vous du groupe, jusqu'au bord, et réduisez les dégâts.", court: "Marqué : loin du groupe"}
+      soin: {long: "Brasier allagois (Allagan Flare) : une marque apparaît sur le tank. L'explosion touche toute la salle, d'autant plus fort qu'on est près de lui. Allez à l'opposé, puis soignez.", court: "Loin du tank, puis soignez"}
+      dps: {long: "Brasier allagois (Allagan Flare) : une marque apparaît sur le tank. L'explosion touche toute la salle, d'autant plus fort qu'on est près de lui. Allez à l'opposé.", court: "Loin du tank"}
+
+  monstre-ultima:
+    titre: "Le coup sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    consignes:
+      tank: {long: "Demi-Ultima (Demi Ultima) blesse tout le groupe et ne s'évite pas. Bête ancestrale (Forborn Beast) augmente les dégâts du boss, pour tout le reste du combat d'après un guide : gardez des actions défensives pour la suite.", court: "Gardez de quoi vous protéger"}
+      soin: {long: "Demi-Ultima (Demi Ultima) blesse tout le groupe et ne s'évite pas : soignez tout le monde après. Bête ancestrale (Forborn Beast) augmente les dégâts du boss, pour tout le reste du combat d'après un guide.", court: "Demi-Ultima : soignez le groupe"}
+      dps: {long: "Demi-Ultima (Demi Ultima) blesse tout le groupe et ne s'évite pas. Bête ancestrale (Forborn Beast) augmente les dégâts du boss, pour tout le reste du combat d'après un guide. Continuez à frapper.", court: "Rien à esquiver : frappez"}
+
+  monstre-fin:
+    titre: "La dernière incantation : achevez-le"
+    quand: "Vers 10 % de sa vie"
+    fiab: V
+    source: "sources/game/instances-continuum-fractal.md#continuum-brutal"
+    consignes:
+      tank: {long: "Vers 10 % de sa vie, il incante une dernière fois Demi-Ultima (Demi Ultima), très lentement. Si l'incantation aboutit, tout le groupe meurt. Frappez-le de toutes vos forces : une quarantaine de secondes d'après les données du jeu.", court: "Tuez-le avant la fin"}
+      soin: {long: "Vers 10 % de sa vie, il incante une dernière fois Demi-Ultima (Demi Ultima), très lentement. Si l'incantation aboutit, tout le groupe meurt, et aucun soin n'y change rien : attaquez avec les autres. Une quarantaine de secondes d'après les données du jeu.", court: "Attaquez avec les autres"}
+      dps: {long: "Vers 10 % de sa vie, il incante une dernière fois Demi-Ultima (Demi Ultima), très lentement. Si l'incantation aboutit, tout le groupe meurt. Gardez vos meilleures attaques pour ce moment et tuez-le avant : une quarantaine de secondes d'après les données du jeu.", court: "Tout donner : tuez-le avant la fin"}
