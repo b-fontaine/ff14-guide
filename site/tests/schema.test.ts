@@ -68,3 +68,30 @@ test('un schéma sans dangers ni objets reste valide', () => {
   assert.doesNotMatch(svg, /schema-danger|schema-objet|schema-boss/);
   assert.equal(svgSchema({}, { fond: null, alt: 'x' }).includes('jeton'), false);
 });
+
+test('sans équipes ni alliance : le boss garde sa lettre, aucun losange', () => {
+  const svg = svgSchema(plein, { fond: null, alt: 'x' });
+  assert.match(svg, /<text class="schema-lettre schema-lettre-boss" x="50" y="40">B<\/text>/);
+  assert.doesNotMatch(svg, /repere-equipe|schema-couronne/);
+});
+
+test('alliance : le boss porte une couronne, pas la lettre B', () => {
+  const svg = svgSchema(plein, { fond: null, alt: 'x', alliance: true });
+  assert.match(svg, /<circle class="schema-boss" cx="50" cy="40"/);
+  assert.match(svg, /<path class="schema-couronne" transform="translate\(50 40\)"/);
+  assert.doesNotMatch(svg, />B<\/text>/);
+});
+
+test('un losange par place d\'équipe, avec sa lettre, distinct des jetons de rôle', () => {
+  const svg = svgSchema(
+    { ...plein, equipes: { A: [[12, 24]], B: [[12, 49]], C: [[12, 74], [20, 74]] } },
+    { fond: null, alt: 'x', alliance: true },
+  );
+  assert.equal(svg.match(/class="repere-equipe"/g)?.length, 4);
+  assert.match(svg, /<g class="repere-equipe" data-equipe="A"><path d="M12 18\.5 L17\.5 24 L12 29\.5 L6\.5 24 Z"\/><text class="schema-lettre" x="12" y="24">A<\/text><\/g>/);
+  assert.match(svg, /data-equipe="B"><path[^>]*\/><text[^>]*>B<\/text>/);
+  assert.equal(svg.match(/data-equipe="C"/g)?.length, 2);
+  assert.doesNotMatch(svg, /class="jeton" data-role="[^"]*"><circle[^>]*\/><text[^>]*>[ABC]</);
+  // la seule lettre B du schéma est celle de l'équipe B
+  assert.equal(svg.match(/>B<\/text>/g)?.length, 1);
+});
