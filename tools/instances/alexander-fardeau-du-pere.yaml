@@ -1,0 +1,480 @@
+# Alexander - Le Fardeau du Père (Alexander - The Burden of the Father) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-alexander-fardeau-du-pere.md (fardeau-noms, fardeau-normal, fardeau-sadique).
+# Carte d2a4/00 (2048 × 2048, SizeFactor 200), la même pour les deux missions : une seule salle, un disque au centre
+# (50, 50), de rayon 2,4 % de l'image. Avec le recadrage (x 50, y 50, côté 8), le disque a un rayon de 30 autour de (50, 50).
+# Les schémas sont indicatifs. Le boss regarde le nord : déduction étiquetée [?] dans fardeau-noms. L'écart entre les
+# pattes est choisi. Rayons du jeu à l'échelle (1 unité = 1,2 %) : Missile hydrothermique 4, Diffusion de laser 5,
+# Graine du ciel 6, Fracture et Échappement 10.
+brouillon: true
+slug: alexander-fardeau-du-pere
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 115
+    deblocage:
+      - texte: "C'est le quatrième et dernier combat d'Alexander : le Père (Gordias). La quête demande d'avoir fini « Le dernier élément » (Tinker, Seeker, Soldier, Spy), celle du combat précédent."
+        fiab: O
+        source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-noms"
+      - {quete: 67629}
+    boss:
+      - id: manipulateur
+        nom: {fr: "Manipulateur", en: "The Manipulator"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première patte : les sphères"
+            phases: [n-pattes, n-spheres, n-quarantaine, n-vapeur, n-corps]
+          - titre: "Deuxième patte : les lignes et les poupées"
+            phases: [n-change-2, n-poupees, n-carnage]
+          - titre: "Le corps : les soigneurs se séparent"
+            phases: [n-change-3, n-jugement, n-carnage-zero, n-discoide-fin]
+
+  sadique:
+    mission: 119
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Le trésor de Roundrox » (Enigma), qui suit les quatre combats du normal. Elle ouvre tout le sadique d'Alexander : le Père, où l'on avance combat après combat : celui-ci vient après les trois autres."
+        fiab: O
+        source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-noms"
+      - {quete: 67644}
+    boss:
+      - id: manipulateur
+        nom: {fr: "Manipulateur", en: "The Manipulator"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première patte : les bases du combat"
+            phases: [s-limite, s-ordre, s-missile, s-graine, s-vapeur, s-spheres, s-quarantaine, s-corps]
+          - titre: "Deuxième patte : les lignes remplacent les sphères"
+            phases: [s-change-2, s-carnage]
+          - titre: "Troisième patte : les poupées remplacent la Quarantaine"
+            phases: [s-change-3, s-jagd, s-straf]
+          - titre: "Quatrième patte : les deux couleurs"
+            phases: [s-change-4, s-jugement, s-fin-patte]
+          - titre: "Le corps : tout se mélange"
+            phases: [s-change-5, s-carnage-zero, s-pompe, s-pentacle, s-regulateurs, s-sacrifice]
+
+phases:
+  # --- normal
+  n-pattes:
+    titre: "Une patte à la fois"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 37, y: 36, etiquette: "patte"}
+        - {x: 63, y: 36, etiquette: "patte"}
+    consignes:
+      tank: {long: "Le combat se joue en trois temps : une patte avant, l'autre, puis le corps. Le jeu les appelle « membre avant gauche » et « membre avant droit ». L'ordre est libre, mais tout le groupe frappe la même : l'autre retrouve toute sa vie quand la première tombe. Le tank secondaire (celui qui ne tient pas le boss) frappe la même patte que les autres. Restez écartés : presque toutes les attaques touchent aussi les voisins.", court: "Tous sur la même patte"}
+      soin: {long: "Le combat se joue en trois temps : une patte avant, l'autre, puis le corps. L'ordre est libre, mais tout le groupe frappe la même : l'autre retrouve toute sa vie quand la première tombe. Restez écartés : presque toutes les attaques touchent aussi les voisins.", court: "Une patte à la fois, écartés"}
+      dps: {long: "Le combat se joue en trois temps : une patte avant, l'autre, puis le corps. Le jeu les appelle « membre avant gauche » et « membre avant droit ». L'ordre est libre, mais frappez tous la même : l'autre retrouve toute sa vie quand la première tombe. Restez écartés : presque toutes les attaques touchent aussi les voisins.", court: "Tous sur la même patte"}
+
+  n-spheres:
+    titre: "Les sphères"
+    quand: "Première patte"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 24, y: 40, etiquette: "sphère"}
+        - {x: 24, y: 60, etiquette: "sphère"}
+      fleches: [[29, 41, 45, 65], [29, 61, 44, 69]]
+      roles: {tank: [[37, 53], [36, 66]], dps: [[50, 71]]}
+    consignes:
+      tank: {long: "Discoïde (Discoid) : une marque bleue apparaît au-dessus d'un joueur et environ six sphères avancent vers lui depuis le bord. Allez en toucher : elles éclatent sur vous au lieu de toutes tomber sur lui. Les tanks en prennent le plus grand nombre, chacun les siennes.", court: "Touchez les sphères en premier"}
+      soin: {long: "Discoïde (Discoid) : une marque bleue apparaît au-dessus d'un joueur et environ six sphères avancent vers lui depuis le bord. Les tanks vont en toucher le plus possible ; prenez-en une ou deux si votre vie le permet, et soignez ceux qui en ont pris.", court: "1 ou 2 sphères, soignez les tanks"}
+      dps: {long: "Discoïde (Discoid) : une marque bleue apparaît au-dessus d'un joueur et environ six sphères avancent vers lui depuis le bord. Les tanks en prennent le plus grand nombre ; touchez-en une ou deux si votre vie le permet, seul : l'éclat blesse aussi les voisins.", court: "Aidez : une ou deux sphères"}
+
+  n-quarantaine:
+    titre: "La Quarantaine"
+    quand: "Pendant les deux pattes"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    consignes:
+      tank: {long: "Quarantaine d'urgence (Emergency Quarantine) : le tank secondaire et un DPS sont aspirés dans une autre salle. Tuez l'ennemi qui s'y trouve et vous revenez aussitôt. Ne mourez pas là-bas : personne ne pourrait vous relever.", court: "2e tank aspiré : tuez l'ennemi"}
+      soin: {long: "Quarantaine d'urgence (Emergency Quarantine) : le tank secondaire et un DPS sont aspirés dans une autre salle et doivent y tuer un ennemi pour revenir. Vous ne pouvez pas relever quelqu'un qui meurt là-bas.", court: "Un tank et un DPS partent"}
+      dps: {long: "Quarantaine d'urgence (Emergency Quarantine) : un DPS et le tank secondaire sont aspirés dans une autre salle. Si c'est vous, tuez l'ennemi qui s'y trouve et vous revenez aussitôt. Ne mourez pas là-bas : personne ne pourrait vous relever.", court: "Aspiré : tuez l'ennemi, vite"}
+
+  n-vapeur:
+    titre: "La patte qui fume"
+    quand: "De temps en temps"
+    fiab: R
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    consignes:
+      tank: {long: "Quand de la vapeur sort d'une patte, utilisez votre action qui étourdit sur elle : cela affaiblit l'attaque qui suit. Avec un bon équipement, un oubli se rattrape.", court: "Vapeur : étourdissez la patte"}
+      soin: {long: "Quand de la vapeur sort d'une patte, un tank ou un DPS doit l'étourdir pour affaiblir l'attaque qui suit. Si personne ne le fait, soignez les joueurs touchés.", court: "Vapeur : soignez les touchés"}
+      dps: {long: "Quand de la vapeur sort d'une patte, étourdissez-la si votre job a une action pour cela : l'attaque qui suit est affaiblie. Avec un bon équipement, un oubli se rattrape.", court: "Vapeur : étourdissez si possible"}
+
+  n-corps:
+    titre: "Patte détruite : le corps"
+    quand: "Après chaque patte"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 63, y: 36, etiquette: "patte"}
+      fleches: [[50, 66, 50, 58]]
+    consignes:
+      tank: {long: "Une patte tombe : le Manipulateur devient attaquable un court moment. Frappez-le. Puis Révolution mortelle (Mortal Revolution) blesse tout le groupe et le combat passe à la suite.", court: "Frappez le corps, puis dégâts à tous"}
+      soin: {long: "Une patte tombe : le Manipulateur devient attaquable un court moment. Puis Révolution mortelle (Mortal Revolution) blesse tout le groupe : remontez la vie de chacun avant, et soignez après.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Une patte tombe : le Manipulateur devient attaquable un court moment. C'est là qu'il faut utiliser vos plus grosses attaques. Puis Révolution mortelle (Mortal Revolution) blesse tout le groupe et le combat passe à la suite.", court: "Grosses attaques sur le corps"}
+
+  n-change-2:
+    titre: "Ce qui change"
+    quand: "La première patte est détruite"
+    fiab: R
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    consignes:
+      tous: {long: "Passez à l'autre patte, qui a retrouvé toute sa vie. En moins : les sphères. En plus : des lignes qui visent un joueur, et trois poupées à tuer en priorité. La Quarantaine continue.", court: "Plus de sphères ; lignes et poupées"}
+
+  n-poupees:
+    titre: "Les trois poupées"
+    quand: "Deuxième patte"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 28, y: 36, r: 10}
+        - {forme: cercle, x: 72, y: 36, r: 10}
+        - {forme: cercle, x: 50, y: 76, r: 10}
+      objets:
+        - {x: 28, y: 36, etiquette: "poupée"}
+        - {x: 72, y: 36, etiquette: "poupée"}
+        - {x: 50, y: 76, etiquette: "poupée"}
+      roles: {tank: [[37, 31]], dps: [[63, 31], [59, 71]]}
+    consignes:
+      tank: {long: "Trois poupées jagd (Jagd Dolls) arrivent au bord de la salle : tuez-les avant tout le reste. Le tank principal (celui qui tient le boss) prend celle qui apparaît près de lui, les DPS les autres. Gardez-les séparées, là où elles sont : chacune pose des cumuls d'Éthéroplasma lumineux (Luminous Aetheroplasm) autour d'elle, et quatre cumuls tuent.", court: "Prenez la poupée la plus proche"}
+      soin: {long: "Trois poupées jagd (Jagd Dolls) arrivent au bord de la salle : le groupe les tue avant tout le reste. Chacune pose des cumuls d'Éthéroplasma lumineux (Luminous Aetheroplasm) autour d'elle, et quatre cumuls tuent : restez loin d'elles.", court: "Loin des poupées : 4 cumuls tuent"}
+      dps: {long: "Trois poupées jagd (Jagd Dolls) arrivent au bord de la salle : tuez-les avant tout le reste. Prenez-en une chacun, là où elle apparaît, sans la ramener au centre. Elles posent des cumuls d'Éthéroplasma lumineux (Luminous Aetheroplasm) autour d'elles, et quatre cumuls tuent : jamais deux poupées ensemble. Si un joueur part en Quarantaine, un autre prend sa poupée.", court: "Une poupée chacun, tuez-la vite"}
+
+  n-carnage:
+    titre: "Les lignes à couper"
+    quand: "Deuxième patte, puis à la fin"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 24, y1: 62, x2: 46, y2: 66, largeur: 1.5}
+        - {forme: bande, x1: 50, y1: 80, x2: 50, y2: 70, largeur: 1.5}
+        - {forme: bande, x1: 76, y1: 62, x2: 54, y2: 66, largeur: 1.5}
+      objets:
+        - {x: 50, y: 65, etiquette: "cible"}
+      roles: {tank: [[33, 63.6]], dps: [[50, 77.5], [67, 63.6]]}
+    consignes:
+      tank: {long: "Carnage : trois lignes partent du bord vers un joueur. Placez-vous dans l'une d'elles, entre le bord et lui : vous prenez le tir à sa place. Une ligne chacun, à l'écart des autres : le tir blesse aussi les voisins. Si c'est vous la cible, ne bougez plus.", court: "Coupez une ligne ; cible : immobile"}
+      soin: {long: "Carnage : trois lignes partent du bord vers un joueur. D'autres se placent dans les lignes, une chacun, pour prendre les tirs à sa place : aidez si une ligne reste libre, et soignez ceux qui en prennent. Si c'est vous la cible, ne bougez plus.", court: "Une ligne libre ? Coupez-la"}
+      dps: {long: "Carnage : trois lignes partent du bord vers un joueur. Placez-vous dans l'une d'elles, entre le bord et lui : vous prenez le tir à sa place. Une ligne chacun, à l'écart des autres : le tir blesse aussi les voisins. Si c'est vous la cible, ne bougez plus : les lignes vous suivent et les autres ne peuvent plus les couper.", court: "Coupez une ligne ; cible : immobile"}
+
+  n-change-3:
+    titre: "Ce qui change"
+    quand: "La deuxième patte est détruite"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 36], [64, 48]], soin: [[25, 55], [75, 55]], dps: [[36, 48], [42, 63], [58, 63], [50, 76]]}
+    consignes:
+      tank: {long: "Il ne reste que le corps : frappez-le jusqu'à la fin. En moins : la Quarantaine et les poupées. Les sphères et les lignes reviennent. Tank principal (celui qui tient le boss) : restez devant lui ; il ne bouge pas. Les autres se tiennent loin de vous.", court: "Tank principal : devant, seul"}
+      soin: {long: "Il ne reste que le corps. En moins : la Quarantaine et les poupées. Les sphères et les lignes reviennent. Mettez-vous tout de suite chacun d'un côté de la salle, loin de l'autre soigneur et du reste du groupe.", court: "Un soigneur de chaque côté"}
+      dps: {long: "Il ne reste que le corps : frappez-le jusqu'à la fin. En moins : la Quarantaine et les poupées. Les sphères et les lignes reviennent. Écartez-vous les uns des autres, et restez loin du tank principal et des soigneurs.", court: "Écartés, loin du tank et des soins"}
+
+  n-jugement:
+    titre: "Les soigneurs marqués"
+    quand: "Dernière phase"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 25, y: 55, etiquette: "bleu"}
+        - {x: 75, y: 55, etiquette: "rouge"}
+      roles: {tank: [[50, 36]], soin: [[25, 47], [75, 47]], dps: [[42, 64], [58, 64]]}
+    consignes:
+      tank: {long: "Jugement conditionnel (Judgment Nisi) : les deux soigneurs reçoivent chacun une marque, l'une bleue, l'autre rouge, qui les blesse pendant un moment. Elle passe à qui les approche. Restez loin d'eux.", court: "N'approchez pas des soigneurs"}
+      soin: {long: "Jugement conditionnel (Judgment Nisi) : l'un de vous reçoit une marque bleue, l'autre une rouge, qui vous blesse pendant un moment. Si vous vous touchez, vous mourez tous les deux ; si quelqu'un s'approche, il la reçoit aussi. Restez chacun de votre côté et soignez-vous, sans oublier le tank.", court: "Jamais près de l'autre soigneur"}
+      dps: {long: "Jugement conditionnel (Judgment Nisi) : les deux soigneurs reçoivent chacun une marque, l'une bleue, l'autre rouge, qui les blesse pendant un moment. Elle passe à qui les approche. Restez loin d'eux, même pour couper une ligne qui les vise.", court: "N'approchez pas des soigneurs"}
+
+  n-carnage-zero:
+    titre: "Les tirs au hasard"
+    quand: "Dernière phase"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 34, r: 5}
+        - {forme: cercle, x: 35, y: 62, r: 5}
+        - {forme: cercle, x: 65, y: 62, r: 5}
+      roles: {tank: [[50, 34]], soin: [[25, 50], [75, 50]], dps: [[35, 62], [65, 62], [50, 73]]}
+    consignes:
+      tank: {long: "Carnage zéro (Carnage Zero) : plusieurs joueurs au hasard sont touchés par un tir en cercle, impossible à éviter. Tenez-vous à l'écart pour n'en prendre qu'un.", court: "Écartez-vous des autres"}
+      soin: {long: "Carnage zéro (Carnage Zero) : plusieurs joueurs au hasard sont touchés par un tir en cercle, impossible à éviter. Tenez-vous à l'écart, puis soignez ceux qui sont touchés.", court: "Écartez-vous, puis soignez"}
+      dps: {long: "Carnage zéro (Carnage Zero) : plusieurs joueurs au hasard sont touchés par un tir en cercle, impossible à éviter. Dès que l'attaque se prépare, écartez-vous les uns des autres pour n'en prendre qu'un.", court: "Écartez-vous des autres"}
+
+  n-discoide-fin:
+    titre: "Les sphères, puis le tank"
+    quand: "Dernière phase, en boucle"
+    fiab: R
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-normal"
+    consignes:
+      tank: {long: "Les sphères de Discoïde (Discoid) reviennent, avec des cercles sous des joueurs. Juste après, le tank principal est frappé très fort, et de plus en plus fort à mesure que le combat dure : gardez vos réductions de dégâts pour ce moment. Le tank secondaire prend des sphères à sa place.", court: "Après les sphères : grosses défenses"}
+      soin: {long: "Les sphères de Discoïde (Discoid) reviennent, avec des cercles sous des joueurs. Juste après, le tank principal est frappé très fort, et de plus en plus fort à mesure que le combat dure : remontez sa vie avant, et soignez-le aussitôt.", court: "Après les sphères : soignez le tank"}
+      dps: {long: "Les sphères de Discoïde (Discoid) reviennent, avec des cercles sous des joueurs. Prenez une ou deux sphères pour soulager le tank principal : il est frappé très fort juste après.", court: "Prenez des sphères pour le tank"}
+
+  # --- sadique
+  s-limite:
+    titre: "Un combat à préparer"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : il demande un groupe préparé, qui s'est réparti les rôles avant de commencer. Il y a quatre pattes à détruire, puis le corps, en 13 min 10 s au plus : après cette limite de temps (Enrage), le boss lance Révolution mortelle (Mortal Revolution) sans s'arrêter.", court: "4 pattes, le corps : 13 min 10 s"}
+
+  s-ordre:
+    titre: "L'ordre des pattes"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 37, y: 64, etiquette: "1"}
+        - {x: 37, y: 36, etiquette: "2"}
+        - {x: 63, y: 36, etiquette: "3"}
+        - {x: 63, y: 64, etiquette: "4"}
+      fleches: [[37, 58, 37, 46], [43, 36, 57, 36], [63, 42, 63, 58]]
+    consignes:
+      tous: {long: "Une patte à la fois, tout le monde sur la même : les autres retrouvent toute leur vie quand elle tombe. L'ordre est libre. Un ordre simple : une patte arrière, la patte avant du même côté, l'autre patte avant, puis la dernière patte arrière. Les deux du milieu sont ainsi à l'avant, où il y a plus de place pour couper les lignes de Carnage. Décidez-le avant de commencer.", court: "Arrière, avant, avant, arrière"}
+
+  s-missile:
+    titre: "Le missile sur le tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Missile hydrothermique (Hydrothermal Missile) : une frappe très forte sur le tank principal (celui qui tient le boss) et sur ceux qui le touchent, sans aucun signal au sol. Tenez-vous sous le boss, à l'écart des autres, et utilisez vos réductions de dégâts.", court: "Frappé fort : restez seul"}
+      soin: {long: "Missile hydrothermique (Hydrothermal Missile) : une frappe très forte sur le tank principal et sur ceux qui le touchent, sans aucun signal au sol. Gardez sa vie haute, et ne vous approchez jamais de lui : vous n'y survivriez pas.", court: "Vie du tank haute, loin de lui"}
+      dps: {long: "Missile hydrothermique (Hydrothermal Missile) : une frappe très forte sur le tank principal et sur ceux qui le touchent, sans aucun signal au sol. Ne vous approchez jamais de lui : vous n'y survivriez pas.", court: "Jamais près du tank principal"}
+
+  s-graine:
+    titre: "Les cercles au sol"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "Graine du ciel (Seed of the Sky) : des cercles apparaissent sous quatre joueurs. Sortez-en. Une deuxième vague suit souvent la première.", court: "Sortez des cercles, deux fois"}
+
+  s-vapeur:
+    titre: "La patte qui fume"
+    quand: "Pendant les quatre pattes"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Rayon perpétuel (Perpetual Ray) : une des pattes encore debout crache de la vapeur. Étourdissez-la dans les secondes qui suivent. Sinon, des joueurs prennent de gros dégâts et perdent beaucoup de MP. Le tank principal, placé entre les pattes, est bien situé pour le faire ; prévoyez un remplaçant.", court: "Vapeur : étourdissez cette patte"}
+      soin: {long: "Rayon perpétuel (Perpetual Ray) : une des pattes encore debout crache de la vapeur, et un joueur désigné l'étourdit. Si personne ne le fait à temps, des joueurs prennent de gros dégâts et perdent beaucoup de MP : soignez-les.", court: "Pas étourdie : soignez les touchés"}
+      dps: {long: "Rayon perpétuel (Perpetual Ray) : une des pattes encore debout crache de la vapeur. Le joueur désigné l'étourdit dans les secondes qui suivent : souvent un tank, parfois un DPS au corps à corps sur la première patte. Sinon, des joueurs prennent de gros dégâts et perdent beaucoup de MP.", court: "Vapeur : étourdir, si c'est vous"}
+
+  s-spheres:
+    titre: "Les sphères"
+    quand: "Première patte"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Discoïde (Discoid) : un joueur reçoit une marque bleue et six sphères avancent vers lui, trois depuis chacun de deux points du bord. Décidez d'avance qui les touche : une façon simple est d'en donner trois à chaque tank. Le tank secondaire est souvent en Quarantaine à la deuxième série : prévoyez un remplaçant.", court: "Six sphères : trois par tank"}
+      soin: {long: "Discoïde (Discoid) : un joueur reçoit une marque bleue et six sphères avancent vers lui, trois depuis chacun de deux points du bord. Le groupe décide d'avance qui les touche : les tanks, ou les soigneurs et les DPS à distance. Elles font mal : soignez entre deux éclats.", court: "Soignez entre deux sphères"}
+      dps: {long: "Discoïde (Discoid) : un joueur reçoit une marque bleue et six sphères avancent vers lui, trois depuis chacun de deux points du bord. Le groupe décide d'avance qui les touche : les tanks, ou les soigneurs et les DPS à distance. À la deuxième série, le tank secondaire est souvent en Quarantaine : il faut le remplacer.", court: "Sphères : chacun à son poste"}
+
+  s-quarantaine:
+    titre: "La Quarantaine"
+    quand: "Première et deuxième pattes"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Quarantaine d'urgence (Emergency Quarantine) : le tank secondaire et un DPS sont aspirés dans une autre salle. Tuez la poupée panzer (Panzer Doll) au plus vite pour revenir : le tank la tient, car elle le rend peu à peu plus fragile. Mort là-bas, on n'est pas relevé.", court: "2e tank aspiré : tenez la poupée"}
+      soin: {long: "Quarantaine d'urgence (Emergency Quarantine) : le tank secondaire et un DPS sont aspirés dans une autre salle, le temps d'y tuer une poupée panzer (Panzer Doll). Remontez leur vie avant leur départ : mort là-bas, on n'est pas relevé.", court: "Deux joueurs partent : vie pleine"}
+      dps: {long: "Quarantaine d'urgence (Emergency Quarantine) : un DPS et le tank secondaire sont aspirés dans une autre salle. Tuez la poupée panzer (Panzer Doll) au plus vite pour revenir, et laissez le tank la tenir. Mort là-bas, on n'est pas relevé.", court: "Aspiré : tuez la poupée au plus vite"}
+
+  s-corps:
+    titre: "Patte détruite : le corps"
+    quand: "Après chaque patte"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Une patte tombe : le Manipulateur est attaquable pendant une douzaine de secondes. Puis Révolution mortelle (Mortal Revolution) blesse tout le groupe, plus fort à chaque patte détruite : utilisez vos protections de groupe.", court: "Corps, puis protections de groupe"}
+      soin: {long: "Une patte tombe : le Manipulateur est attaquable pendant une douzaine de secondes. Puis Révolution mortelle (Mortal Revolution) blesse tout le groupe, plus fort à chaque patte détruite : posez des boucliers avant, soignez après.", court: "Boucliers, puis soins de groupe"}
+      dps: {long: "Une patte tombe : le Manipulateur est attaquable pendant une douzaine de secondes. Passez tous sur lui. Puis Révolution mortelle (Mortal Revolution) blesse tout le groupe, plus fort à chaque patte détruite.", court: "Tous sur le corps, 12 secondes"}
+
+  s-change-2:
+    titre: "Ce qui change"
+    quand: "La première patte est détruite"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "En moins : les sphères de Discoïde. En plus : les lignes de Carnage. La Quarantaine, le missile sur le tank, les cercles au sol et la patte qui fume continuent.", court: "Plus de sphères ; des lignes"}
+
+  s-carnage:
+    titre: "Les cinq lignes"
+    quand: "Deuxième et troisième pattes, puis le corps"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 21, x2: 40, y2: 33, largeur: 1.2}
+        - {forme: bande, x1: 35, y1: 24, x2: 37, y2: 32, largeur: 1.2}
+        - {forme: bande, x1: 22, y1: 39, x2: 33, y2: 37, largeur: 1.2}
+        - {forme: bande, x1: 26, y1: 67, x2: 35, y2: 40, largeur: 1.2}
+        - {forme: bande, x1: 50, y1: 78, x2: 39, y2: 40, largeur: 1.2}
+      objets:
+        - {x: 37, y: 36, etiquette: "cible"}
+      roles: {tank: [[45.8, 26]], soin: [[29.7, 56]], dps: [[35.8, 27.2], [26, 38.3], [44.2, 58]]}
+    consignes:
+      tank: {long: "Carnage : cinq lignes visent un joueur. Trois tirent vraiment, mais rien ne dit lesquelles : il faut les couper toutes les cinq. La cible se met sous la patte que vous frappez. Prenez une ligne, une seule, à l'écart des autres. Pendant la deuxième patte, le tank secondaire et un DPS peuvent être en Quarantaine : prévoyez leurs remplaçants.", court: "Une ligne chacun ; cible sous la patte"}
+      soin: {long: "Carnage : cinq lignes visent un joueur. Trois tirent vraiment, mais rien ne dit lesquelles : il faut les couper toutes les cinq, une chacun, à l'écart des autres. Si c'est vous la cible, mettez-vous sous la patte que frappe le groupe. Si la cible meurt, le boss frappe plus fort jusqu'à la fin.", court: "Gardez la cible en vie"}
+      dps: {long: "Carnage : cinq lignes visent un joueur. Trois tirent vraiment, mais rien ne dit lesquelles : il faut les couper toutes les cinq. Prenez-en une, une seule, à l'écart des autres : deux tirs tuent presque à coup sûr. Si c'est vous la cible, mettez-vous aussitôt sous la patte que frappe le groupe. Si la cible meurt, le boss frappe plus fort jusqu'à la fin.", court: "Une ligne chacun ; cible sous la patte"}
+
+  s-change-3:
+    titre: "Ce qui change"
+    quand: "La deuxième patte est détruite"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "En moins : la Quarantaine, qui ne revient plus. En plus : les poupées, jusqu'à la fin du combat. Les lignes de Carnage continuent. Détruisez cette patte avant la deuxième vague de poupées : c'est ici que le temps se perd.", court: "Plus de Quarantaine ; des poupées"}
+
+  s-jagd:
+    titre: "Les petites poupées"
+    quand: "Troisième patte, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    schema:
+      objets:
+        - {x: 50, y: 50, etiquette: "straf"}
+        - {x: 28, y: 36, etiquette: "jagd"}
+        - {x: 72, y: 36, etiquette: "jagd"}
+        - {x: 50, y: 76, etiquette: "jagd"}
+      fleches: [[33, 38, 44, 46], [67, 38, 56, 46], [50, 71, 50, 59]]
+    consignes:
+      tank: {long: "Trois poupées jagd (Jagd Dolls) arrivent au bord : au sud, au nord-est et au nord-ouest. Tuées normalement, elles reviennent. Il faut les affaiblir, puis les amener contre la grande poupée straf (Straf Doll), où elles éclatent pour de bon. Le tank principal peut en prendre une. Un seul joueur par poupée, et jamais quatre cumuls d'Éthéroplasma lumineux (Luminous Aetheroplasm) : ils explosent.", court: "Affaiblie, puis contre la straf"}
+      soin: {long: "Trois poupées jagd (Jagd Dolls) arrivent au bord. Leur joueur les affaiblit, puis les amène contre la grande poupée straf (Straf Doll), où elles éclatent : tout le groupe est blessé, d'autant plus qu'il leur restait de vie. Soignez entre deux éclats. Restez loin d'elles : quatre cumuls d'Éthéroplasma lumineux (Luminous Aetheroplasm) explosent.", court: "Chaque éclat blesse tout le groupe"}
+      dps: {long: "Trois poupées jagd (Jagd Dolls) arrivent au bord : au sud, au nord-est et au nord-ouest. Un seul joueur par poupée. Ne la tuez pas : elle reviendrait. Faites descendre sa vie entre 10 et 25 %, puis amenez-la contre la grande poupée straf (Straf Doll), où elle éclate pour de bon. Plus il lui reste de vie, plus tout le groupe est blessé. Amenez-les l'une après l'autre. Quatre cumuls d'Éthéroplasma lumineux (Luminous Aetheroplasm) explosent.", court: "À 10-25 % de vie : contre la straf"}
+
+  s-straf:
+    titre: "La grande poupée"
+    quand: "En même temps que les petites"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Une poupée straf (Straf Doll) arrive au centre. Tank secondaire : tenez-la près de la patte visée, tournée à l'opposé du groupe : Kaltstrahl frappe devant elle et vous rend plus fragile. Elle doit survivre jusqu'à ce que les trois petites aient éclaté contre elle.", court: "2e tank : la straf, dos au groupe"}
+      soin: {long: "Une poupée straf (Straf Doll) arrive au centre ; le tank secondaire la tient. Si elle reste trop longtemps en vie, elle lance Wirbelwind, qui vide les MP de tout le monde : dépensez les vôtres avant si vous voyez que cela arrive.", court: "Straf trop longue : plus de MP"}
+      dps: {long: "Une poupée straf (Straf Doll) arrive au centre ; ne passez pas devant elle. Attendez que les trois petites aient éclaté contre elle, puis tuez-la vite : si elle reste trop longtemps en vie, elle lance Wirbelwind, qui vide les MP de tout le monde. En attendant, frappez la patte.", court: "Les 3 petites d'abord, puis la straf"}
+
+  s-change-4:
+    titre: "Ce qui change"
+    quand: "La troisième patte est détruite"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "En moins : les lignes de Carnage, le temps de cette patte. En plus : deux joueurs marqués de couleurs opposées. Les sphères de Discoïde reviennent et les poupées continuent.", court: "Marques, sphères et poupées"}
+
+  s-jugement:
+    titre: "Les deux couleurs"
+    quand: "Début de la quatrième patte, une seule fois"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 26, y: 50, etiquette: "bleu"}
+        - {x: 74, y: 50, etiquette: "rouge"}
+      roles: {soin: [[25, 42], [75, 42]], dps: [[27, 62], [73, 62]]}
+    consignes:
+      tank: {long: "Jugement conditionnel (Judgment Nisi) : deux joueurs parmi les soigneurs et les DPS à distance reçoivent l'un la marque bleue (Peine provisoire α, Decree Nisi A), l'autre la rouge (Peine provisoire β, Decree Nisi B). Elle passe à qui les touche. Restez loin d'eux.", court: "Loin des deux joueurs marqués"}
+      soin: {long: "Jugement conditionnel (Judgment Nisi) : deux joueurs parmi les soigneurs et les DPS à distance reçoivent l'un la marque bleue (Peine provisoire α, Decree Nisi A), l'autre la rouge (Peine provisoire β, Decree Nisi B). Elle blesse pendant 30 secondes et passe à qui les touche ; avoir les deux couleurs tue. Deux méthodes, à choisir avant : se la passer à deux, soigneur et DPS à distance, un camp par couleur, jusqu'au Pentacle royal ; ou rester à l'écart jusqu'à ce qu'elle s'éteigne.", court: "Un camp par couleur, jamais ensemble"}
+      dps: {long: "Jugement conditionnel (Judgment Nisi) : deux joueurs parmi les soigneurs et les DPS à distance reçoivent l'un la marque bleue (Peine provisoire α, Decree Nisi A), l'autre la rouge (Peine provisoire β, Decree Nisi B). Elle blesse pendant 30 secondes et passe à qui les touche ; avoir les deux couleurs tue. À distance : passez-la entre vous et votre soigneur jusqu'au Pentacle royal, ou laissez-la s'éteindre à l'écart, selon le choix du groupe. Au corps à corps : restez loin.", court: "Un camp par couleur, jamais ensemble"}
+
+  s-fin-patte:
+    titre: "Finir au bon moment"
+    quand: "Fin de la quatrième patte"
+    fiab: R
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Ne détruisez pas la dernière patte tant que des poupées sont là : la Révolution mortelle (Mortal Revolution) qui suit est la plus forte de toutes. Si besoin, le groupe s'arrête vers 10 % de la vie de la patte, le temps de régler les poupées.", court: "Les poupées avant la patte"}
+      soin: {long: "La Révolution mortelle (Mortal Revolution) qui suit la dernière patte est la plus forte de toutes. Le groupe ne détruit pas la patte tant que des poupées sont là : préparez vos boucliers.", court: "Le plus gros coup : boucliers prêts"}
+      dps: {long: "Ne détruisez pas la dernière patte tant que des poupées sont là : la Révolution mortelle (Mortal Revolution) qui suit est la plus forte de toutes. Si besoin, arrêtez-vous vers 10 % de la vie de la patte, le temps de régler les poupées.", court: "Patte à 10 % : poupées d'abord"}
+
+  s-change-5:
+    titre: "Ce qui change"
+    quand: "La quatrième patte est détruite"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "Il ne reste que le corps, attaquable jusqu'à la fin. Tout revient sauf la Quarantaine et la patte qui fume : sphères, lignes, poupées, cercles au sol, missile sur le tank. En plus : des tirs au hasard, une grosse sphère noire à partager et le Pentacle royal. Le tank principal se place d'un côté, seul. La suite d'attaques recommence jusqu'à la limite de temps.", court: "Tout revient, sauf la Quarantaine"}
+
+  s-carnage-zero:
+    titre: "Les tirs au hasard"
+    quand: "Dernière phase"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tous: {long: "Carnage zéro (Carnage Zero) : trois joueurs au hasard sont touchés par un tir en cercle. Il n'y a rien à couper : écartez-vous les uns des autres jusqu'au dernier tir.", court: "Écartez-vous jusqu'au dernier tir"}
+
+  s-pompe:
+    titre: "La grosse sphère noire"
+    quand: "À la fin des sphères, dernière phase"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 24, y: 64, etiquette: "noire"}
+      fleches: [[29, 65, 38, 68]]
+      surs:
+        - {x: 47, y: 70, r: 10}
+      roles: {tank: [[50, 34], [45, 65]], soin: [[43, 73], [51, 76]], dps: [[52, 65], [54, 71]]}
+    consignes:
+      tank: {long: "La dernière sphère de Discoïde est grosse et noire : la pompe à vapeur (Steam Pump). Ses dégâts se partagent entre ceux qu'elle touche. Tank principal : n'y allez pas, elle rend plus fragile. Tank secondaire : regroupez-vous avec les autres.", court: "Tank principal : loin de la noire"}
+      soin: {long: "La dernière sphère de Discoïde est grosse et noire : la pompe à vapeur (Steam Pump). Une fois les petites éclatées, regroupez-vous sur son chemin avec tous les autres, sauf le tank principal : les dégâts se partagent. Les porteurs de marques de couleur ne doivent pas se toucher.", court: "Groupez-vous sur la noire"}
+      dps: {long: "La dernière sphère de Discoïde est grosse et noire : la pompe à vapeur (Steam Pump). Une fois les petites éclatées, regroupez-vous sur son chemin avec tous les autres, sauf le tank principal : les dégâts se partagent, et plus vous êtes nombreux, moins l'affaiblissement dure. Les porteurs de marques de couleur ne doivent pas se toucher.", court: "Groupez-vous sur la noire"}
+
+  s-pentacle:
+    titre: "Le tank sous les coups"
+    quand: "Pentacle royal"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "Pentacle royal (Royal Pentacle) : cinq gros coups de suite sur le tank principal, puis un Missile hydrothermique. Gardez pour ce moment vos plus grosses réductions de dégâts, ou une invulnérabilité.", court: "5 coups et un missile : tout utiliser"}
+      soin: {long: "Pentacle royal (Royal Pentacle) : cinq gros coups de suite sur le tank principal, puis un Missile hydrothermique. L'un de vous s'occupe de lui sans arrêt pendant que les autres règlent les sphères de couleur au centre.", court: "Un soigneur sur le tank principal"}
+      dps: {long: "Pentacle royal (Royal Pentacle) : cinq gros coups de suite sur le tank principal, puis un Missile hydrothermique. Restez loin de lui et réglez les sphères de couleur au centre.", court: "Loin du tank, sphères au centre"}
+
+  s-regulateurs:
+    titre: "Les sphères de couleur"
+    quand: "En même temps que le Pentacle royal"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    schema:
+      objets:
+        - {x: 42, y: 41, etiquette: "bleu"}
+        - {x: 58, y: 41, etiquette: "rouge"}
+        - {x: 34, y: 51, etiquette: "bleu"}
+        - {x: 66, y: 51, etiquette: "rouge"}
+        - {x: 42, y: 61, etiquette: "rouge"}
+        - {x: 58, y: 61, etiquette: "rouge"}
+      roles: {soin: [[23, 50], [77, 50]], dps: [[26, 62], [74, 62]]}
+    consignes:
+      tous: {long: "Six sphères bleues ou rouges, les régulateurs de vapeur (Steam Regulators), apparaissent au centre, en nombre inégal. Il faut toutes les faire disparaître, sinon tout le groupe est K.-O. Un joueur marqué touche une sphère de sa couleur : elle disparaît, et sa marque aussi. Il reprend la marque de son partenaire et attend quelques secondes, le temps que sa Vulnérabilité augmentée (Vulnerability Up) passe, pendant que l'autre va en toucher une. Toucher une sphère sans la bonne marque tue. Gardez une marque de chaque couleur pour le Pentacle suivant.", court: "Marqué : touchez votre couleur"}
+
+  s-sacrifice:
+    titre: "Sans les marques"
+    quand: "Si les marques se sont éteintes"
+    fiab: V
+    source: "sources/game/instances-alexander-fardeau-du-pere.md#fardeau-sadique"
+    consignes:
+      tank: {long: "L'autre méthode : trois joueurs désignés traversent chacun deux sphères de couleur en Sprint. Elles disparaissent, ces joueurs meurent et les soigneurs les relèvent. Le tank secondaire est souvent l'un des trois ; le tank principal, lui, encaisse le Pentacle royal.", court: "2e tank : 2 sphères en Sprint"}
+      soin: {long: "L'autre méthode : trois joueurs désignés traversent chacun deux sphères de couleur en Sprint. Elles disparaissent et ces joueurs meurent : relevez-les aussitôt. Au deuxième passage, la Transcendance (Limit Break) de niveau 3 d'un soigneur peut les relever tous.", court: "Trois morts prévus : relevez-les"}
+      dps: {long: "L'autre méthode : trois joueurs désignés traversent chacun deux sphères de couleur en Sprint. Elles disparaissent, ces joueurs meurent et les soigneurs les relèvent. Décidez avant le combat qui le fait, et à quel passage.", court: "Désigné : 2 sphères en Sprint"}
