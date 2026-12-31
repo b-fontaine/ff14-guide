@@ -1,0 +1,358 @@
+# L'Aire : donjon d'épopée de niveau 55 (IL 110), Heavensward (patch 3.0), une seule version.
+# Sources : sources/game/instances-l-aire.md (l-aire-noms, l-aire-normal).
+# Le patch 6.2 a ouvert le donjon aux Renforts et ajusté les combats des trois boss. Les deux guides lus (Console
+# Games Wiki, Thonky) décrivent cette version ; pour Gyascutus et une partie de Nidhogg, leurs textes sont presque
+# identiques : une phase n'y est « V » que si les données du jeu l'appuient aussi.
+# Pas de spoiler : la fiche nomme les boss comme le jeu les nomme (objectifs, page officielle de la mission) et dit
+# quoi faire, sans rien raconter de l'intrigue, des scènes, ni de qui est qui.
+# Une seule carte (d2d2/00, 2048 × 2048, SizeFactor 200). Aucune source ne décrit le tracé ni ne situe l'entrée :
+# le trajet est lu sur la carte, d'après la forme des galeries et l'ordre des repères nommés. Interprétation, « ? ».
+# Salles : aucune source ne donne les coordonnées des boss. Ils sont placés d'après l'ordre des objectifs du jeu,
+# dans les trois salles rondes que la carte nomme Akh Fahl Lye, Ten Oohr et Nidhogg An : à confirmer en jeu.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle. La taille des cercles et la largeur des
+# bandes suivent les données du jeu (1 unité ≈ 1,22 % du recadrage) ; leur place, leur nombre et l'orientation des
+# cônes et des bandes ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: l-aire
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 39
+    renforts: true
+    deblocage:
+      - {quete: 67170}
+      - {texte: "L'entrée est à Ishgard - L'Assise (Foundation), vers 7.5, 10.2.", fiab: R, source: "sources/game/instances-l-aire.md#l-aire-normal"}
+    trajet:
+      points:
+        - [59.2, 71.9]   # 0 petit rond du sud : départ supposé
+        - [61.5, 71.8]
+        - [65.4, 71.3]
+        - [68.4, 70.1]
+        - [70.1, 67.9]
+        - [70.6, 64.5]
+        - [70.6, 61.0]
+        - [73.2, 59.3]
+        - [75.4, 57.6]
+        - [76.7, 54.7]
+        - [75.9, 50.3]
+        - [77.6, 47.4]
+        - [80.6, 44.9]
+        - [82.0, 41.3]
+        - [80.6, 38.6]
+        - [78.6, 35.6]   # 15 Akh Fahl Lye : Rangda
+        - [76.2, 37.6]
+        - [73.2, 38.1]   # 17 bout de la corniche : on descend
+        - [68.4, 39.1]
+        - [65.7, 40.0]
+        - [66.4, 43.9]
+        - [67.9, 48.3]
+        - [68.4, 50.3]
+        - [63.5, 48.3]
+        - [61.0, 45.9]
+        - [59.8, 43.9]
+        - [58.6, 46.4]
+        - [57.9, 49.8]
+        - [58.1, 52.7]
+        - [59.6, 56.2]
+        - [57.1, 60.5]
+        - [52.7, 61.0]
+        - [47.1, 61.8]   # 32 Ten Oohr : Gyascutus
+        - [43.9, 60.1]
+        - [40.5, 57.1]
+        - [37.4, 54.4]   # 35 petite salle du nord-ouest ; ensuite, traversée supposée sur les piliers tombés
+        - [43.5, 51.0]
+        - [48.8, 50.8]
+        - [50.8, 48.3]
+        - [49.8, 46.4]
+        - [49.6, 43.9]
+        - [49.6, 40.0]   # 41 Errn Scorh
+        - [49.6, 34.2]
+        - [49.4, 29.3]   # 43 Nidhogg An : Nidhogg
+      consignes:
+        tous: "Ce tracé est lu sur la carte du jeu, sans guide pour le confirmer : fiez-vous d'abord aux objectifs affichés à l'écran. Le déroulé qui suit vient d'un seul guide. Avant le premier boss : de petits cercles de Fulguration (Levinbolt) se posent régulièrement sous les joueurs, sortez-en. Battre les ennemis ouvre les barrières vers la zone suivante ; la carte montre des culs-de-sac, regardez-la avant de vous engager. Après Rangda : repartez vers le sud-ouest pour descendre. Quand le chemin est barré, battez le dragon flamboyant (Smoldering Dragon) pour l'ouvrir. Après Gyascutus : battez les ennemis devant vous, ce qui fait tomber des piliers ; traversez sur ces piliers pour avancer jusqu'au dernier boss."
+      fiab: "?"
+      source: "sources/game/instances-l-aire.md#l-aire-normal"
+    boss:
+      - id: rangda
+        nom: {fr: "Rangda", en: "Rangda"}
+        # Akh Fahl Lye : salle ronde, centre 78.6, 35.6, rayon ≈ 2,3 % ; dans le recadrage, un disque de rayon ≈ 29 %
+        # centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 78.6, y: 35.6, cote: 8}
+        point: 15
+        phases: [rangda-predation, rangda-cachexie, rangda-leyaks, rangda-charge]
+      - id: gyascutus
+        nom: {fr: "Gyascutus", en: "Gyascutus"}
+        # Ten Oohr : salle ronde, centre 47.1, 61.8, rayon ≈ 2,3 % ; dans le recadrage, un disque de rayon ≈ 29 %
+        # centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 47.1, y: 61.8, cote: 8}
+        point: 32
+        phases: [gyascutus-coups, gyascutus-circulaire, gyascutus-annulaire, gyascutus-gaz, gyascutus-charge]
+      - id: nidhogg
+        nom: {fr: "Nidhogg", en: "Nidhogg"}
+        # Nidhogg An : salle ronde, centre 49.4, 29.3, rayon ≈ 3,0 % ; dans le recadrage, un disque de rayon ≈ 37 %
+        # centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 49.4, y: 29.3, cote: 8}
+        point: 43
+        phases: [nidhogg-coups, nidhogg-queue, nidhogg-aile, nidhogg-cauterisation, nidhogg-gemme, nidhogg-dragons, nidhogg-souffle]
+
+phases:
+  rangda-predation:
+    titre: "Le cône devant lui"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 10}
+      roles: {tank: [[50, 40]], soin: [[50, 62]], dps: [[40, 57], [60, 57]]}
+    consignes:
+      tank: {long: "Prédation électrique (Electric Predation) frappe en cône devant Rangda. Tenez-le dos au groupe pendant tout le combat, pour que vous soyez seul devant lui.", court: "Rangda dos au groupe"}
+      soin: {long: "Prédation électrique (Electric Predation) frappe en cône devant Rangda. Ne vous placez jamais devant lui.", court: "Jamais devant Rangda"}
+      dps: {long: "Prédation électrique (Electric Predation) frappe en cône devant Rangda. Ne vous placez jamais devant lui : attaquez de côté ou de dos.", court: "Jamais devant Rangda"}
+
+  rangda-cachexie:
+    titre: "Tous contre le boss"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Taille de la zone sûre autour de Rangda : indicative, aucune source ne la donne.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 9, r_ext: 29}
+      surs: [{x: 50, y: 50, r: 9}]
+      fleches: [[50, 72, 50, 57], [30, 58, 44, 53], [70, 58, 56, 53]]
+    consignes:
+      tous: {long: "Cachexie électrique (Electric Cachexia) est une longue incantation qui frappe toute la salle, sauf une petite zone autour de Rangda. Dès qu'elle commence, venez vous coller à lui et restez-y jusqu'à la fin. D'après un guide, Rangda repousse parfois tout le monde avec Électrocution (Electrocution) : si vous êtes repoussé, revenez tout de suite contre lui.", court: "Longue incantation : collés au boss"}
+
+  rangda-leyaks:
+    titre: "Les leyaks"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Place et nombre des leyaks : indicatifs.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 34, y: 40, etiquette: "leyak"}
+        - {x: 66, y: 40, etiquette: "leyak"}
+      fleches: [[40, 60, 36, 46], [60, 60, 64, 46]]
+      roles: {tank: [[50, 40]], dps: [[40, 60], [60, 60]]}
+    consignes:
+      tank: {long: "Des leyaks (Leyak) apparaissent au fil du combat. Aidez à les tuer dès qu'ils arrivent. D'après un guide, leur attaque Reflux donne Pesanteur (Heavy) à qui elle touche : la marche est ralentie.", court: "Tuez les leyaks dès qu'ils arrivent"}
+      soin: {long: "Des leyaks (Leyak) apparaissent au fil du combat : le groupe doit les tuer dès qu'ils arrivent. D'après un guide, leur attaque Reflux donne Pesanteur (Heavy) à qui elle touche : la marche est ralentie.", court: "Leyaks : Reflux ralentit la marche"}
+      dps: {long: "Des leyaks (Leyak) apparaissent au fil du combat. Tuez-les dès qu'ils arrivent, puis revenez sur Rangda. D'après un guide, leur attaque Reflux donne Pesanteur (Heavy) à qui elle touche : la marche est ralentie.", court: "Tuez les leyaks dès qu'ils arrivent"}
+
+  rangda-charge:
+    titre: "Le lien à porter à une statue"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Nombre et place des statues : indicatifs (au bord de la salle d'après les guides). Ici le joueur lié est un DPS.
+      # Cercles sur les autres joueurs : attaque que le guide ne nomme pas, taille et place indicatives.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 24, etiquette: "statue"}
+        - {x: 75, y: 42, etiquette: "statue"}
+        - {x: 66, y: 71, etiquette: "statue"}
+        - {x: 34, y: 71, etiquette: "statue"}
+        - {x: 25, y: 42, etiquette: "statue"}
+      dangers:
+        - {forme: cercle, x: 50, y: 64, r: 5}
+        - {forme: cercle, x: 44, y: 43, r: 5}
+      fleches: [[62, 58, 65, 68], [50, 64, 41, 69], [44, 43, 50, 36]]
+      roles: {tank: [[44, 43]], soin: [[50, 64]], dps: [[62, 58], [38, 58]]}
+    consignes:
+      tous: {long: "Charge ionosphérique (Ionospheric Charge) relie un joueur à Rangda par un lien. Si c'est vous, courez toucher une des grandes statues au bord de la salle : le lien passe sur elle. Sinon, d'après un guide, vous prenez des dégâts et Paralysie (Paralysis), qui empêche parfois d'agir. Pendant ce temps, d'après un guide, les autres joueurs sont visés par un ou plusieurs cercles à la suite : sortez-en. Toujours d'après ce guide, si le joueur lié ne bouge pas, un autre peut passer entre lui et Rangda pour prendre le lien, puis le porter à une statue.", court: "Lié au boss : touchez une statue"}
+
+  gyascutus-coups:
+    titre: "Les dégâts sur tous, le coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[38, 60], [62, 60]]}
+    consignes:
+      tank: {long: "Coup handicapant (Crippling Blow) est un gros coup sur vous, après une incantation : utilisez une action de protection. Cri assourdissant (Deafening Bellow) touche tout le groupe : on ne peut pas l'éviter.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Coup handicapant (Crippling Blow) frappe fort le tank : soignez-le aussitôt. Cri assourdissant (Deafening Bellow) touche tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Cri assourdissant (Deafening Bellow) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  gyascutus-circulaire:
+    titre: "Le cercle autour de lui"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+      fleches: [[50, 40, 50, 30], [50, 60, 50, 70], [40, 55, 31, 58], [60, 55, 69, 58]]
+    consignes:
+      tous: {long: "Ignition circulaire (Proximity Pyre) est un cercle centré sur Gyascutus. Éloignez-vous de lui avant la fin de l'incantation, puis revenez. Si le bord de la salle est devenu dangereux (voir les ronds de gaz), n'allez pas jusque-là.", court: "Loin du boss, pas jusqu'au bord"}
+
+  gyascutus-annulaire:
+    titre: "L'anneau sur le bord"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Rayon intérieur de l'anneau : indicatif, aucune source ne le donne.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 14.6, r_ext: 24.4}
+      surs: [{x: 50, y: 50, r: 14}]
+      fleches: [[50, 72, 50, 60], [30, 58, 42, 54], [70, 58, 58, 54]]
+    consignes:
+      tous: {long: "Ignition annulaire (Ashen Ouroboros) est un anneau qui couvre le bord de la salle. Venez près de Gyascutus avant la fin de l'incantation, qui est longue.", court: "Anneau au bord : près du boss"}
+
+  gyascutus-gaz:
+    titre: "Les ronds de gaz"
+    quand: "Plusieurs fois dans le combat"
+    fiab: R
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Bord dangereux (anneau extérieur) et deux ronds de gaz : nombre, place et sens de rotation indicatifs.
+      # Taille des ronds : celle d'Explosion (Burst, rayon 10) dans les données du jeu.
+      # Ici le boss lance ensuite le cercle autour de lui : la place sûre est loin de lui, entre les ronds de gaz.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 29}
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+        - {forme: cercle, x: 36, y: 38, r: 12.2}
+        - {forme: cercle, x: 64, y: 62, r: 12.2}
+      surs: [{x: 66, y: 38, r: 3}, {x: 34, y: 62, r: 3}]
+    consignes:
+      tous: {long: "D'après les guides, à la première incantation de Gaz inflammable (Inflammable Fumes), un anneau dangereux apparaît tout autour de la zone de combat : n'y mettez pas le pied. À chaque incantation, des ronds de gaz tournent autour de Gyascutus ; on peut d'abord y marcher. Gyascutus lance ensuite soit le cercle autour de lui (Ignition circulaire), soit l'anneau du bord (Ignition annulaire), et les ronds de gaz explosent en même temps. Cherchez une place qui ne soit ni dans un rond de gaz, ni dans l'autre attaque.", court: "Ni dans le gaz, ni dans l'attaque"}
+
+  gyascutus-charge:
+    titre: "La projection vers le bord"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 29}
+      fleches: [[50, 43, 50, 31], [50, 57, 50, 69], [43, 52, 31, 56], [57, 52, 69, 56]]
+      roles: {tank: [[50, 43]], soin: [[50, 57]], dps: [[43, 52], [57, 52]]}
+    consignes:
+      tous: {long: "D'après les guides, Charge physique (Body Slam) repousse tout le monde à partir du centre de la salle. Placez-vous près du centre avant la fin de l'incantation, pour ne pas être projeté dans l'anneau dangereux du bord. Une action qui empêche d'être repoussé convient aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast).", court: "Près du centre avant la projection"}
+
+  nidhogg-coups:
+    titre: "Les dégâts sur tous, le coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 36]], soin: [[50, 68]], dps: [[36, 60], [64, 60]]}
+    consignes:
+      tank: {long: "Souffle écarlate (The Scarlet Price) est un gros coup sur vous, après une incantation : utilisez une action de protection. Cri assourdissant (Deafening Bellow) touche tout le groupe : on ne peut pas l'éviter.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Souffle écarlate (The Scarlet Price) frappe fort le tank : soignez-le aussitôt. Cri assourdissant (Deafening Bellow) touche tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Cri assourdissant (Deafening Bellow) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  nidhogg-queue:
+    titre: "La bande dans son axe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Place et orientation de Nidhogg : indicatives (ici tourné vers le sud). Les yeux : deux cercles pris au hasard.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13, x2: 50, y2: 87, largeur: 19.5}
+        - {forme: cercle, x: 30, y: 60, r: 7.3}
+      surs: [{x: 26, y: 42, r: 6}, {x: 74, y: 50, r: 6}]
+      fleches: [[45, 66, 30, 44], [55, 66, 70, 52]]
+    consignes:
+      tous: {long: "Queue calorifique (Hot Tail) est une bande qui traverse toute la plateforme dans la direction où Nidhogg regarde. Passez sur un de ses côtés. En même temps, des cercles en forme d'œil apparaissent parfois sous des joueurs pris au hasard : sortez-en aussi.", court: "Sur un côté ; hors des yeux"}
+
+  nidhogg-aile:
+    titre: "Les deux bandes sous ses ailes"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Largeur des deux bandes et du couloir sûr au milieu : indicatives, aucune source ne les donne.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 26, y1: 13, x2: 26, y2: 87, largeur: 28}
+        - {forme: bande, x1: 74, y1: 13, x2: 74, y2: 87, largeur: 28}
+        - {forme: cercle, x: 50, y: 70, r: 7.3}
+      surs: [{x: 50, y: 30, r: 6}]
+      fleches: [[34, 58, 47, 34], [66, 58, 53, 34]]
+    consignes:
+      tous: {long: "Aile calorifique (Hot Wing) couvre les deux côtés de la plateforme, sous les ailes de Nidhogg. Placez-vous au milieu, entre les deux bandes. En même temps, des cercles en forme d'œil apparaissent parfois sous des joueurs pris au hasard : sortez-en sans quitter le couloir du milieu.", court: "Au milieu ; hors des yeux"}
+
+  nidhogg-cauterisation:
+    titre: "La bande de feu et les cercles"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # D'après un guide, Nidhogg n'est plus sur la plateforme. Place de la bande : indicative. Un cercle suit chaque joueur.
+      dangers:
+        - {forme: bande, x1: 50, y1: 13, x2: 50, y2: 87, largeur: 26.8}
+        - {forme: cercle, x: 24, y: 36, r: 7.3}
+        - {forme: cercle, x: 24, y: 64, r: 7.3}
+        - {forme: cercle, x: 76, y: 36, r: 7.3}
+        - {forme: cercle, x: 76, y: 64, r: 7.3}
+      roles: {tank: [[24, 36]], soin: [[24, 64]], dps: [[76, 36], [76, 64]]}
+    consignes:
+      tous: {long: "Cautérisation (Cauterize) est une large bande de feu qui traverse la plateforme sur toute sa longueur ; d'après un guide, Nidhogg quitte la plateforme pour la lancer. Sortez de la bande dès qu'elle se dessine. Un cercle marque aussi chaque joueur et le suit, Rugissement horrible (Horrid Roar), en même temps que la bande d'après un guide : écartez-vous les uns des autres pour que les cercles ne se touchent pas.", court: "Hors de la bande, chacun à l'écart"}
+
+  nidhogg-gemme:
+    titre: "Le joueur retenu par la gemme"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Place de la gemme : indicative. Ici le joueur retenu est le soigneur.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 66, y: 66, etiquette: "gemme"}
+      fleches: [[40, 62, 60, 66], [50, 36, 63, 60]]
+      roles: {tank: [[50, 36]], dps: [[40, 62]]}
+    consignes:
+      tank: {long: "Un joueur pris au hasard est soulevé et retenu par une gemme ébène (The Sable Price), qui incante Flamme ébène (Sable Weave). Si la gemme n'est pas détruite avant la fin de cette longue incantation, le joueur retenu est mis hors de combat. Attaquez la gemme avec les autres, puis reprenez Nidhogg.", court: "Détruisez la gemme ébène"}
+      soin: {long: "Un joueur pris au hasard est soulevé et retenu par une gemme ébène (The Sable Price), qui incante Flamme ébène (Sable Weave). Si la gemme n'est pas détruite avant la fin de cette longue incantation, le joueur retenu est mis hors de combat. Gardez le groupe en vie et, dès que vous le pouvez, attaquez vous aussi la gemme.", court: "Aidez à détruire la gemme"}
+      dps: {long: "Un joueur pris au hasard est soulevé et retenu par une gemme ébène (The Sable Price), qui incante Flamme ébène (Sable Weave). Si la gemme n'est pas détruite avant la fin de cette longue incantation, le joueur retenu est mis hors de combat. Quittez Nidhogg et détruisez la gemme en priorité.", court: "Gemme ébène en priorité"}
+
+  nidhogg-dragons:
+    titre: "Les dragons qu'il appelle"
+    quand: "Vers la moitié de sa vie"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Nidhogg s'est retiré du combat. Place et nombre des ennemis : indicatifs. La bande est le Rôtissage d'Ahleh.
+      objets:
+        - {x: 50, y: 30, etiquette: "Ahleh"}
+        - {x: 32, y: 44, etiquette: "dragon"}
+        - {x: 68, y: 44, etiquette: "dragon"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 30, x2: 50, y2: 67, largeur: 9.8}
+      roles: {tank: [[40, 42]], soin: [[40, 68]], dps: [[36, 56], [64, 56]]}
+    consignes:
+      tank: {long: "Vers la moitié de sa vie d'après un guide, Nidhogg se retire du combat et appelle plusieurs dragons. Une jauge monte tant qu'ils sont en vie, puis Nidhogg lance Massacre sur tout le groupe : d'après un guide, plus la jauge est haute, plus Massacre frappe fort ; d'après l'autre, une jauge pleine met tout le groupe hors de combat. Aidez à tuer ces dragons le plus vite possible. D'après un guide, l'un d'eux, Ahleh, vise un joueur au hasard avec Rôtissage (Roast), une bande : sortez-en.", court: "Tuez vite les dragons"}
+      soin: {long: "Vers la moitié de sa vie d'après un guide, Nidhogg se retire du combat et appelle plusieurs dragons. Une jauge monte tant qu'ils sont en vie, puis Nidhogg lance Massacre sur tout le groupe : d'après un guide, plus la jauge est haute, plus Massacre frappe fort ; d'après l'autre, une jauge pleine met tout le groupe hors de combat. Massacre touche tout le monde : soignez le groupe aussitôt après. D'après un guide, l'un des dragons, Ahleh, vise un joueur au hasard avec Rôtissage (Roast), une bande : sortez-en.", court: "Soignez le groupe après Massacre"}
+      dps: {long: "Vers la moitié de sa vie d'après un guide, Nidhogg se retire du combat et appelle plusieurs dragons. Une jauge monte tant qu'ils sont en vie, puis Nidhogg lance Massacre sur tout le groupe : d'après un guide, plus la jauge est haute, plus Massacre frappe fort ; d'après l'autre, une jauge pleine met tout le groupe hors de combat. Tuez ces dragons le plus vite possible. D'après un guide, l'un d'eux, Ahleh, vise un joueur au hasard avec Rôtissage (Roast), une bande : sortez-en.", court: "Tuez les dragons le plus vite possible"}
+
+  nidhogg-souffle:
+    titre: "Se regrouper sur le joueur marqué"
+    quand: "Après Massacre"
+    fiab: V
+    source: "sources/game/instances-l-aire.md#l-aire-normal"
+    schema:
+      # Le joueur marqué est pris au hasard ; ici le soigneur.
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 68, r: 7.3}]
+      fleches: [[50, 38, 46, 62], [36, 58, 45, 66], [64, 58, 55, 66]]
+      roles: {tank: [[50, 38]], soin: [[50, 68]], dps: [[36, 58], [64, 58]]}
+    consignes:
+      tous: {long: "Après Massacre, Nidhogg ajoute Souffle horrible (Horrid Blaze) à ses attaques : une marque de regroupement se pose sur un joueur pris au hasard. Venez tous vous placer sur lui avant la fin de l'incantation, pour partager les dégâts. D'après un guide, les attaques déjà vues reviennent ensuite jusqu'à la fin du combat.", court: "Regroupés sur le joueur marqué"}
