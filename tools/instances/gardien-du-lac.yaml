@@ -1,0 +1,292 @@
+# Le Gardien du lac : donjon d'épopée de niveau 50 (IL 90), fin des suites de A Realm Reborn, une seule version.
+# Sources : sources/game/instances-gardien-du-lac.md (gardien-du-lac-noms, gardien-du-lac-normal).
+# Le patch 6.2 lui a ouvert les Renforts et a ajusté ses trois combats. La fiche décrit la version actuelle, d'après
+# le Console Games Wiki et Thonky (2023), seuls guides lus qui la décrivent, et les formes d'attaques lues dans les
+# données du jeu. Ces deux guides partagent des phrases entières : une phase n'est « V » que si les données du jeu
+# ou des passages rédigés différemment la confirment aussi.
+# Pas de spoiler : le jeu affiche « ??? » à la place du nom du dernier boss ; la fiche fait de même et ne raconte
+# rien de l'intrigue ni des scènes.
+# Trois cartes (l1d1/01 à 03), une par étage, chacune avec un boss ; le jeu ne rattache à la mission que la
+# première. Le trajet est tracé sur cette première carte seulement (limite du format : un seul trajet, sur une
+# seule carte) ; la suite est décrite en mots. Repères posés à l'œil sur la carte (2048 × 2048, SizeFactor 200) :
+# interprétation, « ? ».
+# Salles : aucune source ne donne les coordonnées des boss. Ils sont placés sur les trois salles rondes, d'après
+# les repères du jeu (Coque de l'Agrius, Canaux de céruleum, Lice du Pacte) et l'ordre du parcours : à confirmer.
+# Les schémas sont indicatifs : positions en % du recadrage de la salle ; la place, le nombre et la taille des
+# cercles, cônes et lignes ne viennent d'aucune source, sauf mention.
+brouillon: true
+slug: gardien-du-lac
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 32
+    renforts: true
+    deblocage:
+      - {quete: 65902}
+      - {texte: "L'entrée est à Mor Dhona, vers 28, 14, d'après un guide. La quête vous fait parler à un personnage de Mor Dhona juste avant d'y entrer.", fiab: R, source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"}
+    trajet:
+      points:
+        # Niveau inférieur seulement (l1d1/01). Les deux autres étages ne sont pas tracés.
+        - [78.6, 34.9]   # 0 renfoncement du nord-est : départ supposé
+        - [76.2, 36.9]
+        - [73.2, 38.1]
+        - [70.3, 39.6]
+        - [68.1, 41.3]
+        - [67.6, 43.9]
+        - [67.4, 46.4]   # 6 grande salle du centre (premier coffre : 14.8, 10.9 d'après le Console Games Wiki)
+        - [63.5, 46.1]
+        - [60.5, 45.8]
+        - [56.6, 44.2]
+        - [54.9, 45.7]
+        - [53.7, 47.1]
+        - [51.5, 48.5]   # 12 Coque de l'Agrius : Einhänder
+        - [49.6, 49.6]   # 13 passage vers le Niveau intermédiaire
+      consignes:
+        tous: "Ce plan ne montre que le premier des trois étages, et son tracé est lu sur la carte, sans guide pour le confirmer. Premier étage : battez les ennemis du passage pour ouvrir le chemin jusqu'au premier boss. La suite vient d'un seul guide. Après le boss, sortez par l'ouest : vous arrivez au deuxième étage. Tuez les soldats de la 6e cohorte et ramassez la clef d'identification impériale (Imperial Identification Key) qu'ils laissent, puis utilisez-la sur le terminal magitek (Magitek Terminal) pour couper la barrière. Montez l'escalier. Plus loin, un colosse est enfermé derrière une barrière : n'attaquez pas tout de suite le convertisseur de champ de force magitek (Magitek Field Inductor), cela le libérerait. Tuez d'abord les soldats restés hors de la barrière, détruisez ensuite le convertisseur, puis tuez le colosse. Faites de même dans la zone suivante, ramassez la clef et utilisez-la sur le second terminal : le deuxième boss est juste après. Après ce boss, sortez par le sud, vers le troisième étage. Battez tous les ennemis de chaque zone pour ouvrir la suivante, en sortant des cercles que le vaisseau magitek tire au sol pendant que vous avancez. Le dernier boss attend au bout."
+      fiab: "?"
+      source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    boss:
+      - id: einhander
+        nom: {fr: "Einhänder", en: "Einhander"}
+        # Coque de l'Agrius : salle ronde du Niveau inférieur, centre 51.5, 48.5, rayon ≈ 1,95 % ; dans le
+        # recadrage, un disque de rayon ≈ 24 % centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 51.5, y: 48.5, cote: 8}
+        point: 12
+        phases: [einhander-coups, einhander-reservoirs, einhander-canon]
+      - id: vaisseau
+        nom: {fr: "vaisseau magitek", en: "Magitek Gunship"}
+        # Canaux de céruleum : salle ronde du Niveau intermédiaire (l1d1/02), centre 50.8, 35.1, rayon ≈ 1,85 % ;
+        # dans le recadrage, un disque de rayon ≈ 23 % centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 50.8, y: 35.1, cote: 8, carte: "l1d1/02"}
+        phases: [vaisseau-flammes, vaisseau-bombes, vaisseau-trainee, vaisseau-renforts]
+      - id: dernier-boss
+        nom: {fr: "Le dernier boss", en: "???"}
+        # Lice du Pacte : salle ronde du Niveau supérieur (l1d1/03), centre 45.9, 42.1, rayon ≈ 1,8 % ; dans le
+        # recadrage, un disque de rayon ≈ 22,5 % centré en 50, 50. Placement sans coordonnées : à confirmer.
+        salle: {x: 45.9, y: 42.1, cote: 8, carte: "l1d1/03"}
+        phases: [boss-coups, boss-ligne, boss-commotions, boss-fantomes, boss-jauge, boss-akh-morn, boss-antipathie]
+
+phases:
+  einhander-coups:
+    titre: "Le coup sur le tank, les dégâts sur tous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      roles: {tank: [[50, 38]], soin: [[50, 62]], dps: [[42, 54], [58, 54]]}
+    consignes:
+      tank: {long: "Swing violent (Heavy Swing) est un gros coup sur vous, après un temps de préparation : utilisez une action de protection. Souffle éthéréen (Aero Blast) touche tout le groupe : on ne peut pas l'éviter.", court: "Swing violent : protégez-vous"}
+      soin: {long: "Swing violent (Heavy Swing) frappe fort le tank : soignez-le aussitôt. Souffle éthéréen (Aero Blast) touche tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Souffle éthéréen (Aero Blast) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  einhander-reservoirs:
+    titre: "Les réservoirs qui rougeoient"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Nombre et place des réservoirs : indicatifs. Le rayon des cercles suit les données du jeu (12, pour une
+      # salle supposée de rayon 20, soit 14 dans ce recadrage).
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 38, y: 44, r: 14}
+        - {forme: cercle, x: 60, y: 62, r: 14}
+      objets:
+        - {x: 38, y: 44, etiquette: "rouge"}
+        - {x: 60, y: 62, etiquette: "rouge"}
+        - {x: 68, y: 42, etiquette: "réservoir"}
+        - {x: 36, y: 62, etiquette: "réservoir"}
+      surs: [{x: 52, y: 30, r: 3}]
+    consignes:
+      tous: {long: "Appel (Resounding Screech) : de petits Einhänder, qu'on ne peut pas attaquer, viennent lâcher des réservoirs de céruleum (Ceruleum Tank) sur la plate-forme. Ceux qui se mettent à rougeoyer vont exploser dans un grand cercle : éloignez-vous-en. Restez attentif après la première explosion : d'autres réservoirs peuvent rougeoyer à leur tour.", court: "Loin des réservoirs rouges"}
+
+  einhander-canon:
+    titre: "Le tir de canon"
+    quand: "En même temps que les réservoirs"
+    fiab: R
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Einhänder sur un côté (ici le nord, indicatif), tir par le milieu de la salle.
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: bande, x1: 50, y1: 30, x2: 50, y2: 74, largeur: 5}
+      surs: [{x: 30, y: 50, r: 4}, {x: 70, y: 50, r: 4}]
+      fleches: [[44, 52, 33, 51], [56, 52, 67, 51]]
+    consignes:
+      tous: {long: "Pendant que les réservoirs tombent, Einhänder se place sur un côté de la salle et tire Canon rapide type XLI (Mark XLI Quick-firing Cannon). Les guides ne décrivent pas la même forme : une ligne par le milieu de la salle, ou une attaque plus forte près du centre. Dans tous les cas, allez au bord de la salle, sur un côté vers lequel il n'est pas tourné, loin des réservoirs rouges. D'après un guide, ce tir fait exploser au moins deux réservoirs.", court: "Au bord, pas dans l'axe du tir"}
+
+  vaisseau-flammes:
+    titre: "Le cône de flammes qui dure"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Le cône vise un joueur : direction indicative.
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cone, x: 50, y: 44, angle: 140, ouverture: 80, rayon: 26}
+      fleches: [[60, 58, 44, 62]]
+      roles: {dps: [[60, 58]]}
+    consignes:
+      tous: {long: "Crache-flammes (Flame Thrower) : le vaisseau vise un joueur et crache un large cône de flammes qui, d'après les guides, dure plusieurs secondes. Sortez du cône dès qu'il se dessine, et restez hors de la zone en flammes tant qu'elle brûle.", court: "Hors du cône, et n'y revenez pas"}
+
+  vaisseau-bombes:
+    titre: "Le cercle sur un joueur"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Le cercle vise un joueur : place indicative.
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cercle, x: 40, y: 60, r: 6}
+      fleches: [[40, 60, 52, 64]]
+      roles: {dps: [[40, 60]]}
+    consignes:
+      tous: {long: "Tapis de bombes (Carpet Bomb) pose un cercle sous un joueur : sortez-en dès qu'il se dessine. D'après un guide, le vaisseau lance aussi Frappe éclair (Blitz) sur un joueur au hasard, qui le repousse.", court: "Sortez du cercle"}
+
+  vaisseau-trainee:
+    titre: "La traînée de feu"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Le vaisseau part d'un bord (ici le nord, indicatif) et traverse la plate-forme.
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: bande, x1: 50, y1: 30, x2: 50, y2: 72, largeur: 8}
+      fleches: [[50, 30, 50, 70]]
+      surs: [{x: 34, y: 50, r: 4}, {x: 66, y: 50, r: 4}]
+    consignes:
+      tous: {long: "Par moments, le vaisseau va à un bord puis traverse la plate-forme en laissant derrière lui des flaques de feu, qui restent un moment. D'après un guide, y marcher donne Brûlure (Burns), des dégâts qui durent : écartez-vous de sa route et attendez que les flaques s'éteignent. D'après un guide, plus tard dans le combat, une seconde traînée suit la première, dans une direction au hasard.", court: "Hors de sa route et des flaques"}
+
+  vaisseau-renforts:
+    titre: "Les renforts ennemis"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Place du renfort : indicative.
+      boss: {x: 50, y: 44}
+      objets:
+        - {x: 62, y: 60, etiquette: "renfort"}
+    consignes:
+      tank: {long: "Des ennemis viennent aider le vaisseau : un signifer de la 6e cohorte (6th Cohort Signifer) et une avant-garde de la 6e cohorte (6th Cohort Vanguard). Attirez chacun sur vous dès qu'il apparaît, pour que le groupe le tue vite.", court: "Attirez le renfort sur vous"}
+      soin: {long: "Des ennemis viennent aider le vaisseau : un signifer de la 6e cohorte (6th Cohort Signifer) et une avant-garde de la 6e cohorte (6th Cohort Vanguard). Le groupe les tue en priorité : continuez de soigner pendant ce temps.", court: "Soignez pendant qu'on tue le renfort"}
+      dps: {long: "Des ennemis viennent aider le vaisseau : un signifer de la 6e cohorte (6th Cohort Signifer) et une avant-garde de la 6e cohorte (6th Cohort Vanguard). Tuez chacun vite dès qu'il apparaît, puis revenez sur le vaisseau.", court: "Tuez le renfort, puis le vaisseau"}
+
+  boss-coups:
+    titre: "Le coup sur le tank, les dégâts sur tous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      boss: {x: 50, y: 46}
+      roles: {tank: [[50, 38]], soin: [[50, 62]], dps: [[42, 54], [58, 54]]}
+    consignes:
+      tank: {long: "Condescendance (Condescension) est un gros coup sur vous, après un temps de préparation : utilisez une action de protection. Répugnance (Disgust) touche tout le groupe : on ne peut pas l'éviter.", court: "Condescendance : protégez-vous"}
+      soin: {long: "Condescendance (Condescension) frappe fort le tank : soignez-le aussitôt. Répugnance (Disgust) touche tout le groupe et ne s'évite pas : soignez tout le monde juste après.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Répugnance (Disgust) touche tout le groupe : on ne peut pas l'éviter. Continuez le combat.", court: "Dégâts sur tous : inévitables"}
+
+  boss-ligne:
+    titre: "La ligne très large"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Largeur d'après les données du jeu (12, pour une salle supposée de rayon 20) ; direction indicative.
+      # Place du boss inconnue : dessiné au centre, comme dans les autres schémas.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 73, largeur: 13.5}
+      surs: [{x: 34, y: 60, r: 4}, {x: 66, y: 60, r: 4}]
+      fleches: [[46, 62, 37, 61], [54, 62, 63, 61]]
+    consignes:
+      tous: {long: "Admonestation (Admonishment) : une ligne droite très large part du boss, devant lui. Dès que la marque se dessine, écartez-vous franchement sur un côté.", court: "Sur le côté de la ligne large"}
+
+  boss-commotions:
+    titre: "Loin de lui, ou tout contre lui"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Dessin : Commotion extérieure, l'anneau décrit par les guides (les données du jeu ne confirment pas cette
+      # forme), avec la zone sûre contre le boss. Place du boss inconnue ; tailles indicatives, hors échelle.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 8, r_ext: 22}
+      surs: [{x: 50, y: 50, r: 7}]
+      fleches: [[62, 62, 54, 54], [38, 62, 46, 54]]
+    consignes:
+      tous: {long: "Deux attaques opposées, à ne pas confondre. Commotion intérieure (Inner Turmoil) est un cercle centré sur le boss : éloignez-vous de lui. Commotion extérieure (Outer Turmoil) est, d'après les guides, un anneau qui épargne le tour du boss : venez tout contre lui. Lisez le nom de l'attaque dans sa barre de préparation, puis regardez la marque au sol.", court: "Cercle : loin. Anneau : contre lui"}
+
+  boss-fantomes:
+    titre: "Les deux fantômes"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Deux mirages au bord (place indicative), chacun tire une ligne devant lui ; le boss ajoute ici son cercle,
+      # dessiné hors échelle (rayon 22 dans les données du jeu). Place du boss inconnue.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 30, y1: 40, x2: 70, y2: 40, largeur: 9}
+        - {forme: bande, x1: 60, y1: 30, x2: 60, y2: 70, largeur: 9}
+        - {forme: cercle, x: 50, y: 50, r: 8}
+      objets:
+        - {x: 29, y: 40, etiquette: "mirage"}
+        - {x: 60, y: 29, etiquette: "mirage"}
+      surs: [{x: 42, y: 62, r: 4}]
+    consignes:
+      tous: {long: "Invocation de fantômes (Phantom Kin) fait apparaître deux dragons mirages (Mirage Dragon), qu'on ne peut pas attaquer. Le boss lance l'une de ses propres attaques (sa ligne large, son cercle ou son anneau) et chaque dragon tire une ligne droite dans la direction où il regarde, en même temps ou juste après : les guides ne s'accordent pas sur l'ordre. Il reste peu de place. Regardez vers où sont tournés les deux dragons et ne restez devant aucun des deux, tout en vous plaçant selon l'attaque du boss.", court: "Devant aucun des deux dragons"}
+
+  boss-jauge:
+    titre: "Les dragons à tuer avant la fin de la jauge"
+    quand: "Pendant le combat, quand le boss ne peut plus être ciblé"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Place des deux dragons et du boss : indicative.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 34, y: 40, etiquette: "mirage"}
+        - {x: 66, y: 40, etiquette: "mirage"}
+    consignes:
+      tank: {long: "Le boss ne peut plus être ciblé. Il rappelle des dragons mirages (Mirage Dragon), qu'on peut cette fois attaquer, et une jauge d'éther se remplit. Attirez les dragons sur vous et tuez-les au plus vite. Aversion (Animadversion) frappe ensuite tout le groupe, d'autant plus fort que la jauge s'est remplie ; d'après un guide, une jauge pleine tue tout le groupe.", court: "Tuez les dragons, vite"}
+      soin: {long: "Le boss ne peut plus être ciblé et rappelle des dragons mirages (Mirage Dragon), à tuer avant que la jauge d'éther soit pleine. Aversion (Animadversion) frappe ensuite tout le groupe, d'autant plus fort que la jauge s'est remplie : gardez tout le monde en bonne santé et soignez le groupe juste après.", court: "Groupe en forme avant Aversion"}
+      dps: {long: "Le boss ne peut plus être ciblé. Il rappelle des dragons mirages (Mirage Dragon), qu'on peut cette fois attaquer, et une jauge d'éther se remplit. Tuez-les au plus vite. Aversion (Animadversion) frappe ensuite tout le monde, d'autant plus fort que la jauge s'est remplie ; d'après un guide, une jauge pleine tue tout le groupe.", court: "Tuez les dragons, vite"}
+
+  boss-akh-morn:
+    titre: "Se regrouper, et rester groupés"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Le groupe réuni sur le joueur marqué : place indicative.
+      boss: {x: 50, y: 46}
+      surs: [{x: 50, y: 60, r: 6}]
+      roles: {tank: [[48, 58]], soin: [[52, 62]], dps: [[48, 62], [52, 58]]}
+    consignes:
+      tous: {long: "Akh Morn marque un joueur au hasard d'un signe de regroupement : rejoignez-le tous, les dégâts se partagent entre ceux qui sont dessus. Particularité : l'attaque frappe plusieurs fois de suite. Restez groupés jusqu'au dernier coup, ne repartez pas après le premier.", court: "Groupés jusqu'au dernier coup"}
+
+  boss-antipathie:
+    titre: "Le feu qui s'étend du centre vers le bord"
+    quand: "Pendant le combat"
+    fiab: R
+    source: "sources/game/instances-gardien-du-lac.md#gardien-du-lac-normal"
+    schema:
+      # Rayons d'après les données du jeu (6, 12, 20, pour une salle supposée de rayon 20). Dessin : le premier
+      # temps, le cercle du centre en feu ; le groupe attend sur l'anneau du milieu, puis entre au centre. Les
+      # guides disent « au centre » sans préciser s'il s'agit du centre de la salle ou du boss.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 6.75}
+      surs: [{x: 50, y: 60, r: 3}]
+      fleches: [[50, 60, 50, 53]]
+      roles: {tank: [[50, 40]], soin: [[50, 60]], dps: [[40, 50], [60, 50]]}
+    consignes:
+      tous: {long: "Antipathie (Antipathy) brûle la salle en trois temps : d'abord un cercle au centre, puis un anneau autour de lui, puis un anneau plus grand. La parade vient des deux guides lus, qui se recopient : attendez sur l'anneau du milieu, juste autour du cercle du centre, puis entrez au centre dès que les flammes y ont disparu.", court: "Autour du centre, puis au centre"}
