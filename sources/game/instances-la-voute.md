@@ -1,9 +1,9 @@
 # Sources — fiche d'instance : La Voûte
 
 Compilé le 2026-12-31, état du jeu : patch 7.58 (Dawntrail). Faits reformulés ; étiquettes de fiabilité selon `.kb/CONVENTIONS.md`.
-Le donjon date du patch 3.0 (Heavensward). Le patch 6.2 (23 août 2022) y a ajouté les Renforts et n'a changé que « le positionnement d'une partie des monstres » et des indices visuels : les trois combats de boss sont ceux d'origine, et un guide de 2015 vaut encore pour eux. Aucun guide n'a été revérifié au patch 7.58.
+Le donjon date du patch 3.0 (Heavensward). Le patch 6.2 (23 août 2022) y a ajouté les Renforts et n'a changé que « le positionnement d'une partie des monstres » et des indices visuels : les notes ne citent aucun combat de boss, qui n'ont donc sans doute pas été refaits (interprétation) : un guide de 2015 est tenu pour encore valable pour eux. Aucun guide n'a été revérifié au patch 7.58.
 
-Ce fichier ne raconte ni l'intrigue ni les scènes du donjon, et la fiche non plus. La description officielle de la mission, le journal de la quête, les répliques affichées pendant les combats et les sections « Lore », « Dialogue » et « Duty Support » du Console Games Wiki nomment des personnages et racontent l'histoire : lus, non repris. Les seuls passages marqués SPOILER ci-dessous sont les noms des trois boss, que la fiche ne donne pas (voir « la-voute-spoiler »).
+Ce fichier ne raconte ni l'intrigue ni les scènes du donjon, et la fiche non plus. La description officielle de la mission, le journal de la quête, les répliques affichées pendant les combats et les sections « Lore », « Dialogue » et « Duty Support » du Console Games Wiki nomment des personnages et racontent l'histoire : lus, non repris. Les seuls passages marqués SPOILER ci-dessous sont les noms des trois boss et un mot sur le déroulé, que la fiche ne donne pas (voir « la-voute-spoiler »).
 
 ## sources-lues
 
@@ -112,7 +112,7 @@ Non trouvé dans les données : « Horror's Eye » (attaque des gargouilles, cit
 
 ## la-voute-spoiler
 
-SPOILER (noms que la fiche ne donne pas). Dans le jeu en français, les trois objectifs du donjon disent « Vaincre le chevalier de l'Azur », sans nom `[O]` ; les objectifs anglais nomment les trois boss, et leur nom s'affiche en combat dans les deux langues (BNpcName) `[O]`. La fiche suit les objectifs français et dit « premier », « deuxième », « troisième chevalier de l'Azur » : ce numéro n'est pas un nom du jeu, c'est l'ordre des objectifs.
+SPOILER (noms et déroulé que la fiche ne donne pas). Dans le jeu en français, les trois objectifs du donjon disent « Vaincre le chevalier de l'Azur », sans nom `[O]` ; les objectifs anglais nomment les trois boss, et leur nom s'affiche en combat dans les deux langues (BNpcName) `[O]`. La fiche suit les objectifs français et dit « premier », « deuxième », « troisième chevalier de l'Azur » : ce numéro n'est pas un nom du jeu, c'est l'ordre des objectifs.
 
 | Rang | SPOILER — anglais | SPOILER — français | Feuille, ligne |
 |---|---|---|---|
@@ -120,7 +120,7 @@ SPOILER (noms que la fiche ne donne pas). Dans le jeu en français, les trois ob
 | Deuxième chevalier | Ser Grinnaux the Bull, puis Ser Grinnaux | sire Grinnaux | BNpcName 3850, 3639 |
 | Troisième chevalier | Ser Charibert | sire Charibert | BNpcName 3642 (4142 : « Ser Charibert the Stern », même nom français) |
 
-Non repris dans la fiche, ni dans la note, ni dans l'index : qui sont ces chevaliers, pourquoi on les combat, ce que le premier et le deuxième deviennent au milieu de leur combat (les guides parlent d'un changement de forme ; la fiche dit seulement que le combat change et que de nouvelles attaques arrivent), les compagnons proposés par les Renforts, et tout ce qui se passe après le dernier boss. Thonky dit seulement qu'une scène suit le donjon et recommande de la regarder `[R]` : c'est la seule chose que la fiche en dit.
+Non repris dans la fiche, ni dans la note, ni dans l'index : qui sont ces chevaliers, pourquoi on les combat, ce qui arrive au premier et au deuxième au milieu de leur combat, au-delà des mécaniques (la fiche dit seulement que le combat change et que de nouvelles attaques arrivent), les compagnons proposés par les Renforts, et tout ce qui se passe après le dernier boss. Thonky dit seulement qu'une scène suit le donjon et recommande de la regarder `[R]` : c'est la seule chose que la fiche en dit.
 
 ## la-voute-normal
 
