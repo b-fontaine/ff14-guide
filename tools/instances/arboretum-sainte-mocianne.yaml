@@ -1,0 +1,611 @@
+# L'Arboretum Sainte-Mocianne : donjon facultatif de Heavensward, niveau 60 (normal), et donjon facultatif de
+# Stormblood, niveau 70 (brutal), deux instances distinctes, aux boss et aux cartes différents.
+# Sources : sources/game/instances-arboretum-sainte-mocianne.md (arboretum-noms, arboretum-normal, arboretum-brutal).
+# D'après le Console Games Wiki, TheGamer (2022) et plusieurs guides japonais, rédigés indépendamment. Aucune note de
+# mise à jour officielle lue ne signale de changement de ces combats depuis leur sortie.
+# Noms des boss : ceux des objectifs français (« Vaincre le rosier », « Vaincre Nullchu »).
+# Deux cartes par version (d2d4/01 et 02, d2d9/01 et 02). Limite du format : un seul trajet, sur une seule carte.
+# Normal : la première, qui porte deux boss. Brutal : la deuxième, qui en porte deux aussi.
+# Trajets lus sur les cartes, d'après les repères nommés du jeu et les coffres relevés par un guide : « ? ».
+# Salles du brutal : nommées par les objectifs du jeu. Salles du normal : la salle ronde, marquée d'un repère, qui
+# termine chaque secteur nommé par les objectifs : à confirmer en jeu.
+# Schémas : positions en % du recadrage (salle ronde de rayon 24 environ, 26 pour la reine des guêpes ; La Litière est
+# un carré posé sur la pointe). Tailles des zones d'après les données du jeu (1 unité = 1,2 %) ; leur place est
+# indicative. Rayon sûr des Spores d'atropine et largeur de Secousse : estimés, aucune source ne les donne.
+# Dernier segment du trajet normal (points 28 à 29) : la carte ne dessine pas de passage entre la grotte et la Cellule
+# royale.
+brouillon: true
+slug: arboretum-sainte-mocianne
+type: donjon
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 41
+    deblocage:
+      - {texte: "Donjon facultatif. Il faut avoir terminé l'épopée de Heavensward jusqu'à la quête « Les yeux rivés au ciel » (Heavensward).", fiab: O, source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"}
+      - {quete: 67738}
+      - {texte: "Pas de Renforts pour ce donjon : il se fait avec d'autres joueurs, par l'outil de mission.", fiab: O, source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"}
+    trajet:
+      points:
+        - [53.8, 65.3]   # 0 départ supposé : l'entrée au sud
+        - [53.9, 62.1]
+        - [55.1, 61.1]
+        - [58.0, 61.1]
+        - [60.1, 61.0]
+        - [60.3, 58.0]
+        - [62.1, 55.3]
+        - [64.6, 53.3]
+        - [65.0, 51.2]
+        - [63.9, 49.2]
+        - [62.4, 46.8]
+        - [61.6, 44.3]
+        - [60.3, 42.7]
+        - [58.6, 40.4]
+        - [56.2, 41.6]
+        - [53.9, 42.5]   # 15 Zymologie : rosier (salle supposée)
+        - [51.2, 42.5]
+        - [50.5, 43.6]
+        - [47.7, 45.3]
+        - [45.0, 43.7]
+        - [43.1, 42.3]
+        - [43.7, 39.3]
+        - [43.7, 36.2]
+        - [42.5, 33.6]
+        - [40.9, 30.5]
+        - [37.0, 29.2]
+        - [33.6, 30.5]
+        - [31.6, 32.3]
+        - [30.4, 34.2]
+        - [27.7, 37.5]   # 29 Cellule royale : reine des guêpes (salle supposée)
+      consignes:
+        tous: "Le donjon a deux cartes. Ce plan montre la première, avec les deux premiers boss ; la fin se joue au sous-sol, à L'Étude, jusqu'au dernier boss. Le tracé est lu sur la carte et sur les repères du jeu, sans guide pour le confirmer. Dans la première partie, des plantes, les protoxylomids (Malboro Terra), lancent Haleine (Offal Breath), un cercle qui blesse beaucoup et inflige une foule d'altérations : sortez-en avant toute autre chose. Après le premier boss, des parois de cire (rayon de cire, Honeycomb) barrent le couloir, et des guêpes en sortent quand on les frappe. Tuez les guêpes d'abord, la paroi ensuite."
+        tank: "Gardez de quoi réduire les dégâts pour les guêpes des parois : d'après deux guides, leur Dard final (Final Sting) peut vous tuer si elles vivent trop longtemps. La deuxième paroi est plus solide et en appelle plus."
+        soin: "Si quelqu'un est pris dans Haleine (Offal Breath), retirez ses altérations avec Guérison (Esuna). Surveillez le tank pendant les vagues de guêpes."
+        dps: "Aux parois de cire, tuez les guêpes avec vos attaques de zone avant de finir la paroi."
+      fiab: "?"
+      source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    boss:
+      - id: rosier
+        nom: {fr: "rosier", en: "Rose Garden"}
+        # Zymologie : salle ronde, centre 53.9, 42.5, rayon 1.95 de l'image d2d4/01. Supposée (« ? »).
+        salle: {x: 53.9, y: 42.5, cote: 8}
+        point: 15
+        phases: [rosier-degats, rosier-haleine, rosier-cynorrhodons]
+      - id: reine-des-guepes
+        nom: {fr: "reine des guêpes", en: "Queen Hawk"}
+        # Cellule royale : salle ronde, centre 27.7, 37.5, rayon 2.1 de l'image d2d4/01. Supposée (« ? »).
+        salle: {x: 27.7, y: 37.5, cote: 8}
+        point: 29
+        phases: [reine-degats, reine-apitoxine, reine-couverture, reine-defensif, reine-collectif]
+      - id: belladone
+        nom: {fr: "Belladone", en: "Belladonna"}
+        # La Cène : salle ronde, centre 55.4, 49.6, rayon 1.95 de l'image d2d4/02. Supposée (« ? »).
+        salle: {x: 55.4, y: 49.6, cote: 8, carte: "d2d4/02"}
+        phases: [bella-degats, bella-spores, bella-bulbes, bella-regard, bella-petales, bella-lys]
+
+  brutal:
+    mission: 584
+    autre_instance: true
+    carte: "d2d9/02"
+    deblocage:
+      - {texte: "Donjon facultatif de Stormblood. Il faut avoir terminé la quête d'épopée « Tempête de sang » (Stormblood) et la quête « Le trésor inestimable de l'Arboretum », celle de la version normale.", fiab: O, source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"}
+      - {quete: 68678}
+      - {texte: "Pas de Renforts pour cette version : elle se fait avec d'autres joueurs, par l'outil de mission.", fiab: O, source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"}
+    trajet:
+      points:
+        - [50.0, 50.0]   # 0 La Cène : départ supposé de cette carte
+        - [46.8, 47.9]
+        - [44.3, 46.3]
+        - [43.7, 43.5]
+        - [42.9, 41.7]
+        - [44.0, 39.3]
+        - [45.8, 37.8]
+        - [47.9, 37.7]
+        - [49.9, 39.1]
+        - [49.8, 41.4]
+        - [51.0, 43.4]
+        - [54.3, 43.7]
+        - [56.4, 43.2]
+        - [58.5, 41.8]   # 13 La Litière : Lakhamu
+        - [61.3, 38.8]
+        - [64.7, 35.5]
+        - [64.0, 32.6]
+        - [64.7, 29.5]
+        - [67.5, 28.1]
+        - [69.6, 30.0]
+        - [71.2, 32.5]
+        - [73.0, 32.1]
+        - [75.1, 30.0]
+        - [75.9, 28.2]
+        - [77.9, 26.4]
+        - [78.7, 23.8]
+        - [79.2, 21.0]
+        - [81.8, 18.4]
+        - [84.4, 15.7]   # 28 Salle d'audience du roi fangeux : Tokkapchi
+      consignes:
+        tous: "Le donjon a deux cartes. La première mène au nullchu ; ce plan montre la deuxième, avec les deux boss suivants. Le tracé est lu sur la carte et sur les repères du jeu, sans guide pour le confirmer. Avant le premier boss, tournez le dos aux belladones flétries (Withered Belladonna) quand elles préparent Regard irrésistible (Frond Fatale), mais ne restez pas derrière elles : elles frappent aussi dans leur dos. Avant le deuxième, les bilokos épanouis (Blooming Biloko) lancent Korpokkadabra (Roly-poly) : sortez du cercle, il vous transforme et vous empêche d'agir. Avant le dernier, des leviers d'évacuation (Water Conduit) ouvrent l'eau : elle lave les ennemis couverts de boue, qui encaissent alors moins bien."
+        tank: "Korpokkadabra (Roly-poly) peut être interrompu : utilisez Interjection (Interject). Dans la dernière partie, amenez les ennemis boueux sous l'eau des leviers."
+        soin: "Emboué (Sludge), un poison de terre donné par certains ennemis de la première partie, se retire avec Guérison (Esuna)."
+        dps: "À distance physique, Écorche-tête (Head Graze) interrompt Korpokkadabra (Roly-poly). Dans la dernière partie, ouvrez les leviers quand le tank a placé les ennemis."
+      fiab: "?"
+      source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    boss:
+      - id: nullchu
+        nom: {fr: "Nullchu", en: "Nullchu"}
+        # Zymologie : salle ronde, centre 50, 42, rayon 1.95 de l'image d2d9/01.
+        salle: {x: 50.0, y: 42.0, cote: 8, carte: "d2d9/01"}
+        phases: [null-degats, null-vase, null-devoration, null-faille, null-racine]
+      - id: lakhamu
+        nom: {fr: "Lakhamu", en: "Lakhamu"}
+        # La Litière : salle carrée posée sur la pointe, centre 58.5, 41.7, demi-diagonale 3 de l'image d2d9/02.
+        salle: {x: 58.5, y: 41.7, cote: 8}
+        point: 13
+        phases: [lak-ronces, lak-degats, lak-glissade, lak-seisme, lak-secousse, lak-oeil]
+      - id: tokkapchi
+        nom: {fr: "Tokkapchi", en: "Tokkapchi"}
+        # Salle d'audience du roi fangeux : salle ronde, centre 84.4, 15.8, rayon 1.95 de l'image d2d9/02.
+        salle: {x: 84.4, y: 15.8, cote: 8}
+        point: 28
+        phases: [tok-degats, tok-jaillissement, tok-bourbe, tok-boule, tok-cercles, tok-cone, tok-dorpokkurs]
+
+phases:
+  # --- normal : rosier
+  rosier-degats:
+    titre: "Le coup sur le tank et le coup de groupe"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    consignes:
+      tank: {long: "Sarment empalant (Vine Probe) : un gros coup sur vous. Lancez de temps en temps une action qui réduit les dégâts. Infection teigneuse (Burr Fester) blesse tout le groupe et ne s'évite pas.", court: "Réduisez les dégâts sur vous"}
+      soin: {long: "Sarment empalant (Vine Probe) frappe fort le tank : gardez ses PV hauts. Infection teigneuse (Burr Fester) blesse tout le groupe : soignez tout le monde ensuite.", court: "Tank haut ; soignez le groupe"}
+      dps: {long: "Sarment empalant (Vine Probe) frappe le tank : ne restez pas devant le rosier. Infection teigneuse (Burr Fester) blesse tout le groupe et ne s'évite pas : continuez à frapper.", court: "Continuez à frapper"}
+
+  rosier-haleine:
+    titre: "Le grand souffle qui tourne"
+    quand: "Régulièrement ; le rosier va d'abord au centre"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 24}
+        - {forme: cone, x: 31, y: 40, angle: 115, ouverture: 30, rayon: 8.5}
+        - {forme: cone, x: 69, y: 40, angle: 245, ouverture: 30, rayon: 8.5}
+        - {forme: cone, x: 34, y: 67, angle: 45, ouverture: 30, rayon: 8.5}
+        - {forme: cone, x: 66, y: 67, angle: 315, ouverture: 30, rayon: 8.5}
+      surs: [{x: 50, y: 63, r: 5}]
+      fleches: [[40, 56, 37, 50]]
+      roles: {tank: [[50, 60]], soin: [[50, 70]], dps: [[40, 57], [60, 57]]}
+    consignes:
+      tank: {long: "Le rosier va au centre et lance Très mauvaise haleine (Extremely Bad Breath) : un grand cône devant lui, qui se met à tourner lentement, dans un sens ou dans l'autre. Passez dans son dos, regardez de quel côté il part et marchez avec lui. Ne le traversez pas : d'après un guide, le sol ralentit sous lui. Autour, des boutons de rose (Rose Bud) soufflent aussi devant eux, sans tourner : passez à côté.", court: "Dans son dos, tournez avec lui"}
+      soin: {long: "Le rosier va au centre et lance Très mauvaise haleine (Extremely Bad Breath) : un grand cône devant lui, qui se met à tourner lentement, dans un sens ou dans l'autre. Restez dans son dos et marchez avec lui, sans passer devant les boutons de rose (Rose Bud) qui soufflent autour. Être touché inflige Poison, Paralysie et Lenteur : retirez-les avec Guérison (Esuna).", court: "Dans son dos ; Guérison aux touchés"}
+      dps: {long: "Le rosier va au centre et lance Très mauvaise haleine (Extremely Bad Breath) : un grand cône devant lui, qui se met à tourner lentement, dans un sens ou dans l'autre. Restez dans son dos et marchez avec lui, sans passer devant les boutons de rose (Rose Bud) qui soufflent autour. On ne peut pas les cibler : frappez le rosier si vous le pouvez, mais évitez d'abord le souffle.", court: "Dans son dos, tournez avec lui"}
+
+  rosier-cynorrhodons:
+    titre: "Les ballons qui explosent"
+    quand: "Pendant le combat, puis en même temps que le souffle"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    consignes:
+      tank: {long: "Schizocarpes (Schizocarps) fait apparaître des cynorrhodons (Rose Hip), qui ressemblent à des ballons. Si on les laisse, ils explosent et blessent tout le groupe. Aidez à les tuer s'ils sont près de vous. Quand ils viennent avec le grand souffle, évitez le souffle d'abord.", court: "Aidez à tuer les ballons"}
+      soin: {long: "Schizocarpes (Schizocarps) fait apparaître des cynorrhodons (Rose Hip), qui ressemblent à des ballons. Ceux qui restent explosent et blessent tout le groupe : soyez prêt à soigner tout le monde. Quand ils viennent avec le grand souffle, évitez le souffle d'abord.", court: "Soignez s'ils explosent"}
+      dps: {long: "Schizocarpes (Schizocarps) fait apparaître des cynorrhodons (Rose Hip), qui ressemblent à des ballons. Lâchez le rosier et tuez-les vite : ceux qui restent explosent et blessent tout le groupe. Quand ils viennent avec le grand souffle, évitez le souffle d'abord.", court: "Tuez vite les ballons"}
+
+  # --- normal : reine des guêpes
+  reine-degats:
+    titre: "Les coups qu'on n'évite pas"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    consignes:
+      tank: {long: "Dard-mitrailleur (Stinger Cell) : un coup droit devant la reine, sur vous. Réduisez les dégâts. Écoulement de phéromones (Pheromone Leak) blesse tout le groupe, et les guêpes du bord piquent aussi chaque joueur : rien à esquiver.", court: "Réduisez les dégâts sur vous"}
+      soin: {long: "Écoulement de phéromones (Pheromone Leak) blesse tout le groupe, et les guêpes du bord piquent aussi chaque joueur, sans parade possible. Soignez souvent tout le monde, pas seulement le tank.", court: "Soignez souvent tout le groupe"}
+      dps: {long: "Écoulement de phéromones (Pheromone Leak) blesse tout le groupe, et les guêpes du bord piquent aussi chaque joueur : rien à esquiver. Ces guêpes ne se ciblent pas, sauf pendant Ordre défensif : frappez la reine, sans rester devant elle.", court: "Frappez la reine"}
+
+  reine-apitoxine:
+    titre: "La flaque de poison"
+    quand: "De temps en temps, sur un joueur au hasard"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 60, y: 66, r: 7.3}
+      fleches: [[60, 66, 49, 66]]
+      roles: {tank: [[50, 32]], soin: [[36, 56]], dps: [[41, 47], [60, 66]]}
+    consignes:
+      tous: {long: "Apitoxine (Apitoxin) : un cercle se pose sous un joueur, puis laisse une flaque de poison qui reste un moment. Sortez du cercle, et n'entrez pas dans la flaque ensuite. Si vous êtes visé, laissez-la près du bord pour garder le milieu libre.", court: "Sortez du cercle ; flaque au bord"}
+
+  reine-couverture:
+    titre: "Ordre de couverture : les lignes sur un joueur"
+    quand: "Quand la reine lance Ordre de couverture (Assail)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 33, y1: 66.2, x2: 73, y2: 55.6, largeur: 4}
+      objets:
+        - {x: 30, y: 67, etiquette: "guêpe"}
+      fleches: [[64, 58, 61, 67]]
+      roles: {tank: [[50, 32]], soin: [[32, 48]], dps: [[41, 47], [64, 58]]}
+    consignes:
+      tous: {long: "Ordre de couverture (Assail) : un joueur est marqué, et les guêpes du bord tirent sur lui des lignes, l'une après l'autre. D'après deux guides, il y en a quatre, puis Apitoxine tombe sur le même joueur. Si vous êtes marqué, éloignez-vous des autres et sortez de chaque ligne dès qu'elle se dessine ; finissez près du bord pour y laisser la flaque. Si vous ne l'êtes pas, ne restez pas entre lui et les guêpes.", court: "Marqué : à l'écart, sortez des lignes"}
+
+  reine-defensif:
+    titre: "Ordre défensif : tuer les gardiennes"
+    quand: "Quand la reine lance Ordre défensif (Avail)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 38, y: 40, etiquette: "garde"}
+        - {x: 62, y: 40, etiquette: "garde"}
+        - {x: 38, y: 62, etiquette: "garde"}
+        - {x: 62, y: 62, etiquette: "garde"}
+      roles: {tank: [[50, 36]], soin: [[50, 66]], dps: [[29, 51], [71, 51]]}
+    consignes:
+      tank: {long: "Ordre défensif (Avail) : quatre gardiennes royales (Knight Hawk) se relient à la reine par un trait. Tant qu'elles vivent, elle ne prend aucun dégât et répète une attaque sur tout le groupe, de plus en plus forte. Lâchez-la et aidez à tuer les gardiennes.", court: "Tuez les quatre gardiennes"}
+      soin: {long: "Ordre défensif (Avail) : quatre gardiennes royales (Knight Hawk) se relient à la reine par un trait. Tant qu'elles vivent, la reine répète une attaque sur tout le groupe, de plus en plus forte. Soignez tout le monde sans vous arrêter jusqu'à la mort de la dernière.", court: "Soins de groupe sans arrêt"}
+      dps: {long: "Ordre défensif (Avail) : quatre gardiennes royales (Knight Hawk) se relient à la reine par un trait. Tant qu'elles vivent, elle ne prend aucun dégât et répète une attaque sur tout le groupe, de plus en plus forte. Lâchez-la et tuez les quatre le plus vite possible.", court: "Tuez vite les quatre gardiennes"}
+
+  reine-collectif:
+    titre: "Ordre collectif : les deux grandes lignes"
+    quand: "Quand la reine lance Ordre collectif (Ally) ; aucune zone n'est dessinée au sol"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 32, y1: 32, x2: 68, y2: 68, largeur: 17}
+        - {forme: bande, x1: 68, y1: 32, x2: 32, y2: 68, largeur: 17}
+      surs: [{x: 50, y: 70, r: 5}, {x: 30, y: 50, r: 5}, {x: 70, y: 50, r: 5}, {x: 50, y: 30, r: 5}]
+      objets:
+        - {x: 31, y: 31, etiquette: "guêpes"}
+        - {x: 69, y: 31, etiquette: "guêpes"}
+      roles: {tank: [[50, 30]], soin: [[50, 70]], dps: [[30, 50], [70, 50]]}
+    consignes:
+      tous: {long: "Ordre collectif (Ally) : les guêpes du bord se rassemblent en deux groupes, puis chaque groupe tire une ligne très large qui traverse la salle (Tir croisé, Crossfire). Rien n'est dessiné au sol, et les deux lignes se croisent au milieu. Dès l'incantation, cherchez les deux groupes contre le mur, et ne restez ni devant eux ni au centre : allez au bord, entre les deux lignes.", court: "Au bord, pas devant les guêpes"}
+
+  # --- normal : Belladone
+  bella-degats:
+    titre: "Le gros coup sur le tank et le coup de groupe"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    consignes:
+      tank: {long: "Déracineuse (Deracinator) : un gros coup sur vous. Réduisez les dégâts. Aspiration d'âme (Soul Vacuum) blesse tout le groupe et ne s'évite pas.", court: "Réduisez les dégâts sur vous"}
+      soin: {long: "Déracineuse (Deracinator) frappe fort le tank. Aspiration d'âme (Soul Vacuum) blesse tout le groupe : soignez tout le monde ensuite. Un joueur touché par un bulbe prend bien plus de dégâts d'Aspiration d'âme : remontez-le au maximum d'abord.", court: "Tank, puis tout le groupe"}
+      dps: {long: "Aspiration d'âme (Soul Vacuum) blesse tout le groupe et ne s'évite pas. Elle fait beaucoup plus mal si un bulbe vous a touché avant : évitez-les.", court: "Continuez à frapper"}
+
+  bella-spores:
+    titre: "Tout le monde contre Belladone"
+    quand: "Quand elle lance Spores d'atropine (Atropine Spore)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12, r_ext: 24}
+      surs: [{x: 50, y: 50, r: 11}]
+      fleches: [[50, 70, 50, 60]]
+      roles: {tank: [[50, 41]], soin: [[50, 70]], dps: [[41, 51], [59, 51]]}
+    consignes:
+      tous: {long: "Spores d'atropine (Atropine Spore) couvre toute la salle, sauf un petit cercle autour de Belladone. Courez vous coller à elle. À distance, ne vous éloignez jamais trop pendant ce combat, pour avoir le temps de revenir.", court: "Collez-vous à elle"}
+
+  bella-bulbes:
+    titre: "Les bulbes et leurs cercles"
+    quand: "Une bonne partie du combat, de plus en plus nombreux"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 38, r: 7.3}
+        - {forme: cercle, x: 66, y: 44, r: 7.3}
+        - {forme: cercle, x: 42, y: 67, r: 7.3}
+      objets:
+        - {x: 36, y: 38, etiquette: "bulbe"}
+        - {x: 66, y: 44, etiquette: "bulbe"}
+        - {x: 42, y: 67, etiquette: "bulbe"}
+      roles: {tank: [[50, 38]], soin: [[56, 68]], dps: [[39, 53], [58, 57]]}
+    consignes:
+      tous: {long: "Des bulbes boursouflés (Bloated Bulb) se posent au hasard, chacun au milieu d'un cercle dessiné au sol. On ne peut pas les tuer. Le cercle explose à intervalle régulier (Mildiou, Mildew) : dégâts, et Vulnérabilité magique augmentée, qui s'accumule et qu'on ne peut pas retirer. Restez hors des cercles. S'il faut traverser, passez juste après une explosion.", court: "Restez hors des cercles des bulbes"}
+
+  bella-regard:
+    titre: "Tourner le dos"
+    quand: "Quand elle lance Regard irrésistible (Frond Fatale)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    consignes:
+      tous: {long: "Regard irrésistible (Frond Fatale) : tournez le dos à Belladone avant la fin de l'incantation, qui est courte. Sinon vous subissez Séduction : vous marchez malgré vous vers un bulbe, dans son cercle. Retournez-vous dès que c'est passé.", court: "Tournez-lui le dos"}
+
+  bella-petales:
+    titre: "Les cercles qui suivent les joueurs"
+    quand: "Régulièrement"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 56, r: 9.8}
+        - {forme: cercle, x: 64, y: 58, r: 9.8}
+      roles: {tank: [[50, 40]], soin: [[50, 70]], dps: [[36, 56], [64, 58]]}
+    consignes:
+      tous: {long: "Pluie de pétales (Petal Shower) : un cercle suit certains joueurs, deux d'après un guide, puis explose. Écartez-vous les uns des autres pour que les cercles ne se touchent pas, sans entrer dans celui d'un bulbe.", court: "Écartez-vous les uns des autres"}
+
+  bella-lys:
+    titre: "Les lys à tuer"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-normal"
+    consignes:
+      tank: {long: "Des lys sacrés (Lily of the Saint), trois d'après un guide, apparaissent et préparent Décomposition (Decay) : de gros dégâts sur tout le groupe et Vulnérabilité magique augmentée. Gardez Belladone et aidez à tuer ceux qui sont à portée, sans traverser les cercles des bulbes.", court: "Aidez à tuer les lys"}
+      soin: {long: "Des lys sacrés (Lily of the Saint), trois d'après un guide, apparaissent et préparent Décomposition (Decay) : de gros dégâts sur tout le groupe et Vulnérabilité magique augmentée. Aidez à les tuer si la vie de chacun est haute. S'il en reste un, préparez un soin de groupe.", court: "Aidez, ou préparez un soin de groupe"}
+      dps: {long: "Des lys sacrés (Lily of the Saint), trois d'après un guide, apparaissent et préparent Décomposition (Decay) : de gros dégâts sur tout le groupe et Vulnérabilité magique augmentée. Lâchez Belladone et tuez-les avant la fin de leur longue incantation, sans traverser les cercles des bulbes.", court: "Tuez les lys avant tout"}
+
+  # --- brutal : Nullchu
+  null-degats:
+    titre: "Le gros coup sur le tank et le cône"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 12}
+      fleches: [[50, 40, 63, 44]]
+      roles: {tank: [[50, 40]], soin: [[50, 69]], dps: [[41, 58], [59, 58]]}
+    consignes:
+      tank: {long: "Fouet de vigne (Vine Whip) : un gros coup sur vous ; lancez une action qui réduit les dégâts. Pestilence (Odious Air) : un large cône devant le nullchu. Tournez-le dos au groupe, et sortez du cône vous aussi.", court: "Boss dos au groupe ; sortez du cône"}
+      soin: {long: "Fouet de vigne (Vine Whip) frappe fort le tank : gardez ses PV hauts. Pestilence (Odious Air) : un large cône devant le nullchu, qui empoisonne. Restez derrière lui, et retirez Poison avec Guérison (Esuna) si besoin.", court: "Tank haut ; restez derrière"}
+      dps: {long: "Fouet de vigne (Vine Whip) ne vise que le tank. Pestilence (Odious Air) : un large cône devant le nullchu, qui empoisonne. Restez derrière lui ou sur ses côtés.", court: "Jamais devant lui"}
+
+  null-vase:
+    titre: "La flaque à poser au bord"
+    quand: "Régulièrement, sur un joueur marqué"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 66, y: 62, r: 7.3}
+      fleches: [[66, 62, 57, 68]]
+      roles: {tank: [[50, 40]], soin: [[34, 58]], dps: [[41, 53], [66, 62]]}
+    consignes:
+      tous: {long: "Bombe de vase (Sludge Bomb) : un joueur est marqué, un cercle se dessine sous lui, puis une flaque y reste. Y marcher empoisonne et ralentit. Si vous êtes marqué, allez au bord de la salle, loin de la créature végétale s'il y en a une, puis sortez du cercle. Les autres s'écartent.", court: "Marqué : posez-la au bord"}
+
+  null-devoration:
+    titre: "Le bond, puis le grand souffle"
+    quand: "Quand « Une créature végétale apparaît ! » s'affiche"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 36}
+      dangers:
+        - {forme: cone, x: 50, y: 36, angle: 180, ouverture: 180, rayon: 38}
+      surs: [{x: 50, y: 30, r: 4}]
+      fleches: [[34, 44, 39, 33], [66, 44, 61, 33]]
+      roles: {tank: [[45, 28]], soin: [[55, 28]], dps: [[34, 44], [66, 44]]}
+    consignes:
+      tous: {long: "Une rafflesia apparaît au bord de la salle ; on ne peut pas la cibler. Rapprochez-vous d'elle. Si Bombe de vase vous marque entre-temps, allez d'abord poser la flaque loin de la plante. Soyez à côté d'elle au plus tard quand s'affiche « Le nullchu a choisi sa proie ! » : il lance Dévoration (Devour), lui saute dessus, se retourne vers le centre et souffle longtemps sur toute la moitié de salle devant lui (Air vicié, Odious Atmosphere). La seule place sûre est dans son dos, entre lui et le bord. Restez-y jusqu'à la fin du souffle. Le poison qu'il donne se retire avec Guérison (Esuna).", court: "Près de la plante, puis dans son dos"}
+
+  null-faille:
+    titre: "Se regrouper"
+    quand: "Quand il lance Faille des élus (Fault Warren)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 40}
+      surs: [{x: 50, y: 60, r: 7.3}]
+      fleches: [[35, 56, 43, 59], [65, 56, 57, 59], [39, 46, 45, 54]]
+      roles: {tank: [[39, 46]], soin: [[50, 60]], dps: [[35, 56], [65, 56]]}
+    consignes:
+      tous: {long: "Faille des élus (Fault Warren) marque un joueur au hasard : les dégâts se partagent entre ceux qui sont près de lui. Rejoignez-le tous. Si c'est vous, restez au milieu et laissez les autres venir. D'après un guide, elle suit de près Bombe de vase : une fois la flaque posée, revenez vite.", court: "Tous sur le joueur marqué"}
+
+  null-racine:
+    titre: "S'écarter"
+    quand: "Quand il lance Racine pivotante (Taproot)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 35, r: 8.5}
+        - {forme: cercle, x: 50, y: 66, r: 8.5}
+        - {forme: cercle, x: 34, y: 50, r: 8.5}
+        - {forme: cercle, x: 66, y: 50, r: 8.5}
+      roles: {tank: [[50, 35]], soin: [[50, 66]], dps: [[34, 50], [66, 50]]}
+    consignes:
+      tous: {long: "Racine pivotante (Taproot) vise les quatre joueurs, chacun avec son cercle. Écartez-vous les uns des autres pour que les cercles ne se touchent pas, sans entrer dans une flaque.", court: "Chacun de son côté"}
+
+  # --- brutal : Lakhamu
+  lak-ronces:
+    titre: "Le bord de la salle"
+    quand: "Dès le début du combat, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    consignes:
+      tous: {long: "Des ronces couvrent le bord de la salle. Les toucher blesse plusieurs fois et inflige Vulnérabilité augmentée, qui s'accumule et qu'on ne peut pas retirer. Restez loin du bord, surtout quand le sol glisse.", court: "Ne touchez pas le bord"}
+
+  lak-degats:
+    titre: "Le gros coup sur le tank et le coup de groupe"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    consignes:
+      tank: {long: "Extra Terre (Stone II) : un gros coup sur vous. Réduisez les dégâts. Diastrophisme (Tectonics) blesse tout le groupe et ne s'évite pas.", court: "Réduisez les dégâts sur vous"}
+      soin: {long: "Extra Terre (Stone II) frappe fort le tank. Diastrophisme (Tectonics) blesse tout le groupe : soignez tout le monde ensuite.", court: "Tank, puis tout le groupe"}
+      dps: {long: "Diastrophisme (Tectonics) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Continuez à frapper"}
+
+  lak-glissade:
+    titre: "Le sol qui glisse"
+    quand: "Quand Lakhamu lance Sol mouvant (Landslip)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 19.8, y1: 54.3, x2: 54.3, y2: 19.8, largeur: 12.2}
+        - {forme: bande, x1: 37.1, y1: 71.6, x2: 71.6, y2: 37.1, largeur: 12.2}
+      surs: [{x: 67.3, y: 58.6, r: 4}, {x: 41.4, y: 50, r: 4}, {x: 50, y: 75.9, r: 4}, {x: 58.6, y: 32.7, r: 4}]
+      objets:
+        - {x: 57.6, y: 16.6, etiquette: "golem"}
+        - {x: 74.8, y: 33.8, etiquette: "golem"}
+      fleches: [[50, 41.4, 67.3, 58.6], [58.6, 67.3, 41.4, 50], [32.7, 58.6, 50, 75.9], [75.9, 50, 58.6, 32.7]]
+      roles: {tank: [[50, 41.4]], soin: [[58.6, 67.3]], dps: [[32.7, 58.6], [75.9, 50]]}
+    consignes:
+      tous: {long: "Sol mouvant (Landslip) partage la salle en quatre bandes fléchées. À la fin de l'incantation, chacun glisse dans le sens de sa bande, d'environ la moitié de la salle. Des golems de bourbe (Silt Golem), au bord, frappent juste après en ligne droite devant eux (Éboulement, Rockslide). Regardez où sont les golems et le sens de votre bande, puis placez-vous pour finir hors des lignes, sans toucher les ronces : partez plutôt du bout opposé au sens de la glissade. Commencer dans une ligne n'est pas grave : c'est l'arrivée qui compte. Ensuite, les golems viennent de deux côtés à la fois, et une bande entière peut être dangereuse : changez de bande avant la fin. Sur le dessin, chaque flèche va du départ à l'arrivée.", court: "Finissez hors des lignes des golems"}
+
+  lak-seisme:
+    titre: "Le cercle, puis l'anneau"
+    quand: "Quand elle lance Tremblement de terre (Earthquake)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12.2}
+      fleches: [[50, 34, 50, 42], [50, 66, 50, 58], [34, 50, 42, 50], [66, 50, 58, 50]]
+      roles: {tank: [[50, 34]], soin: [[50, 66]], dps: [[34, 50], [66, 50]]}
+    consignes:
+      tous: {long: "Tremblement de terre (Earthquake) frappe deux fois de suite : d'abord un grand cercle autour de Lakhamu, puis un anneau autour de ce cercle. Placez-vous juste à l'extérieur du premier cercle, puis entrez près d'elle dès qu'il a explosé.", court: "Juste dehors, puis contre elle"}
+
+  lak-secousse:
+    titre: "Les deux joueurs marqués"
+    quand: "Quand elle lance Secousse (Earth Shaker), parfois juste après la glissade"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 30}
+      roles: {tank: [[50, 39]], soin: [[50, 64]], dps: [[36, 50], [64, 50]]}
+    consignes:
+      tank: {long: "Secousse (Earth Shaker) marque les deux DPS : un coup part de Lakhamu vers chacun et traverse la salle. Ne restez pas entre elle et un joueur marqué.", court: "Pas entre elle et un DPS"}
+      soin: {long: "Secousse (Earth Shaker) marque les deux DPS : un coup part de Lakhamu vers chacun et traverse la salle. Ne restez pas entre elle et un joueur marqué.", court: "Pas entre elle et un DPS"}
+      dps: {long: "Secousse (Earth Shaker) vous marque tous les deux : un coup part de Lakhamu vers chacun et traverse la salle. Partez chacun d'un côté du boss, loin du tank et du soigneur.", court: "Un DPS de chaque côté"}
+
+  lak-oeil:
+    titre: "Tourner le dos"
+    quand: "Quand elle lance Œil terne (Empty Gaze)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    consignes:
+      tous: {long: "Œil terne (Empty Gaze) : tournez le dos à Lakhamu avant la fin de l'incantation. Sinon vous subissez Hystérie : vous courez malgré vous pendant quelques secondes, au risque de finir dans les ronces.", court: "Tournez-lui le dos"}
+
+  # --- brutal : Tokkapchi
+  tok-degats:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    consignes:
+      tank: {long: "Tsuppari-gadoue (Mudsling) : un gros coup sur vous. Lancez une action qui réduit les dégâts.", court: "Réduisez les dégâts sur vous"}
+      soin: {long: "Tsuppari-gadoue (Mudsling) frappe fort le tank : remontez ses PV avant et après.", court: "Gardez le tank haut"}
+      dps: {long: "Tsuppari-gadoue (Mudsling) ne vise que le tank. Continuez à frapper.", court: "Continuez à frapper"}
+
+  tok-jaillissement:
+    titre: "La boue sous la grille"
+    quand: "Régulièrement ; « Le lac de boue est en ébullition... » s'affiche la première fois"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs:
+        - {x: 38, y: 38, r: 5}
+        - {x: 62, y: 38, r: 5}
+        - {x: 38, y: 62, r: 5}
+        - {x: 62, y: 62, r: 5}
+      fleches: [[50, 38, 43, 38], [50, 64, 57, 62], [32, 51, 36, 58], [68, 49, 64, 42]]
+      roles: {tank: [[50, 38]], soin: [[50, 64]], dps: [[32, 51], [68, 49]]}
+    consignes:
+      tous: {long: "Le sol est une grille au-dessus de la boue, avec quatre plaques rondes et vertes. Quand la boue bouillonne et s'éclaire sous la grille, montez sur une plaque. Jaillissement de bourbe (Quickmire) frappe tout le reste de la salle : gros dégâts, et vous êtes projeté en l'air. D'après un guide, le message ne s'affiche que la première fois : ensuite, surveillez le sol.", court: "Boue qui brille : sur une plaque"}
+
+  tok-bourbe:
+    titre: "Les cercles à recevoir sur la grille"
+    quand: "Régulièrement, sur les quatre joueurs"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 31, r: 7.3}
+        - {forme: cercle, x: 50, y: 69, r: 7.3}
+        - {forme: cercle, x: 31, y: 50, r: 7.3}
+        - {forme: cercle, x: 69, y: 50, r: 7.3}
+      objets:
+        - {x: 38, y: 38, etiquette: "plaque"}
+        - {x: 62, y: 38, etiquette: "plaque"}
+        - {x: 38, y: 62, etiquette: "plaque"}
+        - {x: 62, y: 62, etiquette: "plaque"}
+      roles: {tank: [[50, 31]], soin: [[50, 69]], dps: [[31, 50], [69, 50]]}
+    consignes:
+      tous: {long: "Bourbe (Quagmire) vise les quatre joueurs. Descendez des plaques, écartez-vous et recevez votre cercle sur la grille. S'il tombe sur une plaque, il y laisse une flaque qui blesse et inflige Vulnérabilité augmentée : une place sûre de moins pour le prochain jaillissement.", court: "Écartés, sur la grille"}
+
+  tok-boule:
+    titre: "La boule de boue à pousser"
+    quand: "Quand il lance Boule de boue (Mud Pie)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 34}
+      surs: [{x: 38, y: 62, r: 5}]
+      objets:
+        - {x: 50, y: 54, etiquette: "boule"}
+        - {x: 38, y: 62, etiquette: "plaque"}
+      fleches: [[48, 55, 41, 60]]
+      roles: {tank: [[40, 32]], soin: [[34, 48]], dps: [[60, 47], [66, 57]]}
+    consignes:
+      tank: {long: "Tokkapchi appelle une boule de boue (Mud Slime). On ne peut pas la tuer : chaque coup la repousse. Toute attaque de boue qui la touche la fait grossir, et elle finit par exploser (Corrupture). Poussez-la sur une plaque propre, puis cessez de la frapper pour ne pas l'en chasser. Gardez Tokkapchi loin d'elle.", court: "Boule sur une plaque, boss loin d'elle"}
+      soin: {long: "Tokkapchi appelle une boule de boue (Mud Slime). On ne peut pas la tuer : chaque coup la repousse. Toute attaque de boue qui la touche la fait grossir. D'après un guide, si elle a grossi une fois, son explosion (Corrupture) blesse tout le groupe ; si elle a grossi deux fois, elle explose aussitôt, très fort, et inflige Malus de dégâts, que Guérison (Esuna) retire. Gardez tout le monde près du maximum de PV. Et ne la touchez pas quand elle est bien placée sur une plaque.", court: "Groupe au maximum avant l'explosion"}
+      dps: {long: "Tokkapchi appelle une boule de boue (Mud Slime). On ne peut pas la tuer : chaque coup la repousse. Toute attaque de boue qui la touche la fait grossir, et elle finit par exploser (Corrupture). Placez-vous du côté opposé à la plaque et poussez-la sur une plaque propre, puis cessez de la frapper, surtout avec vos attaques de zone, pour ne pas l'en chasser. Si elle n'a pas grossi, son explosion ne touche que ceux qui sont tout près.", court: "Poussez-la sur une plaque, puis stop"}
+
+  tok-cercles:
+    titre: "Loin de lui, ou contre lui"
+    quand: "Tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.2, r_ext: 24}
+      surs: [{x: 50, y: 50, r: 11}]
+      fleches: [[50, 69, 50, 60]]
+      roles: {tank: [[50, 41]], soin: [[50, 69]], dps: [[41, 51], [59, 51]]}
+    consignes:
+      tank: {long: "Uchimusô-gadoue (Royal Flush) : un cercle autour de Tokkapchi, éloignez-vous. Sotomusô-gadoue (Bog Bequest) : un anneau, sûr seulement contre lui, collez-vous. Lisez le nom ou la zone dessinée. Les deux font grossir la boule de boue : tenez Tokkapchi loin d'elle.", court: "Cercle : loin. Anneau : contre lui"}
+      soin: {long: "Uchimusô-gadoue (Royal Flush) : un cercle autour de Tokkapchi, éloignez-vous. Sotomusô-gadoue (Bog Bequest) : un anneau, sûr seulement contre lui, collez-vous. Lisez le nom ou la zone dessinée.", court: "Cercle : loin. Anneau : contre lui"}
+      dps: {long: "Uchimusô-gadoue (Royal Flush) : un cercle autour de Tokkapchi, éloignez-vous. Sotomusô-gadoue (Bog Bequest) : un anneau, sûr seulement contre lui, collez-vous. Lisez le nom ou la zone dessinée. Si la boule de boue est dans la zone, frappez-la pour l'en faire sortir. Le dessin montre l'anneau.", court: "Cercle : loin. Anneau : contre lui"}
+
+  tok-cone:
+    titre: "Le long cône vers la boule"
+    quand: "Quand il lance Sukuinage-gadoue (Feculent Flood)"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    schema:
+      boss: {x: 50, y: 34}
+      dangers:
+        - {forme: cone, x: 50, y: 34, angle: 180, ouverture: 60, rayon: 39}
+      objets:
+        - {x: 47, y: 59, etiquette: "boule"}
+      fleches: [[44, 59, 30, 57]]
+      roles: {tank: [[60, 32]], soin: [[36, 42]], dps: [[68, 56], [61, 43]]}
+    consignes:
+      tank: {long: "Sukuinage-gadoue (Feculent Flood) : un long cône de Tokkapchi vers la boule de boue. L'incantation est longue : frappez la boule pour la pousser sur le côté, hors du cône, et sortez-en vous aussi.", court: "Poussez la boule hors du cône"}
+      soin: {long: "Sukuinage-gadoue (Feculent Flood) : un long cône de Tokkapchi vers la boule de boue. Sortez du cône, et préparez un soin de groupe au cas où la boule serait touchée.", court: "Sortez du cône ; soin prêt"}
+      dps: {long: "Sukuinage-gadoue (Feculent Flood) : un long cône de Tokkapchi vers la boule de boue. L'incantation est longue : mettez-vous d'un côté de la boule et frappez-la pour la pousser hors du cône, de l'autre côté. Ne restez pas dans le cône vous non plus.", court: "Poussez la boule hors du cône"}
+
+  tok-dorpokkurs:
+    titre: "Les deux petits ennemis"
+    quand: "À la deuxième Boule de boue"
+    fiab: V
+    source: "sources/game/instances-arboretum-sainte-mocianne.md#arboretum-brutal"
+    consignes:
+      tank: {long: "Deux dorpokkurs boueux (Muddy Dorpokkur) arrivent avec la nouvelle boule de boue. Ils sont faibles et servent surtout à distraire : attirez-les sur vous, mais ne quittez pas la boule des yeux.", court: "Prenez-les ; surveillez la boule"}
+      soin: {long: "Deux dorpokkurs boueux (Muddy Dorpokkur) arrivent avec la nouvelle boule de boue. Ils sont faibles : soignez comme avant et surveillez la boule.", court: "Surveillez la boule"}
+      dps: {long: "Deux dorpokkurs boueux (Muddy Dorpokkur) arrivent avec la nouvelle boule de boue. Ils sont faibles et servent surtout à distraire. Placez d'abord la boule sur une plaque, puis tuez-les, sans toucher la boule avec vos attaques de zone. D'après un guide, ils frappent en petits cercles autour d'eux : sortez-en.", court: "La boule d'abord, eux ensuite"}
