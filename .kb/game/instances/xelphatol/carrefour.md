@@ -25,7 +25,7 @@ Xelphatol est un donjon des suites de l'épopée de Heavensward (patch 3.4) `[V]
 - Contre Tozol Huatotl : marques vertes, on s'écarte ; marque de regroupement, on se rassemble ; Invocation de Garuda (*Summon Garuda*), on reste hors de l'anneau du bord `[V]`.
 - Sur le guide, les salles des boss sont placées par les repères du jeu ; celle du dernier boss, le point de départ et le monte-charge sont déduits de la carte et restent à confirmer en jeu `[?]`.
 
-Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/xelphatol.yaml` et publiée sur la page `/instances/xelphatol/` une fois relue. Les faits et leurs sources sont dans `sources/game/instances-xelphatol.md`.
+Le guide du donjon (déblocage, trajet sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/xelphatol.yaml` et publiée sur la page `/instances/xelphatol/`. Les faits et leurs sources sont dans `sources/game/instances-xelphatol.md`.
 
 Voir aussi :
 
