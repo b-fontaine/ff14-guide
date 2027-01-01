@@ -1,0 +1,486 @@
+# Poids mi-lourds CCA - match 2 (AAC Light-heavyweight M2) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-mi-lourds-2.md (match2-noms, match2-notes, match2-normal, match2-sadique).
+# Carte x6r2/00 (« Ring de l'Amour mielleux »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le disque clair de la carte a environ 24,6 unités de rayon : il comprend le bord dangereux. Le sol praticable en a 20, centré.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage ; le sol praticable va de 10.9 à 89.1.
+# Les tailles viennent de la feuille Action et d'awgil/ffxiv_bossmod ; les places des bulles, des tours et du damier sont relevées
+# sur les schémas de Game8 (sadique). Les places des joueurs sont indicatives.
+slug: arcadion-poids-mi-lourds-2
+type: raid
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 987
+    deblocage:
+      - texte: "Il faut avoir fini l'épopée de Dawntrail jusqu'à la fin du patch 7.0. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-noms"
+      - {quete: 70496}
+      - {quete: 70497}
+      - {quete: 70498}
+    boss:
+      - id: honey-b-lovely
+        nom: {fr: "Honey B. Lovely", en: "Honey B. Lovely"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "L'échauffement"
+            phases: [n-appel, n-tourbillon, n-rayon, n-brise]
+          - titre: "Les trois cœurs"
+            phases: [n-coeurs, n-ecart, n-tours, n-pluie-coeurs, n-baiser, n-neuf]
+          - titre: "Le poison et les abeilles"
+            phases: [n-pluie, n-chute, n-abeilles, n-quartiers]
+          - titre: "Les cœurs, seconde fois"
+            phases: [n-partage, n-six-tours, n-essaim, n-reprise]
+
+  sadique:
+    mission: 988
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids mi-lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-noms"
+      - texte: "Depuis le patch 7.18, on peut entrer directement dans ce match sans avoir battu le premier en sadique."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-notes"
+      - texte: "Depuis le patch 7.2, l'inscription passe par l'outil de mission (Duty Finder), et non plus par l'outil de raid."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-notes"
+    boss:
+      - id: honey-b-lovely
+        nom: {fr: "Honey B. Lovely", en: "Honey B. Lovely"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Le début"
+            phases: [s-regles, s-tourbillon, s-rayon, s-tanks]
+          - titre: "Première série de cœurs"
+            phases: [s-coeurs, s-combo-dedans, s-combo-croix, s-combo-dehors, s-onze-tours, s-partage]
+          - titre: "Les abeilles et la deuxième série"
+            phases: [s-abeilles, s-groupes, s-deux-tours]
+          - titre: "Le damier et la troisième série"
+            phases: [s-damier, s-dard, s-ballons]
+          - titre: "La fin"
+            phases: [s-venin, s-limite]
+
+phases:
+  # --- normal
+  n-appel:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Appelez-moi Lovely (Call Me Honey) touche tout le groupe, sans esquive possible. Réduisez les dégâts si vous le pouvez. Pendant tout le combat, restez loin du bord du ring : il est électrifié et fait perdre de la vie.", court: "Dégâts sur tous ; loin du bord"}
+      soin: {long: "Appelez-moi Lovely (Call Me Honey) touche tout le groupe, sans esquive possible. Remontez la vie de chacun. Pendant tout le combat, restez loin du bord du ring : il est électrifié et fait perdre de la vie.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Appelez-moi Lovely (Call Me Honey) touche tout le groupe, sans esquive possible. Les soigneurs s'en occupent. Pendant tout le combat, restez loin du bord du ring : il est électrifié et fait perdre de la vie.", court: "Dégâts sur tous ; loin du bord"}
+
+  n-tourbillon:
+    titre: "Des lances en cercle : collé au boss"
+    quand: "Juste après, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 13.7, r_ext: 39}
+      surs: [{x: 50, y: 61, r: 2}, {x: 39, y: 50, r: 2}, {x: 61, y: 50, r: 2}]
+    consignes:
+      tous: {long: "Tourbillon tentateur (Tempting Twist) : des lances tournent autour du boss. Tout le ring va être frappé, sauf un petit rond autour d'elle. La zone ne s'affiche qu'au dernier moment : allez sous le boss dès que vous voyez les lances.", court: "Lances en cercle : sous le boss"}
+
+  n-rayon:
+    titre: "Des lances en ligne : sur le côté"
+    quand: "Juste après, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 27.3}
+      surs: [{x: 25, y: 50, r: 7}, {x: 75, y: 50, r: 7}]
+    consignes:
+      tous: {long: "Rayon mielleux (Honey Beeline) : cette fois, les lances tournent au-dessus du boss, dans l'axe de son regard. Une large bande va être frappée, devant elle comme derrière. Là aussi, la zone s'affiche tard : écartez-vous sur un de ses côtés. Schéma : exemple où elle regarde le nord.", court: "Lances en ligne : sur le côté"}
+
+  n-brise:
+    titre: "Le gros coup sur les deux tanks"
+    quand: "Avant les cœurs, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 30, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 30, rayon: 39}
+      roles: {tank: [[38, 38], [62, 38]], soin: [[43, 70], [57, 70]], dps: [[36, 62], [64, 62], [40, 78], [60, 78]]}
+    consignes:
+      tank: {long: "Brise mielleuse (Honeyed Breeze) frappe fort les deux tanks, chacun dans un cône étroit qui part du boss. Écartez-vous l'un de l'autre, loin du groupe, et utilisez une réduction de dégâts.", court: "Tanks écartés, réduction de dégâts"}
+      soin: {long: "Brise mielleuse (Honeyed Breeze) frappe fort les deux tanks, chacun dans un cône étroit qui part du boss. Ne restez ni devant eux, ni derrière eux, puis remontez leur vie.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Brise mielleuse (Honeyed Breeze) frappe fort les deux tanks, chacun dans un cône étroit qui part du boss. Ne restez ni devant eux, ni derrière eux.", court: "Restez loin des deux tanks"}
+
+  n-coeurs:
+    titre: "La règle des trois cœurs"
+    quand: "Après l'échauffement"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Honey B. Live touche tout le groupe, puis trois cœurs vides apparaissent au-dessus de chaque joueur. Presque toutes les attaques qui suivent remplissent un cœur à celui qu'elles touchent. Au troisième, vous êtes sous le charme : vous ne contrôlez plus rien pendant environ cinq secondes, ce qui coûte souvent la vie. Certains cœurs sont inévitables : gardez de la marge en évitant tout le reste. Honey B. Final (Honey B. Finale) touche encore tout le groupe et efface les cœurs.", court: "Jamais 3 cœurs : évitez tout"}
+      soin: {long: "Honey B. Live touche tout le groupe, puis trois cœurs vides apparaissent au-dessus de chaque joueur. Presque toutes les attaques qui suivent remplissent un cœur à celui qu'elles touchent. Au troisième, vous êtes sous le charme : vous ne contrôlez plus rien pendant environ cinq secondes, ce qui coûte souvent la vie. Chaque cœur rempli fait aussi perdre un peu de vie en continu : soignez régulièrement. Certains cœurs sont inévitables : gardez de la marge en évitant tout le reste. Honey B. Final (Honey B. Finale) touche encore tout le groupe et efface les cœurs.", court: "Jamais 3 cœurs ; soignez souvent"}
+      dps: {long: "Honey B. Live touche tout le groupe, puis trois cœurs vides apparaissent au-dessus de chaque joueur. Presque toutes les attaques qui suivent remplissent un cœur à celui qu'elles touchent. Au troisième, vous êtes sous le charme : vous ne contrôlez plus rien pendant environ cinq secondes, ce qui coûte souvent la vie. Certains cœurs sont inévitables : gardez de la marge en évitant tout le reste. Honey B. Final (Honey B. Finale) touche encore tout le groupe et efface les cœurs.", court: "Jamais 3 cœurs : évitez tout"}
+
+  n-ecart:
+    titre: "Un cercle sur chaque joueur"
+    quand: "Au début des cœurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Effusion d'amour (Love Me Tender) pose un cercle sur chaque joueur : il remplit un cœur, et c'est inévitable. Écartez-vous bien : chaque cercle voisin qui vous touche en ajoute un autre.", court: "Écartez-vous : 1 cœur chacun"}
+
+  n-tours:
+    titre: "Quatre tours à occuper"
+    quand: "Juste après les cercles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Quatre tours apparaissent : des cercles au sol où un joueur doit se tenir. Il en faut un seul par tour, et chacun y gagne un cœur. Une tour laissée vide explose et donne un cœur à tout le monde. Si vous esquivez bien, prenez-en une, et laissez les joueurs moins sûrs d'eux garder leur marge.", court: "1 joueur par tour, pas plus"}
+
+  n-pluie-coeurs:
+    titre: "Les cœurs qui volent et les cercles"
+    quand: "Après les tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+      surs: [{x: 50, y: 20, r: 6}, {x: 20, y: 50, r: 6}, {x: 80, y: 50, r: 6}, {x: 50, y: 80, r: 6}]
+    consignes:
+      tous: {long: "Amour persistant (Loveseeker) frappe un grand cercle autour du boss : éloignez-vous. Ensuite, des cœurs partent du centre en tournant, d'autres traversent le ring depuis le bord, et des cercles roses de trois tailles tombent par vagues, en partie sous vos pieds. Les petits explosent d'abord, les plus grands en dernier. Restez entre le boss et le bord, et bougez par petits pas.", court: "Loin du boss, puis évitez les cœurs"}
+
+  n-baiser:
+    titre: "Le baiser, devant le boss"
+    quand: "À la fin des cœurs volants, puis encore"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 39}
+      surs: [{x: 50, y: 70, r: 8}]
+    consignes:
+      tous: {long: "Baiser renversant (Blow Kiss) : le boss se tourne vers un joueur au hasard, puis frappe un très large cône droit devant. Passez dans son dos. Schéma : exemple où le boss regarde le nord.", court: "Passez dans le dos du boss"}
+
+  n-neuf:
+    titre: "Neuf cercles à la suite"
+    quand: "Juste après le baiser"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Neuf grands cercles s'allument l'un après l'autre : huit font le tour du ring, le dernier est au centre. Repérez le premier et attendez au centre, à côté de lui. Dès qu'il a explosé, entrez à sa place : elle est sûre. Un second Baiser renversant (Blow Kiss) suit aussitôt, souvent vers vous : passez dans le dos du boss.", court: "Entrez à la place du 1er cercle"}
+
+  n-pluie:
+    titre: "Poison sur chacun : écartez-vous"
+    quand: "Après le premier Honey B. Final"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Pluie de venin (Splash of Venom) charge l'attaque suivante de poison : soit le tourbillon, soit le rayon. Évitez d'abord cette attaque comme d'habitude. Des bulles jaunes se posent alors partout et explosent en grands cercles : glissez-vous dans un espace libre. Enfin, un cercle explose sur chaque joueur : vous avez quelques secondes pour vous écarter. D'après un guide, être pris dans deux cercles de joueurs tue.", court: "Lances, bulles, puis écartez-vous"}
+
+  n-chute:
+    titre: "Poison à partager : regroupez-vous"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Chute de venin (Drop of Venom) fonctionne de la même façon, avec l'autre attaque : évitez les lances, puis les bulles jaunes. Mais, à la fin, un seul joueur est marqué : mettez-vous tous sur lui pour partager les dégâts. Le centre est un bon point de rendez-vous une fois les bulles parties.", court: "Lances, bulles, puis tous ensemble"}
+
+  n-abeilles:
+    titre: "Seize abeilles, l'une après l'autre"
+    quand: "Après les deux poisons"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Phéromones d'alerte (Alarm Pheromones) : des abeilles arrivent une à une tout autour du ring. Chacune a une flèche verte et va foncer tout droit, en passant par le centre. Placez-vous au bord, juste à côté de la première flèche, sans toucher la bordure. Dès que cette abeille est passée, prenez sa place et suivez les suivantes en tournant dans le même sens qu'elles. Être touché blesse et projette au loin.", court: "Suivez la 1re abeille en tournant"}
+
+  n-quartiers:
+    titre: "Deux quartiers du ring frappés"
+    quand: "Juste après les seize abeilles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 39}
+      surs: [{x: 27, y: 32, r: 7}, {x: 73, y: 68, r: 7}]
+      objets: [{x: 80, y: 20, etiquette: "abeilles"}]
+    consignes:
+      tous: {long: "Un petit groupe d'abeilles se place le long d'un quart du ring et fonce d'un seul coup. Ce quart et celui d'en face sont frappés : allez dans l'un des deux autres. En même temps, le boss prépare le rayon (Honey Beeline) ou le tourbillon (Tempting Twist) : regardez ses lances. Rayon : dans votre quart, mettez-vous sur son côté. Tourbillon : approchez-vous tout près du boss, toujours dans votre quart. Schéma : exemple où les abeilles sont au nord-est.", court: "Un quart voisin, puis les lances"}
+
+  n-partage:
+    titre: "Deux groupes de quatre"
+    quand: "Au second Honey B. Live"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 27, y: 50, r: 11.7}, {x: 73, y: 50, r: 11.7}]
+      roles: {tank: [[24, 44], [76, 44]], soin: [[24, 56], [76, 56]], dps: [[31, 44], [31, 56], [69, 44], [69, 56]]}
+    consignes:
+      tank: {long: "Honey B. Live ramène les trois cœurs vides. Mal de cœur (Heartsick) marque deux joueurs : chaque coup distribue quatre cœurs entre ceux qui le partagent. Faites deux groupes de quatre, un par joueur marqué : chacun ne prend ainsi qu'un cœur. Gardez les deux groupes bien séparés : d'après un guide, être touché par les deux coups tue.", court: "Deux groupes de 4, séparés"}
+      soin: {long: "Honey B. Live ramène les trois cœurs vides. Mal de cœur (Heartsick) marque deux joueurs : chaque coup distribue quatre cœurs entre ceux qui le partagent. Faites deux groupes de quatre, un par joueur marqué : chacun ne prend ainsi qu'un cœur. Gardez les deux groupes bien séparés : d'après un guide, être touché par les deux coups tue. Soignez tout de suite après.", court: "Deux groupes de 4, puis soins"}
+      dps: {long: "Honey B. Live ramène les trois cœurs vides. Mal de cœur (Heartsick) marque deux joueurs : chaque coup distribue quatre cœurs entre ceux qui le partagent. Faites deux groupes de quatre, un par joueur marqué : chacun ne prend ainsi qu'un cœur. Gardez les deux groupes bien séparés : d'après un guide, être touché par les deux coups tue.", court: "Deux groupes de 4, séparés"}
+
+  n-six-tours:
+    titre: "Plus de tours, une seule chacun"
+    quand: "Après le partage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Les tours reviennent, plus nombreuses, et apparaissent en décalé. N'en prenez qu'une seule : avec le cœur du partage, vous en êtes à deux sur trois. Ensuite, plus aucune erreur n'est permise à ceux qui ont pris une tour : grand cercle autour du boss, cœurs volants, cercles roses et baiser reviennent comme la première fois, jusqu'à Honey B. Final.", court: "Une seule tour, puis évitez tout"}
+
+  n-essaim:
+    titre: "L'essaim en désordre"
+    quand: "Après le second Honey B. Final"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Phéromones d'alerte (Alarm Pheromones) revient, sans ordre cette fois : les flèches partent de n'importe où et visent les joueurs. Regardez les flèches plutôt que le boss, évitez-les l'une après l'autre et ne restez jamais coincé contre le bord. Une place qui vient d'être traversée redevient libre. Mieux vaut perdre quelques attaques que se faire projeter.", court: "Regardez les flèches, pas le boss"}
+
+  n-reprise:
+    titre: "Le combat recommence"
+    quand: "Jusqu'à la défaite du boss"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-normal"
+    consignes:
+      tous: {long: "Le boss reprend les attaques déjà vues : gros coup sur les tanks, poison avec le tourbillon ou le rayon, abeilles, puis une nouvelle série de cœurs. Il n'y a rien de nouveau à apprendre : lisez le nom du poison pour savoir s'il faut s'écarter ou se regrouper.", court: "Mêmes attaques, autre ordre"}
+
+  # --- sadique
+  s-regles:
+    titre: "À préparer avant d'entrer"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe de huit déjà formé et préparé. Convenez de trois choses : une place fixe pour chacun, en cercle autour du boss ; des paires, chaque tank avec un DPS à distance et chaque soigneur avec un DPS au corps à corps ; un quart du ring par paire. Toucher le bord tue. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.3, est actif dès le début.", court: "Des places, des paires, des quarts"}
+
+  s-tourbillon:
+    titre: "Le tourbillon, puis les coins"
+    quand: "Au début, puis tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 21, r: 15.6}
+        - {forme: cercle, x: 50, y: 79, r: 15.6}
+        - {forme: cercle, x: 21, y: 50, r: 15.6}
+        - {forme: cercle, x: 79, y: 50, r: 15.6}
+        - {forme: cercle, x: 43.2, y: 45.1, r: 15.6}
+        - {forme: cercle, x: 56.8, y: 45.1, r: 15.6}
+        - {forme: cercle, x: 43.2, y: 54.9, r: 15.6}
+        - {forme: cercle, x: 56.8, y: 54.9, r: 15.6}
+      surs: [{x: 32, y: 19, r: 2}, {x: 27, y: 34, r: 1.5}, {x: 68, y: 19, r: 2}, {x: 73, y: 34, r: 1.5}, {x: 32, y: 81, r: 2}, {x: 27, y: 66, r: 1.5}, {x: 68, y: 81, r: 2}, {x: 73, y: 66, r: 1.5}]
+    consignes:
+      tous: {long: "Tourbillon tentateur (Tempting Twist) : allez d'abord sous le boss. Avant cette attaque, le boss a chargé son arme. Pluie de venin (Splash of Venom) : chacun seul. Chute de venin (Drop of Venom) : chacun avec son partenaire. Retenez lequel des deux. Des bulles de poison ne laissent ensuite que quatre espaces, en diagonale : sortez aussitôt vers celui de votre paire, et restez-y écarté ou collé à votre partenaire, selon le poison. Tout explose au même moment. Schéma : les bulles, après le tourbillon ; Pluie, un joueur par rond vert, Chute, deux dans le même.", court: "Sous le boss, puis en diagonale"}
+
+  s-rayon:
+    titre: "Le rayon, puis le milieu"
+    quand: "En alternance avec le tourbillon"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 23.8, y: 23.2, r: 15.6}
+        - {forme: cercle, x: 23.8, y: 41.6, r: 15.6}
+        - {forme: cercle, x: 23.8, y: 58.4, r: 15.6}
+        - {forme: cercle, x: 23.8, y: 76.8, r: 15.6}
+        - {forme: cercle, x: 76.2, y: 23.2, r: 15.6}
+        - {forme: cercle, x: 76.2, y: 41.6, r: 15.6}
+        - {forme: cercle, x: 76.2, y: 58.4, r: 15.6}
+        - {forme: cercle, x: 76.2, y: 76.8, r: 15.6}
+      surs: [{x: 42.5, y: 17, r: 3}, {x: 57.5, y: 17, r: 3}, {x: 42.5, y: 37, r: 3}, {x: 57.5, y: 37, r: 3}, {x: 42.5, y: 63, r: 3}, {x: 57.5, y: 63, r: 3}, {x: 42.5, y: 83, r: 3}, {x: 57.5, y: 83, r: 3}]
+    consignes:
+      tous: {long: "Rayon mielleux (Honey Beeline) : allez d'abord sur un côté du boss, à l'est ou à l'ouest. Avant cette attaque, le boss a chargé son arme. Pluie de venin (Splash of Venom) : chacun seul. Chute de venin (Drop of Venom) : chacun avec son partenaire. Retenez lequel des deux. Les bulles de poison couvrent ensuite les deux côtés : revenez aussitôt dans la bande du milieu, chacun dans son quart, écarté ou collé à votre partenaire, selon le poison. Le boss alterne : la deuxième fois, attaque et poison sont ceux qui n'ont pas encore servi. Schéma : les bulles, après le rayon ; Pluie, un joueur par rond vert, Chute, deux dans le même.", court: "Sur le côté, puis au milieu"}
+
+  s-tanks:
+    titre: "Partager ou s'écarter : lisez le nom"
+    quand: "Avant chaque série de cœurs et la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 90, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 39}
+      roles: {tank: [[37, 37], [63, 37]], soin: [[43, 72], [57, 72]], dps: [[36, 64], [64, 64], [41, 80], [59, 80]]}
+    consignes:
+      tank: {long: "Dard tueur (Killer Sting) vise le premier tank : les deux tanks se collent pour partager le coup. Taillade tueuse (Stinging Slash) lance un cône d'un quart de tour sur chacun des deux joueurs que le boss vise en priorité : écartez-vous, l'un au nord-ouest, l'autre au nord-est, car être pris dans les deux tue. Le second tank garde donc active sa posture, qui attire le boss. Réduction de dégâts dans les deux cas. Schéma : Taillade tueuse.", court: "Dard : collés. Taillade : écartés"}
+      soin: {long: "Dard tueur (Killer Sting) se partage entre les deux tanks. Taillade tueuse (Stinging Slash) lance un large cône sur chacun d'eux. Dans les deux cas, restez loin des tanks, du côté opposé du boss, puis remontez leur vie. Schéma : Taillade tueuse.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Dard tueur (Killer Sting) se partage entre les deux tanks. Taillade tueuse (Stinging Slash) lance un large cône sur chacun d'eux. Dans les deux cas, restez loin des tanks, du côté opposé du boss. Schéma : Taillade tueuse.", court: "De l'autre côté que les tanks"}
+
+  s-coeurs:
+    titre: "La règle des quatre cœurs"
+    quand: "À chaque Honey B. Live"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Honey B. Live ouvre trois séries : Ouverture (1st Beat), Spectacle (2nd Beat) et Conclusion (3rd Beat). Chaque joueur a alors une jauge de quatre cœurs. Au quatrième rempli, il est immobilisé, et le boss regagne environ 1 % de ses PV et frappe plus fort jusqu'à la fin du combat. Certains cœurs sont déjà remplis au départ : zéro, un ou deux à l'Ouverture, zéro ou un au Spectacle, aucun à la Conclusion. Comptez les vôtres dès le début : leur nombre dit quoi faire.", court: "Comptez vos cœurs, jamais 4"}
+      soin: {long: "Honey B. Live ouvre trois séries : Ouverture (1st Beat), Spectacle (2nd Beat) et Conclusion (3rd Beat). Chaque joueur a alors une jauge de quatre cœurs. Au quatrième rempli, il est immobilisé, et le boss regagne environ 1 % de ses PV et frappe plus fort jusqu'à la fin du combat. Certains cœurs sont déjà remplis au départ : zéro, un ou deux à l'Ouverture, zéro ou un au Spectacle, aucun à la Conclusion. Plus un joueur a de cœurs, plus il perd de vie en continu : entretenez les soins. Chaque série commence et finit par de gros dégâts sur tout le groupe.", court: "Jamais 4 cœurs ; soins continus"}
+      dps: {long: "Honey B. Live ouvre trois séries : Ouverture (1st Beat), Spectacle (2nd Beat) et Conclusion (3rd Beat). Chaque joueur a alors une jauge de quatre cœurs. Au quatrième rempli, il est immobilisé, et le boss regagne environ 1 % de ses PV et frappe plus fort jusqu'à la fin du combat. Certains cœurs sont déjà remplis au départ : zéro, un ou deux à l'Ouverture, zéro ou un au Spectacle, aucun à la Conclusion. Comptez les vôtres dès le début : leur nombre dit quoi faire.", court: "Comptez vos cœurs, jamais 4"}
+
+  s-combo-dedans:
+    titre: "Trois coups : collé, en diagonale"
+    quand: "Premier coup du Combo d'amour central"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 13.7, r_ext: 39}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 39}
+      surs: [{x: 43, y: 43, r: 2.5}, {x: 57, y: 43, r: 2.5}, {x: 43, y: 57, r: 2.5}, {x: 57, y: 57, r: 2.5}]
+    consignes:
+      tous: {long: "Combo d'amour central (Centerstage Combo) enchaîne trois coups, sans afficher les zones : seules des lignes lumineuses au sol montrent les quatre premières directions frappées. Premier coup : tenez-vous tout contre le boss, en diagonale, entre les lignes. Combo d'amour extérieur (Outerstage Combo) fait les trois mêmes coups dans l'ordre inverse : il finit par celui-ci.", court: "Collé au boss, en diagonale"}
+
+  s-combo-croix:
+    titre: "Trois coups : loin, en diagonale"
+    quand: "Deuxième coup, dans les deux combos"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 27.3}
+        - {forme: bande, x1: 10.9, y1: 50, x2: 89.1, y2: 50, largeur: 27.3}
+      surs: [{x: 29, y: 29, r: 5}, {x: 71, y: 29, r: 5}, {x: 29, y: 71, r: 5}, {x: 71, y: 71, r: 5}]
+    consignes:
+      tous: {long: "Le deuxième coup est toujours le même : une croix très large, du nord au sud et d'est en ouest. Reculez loin du boss, en diagonale. Même au corps à corps, il faut sortir de portée un instant.", court: "Croix : loin, en diagonale"}
+
+  s-combo-dehors:
+    titre: "Trois coups : à côté, bien en face"
+    quand: "Dernier coup du Combo d'amour central"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13.7}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 45, rayon: 39}
+      surs: [{x: 50, y: 31, r: 3.5}, {x: 50, y: 69, r: 3.5}, {x: 31, y: 50, r: 3.5}, {x: 69, y: 50, r: 3.5}]
+    consignes:
+      tous: {long: "Dernier coup : un cercle autour du boss et quatre cônes en diagonale. Mettez-vous au nord, au sud, à l'est ou à l'ouest, à la limite de portée du corps à corps ou plus loin. C'est par ce coup que commence Combo d'amour extérieur (Outerstage Combo). Le boss alterne les deux combos au cours d'une même série.", court: "Dernier coup : sur un axe, à côté"}
+
+  s-onze-tours:
+    titre: "Onze tours à se répartir"
+    quand: "Après le premier combo"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Onze tours apparaissent en série, une ou deux à la fois. Chacune demande un joueur et lui donne un cœur ; une tour vide donne un cœur à tout le monde et de très gros dégâts. Ceux qui ont zéro ou un cœur passent d'abord. Prenez les tours proches du boss et arrêtez-vous à deux cœurs : vous partagerez le coup suivant.", court: "Tours proches, stop à 2 cœurs"}
+      soin: {long: "Onze tours apparaissent en série, une ou deux à la fois. Chacune demande un joueur et lui donne un cœur ; une tour vide donne un cœur à tout le monde et de très gros dégâts. Ceux qui ont zéro ou un cœur passent d'abord. Prenez les tours éloignées du boss, sans dépasser trois cœurs, puis restez à l'écart du partage.", court: "Tours éloignées, jusqu'à 3 cœurs"}
+      dps: {long: "Onze tours apparaissent en série, une ou deux à la fois. Chacune demande un joueur et lui donne un cœur ; une tour vide donne un cœur à tout le monde et de très gros dégâts. Ceux qui ont zéro ou un cœur passent d'abord. Au corps à corps, prenez les tours proches du boss et arrêtez-vous à deux cœurs. À distance, prenez les tours éloignées, sans dépasser trois.", court: "Mêlée : 2 cœurs. Distance : 3"}
+
+  s-partage:
+    titre: "Quatre joueurs à deux cœurs"
+    quand: "Après les onze tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Amour persistant (Loveseeker) : éloignez-vous du boss. Des cœurs volent ensuite depuis le centre et depuis le bord : ne vous faites pas toucher. Pendant ce temps, Mal de cœur (Heartsick) marque un des joueurs qui ont le moins de cœurs et en distribue quatre : exactement quatre joueurs à deux cœurs se regroupent près du boss, le joueur marqué compris. S'il y en a un cinquième, il reste à l'écart avec ceux qui en ont trois. Le combo qui n'a pas encore servi suit, puis Honey B. Final.", court: "4 joueurs à 2 cœurs ; les autres loin"}
+
+  s-abeilles:
+    titre: "Seize abeilles qui vous visent"
+    quand: "Après la première série de cœurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Phéromones d'alerte (Alarm Pheromones) : seize abeilles foncent sur des joueurs au hasard. Être touché blesse, réduit vos dégâts et vous projette, peut-être dans le bord, qui tue ; d'après un guide, un deuxième choc est mortel. Une méthode répandue : tout le groupe attend au nord, puis tourne ensemble dans un sens convenu dès que quatre flèches sont apparues. Premier tank : amenez le boss au nord avant les abeilles et gardez des réductions de dégâts, il continue de vous frapper. Second tank : aidez-le avec les vôtres. Si vous allez être touché, Portée de bras (Arm's Length) empêche la projection.", court: "Groupés au nord, puis tournez"}
+      soin: {long: "Phéromones d'alerte (Alarm Pheromones) : seize abeilles foncent sur des joueurs au hasard. Être touché blesse, réduit vos dégâts et vous projette, peut-être dans le bord, qui tue ; d'après un guide, un deuxième choc est mortel. Une méthode répandue : tout le groupe attend au nord, puis tourne ensemble dans un sens convenu dès que quatre flèches sont apparues. Le boss continue de frapper le premier tank : gardez un œil sur lui. Si vous allez être touché, Stoïcisme (Surecast) empêche la projection.", court: "Groupés au nord, puis tournez"}
+      dps: {long: "Phéromones d'alerte (Alarm Pheromones) : seize abeilles foncent sur des joueurs au hasard. Être touché blesse, réduit vos dégâts et vous projette, peut-être dans le bord, qui tue ; d'après un guide, un deuxième choc est mortel. Une méthode répandue : tout le groupe attend au nord, puis tourne ensemble dans un sens convenu dès que quatre flèches sont apparues. Si vous allez être touché, Portée de bras (Arm's Length) ou, pour les lanceurs de sorts, Stoïcisme (Surecast) empêche la projection.", court: "Groupés au nord, puis tournez"}
+
+  s-groupes:
+    titre: "Zéro cœur d'un côté, un de l'autre"
+    quand: "À la deuxième série de cœurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Retenez d'abord Pluie d'amour (Spread Love, chacun seul) ou Gouttes d'amour (Drop of Love, par paire) : ce sera pour la fin. Puis séparez-vous, selon les côtés convenus. Les quatre joueurs sans cœur restent ensemble : cinq séries de cercles tombent sous leurs pieds, qu'ils évitent en avançant pas à pas. Deux d'entre eux, un DPS et un tank ou soigneur, reçoivent Mal de cœur (Heartsick). Partagez ces deux coups à quatre, ou chacun à deux : il faut en sortir avec deux cœurs. Les quatre joueurs à un cœur se tiennent en face, et tournent dans le même sens si l'autre groupe tourne.", court: "0 cœur : ensemble, puis partage"}
+
+  s-deux-tours:
+    titre: "Deux tours et deux cercles"
+    quand: "Juste après, pour ceux à un cœur"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 28, y: 79, r: 11.7}
+        - {forme: cercle, x: 72, y: 79, r: 11.7}
+      surs: [{x: 50, y: 27.3, r: 7.8}, {x: 50, y: 72.7, r: 7.8}]
+      objets: [{x: 50, y: 25, etiquette: "T ou S"}, {x: 50, y: 70.5, etiquette: "DPS"}]
+    consignes:
+      tous: {long: "Parmi les joueurs à un cœur, deux sont marqués par Peine de cœur (Heartsore) : partez loin de tous. Les deux autres prennent chacun une tour. Elles sont au nord et au sud, ou à l'est et à l'ouest : tank ou soigneur au nord ou à l'ouest, DPS au sud ou à l'est. Les quatre joueurs partis de zéro n'y vont pas. Tout le monde a maintenant deux cœurs. Le tourbillon ou le rayon suit, avec des cœurs à la place des bulles, et l'attaque que vous avez retenue : chacun seul ou par paire. Schéma : exemple avec les tours, en vert, au nord et au sud.", court: "1 cœur : marqué, loin ; sinon, tour"}
+
+  s-damier:
+    titre: "Le damier et les flaques"
+    quand: "Après la deuxième série de cœurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 32, y1: 10.9, x2: 32, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 68, y1: 10.9, x2: 68, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 32, x2: 89.1, y2: 32, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 68, x2: 89.1, y2: 68, largeur: 19.5}
+      surs: [{x: 50, y: 50, r: 7}, {x: 50, y: 17, r: 4}, {x: 50, y: 83, r: 4}, {x: 17, y: 50, r: 4}, {x: 83, y: 50, r: 4}]
+    consignes:
+      tank: {long: "Après un nouveau poison à retenir, Phéromones d'alerte (Alarm Pheromones) : quatre abeilles foncent en dessinant un damier. Il reste un carré au centre et quatre places au bord. Dard empoisonné (Poison Sting) marque un DPS et un tank ou soigneur, quatre fois de suite : chacun son tour. Marqué, sortez poser votre flaque dans une place du bord, sans toucher la bordure, puis revenez au centre. Non marqué, restez dans le carré du centre. Tanks et soigneurs sortent au nord ou à l'ouest. Le damier tourne à chaque fois, et le carré rétrécit : les places du bord changent donc. Schéma : la forme du damier, dans une seule de ses positions.", court: "Marqué : au bord, nord/ouest"}
+      soin: {long: "Après un nouveau poison à retenir, Phéromones d'alerte (Alarm Pheromones) : quatre abeilles foncent en dessinant un damier. Il reste un carré au centre et quatre places au bord. Dard empoisonné (Poison Sting) marque un DPS et un tank ou soigneur, quatre fois de suite : chacun son tour. Marqué, sortez poser votre flaque dans une place du bord, sans toucher la bordure, puis revenez au centre. Non marqué, restez dans le carré du centre. Tanks et soigneurs sortent au nord ou à l'ouest. Le damier tourne à chaque fois, et le carré rétrécit : les places du bord changent donc. Schéma : la forme du damier, dans une seule de ses positions.", court: "Marqué : au bord, nord/ouest"}
+      dps: {long: "Après un nouveau poison à retenir, Phéromones d'alerte (Alarm Pheromones) : quatre abeilles foncent en dessinant un damier. Il reste un carré au centre et quatre places au bord. Dard empoisonné (Poison Sting) marque un DPS et un tank ou soigneur, quatre fois de suite : chacun son tour. Marqué, sortez poser votre flaque dans une place du bord, sans toucher la bordure, puis revenez au centre. Non marqué, restez dans le carré du centre. Les DPS sortent au sud ou à l'est. Le damier tourne à chaque fois, et le carré rétrécit : les places du bord changent donc. Schéma : la forme du damier, dans une seule de ses positions.", court: "Marqué : au bord, sud/est"}
+
+  s-dard:
+    titre: "Un partage par rôle"
+    quand: "À la fin du damier"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Dard d'abeille (Bee Sting) marque un DPS et un tank ou soigneur pendant le dernier passage des abeilles. Le coup se partage par rôle, dans deux coins opposés du petit carré sûr : tanks et soigneurs au nord, les quatre DPS au sud. Ne prenez pas les deux. Dès que les dernières abeilles sont passées, repassez devant le boss, sans marcher dans les flaques. Dard tueur, restez à deux ; Taillade tueuse, écartez-vous. Puis vient le tourbillon ou le rayon, avec le poison retenu.", court: "Avec les soigneurs, puis devant"}
+      soin: {long: "Dard d'abeille (Bee Sting) marque un DPS et un tank ou soigneur pendant le dernier passage des abeilles. Le coup se partage par rôle, dans deux coins opposés du petit carré sûr : tanks et soigneurs au nord, les quatre DPS au sud. Ne prenez pas les deux. Dès que les dernières abeilles sont passées, allez au sud, de l'autre côté du boss, sans marcher dans les flaques : un gros coup sur les tanks arrive. Puis vient le tourbillon ou le rayon, avec le poison retenu.", court: "Avec les tanks, puis au sud"}
+      dps: {long: "Dard d'abeille (Bee Sting) marque un DPS et un tank ou soigneur pendant le dernier passage des abeilles. Le coup se partage par rôle, dans deux coins opposés du petit carré sûr : tanks et soigneurs au nord, les quatre DPS au sud. Ne prenez pas les deux. Restez au sud : un gros coup sur les tanks suit aussitôt. Puis vient le tourbillon ou le rayon, avec le poison retenu.", court: "Les 4 DPS ensemble, au sud"}
+
+  s-ballons:
+    titre: "Explosions dehors, tours ensuite"
+    quand: "À la troisième série de cœurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 24, y: 24, r: 27.3}
+        - {forme: cercle, x: 76, y: 24, r: 27.3}
+        - {forme: cercle, x: 24, y: 76, r: 27.3}
+        - {forme: cercle, x: 76, y: 76, r: 27.3}
+      objets: [{x: 30, y: 41, etiquette: "tour"}, {x: 70, y: 41, etiquette: "tour"}, {x: 30, y: 59, etiquette: "tour"}, {x: 70, y: 59, etiquette: "tour"}]
+      roles: {dps: [[24, 24], [76, 24], [24, 76], [76, 76]], tank: [[46, 46], [54, 46]], soin: [[46, 54], [54, 54]]}
+    consignes:
+      tous: {long: "Chacun reçoit Ballon de poison (Poison 'n' Pop), une très grande explosion à retardement : au bout d'environ 26 secondes pour les quatre DPS et 46 pour les tanks et soigneurs, ou l'inverse. Retenez aussi Pluie d'amour ou Gouttes d'amour. Après un premier combo, le groupe qui explose en premier part au bord, chacun à sa place, pendant que l'autre reste au centre. Dès l'explosion, et pas avant, le groupe du centre prend les quatre tours, une par quart. Un second combo, puis les rôles s'inversent. Le tourbillon ou le rayon termine, avec l'attaque retenue : à la fin, trois cœurs chacun. Schéma : exemple où les DPS explosent d'abord.", court: "Explosion : au bord. Les autres : tour"}
+
+  s-venin:
+    titre: "Deux poisons à réunir, quatre fois"
+    quand: "Après la troisième série de cœurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "D'abord, un dernier Dard tueur ou une dernière Taillade tueuse. Puis Cœur cruel (Rotten Heart) touche très fort tout le groupe. Chacun reçoit ensuite Poison de l'amour α ou β (Beeloved Venom), qui dure environ 12, 28, 44 ou 60 secondes. Votre partenaire a l'autre lettre et la même durée. Restez à votre place, sans toucher personne. À 7 secondes de la fin, une fois le groupe soigné, rejoignez ce partenaire sous le boss : les deux poisons s'annulent et tout le monde prend des dégâts. Retournez à votre place. Trop tard, Appelez-moi Lovely (Call Me Honey) tue le groupe, encore fragilisé. Gardez des réductions de dégâts pour chacun des quatre Appelez-moi Lovely.", court: "À 7 secondes : sous le boss, à deux"}
+      soin: {long: "Cœur cruel (Rotten Heart) touche très fort tout le groupe. Chacun reçoit ensuite Poison de l'amour α ou β (Beeloved Venom), qui dure environ 12, 28, 44 ou 60 secondes. Votre partenaire a l'autre lettre et la même durée. Restez à votre place, sans toucher personne. À 7 secondes de la fin, une fois le groupe soigné, rejoignez ce partenaire sous le boss : les deux poisons s'annulent et tout le monde prend des dégâts. Retournez à votre place. Trop tard, Appelez-moi Lovely (Call Me Honey) tue le groupe, encore fragilisé. Il y a deux gros coups par tour : l'explosion de la paire, puis Appelez-moi Lovely. Remontez tout le monde entre les deux, et répartissez vos protections sur les quatre tours.", court: "Soignez entre chaque coup, 4 fois"}
+      dps: {long: "Cœur cruel (Rotten Heart) touche très fort tout le groupe. Chacun reçoit ensuite Poison de l'amour α ou β (Beeloved Venom), qui dure environ 12, 28, 44 ou 60 secondes. Votre partenaire a l'autre lettre et la même durée. Restez à votre place, sans toucher personne. À 7 secondes de la fin, une fois le groupe soigné, rejoignez ce partenaire sous le boss : les deux poisons s'annulent et tout le monde prend des dégâts. Retournez à votre place. Trop tard, Appelez-moi Lovely (Call Me Honey) tue le groupe, encore fragilisé. Gardez vos réductions de dégâts de groupe pour les quatre Appelez-moi Lovely.", court: "À 7 secondes : sous le boss, à deux"}
+
+  s-limite:
+    titre: "La dernière attaque"
+    quand: "Juste avant la dixième minute"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Après le quatrième Appelez-moi Lovely (Call Me Honey), le boss lance Attaque au cœur pur (Sheer Heart Attack) : à la fin de l'incantation, qui dure dix secondes, tout le groupe est charmé, puis éliminé. Le boss doit être vaincu avant la fin de cette incantation, à un peu plus de dix minutes de combat.", court: "Battez le boss avant la fin du sort"}
