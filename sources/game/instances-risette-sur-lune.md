@@ -79,7 +79,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Explosive Power | Pose de mines de forage | Action 27697 (3 s) ; japonais 採掘爆弾起爆, « mise à feu » |
 | Excavated | Mine de forage | Action 27698 (cercle de rayon 8) |
 | Fire Fighter | Outils d'incinération | Action 26972, 28172 (anneau, intérieur 3, extérieur 12) ; nommé dans la fiche |
-| Burst | Explosion ou Grosse explosion, selon la ligne | Action, ligne de ce donjon non identifiée `[?]` ; la fiche ne donne que l'anglais |
+| Burst | Explosion ou Grosse explosion, selon la ligne | Action, ligne de ce donjon non identifiée ; piste : 26987, Grosse explosion, cercle de rayon 7, 3 s `[?]` ; la fiche ne donne que l'anglais |
 | Portée de bras, Stoïcisme, Guérison | *Arm's Length*, *Surecast*, *Esuna* | Action 7548, 7559, 7568 |
 
 Écarts et choix :
@@ -151,7 +151,7 @@ Béatotron :
 - FF14予習室 propose que le tank fasse sauter exprès la mine proche du boss sous une action qui annule les dégâts `[R]` : non repris, trop risqué pour un débutant.
 - Atomiseur gauche ou droit (*Left*, *Right Disassembler*) : bras du boss ; face à lui, le côté sûr est celui que dit le nom `[V]` (Gamer Escape, FF14予習室, GAMEONLIFE, ゆい ; CGW, TheGamer et Game8 : côté du point de vue du boss). Avec les bombes `[V]` (Gamer Guides, Gamer Escape, FF14予習室, Game8, GAMEONLIFE).
 - Arc électrique (*Electric Arc*) : se regrouper ; Missile de nivellement (*Leveling Missile*) : s'écarter `[V]` (les huit, sauf FF14予習室 ; aussi ゆい). Dans l'ordre de Gamer Escape, des mines sont aussi au sol pour le premier `[R]`. Le second pendant que des mines sont au sol `[V]` (Gamer Escape, Game8) ; un joueur peut se placer entre les deux mines `[R]` (Game8).
-- Mines, bombes et rayon ensemble vers la fin `[V]` (Gamer Guides, Gamer Escape). Quand les mines et la bombe lointaine sont toutes deux du côté épargné par le rayon, la place est très réduite : attendre les bombes au fond de l'autre côté, puis revenir vite `[V]` (Gamer Escape, ゆい), par le milieu de la salle `[R]` (ゆい). Avec une seule flèche de ce côté, place correcte devant la mine du fond `[R]` (Gamer Escape) ; non dessiné : avec les places supposées des bombes, ce coin n'apparaît pas.
+- Mines, bombes et rayon ensemble vers la fin `[V]` (Gamer Guides, Gamer Escape). Quand les mines et la bombe lointaine sont toutes deux du côté épargné par le rayon, la place est très réduite : attendre les bombes au fond de l'autre côté, puis revenir vite `[V]` (Gamer Escape, ゆい), par le milieu de la salle `[R]` (ゆい). S'arrêter entre les deux mines : déduit de leur place, aucun guide ne l'écrit `[?]`. Avec une seule flèche de ce côté, place correcte devant la mine du fond `[R]` (Gamer Escape) ; non dessiné : avec les places supposées des bombes, ce coin n'apparaît pas.
 
 Consignes par rôle : les guides distinguent peu les rôles. « Soignez » et « protégez-vous » ne font qu'expliquer ce qu'ils disent des dégâts.
 
