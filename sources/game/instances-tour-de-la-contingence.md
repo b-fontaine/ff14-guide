@@ -98,7 +98,7 @@ Noms officiels lus dans XIVAPI v2 `[O]`.
 
 ## contingence-deblocage
 
-- Notes 5.5 `[O]` : « Au chevet de Konogg », Porion nain, Kholusia (34.7, 18.2), après « Konogg, le mal aimé » ; puis « Créatures ennemies », Porion nain, Base militaire des Pantins (9.8, 14.3), après « Au chevet de Konogg ». C'est cette seconde quête qui ouvre le raid (CGW, Rueka) `[V]`.
+- Notes 5.5 `[O]` : « Au chevet de Konogg », Porion nain, Kholusia (34.7, 18.2), après « Konogg, le mal aimé » ; puis « Créatures ennemies », Porion nain, Base militaire des Pantins (9.8, 14.3), après « Au chevet de Konogg ». C'est cette seconde quête qui ouvre le raid (CGW, Rueka) `[V]`. Le site, qui calcule les coordonnées depuis les données du jeu, affiche 14.4 au lieu de 14.3.
 - XIVAPI, Quest, champ PreviousQuest, en remontant `[O]` : 69571 ← 69570 « Au chevet de Konogg » ← 69534 « Konogg, le mal aimé » ← 69490 ← 69489 ← 69488 ← 69321 ← 69320 ← 69256 ou 69257 (premier raid) ← 69255 ← 69254 ← 69253, qui demande aussi 69190, dernière quête de l'épopée de base (5.0) ← 69207 « Rencontre en noir et blanc », Kholusia, qui se prend pendant l'épopée, après 69173.
 - Aucune quête d'épopée lue ne demande la série `[O]`.
 
@@ -128,7 +128,7 @@ Recoupé par CGW, Digital Trends, Game8, Arutora, Rueka, Tofu et Zero Mega, sauf
 - Chute possible au bord (Careless Mistake, Arutora, Rueka).
 - Bouche rouge : bande du milieu ; poings : deux bandes de côté (CGW, Game8, Tofu, Rueka, Digital Trends, Careless Mistake). Zero Mega écrit « mains ouvertes » pour les côtés, le CGW et Gemajo pour le milieu : la fiche ne parle que de la bouche et des poings serrés. Deux variantes à la suite la première fois : CGW `[R]`.
 - Doubles à l'est ou à l'ouest, un puis deux (CGW, Game8, Arutora, Rueka). Cubes : ordre des coups (tous). Le vrai boss frapperait toujours en premier : CGW `[R]`, non repris.
-- Deux cercles superposés tuent : Zero Mega `[R]` ; la fiche dit « peuvent tuer ». Billes : dégâts subis augmentés (CGW, Arutora).
+- Deux cercles superposés tuent : Zero Mega `[R]` ; la fiche l'attribue à un joueur. Billes : dégâts subis augmentés (CGW, Arutora).
 - Bond : deux points, à gauche et à droite ; aller au nord, devant le boss (CGW, Arutora, Careless Mistake, Tofu, Zero Mega).
 - Charge : bloc dans le dos (tous). Nouveaux blocs avant la deuxième (Arutora, BEAR, Careless Mistake). Annulable (Zero Mega) `[R]`.
 - Lignes en deux séries : CGW, Arutora, Tofu, BEAR, Gemajo.
@@ -196,7 +196,7 @@ SPOILER. Recoupé par CGW, Digital Trends, Game8, Arutora, Rueka, Tofu et Zero M
 - Bras armé : deux rochers, côtés ; un rocher, devant et derrière (Arutora, Rueka, Tofu, Game8, Zero Mega, CGW). Digital Trends écrit « bras tendus : devant ou derrière », ce qui revient au même.
 - Anneaux de couleur : noir devant, blanc derrière (Status 2535 `[O]`, Rueka, Game8). Attaquer fait pivoter le joueur : Game8 `[R]`.
 - Rochers : deux coins opposés, rond bleu, de l'un vers l'autre (tous). Annulable (CGW, Zero Mega, Arutora) ; les deux d'un coup, au dernier moment : Game8 `[R]` ; le CGW conseille aussi « juste avant le premier ».
-- Chute des rochers : ils penchent, s'arrêtent, tombent (Rueka, Gemajo, Careless Mistake). L'ombre : trompeuse d'après Rueka `[R]`, bon repère d'après Arutora `[R]` ; la fiche cite la réserve. L'arrêt : Gemajo et Careless Mistake.
+- Chute des rochers : ils penchent puis tombent (Rueka, Gemajo, Careless Mistake), avec un arrêt entre les deux (Gemajo, Careless Mistake). L'ombre : trompeuse d'après Rueka `[R]`, bon repère d'après Arutora `[R]` ; la fiche cite la réserve.
 - Train arrêté et copies qui tirent : CGW, Digital Trends, Tofu, Gemajo, Aretha Artemises.
 - Enchaînement de fin : CGW, Careless Mistake, Gemajo. Les anneaux gênent la vue : CGW `[R]`. Zero Mega déconseille la transcendance en fin de combat, qui cache les billes `[R]`, non repris.
 
