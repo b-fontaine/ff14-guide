@@ -1,0 +1,379 @@
+# Donjon d'épopée de niveau 89 (IL 520, plafonné à 550), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-donjon-niveau-89.md (noms révélateurs : voir son ancre donjon-89-noms-spoiler).
+# Six guides rédigés séparément : Console Games Wiki, Thonky, Icy Veins, Prima Games, Gamer Guides, Game8, et les formes
+# d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre. Les trois boss ne sont PAS nommés, et pas marqués `revelateur` :
+# leur nom français est un seul mot à majuscule, déjà porté par des boss d'autres fiches, que la marque masquerait aussi.
+# Le déblocage est un texte, sans numéro de quête (la page afficherait un PNJ et un lieu). Aucune attaque n'est nommée :
+# plusieurs noms sont déjà ceux d'attaques de ces boss ailleurs. « … gauche » et « … droit » sont des noms abrégés.
+# Trois cartes (k5d1/01, /02, /03, SizeFactor 200), un boss sur chacune. Limite du format : un seul trajet, sur une seule
+# carte. La première est retenue : c'est celle que le jeu donne à la mission, et elle a l'entrée du donjon.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places,
+# nombres et orientations : des exemples, sauf mention.
+slug: donjon-niveau-89
+type: donjon
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 786
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le donjon s'ouvre au niveau 89. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 520 pour s'inscrire. Au-delà de 550, l'équipement est ramené à 550.", fiab: O, source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"}
+    trajet:
+      points:
+        - [51.0, 61.4]   # 0 bout du sud : départ supposé
+        - [49.1, 54.4]
+        - [45.9, 50.4]
+        - [44.7, 45.2]
+        - [46.6, 42.3]
+        - [50.1, 41.0]
+        - [54.0, 42.7]
+        - [55.4, 46.2]
+        - [53.7, 49.9]
+        - [50.2, 51.3]   # 9 virage vers la salle
+        - [50.2, 47.0]   # 10 salle du premier boss
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin : un mur s'ouvre quand les ennemis qui le gardent sont vaincus. Ce plan montre la première partie, jusqu'au premier boss ; son point de départ est supposé. Les deux autres parties ont chacune leur carte, et un boss au bout. Avant le premier boss, un gros ennemi en appelle quatre petits : frappez-les, une aide vient vite les achever. Dans la deuxième partie, des flammes dorées vous aident. L'une pose une zone qui blesse les ennemis ; une autre pose une zone où vous frappez plus fort et prenez moins de dégâts : restez dedans."
+        tank: "Les ennemis frappent plus fort que dans les donjons d'avant : prenez un groupe à la fois si c'est votre première visite. Dans la deuxième partie, amenez les groupes dans la zone de la flamme dorée. Certains ennemis y frappent tout autour d'eux : combattez-les près du bord du chemin, pour laisser de la place aux autres."
+        soin: "Les ennemis frappent plus fort que dans les donjons d'avant : surveillez les points de vie du tank. Dans la deuxième partie, tenez-vous avec lui dans la zone qui réduit les dégâts."
+        dps: "Attaquez le même groupe que le tank, avec vos attaques de zone. Dans la troisième partie, un ennemi du dernier groupe frappe en grand cône : sortez-en dès qu'il est dessiné."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Le premier boss", en: "Le premier boss"}
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 50.2, y: 47.1, cote: 8}
+        point: 10
+        phases: [un-groupe, un-tank, un-bras, un-lignes, un-marques, un-ensemble]
+      - id: deuxieme
+        nom: {fr: "Le deuxième boss", en: "Le deuxième boss"}
+        # Salle carrée, 39 unités de côté : de 26,2 à 73,8 dans le recadrage.
+        salle: {x: 52.2, y: 36.2, cote: 8, carte: "k5d1/02"}
+        phases: [deux-groupe, deux-ligne, deux-murs, deux-charge, deux-tank, deux-obus, deux-ensemble]
+      - id: dernier
+        nom: {fr: "Le dernier boss", en: "Le dernier boss"}
+        # Salle ronde, rayon de 19,5 unités (23,8 %). Le boss ne quitte pas le bord nord.
+        salle: {x: 52.8, y: 33.1, cote: 8, carte: "k5d1/03"}
+        parties:
+          - titre: "Avant la longue incantation"
+            phases: [fin-tank, fin-foudre, fin-disque, fin-moitie, fin-groupe, fin-cercles]
+          - titre: "La longue incantation, et la suite"
+            phases: [fin-abri, fin-disques]
+
+phases:
+  un-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tank: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : si vous avez une action qui protège le groupe, c'est le moment.", court: "Protégez le groupe"}
+      soin: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : posez un bouclier ou un soin progressif avant, puis soignez tout le monde.", court: "Soignez tout le groupe"}
+      dps: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : continuez à frapper.", court: "Rien à éviter : continuez"}
+
+  un-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après le premier coup de groupe, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Cône de 9 unités (11 %) : données. Ouverture de 120° : calcul de BossMod (son commentaire dit 90°). Direction : un exemple.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 11}]
+      roles: {tank: [[50, 41]], soin: [[40, 62]], dps: [[60, 62], [50, 66]]}
+    consignes:
+      tank: {long: "Le boss prépare un gros coup sur vous. Il frappe aussi en cône devant lui : tournez-le à l'écart des autres et lancez une action qui réduit les dégâts.", court: "Boss de côté ; protégez-vous"}
+      soin: {long: "Le boss prépare un gros coup sur le tank : gardez-lui un soin. Il frappe aussi en cône devant lui : ne restez pas près du tank.", court: "Loin du tank ; soignez-le"}
+      dps: {long: "Le boss prépare un gros coup sur le tank. Il frappe aussi en cône devant lui : passez sur son côté ou dans son dos.", court: "Pas devant le boss"}
+
+  un-bras:
+    titre: "Deux bras brillent : allez sous un bras éteint"
+    quand: "Quand le boss se place au centre"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Quarts de cercle de 20 unités, soit toute la salle : données. Lesquels : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 24.4}
+      surs: [{x: 61, y: 61, r: 5}, {x: 39, y: 39, r: 5}]
+      fleches: [[62.5, 56, 62.5, 44]]
+    consignes:
+      tous: {long: "Le boss va au centre et deux de ses quatre bras se mettent à briller : un devant, un derrière, en diagonale. Chacun frappe le quart de la salle où il se trouve. Mettez-vous sous un bras éteint ; les reliefs du sol montrent les quarts. Le boss recommence souvent aussitôt avec les deux autres bras : changez alors de quart.", court: "Sous un bras éteint, puis changez"}
+
+  un-lignes:
+    titre: "Huit lignes, à l'aller puis au retour"
+    quand: "Après les bras"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Lignes de 4 unités (4,9 %) : données. Huit directions : CGW, Gamer Guides, Game8.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 26.4, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 66.7, y2: 33.3, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 73.6, y2: 50, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 66.7, y2: 66.7, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 73.6, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 33.3, y2: 66.7, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 26.4, y2: 50, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 33.3, y2: 33.3, largeur: 4.9}
+      surs: [{x: 57, y: 33.1, r: 3.6}, {x: 66.9, y: 57, r: 3.6}, {x: 43, y: 66.9, r: 3.6}, {x: 33.1, y: 43, r: 3.6}]
+    consignes:
+      tous: {long: "Le boss tire huit lignes en étoile, du centre vers le bord. Mettez-vous entre deux lignes, plutôt vers le bord, où l'écart est plus large. Les tirs restent en l'air au bord de la salle, puis reviennent par le même chemin une dizaine de secondes plus tard, presque sans prévenir. Jusqu'au retour, ne vous arrêtez pas sur une ligne. Si une autre attaque vous oblige à bouger, allez dans un autre écart.", court: "Entre deux lignes, même au retour"}
+
+  un-marques:
+    titre: "Deux cercles, tous ensemble, puis un cône"
+    quand: "Après les lignes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tous: {long: "Trois attaques se suivent. D'abord, un cercle se pose sous chacun de deux joueurs : sortez-en. Ensuite, un joueur est marqué : rejoignez-le tous, pour partager les dégâts. Juste après, le boss frappe en large cône devant lui, en général vers ce joueur : dès que le partage est passé, courez sur le côté du boss ou dans son dos.", court: "Écartés, groupés, puis hors du cône"}
+
+  un-ensemble:
+    titre: "Les bras et les lignes à la fois"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Mêmes mesures que les deux schémas précédents. Bras et orientation : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 24.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 73.6, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 66.7, y2: 66.7, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 73.6, y2: 50, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 26.4, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 33.3, y2: 33.3, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 26.4, y2: 50, largeur: 4.9}
+      surs: [{x: 66.9, y: 57, r: 3.6}, {x: 57, y: 66.9, r: 3.6}, {x: 33.1, y: 43, r: 3.6}, {x: 43, y: 33.1, r: 3.6}]
+    consignes:
+      tous: {long: "Les deux attaques se combinent : les lignes reviennent pendant que deux bras brillent, souvent à la deuxième paire de bras. Choisissez d'abord un quart dont le bras est éteint. Dans ce quart, mettez-vous entre deux lignes.", court: "Bras éteint, entre deux lignes"}
+
+  deux-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tank: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : si vous avez une action qui protège le groupe, c'est le moment.", court: "Protégez le groupe"}
+      soin: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : posez un bouclier ou un soin progressif avant, puis soignez tout le monde.", court: "Soignez tout le groupe"}
+      dps: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : continuez à frapper.", court: "Rien à éviter : continuez"}
+
+  deux-ligne:
+    titre: "Une ligne vers un joueur au hasard"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tous: {long: "Le boss se tourne vers un joueur au hasard et tire une ligne droite vers lui. Faites un pas de côté, que vous soyez visé ou entre les deux.", court: "Pas de côté, hors de la ligne"}
+
+  deux-murs:
+    titre: "Les deux côtés se ferment : au milieu"
+    quand: "Quand le boss file au nord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Bandes de 14 unités, réduites à la salle : 13 unités (15,9 %). Données et BossMod.
+      boss: {x: 50, y: 29}
+      dangers:
+        - {forme: bande, x1: 34.2, y1: 26.2, x2: 34.2, y2: 73.8, largeur: 15.9}
+        - {forme: bande, x1: 65.8, y1: 26.2, x2: 65.8, y2: 73.8, largeur: 15.9}
+      surs: [{x: 50, y: 52, r: 6}]
+    consignes:
+      tous: {long: "Le boss va au nord de la salle et deux larges bandes couvrent les côtés. Allez dans le couloir du milieu, et restez-y : les côtés se soulèvent et vous y enferment. La charge de la consigne suivante vient aussitôt.", court: "Dans le couloir du milieu"}
+
+  deux-charge:
+    titre: "Une charge dans le couloir : abri dans une niche"
+    quand: "Dès que les murs sont levés"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Charge de 14 unités : données ; dessinée à la largeur du couloir, 13 unités (15,9 %). Places des quatre niches, et paires en diagonale : BossMod. Laquelle : un exemple.
+      boss: {x: 50, y: 29}
+      dangers: [{forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 15.9}]
+      objets: [{x: 62, y: 40.2, etiquette: "lent"}, {x: 38, y: 59.8, etiquette: "lent"}]
+      surs: [{x: 39, y: 40.2, r: 1.8}, {x: 61, y: 59.8, r: 1.8}]
+      fleches: [[46, 46, 41.5, 42], [54, 54, 58.5, 58]]
+    consignes:
+      tous: {long: "Le boss prépare une charge qui remplit tout le couloir, avec un très gros coup pour qui s'y trouve. Quatre cristaux sont pris dans les murs, deux à gauche et deux à droite, chacun avec une jauge qui se vide. Deux se vident plus vite, un de chaque côté : ils noircissent, puis se brisent et laissent une niche dans le mur. Repérez-en un, attendez devant, et entrez bien au fond de la niche dès qu'elle est libre. Restez-y jusqu'à la fin de la charge. Tout le groupe peut prendre la même.", court: "Niche du cristal qui se vide vite"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après la charge"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tank: {long: "Le boss prépare un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Le boss prépare un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Le boss prépare un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  deux-obus:
+    titre: "Des obus dans deux coins : prenez les deux autres"
+    quand: "Après le gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Cercles de 5 unités (6,1 %) : données. Leurs places et les deux coins : BossMod. Quels coins : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 46.3, y: 53.7, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 62.2, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 70.8, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 53.7, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 62.2, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 70.8, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 53.7, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 62.2, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 70.8, r: 6.1}
+        - {forme: cercle, x: 53.7, y: 46.3, r: 6.1}
+        - {forme: cercle, x: 53.7, y: 37.8, r: 6.1}
+        - {forme: cercle, x: 53.7, y: 29.2, r: 6.1}
+        - {forme: cercle, x: 62.2, y: 46.3, r: 6.1}
+        - {forme: cercle, x: 62.2, y: 37.8, r: 6.1}
+        - {forme: cercle, x: 62.2, y: 29.2, r: 6.1}
+        - {forme: cercle, x: 70.8, y: 46.3, r: 6.1}
+        - {forme: cercle, x: 70.8, y: 37.8, r: 6.1}
+        - {forme: cercle, x: 70.8, y: 29.2, r: 6.1}
+      surs: [{x: 33, y: 33, r: 5}, {x: 67, y: 67, r: 5}]
+    consignes:
+      tous: {long: "Le boss tire des obus en l'air. Deux cibles partent de lui et glissent lentement vers deux coins opposés. Une pluie de cercles couvre ensuite tout le quart de la salle où chacune est allée. Regardez où vont les cibles, et courez dans un des deux autres coins.", court: "Dans un coin sans cible"}
+
+  deux-ensemble:
+    titre: "La charge et les obus à la fois"
+    quand: "Au retour des murs"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Obus sur toute la moitié ouest : BossMod. Côté et niche : un exemple.
+      boss: {x: 50, y: 29}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 15.9}
+        - {forme: cercle, x: 46.3, y: 29.2, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 37.8, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 46.3, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 53.7, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 62.2, r: 6.1}
+        - {forme: cercle, x: 46.3, y: 70.8, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 29.2, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 37.8, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 46.3, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 53.7, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 62.2, r: 6.1}
+        - {forme: cercle, x: 37.8, y: 70.8, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 29.2, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 37.8, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 46.3, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 53.7, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 62.2, r: 6.1}
+        - {forme: cercle, x: 29.2, y: 70.8, r: 6.1}
+      objets: [{x: 62, y: 40.2, etiquette: "lent"}]
+      surs: [{x: 61, y: 59.8, r: 1.8}]
+      fleches: [[54, 54, 58.5, 58]]
+    consignes:
+      tous: {long: "Les murs, les quatre cristaux et la charge reviennent, et cette fois les deux cibles partent du même côté : les obus couvriront toute cette moitié de la salle. Regardez d'abord de quel côté elles vont. Ne cherchez ensuite qu'en face, et prenez la niche du cristal qui se vide vite de ce côté-là : elle est soit au nord, soit au sud.", court: "Niche rapide, du côté sans cible"}
+
+  fin-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tank: {long: "Le boss ne quitte pas le bord de la salle : inutile de le déplacer. Il ouvre le combat par un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Le boss ne quitte pas le bord de la salle. Il ouvre le combat par un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Le boss ne quitte pas le bord de la salle, et il est inutile de chercher son dos ou son flanc : frappez d'où vous voulez. Il ouvre le combat par un gros coup sur le tank seul : rien à faire pour vous.", court: "Coup sur le tank : rien à faire"}
+
+  fin-foudre:
+    titre: "Au bord, puis d'une part lente à une part rapide"
+    quand: "Après le premier gros coup"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Huit parts de 45° et 20 unités, en deux séries de quatre : données et BossMod. Orientation : un exemple.
+      boss: {x: 50, y: 29}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 24.4}
+      surs: [{x: 63.5, y: 63.5, r: 4}]
+      fleches: [[65.5, 59.5, 67.5, 51.5]]
+    consignes:
+      tous: {long: "Une foudre tombe au centre : elle fait moins mal quand on en est loin, allez donc au bord. Puis le sol se découpe en huit parts, où un courant avance du centre vers le bord, vite dans une part sur deux. Une part explose quand son courant touche le bord. Placez-vous dans une part lente, près de la limite d'une part rapide. Dès que la rapide a explosé, passez dedans.", court: "Part lente, puis part d'à côté"}
+
+  fin-disque:
+    titre: "Un disque se dresse : restez sur ses côtés"
+    quand: "Quand un disque apparaît au sol"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Ligne de 12 unités (14,6 %) : données. Disque au centre : CGW, Gamer Guides. Direction : un exemple.
+      boss: {x: 50, y: 29}
+      dangers: [{forme: bande, x1: 50, y1: 26.4, x2: 50, y2: 73.6, largeur: 14.6}]
+      objets: [{x: 50, y: 50, etiquette: "disque"}]
+      surs: [{x: 34, y: 50, r: 5}, {x: 66, y: 50, r: 5}]
+    consignes:
+      tous: {long: "Un grand disque apparaît au milieu, puis se redresse en tournant. Une fois debout, il tire une large ligne par chacune de ses deux faces, presque sans prévenir. Regardez vers où ses faces se tournent, et placez-vous du côté de sa tranche, à gauche ou à droite des lignes.", court: "Pas devant les faces du disque"}
+
+  fin-moitie:
+    titre: "Gauche ou droite : le nom dit où aller"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # « … gauche » dessiné : sa gauche est à l'est, puisqu'il regarde au sud. Moitié de la salle (20 unités) : données.
+      boss: {x: 50, y: 29}
+      dangers: [{forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 24.4}]
+      surs: [{x: 38, y: 50, r: 5}]
+    consignes:
+      tous: {long: "Le boss enflamme la moitié gauche ou la moitié droite de la salle. Lisez le nom de l'attaque, qui finit par « gauche » (Left) ou « droit » (Right). C'est sa gauche ou sa droite à lui, qui vous fait face. Tournez-vous donc vers le boss et allez du côté que dit le nom : « gauche », allez à votre gauche ; « droit », à votre droite.", court: "Face au boss, allez du côté du nom"}
+
+  fin-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tank: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : si vous avez une action qui protège le groupe, c'est le moment.", court: "Protégez le groupe"}
+      soin: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : posez un bouclier ou un soin progressif avant, puis soignez tout le monde.", court: "Soignez tout le groupe"}
+      dps: {long: "Le boss blesse tout le groupe. Ce coup ne s'évite pas : continuez à frapper.", court: "Rien à éviter : continuez"}
+
+  fin-cercles:
+    titre: "Deux grands cercles, sous deux joueurs"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tous: {long: "Un grand cercle se pose sous chacun de deux joueurs au hasard. Sortez-en tout de suite, sans entrer dans l'autre.", court: "Sortez des cercles"}
+
+  fin-abri:
+    titre: "La longue incantation : derrière la glace"
+    quand: "Après un premier tour de ses attaques"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    schema:
+      # Glace de 6 unités, 6,5 avec sa marge (7,9 %), au centre : données et BossMod. Boss au nord : l'abri est au sud.
+      boss: {x: 50, y: 29}
+      dangers: [{forme: cercle, x: 50, y: 50, r: 24.4}]
+      objets: [{x: 50, y: 50, etiquette: "glace"}]
+      surs: [{x: 50, y: 62.5, r: 4.5}]
+      fleches: [[38, 48, 43, 60], [62, 48, 57, 60]]
+    consignes:
+      tous: {long: "Le boss commence une très longue incantation. Pendant ce temps, de grands cercles se posent encore sous des joueurs : évitez-les. Puis un cercle apparaît au centre : écartez-vous-en, un énorme bloc de glace va y tomber. Dès qu'il est là, passez derrière, de façon que la glace soit entre vous et le boss. Contournez-la : on ne la traverse pas. À la fin de l'incantation, tout joueur sans abri est mis K.O., même un tank qui se protège.", court: "Derrière la glace, loin du boss"}
+
+  fin-disques:
+    titre: "Deux disques à la fois"
+    quand: "Après la longue incantation"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
+    consignes:
+      tous: {long: "Les attaques du début reviennent, mais deux disques se dressent maintenant en même temps. Chacun tire par ses deux faces. Regardez vers où ils se tournent et imaginez les deux lignes. D'après un guide, le bord de la salle, à gauche ou à droite, est sûr dans les deux cas connus : quand les lignes sont côte à côte, et quand elles se croisent d'un côté de la salle. N'attendez pas entre deux lignes côte à côte.", court: "Au bord, hors des deux lignes"}

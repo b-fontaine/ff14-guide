@@ -1,0 +1,315 @@
+# Donjon d'épopée de niveau 87 (IL 515), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-donjon-niveau-87.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Sept guides rédigés séparément : Console Games Wiki, Thonky, Icy Veins, Prima Games, Gamer Guides, TheGamer et un blog
+# japonais (le seul à donner des schémas vus du dessus), et les formes d'attaques des données du jeu. Le code de BossMod
+# Reborn n'a servi qu'à des mesures.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, dernier boss masqué. Le déblocage est un texte, sans numéro de
+# quête : la page afficherait un PNJ et un lieu qui dévoilent l'histoire. Non repris, parce qu'ils racontent l'histoire ou
+# rappellent un nom masqué : objectifs, noms des compagnons des Renforts, noms d'ennemis, deux noms d'attaque du dernier boss.
+# Six cartes (n5d1/01 à /06, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La première est
+# retenue : c'est celle que le jeu donne à la mission, et elle a l'entrée du donjon.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places,
+# nombres et orientations : des exemples, sauf mention.
+slug: donjon-niveau-87
+type: donjon
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 787
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le donjon s'ouvre au niveau 87. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 515 pour s'inscrire. Le niveau est ramené à 88 et l'équipement à 545.", fiab: O, source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"}
+    trajet:
+      points:
+        - [54.0, 66.5]   # 0 départ
+        - [54.0, 60.0]
+        - [51.8, 58.6]   # contourner par l'ouest
+        - [53.9, 56.8]
+        - [53.6, 56.1]
+        - [52.4, 55.6]
+        - [51.0, 54.2]
+        - [50.4, 51.5]
+        - [50.5, 47.5]
+        - [51.1, 44.5]
+        - [50.8, 40.5]   # 10 zone enneigée, vers l'ouest
+        - [47.5, 41.0]
+        - [45.0, 43.2]
+        - [42.5, 43.8]
+        - [40.2, 42.8]
+        - [39.9, 40.0]   # 15 salle du premier boss
+        - [39.8, 36.6]   # vers la deuxième partie
+      consignes:
+        tous: "Un seul chemin, en trois parties, avec un boss au bout de chacune. Ce plan montre la première, du départ au premier boss. Prenez l'escalier de gauche, descendez vers la neige, puis suivez le chemin vers l'ouest. Là, deux grandes marques au sol annoncent l'arrivée d'un autre groupe : restez-en dehors. La deuxième partie traverse des salles et des couloirs. La troisième est une suite de plateformes : marchez sur le dispositif rond, au bout de chacune, pour être porté à la suivante."
+        tank: "Les ennemis frappent plus fort que dans les donjons d'avant. Prenez un groupe à la fois si c'est votre première visite. Gardez une action qui réduit les dégâts si vous prenez les deux premiers groupes ensemble, et pour les oiseaux de la dernière plateforme avant le boss."
+        soin: "Les ennemis frappent plus fort que dans les donjons d'avant. Surveillez surtout le tank quand il prend deux groupes à la fois, et sur la dernière plateforme avant le boss final."
+        dps: "Attaquez tous le même groupe que le tank, avec vos attaques de zone. Certains ennemis tirent une ligne, un cône ou un cercle autour d'eux : sortez du dessin au sol."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Lyssa", en: "Lyssa"}
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 39.9, y: 40.1, cote: 8}
+        point: 15
+        phases: [un-traces, un-glace, un-partage, un-tank]
+      - id: deuxieme
+        nom: {fr: "Seigneur Ladon", en: "Ladon Lord"}
+        # Salle carrée, demi-côté de 19,5 unités (23,8 %).
+        salle: {x: 53.9, y: 47.8, cote: 8, carte: "n5d1/02"}
+        phases: [deux-une, deux-deux, deux-feu, deux-partage, deux-tank]
+      - id: dernier
+        nom: {fr: "Hermès", en: "Hermes"}
+        revelateur: true
+        # Salle ronde, réduite à un rayon de 20 unités (24,4 %) par le vent.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "n5d1/06"}
+        phases: [fin-vent, fin-panneaux, fin-rochers, fin-abri, fin-double, fin-quatre, fin-tank, fin-couper]
+
+phases:
+  un-traces:
+    titre: "Le boss disparaît : suivez ses traces"
+    quand: "Quand une tempête de neige se lève"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Six cratères à 12,5 unités (15,3 %) du centre : BossMod. Moitié de salle frappée depuis le cratère : données du jeu et
+      # blog japonais. Cratère du nord : un exemple.
+      dangers: [{forme: cone, x: 50, y: 34.7, angle: 180, ouverture: 180, rayon: 40}]
+      objets: [{x: 50, y: 37.5, etiquette: "boss"}]
+      surs: [{x: 50, y: 30, r: 3.4}]
+      fleches: [[66, 56, 58, 43]]
+    consignes:
+      tous: {long: "Avec Gelure furtive (Frostbite and Seek), le boss disparaît dans la neige et laisse des traces de pas d'un cratère à l'autre. Suivez-les jusqu'au dernier cratère, celui d'où aucune trace ne repart. Le boss y réapparaît et frappe presque toute la salle, vers le centre. Placez-vous derrière ce cratère, contre le mur. Être touché fait mal et augmente les dégâts que vous recevrez ensuite, pendant deux minutes.", court: "Derrière le dernier cratère, au mur"}
+
+  un-glace:
+    titre: "Trois blocs de glace tirent des lignes"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Lignes de 4 unités (4,9 %) : données du jeu. Trois blocs au bord et lignes par le centre : un des deux dessins possibles.
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 70.6, y1: 61.9, x2: 29.4, y2: 38.1, largeur: 4.9}
+        - {forme: bande, x1: 29.4, y1: 61.9, x2: 70.6, y2: 38.1, largeur: 4.9}
+      objets: [{x: 50, y: 28.5, etiquette: "1"}, {x: 68.6, y: 60.8, etiquette: "2"}, {x: 31.4, y: 60.8, etiquette: "3"}]
+      surs: [{x: 65.5, y: 50, r: 4.5}, {x: 34.5, y: 50, r: 4.5}]
+    consignes:
+      tous: {long: "Stalactite rugissante (Icicall) dessine trois cercles près du bord : n'y restez pas, un bloc de glace y apparaît. Chaque bloc tire ensuite une ligne droite. Les lignes se croisent au centre, comme sur le schéma, ou passent près du bord en laissant le centre libre. Attendez de les voir au sol, puis mettez-vous dans un espace vide.", court: "Attendez les lignes, puis un vide"}
+
+  un-partage:
+    titre: "Une marque à partager"
+    quand: "Pendant le combat, parfois avec les blocs de glace"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Fracas violent (Heavy Smash) marque un joueur : rejoignez-le tous, pour partager les dégâts. S'il arrive pendant les blocs de glace, regroupez-vous tous dans le même espace vide, entre les lignes. Piétinement glacial (Frigid Stomp), lui, blesse tout le groupe et ne s'évite pas.", court: "Groupés sur la marque"}
+      soin: {long: "Fracas violent (Heavy Smash) marque un joueur : rejoignez-le tous, pour partager les dégâts. S'il arrive pendant les blocs de glace, regroupez-vous tous dans le même espace vide, entre les lignes. Piétinement glacial (Frigid Stomp), lui, blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Groupés sur la marque, puis soignez"}
+      dps: {long: "Fracas violent (Heavy Smash) marque un joueur : rejoignez-le tous, pour partager les dégâts. S'il arrive pendant les blocs de glace, regroupez-vous tous dans le même espace vide, entre les lignes. Piétinement glacial (Frigid Stomp), lui, blesse tout le groupe et ne s'évite pas.", court: "Groupés sur la marque"}
+
+  un-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Charge du crâne (Skull Dasher) est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Charge du crâne (Skull Dasher) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Charge du crâne (Skull Dasher) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  deux-une:
+    titre: "Une tête brille : un tiers de la salle brûle"
+    quand: "La première fois que le boss inspire"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Cône de 120° : guides et données du jeu. Le boss regarde vers le haut : un exemple.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 34}]
+      objets: [{x: 50, y: 32, etiquette: "avant"}]
+      surs: [{x: 50, y: 64, r: 5}]
+    consignes:
+      tous: {long: "Avec Inhalation (Inhale), une des trois têtes du boss gonfle et se met à brûler. Le boss saute ensuite au centre, se tourne, et lance Bouffée pyrogène (Pyric Breath) : un large cône, sans dessin au sol. D'après un guide, la première fois, c'est toujours la tête du milieu, qui souffle droit devant : passez derrière lui. Si c'est une tête de côté, elle souffle vers l'arrière : restez devant lui.", court: "Milieu : derrière. Côté : devant"}
+
+  deux-deux:
+    titre: "Deux têtes brillent : allez vers la troisième"
+    quand: "Les fois suivantes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Cônes de 120°, devant et derrière à gauche : guides. Le boss regarde vers le haut : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 34}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 120, rayon: 34}
+      objets: [{x: 50, y: 32, etiquette: "avant"}]
+      surs: [{x: 62.1, y: 57, r: 5}]
+    consignes:
+      tous: {long: "Cette fois, deux têtes brillent, et les deux soufflent l'une après l'autre. Retenez laquelle est éteinte : c'est elle qui montre l'abri. Tête du milieu éteinte : restez devant le boss. Tête gauche éteinte : derrière lui, à gauche. Tête droite éteinte : derrière lui, à droite. Gauche et droite sont celles du boss, pas les vôtres. Attendez qu'il se soit tourné au centre de la salle pour choisir votre place, et n'en bougez plus avant le second souffle.", court: "Allez du côté de la tête éteinte"}
+
+  deux-feu:
+    titre: "Quatre boules de feu tirent en croix"
+    quand: "Quand des flammes apparaissent dans la salle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Croix de lignes de 4 unités (4,9 %), plus longues que la salle : données du jeu. Places : un exemple.
+      dangers:
+        - {forme: bande, x1: 34, y1: 26.2, x2: 34, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 43, y1: 26.2, x2: 43, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 61, y1: 26.2, x2: 61, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 69, y1: 26.2, x2: 69, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 26.2, y1: 34, x2: 73.8, y2: 34, largeur: 4.9}
+        - {forme: bande, x1: 26.2, y1: 60, x2: 73.8, y2: 60, largeur: 4.9}
+        - {forme: bande, x1: 26.2, y1: 42, x2: 73.8, y2: 42, largeur: 4.9}
+        - {forme: bande, x1: 26.2, y1: 68, x2: 73.8, y2: 68, largeur: 4.9}
+      objets: [{x: 34, y: 34, etiquette: "feu"}, {x: 43, y: 60, etiquette: "feu"}, {x: 61, y: 42, etiquette: "feu"}, {x: 69, y: 68, etiquette: "feu"}]
+      surs: [{x: 52, y: 51, r: 5.5}]
+    consignes:
+      tous: {long: "Quatre boules de feu apparaissent. Chacune tire une croix qui traverse toute la salle. Mettez-vous dans une case vide, en diagonale des boules, jamais en face d'une d'elles. Si des têtes du boss brillent en même temps, évitez d'abord les croix : le souffle ne part qu'après. Retenez quelle tête est éteinte pendant ce temps.", court: "Une case vide, puis la tête éteinte"}
+
+  deux-partage:
+    titre: "Une marque à partager, et un coup sur tous"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Souffle pyrogène (Pyric Blast) marque un joueur : rejoignez-le tous, pour partager les dégâts. Si des boules de feu sont là, choisissez une case vide où tenir à quatre. Intimidation, elle, blesse tout le groupe et ne s'évite pas.", court: "Groupés sur la marque"}
+      soin: {long: "Souffle pyrogène (Pyric Blast) marque un joueur : rejoignez-le tous, pour partager les dégâts. Si des boules de feu sont là, choisissez une case vide où tenir à quatre. Intimidation, elle, blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Groupés sur la marque, puis soignez"}
+      dps: {long: "Souffle pyrogène (Pyric Blast) marque un joueur : rejoignez-le tous, pour partager les dégâts. Si des boules de feu sont là, choisissez une case vide où tenir à quatre. Intimidation, elle, blesse tout le groupe et ne s'évite pas.", court: "Groupés sur la marque"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Griffade (Scratch) est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Griffade (Scratch) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Griffade (Scratch) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  fin-vent:
+    titre: "Le vent entoure la salle"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Le boss blesse tout le groupe, puis un anneau de vent borde la salle jusqu'à la fin du combat. Le toucher donne Brûlure du vent (Windburn), qui fait perdre des points de vie pendant 15 secondes. Gardez le boss vers le milieu. Le coup sur le groupe revient pendant le combat et ne s'évite pas.", court: "Ne touchez pas le bord de la salle"}
+      soin: {long: "Le boss blesse tout le groupe, puis un anneau de vent borde la salle jusqu'à la fin du combat. Le toucher donne Brûlure du vent (Windburn), qui fait perdre des points de vie pendant 15 secondes. Le coup sur le groupe revient pendant le combat et ne s'évite pas : soignez tout le monde.", court: "Soignez ; ne touchez pas le bord"}
+      dps: {long: "Le boss blesse tout le groupe, puis un anneau de vent borde la salle jusqu'à la fin du combat. Le toucher donne Brûlure du vent (Windburn), qui fait perdre des points de vie pendant 15 secondes. Le coup sur le groupe revient pendant le combat et ne s'évite pas.", court: "Ne touchez pas le bord de la salle"}
+
+  fin-panneaux:
+    titre: "Des panneaux verts tirent droit devant eux"
+    quand: "Quand des panneaux apparaissent au bord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Lignes de 10 unités (12,2 %) : données du jeu. Deux panneaux côte à côte sur deux côtés voisins, coins sûrs : schéma du
+      # blog japonais. Côtés : un exemple. Vent au bord (20 unités) : BossMod.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 26.2}
+        - {forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 24.4}
+        - {forme: bande, x1: 25.6, y1: 50, x2: 74.4, y2: 50, largeur: 24.4}
+      fleches: [[44, 21, 44, 29], [56, 21, 56, 29], [21, 44, 29, 44], [21, 56, 29, 56]]
+      surs: [{x: 34.7, y: 34.7, r: 2.7}, {x: 65.3, y: 34.7, r: 2.7}, {x: 34.7, y: 65.3, r: 2.7}, {x: 65.3, y: 65.3, r: 2.7}]
+    consignes:
+      tous: {long: "Quatre panneaux verts apparaissent au bord, sur deux côtés voisins. Chacun tire tout droit une large ligne qui traverse la salle et repousse ceux qu'elle touche, souvent jusque dans le vent. Rien n'est dessiné au sol : regardez où sont les panneaux. S'ils sont serrés au milieu de chaque côté, comme sur le schéma, allez dans un coin, entre deux tirs. S'ils sont écartés, avec un vide entre eux, restez au centre. Dans tous les cas, imaginez la ligne devant chaque panneau, et placez-vous là où aucune ne passe.", court: "Panneaux serrés : coin. Sinon : centre"}
+
+  fin-rochers:
+    titre: "Quatre météores tombent : au centre"
+    quand: "Après Météore"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Quatre impacts en diagonale : images du blog japonais, Gamer Guides. Distance et taille des cercles : un exemple.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 26.2}
+        - {forme: cercle, x: 37, y: 37, r: 8}
+        - {forme: cercle, x: 63, y: 37, r: 8}
+        - {forme: cercle, x: 37, y: 63, r: 8}
+        - {forme: cercle, x: 63, y: 63, r: 8}
+      surs: [{x: 50, y: 50, r: 4}]
+    consignes:
+      tank: {long: "Météore (Meteor) fait tomber quatre rochers, en carré autour du centre. Plus vous êtes loin d'eux, moins vous avez mal : allez au milieu de la salle. Les rochers restent ensuite en place. Trois sont fissurés et brillent, un seul est intact : repérez-le tout de suite.", court: "Au centre ; repérez le roc intact"}
+      soin: {long: "Météore (Meteor) fait tomber quatre rochers, en carré autour du centre. Plus vous êtes loin d'eux, moins vous avez mal : allez au milieu de la salle, et posez avant l'impact un bouclier ou un soin progressif. Les rochers restent ensuite en place. Trois sont fissurés et brillent, un seul est intact : repérez-le tout de suite.", court: "Au centre, soignez ; repérez le roc"}
+      dps: {long: "Météore (Meteor) fait tomber quatre rochers, en carré autour du centre. Plus vous êtes loin d'eux, moins vous avez mal : allez au milieu de la salle. Les rochers restent ensuite en place. Trois sont fissurés et brillent, un seul est intact : repérez-le tout de suite.", court: "Au centre ; repérez le roc intact"}
+
+  fin-abri:
+    titre: "Deux tirs à suivre, derrière le rocher intact"
+    quand: "Juste après les météores, avec Double"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Deux tirs venus de deux côtés voisins, sur toute la largeur de la salle : blog japonais (chez lui, nord puis ouest).
+      # Ici sud (1) puis ouest (2), et place du rocher : un exemple. Les tirs ne sont pas coloriés : ils couvrent tout, sauf
+      # l'ombre du rocher.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 26.2}]
+      objets: [{x: 37, y: 63, etiquette: "roc"}, {x: 50, y: 78.5, etiquette: "1"}, {x: 20.5, y: 50, etiquette: "2"}]
+      surs: [{x: 37, y: 54, r: 2.8}, {x: 46, y: 63, r: 2.8}]
+      fleches: [[56, 79, 56, 69], [64, 77, 64, 67], [21, 44, 31, 44], [23, 36, 33, 36], [40.5, 54, 46, 59.5]]
+    consignes:
+      tank: {long: "Quatre panneaux s'alignent d'un côté, puis quatre d'un autre : toute la salle sera touchée, deux fois. Retenez quel côté est apparu en premier. Cachez-vous derrière le rocher intact, pour qu'il soit entre vous et ce côté. Dès le premier tir passé, tournez autour du rocher pour vous abriter du second. Un rocher fissuré casse au premier tir : ne vous en servez pas. Amener le boss près du rocher intact aide tout le groupe à continuer de frapper.", court: "Derrière le roc intact, puis tournez"}
+      soin: {long: "Quatre panneaux s'alignent d'un côté, puis quatre d'un autre : toute la salle sera touchée, deux fois. Retenez quel côté est apparu en premier. Cachez-vous derrière le rocher intact, pour qu'il soit entre vous et ce côté. Dès le premier tir passé, tournez autour du rocher pour vous abriter du second. Un rocher fissuré casse au premier tir : ne vous en servez pas.", court: "Derrière le roc intact, puis tournez"}
+      dps: {long: "Quatre panneaux s'alignent d'un côté, puis quatre d'un autre : toute la salle sera touchée, deux fois. Retenez quel côté est apparu en premier. Cachez-vous derrière le rocher intact, pour qu'il soit entre vous et ce côté. Dès le premier tir passé, tournez autour du rocher pour vous abriter du second. Un rocher fissuré casse au premier tir : ne vous en servez pas.", court: "Derrière le roc intact, puis tournez"}
+
+  fin-double:
+    titre: "Écartez-vous, puis bougez"
+    quand: "Quand chacun est visé par une ligne ou un cercle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Lignes de 6 unités (7,3 %) parties du boss vers chaque joueur : données du jeu, guides. Places : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 26.2}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 25.6, largeur: 7.3}
+        - {forme: bande, x1: 50, y1: 50, x2: 74.4, y2: 50, largeur: 7.3}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 74.4, largeur: 7.3}
+        - {forme: bande, x1: 50, y1: 50, x2: 25.6, y2: 50, largeur: 7.3}
+      roles: {tank: [[50, 35]], soin: [[50, 65]], dps: [[65, 50], [35, 50]]}
+      fleches: [[54, 35, 61, 37], [65, 54, 63, 61], [46, 65, 39, 63], [35, 46, 37, 39]]
+    consignes:
+      tous: {long: "Vent véritable (True Aero) tire une ligne du boss vers chaque joueur ; Extra Vent véritable (True Aero II) pose un cercle sur chacun. Ce premier coup ne s'évite pas : écartez-vous, pour n'en prendre qu'un. Ne bougez plus jusqu'à ce qu'il parte. Si le boss a lancé Double avant, un second coup suit, dessiné au sol : sortez vite de la ligne, ou des cercles posés près du boss.", court: "Écartés ; puis sortez du dessin"}
+
+  fin-quatre:
+    titre: "Quatre tirs, un de chaque côté"
+    quand: "Avec Quadruple"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    schema:
+      # Chaque paire de panneaux couvre une moitié de la salle (20 unités) : données du jeu, CGW, blog japonais. Ordre et
+      # côtés : l'exemple du blog japonais. Seuls les deux premiers tirs sont coloriés.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 26.2}
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 74.4, largeur: 24.4}
+        - {forme: bande, x1: 25.6, y1: 62.2, x2: 74.4, y2: 62.2, largeur: 24.4}
+      objets: [{x: 62.2, y: 20.5, etiquette: "1"}, {x: 79.5, y: 62.2, etiquette: "2"}, {x: 37.8, y: 79.5, etiquette: "3"}, {x: 20.5, y: 37.8, etiquette: "4"}]
+      surs: [{x: 43, y: 43, r: 4}]
+      fleches: [[46.5, 46.5, 56, 56]]
+    consignes:
+      tous: {long: "Deux panneaux apparaissent de chaque côté de la salle, l'un après l'autre. Chaque paire tire sur la moitié de salle qui lui fait face, dans l'ordre d'apparition. Retenez les deux premières : elles laissent un seul quart de la salle à l'abri. Attendez-y, tout près du centre. Après le deuxième tir, passez dans le quart opposé, et restez-y pour les deux derniers.", court: "Quart sûr, puis le quart opposé"}
+
+  fin-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Tornade véritable (True Tornado) est un gros coup sur vous. Lancez une action qui réduit les dégâts pendant l'incantation. Si le boss a lancé Double avant, un cercle se pose ensuite sous vos pieds : sortez-en aussitôt.", court: "Protégez-vous, puis bougez"}
+      soin: {long: "Tornade véritable (True Tornado) est un gros coup sur le tank : gardez-lui un soin. Ne restez pas collé à lui : le coup touche aussi ses voisins. Si le boss a lancé Double avant, un cercle se pose ensuite sous ses pieds.", court: "Loin du tank ; soignez-le"}
+      dps: {long: "Tornade véritable (True Tornado) est un gros coup sur le tank. Ne restez pas collé à lui : le coup touche aussi ses voisins. Si le boss a lancé Double avant, un cercle se pose ensuite sous ses pieds.", court: "Ne restez pas collé au tank"}
+
+  fin-couper:
+    titre: "Une incantation à couper"
+    quand: "Quand le boss lance Courage véritable"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-87.md#donjon-87-normal"
+    consignes:
+      tank: {long: "Courage véritable (True Bravery) augmente pour un moment les dégâts du boss. Coupez cette incantation avec Interjection (Interject). Si vous la manquez, protégez-vous un peu plus jusqu'à la fin de l'effet.", court: "Coupez-la avec Interjection"}
+      soin: {long: "Courage véritable (True Bravery) augmente pour un moment les dégâts du boss. Le tank ou un DPS à distance physique peut couper l'incantation. Si personne ne le fait, attendez-vous à soigner davantage.", court: "Si elle passe : soignez davantage"}
+      dps: {long: "Courage véritable (True Bravery) augmente pour un moment les dégâts du boss. Si vous jouez un DPS à distance physique (barde, machiniste, danseur), coupez cette incantation avec Écorche-tête (Head Graze), sans attendre le tank. Les autres DPS n'ont rien à faire.", court: "Barde, danseur, machiniste : coupez-la"}

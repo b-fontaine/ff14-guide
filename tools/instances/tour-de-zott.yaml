@@ -1,0 +1,340 @@
+# La tour de Zott : donjon d'épopée de niveau 81 (IL 500, plafonné à 530), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-tour-de-zott.md (zott-noms, qui contient un nom masqué, et zott-normal).
+# Cinq guides rédigés séparément (Console Games Wiki, Thonky, Icy Veins, Gamer Guides, TheGamer) et les formes d'attaques des
+# données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures, à des emplacements et à un rappel de la fin du combat.
+# Spoilers : le titre est le nom d'un lieu et reste en clair, comme les deux premiers boss. Le dernier boss est masqué : ne citer
+# son nom, ni celui de l'ennemie à battre en premier, dans aucun texte d'ici (écrire « celle qui est là dès le début »).
+# Trois cartes (m5d1/01, /02, /03, SizeFactor 200), un boss sur chacune. Limite du format : un seul trajet, sur une seule carte.
+# La première est retenue : c'est celle que le jeu donne à la mission, et elle a l'entrée du donjon.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places,
+# nombres et orientations : des exemples, sauf mention.
+slug: tour-de-zott
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 783
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : c'est le premier donjon de l'extension, et il s'ouvre au niveau 81.", fiab: V, source: "sources/game/instances-tour-de-zott.md#zott-normal"}
+      - {quete: 69913}
+      - {texte: "Il faut un niveau d'objet moyen de 500 pour s'inscrire. Au-dessus du niveau 82, vous y êtes ramené, et votre équipement est plafonné au niveau d'objet 530.", fiab: O, source: "sources/game/instances-tour-de-zott.md#zott-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-tour-de-zott.md#zott-normal"}
+    trajet:
+      points:
+        - [45.2, 71.3]   # 0 bout du sud : départ supposé
+        - [45.2, 62.0]
+        - [45.0, 57.4]
+        - [43.2, 55.2]
+        - [45.1, 50.3]
+        - [45.9, 46.4]
+        - [48.8, 44.8]
+        - [51.7, 44.9]
+        - [54.4, 44.2]
+        - [54.6, 41.7]
+        - [51.8, 41.0]   # 10 virage vers la salle
+        - [51.8, 33.0]   # 11 salle du premier boss
+        - [51.8, 27.6]   # passage vers le deuxième niveau
+      consignes:
+        tous: "La tour a trois niveaux et un seul chemin. Ce plan montre le premier, jusqu'au boss et au passage vers le deuxième ; son point de départ est supposé. Les deux autres niveaux ont chacun leur carte, avec un boss au bout. En route, sortez des cercles, des cônes et des lignes que les ennemis dessinent au sol. Au deuxième niveau, l'hyper-renforcé de Zott (Zot Hypertuned) frappe tout un côté, à gauche ou à droite, selon le bras qu'il annonce : passez de l'autre côté."
+        tank: "Les ennemis viennent par petits groupes de trois ou quatre. Prenez un groupe à la fois si c'est votre première visite. Au troisième niveau, le magna rouleur de Zott (Zot Roader) frappe fort sans prévenir : gardez une action qui réduit les dégâts."
+        soin: "Surveillez surtout le tank quand il prend deux groupes à la fois. Au troisième niveau, le magna rouleur de Zott (Zot Roader) le frappe fort sans prévenir."
+        dps: "Attaquez tous le même groupe que le tank, avec vos attaques de zone."
+      fiab: R
+      source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Anabella", en: "Minduruva"}
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 51.8, y: 33.0, cote: 8}
+        point: 11
+        phases: [un-tank, un-glace, un-feu, un-foudre, un-bacterie, un-sphere, un-effets, un-deux]
+      - id: deuxieme
+        nom: {fr: "Samanta", en: "Sanduruva"}
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 53.1, y: 39.7, cote: 8, carte: "m5d1/02"}
+        phases: [deux-tank, deux-lignes, deux-spheres, deux-stop, deux-copies]
+      - id: dernier
+        nom: {fr: "Les sœurs Magus", en: "The Magus Sisters"}
+        revelateur: true
+        # Salle ronde, rayon de 19,6 unités (23,9 %).
+        salle: {x: 49.3, y: 50.0, cote: 8, carte: "m5d1/03"}
+        phases: [fin-ordre, fin-groupe, fin-glace, fin-foudre, fin-feu, fin-entre, fin-reste]
+
+phases:
+  un-tank:
+    titre: "Le coup empoisonné sur le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "Bactérie manusya (Manusya Bio) est un gros coup sur vous seul, qui laisse un poison. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Bactérie manusya (Manusya Bio) est un gros coup sur le tank, qui laisse un poison. Retirez-le aussitôt avec Guérison (Esuna), puis soignez-le.", court: "Retirez le poison, soignez le tank"}
+      dps: {long: "Bactérie manusya (Manusya Bio) est un gros coup sur le tank seul. Rien à faire pour vous. En Barde, vous pouvez retirer le poison avec Péon du Contemplateur (The Warden's Paean).", court: "Coup sur le tank : rien à faire"}
+
+  un-glace:
+    titre: "Des cônes fins tout autour du boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Douze cônes : CGW. Ouverture de 20° : BossMod. Orientation : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 60, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 120, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 210, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 300, ouverture: 20, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 330, ouverture: 20, rayon: 24.4}
+      surs: [{x: 55.6, y: 29.2, r: 1.8}, {x: 44.4, y: 70.8, r: 1.8}]
+    consignes:
+      tous: {long: "Méga Glace manusya (Manusya Blizzard III) : des cônes fins partent du boss dans toutes les directions. Ils ne se dessinent au sol que vers le milieu de l'incantation. Placez-vous entre deux cônes : plus loin du boss, l'écart est plus large.", court: "Entre deux cônes"}
+
+  un-feu:
+    titre: "Toute la salle, sauf tout près du boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Intérieur de 5 unités (6,1 %) : BossMod. Extérieur de 40 unités (données), dessiné jusqu'au mur.
+      # Le boss, au centre, n'est pas dessiné : son repère cacherait l'abri.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 6.1, r_ext: 24.4}]
+      surs: [{x: 50, y: 50, r: 5.6}]
+    consignes:
+      tous: {long: "Méga Feu manusya (Manusya Fire III) brûle toute la salle, sauf un petit rond autour du boss. Rejoignez-le et restez collé à lui jusqu'au coup.", court: "Collez-vous au boss"}
+
+  un-foudre:
+    titre: "Une croix de cercles qui avance"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Cercles de 3 unités (3,7 %) : données. Nombre et écart : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50.0, y: 43.5, r: 3.7}
+        - {forme: cercle, x: 50.0, y: 36.8, r: 3.7}
+        - {forme: cercle, x: 50.0, y: 30.1, r: 3.7}
+        - {forme: cercle, x: 56.5, y: 50.0, r: 3.7}
+        - {forme: cercle, x: 63.2, y: 50.0, r: 3.7}
+        - {forme: cercle, x: 69.9, y: 50.0, r: 3.7}
+        - {forme: cercle, x: 50.0, y: 56.5, r: 3.7}
+        - {forme: cercle, x: 50.0, y: 63.2, r: 3.7}
+        - {forme: cercle, x: 50.0, y: 69.9, r: 3.7}
+        - {forme: cercle, x: 43.5, y: 50.0, r: 3.7}
+        - {forme: cercle, x: 36.8, y: 50.0, r: 3.7}
+        - {forme: cercle, x: 30.1, y: 50.0, r: 3.7}
+      surs: [{x: 60.5, y: 39.5, r: 4}, {x: 39.5, y: 39.5, r: 4}, {x: 60.5, y: 60.5, r: 4}, {x: 39.5, y: 60.5, r: 4}]
+    consignes:
+      tous: {long: "Méga Foudre manusya (Manusya Thunder III) : de petits cercles explosent devant, derrière, à gauche et à droite du boss, puis avancent jusqu'au mur. Mettez-vous en diagonale par rapport au boss, entre deux branches de la croix.", court: "En diagonale du boss"}
+
+  un-bacterie:
+    titre: "La moitié de la salle devant le boss"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Demi-cercle de 40 unités : données et BossMod. Direction : un exemple.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 24.4}]
+      surs: [{x: 50, y: 61, r: 4}]
+    consignes:
+      tank: {long: "Le boss se tourne, puis Méga Bactérie manusya (Manusya Bio III) frappe toute la moitié de la salle devant lui. Restez près de lui et passez dans son dos.", court: "Dans le dos du boss"}
+      soin: {long: "Le boss se tourne, puis Méga Bactérie manusya (Manusya Bio III) frappe toute la moitié de la salle devant lui. Passez dans son dos. Après l'attaque en croix, rapprochez-vous d'avance : de loin, le trajet est long.", court: "Dans le dos du boss"}
+      dps: {long: "Le boss se tourne, puis Méga Bactérie manusya (Manusya Bio III) frappe toute la moitié de la salle devant lui. Passez dans son dos. Si vous attaquez de loin, rapprochez-vous d'avance, après l'attaque en croix.", court: "Dans le dos du boss"}
+
+  un-sphere:
+    titre: "Un sort envoyé ailleurs dans la salle"
+    quand: "Après la première série de sorts"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Exemple : Méga Feu envoyé sur la marque ; l'abri est donc sur elle (5 unités, 6,1 %).
+      # Place de la marque : un exemple.
+      boss: {x: 50, y: 50}
+      surs: [{x: 37, y: 63, r: 5.6}]
+      fleches: [[46, 54, 41.5, 58.5]]
+    consignes:
+      tous: {long: "Avec Manipulation magique (Transmute), le boss annonce un de ses quatre grands sorts, puis envoie une sphère vers une marque au sol. Quand elle arrive, le sort part de la marque, pas du boss. Lisez le nom du sort : la sphère, elle, ne le dit pas. Si c'est Méga Feu, allez sur la marque. Méga Bactérie : derrière la marque, sans doute du côté du mur. Méga Glace : entre deux cônes. Méga Foudre : en diagonale de la marque. Pendant ce temps, le boss lance souvent un autre sort. La première fois, Méga Glace part de la marque et Méga Bactérie part du boss : soyez dans le dos du boss, entre deux cônes.", court: "Lisez le sort : il part de la marque"}
+
+  un-effets:
+    titre: "Un effet qui ronge les points de vie"
+    quand: "Après chaque sphère"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "Dhrupad touche l'un après l'autre les trois autres joueurs, et leur laisse un effet qui fait perdre des points de vie. Il ne se retire pas. Vous n'êtes pas visé.", court: "Vous n'êtes pas visé"}
+      soin: {long: "Dhrupad touche l'un après l'autre tous les joueurs sauf le tank, et leur laisse un effet qui fait perdre des points de vie. Guérison (Esuna) ne le retire pas : lancez un soin progressif ou un bouclier sur tout le groupe.", court: "Soin progressif sur tout le groupe"}
+      dps: {long: "Dhrupad touche l'un après l'autre tous les joueurs sauf le tank, et leur laisse un effet qui fait perdre des points de vie. Il ne s'évite pas et ne se retire pas : continuez à frapper.", court: "Inévitable : continuez à frapper"}
+
+  un-deux:
+    titre: "Deux sphères, puis un sort du boss"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Ordre et places (sud-ouest, sud-est, puis le boss) : Thonky. Distance au centre : un exemple.
+      boss: {x: 50, y: 50}
+      objets: [{x: 37, y: 63, etiquette: "1"}, {x: 63, y: 63, etiquette: "2"}]
+      fleches: [[46, 54, 40.5, 59.5], [54, 54, 59.5, 59.5]]
+    consignes:
+      tous: {long: "Le boss envoie deux sphères de suite, vers deux marques, puis lance lui-même un troisième sort. Retenez les trois noms : d'après un guide, les sorts partent dans cet ordre. Méga Feu et Méga Bactérie sont les plus dangereux. Pour Méga Feu, allez à l'endroit d'où il part : la marque, ou le boss si c'est le troisième sort. Pour Méga Bactérie, passez derrière cet endroit : derrière la marque (sans doute entre elle et le mur), ou dans le dos du boss. Si vous avez oublié, des effets affichés sur le boss rappellent les sorts envoyés.", court: "Retenez les trois sorts, dans l'ordre"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "Isitva Siddhi est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Isitva Siddhi est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Isitva Siddhi est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  deux-lignes:
+    titre: "Une ligne sur chacun, à tour de rôle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Ligne de 4 unités (4,9 %) : données. Direction : un exemple ; une seule des quatre lignes est dessinée.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: bande, x1: 50, y1: 50, x2: 50, y2: 73.8, largeur: 4.9}]
+      fleches: [[50, 66, 58, 66]]
+    consignes:
+      tous: {long: "Prapti Siddhi tire une ligne droite vers chaque joueur, l'un après l'autre. Restez à l'écart des autres, et faites un pas de côté quand la ligne se dessine vers vous.", court: "Un pas de côté, loin des autres"}
+
+  deux-spheres:
+    titre: "Cinq sphères : trouvez le trou"
+    quand: "Quand des sphères entourent le boss"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Cinq sphères et un trou à la place de la sixième : TheGamer. Explosions de 15 unités (18,3 %) : données.
+      # Distance des sphères au centre (15 unités) et place du trou : un exemple.
+      dangers:
+        - {forme: cercle, x: 65.8, y: 40.8, r: 18.3}
+        - {forme: cercle, x: 65.8, y: 59.1, r: 18.3}
+        - {forme: cercle, x: 50.0, y: 68.3, r: 18.3}
+        - {forme: cercle, x: 34.2, y: 59.2, r: 18.3}
+        - {forme: cercle, x: 34.2, y: 40.8, r: 18.3}
+      surs: [{x: 50, y: 28, r: 1.8}]
+      fleches: [[50, 44, 50, 33]]
+    consignes:
+      tous: {long: "Avec Berserk manusya (Manusya Berserk), cinq sphères forment un cercle auquel il en manque une. Courez vers le trou, et allez jusqu'au mur : avec Détonation (Explosive Force), chaque sphère explose très largement. Un joueur touché perd le contrôle de son personnage, qui fonce sur le boss. Juste après, Prakamya Siddhi frappe un cercle autour du boss : restez loin de lui.", court: "Au trou, collé au mur"}
+
+  deux-stop:
+    titre: "Chacun est figé, puis frappé"
+    quand: "Après les sphères"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Le boss au centre et les joueurs autour de lui : CGW. Places : un exemple.
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 36]], soin: [[36, 50]], dps: [[64, 50], [50, 64]]}
+    consignes:
+      tank: {long: "Stop manusya (Manusya Stop) fige les joueurs l'un après l'autre, et le boss tire une ligne sur chaque joueur figé. Ce coup ne s'évite pas. Avant d'être figé, écartez-vous des autres autour du boss, pour ne prendre qu'une seule ligne.", court: "Écartez-vous autour du boss"}
+      soin: {long: "Stop manusya (Manusya Stop) fige les joueurs l'un après l'autre, et le boss tire une ligne sur chaque joueur figé. Ce coup ne s'évite pas. Lancez un soin progressif sur tout le groupe avant d'être figé à votre tour, et écartez-vous des autres.", court: "Écartez-vous ; soignez tout le groupe"}
+      dps: {long: "Stop manusya (Manusya Stop) fige les joueurs l'un après l'autre, et le boss tire une ligne sur chaque joueur figé. Ce coup ne s'évite pas. Avant d'être figé, écartez-vous des autres autour du boss, pour ne prendre qu'une seule ligne.", court: "Écartez-vous autour du boss"}
+
+  deux-copies:
+    titre: "Six boss : le vrai ne bouge pas"
+    quand: "Quand le boss se multiplie"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Même dessin que les cinq sphères ; le vrai boss tient la place du trou. Places : un exemple.
+      # Le vrai boss est un objet, rapproché exprès du centre : à sa place exacte, il cacherait l'abri.
+      dangers:
+        - {forme: cercle, x: 65.8, y: 40.8, r: 18.3}
+        - {forme: cercle, x: 65.8, y: 59.1, r: 18.3}
+        - {forme: cercle, x: 50.0, y: 68.3, r: 18.3}
+        - {forme: cercle, x: 34.2, y: 59.2, r: 18.3}
+        - {forme: cercle, x: 34.2, y: 40.8, r: 18.3}
+      objets: [{x: 50, y: 37, etiquette: "le vrai"}]
+      surs: [{x: 50, y: 28, r: 1.8}]
+    consignes:
+      tous: {long: "Avec Confusion manusya (Manusya Confuse), le boss disparaît, puis revient avec cinq copies, toutes en cercle. Les copies dansent ou font des gestes : le vrai boss reste immobile. Il garde aussi les effets que vous lui avez posés. Courez derrière lui, contre le mur, sans attendre : les copies redeviennent des sphères et explosent presque aussitôt. D'après un guide, les autres joueurs prennent aussi son apparence : ne les suivez pas. Ensuite, le boss reprend en boucle depuis l'attaque qui fige.", court: "Derrière l'immobile, contre le mur"}
+
+  fin-ordre:
+    titre: "Battez d'abord celle qui est là au début"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tous: {long: "Une ennemie vous attend seule. Les boss des deux premiers niveaux la rejoignent peu après, et les trois se battent ensemble. Attaquez toujours la première, en jaune d'après un guide : tant qu'elle est debout, vous ne pouvez pas vous débarrasser des deux autres, car elle les relève. Une fois qu'elle est vaincue, leur grande attaque à trois n'a plus lieu.", court: "Battez d'abord celle du début"}
+
+  fin-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "Samsara blesse tout le groupe et ne s'évite pas. Lancez une action qui protège le groupe si vous en avez une.", court: "Protégez le groupe"}
+      soin: {long: "Samsara blesse tout le groupe et ne s'évite pas. Remontez tout le monde après chaque coup, surtout si des joueurs ont encore un effet qui ronge leurs points de vie.", court: "Soignez tout le groupe"}
+      dps: {long: "Samsara blesse tout le groupe et ne s'évite pas : continuez à frapper.", court: "Rien à éviter : continuez"}
+
+  fin-glace:
+    titre: "Le froid : fuyez deux grands impacts"
+    quand: "« Que le froid vous glace les os ! »"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Premier impact, au centre : Gamer Guides, TheGamer. Zone à fuir de 15 unités (18,3 %) : repère de BossMod ; la vraie attaque
+      # couvre toute la salle et faiblit avec la distance. Cônes, lignes et second impact : non dessinés.
+      dangers: [{forme: cercle, x: 50, y: 50, r: 18.3}]
+      surs: [{x: 50, y: 28.6, r: 2.2}, {x: 71.4, y: 50, r: 2.2}, {x: 50, y: 71.4, r: 2.2}, {x: 28.6, y: 50, r: 2.2}]
+      fleches: [[50, 44, 50, 33]]
+    consignes:
+      tous: {long: "Attaque delta (Delta Attack) change selon la phrase affichée à l'écran. Avec le froid, un grand impact tombe au centre : il fait moins mal de loin, courez vers le bord. Un second tombe ensuite, du côté où vous êtes allé d'après un guide : repartez à l'opposé. Pendant ces trajets, évitez les cônes fins qui partent des ennemies, et les lignes qui traversent la salle.", court: "Au bord, puis loin du second impact"}
+
+  fin-foudre:
+    titre: "La foudre : esquivez, puis groupez-vous"
+    quand: "« Que la foudre vous réduise en miettes ! »"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "Avec la foudre, des cercles de tailles différentes partent en croix autour de chaque ennemie, et de larges lignes traversent la salle. Évitez-les d'abord. Puis un joueur reçoit une marque : rejoignez-le tous, pour partager les dégâts.", court: "Esquivez, puis tous sur la marque"}
+      soin: {long: "Avec la foudre, des cercles de tailles différentes partent en croix autour de chaque ennemie, et de larges lignes traversent la salle. Évitez-les d'abord. Puis un joueur reçoit une marque : rejoignez-le tous, pour partager les dégâts, et soignez le groupe après.", court: "Esquivez, tous sur la marque, soignez"}
+      dps: {long: "Avec la foudre, des cercles de tailles différentes partent en croix autour de chaque ennemie, et de larges lignes traversent la salle. Évitez-les d'abord. Puis un joueur reçoit une marque : rejoignez-le tous, pour partager les dégâts.", court: "Esquivez, puis tous sur la marque"}
+
+  fin-feu:
+    titre: "Le feu : deux abris, puis écartez-vous"
+    quand: "« Que les flammes vous consument ! »"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    schema:
+      # Premier feu seulement. Intérieur de 5 unités (6,1 %) : BossMod ; dessiné jusqu'au mur. Abri au centre : CGW, Gamer Guides.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 6.1, r_ext: 24.4}]
+      surs: [{x: 50, y: 50, r: 5.6}]
+    consignes:
+      tous: {long: "Avec le feu, toute la salle brûle deux fois, sauf un petit rond à chaque fois. Le premier abri est au centre. Dès qu'il a servi, une large ligne passe dessus : quittez-le, évitez les autres lignes, puis entrez dans le second, près du boss du premier niveau d'après un guide. En même temps, un cercle suit chaque joueur et explose quelques secondes après le second feu : restez ensemble dans le second abri, puis écartez-vous aussitôt.", court: "Centre, second abri, puis écartés"}
+
+  fin-entre:
+    titre: "Les attaques déjà vues"
+    quand: "Entre deux grandes attaques à trois"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "Les boss des deux premiers niveaux reprennent leurs attaques : un gros coup sur vous, Bactérie manusya (Manusya Bio, avec son poison) ou Isitva Siddhi, et Prapti Siddhi, une ligne vers un joueur puis vers un autre. Gardez toujours une action qui réduit les dégâts pour ce coup, et faites un pas de côté pour la ligne.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Les boss des deux premiers niveaux reprennent leurs attaques : un gros coup sur le tank, avec un poison à retirer par Guérison (Esuna), une ligne vers un joueur puis vers un autre, et Dhrupad, qui ronge les points de vie de tous sauf du tank. Samsara suit : remontez tout le groupe avant. Posez aussi un bouclier ou un soin progressif quand les trois préparent leur grande attaque.", court: "Retirez le poison, soignez tout le monde"}
+      dps: {long: "Les boss des deux premiers niveaux reprennent leurs attaques : Prapti Siddhi, une ligne vers un joueur puis vers un autre, et Dhrupad, qui ronge les points de vie sans pouvoir être évité. Faites un pas de côté pour la ligne, et continuez à frapper celle qui était là au début.", court: "Évitez la ligne, même cible"}
+
+  fin-reste:
+    titre: "Il en reste deux"
+    quand: "Une fois la première vaincue"
+    fiab: V
+    source: "sources/game/instances-tour-de-zott.md#zott-normal"
+    consignes:
+      tank: {long: "La grande attaque à trois n'a plus lieu. Battez les deux dernières, l'une puis l'autre. Les cônes fins et le cercle de sphères des premiers combats peuvent aussi revenir, d'après les données du jeu : répondez de la même façon.", court: "L'une après l'autre"}
+      soin: {long: "La grande attaque à trois n'a plus lieu. Il reste les gros coups sur le tank, le poison à retirer et les lignes. Les cônes fins et le cercle de sphères des premiers combats peuvent aussi revenir, d'après les données du jeu : répondez de la même façon.", court: "Surveillez le tank et son poison"}
+      dps: {long: "La grande attaque à trois n'a plus lieu. Battez les deux dernières, l'une puis l'autre, toujours la même cible que les autres. Les cônes fins et le cercle de sphères des premiers combats peuvent aussi revenir, d'après les données du jeu : répondez de la même façon.", court: "Tous sur la même cible"}

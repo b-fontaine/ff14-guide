@@ -1,0 +1,342 @@
+# Donjon d'épopée de niveau 83 (IL 505), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-donjon-niveau-83.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Guides : Console Games Wiki, Thonky, Prima Games, Gamer Guides, Gamepur (dernier boss), et les formes d'attaques des
+# données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, dernier boss non nommé. Les deux premiers boss ne dévoilent rien.
+# Le déblocage est un texte, sans numéro de quête : la page afficherait un nom et un lieu qui dévoilent l'histoire.
+# Non repris pour la même raison : noms de secteur et d'ennemis, et deux noms d'attaque du dernier boss.
+# Six cartes (m5d2/01 à /06, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La deuxième est
+# retenue (`carte`) : c'est celle du premier boss ; celle que le jeu donne à la mission n'a aucun boss.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ;
+# places, nombres et orientations : des exemples, sauf mention.
+slug: donjon-niveau-83
+type: donjon
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 785
+    renforts: true
+    carte: "m5d2/02"
+    deblocage:
+      - {texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le donjon s'ouvre au niveau 83, pendant une quête de l'épopée. Elle n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 505 pour s'inscrire. Au-dessus du niveau 84, votre personnage est ramené à 84, et son équipement au niveau d'objet 533.", fiab: O, source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"}
+    trajet:
+      points:
+        - [54.7, 61.5]   # 0 bout du sud : arrivée supposée
+        - [54.7, 57.0]
+        - [54.7, 51.5]
+        - [52.5, 50.9]
+        - [50.0, 50.9]   # 4 virage vers la salle
+        - [50.0, 47.5]
+        - [50.0, 44.2]   # 6 salle du premier boss
+        - [50.0, 39.0]   # vers l'ascenseur
+      consignes:
+        tous: "Le donjon tient sur plusieurs cartes. Celle-ci montre le chemin jusqu'au premier boss et à l'ascenseur qui le suit ; un court passage la précède, et votre point d'arrivée est supposé. Dans l'ascenseur, utilisez le pupitre : trois vagues d'ennemis arrivent pendant la montée. En haut, au croisement, allez à l'ouest pour le deuxième boss. Après lui, prenez encore à l'ouest à la première intersection, puis un autre ascenseur. La fin est un seul couloir jusqu'au dernier boss."
+        tank: "Dans la dernière partie, les ennemis frappent plus fort : gardez-y vos actions qui réduisent les dégâts. Combattez sur le couloir, pas sur les plateformes rondes, où des zones explosent sans cesse. Au tout début, étourdissez ou interrompez l'ennemi qui prépare une zone couvrant presque tout le sol."
+        soin: "Soignez surtout le tank pendant les deux derniers groupes avant le dernier boss : c'est le passage le plus dur du chemin."
+        dps: "Attaquez tous le même groupe que le tank, avec vos attaques de zone. Au début, un ennemi du deuxième groupe frappe en anneau autour de lui : collez-vous à lui pour l'éviter."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    boss:
+      - id: barnabas
+        nom: {fr: "Barnabas", en: "Barnabas"}
+        # Salle ronde, rayon de 19,5 unités (23,8 %), réduit à 15 (18,3 %) par l'électricité.
+        salle: {x: 50.0, y: 44.2, cote: 8}
+        point: 6
+        phases: [un-frappe, un-ligne, un-groupe, un-rond, un-spheres]
+      - id: lugae
+        nom: {fr: "Lugae", en: "Lugae"}
+        # Salle carrée, 39 unités de côté (47,6 %).
+        salle: {x: 49.1, y: 55.5, cote: 8, carte: "m5d2/04"}
+        phases: [deux-missiles, deux-chakrams, deux-eau, deux-bombes]
+      - id: dernier
+        # Non nommé : le masquer (`revelateur`) masquerait aussi, sur tout le site, une série d'armes du même nom.
+        nom: {fr: "Le dernier boss", en: "Le dernier boss"}
+        # Salle carrée, 39 unités de côté (47,6 %). Celle de la deuxième partie a la même forme et la même taille.
+        salle: {x: 50.0, y: 42.2, cote: 8, carte: "m5d2/05"}
+        parties:
+          - titre: "Première partie : en haut"
+            phases: [fin-pals, fin-liens, fin-centre]
+          - titre: "Deuxième partie : en bas"
+            phases: [fin-jauge, fin-griffes, fin-poursuite]
+          - titre: "Dernière partie : le retour en haut"
+            phases: [fin-salve, fin-retour]
+
+phases:
+  un-frappe:
+    titre: "Une ligne presque invisible"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Ligne de 6 unités (7,3 %) : données. Bord électrifié de 15 à 19,5 unités : BossMod. Direction : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 73, largeur: 7.3}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 23.8}
+      surs: [{x: 40, y: 59, r: 4}, {x: 60, y: 59, r: 4}]
+    consignes:
+      tous: {long: "Avec Frappe terrestre (Ground and Pound), le boss se tourne vers un joueur au hasard et frappe en ligne droite devant lui. La ligne ne se dessine qu'au dernier moment : dès qu'il se tourne, quittez l'endroit qu'il regarde. Il peut recommencer plusieurs fois de suite. Après le début du combat, le bord de la salle est électrifié : n'y touchez pas.", court: "Sortez de là où il regarde"}
+
+  un-ligne:
+    titre: "La ligne aimantée : + ou −"
+    quand: "Quand le boss va au bord nord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Ligne de 6 unités (7,3 %) : données. Déplacement de 9 unités (11 %) et bord électrifié : BossMod.
+      # À gauche, même signe (repoussé) ; à droite, signe contraire (attiré). Le côté n'a pas d'importance.
+      boss: {x: 50, y: 29}
+      dangers:
+        - {forme: bande, x1: 50, y1: 27, x2: 50, y2: 73.5, largeur: 7.3}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 23.8}
+      surs: [{x: 44.7, y: 50, r: 1.5}, {x: 66.6, y: 50, r: 1.5}]
+      fleches: [[44.7, 55, 34.5, 55], [65, 55, 56, 55]]
+    consignes:
+      tous: {long: "Avec Frappe terrestre électromagnétique (Dynamic Pound), une ligne marquée + ou − coupe la salle en deux. Vous recevez aussi un signe au-dessus de la tête. Même signe que la ligne : elle vous repousse, mettez-vous juste à côté d'elle (à gauche sur le schéma). Signe contraire : elle vous attire, mettez-vous loin d'elle, près du bord sans le toucher (à droite). La ligne frappe juste après vous avoir déplacé : n'y retournez pas.", court: "Même signe : près. Contraire : loin"}
+
+  un-groupe:
+    titre: "Tous ensemble sur le joueur marqué"
+    quand: "Entre deux attaques aimantées"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    consignes:
+      tank: {long: "Décharge à haute tension (Shocking Force) marque un joueur au hasard. Rejoignez-le tous, pour partager les dégâts, et lancez une action qui protège le groupe si vous en avez une.", court: "Groupés sur la marque"}
+      soin: {long: "Décharge à haute tension (Shocking Force) marque un joueur au hasard. Rejoignez-le tous, pour partager les dégâts, puis soignez tout le groupe.", court: "Groupés, puis soignez"}
+      dps: {long: "Décharge à haute tension (Shocking Force) marque un joueur au hasard. Rejoignez-le tous, pour partager les dégâts.", court: "Groupés sur la marque"}
+
+  un-rond:
+    titre: "Le boss aimanté : + ou −"
+    quand: "Quand le boss est au centre, entouré de signes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Cercle de 8 unités (9,8 %) : données. Déplacement de 5 unités (6,1 %) et bord électrifié : BossMod.
+      # À gauche, même signe (repoussé) ; à droite, signe contraire (attiré). Le côté n'a pas d'importance.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 23.8}
+      surs: [{x: 39, y: 50, r: 1.2}, {x: 67.1, y: 50, r: 1.2}]
+      fleches: [[40, 55, 34.5, 57.5], [65.5, 56, 60, 53.8]]
+    consignes:
+      tous: {long: "Lariat tournoyant électromagnétique (Dynamic Scrapline) suit la même règle, avec un cercle autour du boss. Même signe que lui : il vous repousse, mettez-vous juste au bord du cercle (à gauche sur le schéma). Signe contraire : il vous attire, mettez-vous loin de lui, près du bord de la salle sans le toucher (à droite). Le cercle frappe juste après vous avoir déplacé.", court: "Même signe : près. Contraire : loin"}
+
+  un-spheres:
+    titre: "Des sphères de foudre : entre deux, au bord"
+    quand: "Quand des sphères apparaissent"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Cercles de 8 unités (9,8 %), boss et sphères : données. Quatre sphères dans les coins : Gamer Guides.
+      # Leur distance au centre (13 unités, 15,9 %) : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cercle, x: 38.8, y: 38.8, r: 9.8}
+        - {forme: cercle, x: 61.2, y: 38.8, r: 9.8}
+        - {forme: cercle, x: 38.8, y: 61.2, r: 9.8}
+        - {forme: cercle, x: 61.2, y: 61.2, r: 9.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 23.8}
+      surs: [{x: 50, y: 65.4, r: 1.8}, {x: 50, y: 34.6, r: 1.8}, {x: 34.6, y: 50, r: 1.8}, {x: 65.4, y: 50, r: 1.8}]
+    consignes:
+      tous: {long: "Drain fulminant (Thundercall) fait apparaître des sphères de foudre. Puis le boss et les sphères frappent en même temps, chacun en cercle autour de lui. Dès que vous voyez les sphères, éloignez-vous du boss et placez-vous à mi-chemin entre deux sphères voisines, sans toucher le bord électrifié. Les cercles des sphères ne restent dessinés qu'un court instant.", court: "Loin du boss, entre deux sphères"}
+
+  deux-missiles:
+    titre: "Un coup sur tous, puis des zones à fuir"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    consignes:
+      tank: {long: "Surcharge incendiaire (Thermal Suppression) blesse tout le groupe et ne s'évite pas : protégez le groupe si vous le pouvez. Ensuite, Missiles magitek (Magitek Missile) pose des cercles sur deux joueurs, et Rayon magitek (Magitek Ray) tire une ligne vers un joueur au hasard. Sortez des zones dès qu'elles se dessinent.", court: "Sortez des cercles et de la ligne"}
+      soin: {long: "Surcharge incendiaire (Thermal Suppression) blesse tout le groupe et ne s'évite pas : préparez un bouclier ou un soin progressif, puis soignez tout le monde. Ensuite, Missiles magitek (Magitek Missile) pose des cercles sur deux joueurs, et Rayon magitek (Magitek Ray) tire une ligne vers un joueur au hasard. Sortez des zones dès qu'elles se dessinent.", court: "Soignez tous ; sortez des zones"}
+      dps: {long: "Surcharge incendiaire (Thermal Suppression) blesse tout le groupe et ne s'évite pas. Ensuite, Missiles magitek (Magitek Missile) pose des cercles sur deux joueurs, et Rayon magitek (Magitek Ray) tire une ligne vers un joueur au hasard. Sortez des zones dès qu'elles se dessinent.", court: "Sortez des cercles et de la ligne"}
+
+  deux-chakrams:
+    titre: "Des disques au bord : la dalle violette"
+    quand: "Quand des disques se posent au bord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Dalles de 8 unités de côté (9,8 %), à 8 unités du centre : BossMod (verte à l'ouest, violette à l'est).
+      # Les disques frappent toute la salle : pas de zone sûre à dessiner. Le repère du boss, au centre, cacherait les dalles.
+      objets:
+        - {x: 40.2, y: 50, etiquette: "verte"}
+        - {x: 59.8, y: 50, etiquette: "violette"}
+      fleches: [[59.8, 35, 59.8, 45]]
+    consignes:
+      tous: {long: "Le boss va au centre, entre deux dalles. Avec Chakram magitek (Magitek Chakram), des disques se posent au bord, puis traversent toute la salle : aucun endroit n'est sûr. Marchez sur la dalle violette : vous devenez minuscule (Mini, Minimum) et les disques passent au-dessus de vous. Ne repassez pas dessus, vous reprendriez votre taille : une deuxième rangée de disques suit la première.", court: "Dalle violette, une seule fois"}
+
+  deux-eau:
+    titre: "La salle sous l'eau : la dalle verte"
+    quand: "Quand l'eau remplit la salle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Dalles : voir deux-chakrams.
+      objets:
+        - {x: 40.2, y: 50, etiquette: "verte"}
+        - {x: 59.8, y: 50, etiquette: "violette"}
+      fleches: [[40.2, 35, 40.2, 45]]
+    consignes:
+      tank: {long: "Avec Déluge (Downpour), l'eau remplit la salle : vous êtes ralenti et l'effet Suffocation (Breathless) monte sans arrêt. À huit, vous êtes K.O. Marchez tout de suite sur la dalle verte : vous devenez un crapaud (Toad), et vous ne suffoquez plus. Ne repassez pas dessus tant qu'il y a de l'eau. En crapaud, vous ne pouvez lancer aucune action : continuez à bouger pour éviter les cercles qui tombent.", court: "Dalle verte, puis évitez les cercles"}
+      soin: {long: "Avec Déluge (Downpour), l'eau remplit la salle : vous êtes ralenti et l'effet Suffocation (Breathless) monte sans arrêt. À huit, vous êtes K.O. Marchez tout de suite sur la dalle verte : vous devenez un crapaud (Toad), et vous ne suffoquez plus. Ne repassez pas dessus tant qu'il y a de l'eau. En crapaud, vous ne pouvez plus soigner : continuez à bouger pour éviter les cercles qui tombent.", court: "Dalle verte, puis évitez les cercles"}
+      dps: {long: "Avec Déluge (Downpour), l'eau remplit la salle : vous êtes ralenti et l'effet Suffocation (Breathless) monte sans arrêt. À huit, vous êtes K.O. Marchez tout de suite sur la dalle verte : vous devenez un crapaud (Toad), et vous ne suffoquez plus. Ne repassez pas dessus tant qu'il y a de l'eau. En crapaud, vous ne pouvez lancer aucune action : continuez à bouger pour éviter les cercles qui tombent.", court: "Dalle verte, puis évitez les cercles"}
+
+  deux-bombes:
+    titre: "Trois bombes qui explosent en croix"
+    quand: "Quand trois grosses bombes tombent"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Croix de 8 unités de large (9,8 %), plus longues que la salle : données. Places des bombes : un exemple.
+      dangers:
+        - {forme: bande, x1: 34.1, y1: 26.2, x2: 34.1, y2: 73.8, largeur: 9.8}
+        - {forme: bande, x1: 26.2, y1: 45.1, x2: 73.8, y2: 45.1, largeur: 9.8}
+        - {forme: bande, x1: 46.3, y1: 26.2, x2: 46.3, y2: 73.8, largeur: 9.8}
+        - {forme: bande, x1: 26.2, y1: 64.6, x2: 73.8, y2: 64.6, largeur: 9.8}
+        - {forme: bande, x1: 57.3, y1: 26.2, x2: 57.3, y2: 73.8, largeur: 9.8}
+        - {forme: bande, x1: 26.2, y1: 32.9, x2: 73.8, y2: 32.9, largeur: 9.8}
+      objets:
+        - {x: 34.1, y: 45.1, etiquette: "1"}
+        - {x: 46.3, y: 64.6, etiquette: "2"}
+        - {x: 57.3, y: 32.9, etiquette: "3"}
+      surs: [{x: 68, y: 54.9, r: 4}]
+    consignes:
+      tous: {long: "Bombe magitek (Magitek Explosive) pose trois grosses bombes. Chacune explose en croix, d'un mur à l'autre, et les lignes ne se dessinent que peu de temps avant. Cherchez le côté de la salle sans bombe, puis un endroit où vous n'êtes aligné avec aucune bombe, ni en long ni en large.", court: "Ne soyez aligné avec aucune bombe"}
+
+  fin-pals:
+    titre: "Des pals délimitent des carrés"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Carrés de 20 unités (24,4 %, ramenés au quart de la salle) : données. Huit pals et le coin libre : un exemple.
+      dangers:
+        - {forme: bande, x1: 26.2, y1: 38.1, x2: 73.8, y2: 38.1, largeur: 23.8}
+        - {forme: bande, x1: 26.2, y1: 61.9, x2: 50, y2: 61.9, largeur: 23.8}
+      surs: [{x: 63.5, y: 63.5, r: 5}]
+      objets:
+        - {x: 28.5, y: 28.5, etiquette: "pal"}
+        - {x: 50, y: 28.5, etiquette: "pal"}
+        - {x: 71.5, y: 28.5, etiquette: "pal"}
+        - {x: 28.5, y: 50, etiquette: "pal"}
+        - {x: 50, y: 50, etiquette: "pal"}
+        - {x: 71.5, y: 50, etiquette: "pal"}
+        - {x: 28.5, y: 71.5, etiquette: "pal"}
+        - {x: 50, y: 71.5, etiquette: "pal"}
+    consignes:
+      tous: {long: "Pals grotesques (Lunar Nail) plante des pals, reliés par des traits. Quand quatre pals forment un carré, tout ce carré explose avec Supplice fantôme (Phantom Pain). Cherchez le coin de la salle qui n'a pas de pal, et allez dans ce quart-là.", court: "Allez dans le coin sans pal"}
+
+  fin-liens:
+    titre: "Une ligne au milieu, et un lien à fuir"
+    quand: "Quand des sphères noires apparaissent dans les coins"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Ligne de 8 unités (9,8 %) : données. Joueur relié à la sphère du nord-ouest, qui court au coin opposé : un exemple.
+      dangers: [{forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 9.8}]
+      objets:
+        - {x: 29.5, y: 29.5, etiquette: "lien"}
+        - {x: 70.5, y: 29.5, etiquette: "·"}
+        - {x: 29.5, y: 70.5, etiquette: "·"}
+        - {x: 70.5, y: 70.5, etiquette: "·"}
+      fleches: [[36, 36, 56.5, 56.5]]
+      surs: [{x: 61, y: 61, r: 4}]
+    consignes:
+      tank: {long: "Méga graviton (Mega Graviton) blesse tout le groupe et pose une sphère noire dans chaque coin. Un lien attache chaque joueur à une sphère, et une ligne se dessine au milieu de la salle. Laissez la ligne frapper, puis courez à l'opposé de votre sphère : le lien devient fin quand vous êtes assez loin. Elle vous tire ensuite vers elle ; trop près, vous la touchez et prenez de gros dégâts. Portée de bras (Arm's Length) annule cette attraction.", court: "Loin de la sphère qui vous tient"}
+      soin: {long: "Méga graviton (Mega Graviton) blesse tout le groupe et pose une sphère noire dans chaque coin : soignez. Un lien attache chaque joueur à une sphère, et une ligne se dessine au milieu de la salle. Laissez la ligne frapper, puis courez à l'opposé de votre sphère : le lien devient fin quand vous êtes assez loin. Elle vous tire ensuite vers elle ; trop près, vous la touchez et prenez de gros dégâts. Stoïcisme (Surecast) annule cette attraction.", court: "Soignez ; loin de votre sphère"}
+      dps: {long: "Méga graviton (Mega Graviton) blesse tout le groupe et pose une sphère noire dans chaque coin. Un lien attache chaque joueur à une sphère, et une ligne se dessine au milieu de la salle. Laissez la ligne frapper, puis courez à l'opposé de votre sphère : le lien devient fin quand vous êtes assez loin. Elle vous tire ensuite vers elle ; trop près, vous la touchez et prenez de gros dégâts. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, annule cette attraction.", court: "Loin de la sphère qui vous tient"}
+
+  fin-centre:
+    titre: "Tirés au centre : courez dans un coin"
+    quand: "Après une longue incantation"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Cercle qui grandit, 18 unités à la fin (22 %) : BossMod. Le boss est au bord nord (BossMod), hors du sol.
+      dangers: [{forme: cercle, x: 50, y: 50, r: 22}]
+      fleches: [[54, 46, 65, 35], [46, 46, 35, 35]]
+      surs: [{x: 69.5, y: 30.5, r: 3}, {x: 30.5, y: 30.5, r: 3}]
+    consignes:
+      tank: {long: "À la fin de Lamento (Boundless Pain), tout le groupe est tiré au centre de la salle. Une zone y frappe sans arrêt et s'agrandit. Courez aussitôt dans un coin, de préférence au nord, du côté du boss, pour continuer à le frapper. Sprint aide si vous êtes en retard.", court: "Courez dans un coin, côté boss"}
+      soin: {long: "À la fin de Lamento (Boundless Pain), tout le groupe est tiré au centre de la salle. Une zone y frappe sans arrêt et s'agrandit. Courez aussitôt dans un coin, avec Sprint au besoin, et soignez seulement une fois à l'abri : rester au centre peut vous tuer.", court: "Un coin d'abord, soignez ensuite"}
+      dps: {long: "À la fin de Lamento (Boundless Pain), tout le groupe est tiré au centre de la salle. Une zone y frappe sans arrêt et s'agrandit. Courez aussitôt dans un coin, de préférence au nord, du côté du boss, pour continuer à le frapper. Sprint aide si vous êtes en retard.", court: "Courez dans un coin, côté boss"}
+
+  fin-jauge:
+    titre: "Une jauge : gagnez avant 100"
+    quand: "Dès que le groupe est emmené en bas"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    consignes:
+      tous: {long: "Le boss emmène tout le groupe dans une autre salle carrée, face à son autre moitié. C'est normal, et rien ne permet de l'éviter. Une jauge se remplit à l'écran : il faut vaincre cette moitié avant qu'elle arrive à 100, sinon tout le groupe est K.O. Frappez-la sans relâche entre deux esquives.", court: "Frappez avant que la jauge soit pleine"}
+
+  fin-griffes:
+    titre: "Des griffes d'un côté, puis de l'autre"
+    quand: "En bas, quand des griffes sortent au bord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Première rangée seulement. Lignes de 5 unités (6,1 %), plus longues que la salle : données. Nombre, places et
+      # côté de départ : un exemple.
+      dangers:
+        - {forme: bande, x1: 26.2, y1: 31.7, x2: 73.8, y2: 31.7, largeur: 6.1}
+        - {forme: bande, x1: 26.2, y1: 43.9, x2: 73.8, y2: 43.9, largeur: 6.1}
+        - {forme: bande, x1: 26.2, y1: 56.1, x2: 73.8, y2: 56.1, largeur: 6.1}
+        - {forme: bande, x1: 26.2, y1: 68.3, x2: 73.8, y2: 68.3, largeur: 6.1}
+      surs: [{x: 50, y: 50, r: 2.6}, {x: 50, y: 37.8, r: 2.6}, {x: 50, y: 62.2, r: 2.6}]
+      fleches: [[28, 50, 42, 50]]
+    consignes:
+      tous: {long: "Griffes du néant (Obliviating Claw) fait sortir une rangée de griffes au bord ouest ou est, puis une autre en face. Chaque griffe traverse la salle en ligne droite. Regardez quel côté sort en premier et mettez-vous dans un espace vide entre deux griffes. Tournez-vous aussitôt vers l'autre côté : il faut trouver un nouvel espace vide, parfois juste à côté.", court: "Entre deux griffes, puis l'autre côté"}
+
+  fin-poursuite:
+    titre: "Deux joueurs poursuivis"
+    quand: "En bas, après les griffes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Cercles de 3 unités (3,7 %) : données. Chemins : un exemple.
+      dangers:
+        - {forme: cercle, x: 29, y: 34, r: 3.7}
+        - {forme: cercle, x: 37, y: 34, r: 3.7}
+        - {forme: cercle, x: 29, y: 66, r: 3.7}
+        - {forme: cercle, x: 37, y: 66, r: 3.7}
+      fleches: [[43, 34, 70, 34], [43, 66, 70, 66]]
+      surs: [{x: 50, y: 50, r: 5}]
+    consignes:
+      tank: {long: "Deux joueurs reçoivent un cercle qui les suit, et vous en faites souvent partie, d'après un guide. Si vous êtes marqué, allez au bord ouest ou est. Quand le cercle se fixe au sol, courez droit vers le bord d'en face sans vous arrêter : des griffes sortent derrière vous. Ne croisez pas l'autre joueur marqué et ne passez pas sur le soigneur.", court: "Marqué : traversez sans vous arrêter"}
+      soin: {long: "Deux joueurs reçoivent un cercle qui les suit. Si vous êtes marqué, allez au bord ouest ou est. Quand le cercle se fixe au sol, courez droit vers le bord d'en face sans vous arrêter : des griffes sortent derrière vous. Ne croisez pas l'autre joueur marqué. Sans marque, restez loin de leur chemin et soignez.", court: "Marqué : traversez. Sinon : à l'écart"}
+      dps: {long: "Deux joueurs reçoivent un cercle qui les suit. Si vous êtes marqué, allez au bord ouest ou est. Quand le cercle se fixe au sol, courez droit vers le bord d'en face sans vous arrêter : des griffes sortent derrière vous. Ne croisez pas l'autre joueur marqué. Sans marque, restez loin de leur chemin.", court: "Marqué : traversez. Sinon : à l'écart"}
+
+  fin-salve:
+    titre: "Une série de coups avant de remonter"
+    quand: "Quand la moitié du bas est vaincue"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    consignes:
+      tank: {long: "Ruée chaotique (Oblivion) frappe tout le groupe plusieurs fois de suite, d'autant plus fort que la jauge s'était remplie. Rien à éviter : lancez une action qui protège le groupe. Vous remontez ensuite dans la première salle.", court: "Protégez le groupe"}
+      soin: {long: "Ruée chaotique (Oblivion) frappe tout le groupe plusieurs fois de suite, d'autant plus fort que la jauge s'était remplie. Rien à éviter : posez un bouclier ou un soin progressif avant, puis enchaînez les soins de groupe. Vous remontez ensuite dans la première salle.", court: "Soignez tous, plusieurs fois"}
+      dps: {long: "Ruée chaotique (Oblivion) frappe tout le groupe plusieurs fois de suite, d'autant plus fort que la jauge s'était remplie. Rien à éviter. Vous remontez ensuite dans la première salle.", court: "Rien à éviter : tenez bon"}
+
+  fin-retour:
+    titre: "Un cercle sur chacun, et tout recommence"
+    quand: "De retour en haut, parfois plus tôt"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-83.md#donjon-83-normal"
+    schema:
+      # Cercles de 6 unités (7,3 %) : données. Places des joueurs : un exemple.
+      dangers:
+        - {forme: cercle, x: 38, y: 38, r: 7.3}
+        - {forme: cercle, x: 62, y: 38, r: 7.3}
+        - {forme: cercle, x: 38, y: 62, r: 7.3}
+        - {forme: cercle, x: 62, y: 62, r: 7.3}
+      roles: {tank: [[38, 38]], soin: [[62, 62]], dps: [[62, 38], [38, 62]]}
+    consignes:
+      tank: {long: "Éruption torturante (Erupting Pain) pose un cercle sur chaque joueur : écartez-vous, pour que les cercles ne se touchent pas. Cette attaque peut arriver plus tôt dans le combat. Les attaques de la première partie reviennent aussi : le coin sans pal, la sphère à fuir, la course depuis le centre. La ligne peut cette fois viser un joueur, au lieu de passer au milieu.", court: "Écartez-vous ; le début revient"}
+      soin: {long: "Éruption torturante (Erupting Pain) pose un cercle sur chaque joueur : écartez-vous, pour que les cercles ne se touchent pas, puis soignez tout le groupe. Cette attaque peut arriver plus tôt dans le combat. Les attaques de la première partie reviennent aussi : le coin sans pal, la sphère à fuir, la course depuis le centre. La ligne peut cette fois viser un joueur, au lieu de passer au milieu.", court: "Écartez-vous, puis soignez"}
+      dps: {long: "Éruption torturante (Erupting Pain) pose un cercle sur chaque joueur : écartez-vous, pour que les cercles ne se touchent pas. Cette attaque peut arriver plus tôt dans le combat. Les attaques de la première partie reviennent aussi : le coin sans pal, la sphère à fuir, la course depuis le centre. La ligne peut cette fois viser un joueur, au lieu de passer au milieu.", court: "Écartez-vous ; le début revient"}
