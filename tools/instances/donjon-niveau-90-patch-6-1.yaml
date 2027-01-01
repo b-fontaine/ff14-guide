@@ -1,0 +1,310 @@
+# Donjon d'épopée de niveau 90 (IL 560), Endwalker (patch 6.1), une seule version.
+# Sources : sources/game/instances-donjon-niveau-90-patch-6-1.md (noms : voir son ancre -noms-spoiler).
+# Guides rédigés séparément : Console Games Wiki, Gamer Escape, Thonky, TheGamer, Icy Veins, Game8 et Game Ranbu (japonais),
+# et les formes d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# Titre masqué (`titre_revelateur`) et slug neutre : les notes officielles 6.1 cachent le nom du donjon (« ??? »). Les trois
+# boss restent en clair : une bête et deux machines gardiennes, sans rôle dans l'histoire. Le déblocage est un texte, sans
+# numéro de quête : la quête porte le nom du donjon, et la page afficherait son PNJ et son lieu. Non repris : le nom propre
+# contenu dans le titre et dans ceux des ennemis, les noms des parties et des salles.
+# Trois cartes (m5d4/01 à 03, SizeFactor 200), un boss sur chacune. Limite du format : un seul trajet, sur une seule carte.
+# La deuxième est retenue (`carte`) : la plus longue, avec les ennemis qui appellent des renforts. Tracé posé à l'œil.
+# Salles : nommées par les objectifs du jeu et par les repères des cartes ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places
+# et orientations : des exemples, sauf mention dans les sources.
+brouillon: true
+slug: donjon-niveau-90-patch-6-1
+type: donjon
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 844
+    renforts: true
+    carte: "m5d4/02"
+    deblocage:
+      - {texte: "Suivez l'épopée (l'histoire principale) après la fin d'Endwalker : le donjon s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.1. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 560 pour s'inscrire. Au-delà de 600, l'équipement est ramené à 600.", fiab: O, source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"}
+    trajet:
+      points:
+        - [50.0, 71.7]   # 0 première salle de cette carte : départ supposé
+        - [50.0, 67.8]
+        - [50.0, 65.6]
+        - [54.3, 65.5]
+        - [54.3, 62.1]
+        - [54.3, 59.5]
+        - [54.3, 55.9]
+        - [54.3, 53.8]
+        - [50.0, 53.9]
+        - [50.0, 50.2]
+        - [50.0, 47.1]
+        - [50.0, 43.0]
+        - [50.0, 37.1]   # 12 salle du deuxième boss
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin, avec un boss au bout de chacune. Ce plan montre la deuxième ; son point de départ est supposé. Dans la première partie, des ennemis sautent des fourrés : sortez des cercles dessinés au sol. Dans la deuxième, de gros gardiens, les remparts (Rampart), appellent des ennemis par vagues : abattez d'abord le gardien, et les renforts s'arrêtent. Dans la troisième, des coffres piégés se révèlent être des ennemis."
+        tank: "Dans la première partie, rattrapez les ennemis qui sautent sur le groupe. Dans la deuxième, prenez aussi ceux qui arrivent par vagues, et sortez des zones dessinées au sol."
+        soin: "Le moment le plus chargé est celui des remparts (Rampart) : plus le combat dure, plus il arrive d'ennemis. Surveillez aussi les zones dessinées au sol."
+        dps: "Frappez le rempart (Rampart) en premier, avec des attaques qui touchent aussi les ennemis autour. S'il tombe vite, les dernières vagues ne viennent pas."
+      fiab: V
+      source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    boss:
+      - id: ambujam
+        nom: {fr: "Ambujam", en: "Ambujam"}
+        # Salle ronde, rayon d'environ 19,5 unités (23,8 %).
+        salle: {x: 63.6, y: 41.2, cote: 8, carte: "m5d4/01"}
+        phases: [ambu-vague, ambu-un, ambu-deux, ambu-jets]
+      - id: char
+        nom: {fr: "char cuirassé", en: "Armored Chariot"}
+        # Salle carrée, demi-côté de 19,5 unités (23,8 %).
+        salle: {x: 50.0, y: 37.1, cote: 8}
+        point: 12
+        phases: [char-tours, char-groupe, char-croise, char-ecart, char-tank]
+      - id: kapikulu
+        nom: {fr: "Kapikulu", en: "Kapikulu"}
+        # Salle rectangulaire, 39 × 49 unités (47,6 × 59,8 %) ; sans les pointes du bord, 30 × 40 (36,6 × 48,8 %).
+        salle: {x: 59.3, y: 43.4, cote: 8, carte: "m5d4/03"}
+        phases: [kapi-pointes, kapi-toupie, kapi-tank, kapi-etoffes, kapi-suite, kapi-lames]
+
+phases:
+  # --- Ambujam
+  ambu-vague:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    consignes:
+      tank: {long: "Lame de fond (Big Wave) blesse tout le groupe, puis vous fait perdre des PV pendant une dizaine de secondes. On ne peut ni l'éviter ni retirer l'effet.", court: "Coup de groupe"}
+      soin: {long: "Lame de fond (Big Wave) blesse tout le groupe, puis vous fait perdre des PV pendant une dizaine de secondes. On ne peut ni l'éviter ni retirer l'effet : soignez tout le monde.", court: "Soignez, puis soignez encore"}
+      dps: {long: "Lame de fond (Big Wave) blesse tout le groupe, puis vous fait perdre des PV pendant une dizaine de secondes. On ne peut ni l'éviter ni retirer l'effet.", court: "Coup de groupe"}
+
+  ambu-un:
+    titre: "Un tentacule sous l'eau"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 58.5, y: 58.5, r: 25.6}
+      surs: [{x: 36, y: 36, r: 5}]
+      fleches: [[46, 52, 38, 42]]
+    consignes:
+      tous: {long: "Tentacule enfoui (Tentacle Dig) : un tentacule plonge et se déplace sous l'eau ; seuls des remous montrent où il est. Il s'arrête, puis un très grand cercle explose à cet endroit, presque sans prévenir. N'attendez pas le dessin au sol : suivez les remous des yeux et allez du côté opposé à leur point d'arrêt, près du bord.", court: "Suivez les remous, allez à l'opposé"}
+
+  ambu-deux:
+    titre: "Deux tentacules à la fois"
+    quand: "Juste après le premier, puis en boucle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 58.5, y: 58.5, r: 25.6}
+        - {forme: cercle, x: 68.3, y: 50, r: 25.6}
+      surs: [{x: 35, y: 38, r: 5}]
+      fleches: [[46, 52, 38, 43]]
+    consignes:
+      tous: {long: "Tentacule enfoui (Tentacle Dig) revient avec deux tentacules : deux remous à suivre, et deux très grands cercles. La place sûre est petite. Repérez de quel côté les deux remous finissent et allez à l'opposé, tout au bord. Mieux vaut bouger tôt : les cercles partent trop vite pour attendre de les voir.", court: "Deux remous : allez à l'opposé"}
+
+  ambu-jets:
+    titre: "Trois groupes de cercles"
+    quand: "Après les deux tentacules, puis en boucle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 40, r: 9.8}
+        - {forme: cercle, x: 58, y: 34, r: 9.8}
+        - {forme: cercle, x: 44, y: 62, r: 9.8}
+        - {forme: cercle, x: 64, y: 58, r: 9.8}
+      objets: [{x: 36, y: 40, etiquette: "1"}, {x: 58, y: 34, etiquette: "1"}, {x: 44, y: 62, etiquette: "1"}, {x: 64, y: 58, etiquette: "1"}, {x: 31.5, y: 54, etiquette: "3"}]
+      surs: [{x: 31.5, y: 55, r: 4}]
+      fleches: [[34, 59, 40, 63]]
+    consignes:
+      tous: {long: "Jet toxique (Toxic Fountain) : des cercles apparaissent en trois groupes et finissent par couvrir toute la salle. Ils explosent dans l'ordre où ils sont apparus. Attendez sur un cercle du dernier groupe ; dès que le premier groupe a explosé, courez à sa place. Certains cercles vous repoussent s'ils vous touchent.", court: "Sur le 3e groupe, puis sur le 1er"}
+
+  # --- char cuirassé
+  char-tours:
+    titre: "Les mains mécaniques, en deux temps"
+    quand: "Dès le début, puis une fois sur deux"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 33}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 33}
+        - {forme: cercle, x: 50, y: 50, r: 7.3}
+      objets: [{x: 71, y: 29, etiquette: "1"}, {x: 29, y: 71, etiquette: "1"}, {x: 29, y: 29, etiquette: "2"}, {x: 71, y: 71, etiquette: "2"}]
+      surs: [{x: 43, y: 35, r: 5}, {x: 57, y: 65, r: 5}]
+      fleches: [[47, 32, 57, 32], [53, 68, 43, 68]]
+    consignes:
+      tous: {long: "Main autonome (Articulated Bits) : le boss va au centre et laisse de la foudre sous lui ; n'y marchez pas. Une main mécanique apparaît dans chaque coin, avec un ou deux points au-dessus d'elle. Les mains à un point tirent d'abord : le boss renvoie leur rayon, et tout leur quart de salle est touché. Attendez dans un quart à deux points, près de la limite. Quand les premiers rayons s'arrêtent, passez dans un quart qui vient d'être touché.", court: "Quart à deux points, puis changez"}
+
+  char-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "Après les premières mains, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    consignes:
+      tank: {long: "Rayon diffuseur (Diffusion Ray) blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe"}
+      soin: {long: "Rayon diffuseur (Diffusion Ray) blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Coup de groupe : soignez"}
+      dps: {long: "Rayon diffuseur (Diffusion Ray) blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe"}
+
+  char-croise:
+    titre: "Les mains qui tirent toutes ensemble"
+    quand: "À la deuxième Main autonome, puis une fois sur deux"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 33}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 33}
+        - {forme: bande, x1: 30.5, y1: 26, x2: 30.5, y2: 74, largeur: 9.8}
+        - {forme: bande, x1: 40.2, y1: 26, x2: 40.2, y2: 74, largeur: 9.8}
+        - {forme: bande, x1: 59.8, y1: 26, x2: 59.8, y2: 74, largeur: 9.8}
+        - {forme: bande, x1: 69.5, y1: 26, x2: 69.5, y2: 74, largeur: 9.8}
+        - {forme: cercle, x: 50, y: 50, r: 7.3}
+      objets: [{x: 30.5, y: 23, etiquette: ""}, {x: 40.2, y: 23, etiquette: ""}, {x: 59.8, y: 77, etiquette: ""}, {x: 69.5, y: 77, etiquette: ""}, {x: 76, y: 24, etiquette: ""}, {x: 24, y: 76, etiquette: ""}]
+      surs: [{x: 47.5, y: 30, r: 2.3}, {x: 47.5, y: 37, r: 2.3}, {x: 52.5, y: 63, r: 2.3}, {x: 52.5, y: 70, r: 2.3}]
+    consignes:
+      tous: {long: "Cette fois, aucune main n'a de points : toutes tirent en même temps. Deux sont dans des coins opposés et visent le boss : leurs quarts de salle sont touchés en entier, fuyez-les. Dans les deux autres quarts, deux mains côte à côte tirent droit devant elles à travers la salle. Une bande étroite reste libre le long de leurs rayons : tenez-vous à côté de la paire, pas devant, et hors de la foudre du centre.", court: "À côté de la paire, pas devant"}
+
+  char-ecart:
+    titre: "Les rayons en deux temps, et un cercle par joueur"
+    quand: "À la troisième Main autonome, puis une fois sur deux"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 33}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 33}
+        - {forme: cercle, x: 50, y: 50, r: 7.3}
+      objets: [{x: 71, y: 29, etiquette: "1"}, {x: 29, y: 71, etiquette: "1"}, {x: 29, y: 29, etiquette: "2"}, {x: 71, y: 71, etiquette: "2"}]
+      roles: {tank: [[45, 32]], soin: [[67, 54]], dps: [[33, 46], [55, 68]]}
+    consignes:
+      tank: {long: "Les mains à un et deux points reviennent. En plus, Canon gravitationnel (Graviton Cannon), sans incantation visible, met sur chacun un cercle qui le suit. Évitez d'abord les rayons comme la première fois, mais en restant loin des autres joueurs : répartissez-vous dans les deux quarts libres.", court: "Même esquive, loin des autres"}
+      soin: {long: "Les mains à un et deux points reviennent. En plus, Canon gravitationnel (Graviton Cannon), sans incantation visible, met sur chacun un cercle qui le suit. Évitez d'abord les rayons comme la première fois, mais en restant loin des autres joueurs, puis soignez le groupe.", court: "Même esquive, écartés, puis soignez"}
+      dps: {long: "Les mains à un et deux points reviennent. En plus, Canon gravitationnel (Graviton Cannon), sans incantation visible, met sur chacun un cercle qui le suit. Évitez d'abord les rayons comme la première fois, mais en restant loin des autres joueurs : répartissez-vous dans les deux quarts libres.", court: "Même esquive, loin des autres"}
+
+  char-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Plus tard dans le combat, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    consignes:
+      tank: {long: "Canon électrique (Rail Cannon) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Canon électrique (Rail Cannon) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Canon électrique (Rail Cannon) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  # --- Kapikulu
+  kapi-pointes:
+    titre: "Le coup de groupe et les pointes du bord"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 29, y1: 20, x2: 29, y2: 80, largeur: 6}
+        - {forme: bande, x1: 71, y1: 20, x2: 71, y2: 80, largeur: 6}
+        - {forme: bande, x1: 26, y1: 22.8, x2: 74, y2: 22.8, largeur: 6}
+        - {forme: bande, x1: 26, y1: 77.2, x2: 74, y2: 77.2, largeur: 6}
+      roles: {tank: [[50, 38]], soin: [[50, 64]], dps: [[39, 54], [61, 54]]}
+    consignes:
+      tank: {long: "Diffraction textile (Billowing Bolts) blesse tout le groupe et ne s'évite pas. La première fois, des pointes sortent tout autour de la salle et y restent jusqu'à la fin : ne marchez plus sur le bord, qui fait perdre des PV.", court: "Coup de groupe ; évitez le bord"}
+      soin: {long: "Diffraction textile (Billowing Bolts) blesse tout le groupe et ne s'évite pas : soignez tout le monde. La première fois, des pointes sortent tout autour de la salle et y restent jusqu'à la fin : ne marchez plus sur le bord, qui fait perdre des PV.", court: "Soignez ; évitez le bord"}
+      dps: {long: "Diffraction textile (Billowing Bolts) blesse tout le groupe et ne s'évite pas. La première fois, des pointes sortent tout autour de la salle et y restent jusqu'à la fin : ne marchez plus sur le bord, qui fait perdre des PV.", court: "Coup de groupe ; évitez le bord"}
+
+  kapi-toupie:
+    titre: "Vous tournez comme une toupie"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 29}
+      dangers:
+        - {forme: bande, x1: 29, y1: 20, x2: 29, y2: 80, largeur: 6}
+        - {forme: bande, x1: 71, y1: 20, x2: 71, y2: 80, largeur: 6}
+        - {forme: bande, x1: 26, y1: 22.8, x2: 74, y2: 22.8, largeur: 6}
+        - {forme: bande, x1: 26, y1: 77.2, x2: 74, y2: 77.2, largeur: 6}
+        - {forme: bande, x1: 38.4, y1: 46, x2: 45.6, y2: 46, largeur: 7.3}
+        - {forme: bande, x1: 54.4, y1: 46, x2: 61.6, y2: 46, largeur: 7.3}
+        - {forme: bande, x1: 46.4, y1: 58, x2: 53.6, y2: 58, largeur: 7.3}
+        - {forme: bande, x1: 34.4, y1: 66, x2: 41.6, y2: 66, largeur: 7.3}
+      fleches: [[50, 36, 50, 47], [50, 48, 44, 57], [44, 58, 45, 70]]
+    consignes:
+      tous: {long: "Toupie mortelle (Spin Out) : des carrés de pointes sortent du sol, puis le boss vous attire au bord et vous lance. Pendant une dizaine de secondes, vous avancez tout seul, dans la direction que montre la main au-dessus de votre tête. Vous pouvez seulement la tourner, avec vos touches de déplacement, et elle tourne lentement. Repérez un chemin entre les pointes avant de partir et corrigez tôt, par petites touches. À la fin, vous restez étourdi deux secondes.", court: "Tournez tôt, évitez les pointes"}
+
+  kapi-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après chaque toupie"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    consignes:
+      tank: {long: "Lame dansante (Crewel Slice) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Lame dansante (Crewel Slice) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Lame dansante (Crewel Slice) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  kapi-etoffes:
+    titre: "Les étoffes de deux couleurs"
+    quand: "Après le coup de groupe suivant, puis en boucle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 29, y1: 20, x2: 29, y2: 80, largeur: 6}
+        - {forme: bande, x1: 71, y1: 20, x2: 71, y2: 80, largeur: 6}
+        - {forme: bande, x1: 26, y1: 22.8, x2: 74, y2: 22.8, largeur: 6}
+        - {forme: bande, x1: 26, y1: 77.2, x2: 74, y2: 77.2, largeur: 6}
+        - {forme: cercle, x: 61, y: 50, r: 18.3}
+        - {forme: cercle, x: 39, y: 28, r: 18.3}
+        - {forme: cercle, x: 39, y: 72, r: 18.3}
+      objets: [{x: 61, y: 50, etiquette: "jaune"}, {x: 39, y: 28, etiquette: "jaune"}, {x: 39, y: 72, etiquette: "jaune"}, {x: 61, y: 28, etiquette: "verte"}, {x: 61, y: 72, etiquette: "verte"}, {x: 39, y: 50, etiquette: "verte"}]
+      surs: [{x: 61, y: 28, r: 3.6}, {x: 61, y: 72, r: 3.6}, {x: 39, y: 50, r: 3.6}]
+    consignes:
+      tous: {long: "Étoffes virevoltantes (Wild Weave) fait descendre du plafond des étoffes jaunes et vertes. Avec Étoffes chargées (Power Serge), un lien part du boss vers l'une d'elles : toutes les étoffes de cette couleur explosent dans un grand cercle, celle du lien comprise. Dès que vous voyez le lien, allez juste sous une étoffe de l'autre couleur.", court: "Sous une étoffe de l'autre couleur"}
+
+  kapi-suite:
+    titre: "Écartez-vous ou regroupez-vous"
+    quand: "Juste après les étoffes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 29, y1: 20, x2: 29, y2: 80, largeur: 6}
+        - {forme: bande, x1: 71, y1: 20, x2: 71, y2: 80, largeur: 6}
+        - {forme: bande, x1: 26, y1: 22.8, x2: 74, y2: 22.8, largeur: 6}
+        - {forme: bande, x1: 26, y1: 77.2, x2: 74, y2: 77.2, largeur: 6}
+        - {forme: cercle, x: 50, y: 36, r: 6.1}
+        - {forme: cercle, x: 38, y: 52, r: 6.1}
+        - {forme: cercle, x: 62, y: 52, r: 6.1}
+        - {forme: cercle, x: 50, y: 66, r: 6.1}
+      roles: {tank: [[50, 36]], soin: [[50, 66]], dps: [[38, 52], [62, 52]]}
+    consignes:
+      tank: {long: "Le boss choisit ensuite l'une de ces deux attaques. Bourrasque tranchante (Rotary Gale) met un cercle sur chacun : écartez-vous les uns des autres, comme sur le schéma. Craquement terrestre (Magnitude Opus) marque un seul joueur : rejoignez-le tous pour partager le coup. Regardez les marques avant de bouger.", court: "Un cercle chacun ? Écart. Sinon, groupe"}
+      soin: {long: "Le boss choisit ensuite l'une de ces deux attaques. Bourrasque tranchante (Rotary Gale) met un cercle sur chacun : écartez-vous les uns des autres, comme sur le schéma. Craquement terrestre (Magnitude Opus) marque un seul joueur : rejoignez-le tous pour partager le coup, puis soignez. Regardez les marques avant de bouger.", court: "Écart ou groupe, puis soignez"}
+      dps: {long: "Le boss choisit ensuite l'une de ces deux attaques. Bourrasque tranchante (Rotary Gale) met un cercle sur chacun : écartez-vous les uns des autres, comme sur le schéma. Craquement terrestre (Magnitude Opus) marque un seul joueur : rejoignez-le tous pour partager le coup. Regardez les marques avant de bouger.", court: "Un cercle chacun ? Écart. Sinon, groupe"}
+
+  kapi-lames:
+    titre: "La toupie et les deux coups de lame"
+    quand: "À partir de la deuxième toupie"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-1.md#donjon-90-61-normal"
+    schema:
+      boss: {x: 50, y: 70}
+      dangers:
+        - {forme: bande, x1: 29, y1: 20, x2: 29, y2: 80, largeur: 6}
+        - {forme: bande, x1: 71, y1: 20, x2: 71, y2: 80, largeur: 6}
+        - {forme: bande, x1: 26, y1: 22.8, x2: 74, y2: 22.8, largeur: 6}
+        - {forme: bande, x1: 26, y1: 77.2, x2: 74, y2: 77.2, largeur: 6}
+        - {forme: bande, x1: 50, y1: 20, x2: 50, y2: 80, largeur: 18.3}
+      fleches: [[44, 31, 36, 38], [36, 39, 36, 60], [37, 62, 47, 62], [49, 60, 50, 45]]
+    consignes:
+      tous: {long: "Toupie mortelle (Spin Out) revient, mais le boss bondit au bord opposé et frappe deux fois toute la longueur de la salle, avec Lame rayonnante (Basting Blade). Chaque coup couvre un tiers de la largeur. Le premier passe au milieu : partez vers un côté et longez-le, sans toucher les pointes. Le second passe sur un côté : dès que le premier est parti, faites demi-tour et revenez au milieu. D'autres carrés de pointes, absents du schéma, sont aussi sortis du sol.", court: "Un côté d'abord, puis le milieu"}
