@@ -1,0 +1,578 @@
+# Domaine divin - Thalie (Thaleia) : raid en alliance d'Endwalker (patch 6.5), 24 joueurs en trois équipes de 8 (A, B, C),
+# niveau 90, niveau d'objet 625. Troisième et dernier raid de la série Le Mythe éorzéen. Une seule version : clé `normal`.
+# Sources : sources/game/instances-domaine-divin-thalie.md (thalie-noms, -mission, -deblocage, -patchs, -salles, -canaux,
+# -thaliak, -llymlaen, -oschon, -marches, -dernier, -limites).
+# Noms des boss : les objectifs ne nomment que des lieux ; les noms viennent de la page officielle de la mission.
+# SPOILER : le nom du dernier boss dévoile la conclusion de la série (`revelateur: true`). Plusieurs de ses attaques ont un nom
+# évocateur : la fiche les décrit sans les citer et ne dit pas d'où elles viennent ; les noms sont dans le fichier de sources.
+# Sept cartes, z5r3/01 à /07, une par lieu. Pas de `trajet` : elles ne se suivent pas et le chemin est tout droit.
+# Salles : le lieu que nomme l'objectif (repères de carte) ; la place exacte du combat est déduite ([?]).
+# Oschon change d'arène en cours de combat (z5r3/04 puis /05) : la salle est celle de la première partie, celle que nomme
+# l'objectif, et les phases de la seconde partie n'ont pas de schéma.
+# Aucune consigne par équipe : aucune source ne donne une tâche à une équipe plutôt qu'à une autre.
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,2 % par mètre). Tailles lues dans la feuille Action ;
+# côtés, sens et places sont des exemples : le jeu les tire au sort.
+brouillon: true
+slug: domaine-divin-thalie
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 962
+    deblocage:
+      - texte: "Raid facultatif, le troisième de la série Le Mythe éorzéen. La série commence à Vieille Sharlayan par la quête « Le monde chimérique » (A Mission in Mor Dhona), une fois finies l'épopée de base d'Endwalker et la première partie de sa suite (patch 6.1). Suivez-la dans l'ordre, avec ses deux premiers raids, jusqu'à « Le secret des Douze » (The Secret of the Twelve)."
+        fiab: O
+        source: "sources/game/instances-domaine-divin-thalie.md#thalie-deblocage"
+      - {quete: 70327}
+      - texte: "Niveau 90 et niveau d'objet moyen de 625 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe. Un équipement au-dessus de 660 est ramené à 660."
+        fiab: O
+        source: "sources/game/instances-domaine-divin-thalie.md#thalie-mission"
+    boss:
+      - id: canaux
+        passage: true
+        nom: {fr: "les canaux de la connaissance", en: "The Way of the Wise"}
+        salle: {x: 50.0, y: 49.7, cote: 32, carte: "z5r3/01"}
+        phases: [essentiel-raid, canaux-vagues]
+      - id: thaliak
+        nom: {fr: "Thaliak", en: "Thaliak"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z5r3/02"}
+        parties:
+          - titre: "L'arène carrée"
+            phases: [thal-vague, thal-rives, thal-marques, thal-tanks]
+          - titre: "L'arène en triangle, puis le damier"
+            phases: [thal-triangles, thal-prismes, thal-spheres, thal-damier, thal-damier-rive]
+      - id: llymlaen
+        nom: {fr: "Llymlaen", en: "Llymlaen"}
+        salle: {x: 50.0, y: 45.2, cote: 8, carte: "z5r3/03"}
+        parties:
+          - titre: "Première partie"
+            phases: [llym-spirale, llym-trident, llym-vague, llym-rives, llym-tridents]
+          - titre: "Avec les deux serpents"
+            phases: [llym-serpents, llym-trident-serpents, llym-vague-lignes, llym-partage]
+      - id: oschon
+        nom: {fr: "Oschon", en: "Oschon"}
+        salle: {x: 50.0, y: 42.1, cote: 8, carte: "z5r3/04"}
+        parties:
+          - titre: "Première partie"
+            phases: [osch-fleche, osch-clones, osch-menuet, osch-partages, osch-averse]
+          - titre: "Seconde partie : le boss géant"
+            phases: [osch-envol, osch-pitons, osch-altitude, osch-errant, osch-trainees, osch-barrage]
+      - id: marches
+        passage: true
+        nom: {fr: "les marches du firmament", en: "Stairway to the Seventh"}
+        salle: {x: 50.0, y: 48.0, cote: 22, carte: "z5r3/06"}
+        phases: [marches-angelos]
+      - id: dernier
+        nom: {fr: "Eulogie", en: "Eulogia"}
+        revelateur: true
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z5r3/07"}
+        parties:
+          - titre: "Les trois postures"
+            phases: [fin-postures, fin-rayon]
+          - titre: "Le grand enchaînement, premier temps"
+            phases: [fin-lunes, fin-eventails, fin-flaques, fin-partage, fin-damier, fin-fleurs]
+          - titre: "Le grand enchaînement, second temps"
+            phases: [fin-tridents, fin-eclairs, fin-demi, fin-couleurs, fin-incantation]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune. Vous êtes donc le tank de la vôtre : plusieurs attaques visent les trois tanks à la fois. Six étapes se suivent : des vagues d'ennemis, trois boss, d'autres ennemis, puis un dernier boss.", court: "Un tank par équipe, trois en tout"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Six étapes se suivent : des vagues d'ennemis, trois boss, d'autres ennemis, puis un dernier boss.", court: "Votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Six étapes se suivent : des vagues d'ennemis, trois boss, d'autres ennemis, puis un dernier boss.", court: "Restez avec le groupe"}
+
+  canaux-vagues:
+    titre: "Deux groupes d'ennemis"
+    quand: "Dès l'entrée"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-canaux"
+    consignes:
+      tank: {long: "D'abord six serpents : rassemblez-les et sortez des cercles au sol. Puis deux tritons et des élémentaires. Les tritons frappent en éventail devant eux avec Fendoir pélagique (Pelagic Cleaver) : Interjection (Interject) l'interrompt. Chaque élémentaire vaincu blesse tout le raid.", court: "Rassemblez, coupez les tritons"}
+      soin: {long: "D'abord six serpents, puis deux tritons et des élémentaires. Sortez des cercles et des éventails. Chaque élémentaire vaincu explose et blesse tout le raid : si plusieurs tombent ensemble, les points de vie chutent d'un coup. Préparez un soin de zone.", court: "Soin de zone quand ils explosent"}
+      dps: {long: "D'abord six serpents, puis deux tritons et des élémentaires : servez-vous de vos attaques de zone, hors des cercles et des éventails. Chaque élémentaire vaincu blesse tout le raid : évitez si possible de les tuer tous en même temps.", court: "Attaques de zone, hors des cercles"}
+
+  # --- Thaliak
+  thal-vague:
+    titre: "Le double : aller de son côté"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 12, y: 50, etiquette: "double"}
+      surs:
+        - {x: 25, y: 50, r: 5}
+      fleches: [[32, 50, 60, 50]]
+    consignes:
+      tous: {long: "On peut tomber de cette arène, et tomber tue. Leonosis (Rheognosis) : un double du boss apparaît au-dessus de l'eau, à l'ouest ou à l'est. Une vague part de lui et vous repousse sur un peu plus de la moitié de l'arène. Allez au bord, du côté du double. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée. (Schéma : double à l'ouest.)", court: "Au bord, du côté du double"}
+
+  thal-rives:
+    titre: "L'orbe bleu : aller de l'autre côté"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 39, y: 50, etiquette: "orbe"}
+      dangers:
+        - {forme: bande, x1: 35.3, y1: 20.7, x2: 35.3, y2: 79.3, largeur: 29.3}
+      surs:
+        - {x: 62, y: 50, r: 6}
+    consignes:
+      tous: {long: "Débordement rive gauche ou droite (Left / Right Bank) frappe toute la moitié de l'arène, à la gauche ou à la droite du boss. C'est sa gauche à lui : regardez plutôt l'orbe bleu qu'il tient, et passez du côté sans orbe. La première fois, il frappe un côté puis l'autre.", court: "Du côté sans orbe bleu"}
+
+  thal-marques:
+    titre: "Ensemble, puis écartés"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    consignes:
+      tank: {long: "Tribulation (Thlipsis) : un joueur est marqué, tous le rejoignent pour partager le coup. Hydroptôse (Hydroptosis) : un cercle suit douze joueurs, écartez-vous tous les uns des autres. Être pris dans deux cercles tue presque à coup sûr.", court: "Partage ensemble ; cercles écartés"}
+      soin: {long: "Cataracte (Katarraktes) blesse tout le raid, qui continue de perdre des points de vie une dizaine de secondes : soignez. Tribulation (Thlipsis) : un joueur est marqué, tous le rejoignent. Hydroptôse (Hydroptosis) : un cercle suit douze joueurs, écartez-vous. Être pris dans deux cercles tue presque à coup sûr.", court: "Partage ensemble ; cercles écartés"}
+      dps: {long: "Tribulation (Thlipsis) : un joueur est marqué, tous le rejoignent pour partager le coup. Hydroptôse (Hydroptosis) : un cercle suit douze joueurs, écartez-vous tous les uns des autres. Être pris dans deux cercles tue presque à coup sûr.", court: "Partage ensemble ; cercles écartés"}
+
+  thal-tanks:
+    titre: "Une ligne sur chaque tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    consignes:
+      tank: {long: "Rhyton : chacun des trois tanks reçoit un gros coup en ligne droite, qui part du boss et touche tout le monde sur son passage. Mettez-vous là où il n'y a personne, ni devant vous ni derrière, loin des deux autres tanks, avec une action défensive.", court: "Seul dans votre ligne, défense"}
+      soin: {long: "Rhyton : chacun des trois tanks reçoit un gros coup en ligne droite, qui part du boss. Restez hors de ces trois lignes, puis soignez votre tank.", court: "Hors des lignes, soignez le tank"}
+      dps: {long: "Rhyton : chacun des trois tanks reçoit un gros coup en ligne droite, qui part du boss. Restez hors de ces trois lignes.", court: "Hors des lignes des tanks"}
+
+  thal-triangles:
+    titre: "Les triangles qui grandissent"
+    quand: "Après les premiers coups, puis plus tard, plus vite"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    consignes:
+      tous: {long: "Tetractys (Tetraktys) : l'arène devient un grand triangle fait de neuf petits, et tout ce qui est autour blesse. Des triangles bleus grandissent jusqu'à remplir leur case, puis explosent : trois cases à la fois, trois fois de suite. Attendez sur une case libre, puis passez sur une case qui vient d'exploser. Ensuite, des triangles verts, plus grands, remplissent quatre cases chacun, l'un après l'autre : même principe, en tournant de case en case.", court: "Case libre, puis case déjà éclatée"}
+
+  thal-prismes:
+    titre: "Les prismes : se placer face à une pointe"
+    quand: "Juste après les triangles"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    consignes:
+      tous: {long: "Tetractys cosmos (Tetraktuos Kosmos) : une tour à trois murs se dresse sur une case. Ses murs tombent droit devant eux, vers l'extérieur, et l'intérieur blesse aussi. Ne restez jamais face à un mur : mettez-vous face à une pointe de la tour. Puis deux tours tombent ensemble, une dans un coin et une au milieu : cherchez l'endroit qu'aucun mur ne vise.", court: "Face à une pointe, jamais à un mur"}
+
+  thal-spheres:
+    titre: "Le double, avec deux sphères"
+    quand: "Quand l'arène redevient carrée"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 12, y: 42, etiquette: "double"}
+        - {x: 14, y: 58, etiquette: "eau"}
+        - {x: 14, y: 72, etiquette: "eau"}
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 64.6, x2: 79.3, y2: 64.6, largeur: 29.3}
+      surs:
+        - {x: 25, y: 34, r: 5}
+      fleches: [[32, 34, 60, 34]]
+    consignes:
+      tous: {long: "Leonosis petros (Rheognosis Petrine) : le double revient, avec deux sphères d'eau près de lui. Elles traversent l'arène en même temps que la vague et balaient une moitié, nord ou sud ; elles étourdissent. Allez au bord du côté du double, mais dans la moitié sans sphère. Regardez les deux avant de vous placer. (Schéma : exemple.)", court: "Côté du double, moitié sans sphère"}
+
+  thal-damier:
+    titre: "Le damier qui tourne d'un quart"
+    quand: "Après les sphères"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 28, y: 28, etiquette: "vide"}
+      surs:
+        - {x: 72, y: 28, r: 6}
+      fleches: [[36, 26, 63, 26]]
+    consignes:
+      tous: {long: "Hiéroglyphe (Hieroglyphika) : les seize cases du sol deviennent vertes, sauf deux. Des flèches autour du boss montrent un sens. Tout le dessin va tourner d'un quart de tour dans ce sens, puis exploser. Cherchez où arrivera une des deux cases vides et allez-y tout de suite : au bout de quelques secondes, vous ne pouvez plus bouger. Le plus simple : si un coin est vide, allez au coin suivant dans le sens des flèches. (Schéma : sens des aiguilles d'une montre.)", court: "Où la case vide arrivera, et vite"}
+
+  thal-damier-rive:
+    titre: "Le damier, puis un côté"
+    quand: "Au damier suivant"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-thaliak"
+    consignes:
+      tous: {long: "Hiéroglyphe (Hieroglyphika) revient pendant que le boss prépare lentement Débordement rive gauche ou droite (Left / Right Bank). Des deux cases qui seront vides, une seule est du côté sans orbe bleu : choisissez celle-là. Si vous vous êtes trompé, vous pouvez encore courir de l'autre côté dès que vos jambes se libèrent.", court: "La case vide du côté sans orbe"}
+
+  # --- Llymlaen
+  llym-spirale:
+    titre: "Spirale : dessous. Bourrasque : loin"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 7.3, r_ext: 40}
+      surs:
+        - {x: 50, y: 53.5, r: 3}
+    consignes:
+      tank: {long: "L'eau tout autour de l'arène blesse. Vague circulaire (Seafoam Spiral) frappe partout sauf sous le boss : collez-vous à lui. Bourrasque circulaire (Wind Rose) frappe autour de lui : éloignez-vous. Lisez le nom de l'attaque, l'une suit souvent l'autre. (Schéma : Vague circulaire.)", court: "Vague : dessous. Bourrasque : loin"}
+      soin: {long: "L'eau tout autour de l'arène blesse. Vague circulaire (Seafoam Spiral) frappe partout sauf sous le boss : collez-vous à lui. Bourrasque circulaire (Wind Rose) frappe autour de lui : éloignez-vous. Grande tempête (Tempest) blesse tout le raid. Plus tard, Fléau divin (Godsbane) blesse aussi tout le monde, puis continue de faire perdre des points de vie quelques secondes : soignez. (Schéma : Vague circulaire.)", court: "Vague : dessous. Bourrasque : loin"}
+      dps: {long: "L'eau tout autour de l'arène blesse. Vague circulaire (Seafoam Spiral) frappe partout sauf sous le boss : collez-vous à lui. Bourrasque circulaire (Wind Rose) frappe autour de lui : éloignez-vous. Lisez le nom de l'attaque, l'une suit souvent l'autre. (Schéma : Vague circulaire.)", court: "Vague : dessous. Bourrasque : loin"}
+
+  llym-trident:
+    titre: "Un côté, l'autre, puis le centre"
+    quand: "Après les premières attaques"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    schema:
+      boss: {x: 23, y: 50}
+      dangers:
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 12}
+      surs:
+        - {x: 50, y: 40.5, r: 3}
+        - {x: 50, y: 59.5, r: 3}
+      fleches: [[50, 36, 50, 22], [50, 64, 50, 78]]
+    consignes:
+      tous: {long: "Trident de Llymlaen (Navigator's Trident) montre une moitié de l'arène, puis l'autre ; les coups suivent dans le même ordre. Attendez dans la moitié montrée en second, près du milieu, et traversez dès le premier coup. Ensuite, le boss va au bord et fonce tout droit : la ligne du centre tue, et elle vous repousse vers l'un ou l'autre bord. Restez juste à côté de cette ligne, sans la toucher, pour ne pas finir dans l'eau. Portée de bras ou Stoïcisme annulent cette poussée. (Schéma : la charge.)", court: "2e côté, puis 1er ; près de la ligne"}
+
+  llym-vague:
+    titre: "Projeté dans le couloir : revenez vite"
+    quand: "Peu après la charge"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    consignes:
+      tous: {long: "La charge a ouvert un long couloir d'un côté de l'arène. Revenez d'abord vers le boss et lisez son incantation : Vague circulaire (dessous) ou Bourrasque circulaire (loin) vient en premier. Puis Transperce-vague (Surging Wave) pose un cercle violet sous le boss : il tue, n'y restez pas. Placez-vous juste devant, sur la fine ligne verte qui vise le couloir : vous y êtes projeté, et rien n'annule cette poussée. À l'arrivée, vous restez au sol quelques secondes, puis l'eau se referme derrière vous et tue. Courez vers l'arène, avec Sprint, en évitant les bulles qui traversent : elles vous lancent en l'air.", court: "Sur la ligne verte, puis courez"}
+
+  llym-rives:
+    titre: "Bâbord, tribord : rien au sol"
+    quand: "Au retour du couloir, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    consignes:
+      tous: {long: "Éradication à bâbord (Left Strait) frappe toute la moitié à la gauche du boss ; Éradication à tribord (Right Strait), celle à sa droite. Aucune zone ne se dessine au sol : lisez le nom, ou regardez de quel côté pointe son arme, et passez de l'autre côté. La première arrive pendant que vous revenez du couloir : regardez son incantation en courant. Noyade abyssale (Deep Dive) suit : un joueur est marqué, tous le rejoignent.", court: "À l'opposé de l'arme, puis ensemble"}
+
+  llym-tridents:
+    titre: "Six tridents : près du dernier"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    consignes:
+      tank: {long: "Pluie de tridents (Torrential Tridents) : six tridents se plantent l'un après l'autre, puis éclatent dans le même ordre, en très grands cercles. Retenez le premier. Attendez près du dernier, puis entrez là où le premier vient d'éclater. Ensuite, trois joueurs reçoivent trois cercles de suite sous leurs pieds, et six autres un cercle qui les suit : bougez, puis écartez-vous.", court: "Près du 6e, puis là où était le 1er"}
+      soin: {long: "Pluie de tridents (Torrential Tridents) : six tridents se plantent l'un après l'autre, et chacun blesse un peu tout le raid. Ils éclatent ensuite dans le même ordre, en très grands cercles. Attendez près du dernier, puis entrez là où le premier vient d'éclater. Ensuite, trois joueurs reçoivent trois cercles de suite sous leurs pieds, et six autres un cercle qui les suit : bougez, puis écartez-vous.", court: "Près du 6e, puis là où était le 1er"}
+      dps: {long: "Pluie de tridents (Torrential Tridents) : six tridents se plantent l'un après l'autre, puis éclatent dans le même ordre, en très grands cercles. Retenez le premier. Attendez près du dernier, puis entrez là où le premier vient d'éclater. Ensuite, trois joueurs reçoivent trois cercles de suite sous leurs pieds, et six autres un cercle qui les suit : bougez, puis écartez-vous.", court: "Près du 6e, puis là où était le 1er"}
+
+  llym-serpents:
+    titre: "Les serpents : chercher l'écume"
+    quand: "Après les tridents"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 20, y: 27, etiquette: "écume"}
+        - {x: 20, y: 50, etiquette: "écume"}
+      dangers:
+        - {forme: bande, x1: 26, y1: 27, x2: 74, y2: 27, largeur: 24}
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 24}
+      surs:
+        - {x: 50, y: 74, r: 7}
+    consignes:
+      tous: {long: "Appel des serpents marins (Denizens of the Deep) : deux serpents, qu'on ne peut pas attaquer, plongent dans l'eau du bord. Là où l'eau bouillonne, l'un d'eux va jaillir et traverser l'arène en une large ligne. Tournez la caméra, repérez les deux endroits et mettez-vous là où aucune ligne ne passe. Ils le font trois fois en tout, d'abord avec Bourrasque circulaire (Wind Rose : loin du boss), puis avec Éradication à bâbord ou à tribord, puis avec des cercles posés sous des joueurs. Ils restent jusqu'à la fin du combat. (Schéma : exemple.)", court: "Jamais face à l'eau qui bouillonne"}
+
+  llym-trident-serpents:
+    titre: "La charge, avec les serpents"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    consignes:
+      tous: {long: "Trident de Llymlaen (Navigator's Trident) revient : attendez dans la moitié montrée en second, traversez, puis gare à la charge au centre. Cette fois, les serpents traversent l'arène pendant la poussée et n'en laissent qu'un quart environ. Cherchez l'eau qui bouillonne, puis faites-vous pousser vers la partie libre, toujours juste à côté de la ligne du centre. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée, mais tenez-vous quand même hors du passage des serpents.", court: "Poussé vers la partie sans écume"}
+
+  llym-vague-lignes:
+    titre: "Le couloir, avec des jets"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    consignes:
+      tous: {long: "Après la charge, Vague circulaire (dessous) ou Bourrasque circulaire (loin) vient encore en premier. Puis Transperce-vague (Surging Wave) vous envoie dans le couloir : même ligne verte. Au retour, pas de bulles : Vagues infinies (To the Last) tire trois jets, chacun sur une moitié du couloir en longueur. Ils sont montrés d'abord, dans l'ordre, pendant que vous êtes au sol : retenez-les. Courez près du milieu et changez de côté à chaque jet, sans vous arrêter : l'eau se referme toujours derrière vous. À l'arrivée, Éradication à bâbord ou à tribord vous attend.", court: "Courez au milieu, changez de côté"}
+
+  llym-partage:
+    titre: "Trois coups à partager"
+    quand: "Après le second couloir"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-llymlaen"
+    consignes:
+      tank: {long: "Noyade abyssale (Deep Dive) est suivie de deux coups des serpents, Oppression aqueuse (Hard Water) : trois coups de suite à partager. Rejoignez le joueur marqué et restez jusqu'au troisième. Après, les mêmes attaques reviennent.", court: "Tous ensemble, trois coups"}
+      soin: {long: "Noyade abyssale (Deep Dive) est suivie de deux coups des serpents, Oppression aqueuse (Hard Water) : trois coups de suite à partager. Restez groupé jusqu'au troisième et soignez entre les coups. Après, les mêmes attaques reviennent, et Fléau divin (Godsbane) blesse encore tout le raid.", court: "Groupé, soignez entre les coups"}
+      dps: {long: "Noyade abyssale (Deep Dive) est suivie de deux coups des serpents, Oppression aqueuse (Hard Water) : trois coups de suite à partager. Rejoignez le joueur marqué et restez jusqu'au troisième. Après, les mêmes attaques reviennent.", court: "Tous ensemble, trois coups"}
+
+  # --- Oschon, première partie
+  osch-fleche:
+    titre: "Regarder la flèche, pas l'éventail"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Le bord de l'arène blesse. Flèches languissantes (Trek Shot) : un grand éventail s'affiche devant le boss, mais il va se déplacer avec lui avant de frapper. Une flèche au sol montre où il arrive et dans quel sens il tirera. Allez au bout de cette flèche, sur le côté ou derrière. Clonage (Reproduce) puis Tir oscillant (Swinging Draw) font pareil avec un double du boss. L'éventail passe sur vous en tournant : s'il n'a pas encore frappé, ne bougez pas.", court: "Au bout de la flèche, sur le côté"}
+
+  osch-clones:
+    titre: "Deux doubles : le coin entre deux flèches"
+    quand: "Plus tard dans la première partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    schema:
+      objets:
+        - {x: 50, y: 20, etiquette: "flèche"}
+        - {x: 80, y: 50, etiquette: "flèche"}
+      surs:
+        - {x: 78, y: 23, r: 5}
+    consignes:
+      tous: {long: "Clonage (Reproduce) crée cette fois deux doubles, et deux flèches apparaissent sur deux bords. Allez dans le coin de l'arène situé entre ces deux flèches, même si un éventail le couvre pour l'instant : il sera parti au moment du tir. (Schéma : les bords changent.)", court: "Le coin entre les deux flèches"}
+
+  osch-menuet:
+    titre: "Flèche du menuet : derrière lui"
+    quand: "Tout le combat, première partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 36}
+      surs:
+        - {x: 50, y: 62, r: 5}
+    consignes:
+      tous: {long: "Flèche du menuet (Soaring Minuet) frappe les trois quarts de l'arène devant et sur les côtés du boss. La zone ne s'affiche qu'un instant : dès que vous lisez ce nom, passez dans son dos.", court: "Dans son dos"}
+
+  osch-partages:
+    titre: "Partage en six coups ; tanks à l'écart"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tank: {long: "Flèches de foehn (Flinted Foehn) : un joueur est marqué, rejoignez-le et restez pour les six coups. Flèche d'Oschon (The Arrow) : les trois tanks reçoivent chacun un gros coup en cercle. Éloignez-vous de tous, et des deux autres tanks, avec une action défensive. Dans la seconde partie, ces cercles sont bien plus grands.", court: "Six coups groupés ; puis loin de tous"}
+      soin: {long: "Flèches de foehn (Flinted Foehn) : un joueur est marqué, rejoignez-le et restez pour les six coups, en soignant. Flèche d'Oschon (The Arrow) : gros coup en cercle sur chacun des trois tanks, plus grand dans la seconde partie. Éloignez-vous d'eux, puis soignez le vôtre. Déluge dru (Sudden Downpour) blesse tout le raid.", court: "Six coups groupés ; loin des tanks"}
+      dps: {long: "Flèches de foehn (Flinted Foehn) : un joueur est marqué, rejoignez-le et restez pour les six coups. Flèche d'Oschon (The Arrow) : gros coup en cercle sur chacun des trois tanks, plus grand dans la seconde partie. Éloignez-vous d'eux.", court: "Six coups groupés ; loin des tanks"}
+
+  osch-averse:
+    titre: "Poussé entre les cercles"
+    quand: "Plus tard dans la première partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Averse pénétrante (Downhill) pose une douzaine de cercles, puis Tir ascendant (Climbing Shot) repousse tout le monde depuis le centre. Cherchez un grand trou entre les cercles, vers un coin. Mettez-vous près du centre, dans sa direction, pour y être poussé. Portée de bras ou Stoïcisme annulent la poussée : restez alors hors des cercles. Juste après vient Flèche du menuet (Soaring Minuet) : revenez vite dans le dos du boss.", court: "Poussé vers le trou, puis son dos"}
+
+  # --- Oschon, seconde partie
+  osch-envol:
+    titre: "Le changement d'arène"
+    quand: "Vers la moitié des points de vie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tank: {long: "Orogenèse (Lofty Peaks) blesse plusieurs fois tout le raid, puis vous projette sur une autre arène, plus petite. Le boss devient géant et reste à l'extérieur, d'un seul côté. Ici, on peut tomber. D'après le wiki, il retrouve tous ses points de vie.", court: "Défense, puis gare au vide"}
+      soin: {long: "Orogenèse (Lofty Peaks) blesse plusieurs fois de suite tout le raid, puis vous projette sur une autre arène, plus petite : soignez en continu, et encore à l'arrivée. Le boss devient géant et reste à l'extérieur, d'un seul côté. Ici, on peut tomber.", court: "Soignez en continu ; gare au vide"}
+      dps: {long: "Orogenèse (Lofty Peaks) blesse plusieurs fois tout le raid, puis vous projette sur une autre arène, plus petite. Le boss devient géant et reste à l'extérieur, d'un seul côté. Ici, on peut tomber. D'après le wiki, il retrouve tous ses points de vie.", court: "Nouvelle arène : gare au vide"}
+
+  osch-pitons:
+    titre: "Deux crochets : les autres coins"
+    quand: "Dès le début, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Arrachement de pitons (Piton Pull) : le boss plante deux crochets dans deux quarts opposés de l'arène, et chacun éclate en un énorme cercle. Allez tout au bout d'un des deux coins sans crochet, mais pas dans le vide. D'après un guide, elle vient deux fois de suite au début : soyez prêt à changer de coin.", court: "Au bout d'un coin sans crochet"}
+
+  osch-altitude:
+    titre: "Les cercles qui disparaissent"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Altitude : des cercles verts couvrent presque toute l'arène un court instant, puis s'effacent. Ils frappent quelques secondes après, aux mêmes endroits. Repérez un trou, allez-y et n'en bougez plus. Si vous n'avez rien vu, suivez les autres.", court: "Repérez un trou, n'en bougez plus"}
+
+  osch-errant:
+    titre: "La boule de vent : l'autre moitié"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Tir errant (Wandering Shot) : deux grandes flèches vertes se rejoignent sur une boule de vent. L'essentiel est la boule : elle éclate en un très grand cercle qui couvre près de la moitié de l'arène et lance en l'air. Allez à l'opposé, et dans le doute ne restez pas sur les flèches.", court: "À l'opposé de la boule de vent"}
+
+  osch-trainees:
+    titre: "Les flèches qui défilent en colonnes"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Traînées de flèches (Arrow Trail) : des colonnes rouges s'affichent, et des explosions y avancent pas à pas, du côté du boss vers l'autre bout. Attendez dans une colonne libre. Dès que les flèches sont passées à côté de vous, glissez derrière elles avant que votre colonne soit visée à son tour. Recommencez jusqu'à la fin, en évitant aussi les cercles posés sous des joueurs.", court: "Passez derrière les flèches"}
+
+  osch-barrage:
+    titre: "La poussée, les trous et la boule"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-oschon"
+    consignes:
+      tous: {long: "Averse pénétrante (Downhill) pose trois cercles sur le bord gauche et trois sur le bord droit, avec des trous entre eux. En même temps, Tir de barrage errant (Wandering Volley) pousse tout le monde vers la gauche ou la droite depuis la ligne du centre, qui tue, et une boule de vent se pose à un bout. Mettez-vous juste à côté de la ligne, en face d'un trou, du côté loin de la boule. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "Face à un trou, loin de la boule"}
+
+  # --- Les marches du firmament
+  marches-angelos:
+    titre: "Interrompre les angélos"
+    quand: "Deux groupes de suite"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-marches"
+    consignes:
+      tank: {long: "D'abord un grand angélos et des petits, qui posent des cercles, puis trois grands. Les grands lancent une croix, Croix de lumière céleste (Skylight Cross), ou un anneau, Anneau de lumière céleste (Ring of Skylight). Avec trois à la fois, il peut ne plus rester de place sûre : Interjection (Interject) coupe l'une ou l'autre. Choisissez chacun le vôtre.", court: "Interjection sur la croix ou l'anneau"}
+      soin: {long: "D'abord un grand angélos et des petits, qui posent des cercles, puis trois grands. Les grands lancent une croix, Croix de lumière céleste (Skylight Cross), ou un anneau, Anneau de lumière céleste (Ring of Skylight). Avec trois à la fois, il peut ne plus rester de place sûre : si personne ne les interrompt, n'en prenez qu'une et soignez.", court: "Évitez croix et anneaux, soignez"}
+      dps: {long: "D'abord un grand angélos et des petits, qui posent des cercles, puis trois grands : servez-vous de vos attaques de zone. Les grands lancent une croix, Croix de lumière céleste (Skylight Cross), ou un anneau, Anneau de lumière céleste (Ring of Skylight). Les DPS à distance physiques (barde, machiniste, danseur) peuvent les interrompre avec leur action Écorche-tête (Head Graze).", court: "Attaques de zone ; coupez les grands"}
+
+  # --- Dernier boss
+  fin-postures:
+    titre: "Trois postures à retenir"
+    quand: "Dès le début, puis à chaque retour"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "On peut tomber de cette arène. Posture primaire, secondaire puis tertiaire (First, Second, Third Form) : à chacune, une flèche bleue montre où le boss ira, et des bras orange de quel côté il frappera en arrivant, à gauche ou à droite par rapport à la flèche. Rien ne frappe encore. Puis Exaltation guerrière (Quintessence) joue les trois à la suite. Retenez les côtés sûrs, pas les côtés dangereux : « gauche, droite, gauche », par exemple. Restez près de lui et suivez-le. La deuxième fois, une posture peut montrer un cercle de mains : c'est un anneau, restez collé au boss.", court: "Retenez les 3 côtés sûrs, suivez-le"}
+
+  fin-rayon:
+    titre: "Tanks à l'écart, puis tout le raid"
+    quand: "Après les postures"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tank: {long: "Rayon de soleil (Sunbeam) : gros coup en cercle sur chacun des trois tanks. Éloignez-vous de tous, avec une action défensive. Puis Vortex génésiaque (The Whorl) blesse tout le raid et change l'arène : d'après le wiki, en toucher le bord tue.", court: "Loin de tous, défense"}
+      soin: {long: "Éclair céleste (Dawn of Time) ouvre le combat et blesse tout le raid. Rayon de soleil (Sunbeam) : gros coup en cercle sur chacun des trois tanks, éloignez-vous d'eux, puis soignez le vôtre. Vortex génésiaque (The Whorl) blesse ensuite tout le raid et change l'arène : d'après le wiki, en toucher le bord tue.", court: "Loin des tanks, puis soin de zone"}
+      dps: {long: "Rayon de soleil (Sunbeam) : gros coup en cercle sur chacun des trois tanks. Éloignez-vous d'eux. Puis Vortex génésiaque (The Whorl) blesse tout le raid et change l'arène : d'après le wiki, en toucher le bord tue.", court: "Loin des tanks, puis loin du bord"}
+
+  fin-lunes:
+    titre: "Quatre lunes : d'abord la plus pleine"
+    quand: "Au début de l'enchaînement"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "Quatre lunes se posent côte à côte au bord de l'arène, chacune plus remplie que la suivante. Elles se remplissent et tirent, l'une après l'autre, une très large bande qui traverse l'arène. La plus pleine tire la première. Mettez-vous tout près de sa bande, sans y être. Dès qu'elle a tiré, entrez-y, puis suivez les tirs en longeant le bord, sans le toucher.", court: "Près de la plus pleine, puis suivez"}
+
+  fin-eventails:
+    titre: "Deux éventails qui tournent"
+    quand: "Après les lunes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 14, y: 50, r: 30}
+        - {forme: cercle, x: 86, y: 50, r: 30}
+      objets:
+        - {x: 14, y: 50, etiquette: "éventail"}
+        - {x: 86, y: 50, etiquette: "éventail"}
+      surs:
+        - {x: 50, y: 16, r: 5}
+        - {x: 50, y: 84, r: 5}
+    consignes:
+      tous: {long: "Deux éventails partent du boss vers deux bords opposés, en laissant chacun une ligne qui frappe. Ils tournent ensuite quatre fois d'un quart de tour en balayant le bord, puis éclatent en deux énormes cercles. Après quatre quarts de tour, ils sont revenus sur les deux bords de départ. Restez loin du bord pendant qu'ils tournent, regardez où ils s'arrêtent, puis allez vite à l'un des deux bords où ils ne s'arrêtent pas. (Schéma : arrêt à l'ouest et à l'est.)", court: "Aux deux bords sans éventail"}
+
+  fin-flaques:
+    titre: "Trois poussées : dans le nouvel ordre"
+    quand: "Après les éventails"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    schema:
+      objets:
+        - {x: 50, y: 30, etiquette: "1"}
+        - {x: 67, y: 60, etiquette: "2"}
+        - {x: 33, y: 60, etiquette: "3"}
+      surs:
+        - {x: 54, y: 37, r: 3}
+      fleches: [[56, 41, 63, 53], [61, 60, 41, 60]]
+    consignes:
+      tous: {long: "Trois flaques apparaissent, marquées de un, deux ou trois losanges : c'est l'ordre dans lequel elles vont vous repousser. Mais une horloge se relie à la troisième, qui passe en premier : l'ordre devient troisième, première, deuxième, et les marques changent. Mettez-vous tout près de la nouvelle première, à l'intérieur du triangle, du côté de la suivante : vous serez poussé de l'une à l'autre. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) en annulent deux si vous les lancez au bon moment. (Schéma : numéros après le changement.)", court: "Près de la 1re, côté de la 2e"}
+
+  fin-partage:
+    titre: "Le coup à partager"
+    quand: "Deux fois dans l'enchaînement"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "Un joueur est marqué : rejoignez-le tous ensemble pour partager le coup.", court: "Tous sur le joueur marqué"}
+
+  fin-damier:
+    titre: "Les cases vertes, puis un poing"
+    quand: "Après le premier partage"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "Presque tout le sol se couvre de cases vertes, qui vont tourner d'un quart de tour dans le sens des flèches, au centre, puis exploser. Deux cases restent libres : allez là où l'une d'elles arrivera, car vous ne pourrez bientôt plus bouger. Pendant ce temps, deux grands anneaux, un rouge et un bleu, se placent chacun devant une moitié de l'arène. Le boss arme un poing vers l'un d'eux : toute cette moitié va être frappée, juste après le damier. Choisissez si possible la case du bon côté ; sinon, traversez dès que vous êtes libre.", court: "Case vide, puis loin du poing armé"}
+
+  fin-fleurs:
+    titre: "Le cercle de la même couleur"
+    quand: "Après le poing"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "Un cercle bleu et un cercle jaune apparaissent au sol, et quatre colonnes de lumière, bleues ou jaunes, au bord de l'arène. Autour de chaque colonne, un anneau se resserre ; des points donnent l'ordre, de un à quatre. Quand l'anneau touche la colonne, tout le raid est frappé, sauf ceux qui se tiennent dans le cercle de la même couleur. Lisez les quatre couleurs dans l'ordre et changez de cercle à temps.", court: "Dans la couleur de la colonne"}
+
+  fin-tridents:
+    titre: "Six explosions en cercle"
+    quand: "Après les colonnes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    schema:
+      objets:
+        - {x: 50, y: 26, etiquette: "1"}
+        - {x: 71, y: 38, etiquette: "2"}
+        - {x: 71, y: 62, etiquette: "3"}
+        - {x: 50, y: 74, etiquette: "4"}
+        - {x: 29, y: 62, etiquette: "5"}
+        - {x: 29, y: 38, etiquette: "6"}
+      surs:
+        - {x: 26, y: 41, r: 3}
+      fleches: [[29, 38, 44, 27]]
+    consignes:
+      tous: {long: "Six armes se plantent en cercle dans le sol, une par une. Chacune explosera très largement, dans l'ordre où elle est tombée. Repérez où tombe la première, allez vers la sixième, et passez à la place de la première dès qu'elle a explosé. Un coup à partager suit : regroupez-vous. (Schéma : le sens et le départ changent.)", court: "Vers la dernière, puis la première"}
+
+  fin-eclairs:
+    titre: "Poussé entre quatre éclairs"
+    quand: "Après les six explosions"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 58, r: 9.8}
+        - {forme: cone, x: 50, y: 58, angle: 0, ouverture: 30, rayon: 34}
+        - {forme: cone, x: 50, y: 58, angle: 90, ouverture: 30, rayon: 34}
+        - {forme: cone, x: 50, y: 58, angle: 180, ouverture: 30, rayon: 34}
+        - {forme: cone, x: 50, y: 58, angle: 270, ouverture: 30, rayon: 34}
+      surs:
+        - {x: 59.5, y: 48.5, r: 3}
+      fleches: [[62, 46, 72, 36]]
+    consignes:
+      tous: {long: "Un cercle bleu se pose près du centre : y rester tue, et il repousse tout le monde autour de lui. En même temps, quatre éventails fins en partent, en croix. Ils s'affichent d'abord autour du boss : regardez leur direction sur lui, puis reportez-la sur le cercle bleu. Mettez-vous au bord du cercle bleu, entre deux éventails, pour être poussé en ligne droite sans en toucher un.", court: "Au bord du bleu, entre deux éclairs"}
+
+  fin-demi:
+    titre: "Les cercles rouges : fuir leur côté"
+    quand: "Juste après la poussée"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "Des cercles rouges apparaissent autour du boss, puis se rassemblent d'un côté. Toute la moitié de l'arène de ce côté est frappée, plusieurs fois de suite. Allez de l'autre côté et n'y revenez pas avant le dernier coup.", court: "À l'opposé des cercles, jusqu'au bout"}
+
+  fin-couleurs:
+    titre: "La couleur du ciel est dangereuse"
+    quand: "Après les coups répétés"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tous: {long: "Tout le raid est blessé, puis une rangée de cercles orange et bleus coupe l'arène. Une seule couleur est vraie : celle du décor autour de l'arène. Ses cercles éclatent et avancent vers les deux bords ; l'autre couleur ne fait rien. Une poussée part en même temps du centre : faites-vous pousser vers un cercle de la fausse couleur. Ou placez-vous d'avance sur le chemin d'un de ces faux cercles et annulez la poussée avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Aussitôt après, le boss frappe les trois quarts de l'arène : revenez dans son dos, sans couper la route aux explosions.", court: "Vers l'autre couleur, puis son dos"}
+
+  fin-incantation:
+    titre: "La longue incantation"
+    quand: "À la fin de l'enchaînement"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-thalie.md#thalie-dernier"
+    consignes:
+      tank: {long: "Pendant une très longue incantation, le raid reçoit une suite de coups légers, puis un dernier bien plus fort. Gardez vos protections de groupe pour la fin. Ensuite, tout recommence depuis les trois postures.", court: "Protégez le groupe au dernier coup"}
+      soin: {long: "Pendant une très longue incantation, le raid reçoit une suite de coups légers, puis un dernier bien plus fort. Soignez tout au long et gardez un bouclier ou un gros soin pour la fin. Ensuite, tout recommence depuis les trois postures ; les guides ne s'accordent pas sur l'ordre des attaques suivantes.", court: "Soignez tout du long, gros soin à la fin"}
+      dps: {long: "Pendant une très longue incantation, le raid reçoit une suite de coups légers, puis un dernier bien plus fort. Servez-vous de vos actions de protection. Ensuite, tout recommence depuis les trois postures ; les guides ne s'accordent pas sur l'ordre des attaques suivantes.", court: "Protégez-vous, puis tout recommence"}
