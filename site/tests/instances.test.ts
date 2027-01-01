@@ -77,6 +77,11 @@ test('textes d\'une salle : un boss a sa salle, un passage est un lieu', () => {
   assert.doesNotMatch(passage.alt + passage.legende, /boss/);
 });
 
+test('textes d\'une salle dont le nom dévoile l\'histoire : le nom n\'y est pas', () => {
+  assert.equal(textesSalle({ nom: { fr: 'Zorg' }, passage: false, revelateur: true }).alt, 'La salle de ce boss sur la carte du jeu');
+  assert.equal(textesSalle({ nom: { fr: 'Zorg' }, passage: true, revelateur: true }).alt, 'Ce passage sur la carte du jeu');
+});
+
 test('repères de la carte : des boss, ou des étapes s\'il y a un passage', () => {
   assert.equal(libelleReperes(0, [{ passage: true }]), '');
   assert.equal(libelleReperes(2, [{ passage: false }, { passage: false }]), ', 2 boss numérotés');
