@@ -1,0 +1,388 @@
+# Donjon d'épopée de niveau 100 (IL 670), Dawntrail (patch 7.0), une seule version.
+# Sources : sources/game/instances-donjon-niveau-100-patch-7-0.md (noms révélateurs : voir son ancre -spoiler).
+# Guides rédigés séparément : Console Games Wiki, Thonky, Gamer Escape, TheGamer, Icy Veins, Game8 (anglais et japonais),
+# et deux blogs japonais (nowff14, ff14jikoman). Le code de BossMod Reborn n'a servi qu'à des mesures.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, deux boss masqués par prudence. Le nom du dernier boss ne dit
+# rien de l'histoire et c'est un mot ordinaire, qui est aussi le nom d'une attaque d'une autre fiche : il reste en clair.
+# Le déblocage est un texte, sans numéro de quête : la page afficherait un PNJ et un lieu qui dévoilent l'histoire. Les
+# noms de partie, de salle et d'ennemis ordinaires ne sont pas repris ; ces derniers sont désignés par leur code (« B8 »).
+# Cinq cartes (x6d3/01 à 05, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La dernière est
+# retenue (`carte`) : la plus longue, et la seule des trois parties qui porte une salle de boss.
+# Salles : repères de la carte, confirmés par les centres de BossMod. Schémas indicatifs, en % du recadrage (cote 8 : une
+# unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places relevées sur les schémas de nowff14, sauf mention.
+# Un demi-carré coupé en diagonale se dessine par deux cônes de 45° partant des deux bouts de la diagonale.
+# Le nom du gros coup du deuxième boss n'est pas repris : il contient celui du boss.
+# Un seul DPS est dessiné quand la place manque.
+slug: donjon-niveau-100-patch-7-0
+type: donjon
+brouillon: true
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 827
+    renforts: true
+    carte: "x6d3/05"
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 100, tout à la fin des quêtes de la version 7.0. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 670 pour s'inscrire. Au-delà de 700, l'équipement est ramené à 700.", fiab: O, source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"}
+    trajet:
+      points:
+        - [60.7, 63.1]   # 0 départ de la troisième partie
+        - [60.7, 60.1]
+        - [60.7, 57.6]
+        - [55.1, 57.4]
+        - [56.2, 53.4]
+        - [55.1, 52.3]
+        - [55.1, 50.2]
+        - [51.1, 49.7]
+        - [49.9, 49.3]
+        - [48.4, 46.3]
+        - [45.9, 45.3]
+        - [42.7, 44.4]
+        - [42.5, 42.7]
+        - [40.6, 41.4]
+        - [38.8, 39.3]
+        - [38.6, 36.2]   # 15 dernier boss
+      consignes:
+        tous: "Le donjon a trois parties, chacune avec sa carte, et un seul chemin. Ce plan montre la troisième, jusqu'au dernier boss ; les deux premiers boss ont chacun leur salle, à part. Les ennemis ordinaires se reconnaissent au code qui termine leur nom. Dans la deuxième partie, le B8, qui vole, lance Lame laser (Laserblade) : elle frappe presque tout autour de lui, sauf un quart de cercle dans son dos. Passez derrière lui. Dans la même partie, le B3 pose un grand cercle sur un joueur au hasard."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Dans la première partie, les B4 vous mordent fort : lancez une action qui réduit les dégâts. Juste avant le premier boss, les B9 frappent en cône vers vous : tournez-les à l'écart du groupe. Dans la deuxième partie, les B8 arrivent par trois et lancent sur vous Rayon de foudre (Thunder Beam), un gros coup sans incantation : lancez une action qui réduit les dégâts dès leur arrivée. Coup bas (Low Blow) étourdit un B8 et arrête sa Lame laser."
+        soin: "Dans la deuxième partie, les B8 arrivent par trois et frappent fort le tank, sans prévenir : gardez ses PV hauts dès qu'ils sont là."
+        dps: "Dans la deuxième partie, attaquez d'abord les B8 : leurs zones peuvent couvrir tout le passage. Au corps à corps, Fauchage de jambe (Leg Sweep) les étourdit et arrête leur Lame laser. Dans la troisième partie, des B2 et des S5 tirent en ligne sur un joueur au hasard : faites un pas de côté."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Anti-virus X", en: "Antivirus X"}
+        revelateur: true
+        # Salle rectangulaire, centre 50, 50 ; après la première attaque, 40 unités sur 30 : de 25.6 à 74.4 en largeur et de
+        # 31.7 à 68.3 en hauteur dans le recadrage.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "x6d3/02"}
+        phases: [un-cone, un-reperes, un-partage, un-reperes-deux, un-groupe]
+      - id: deuxieme
+        nom: {fr: "Amalgame Y", en: "Amalgam"}
+        revelateur: true
+        # Salle carrée, centre 50, 50 ; après la première attaque, 40 unités de côté : de 25.6 à 74.4 dans le recadrage.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "x6d3/04"}
+        parties:
+          - titre: "Les attaques une par une"
+            phases: [deux-groupe, deux-triangle, deux-centre, deux-cotes]
+          - titre: "Les attaques ensemble"
+            phases: [deux-portails, deux-tank, deux-flaques, deux-partage, deux-anneaux]
+      - id: dernier
+        nom: {fr: "Annihilation", en: "Eliminator"}
+        # Salle carrée, centre 38.6, 36.2, 30 unités de côté : de 31.7 à 68.3 dans le recadrage.
+        salle: {x: 38.6, y: 36.2, cote: 8}
+        point: 15
+        parties:
+          - titre: "L'épée, la main et le drone"
+            phases: [fin-groupe, fin-epee, fin-main, fin-drone, fin-ligne]
+          - titre: "Les six pylônes"
+            phases: [fin-pylones, fin-arc]
+          - titre: "Jusqu'à la fin"
+            phases: [fin-poussee, fin-lignes, fin-tout]
+
+phases:
+  # --- premier boss
+  un-cone:
+    titre: "Devant lui, puis partout ailleurs"
+    quand: "Dès le début, puis pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cone, x: 50, y: 42, angle: 180, ouverture: 120, rayon: 36.5}
+      roles: {tank: [[38, 37]], soin: [[32, 44]], dps: [[62, 37], [68, 44]]}
+    consignes:
+      tous: {long: "Réaction immunitaire (Immune Response) existe en deux versions. L'une frappe un large cône devant le boss : mettez-vous sur le côté ou derrière lui. L'autre frappe tout le reste, sur les côtés et derrière : mettez-vous devant. La première fois, c'est toujours devant ; la deuxième, toujours les côtés et le dos ; ensuite, regardez la zone dessinée au sol. La première fois aussi, le bord de la salle devient dangereux pour tout le combat. Le boss ne bouge pas et peut être frappé de n'importe quel côté. Le schéma montre la première version.", court: "Hors de la zone au sol"}
+
+  un-reperes:
+    titre: "Cinq repères éclatent l'un après l'autre"
+    quand: "Quand une ligne violette relie des repères au sol"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      # Boss non dessiné : il couvrirait le repère 3.
+      surs: [{x: 62.2, y: 37.8, r: 4.9}]
+      objets: [{x: 62.2, y: 37.8, etiquette: "1"}, {x: 62.2, y: 50, etiquette: "2"}, {x: 50, y: 50, etiquette: "3"}, {x: 37.8, y: 50, etiquette: "4"}, {x: 37.8, y: 37.8, etiquette: "5"}]
+    consignes:
+      tous: {long: "Cinq repères apparaissent l'un après l'autre autour du boss, en partant d'un des deux coins du nord. Chacun porte un signe vert : un rond ou une croix. Ils éclatent ensuite dans le même ordre. Rond : tenez-vous sur le repère, tout le reste est frappé. Croix : écartez-vous de ses deux lignes, en restant près du boss pour ne pas être en retard au suivant. Pendant les derniers, le boss prépare Réaction immunitaire (Immune Response) : sortez de sa zone aussitôt après le cinquième. Le schéma donne un exemple, sans le boss, qui se tient juste derrière le 3 : les repères 1, 3 et 4 sont des ronds, 2 et 5 des croix ; au départ, tout le monde va sur le 1.", court: "Rond : dessus. Croix : hors des lignes"}
+
+  un-partage:
+    titre: "Le tank s'écarte, les trois autres se regroupent"
+    quand: "Après chaque série de repères"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: cercle, x: 34, y: 58, r: 7.3}
+      surs: [{x: 64, y: 58, r: 7.3}]
+      roles: {tank: [[34, 58]], soin: [[59, 55]], dps: [[69, 55], [64, 63]]}
+    consignes:
+      tank: {long: "Quarantaine (Quarantine) : vous recevez un gros coup, Désinfection (Disinfection), dans un cercle autour de vous. Éloignez-vous des trois autres et lancez une action qui réduit les dégâts.", court: "À l'écart, réduisez les dégâts"}
+      soin: {long: "Quarantaine (Quarantine) : un joueur autre que le tank porte un cercle à partager. Mettez-vous à trois dedans, loin du tank, qui reçoit un gros coup dans son propre cercle. Si le cercle à partager est sur vous, restez avec les deux autres. Soignez d'abord le tank, puis le groupe.", court: "À trois, loin du tank ; soignez"}
+      dps: {long: "Quarantaine (Quarantine) : un joueur autre que le tank porte un cercle à partager. Mettez-vous à trois dedans, loin du tank. Si le cercle est sur vous, ne fuyez pas les autres.", court: "À trois dans le cercle, loin du tank"}
+
+  un-reperes-deux:
+    titre: "Les repères, avec deux frappes du boss"
+    quand: "À la deuxième série de repères et aux suivantes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: bande, x1: 62.2, y1: 31.7, x2: 62.2, y2: 68.3, largeur: 7.3}
+        - {forme: bande, x1: 25.6, y1: 50, x2: 74.4, y2: 50, largeur: 7.3}
+        - {forme: cone, x: 50, y: 42, angle: 180, ouverture: 120, rayon: 36.5}
+      objets: [{x: 62.2, y: 50, etiquette: "2"}]
+      roles: {tank: [[40, 35.5]], soin: [[30.5, 36.5]], dps: [[37, 43]]}
+    consignes:
+      tous: {long: "Les mêmes cinq repères, mais Réaction immunitaire (Immune Response) tombe deux fois : en même temps que le deuxième repère, puis juste après le cinquième. L'ordre est donc : premier repère, deuxième repère avec la frappe du boss, troisième, quatrième, cinquième, et enfin la seconde frappe. La zone du boss s'affiche dès le premier repère : ne la fuyez pas trop tôt si elle couvre ce premier repère. Plusieurs guides conseillent d'activer Sprint. Le schéma montre le deuxième temps : le repère 2, une croix, et le cône, ensemble.", court: "Le boss frappe au 2e et après le 5e"}
+
+  un-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "À partir de la deuxième série de repères"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Cytolyse (Cytolysis) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Cytolyse (Cytolysis) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Cytolyse (Cytolysis) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  # --- deuxième boss
+  deux-groupe:
+    titre: "Le coup sur tout le groupe, et le bord devient dangereux"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y restez pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y restez pas. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y restez pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  deux-triangle:
+    titre: "Une moitié de salle, en triangle"
+    quand: "Quand le boss se sépare en morceaux"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 25.6, y: 74.4, angle: 67.5, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 74.4, y: 25.6, angle: 202.5, ouverture: 45, rayon: 48.8}
+      roles: {tank: [[45, 36]], soin: [[33, 34]], dps: [[35, 45], [33, 56]]}
+    consignes:
+      tous: {long: "Désassemblage (Disassembly) blesse tout le groupe, puis le boss se sépare en morceaux. Une ligne d'électricité coupe la salle en diagonale, puis ses deux bouts longent les bords et se rejoignent dans un coin : elle dessine un triangle, qui couvre une moitié de la salle. Regardez vers quel coin vont les bouts, et passez dans l'autre moitié. La zone n'apparaît au sol qu'au dernier moment. D'après un guide, elle blesse et paralyse.", court: "Hors du triangle, dans l'autre moitié"}
+
+  deux-centre:
+    titre: "Une ligne par le milieu"
+    quand: "Quand l'électricité passe sous le boss"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 18.3}
+      roles: {tank: [[36, 43]], soin: [[34, 58]], dps: [[64, 43], [66, 58]]}
+    consignes:
+      tous: {long: "Courant centralisé (Centralized Current) : un éclair fin traverse la salle en passant sous le boss, devant et derrière lui. Une large bande va frapper à cet endroit. Écartez-vous sur un côté du boss. Cette attaque et la suivante reviennent pendant tout le combat, dans un ordre qui change : regardez où est l'électricité.", court: "Éclair au milieu : sur un côté"}
+
+  deux-cotes:
+    titre: "Les deux côtés"
+    quand: "Quand l'électricité apparaît de chaque côté du boss"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 34.75, y1: 25.6, x2: 34.75, y2: 74.4, largeur: 18.3}
+        - {forme: bande, x1: 65.25, y1: 25.6, x2: 65.25, y2: 74.4, largeur: 18.3}
+      roles: {tank: [[50, 36]], soin: [[50, 71]], dps: [[50, 61.5]]}
+    consignes:
+      tous: {long: "Courant divisé (Split Current) est l'inverse : deux éclairs apparaissent, un de chaque côté du boss, et tout frappe sauf la bande du milieu. Placez-vous juste devant ou juste derrière le boss.", court: "Éclairs aux côtés : au milieu"}
+
+  deux-portails:
+    titre: "Le triangle et les portails"
+    quand: "Au deuxième Désassemblage"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 25.6, y: 74.4, angle: 67.5, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 74.4, y: 25.6, angle: 202.5, ouverture: 45, rayon: 48.8}
+        - {forme: bande, x1: 30.5, y1: 25.6, x2: 30.5, y2: 74.4, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 9.8}
+        - {forme: bande, x1: 59.8, y1: 25.6, x2: 59.8, y2: 74.4, largeur: 9.8}
+      objets: [{x: 30.5, y: 20, etiquette: "1"}, {x: 50, y: 20, etiquette: "2"}, {x: 59.8, y: 20, etiquette: "3"}]
+      roles: {tank: [[40.2, 49]], soin: [[40.2, 40]], dps: [[40.2, 31]]}
+    consignes:
+      tous: {long: "Désassemblage (Disassembly) revient, et trois portails électriques s'ouvrent au bord de la salle, au nord. Chacun va tirer une ligne droit devant lui, en même temps que le triangle. Cherchez un couloir sans portail, du bon côté de la diagonale. Chacun porte aussi un cercle qui le suit, Étincelle statique (Static Spark) : il éclate un peu plus tard. Laissez d'abord passer les lignes et le triangle, ensemble dans le couloir s'il le faut, puis écartez-vous les uns des autres.", court: "Couloir sûr, puis écartez-vous"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après les portails, puis à chaque série"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Le boss prépare un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Le boss prépare un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Ce coup ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  deux-flaques:
+    titre: "Trois cercles sous vos pieds, puis un seul couloir"
+    quand: "Au troisième Désassemblage et aux suivants"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tous: {long: "Comme avant, avec deux difficultés de plus. D'abord, trois cercles apparaissent coup sur coup sous les pieds de chaque joueur : faites quelques pas à chaque fois pour en sortir. Un guide conseille de rester groupés, pour garder de la place ; un autre, de s'écarter. Ensuite viennent le triangle et les portails, qui ne laissent plus qu'un couloir ; d'après un guide, les portails peuvent alors s'ouvrir à l'est. Cherchez-les des yeux pendant que vous bougez. Une fois les lignes passées, écartez-vous : chacun porte encore son cercle.", court: "Bougez, couloir, puis écartez-vous"}
+
+  deux-partage:
+    titre: "Le cercle à partager"
+    quand: "Après le troisième Désassemblage"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Super éclair (Superbolt) : un joueur porte un cercle. Mettez-vous tous les quatre dedans, les dégâts se partagent. S'il est sur vous, allez vers le groupe.", court: "Tous ensemble dans le cercle"}
+      soin: {long: "Super éclair (Superbolt) : un joueur porte un cercle. Mettez-vous tous les quatre dedans, les dégâts se partagent. S'il est sur vous, allez vers le groupe. Soignez ensuite.", court: "Tous dans le cercle, puis soignez"}
+      dps: {long: "Super éclair (Superbolt) : un joueur porte un cercle. Mettez-vous tous les quatre dedans, les dégâts se partagent. S'il est sur vous, allez vers le groupe.", court: "Tous ensemble dans le cercle"}
+
+  deux-anneaux:
+    titre: "Du centre vers le bord, en trois fois"
+    quand: "Après le cercle à partager"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12.2}
+      roles: {tank: [[50, 32.5]], soin: [[67.5, 50]], dps: [[50, 67.5], [32.5, 50]]}
+      fleches: [[50, 37.5, 50, 42.5], [62.5, 50, 57.5, 50], [50, 62.5, 50, 57.5], [37.5, 50, 42.5, 50]]
+    consignes:
+      tous: {long: "Charge ternaire (Ternary Charge) : trois zones éclatent l'une après l'autre, un cercle autour du boss, puis un anneau autour, puis un second anneau plus loin. Attendez juste au bord du premier cercle. Dès qu'il a éclaté, entrez à sa place, contre le boss, et restez-y. Le schéma montre le premier temps.", court: "Attendez au bord, puis entrez"}
+
+  # --- dernier boss
+  fin-groupe:
+    titre: "Le coup sur tout le groupe, et le bord devient dangereux"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Perturbation (Disruption) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Perturbation (Disruption) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Perturbation (Disruption) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  fin-epee:
+    titre: "Fuyez le côté de l'épée"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 59.15, y1: 31.7, x2: 59.15, y2: 68.3, largeur: 18.3}
+      objets: [{x: 63, y: 36.5, etiquette: "épée"}]
+      roles: {tank: [[40.5, 40]], soin: [[36.5, 54]], dps: [[36.5, 45], [41, 62]]}
+    consignes:
+      tous: {long: "Partition (Partition) : l'épée du boss brille, puis frappe toute la moitié de la salle de son côté. Passez du côté sans épée. Reconfiguration de partition (Reconfigured Partition) est la même attaque, mais l'épée change d'abord de côté : attendez de voir où elle se pose, puis passez en face. La première fois, l'épée reste à sa place ; la deuxième, elle change de côté. La zone n'apparaît au sol que tard.", court: "Du côté sans épée"}
+
+  fin-main:
+    titre: "La main et l'épée ensemble"
+    quand: "À la première Sous-routine"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 50, x2: 68.3, y2: 50, largeur: 12.2}
+        - {forme: bande, x1: 59.15, y1: 31.7, x2: 59.15, y2: 68.3, largeur: 18.3}
+      objets: [{x: 26, y: 50, etiquette: "main"}, {x: 63, y: 36.5, etiquette: "épée"}]
+      roles: {tank: [[45, 37]], soin: [[36, 37]], dps: [[36, 63], [45, 63]]}
+    consignes:
+      tous: {long: "Sous-routine (Subroutine) : la main du boss s'envole et se pose contre un mur, à l'est ou à l'ouest. Elle va tirer une large ligne droit devant elle, à travers toute la salle. En même temps, le boss lance Reconfiguration de partition (Reconfigured Partition). Trouvez la main, puis l'épée : il reste deux coins sûrs, du côté sans épée, de part et d'autre de la ligne.", court: "Un coin sans épée, hors de la ligne"}
+
+  fin-drone:
+    titre: "Sous le drone, du côté sans épée"
+    quand: "À la deuxième Sous-routine"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 61, r_int: 7.3, r_ext: 35}
+        - {forme: bande, x1: 59.15, y1: 31.7, x2: 59.15, y2: 68.3, largeur: 18.3}
+      surs: [{x: 46.2, y: 61, r: 2.8}]
+      objets: [{x: 63, y: 36.5, etiquette: "épée"}]
+    consignes:
+      tous: {long: "Sous-routine (Subroutine) : un drone se place près du mur nord ou du mur sud. Ses rayons se resserrent, et la salle s'assombrit sauf un petit cercle éclairé sous lui : c'est le seul endroit sûr. Le boss frappe en même temps avec son épée : tenez-vous dans la moitié du cercle qui est du côté sans épée. Juste après, chacun porte un cercle qui le suit, Électrorayon (Electray) : écartez-vous vite les uns des autres. D'après un guide, deux de ces cercles sur le même joueur peuvent le mettre K.O.", court: "Cercle éclairé, puis écartez-vous"}
+
+  fin-ligne:
+    titre: "La ligne à partager"
+    quand: "Après le drone"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Multiexposition (Overexposure) : une ligne part du boss vers un joueur au hasard. Mettez-vous tous dedans, les dégâts se partagent.", court: "Tous dans la ligne"}
+      soin: {long: "Multiexposition (Overexposure) : une ligne part du boss vers un joueur au hasard. Mettez-vous tous dedans, les dégâts se partagent. Soignez ensuite.", court: "Tous dans la ligne, puis soignez"}
+      dps: {long: "Multiexposition (Overexposure) : une ligne part du boss vers un joueur au hasard. Mettez-vous tous dedans, les dégâts se partagent.", court: "Tous dans la ligne"}
+
+  fin-pylones:
+    titre: "Détruisez les six pylônes"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 50, x2: 68.3, y2: 50, largeur: 12.2}
+      surs: [{x: 50, y: 50, r: 7.3}]
+      objets: [{x: 26, y: 50, etiquette: "main"}, {x: 42.7, y: 37.8, etiquette: "1"}, {x: 57.3, y: 37.8, etiquette: "2"}, {x: 64.4, y: 50, etiquette: "3"}, {x: 57.3, y: 62.2, etiquette: "4"}, {x: 42.7, y: 62.2, etiquette: "5"}, {x: 35.6, y: 50, etiquette: "6"}]
+      fleches: [[50, 48, 50, 34], [50, 52, 50, 66]]
+    consignes:
+      tank: {long: "Le boss ne peut plus être visé et six électro-pylônes (Lightning Generator) sortent du sol. Une jauge de charge monte : détruisez les six avant qu'elle atteigne 100. Ils ont peu de PV d'après un guide. Pendant ce temps : le cercle éclairé du drone, au centre ; aussitôt après, la ligne de la main, qui traverse ce centre, donc sortez-en vers le nord ou le sud ; puis une ligne du drone vers chaque joueur, Clarté salvatrice (Light of Salvation), pour laquelle on s'écarte ; enfin une ligne de la main à partager, Clarté de dévotion (Light of Devotion). Un groupe rapide ne voit pas la fin. Le schéma montre les deux premiers temps : le cercle au centre, puis la ligne de la main. Les numéros sont les pylônes.", court: "Les pylônes ; centre, puis sortez"}
+      soin: {long: "Le boss ne peut plus être visé et six électro-pylônes (Lightning Generator) sortent du sol. Une jauge de charge monte : détruisez les six avant qu'elle atteigne 100. Ils ont peu de PV d'après un guide. Attaquez-les vous aussi quand personne n'est en danger. Pendant ce temps : le cercle éclairé du drone, au centre ; aussitôt après, la ligne de la main, qui traverse ce centre, donc sortez-en vers le nord ou le sud ; puis une ligne du drone vers chaque joueur, Clarté salvatrice (Light of Salvation), pour laquelle on s'écarte ; enfin une ligne de la main à partager, Clarté de dévotion (Light of Devotion). Un groupe rapide ne voit pas la fin. Le schéma montre les deux premiers temps : le cercle au centre, puis la ligne de la main. Les numéros sont les pylônes.", court: "Aidez aux pylônes ; centre, sortez"}
+      dps: {long: "Le boss ne peut plus être visé et six électro-pylônes (Lightning Generator) sortent du sol. Une jauge de charge monte : détruisez les six avant qu'elle atteigne 100. Ils ont peu de PV d'après un guide. Gardez vos plus grosses attaques pour eux. Pendant ce temps : le cercle éclairé du drone, au centre ; aussitôt après, la ligne de la main, qui traverse ce centre, donc sortez-en vers le nord ou le sud ; puis une ligne du drone vers chaque joueur, Clarté salvatrice (Light of Salvation), pour laquelle on s'écarte ; enfin une ligne de la main à partager, Clarté de dévotion (Light of Devotion). Un groupe rapide ne voit pas la fin. Le schéma montre les deux premiers temps : le cercle au centre, puis la ligne de la main. Les numéros sont les pylônes.", court: "Les pylônes ; centre, puis sortez"}
+
+  fin-arc:
+    titre: "Le gros coup sur tout le groupe"
+    quand: "Quand le boss revient, après les pylônes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Holo-arc (Holo Ark) blesse tout le groupe, d'autant plus fort que la jauge de charge est haute ; à 100, tout le monde est K.O. Gardez une action qui réduit les dégâts pour ce moment.", court: "Coup de groupe : réduisez les dégâts"}
+      soin: {long: "Holo-arc (Holo Ark) blesse tout le groupe, d'autant plus fort que la jauge de charge est haute ; à 100, tout le monde est K.O. Remontez les PV de tous avant que le dernier pylône tombe, puis soignez aussitôt.", court: "PV de tous au maximum, puis soignez"}
+      dps: {long: "Holo-arc (Holo Ark) blesse tout le groupe, d'autant plus fort que la jauge de charge est haute ; à 100, tout le monde est K.O. Plus vite les pylônes tombent, moins il fait mal.", court: "Coup de groupe, inévitable"}
+
+  fin-poussee:
+    titre: "Il vous pousse, puis vise chacun"
+    quand: "Après les pylônes, puis à chaque série"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 61, r: 7.3}
+      surs: [{x: 45.3, y: 52.5, r: 2.5}, {x: 54.7, y: 52.5, r: 2.5}]
+      fleches: [[43.8, 49.8, 37, 37.5], [56.2, 49.8, 63, 37.5]]
+    consignes:
+      tank: {long: "Un cercle bleu apparaît d'un côté de la salle : la main va y frapper et pousser tout le monde à l'opposé. Placez-vous juste au bord du cercle, sans y entrer, du côté du centre de la salle : vous serez poussé presque jusqu'au bord d'en face, sans le toucher. Portée de bras (Arm's Length) empêche la poussée. Formez deux paires : chaque paire part vers un coin différent. À l'arrivée, le drone tire une ligne sur chaque joueur, Clarté salvatrice (Light of Salvation) : écartez-vous. Le boss frappe ensuite avec son épée : passez du côté sans épée.", court: "Au bord du bleu, puis écartez-vous"}
+      soin: {long: "Un cercle bleu apparaît d'un côté de la salle : la main va y frapper et pousser tout le monde à l'opposé. Placez-vous juste au bord du cercle, sans y entrer, du côté du centre de la salle : vous serez poussé presque jusqu'au bord d'en face, sans le toucher. Stoïcisme (Surecast) empêche la poussée. Formez deux paires : chaque paire part vers un coin différent. À l'arrivée, le drone tire une ligne sur chaque joueur, Clarté salvatrice (Light of Salvation) : écartez-vous. Le boss frappe ensuite avec son épée : passez du côté sans épée.", court: "Au bord du bleu, puis écartez-vous"}
+      dps: {long: "Un cercle bleu apparaît d'un côté de la salle : la main va y frapper et pousser tout le monde à l'opposé. Placez-vous juste au bord du cercle, sans y entrer, du côté du centre de la salle : vous serez poussé presque jusqu'au bord d'en face, sans le toucher. Portée de bras (Arm's Length), pour les armes, ou Stoïcisme (Surecast), pour les mages, empêche la poussée. Formez deux paires : chaque paire part vers un coin différent. À l'arrivée, le drone tire une ligne sur chaque joueur, Clarté salvatrice (Light of Salvation) : écartez-vous. Le boss frappe ensuite avec son épée : passez du côté sans épée.", court: "Au bord du bleu, puis écartez-vous"}
+
+  fin-lignes:
+    titre: "Les lignes croisées"
+    quand: "Après la poussée et l'épée"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tank: {long: "Élimination (Elimination) blesse tout le groupe, puis des lignes violettes se croisent au sol, série après série. Elles éclatent dans l'ordre où elles sont apparues, et chacune s'épaissit et rougit juste avant. Éloignez-vous d'abord des lignes les plus épaisses, quitte à rester près d'une ligne encore fine, et continuez à vous déplacer à mesure que les suivantes grossissent.", court: "Loin des lignes épaisses ou rouges"}
+      soin: {long: "Élimination (Elimination) blesse tout le groupe, puis des lignes violettes se croisent au sol, série après série. Elles éclatent dans l'ordre où elles sont apparues, et chacune s'épaissit et rougit juste avant. Éloignez-vous d'abord des lignes les plus épaisses, quitte à rester près d'une ligne encore fine, et continuez à vous déplacer à mesure que les suivantes grossissent. Soignez le coup de groupe pendant que les lignes se dessinent.", court: "Soignez ; loin des lignes épaisses"}
+      dps: {long: "Élimination (Elimination) blesse tout le groupe, puis des lignes violettes se croisent au sol, série après série. Elles éclatent dans l'ordre où elles sont apparues, et chacune s'épaissit et rougit juste avant. Éloignez-vous d'abord des lignes les plus épaisses, quitte à rester près d'une ligne encore fine, et continuez à vous déplacer à mesure que les suivantes grossissent.", court: "Loin des lignes épaisses ou rouges"}
+
+  fin-tout:
+    titre: "Le drone, l'épée, puis la main"
+    quand: "Après les lignes croisées, puis à chaque série"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-100-patch-7-0.md#donjon-100-70-normal"
+    consignes:
+      tous: {long: "Les trois attaques ensemble. D'abord le drone et l'épée : tenez-vous dans le cercle éclairé, dans la moitié sans épée. Puis la main tire sa ligne à travers ce même cercle : sortez-en dès que la salle a éclaté, sur le côté de la ligne. Repérez la main à l'avance pour savoir où sortir. Ensuite, Perturbation (Disruption) blesse tout le groupe et la série recommence à la poussée.", court: "Cercle sans épée, puis sortez-en"}
