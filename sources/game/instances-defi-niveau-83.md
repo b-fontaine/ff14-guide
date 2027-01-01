@@ -33,6 +33,7 @@ Non regardées : les vidéos liées par CGW et Game8. Gamer Escape refuse la lec
 - SPOILER : l'adversaire s'appelle Zordiarche (*Zodiark*), BNpcName 10456 `[O]` ; le titre anglais de l'extrême le nomme. La fiche écrit « le boss ».
 - SPOILER : la quête du normal est 69934 « La fin d'un long sommeil » (*The Martyr*), donnée par un « chien nimbé de lumière » à Mare Lamentorum `[O]` : nom, PNJ et lieu racontent l'histoire, la fiche ne donne rien de tout cela.
 - SPOILER : l'attaque qui ferme la première partie du normal, « Contrôle total » (*Complete Control*, 26420), évoque l'intrigue : non citée.
+- L'attaque Kokytos porte le nom d'un boss marqué révélateur dans une autre fiche : le site l'aurait masquée dans les consignes. La fiche écrit « la première attaque ».
 - SPOILER : les récompenses de l'extrême portent un titre du boss : non reprises dans la fiche ni dans la note.
 - `ContentTodo` vaut 0 pour les deux missions : aucun objectif « Vaincre … » à suivre `[O]`.
 
