@@ -1,0 +1,457 @@
+# Poids mi-lourds CCA - match 4 (AAC Light-heavyweight M4) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-mi-lourds-4.md (match4-noms, match4-notes, match4-normal, match4-sadique).
+# SPOILERS : le nom du boss et celui de la dernière quête dévoilent l'histoire. Le premier est masqué (`revelateur`), la
+# seconde n'est pas nommée. Quand le nom anglais d'une attaque contient un mot de l'un des deux, la fiche ne donne que le
+# nom français. Trois attaques de la seconde partie du sadique sont décrites sans être nommées (liste dans match4-noms).
+# Carte x6r4/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400. Le premier ring est le carré clair du
+# centre : x et y de 46.1 à 53.9, soit 40 unités du jeu, en 4 × 4 cases.
+# Avec le recadrage (x 50, y 50, côté 9), 1 unité = 2,17 % : bords à 6.6 et 93.4, cases de 21.7.
+# Limite du format : une seule `salle` par boss. La seconde partie du sadique se joue sur le rectangle au sud de la même
+# carte (40 × 30 unités) : ses phases n'ont pas de schéma.
+# Les tailles des zones viennent de la feuille Action. Les places des joueurs sont indicatives.
+brouillon: true
+slug: arcadion-poids-mi-lourds-4
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 991
+    deblocage:
+      - texte: "Il faut avoir fini l'épopée de Dawntrail telle qu'elle était à sa sortie (patch 7.0) et un job de combat au niveau 100. L'Arcadion est une série de raids facultative."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-noms"
+      - {quete: 70496}
+      - texte: "Suivez ensuite les quêtes de la série, dans les Locaux de la Société de l'Arcadion, et gagnez les matchs 1, 2 et 3 : chacun ouvre la suite. La dernière quête ouvre ce combat ; son nom dévoile l'histoire, nous ne l'écrivons pas."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-noms"
+    boss:
+      - id: dernier
+        nom: {fr: "Wicked Thunder", en: "Wicked Thunder"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Les attaques de base"
+            phases: [n-groupe, n-moitie, n-double, n-tank]
+          - titre: "Le canon"
+            phases: [n-canon, n-salves, n-partage]
+          - titre: "Les mêmes attaques, plus serrées"
+            phases: [n-lignes, n-quatre, n-cinq, n-grille, n-cercles, n-bond]
+          - titre: "La fin"
+            phases: [n-fin]
+
+  sadique:
+    mission: 992
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids mi-lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-notes"
+      - texte: "Depuis le patch 7.18, on entre directement dans le match de son choix, autant de fois qu'on veut, sans limite de butin par semaine."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-notes"
+      - texte: "Depuis le patch 7.2, l'inscription passe par l'outil de mission (Duty Finder), et non plus par l'outil de raid."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-notes"
+    boss:
+      - id: dernier
+        nom: {fr: "Wicked Thunder", en: "Wicked Thunder"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Première partie : le début"
+            phases: [s-regles, s-lignes, s-anneaux]
+          - titre: "Première partie : les cubes"
+            phases: [s-coins, s-tank, s-compte, s-partage]
+          - titre: "Première partie : le canon et la fin"
+            phases: [s-ions, s-cones, s-saut]
+          - titre: "Seconde partie : le début"
+            phases: [s-neuf, s-trainees, s-special, s-bombe, s-elements]
+          - titre: "Seconde partie : les doubles"
+            phases: [s-crepuscule, s-minuit]
+          - titre: "Seconde partie : la fin"
+            phases: [s-epees, s-aurore, s-danse, s-limite]
+
+phases:
+  n-groupe:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Colère de Zeus (Wrath of Zeus) touche tout le groupe, sans esquive possible. Réduisez les dégâts si vous le pouvez. Le ring n'a pas de barrière : en tomber tue.", court: "Dégâts sur tous ; loin du vide"}
+      soin: {long: "Colère de Zeus (Wrath of Zeus) touche tout le groupe, sans esquive possible. Soignez aussitôt après. Le ring n'a pas de barrière : en tomber tue.", court: "Dégâts sur tous : soignez"}
+      dps: {long: "Colère de Zeus (Wrath of Zeus) touche tout le groupe, sans esquive possible. Les soigneurs s'en occupent. Le ring n'a pas de barrière : en tomber tue.", court: "Dégâts sur tous ; loin du vide"}
+
+  n-moitie:
+    titre: "Une moitié du ring"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28.3, y1: 6.6, x2: 28.3, y2: 93.4, largeur: 43.4}
+      surs: [{x: 74, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Éclair latéral (Sidewise Spark) : le boss rassemble la foudre d'un seul côté, autour de cubes qui tournent. Toute cette moitié du ring est frappée. Passez de l'autre côté. Schéma : exemple où l'ouest est frappé.", court: "Du côté sans foudre"}
+
+  n-double:
+    titre: "Un double du boss frappe aussi"
+    quand: "Diablerie obscure, première fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 6.6, y1: 28.3, x2: 93.4, y2: 28.3, largeur: 43.4}
+      surs: [{x: 50, y: 74, r: 9}]
+      objets: [{x: 71.7, y: 50, etiquette: "double"}]
+    consignes:
+      tous: {long: "Diablerie obscure (Shadows' Sabbath) : un anneau descend à l'est ou à l'ouest du centre, et un double du boss en sort. Il refait l'attaque sur une moitié du ring, mais tourné de côté : c'est le nord ou le sud qui est frappé. Regardez où se trouve sa foudre et allez à l'opposé. Un second double fait de même peu après. Schéma : exemple où le nord est frappé.", court: "Loin de la foudre du double"}
+
+  n-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après les doubles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 6.6, largeur: 10.9}
+      roles: {tank: [[50, 30]], soin: [[40, 72], [60, 72]], dps: [[30, 64], [44, 64], [56, 64], [70, 64]]}
+    consignes:
+      tank: {long: "Électrochoc vicieux frappe fort le tank, tout le long d'une ligne. Tournez le boss dos au groupe et utilisez une réduction de dégâts.", court: "Boss dos au groupe, réduction"}
+      soin: {long: "Électrochoc vicieux frappe fort le tank, tout le long d'une ligne. Ne restez pas entre le boss et le tank, ni derrière le tank. Remontez ensuite sa vie.", court: "Hors de la ligne, soignez le tank"}
+      dps: {long: "Électrochoc vicieux frappe fort le tank, tout le long d'une ligne. Ne restez pas entre le boss et le tank, ni derrière le tank.", court: "Hors de la ligne du tank"}
+
+  n-canon:
+    titre: "Trois quarts du ring s'effondrent"
+    quand: "Quand le boss sort un canon"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 10}
+      dangers:
+        - {forme: bande, x1: 39.15, y1: 6.6, x2: 39.15, y2: 93.4, largeur: 65.1}
+      surs: [{x: 82.55, y: 50, r: 8}]
+    consignes:
+      tank: {long: "Le boss saute au bord nord, sort un énorme canon et le tourne un peu d'un côté. Tonnerre déferlant frappe alors cinq fois les trois colonnes de cases visées, puis les détruit : y rester, c'est tomber. Courez tout de suite vers la colonne que le canon ne vise pas, tout à l'est ou tout à l'ouest. Un ou deux coups reçus en chemin ne sont pas graves. Schéma : exemple, colonne sûre à l'est.", court: "Vite, la colonne non visée"}
+      soin: {long: "Le boss saute au bord nord, sort un énorme canon et le tourne un peu d'un côté. Tonnerre déferlant frappe alors cinq fois les trois colonnes de cases visées, puis les détruit : y rester, c'est tomber. Courez tout de suite vers la colonne que le canon ne vise pas, tout à l'est ou tout à l'ouest. Un ou deux coups reçus en chemin ne sont pas graves, mais soignez ceux qui en ont pris. Schéma : exemple, colonne sûre à l'est.", court: "Colonne non visée, puis soignez"}
+      dps: {long: "Le boss saute au bord nord, sort un énorme canon et le tourne un peu d'un côté. Tonnerre déferlant frappe alors cinq fois les trois colonnes de cases visées, puis les détruit : y rester, c'est tomber. Courez tout de suite vers la colonne que le canon ne vise pas, tout à l'est ou tout à l'ouest. Un ou deux coups reçus en chemin ne sont pas graves. Schéma : exemple, colonne sûre à l'est.", court: "Vite, la colonne non visée"}
+
+  n-salves:
+    titre: "Devant ou derrière : retenez l'ordre"
+    quand: "Sur la dernière colonne"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 82.55, y: 50}
+      dangers:
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 50, largeur: 21.7}
+      surs: [{x: 82.55, y: 72, r: 8}]
+    consignes:
+      tous: {long: "Le boss se place au milieu de la colonne qui reste. Canon triple (Threefold Blast) montre trois signes l'un après l'autre : orange, le tir part devant lui ; bleu, derrière lui. Les tirs suivent dans le même ordre. Retenez seulement « je reste » ou « je traverse », et commencez du côté opposé au premier signe. Tétra-canon (Fourfold Blast) fait la même chose avec quatre tirs. Des cercles apparaissent ensuite sous des joueurs : sortez-en. Le ring se répare. Schéma : un tir vers le nord ; le reste du ring n'existe plus.", court: "Opposé au signe, dans l'ordre"}
+
+  n-partage:
+    titre: "Cinq coups à partager"
+    quand: "Dès que le ring est réparé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Fulguration vicieuse vise un joueur et frappe cinq fois de suite. Les dégâts se partagent : serrez-vous tous sur lui et restez jusqu'au cinquième coup. Gardez une réduction de dégâts pour ce moment.", court: "Tous groupés, cinq coups"}
+      soin: {long: "Fulguration vicieuse vise un joueur et frappe cinq fois de suite. Les dégâts se partagent : serrez-vous tous sur lui et restez jusqu'au cinquième coup. Soignez pendant toute la série.", court: "Groupés, soignez les cinq coups"}
+      dps: {long: "Fulguration vicieuse vise un joueur et frappe cinq fois de suite. Les dégâts se partagent : serrez-vous tous sur lui et restez jusqu'au cinquième coup. Ne partez pas après le premier coup.", court: "Tous groupés, cinq coups"}
+
+  n-lignes:
+    titre: "Cinq lignes de foudre"
+    quand: "Quand le boss a des ailes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: bande, x1: 15.3, y1: 6.6, x2: 15.3, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 32.6, y1: 6.6, x2: 32.6, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 50, y1: 6.6, x2: 50, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 67.4, y1: 6.6, x2: 67.4, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 84.7, y1: 6.6, x2: 84.7, y2: 93.4, largeur: 10.9}
+      surs: [{x: 24, y: 55, r: 3}, {x: 41.3, y: 55, r: 3}, {x: 58.7, y: 55, r: 3}, {x: 76, y: 55, r: 3}]
+    consignes:
+      tous: {long: "Vol enchanteur : le boss va au bord nord, et cinq rayons tombent de ses ailes. Placez-vous entre deux rayons, qui vont balayer le ring du nord au sud. Il reste cinq traits au sol, sans danger à traverser. Ils brillent puis explosent un par un, chacun jusqu'au trait voisin : éloignez-vous du premier qui brille, puis allez là où il vient d'exploser, et ainsi de suite. Bougez aussi quand un cercle apparaît sous vos pieds. Aussitôt après, le boss frappe une moitié du ring. Schéma : les cinq rayons, places approchées.", court: "Entre les rayons, puis loin des lueurs"}
+
+  n-quatre:
+    titre: "Quatre doubles, puis le boss"
+    quand: "Diablerie obscure, deuxième fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "Diablerie obscure (Shadows' Sabbath) fait descendre quatre doubles à la suite, un par bord du ring. Chacun frappe une moitié, dans l'ordre où ils sont arrivés. Restez près du centre : un ou deux pas suffisent pour changer de côté. Le boss prépare en même temps son propre Éclair latéral (Sidewise Spark), qui part juste après le quatrième : regardez-le aussi.", court: "Près du centre, dans l'ordre d'arrivée"}
+
+  n-cinq:
+    titre: "Cinq tirs, puis écartez-vous"
+    quand: "Quand le canon revient"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "Le canon détruit de nouveau trois colonnes : rejoignez la quatrième. Penta-canon (Fivefold Blast) fait cinq tirs, devant ou derrière le boss, dans l'ordre des signes. Un cercle se fixe ensuite sur chaque joueur : répartissez-vous tout le long de la colonne, sans vous toucher et sans tomber. Les combattants de mêlée restent près du boss, les autres vont plus loin. Le ring se répare, et les cinq coups à partager reviennent.", court: "Cinq tirs, puis écartez-vous"}
+
+  n-grille:
+    titre: "Les lignes dans les deux sens"
+    quand: "Quand un double ailé apparaît"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 15.3, y1: 6.6, x2: 15.3, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 32.6, y1: 6.6, x2: 32.6, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 50, y1: 6.6, x2: 50, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 67.4, y1: 6.6, x2: 67.4, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 84.7, y1: 6.6, x2: 84.7, y2: 93.4, largeur: 10.9}
+        - {forme: bande, x1: 6.6, y1: 15.3, x2: 93.4, y2: 15.3, largeur: 10.9}
+        - {forme: bande, x1: 6.6, y1: 32.6, x2: 93.4, y2: 32.6, largeur: 10.9}
+        - {forme: bande, x1: 6.6, y1: 50, x2: 93.4, y2: 50, largeur: 10.9}
+        - {forme: bande, x1: 6.6, y1: 67.4, x2: 93.4, y2: 67.4, largeur: 10.9}
+        - {forme: bande, x1: 6.6, y1: 84.7, x2: 93.4, y2: 84.7, largeur: 10.9}
+      surs: [{x: 41.3, y: 58.7, r: 3}, {x: 58.7, y: 58.7, r: 3}, {x: 41.3, y: 41.3, r: 3}, {x: 58.7, y: 41.3, r: 3}]
+    consignes:
+      tous: {long: "Un double ailé se place sur un bord voisin de celui du boss, et les deux lancent Vol enchanteur : les rayons se croisent et forment une grille. Placez-vous dans un carré vide. Les traits explosent ensuite deux par deux, un dans chaque sens. Cherchez le coin où rien ne brille et changez de place après chaque explosion. Schéma : places approchées.", court: "Un carré vide, puis le coin éteint"}
+
+  n-cercles:
+    titre: "Des cercles rouges en spirale"
+    quand: "Après la grille"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "Piqué fulgurant : des cercles rouges apparaissent à la suite, très vite, en tournant autour du ring. S'ils partent du centre, attendez au bord, puis rentrez vers le milieu dès que les cercles voisins ont explosé. S'ils partent du bord, attendez entre le centre et le bord, puis sortez vers le bord dès qu'il est libre.", court: "Là où les cercles ont déjà explosé"}
+
+  n-bond:
+    titre: "Un bond à partager"
+    quand: "Après les cercles rouges"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Compression céleste (Soaring Soulpress) : le boss bondit sur un joueur. Les dégâts se partagent : serrez-vous tous sur lui. Tant qu'il reste environ 20 % de vie ou plus au boss, les attaques précédentes reviennent. Gardez votre réduction de dégâts prête.", court: "Tous groupés"}
+      soin: {long: "Compression céleste (Soaring Soulpress) : le boss bondit sur un joueur. Les dégâts se partagent : serrez-vous tous sur lui. Tant qu'il reste environ 20 % de vie ou plus au boss, les attaques précédentes reviennent. Soignez aussitôt après.", court: "Tous groupés, puis soignez"}
+      dps: {long: "Compression céleste (Soaring Soulpress) : le boss bondit sur un joueur. Les dégâts se partagent : serrez-vous tous sur lui. Tant qu'il reste environ 20 % de vie ou plus au boss, les attaques précédentes reviennent. Attaquez sans relâche pour passer sous les 20 %.", court: "Tous groupés"}
+
+  n-fin:
+    titre: "Le rayon qui ne s'arrête pas"
+    quand: "Sous environ 20 % de vie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Le canon revient une dernière fois : rejoignez la colonne qui reste. Hypercanon vicieux frappe dix fois toute la colonne, sans esquive possible. Restez tous en vie et sur la colonne, car les dégâts se partagent. Après chaque série, des cercles apparaissent deux fois sous des joueurs : sortez-en. Le boss recommence jusqu'à sa défaite ou à la vôtre. Répartissez vos réductions de dégâts sur plusieurs séries.", court: "Dix coups : réductions réparties"}
+      soin: {long: "Le canon revient une dernière fois : rejoignez la colonne qui reste. Hypercanon vicieux frappe dix fois toute la colonne, sans esquive possible. Restez tous en vie et sur la colonne, car les dégâts se partagent. Après chaque série, des cercles apparaissent deux fois sous des joueurs : sortez-en. Le boss recommence jusqu'à sa défaite ou à la vôtre. Ne dépensez pas tous vos soins sur la première série.", court: "Dix coups : gardez des soins"}
+      dps: {long: "Le canon revient une dernière fois : rejoignez la colonne qui reste. Hypercanon vicieux frappe dix fois toute la colonne, sans esquive possible. Restez tous en vie et sur la colonne, car les dégâts se partagent. Après chaque série, des cercles apparaissent deux fois sous des joueurs : sortez-en. Le boss recommence jusqu'à sa défaite ou à la vôtre. Frappez aussi fort que possible : votre position autour du boss ne compte plus.", court: "Dix coups, puis évitez les cercles"}
+
+  s-regles:
+    titre: "Avant de commencer"
+    quand: "À décider avant le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Ce combat est difficile : venez avec un groupe préparé. Formez deux équipes de quatre (un tank, un soigneur, deux DPS) et des paires (un DPS avec un tank ou un soigneur), avec une place fixe pour chacun. Il se joue en deux parties, sans point de reprise : une défaite ramène au tout début. L'Écho (The Echo) aide dès l'entrée : 20 % de PV, de dégâts et de soins en plus depuis le patch 7.3.", court: "2 équipes, 4 paires, places fixes"}
+
+  s-lignes:
+    titre: "Lignes, puis proches ou éloignés"
+    quand: "Au début, après Colère de Zeus"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Colère de Zeus (Wrath of Zeus) ouvre le combat et tue si personne ne réduit les dégâts. Vol enchanteur tire ensuite cinq lignes depuis le nord, pendant que des cubes, sur un côté, en tirent d'autres en travers : placez-vous dans un carré libre. Les trois traits du milieu ou les deux de l'extérieur brillent : allez dans l'autre zone, chaque équipe de son côté, sans vous toucher, et évitez les lignes de nouveaux cubes, en face et au nord. Le boss frappe alors soit les quatre DPS, soit les tanks et les soigneurs. Passez aussitôt dans la zone qui vient d'exploser : les autres traits explosent à leur tour. Le second coup vise les quatre plus proches du boss si les losanges au-dessus de lui sont collés, les quatre plus éloignés s'ils sont écartés. Il doit tomber sur les quatre qui n'ont rien reçu ; les autres font l'inverse, toujours écartés, car une explosion part d'eux. Pour le premier coup, placez-vous près du boss.", court: "Pas touché : prenez le coup suivant"}
+      soin: {long: "Colère de Zeus (Wrath of Zeus) ouvre le combat et tue si personne ne réduit les dégâts. Vol enchanteur tire ensuite cinq lignes depuis le nord, pendant que des cubes, sur un côté, en tirent d'autres en travers : placez-vous dans un carré libre. Les trois traits du milieu ou les deux de l'extérieur brillent : allez dans l'autre zone, chaque équipe de son côté, sans vous toucher, et évitez les lignes de nouveaux cubes, en face et au nord. Le boss frappe alors soit les quatre DPS, soit les tanks et les soigneurs. Passez aussitôt dans la zone qui vient d'exploser : les autres traits explosent à leur tour. Le second coup vise les quatre plus proches du boss si les losanges au-dessus de lui sont collés, les quatre plus éloignés s'ils sont écartés. Il doit tomber sur les quatre qui n'ont rien reçu ; les autres font l'inverse, toujours écartés, car une explosion part d'eux. Pour le premier coup, placez-vous loin du boss.", court: "Pas touché : prenez le coup suivant"}
+      dps: {long: "Colère de Zeus (Wrath of Zeus) ouvre le combat et tue si personne ne réduit les dégâts. Vol enchanteur tire ensuite cinq lignes depuis le nord, pendant que des cubes, sur un côté, en tirent d'autres en travers : placez-vous dans un carré libre. Les trois traits du milieu ou les deux de l'extérieur brillent : allez dans l'autre zone, chaque équipe de son côté, sans vous toucher, et évitez les lignes de nouveaux cubes, en face et au nord. Le boss frappe alors soit les quatre DPS, soit les tanks et les soigneurs. Passez aussitôt dans la zone qui vient d'exploser : les autres traits explosent à leur tour. Le second coup vise les quatre plus proches du boss si les losanges au-dessus de lui sont collés, les quatre plus éloignés s'ils sont écartés. Il doit tomber sur les quatre qui n'ont rien reçu ; les autres font l'inverse, toujours écartés, car une explosion part d'eux. Pour le premier coup, mêlée près du boss, distance plus loin.", court: "Pas touché : prenez le coup suivant"}
+
+  s-anneaux:
+    titre: "Loin, près, loin, près"
+    quand: "Piqué fulgurant élargi ou condensé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 21.7}
+    consignes:
+      tank: {long: "Quatre attaques s'enchaînent autour du boss. Piqué fulgurant élargi commence par un cercle : loin, près, loin, près. Piqué fulgurant condensé commence par l'extérieur : près, loin, près, loin. À chaque coup, un cercle tombe aussi sur deux joueurs, tantôt les plus proches du boss, tantôt les plus éloignés. Personne ne doit en prendre deux : ceux dont ce n'est pas le tour se tiennent à l'opposé, loin si le coup vise les proches, près s'il vise les éloignés, sans quitter la zone sûre. Les tanks prennent le premier coup qui vise les plus proches. Les places sont au pas près : apprenez-les avant. Schéma : le coup en cercle.", court: "Votre coup : le premier « proche »"}
+      soin: {long: "Quatre attaques s'enchaînent autour du boss. Piqué fulgurant élargi commence par un cercle : loin, près, loin, près. Piqué fulgurant condensé commence par l'extérieur : près, loin, près, loin. À chaque coup, un cercle tombe aussi sur deux joueurs, tantôt les plus proches du boss, tantôt les plus éloignés. Personne ne doit en prendre deux : ceux dont ce n'est pas le tour se tiennent à l'opposé, loin si le coup vise les proches, près s'il vise les éloignés, sans quitter la zone sûre. Les soigneurs prennent le premier coup qui vise les plus éloignés. Les places sont au pas près : apprenez-les avant. Schéma : le coup en cercle.", court: "Votre coup : le premier « éloigné »"}
+      dps: {long: "Quatre attaques s'enchaînent autour du boss. Piqué fulgurant élargi commence par un cercle : loin, près, loin, près. Piqué fulgurant condensé commence par l'extérieur : près, loin, près, loin. À chaque coup, un cercle tombe aussi sur deux joueurs, tantôt les plus proches du boss, tantôt les plus éloignés. Personne ne doit en prendre deux : ceux dont ce n'est pas le tour se tiennent à l'opposé, loin si le coup vise les proches, près s'il vise les éloignés, sans quitter la zone sûre. Les DPS prennent les troisième et quatrième coups : mêlée pour les plus proches, distance pour les plus éloignés. Les places sont au pas près : apprenez-les avant. Schéma : le coup en cercle.", court: "DPS : troisième et quatrième coups"}
+
+  s-coins:
+    titre: "Le seul quart du ring qui reste"
+    quand: "Élévation d'électrope, première fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28.3, y1: 6.6, x2: 28.3, y2: 93.4, largeur: 43.4}
+        - {forme: bande, x1: 71.7, y1: 50, x2: 71.7, y2: 93.4, largeur: 43.4}
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 28.3, largeur: 21.7}
+      surs: [{x: 61, y: 28, r: 7}, {x: 82, y: 39, r: 7}]
+    consignes:
+      tous: {long: "Élévation d'électrope (Electrope Edge) pose un cube dans chaque coin, et des rayons les frappent. Un cube touché deux fois fera exploser tout son quart du ring ; un cube touché une seule fois, sa seule case. Restez hors des diagonales, où passent les rayons, et repérez les deux cubes touchés une fois. Éclair latéral (Sidewise Spark) supprime l'un des deux : il reste un quart sûr, sauf la case du cube. Regardez enfin les boules autour du boss. Quatre grosses : mettez-vous par paires. Huit petites : écartez-vous. Schéma : exemple.", court: "4 boules : paires. 8 : écartés"}
+
+  s-tank:
+    titre: "Deux coups sur le tank"
+    quand: "Deux fois dans la première partie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Électrochoc vicieux frappe deux fois le tank le long d'une ligne, et le rend plus sensible à la magie. Utilisez une invulnérabilité dans la seconde moitié de l'incantation, pour couvrir aussi l'attaque simple qui suit. Sinon, l'autre tank prend le boss avec Provocation (Provoke), entre les deux coups ou juste après, selon le plan du groupe.", court: "Invincible, ou changez de tank"}
+      soin: {long: "Électrochoc vicieux frappe deux fois le tank le long d'une ligne, et le rend plus sensible à la magie. Restez hors de la ligne et remontez vite le tank.", court: "Hors de la ligne, soignez le tank"}
+      dps: {long: "Électrochoc vicieux frappe deux fois le tank le long d'une ligne, et le rend plus sensible à la magie. Restez hors de la ligne.", court: "Hors de la ligne du tank"}
+
+  s-compte:
+    titre: "Comptez les rayons reçus"
+    quand: "Élévation d'électrope, deuxième fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Chacun reçoit Accumulateur de foudre (Electrical Condenser), court (22 secondes) ou long (42 secondes). Comptez les rayons qui vous touchent : plus il y en a, plus votre explosion sera large. Un porteur de l'effet long ajoute un au total, pour un coup qui viendra plus tard. Cage d'éclairs (Lightning Cage) couvre alors le ring, découpé en cinq cases sur cinq, et laisse une case sûre au milieu d'un bord : les effets longs y vont. Les effets courts explosent ailleurs. Regardez la case sûre. Deux rayons : contre le bord de gauche ou de droite, dans la deuxième case en partant du bord de la case sûre. Trois : dans les deux coins du bord opposé. Tanks et soigneurs d'un côté, DPS de l'autre. Puis la moitié du ring, avec paires ou écart : une paire réunit un effet long et un effet court. La cage revient : les effets longs explosent à leur tour, aux mêmes places, et les autres vont dans la case sûre.", court: "Deux : côtés. Trois : coins d'en face"}
+
+  s-partage:
+    titre: "Cinq coups à partager"
+    quand: "Après la seconde cage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Fulguration vicieuse frappe cinq fois, en partage : tous ensemble, un peu au nord du centre. Réduisez les dégâts et tirez le boss vers le nord, où il va sauter.", court: "Groupés, boss vers le nord"}
+      soin: {long: "Fulguration vicieuse frappe cinq fois, en partage : tous ensemble, un peu au nord du centre. Soignez pendant toute la série.", court: "Groupés, soignez les cinq coups"}
+      dps: {long: "Fulguration vicieuse frappe cinq fois, en partage : tous ensemble, un peu au nord du centre. Restez jusqu'au cinquième coup.", court: "Tous groupés, cinq coups"}
+
+  s-ions:
+    titre: "Prenez la couleur opposée"
+    quand: "Accumulation d'ions"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Accumulation d'ions (Ion Cluster) donne à chacun trois charges, Positron ou Négatron (Negatron). Le canon détruit trois colonnes : courez aussitôt vers la quatrième. Courant d'électrons (Electron Stream) tire ensuite devant et derrière le boss, une couleur de chaque côté. Allez du côté de la couleur opposée à votre charge : le positif est jaune orangé, le négatif bleu ou blanc. Chaque tir donne un effet. Fulgurostatique : contre le boss, un joueur de chaque côté, selon le plan du groupe. Fulguroconduction : au milieu de la case. Suraccumulation de foudre : juste derrière ce joueur, pour être touché par un cône. Le tout trois fois ; les couleurs peuvent changer de côté. Soyez toujours le plus proche du boss au moment du tir, avec une réduction de dégâts.", court: "Couleur opposée, tank devant"}
+      soin: {long: "Accumulation d'ions (Ion Cluster) donne à chacun trois charges, Positron ou Négatron (Negatron). Le canon détruit trois colonnes : courez aussitôt vers la quatrième. Courant d'électrons (Electron Stream) tire ensuite devant et derrière le boss, une couleur de chaque côté. Allez du côté de la couleur opposée à votre charge : le positif est jaune orangé, le négatif bleu ou blanc. Chaque tir donne un effet. Fulgurostatique : contre le boss, un joueur de chaque côté, selon le plan du groupe. Fulguroconduction : au milieu de la case. Suraccumulation de foudre : juste derrière ce joueur, pour être touché par un cône. Le tout trois fois ; les couleurs peuvent changer de côté. Laissez le tank devant vous au moment du tir, et soignez entre deux tirs.", court: "Couleur opposée, derrière le tank"}
+      dps: {long: "Accumulation d'ions (Ion Cluster) donne à chacun trois charges, Positron ou Négatron (Negatron). Le canon détruit trois colonnes : courez aussitôt vers la quatrième. Courant d'électrons (Electron Stream) tire ensuite devant et derrière le boss, une couleur de chaque côté. Allez du côté de la couleur opposée à votre charge : le positif est jaune orangé, le négatif bleu ou blanc. Chaque tir donne un effet. Fulgurostatique : contre le boss, un joueur de chaque côté, selon le plan du groupe. Fulguroconduction : au milieu de la case. Suraccumulation de foudre : juste derrière ce joueur, pour être touché par un cône. Le tout trois fois ; les couleurs peuvent changer de côté. Laissez le tank devant vous au moment du tir.", court: "Couleur opposée, derrière le tank"}
+
+  s-cones:
+    titre: "Les cônes qui alternent"
+    quand: "Quand le boss revient au centre"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 43}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 30, rayon: 43}
+    consignes:
+      tous: {long: "Champ d'éclairs (Fulminous Field) : huit cônes partent du boss, puis huit autres là où c'était sûr, sept fois de suite. Une paire par quart du ring : faites un pas d'un côté, puis de l'autre. Au cinquième coup, les DPS, ou bien les tanks et les soigneurs, reçoivent chacun un cercle. Restez donc à distance de votre partenaire jusque-là. Celui qui n'a rien reçu passe aussitôt devant l'autre, entre lui et le boss : il arrête une large ligne qui le tuerait. Ne cessez pas d'esquiver les cônes. Toute la série se joue deux fois.", court: "Pas touché : devant votre partenaire"}
+
+  s-saut:
+    titre: "Projetés vers le second ring"
+    quand: "Fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Trois coups sur tout le groupe, puis Canon-éclair (Cannonbolt), qui projette tout le monde. Groupez-vous au sud du boss, près de l'axe du ring : vous retomberez sur une seconde plateforme. Gardez vos plus grosses réductions de dégâts pour la suite immédiate.", court: "Au sud du boss, près de l'axe"}
+      soin: {long: "Trois coups sur tout le groupe, puis Canon-éclair (Cannonbolt), qui projette tout le monde. Groupez-vous au sud du boss, près de l'axe du ring : vous retomberez sur une seconde plateforme. Soignez entre les coups, mais gardez de quoi couvrir la suite immédiate.", court: "Au sud du boss, et soignez"}
+      dps: {long: "Trois coups sur tout le groupe, puis Canon-éclair (Cannonbolt), qui projette tout le monde. Groupez-vous au sud du boss, près de l'axe du ring : vous retomberez sur une seconde plateforme. Ne partez pas sur les côtés : vous tomberiez.", court: "Au sud du boss, près de l'axe"}
+
+  s-neuf:
+    titre: "Neuf coups sur tout le groupe"
+    quand: "Dès le début de la seconde partie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Le boss reste maintenant au nord. Il ouvre par neuf coups de suite sur tout le groupe, mortels sans protection. Un tank lance la Transcendance (Limit Break) de niveau 3 vers la fin de l'incantation, pas avant : elle doit couvrir aussi les derniers coups. Ajoutez une ou deux réductions.", court: "Limit Break de tank"}
+      soin: {long: "Le boss reste maintenant au nord. Il ouvre par neuf coups de suite sur tout le groupe, mortels sans protection. Même avec la Transcendance (Limit Break) d'un tank, il faut soigner pendant toute la série.", court: "Soignez pendant les neuf coups"}
+      dps: {long: "Le boss reste maintenant au nord. Il ouvre par neuf coups de suite sur tout le groupe, mortels sans protection. Laissez la Transcendance (Limit Break) à un tank. Lancez vos actions qui affaiblissent le boss ou protègent le groupe.", court: "Limit Break : laissez-la au tank"}
+
+  s-trainees:
+    titre: "Des cercles qui avancent"
+    quand: "Embrasement vicieux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Chaque équipe se serre sur son soigneur, contre le bord ouest ou le bord est : il porte un coup à partager, plusieurs fois de suite. Des cercles fléchés couvrent le ring et avancent. Regardez le bord d'en face : parmi les trois rangées du nord, une seule y a sa flèche tournée vers l'extérieur. Cette même rangée est sûre de votre côté, sans traverser le ring ; celle du sud ne l'est jamais. Entrez-y dès que les premiers cercles explosent, toute l'équipe ensemble et sans vous arrêter. Lancez Sprint.", court: "Même rangée que la flèche sortante"}
+
+  s-special:
+    titre: "Le milieu ou les deux bords"
+    quand: "Spéciale vicieuse, très souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Spéciale vicieuse : une épée de feu tenue au milieu, et les deux colonnes centrales sont frappées : allez sur un bord. De la lumière violette sur les deux côtés du boss, et ce sont les bords qui sont frappés, sur une bonne largeur : allez tout au milieu, près de l'axe. Cette attaque revient juste après beaucoup d'autres : gardez un œil sur le boss.", court: "Épée : bords. Lumière : milieu"}
+
+  s-bombe:
+    titre: "La bombe change de mains"
+    quand: "Bombe sulfurée, deux fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Bombe sulfurée (Mustard Bomb) : deux liens partent du boss, pour les tanks, qui reçoivent un gros coup et une bombe à retardement. Au même moment, quatre des six autres joueurs reçoivent un grand cercle : écartez-vous tous. Les deux qui n'ont rien reçu vont chacun toucher un tank pour prendre sa bombe, puis s'éloignent de tout le monde, à l'avant. Prenez les liens près du boss, loin l'un de l'autre, avec une grosse réduction. Reculez une fois la bombe donnée.", court: "Prenez les liens, donnez la bombe"}
+      soin: {long: "Bombe sulfurée (Mustard Bomb) : deux liens partent du boss, pour les tanks, qui reçoivent un gros coup et une bombe à retardement. Au même moment, quatre des six autres joueurs reçoivent un grand cercle : écartez-vous tous. Les deux qui n'ont rien reçu vont chacun toucher un tank pour prendre sa bombe, puis s'éloignent de tout le monde, à l'avant. Remontez la vie de tous avant et après : ces cercles font très mal.", court: "Pas touché : prenez une bombe"}
+      dps: {long: "Bombe sulfurée (Mustard Bomb) : deux liens partent du boss, pour les tanks, qui reçoivent un gros coup et une bombe à retardement. Au même moment, quatre des six autres joueurs reçoivent un grand cercle : écartez-vous tous. Les deux qui n'ont rien reçu vont chacun toucher un tank pour prendre sa bombe, puis s'éloignent de tout le monde, à l'avant. Si vous n'avez pas reçu de cercle, allez vers le tank prévu par le plan du groupe.", court: "Pas touché : prenez une bombe"}
+
+  s-elements:
+    titre: "Feu ou eau, d'un côté puis de l'autre"
+    quand: "Altération élémentaire"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Altération élémentaire (Aetherial Conversion) charge un côté du boss, puis l'autre, du même élément. Retenez l'ordre : l'attaque part dans cet ordre, parfois bien plus tard. Deux points rouges au sol, à l'ouest et à l'est, marquent les centres. Feu (orange) : un cercle immense autour du premier point, puis du second. Restez tout près du boss, du côté opposé au premier, puis traversez dès qu'il a explosé. Eau (bleu) : vous êtes repoussé. Placez-vous juste à côté du premier point, vers le centre, pour traverser le ring en largeur ; puis de même avec le second. Portée de bras (Arm's Length) et Stoïcisme (Surecast) n'y font rien.", court: "Feu : traversez. Eau : près du point"}
+
+  s-crepuscule:
+    titre: "Quatre doubles, deux par deux"
+    quand: "Diablerie obscure - Crépuscule"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Foudre azur touche très fort tout le groupe et entoure le ring d'un bord mortel : il devient rond. Diablerie obscure - Crépuscule (Twilight Sabbath) : groupez-vous au centre. Deux doubles arrivent et frappent chacun une moitié du ring : repérez le quart libre. Allez-y dès que les grands cercles apparaissent sous vos pieds. Les deux autres doubles laissent un nouveau quart libre, parfois le même. Le boss lance en même temps Spéciale vicieuse : dans ce quart, choisissez l'axe du milieu ou le bord.", court: "Quart libre, puis milieu ou bord"}
+
+  s-minuit:
+    titre: "Huit doubles, quatre par quatre"
+    quand: "Diablerie obscure - Minuit"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Diablerie obscure - Minuit (Midnight Sabbath) : chaque paire garde son quart du ring. Quatre doubles arrivent d'abord, puis quatre autres. Un double ailé frappe tout autour de lui : mettez-vous sous lui. Un double à canon frappe en ligne devant lui : mettez-vous sous l'autre double de votre quart. En même temps, Déflagration dispersée (Scattered Burst) : écartez-vous, puis par paires. Déflagration concentrée (Concentrated Burst) : par paires, puis écartez-vous. Spéciale vicieuse suit, puis de gros dégâts sur tous.", court: "Ailé : dessous. Canon : sous l'autre"}
+
+  s-epees:
+    titre: "L'épée qui reste éteinte"
+    quand: "Tranchant enflammé, puis Pluie d'épées"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Altération élémentaire (Aetherial Conversion) prépare d'abord une attaque pour plus tard : retenez l'ordre. Tranchant enflammé (Flame Slash) détruit le milieu du ring : chaque équipe se range de son côté. Pluie d'épées (Raining Swords) ouvre quatre cercles par côté, un joueur dans chacun. Des épées y restent. Chaîne d'éclairs (Chain Lightning) montre ensuite, quatre fois, trois épées allumées sur quatre : celle qui reste éteinte est l'endroit sûr. Ne regardez que votre côté, l'autre a son propre ordre. Notez les quatre numéros, du nord au sud, puis suivez-les dans l'ordre. Chaque épée n'est sûre qu'une fois. L'attaque de feu ou d'eau retenue au début tombe après, puis une nouvelle Bombe sulfurée (Mustard Bomb). Le boss frappe fort le tank pendant ces déplacements : gardez une réduction.", court: "Notez les 4 épées éteintes"}
+      soin: {long: "Altération élémentaire (Aetherial Conversion) prépare d'abord une attaque pour plus tard : retenez l'ordre. Tranchant enflammé (Flame Slash) détruit le milieu du ring : chaque équipe se range de son côté. Pluie d'épées (Raining Swords) ouvre quatre cercles par côté, un joueur dans chacun. Des épées y restent. Chaîne d'éclairs (Chain Lightning) montre ensuite, quatre fois, trois épées allumées sur quatre : celle qui reste éteinte est l'endroit sûr. Ne regardez que votre côté, l'autre a son propre ordre. Notez les quatre numéros, du nord au sud, puis suivez-les dans l'ordre. Chaque épée n'est sûre qu'une fois. L'attaque de feu ou d'eau retenue au début tombe après, puis une nouvelle Bombe sulfurée (Mustard Bomb). Le tank principal reçoit de gros coups pendant ces déplacements : surveillez-le.", court: "Notez les 4 épées éteintes"}
+      dps: {long: "Altération élémentaire (Aetherial Conversion) prépare d'abord une attaque pour plus tard : retenez l'ordre. Tranchant enflammé (Flame Slash) détruit le milieu du ring : chaque équipe se range de son côté. Pluie d'épées (Raining Swords) ouvre quatre cercles par côté, un joueur dans chacun. Des épées y restent. Chaîne d'éclairs (Chain Lightning) montre ensuite, quatre fois, trois épées allumées sur quatre : celle qui reste éteinte est l'endroit sûr. Ne regardez que votre côté, l'autre a son propre ordre. Notez les quatre numéros, du nord au sud, puis suivez-les dans l'ordre. Chaque épée n'est sûre qu'une fois. L'attaque de feu ou d'eau retenue au début tombe après, puis une nouvelle Bombe sulfurée (Mustard Bomb). En mêlée, n'utilisez pas d'action qui vous fait bondir vers le boss : vous tomberiez.", court: "Notez les 4 épées éteintes"}
+
+  s-aurore:
+    titre: "Attirer un canon ou prendre une tour"
+    quand: "Diablerie obscure - Aurore"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Altération élémentaire (Aetherial Conversion) prépare une attaque pour plus tard : retenez l'ordre. Foudre azur blesse très fort tout le groupe, le ring redevient rond, et chacun reçoit une charge, Positron ou Négatron (Negatron), courte ou longue. Diablerie obscure - Aurore (Sunrise Sabbath) : les charges courtes attirent chacune un canon de la couleur opposée, rayon tourné loin des tours : il existe plusieurs méthodes, mettez-vous d'accord sur une seule. Les charges longues prennent les deux tours, à deux par tour. Les doubles ailés regardent l'endroit où les tours vont apparaître. Spéciale vicieuse, puis on recommence en échangeant les rôles. Feu ou eau arrive ensuite. Tanks et soigneurs : tour du sud ou de l'ouest ; canons cherchés depuis le nord-ouest, dans le sens inverse des aiguilles.", court: "Court : canon. Long : tour sud ou ouest"}
+      soin: {long: "Altération élémentaire (Aetherial Conversion) prépare une attaque pour plus tard : retenez l'ordre. Foudre azur blesse très fort tout le groupe, le ring redevient rond, et chacun reçoit une charge, Positron ou Négatron (Negatron), courte ou longue. Diablerie obscure - Aurore (Sunrise Sabbath) : les charges courtes attirent chacune un canon de la couleur opposée, rayon tourné loin des tours : il existe plusieurs méthodes, mettez-vous d'accord sur une seule. Les charges longues prennent les deux tours, à deux par tour. Les doubles ailés regardent l'endroit où les tours vont apparaître. Spéciale vicieuse, puis on recommence en échangeant les rôles. Feu ou eau arrive ensuite. Tanks et soigneurs : tour du sud ou de l'ouest ; canons cherchés depuis le nord-ouest, dans le sens inverse des aiguilles.", court: "Court : canon. Long : tour sud ou ouest"}
+      dps: {long: "Altération élémentaire (Aetherial Conversion) prépare une attaque pour plus tard : retenez l'ordre. Foudre azur blesse très fort tout le groupe, le ring redevient rond, et chacun reçoit une charge, Positron ou Négatron (Negatron), courte ou longue. Diablerie obscure - Aurore (Sunrise Sabbath) : les charges courtes attirent chacune un canon de la couleur opposée, rayon tourné loin des tours : il existe plusieurs méthodes, mettez-vous d'accord sur une seule. Les charges longues prennent les deux tours, à deux par tour. Les doubles ailés regardent l'endroit où les tours vont apparaître. Spéciale vicieuse, puis on recommence en échangeant les rôles. Feu ou eau arrive ensuite. DPS : tour du nord ou de l'est ; canons cherchés depuis le nord, dans le sens des aiguilles.", court: "Court : canon. Long : tour nord ou est"}
+
+  s-danse:
+    titre: "Quatre entailles, quatre espaces"
+    quand: "Épée dansante, trois fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Épée dansante (Sword Quiver) blesse quatre fois tout le groupe et laisse quatre traits au sol, qui explosent ensuite. Trois ne changent jamais : un du nord au sud et deux en diagonale. Le quatrième barre la rangée du nord, celle du milieu ou celle du sud. Il reste quatre espaces sans trait, deux à l'ouest et deux à l'est : une paire dans chacun, tout contre le bord du ring, pour partager un coup. Revenez au milieu pour les soins. Tout se répète trois fois, et le trait peut changer de rangée. Votre place est la rangée du nord ; si elle est barrée, celle du milieu, collé au bord.", court: "Nord, sinon milieu, contre le bord"}
+      soin: {long: "Épée dansante (Sword Quiver) blesse quatre fois tout le groupe et laisse quatre traits au sol, qui explosent ensuite. Trois ne changent jamais : un du nord au sud et deux en diagonale. Le quatrième barre la rangée du nord, celle du milieu ou celle du sud. Il reste quatre espaces sans trait, deux à l'ouest et deux à l'est : une paire dans chacun, tout contre le bord du ring, pour partager un coup. Revenez au milieu pour les soins. Tout se répète trois fois, et le trait peut changer de rangée. Votre place est la rangée du sud ; si elle est barrée, celle du milieu, collé au bord. Soignez entre deux séries.", court: "Sud, sinon milieu, contre le bord"}
+      dps: {long: "Épée dansante (Sword Quiver) blesse quatre fois tout le groupe et laisse quatre traits au sol, qui explosent ensuite. Trois ne changent jamais : un du nord au sud et deux en diagonale. Le quatrième barre la rangée du nord, celle du milieu ou celle du sud. Il reste quatre espaces sans trait, deux à l'ouest et deux à l'est : une paire dans chacun, tout contre le bord du ring, pour partager un coup. Revenez au milieu pour les soins. Tout se répète trois fois, et le trait peut changer de rangée. Mêlée : rangée du nord. Distance : rangée du sud. Si elle est barrée, celle du milieu, collé au bord.", court: "Mêlée nord, distance sud, sinon milieu"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Après la troisième Épée dansante"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Le boss lance une dernière attaque très longue, qui met tout le groupe à terre, environ treize minutes et demie après le début du combat. Il doit être vaincu avant la fin de l'incantation.", court: "Boss vaincu avant 13 min 30"}
