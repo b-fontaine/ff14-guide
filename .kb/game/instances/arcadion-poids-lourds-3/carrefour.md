@@ -14,7 +14,7 @@ sources:
   - sources/game/instances-arcadion-poids-lourds-3.md#match3-notes
   - sources/game/instances-arcadion-poids-lourds-3.md#match3-normal
   - sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique
-liens: ["game.systemes.raids.carrefour", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.butin-hebdomadaire", "game.systemes.raids.sadique-et-fatal"]
+liens: ["game.systemes.raids.carrefour", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.butin-hebdomadaire", "game.systemes.raids.sadique-et-fatal", "game.instances.arcadion-poids-lourds-1.carrefour"]
 ---
 
 Poids lourds CCA - match 3 (*AAC Heavyweight M3*) est le troisième des quatre combats du dernier palier de l'Arcadion, le raid à 8 joueurs de Dawntrail `[O]`. L'adversaire est The Tyrant. Deux versions, sur le même ring `[O]` :
@@ -38,4 +38,5 @@ Voir aussi :
 
 - [[game.systemes.raids.carrefour]] : les raids en général.
 - [[game.systemes.raids.liste-raids-a-8-recents]] : Éden, Pandæmonium, Arcadion, avec leurs quêtes de départ.
+- [[game.instances.arcadion-poids-lourds-1.carrefour]] : le premier combat du même palier.
 - [[game.systemes.raids.sadique-et-fatal]] : à quoi sert la difficulté sadique.
