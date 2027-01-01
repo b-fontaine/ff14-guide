@@ -1,0 +1,435 @@
+# Quatrième et dernier combat du Purgatoire du Pandæmonium, deuxième palier du raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-purgatoire-4.md (purgatoire4-noms, -notes, -normal, -sadique-1, -sadique-2).
+# SPOILERS : c'est le combat le plus révélateur du palier. Le titre et le nom du boss sont masqués (`titre_revelateur`, `revelateur`).
+# Les quêtes du palier après la première et leur PNJ ne sont pas nommés. Les attaques qui portent un surnom du boss ou qui parlent de
+# lui sont abrégées entre guillemets ou décrites sans être citées (liste dans le fichier de sources, purgatoire4-noms).
+# Carte n5r8/00, la même pour les deux missions et pour les deux parties du sadique (le jeu n'en a pas d'autre ici) : 2048 × 2048,
+# SizeFactor 400, un carré clair centré d'environ 46 unités. Le combat se joue dans un carré de 40 unités (ffxiv_bossmod), seize cases de 10.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage : l'arène va de 10,9 à 89,1, le reste du carré clair est le bord en feu.
+# Centres des cases : 20,7 / 40,2 / 59,8 / 79,3. Bande du milieu : 14 unités (36,3 à 63,7).
+# La taille des zones vient de la feuille Action ; les places des joueurs et les exemples sont indicatifs.
+brouillon: true
+slug: pandaemonium-purgatoire-4
+type: raid
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 883
+    deblocage:
+      - texte: "Le Pandæmonium est une série de raids facultative d'Endwalker, en trois paliers de quatre combats. Elle commence à la Vieille Sharlayan (Old Sharlayan), auprès de Nemjiji, une fois finie l'épopée d'Endwalker telle qu'à sa sortie (6.0). Il faut d'abord finir en normal le premier palier et ses quêtes."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-noms"
+      - {quete: 70171}
+      - texte: "Gagnez en normal les trois premiers combats de ce palier. Une quête mène de l'un à l'autre ; celle qui suit le troisième ouvre celui-ci. Nous ne les nommons pas, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-noms"
+      - texte: "Il faut un niveau d'objet moyen de 585 ou plus. Le combat se joue à 8 et n'a pas de Renforts (Duty Support). On s'y inscrit seul par l'outil de mission (Duty Finder). Ses coffres n'ont plus de limite par semaine depuis le patch 6.3, et sa récompense de victoire depuis le patch 6.38."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Héphaïstos", en: "Hephaistos"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les bases"
+            phases: [n-degats, n-bete, n-tank]
+          - titre: "Les deux transformations"
+            phases: [n-sauts, n-gorgones]
+          - titre: "Flaques de feu et flammes bleues"
+            phases: [n-flaques, n-serpents-feu, n-flammes]
+          - titre: "La suite du combat"
+            phases: [n-melange]
+
+  sadique:
+    mission: 884
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Nemjiji, au Labyrinthos."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-noms"
+      - texte: "On s'inscrit par l'outil de mission (Duty Finder) depuis le patch 6.4, avec un niveau d'objet moyen de 610 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici. Depuis le patch 6.38, il n'y a plus de limite par semaine et l'on peut aller directement à ce combat. Depuis le patch 6.5, l'Écho augmente de 20 % vos points de vie, vos dégâts et vos soins."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Héphaïstos", en: "Hephaistos"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : les bases et les deux formes"
+            phases: [s-groupe, s-retenir, s-tank, s-sauts, s-gorgones]
+          - titre: "Première partie : copies et flaques"
+            phases: [s-copies, s-coin, s-flaques]
+          - titre: "Première partie : les deux formes, en plus dur"
+            phases: [s-gorgones-2, s-sauts-2, s-limite]
+          - titre: "Seconde partie : le début"
+            phases: [s2-tank, s2-marques, s2-feu-glace, s2-lettres, s2-tours, s2-cendres]
+          - titre: "Seconde partie : la fin"
+            phases: [s2-inverse, s2-lettres-2, s2-copies, s2-oiseau, s2-lumieres, s2-limite]
+
+phases:
+  n-degats:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    consignes:
+      tank: {long: "Flammes de la création (Genesis of Flame) touche tout le groupe : impossible à esquiver. Le bord de l'arène prend feu au premier coup et reste en feu : on ne tombe pas, mais le toucher brûle fort. Réduisez les dégâts du groupe si vous le pouvez, et gardez le boss au centre.", court: "Dégâts sur tous ; loin du feu au bord"}
+      soin: {long: "Flammes de la création (Genesis of Flame) touche tout le groupe : impossible à esquiver. Le bord de l'arène prend feu au premier coup et reste en feu : on ne tombe pas, mais le toucher brûle fort. Soignez aussitôt, et surveillez ceux qui ont touché le bord.", court: "Soignez tous ; loin du feu au bord"}
+      dps: {long: "Flammes de la création (Genesis of Flame) touche tout le groupe : impossible à esquiver. Le bord de l'arène prend feu au premier coup et reste en feu : on ne tombe pas, mais le toucher brûle fort. Les soigneurs s'en occupent : restez loin du bord.", court: "Dégâts sur tous ; loin du feu au bord"}
+
+  n-bete:
+    titre: "Serpent : les côtés. Oiseau : le milieu"
+    quand: "Trois fois de suite, puis très souvent"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 27.3}
+      surs: [{x: 23.6, y: 50, r: 8}, {x: 76.4, y: 50, r: 8}]
+    consignes:
+      tous: {long: "Bête enflammée (Sunforge) fait apparaître un animal de feu autour du boss. Un serpent : il brûle une bande au milieu, devant et derrière le boss, allez à gauche ou à droite. Un oiseau : il brûle les deux côtés, restez dans la bande du milieu, devant ou derrière le boss. Des lignes sombres au sol marquent les limites exactes. Schéma : le serpent ; pour l'oiseau, c'est l'inverse.", court: "Serpent : côtés. Oiseau : milieu"}
+
+  n-tank:
+    titre: "Le coup lourd en ligne"
+    quand: "Après les animaux de feu, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 10.9, largeur: 9.8}
+      roles: {tank: [[50, 36]], soin: [[42, 64], [58, 64]], dps: [[38, 56], [62, 56], [46, 70], [54, 70]]}
+    consignes:
+      tank: {long: "Serpent-canon (Flameviper) frappe fort le tank que le boss vise, et tous ceux qui sont sur la même ligne. Tournez le boss dos au groupe et utilisez une réduction de dégâts. Le coup vous fait ensuite saigner quelques secondes.", court: "Boss dos au groupe ; réduction"}
+      soin: {long: "Serpent-canon (Flameviper) frappe fort le tank que le boss vise, et tous ceux qui sont sur la même ligne. Ne restez pas devant le boss. Soignez le tank après le coup : il saigne encore quelques secondes.", court: "Pas devant le boss ; soignez le tank"}
+      dps: {long: "Serpent-canon (Flameviper) frappe fort le tank que le boss vise, et tous ceux qui sont sur la même ligne. Ne restez pas devant le boss.", court: "Pas devant le boss"}
+
+  n-sauts:
+    titre: "À quatre pattes : poussé d'un côté à l'autre"
+    quand: "Quand le boss passe à quatre pattes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      objets: [{x: 89, y: 50, etiquette: "1"}, {x: 50, y: 89, etiquette: "2"}]
+      fleches: [[57, 30, 76, 30], [83, 50, 45, 50]]
+    consignes:
+      tous: {long: "Mutation corporelle (Reforged Reflection) change le boss. S'il prend quatre pattes, regardez bien les marques de Pas ardents (Blazing Footfalls) : d'abord une ligne qui traverse l'arène, puis des marques sur les bords, deux ou trois selon le moment. Retenez leur ordre. La course le long de la ligne vous pousse vers le côté ; chaque saut vous pousse ensuite loin de la marque. Commencez juste à côté de la ligne, du côté de la première marque. Puis tenez-vous tout près de chaque marque, côté centre : vous finirez vers le milieu, sans toucher le feu du bord. D'après le Console Games Wiki, les actions qui annulent un recul ne marchent pas ici. Cabrage ravageur (Rearing Rampage) blesse ensuite tout le groupe. Schéma : exemple, avec les marques à l'est puis au sud.", court: "Près de chaque marque, dans l'ordre"}
+
+  n-gorgones:
+    titre: "Des serpents : ne regardez pas, puis tuez"
+    quand: "Quand des serpents poussent à ses bras"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    consignes:
+      tank: {long: "Si des serpents sortent de ses bras, deux yeux tournent sous le sol, puis s'arrêtent : deux gorgones en sortent. Ne les regardez pas à ce moment-là : tournez le dos, sinon vous êtes changé en pierre. Il faut ensuite les vaincre toutes les deux avant la fin de leur longue incantation, Gorgonéion (Gorgoneion). Pendant ce temps, le boss se tourne vers un joueur au hasard et tire une large bande droit devant lui : sortez-en, elle tue. Prenez une gorgone par tank. Une fois les deux vaincues, une grosse attaque touche tout le groupe.", court: "Dos tourné, puis une gorgone chacun"}
+      soin: {long: "Si des serpents sortent de ses bras, deux yeux tournent sous le sol, puis s'arrêtent : deux gorgones en sortent. Ne les regardez pas à ce moment-là : tournez le dos, sinon vous êtes changé en pierre. Il faut ensuite les vaincre toutes les deux avant la fin de leur longue incantation, Gorgonéion (Gorgoneion). Pendant ce temps, le boss se tourne vers un joueur au hasard et tire une large bande droit devant lui : sortez-en, elle tue. Une fois les deux vaincues, une grosse attaque touche tout le groupe : préparez vos soins.", court: "Dos tourné ; gros soins à la fin"}
+      dps: {long: "Si des serpents sortent de ses bras, deux yeux tournent sous le sol, puis s'arrêtent : deux gorgones en sortent. Ne les regardez pas à ce moment-là : tournez le dos, sinon vous êtes changé en pierre. Il faut ensuite les vaincre toutes les deux avant la fin de leur longue incantation, Gorgonéion (Gorgoneion). Pendant ce temps, le boss se tourne vers un joueur au hasard et tire une large bande droit devant lui : sortez-en, elle tue. Attaquez les gorgones avant le boss, l'une après l'autre.", court: "Dos tourné, puis tuez les gorgones"}
+
+  n-flaques:
+    titre: "Quatre explosions : tous au centre"
+    quand: "Quadruple tempête enflammée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 20.7, y: 20.7, r: 14}
+        - {forme: cercle, x: 79.3, y: 20.7, r: 14}
+        - {forme: cercle, x: 20.7, y: 79.3, r: 14}
+        - {forme: cercle, x: 79.3, y: 79.3, r: 14}
+      surs: [{x: 50, y: 50, r: 8}]
+    consignes:
+      tous: {long: "Quadruple tempête enflammée (Fourfold Fires) tombe dans les quatre coins. Plus on en est près, plus elle fait mal : groupez-vous au centre, où l'on perd quand même de la vie. Il reste ensuite une flaque de feu dans chaque coin : elles servent à l'attaque suivante. La taille des cercles du schéma est indicative.", court: "Tous au centre, loin des coins"}
+
+  n-serpents-feu:
+    titre: "Les flaques explosent deux par deux"
+    quand: "Juste après les quatre explosions"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 20.7, y: 20.7, r: 44.9}
+        - {forme: cercle, x: 79.3, y: 79.3, r: 44.9}
+      surs: [{x: 82, y: 18, r: 6}, {x: 18, y: 82, r: 6}]
+    consignes:
+      tous: {long: "Serpents de flammes ascendants (Chthonic Vent) : le boss se relie à deux flaques, et chacune explose en un cercle immense. Un serpent de feu saute ensuite de chaque flaque vers une autre, qui explose à son tour. Suivez les serpents des yeux : les flaques où ils retombent sont les prochaines. Deux flaques du même côté : allez au milieu du côté opposé. Deux flaques en diagonale : allez dans un des deux autres coins, sans toucher le feu du bord. Schéma : le cas en diagonale.", court: "Loin des flaques où ils retombent"}
+
+  n-flammes:
+    titre: "Des lignes bleues se dessinent au sol"
+    quand: "Boutefeux magiques"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 89.1, largeur: 58.6}
+      surs: [{x: 20.7, y: 50, r: 7}]
+      fleches: [[40, 84, 70, 84]]
+    consignes:
+      tous: {long: "Boutefeux magiques (Volcanic Torches) : des flammes bleues courent le long des lignes du sol. Tout ce qu'elles entourent explose, et cela tue. Les trois quarts de l'arène sont pris ; il ne reste qu'une bande libre contre un bord. Attendez au centre, regardez de quel côté les flammes tournent, et partez du côté opposé. La fois d'après, « Brasier » pose en plus un cercle sur des joueurs : trouvez d'abord la bande libre, puis écartez-vous le long de celle-ci. Schéma : les flammes tournent vers la droite, la bande libre est à gauche.", court: "À l'opposé des flammes, puis écartés"}
+
+  n-melange:
+    titre: "Les mêmes attaques, deux à la fois"
+    quand: "Dans la suite du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 10.9, x2: 20.7, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 79.3, y1: 10.9, x2: 79.3, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 20.7, x2: 89.1, y2: 20.7, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 79.3, x2: 89.1, y2: 79.3, largeur: 19.5}
+      surs: [{x: 50, y: 50, r: 8}]
+    consignes:
+      tous: {long: "Le combat reprend les mêmes attaques en les mélangeant. Quand les serpents reviennent à ses bras, quatre copies du boss brûlent les quatre bords de l'arène : restez au centre, le dos tourné aux yeux. Les flammes bleues peuvent s'y ajouter, ainsi qu'aux flaques qui explosent. Traitez une chose après l'autre, dans l'ordre où elles arrivent. À quatre pattes, le boss fait cette fois trois sauts. Ensuite, tout se répète jusqu'à la victoire. Schéma : les quatre bords qui brûlent.", court: "Au centre ; une chose après l'autre"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    consignes:
+      tous: {long: "Le sadique est difficile et se joue en deux parties : venez avec un groupe préparé. Décidez d'avance de la place de chacun autour du boss, de quatre paires (un tank ou un soigneur avec un DPS) et de deux équipes de quatre (un tank, un soigneur, deux DPS). Le jeu vise souvent un camp entier : les quatre DPS, ou les tanks et les soigneurs. Le feu du bord tue maintenant d'un coup. Le combat demande aussi de retenir : plusieurs attaques sont annoncées bien avant de partir. Un joueur peut se charger de les rappeler dans la discussion.", court: "Votre place, votre paire, votre équipe"}
+
+  s-retenir:
+    titre: "À deux ou seul : retenez-le"
+    quand: "Dès la première attaque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 10.9, x2: 20.7, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 79.3, y1: 10.9, x2: 79.3, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 50, y1: 30.5, x2: 50, y2: 69.5, largeur: 39}
+      surs: [{x: 40.2, y: 20.7, r: 6}, {x: 59.8, y: 20.7, r: 6}, {x: 40.2, y: 79.3, r: 6}, {x: 59.8, y: 79.3, r: 6}]
+    consignes:
+      tous: {long: "Le boss annonce une attaque qui partira plus tard. Tetrabrasier conceptuel (Conceptual Tetraflare) : vous vous grouperez par paires. Octobrasier conceptuel (Conceptual Octaflare) : chacun seul. Les flammes bleues arrivent d'abord : dans chaque quart de l'arène, une seule case sur quatre reste libre, et jamais celle du coin. Regardez où les flammes tournent. Pendant qu'elles courent, lisez déjà l'animal de feu (serpent : les côtés ; oiseau : le milieu). Dès que les cases ont explosé, courez à sa zone sûre, par paires ou seul, selon ce que vous avez retenu : il reste environ deux secondes, et les deux attaques tombent ensemble. Schéma : un exemple de cases libres.", court: "Case libre, animal, puis à 2 ou seul"}
+
+  s-tank:
+    titre: "Deux coups, deux échanges"
+    quand: "Après l'ouverture, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    consignes:
+      tank: {long: "Serpent-canon (Flameviper) frappe deux fois de suite, et chaque coup rend le tank touché très fragile pendant quelques secondes. L'autre tank utilise Provocation (Provoke) pendant l'incantation et prend le deuxième coup. Le premier reprend le boss aussitôt après, avec Provocation lui aussi, car les attaques normales suivent. Grosse réduction de dégâts à chacun ; une invulnérabilité ne suffit pas, d'après le Console Games Wiki.", court: "Échange, puis reprise ; réductions"}
+      soin: {long: "Serpent-canon (Flameviper) frappe deux fois de suite, et chaque coup rend le tank touché très fragile pendant quelques secondes. Les tanks échangent leur place deux fois. Soignez les deux, et restez hors de la ligne.", court: "Soignez les deux tanks ; hors de ligne"}
+      dps: {long: "Serpent-canon (Flameviper) frappe deux fois de suite, et chaque coup rend le tank touché très fragile pendant quelques secondes. Les tanks échangent leur place deux fois. Restez hors de la ligne.", court: "Restez hors de la ligne"}
+
+  s-sauts:
+    titre: "Retenez votre numéro, de 1 à 4"
+    quand: "Première fois à quatre pattes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      objets: [{x: 69.5, y: 30.5, etiquette: "1, 3"}, {x: 50, y: 50, etiquette: "2, 4"}, {x: 69.5, y: 50, etiquette: "attente"}]
+    consignes:
+      tank: {long: "Dès qu'il passe à quatre pattes, le boss repousse tout le monde depuis le centre : annulez le recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Cabrage ravageur (Rearing Rampage) frappe ensuite quatre fois tout le groupe. À chaque fois, un cercle éclate sur deux joueurs : restez écartés, chacun à sa place, et retenez votre numéro, de 1 à 4. Piétinement mortel (Stomp Dead) suit : le boss saute quatre fois sur le joueur le plus éloigné, et le coup se partage à deux, dans l'ordre des numéros. Les 1 vont à un angle du carré central, les 2 au centre, les autres attendent à côté. Après le premier saut, les 3 remplacent les 1 ; après le deuxième, les 4 remplacent les 2. Prendre le coup d'un autre numéro peut vous tuer. Ces coups sont physiques : gardez vos réductions de dégâts personnelles pour ce moment. Schéma : un placement courant.", court: "Votre numéro : 1-3 à l'angle, 2-4 milieu"}
+      soin: {long: "Dès qu'il passe à quatre pattes, le boss repousse tout le monde depuis le centre : annulez le recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Cabrage ravageur (Rearing Rampage) frappe ensuite quatre fois tout le groupe. À chaque fois, un cercle éclate sur deux joueurs : restez écartés, chacun à sa place, et retenez votre numéro, de 1 à 4. Piétinement mortel (Stomp Dead) suit : le boss saute quatre fois sur le joueur le plus éloigné, et le coup se partage à deux, dans l'ordre des numéros. Les 1 vont à un angle du carré central, les 2 au centre, les autres attendent à côté. Après le premier saut, les 3 remplacent les 1 ; après le deuxième, les 4 remplacent les 2. Prendre le coup d'un autre numéro peut vous tuer. Ces coups sont physiques et s'enchaînent : boucliers avant, soins entre chaque. Schéma : un placement courant.", court: "Votre numéro : 1-3 à l'angle, 2-4 milieu"}
+      dps: {long: "Dès qu'il passe à quatre pattes, le boss repousse tout le monde depuis le centre : annulez le recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Cabrage ravageur (Rearing Rampage) frappe ensuite quatre fois tout le groupe. À chaque fois, un cercle éclate sur deux joueurs : restez écartés, chacun à sa place, et retenez votre numéro, de 1 à 4. Piétinement mortel (Stomp Dead) suit : le boss saute quatre fois sur le joueur le plus éloigné, et le coup se partage à deux, dans l'ordre des numéros. Les 1 vont à un angle du carré central, les 2 au centre, les autres attendent à côté. Après le premier saut, les 3 remplacent les 1 ; après le deuxième, les 4 remplacent les 2. Prendre le coup d'un autre numéro peut vous tuer. Ces coups sont physiques : au corps à corps, Restreinte (Feint) aide beaucoup. Schéma : un placement courant.", court: "Votre numéro : 1-3 à l'angle, 2-4 milieu"}
+
+  s-gorgones:
+    titre: "Un regard pour figer, un poison pour tuer"
+    quand: "Première fois avec les serpents"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    consignes:
+      tous: {long: "Sortez d'abord du cercle du boss : il frappe autour de lui et tue. Malédiction de gorgone (Gorgomanteia) donne ensuite deux informations à chacun. Première ou Deuxième cible : votre tour. Œil pétrifiant ou venin reptilien : votre rôle. Deux gorgones sortent du sol : ne les regardez pas à cet instant. Puis, à votre tour : avec l'œil, tournez-vous vers votre gorgone avant la fin du compte à rebours, un petit cône la change en pierre. Avec le venin, attendez qu'elle soit en pierre, puis collez-vous à elle : votre poison la détruit. Deux autres gorgones apparaissent juste à ce moment : détournez encore les yeux. Le même travail revient à l'autre camp. Une grosse attaque touche enfin tout le groupe. Décidez avant le combat qui prend quelle gorgone.", court: "Œil : figez. Venin : sur la pierre"}
+
+  s-copies:
+    titre: "Quatre copies aux quatre côtés"
+    quand: "Entre les deux formes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 23.6, y1: 10.9, x2: 23.6, y2: 89.1, largeur: 25.4}
+        - {forme: bande, x1: 76.4, y1: 10.9, x2: 76.4, y2: 89.1, largeur: 25.4}
+        - {forme: bande, x1: 10.9, y1: 50, x2: 89.1, y2: 50, largeur: 27.3}
+      surs: [{x: 50, y: 23.6, r: 8}, {x: 50, y: 76.4, r: 8}]
+    consignes:
+      tous: {long: "Une copie du boss apparaît de chaque côté. La première fois, l'une appelle l'oiseau, l'autre le serpent. Cherchez l'oiseau : la zone sûre est de son côté et du côté d'en face. Une équipe à chaque bout, écartés. Un cercle éclate alors sur un camp entier, les quatre DPS ou les quatre tanks et soigneurs. Aussitôt après, une ligne part sur les quatre joueurs les plus proches : ceux qui n'ont pas eu de cercle s'avancent juste à l'intérieur du cercle du boss, en X, sur les diagonales, sans aller sous lui ; les autres reculent entre les lignes. Ensuite, deux copies appellent le même animal. Deux oiseaux : au milieu. Deux serpents : dans les quatre coins. Tetrabrasier (Tetraflare) : par paires. Vipère élancée (Nest of Flamevipers) : une ligne sur chacun, tous écartés. Schéma : oiseau au nord ou au sud.", court: "Côté oiseau ; sans cercle : au boss"}
+
+  s-coin:
+    titre: "Un seul coin libre"
+    quand: "Juste après les copies"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 89.1, largeur: 58.6}
+        - {forme: bande, x1: 20.7, y1: 30.5, x2: 20.7, y2: 89.1, largeur: 19.5}
+      surs: [{x: 20.7, y: 20.7, r: 7}]
+      fleches: [[24, 84, 50, 84]]
+    consignes:
+      tous: {long: "Les flammes bleues couvrent toute l'arène, sauf une case dans un coin. Regardez le coin sud-ouest. Les flammes l'atteignent et tournent vers l'est : allez au nord-ouest. Elles tournent vers le nord : allez au sud-est. Elles viennent des deux côtés et le ferment : allez au nord-est. Elles ne l'entourent pas : c'est lui le coin libre. En bref : à l'opposé du virage. Flammes de la création (Genesis of Flame) suit aussitôt : restez groupés dans le coin pour les soins. Schéma : les flammes tournent vers l'est.", court: "Regardez le sud-ouest ; à l'opposé"}
+
+  s-flaques:
+    titre: "Trois explosions, une attaque retenue"
+    quand: "Après les deux premières formes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 20.7, y: 20.7, r: 44.9}
+        - {forme: cercle, x: 20.7, y: 79.3, r: 44.9}
+      surs: [{x: 79.3, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Le boss annonce encore une attaque pour plus tard, par paires ou chacun seul : retenez-la. Tous au centre pour les quatre explosions des coins. Deux flaques se mettent à bouillir et explosent, puis les serpents de feu sautent deux fois vers d'autres flaques. Première et troisième explosions : n'importe quelle zone sûre. Deuxième : Tetrabrasier (Tetraflare) ou Octobrasier (Octaflare) tombe en même temps. Gagnez la zone sûre de votre équipe, puis mettez-vous par paires ou seul. Si deux coins opposés sont sûrs, une équipe va toujours à l'ouest, l'autre à l'est. Après la troisième, courez à votre place : l'animal de feu et l'attaque retenue tombent ensemble. Le double coup sur les tanks suit. Schéma : deux flaques du même côté.", court: "2e explosion : par équipe, à 2 ou seul"}
+
+  s-gorgones-2:
+    titre: "Quatre gorgones : gardez-en deux"
+    quand: "Deuxième fois avec les serpents"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 10.9, x2: 20.7, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 79.3, y1: 10.9, x2: 79.3, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 20.7, x2: 89.1, y2: 20.7, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 79.3, x2: 89.1, y2: 79.3, largeur: 19.5}
+      surs: [{x: 50, y: 50, r: 10}]
+    consignes:
+      tous: {long: "Sortez du cercle du boss, puis lisez vos effets : tout le monde a un œil et un venin, mais pas dans le même ordre selon le camp. Quatre gorgones apparaissent ensemble, et les bords de l'arène brûlent : restez dans les quatre cases du centre, chacun à une place fixe entre deux gorgones, les yeux vers l'extérieur et pas sur elles. À votre tour d'œil, figez la plus proche. Votre venin ne doit toucher ni gorgone ni joueur : ne bougez pas. Une copie du boss détruit ensuite deux gorgones, celles de sa ligne. Une équipe rejoint chacune des deux qui restent. Lueur pétrifiante : passez juste derrière elle, côté bord, collé à elle, pour que la pierre cache votre lumière aux autres. Poison insidieux et les deux joueurs sans rien : serrés devant elle, côté centre. Le poison se partage ainsi à quatre, lueur comprise, et la détruit. Schéma : les bords qui brûlent.", court: "Lueur : derrière. Les autres : devant"}
+
+  s-sauts-2:
+    titre: "Quatre marques à retenir"
+    quand: "Deuxième fois à quatre pattes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    schema:
+      objets: [{x: 89, y: 50, etiquette: "2"}, {x: 50, y: 11, etiquette: "4"}]
+      dangers:
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 27.3}
+      surs: [{x: 67, y: 40, r: 3}, {x: 67, y: 60, r: 3}]
+      fleches: [[70, 50, 84, 50]]
+    consignes:
+      tous: {long: "Annulez le premier recul, comme la première fois. Le boss se tourne vers le nord ou le sud et y saute. Impact quadrupède (Quadrupedal Impact) repousse très loin : allez tout près de l'endroit où il saute. Écrasement quadrupède (Quadrupedal Crush) fait un cercle immense : allez au bord opposé. Le boss annonce ensuite un partage, à deux ou par équipe : retenez-le. Pas ardents (Blazing Footfalls) montre enfin quatre marques : une course du nord au sud, un saut à l'est ou à l'ouest, une course d'est en ouest, un saut au nord ou au sud. L'un des deux sauts repousse, l'autre écrase. Chaque course tue au milieu et pousse vers les côtés, juste derrière la ligne sombre : laissez-vous pousser vers la bonne place, près d'un saut qui repousse, loin d'un saut qui écrase. Le partage tombe juste après la première course : ne bougez pas avant. À la fin, des flammes bleues ne laissent qu'une bande libre, à l'est ou à l'ouest ; si le dernier saut repousse, laissez-vous pousser vers elle. Schéma : premier saut à l'est, qui repousse, dernier au nord, qui écrase.", court: "Repousse : près. Écrase : loin"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Après un peu moins de huit minutes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-1"
+    consignes:
+      tous: {long: "Après la quatrième transformation vient une dernière attaque sur tout le groupe. Le boss devient ensuite impossible à toucher et tue tout le monde, sauf si sa vie est passée sous la moitié. Dans ce cas, la seconde partie commence, dans la même arène. D'après le Console Games Wiki, une défaite vous ramène alors au début de cette seconde partie.", court: "Sous la moitié de sa vie avant la fin"}
+
+  s2-tank:
+    titre: "Les deux tanks ensemble, puis séparés"
+    quand: "Du début à la dernière phase"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tank: {long: "Le boss reste au nord, et l'on joue surtout dans la moitié nord de l'arène. Ses attaques normales tuent un tank seul : restez collés tous les deux devant lui pour partager, avec une réduction de dégâts. Pendant « Miracle ténébreux », séparez-vous, loin du groupe : un cercle éclate sur chacun. Recollez-vous aussitôt après. Une invulnérabilité permet à un seul tank de prendre son cercle et les attaques normales qui suivent. Aion pur (Aioniopyr) touche tout le groupe et le fait saigner.", court: "Collés ; écartés pour le gros coup"}
+      soin: {long: "Le boss reste au nord, et l'on joue surtout dans la moitié nord de l'arène. Ses attaques normales frappent les deux tanks ensemble, puis « Miracle ténébreux » pose un gros cercle sur chacun : restez loin d'eux et soignez-les. Aion pur (Aioniopyr) touche tout le groupe et le fait saigner une dizaine de secondes : soignez longtemps.", court: "Loin des tanks ; soins continus"}
+      dps: {long: "Le boss reste au nord, et l'on joue surtout dans la moitié nord de l'arène. Ses attaques normales frappent les deux tanks ensemble, puis « Miracle ténébreux » pose un gros cercle sur chacun : restez loin d'eux, en arrière. Aion pur (Aioniopyr) touche tout le groupe et le fait saigner.", court: "Loin des deux tanks"}
+
+  s2-marques:
+    titre: "Deux joueurs à ne jamais toucher"
+    quand: "Description rituelle"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Description rituelle (Natural Alignment) marque deux joueurs du même camp. Ils perdent de la vie sans arrêt, et toute autre attaque qui les touche tue le groupe. Marqué : allez tout au nord, sans toucher le feu, et restez à l'écart des six autres. « Brasier » pose d'abord un cercle au sol sous chacun, marqués compris : sortez-en tous, droit vers votre place, car la première jauge part au même moment. Deux jauges apparaissent au-dessus d'un marqué ; celle qui se remplit le plus vite part la première. Symbole de partage : les six se groupent. Symbole de cercle : les six s'écartent, un par case. La deuxième part en même temps qu'un feu sur une moitié de l'arène, du côté du bras en feu du boss : tout le monde, marqués aussi, passe de l'autre côté.", court: "Marqué : au nord. Lisez la jauge"}
+
+  s2-feu-glace:
+    titre: "La flamme et le flocon"
+    quand: "Juste après, avec des copies au bord"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    schema:
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 59.8, x2: 89.1, y2: 59.8, largeur: 58.6}
+      objets: [{x: 50, y: 20.7, etiquette: "marqués"}]
+      surs: [{x: 24, y: 13.5, r: 2.5}, {x: 24, y: 28, r: 2.5}, {x: 77, y: 20.7, r: 2.5}]
+    consignes:
+      tous: {long: "Des copies du boss brûlent toutes les rangées sauf une : la première ou la deuxième en partant du nord. Ensuite, c'est l'autre. Les deux marqués se tiennent au milieu de la rangée libre, tanks et soigneurs d'un côté, DPS de l'autre. Lisez la jauge la plus rapide. Flamme : les trois joueurs les plus loin des marqués sont visés, et chaque coup se partage à deux ; dans chaque paire, l'un se met donc un peu plus loin que l'autre, et c'est lui qui est visé. Flocon : les deux joueurs les plus proches sont visés, et chaque coup se partage à trois. Comme un camp a deux marqués, un joueur du camp complet traverse pour le flocon : choisissez-le d'avance, un tank et un DPS de mêlée. Du côté où vous êtes quatre, à la flamme, les deux paires s'écartent bien l'une de l'autre : l'une en haut de la rangée, l'autre en bas. Ne laissez aucun cercle toucher un marqué. Schéma : première rangée libre ; flamme, avec trois paires.", court: "Flamme : par 2, loin. Flocon : par 3"}
+
+  s2-lettres:
+    titre: "Les lettres : à chacun son coin"
+    quand: "Manipulation conceptuelle, première fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Manipulation conceptuelle (High Concept) blesse très fort tout le groupe, puis donne un effet à chacun. Concept immature α, β ou γ : au bout du compte à rebours, court ou long, une explosion immense part de vous et donne votre lettre à ceux qu'elle touche. Une seule lettre par joueur, sinon tout le groupe meurt. Lettre courte : allez à l'endroit prévu pour votre lettre, loin de tous. Le dernier côté de l'arène accueille les cinq autres. Concepts adverses multiples : partage à deux, avec le α long. Concept adverse puissant : partage à trois, avec le β long et le γ long. Les deux groupes restent séparés.", court: "Lettre courte : seul. Longue : partage"}
+
+  s2-tours:
+    titre: "Mariez les lettres, prenez les tours"
+    quand: "Juste après les lettres"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Deux tours de la même couleur apparaissent, au nord et au sud. Il faut y entrer avec la bonne créature, que deux joueurs créent en se collant deux secondes. Verte : α et β. Violette : β et γ. Bleue : α et γ. Jamais deux lettres pareilles cette fois. Le boss brûle une moitié de l'arène au même moment : prenez la tour par son côté sûr. Ensuite, les lettres longues explosent à leur tour : la lettre restée seule reprend sa place, et les deux joueurs du partage vont chacun avec une des deux autres, pour avoir trois paires. Les deux qui viennent de prendre une tour vont au dernier côté, espacés l'un de l'autre, loin des explosions et de toute lettre. Quatre tours d'une seule couleur s'alignent du nord au sud. Les porteurs des lettres longues se marient entre eux à un bout, les trois autres à l'autre bout : convenez-en avant. Qui n'a rien à faire reste loin de tous jusqu'à Effacement conceptuel (Deconceptualize).", court: "Vert : αβ. Violet : βγ. Bleu : αγ"}
+
+  s2-cendres:
+    titre: "Frappés par deux, tours par deux"
+    quand: "Cendrage universel"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Cendrage universel (Limitless Desolation) frappe les joueurs deux par deux, un de chaque camp, en quatre fois. Tanks et soigneurs à gauche, DPS à droite, chacun sur sa place : ne bougez pas avant d'avoir été touché. Retenez votre tour. Juste après votre coup, deux tours apparaissent, une de chaque côté, dans les trois premières rangées : la vôtre, et elle explosera dans le même ordre. Approchez-vous en suivant les lignes du sol. Un grand cercle se pose sous vous peu avant : attendez qu'il apparaisse à un croisement de lignes, puis entrez dans votre tour. Une tour vide tue presque tout le groupe.", court: "Touché, cercle aux lignes, puis tour"}
+
+  s2-inverse:
+    titre: "L'un des deux ment, ou les deux"
+    quand: "Description rituelle, deuxième fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Les deux marques reviennent, avec Inversion magique (Inverse Magicks) sur un marqué ou sur les deux. Qui porte cet effet fait l'inverse de ce que montre sa jauge : le partage devient l'écart, la flamme devient le flocon. Le marqué concerné le signale, par exemple en se décalant d'un côté convenu. Cette fois, tout se joue dans une seule rangée libre, la première ou la deuxième en partant du nord, et elle change entre deux attaques. Marqués : restez en haut de la rangée, sans toucher le feu, pour le partage et l'écart, au milieu pour la flamme et le flocon. À la fin, le boss brûle une moitié de l'arène.", court: "Inversion : faites le contraire"}
+
+  s2-lettres-2:
+    titre: "Les lettres, et deux joueurs sans rien"
+    quand: "Manipulation conceptuelle, deuxième fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Les lettres courtes vont à leur place. Concept adverse simple : restez seul. Concepts adverses multiples : partagez avec la lettre longue qui n'a pas d'autre effet. Les deux joueurs sans rien se mettent avec le α court pour recevoir sa lettre, s'éloignent aussitôt de lui, puis se collent l'un à l'autre : ils créent la créature rouge. C'est la seule fois où l'on marie deux lettres pareilles. Elle les blesse sans arrêt : soignez-les. Deux tours, bleues ou violettes, se prennent comme avant, du côté que le boss ne brûle pas. Ensuite, les lettres longues explosent à leur tour. La lettre restée seule retourne à sa place de départ et reprend la même lettre, jamais une autre. Les quatre joueurs qui ont une créature vont au dernier côté de l'arène, loin des explosions et de toute lettre, et bien espacés entre eux : deux créatures qui se touchent tuent le groupe.", court: "Sans rien : avec α, puis tous les deux"}
+
+  s2-copies:
+    titre: "Quatre tours au centre, quatre copies au bord"
+    quand: "Juste après les lettres longues"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    schema:
+      objets: [{x: 40.2, y: 40.2, etiquette: "tour"}, {x: 59.8, y: 40.2, etiquette: "tour"}, {x: 59.8, y: 59.8, etiquette: "tour"}, {x: 40.2, y: 59.8, etiquette: "tour"}]
+      fleches: [[50, 14, 79, 14], [79, 14, 79, 38], [86, 50, 86, 79], [86, 79, 62, 79], [50, 86, 21, 86], [21, 86, 21, 62], [14, 50, 14, 21], [14, 21, 38, 21]]
+    consignes:
+      tous: {long: "Quatre tours entourent le centre, dont deux vertes. α long et β long se marient pour les vertes ; le γ long et la lettre restante, pour les deux autres. Pendant ce temps, une copie du boss se place à chaque bord et vise le joueur le plus proche. Les quatre joueurs qui ont déjà une créature vont chacun devant une copie, sans toucher le feu. Une fois reliés, ils la tirent le long du bord jusqu'à la dernière rangée, tous dans le même sens, puis avancent d'une case vers l'intérieur. Ne restez pas dans le coin : deux lignes s'y croisent. Les lignes évitent ainsi les quatre tours. Schéma : un exemple, dans le sens des aiguilles d'une montre.", court: "Reliés : au coin, puis une case dedans"}
+
+  s2-oiseau:
+    titre: "Rouge avec vert, et toute sa vie"
+    quand: "Dès que les quatre tours sont prises"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tank: {long: "Le boss lance une incantation qui tue tout le groupe. Un seul remède : les deux joueurs à créature rouge rejoignent chacun un joueur à créature verte, puis les quatre se rapprochent. Personne d'autre ne bouge. Un oiseau de feu naît et protège tout le monde, mais il laisse chacun à 1 point de vie : qui n'a pas toute sa vie à cet instant meurt. L'écran devient noir, puis vous vous relevez, et vos dégâts sont doublés. Mourir ensuite fait perdre ce bonus. Aidez à soigner si vous le pouvez, et ne courez pas à travers le groupe.", court: "Rouge va à vert ; restez loin sinon"}
+      soin: {long: "Le boss lance une incantation qui tue tout le groupe. Un seul remède : les deux joueurs à créature rouge rejoignent chacun un joueur à créature verte, puis les quatre se rapprochent. Personne d'autre ne bouge. Un oiseau de feu naît et protège tout le monde, mais il laisse chacun à 1 point de vie : qui n'a pas toute sa vie à cet instant meurt. L'écran devient noir, puis vous vous relevez, et vos dégâts sont doublés. Mourir ensuite fait perdre ce bonus. C'est à vous de jouer : remontez chacun au maximum avant que le rouge et le vert se touchent. Un bouclier ne remplace pas la vie.", court: "Tous au maximum avant la rencontre"}
+      dps: {long: "Le boss lance une incantation qui tue tout le groupe. Un seul remède : les deux joueurs à créature rouge rejoignent chacun un joueur à créature verte, puis les quatre se rapprochent. Personne d'autre ne bouge. Un oiseau de feu naît et protège tout le monde, mais il laisse chacun à 1 point de vie : qui n'a pas toute sa vie à cet instant meurt. L'écran devient noir, puis vous vous relevez, et vos dégâts sont doublés. Mourir ensuite fait perdre ce bonus. Gardez votre potion pour après le retour.", court: "Rouge va à vert ; restez loin sinon"}
+
+  s2-lumieres:
+    titre: "Quatre lumières, puis quatre autres"
+    quand: "Après le retour, deux fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tank: {long: "Aion agonia (Aionagonia) blesse très fort tout le groupe et le fait saigner, trois fois en tout, et chaque attaque du boss fait plus mal que la précédente. Entre elles, deux fois, un grand coup frappe toute l'arène, et un cercle éclate sur quatre joueurs, deux de chaque camp : écartez-vous, un par case. Quatre lumières partent alors en éventail et deviennent des tours au bord. Pas touché par un cercle : suivez une lumière et restez dedans jusqu'à l'explosion. Touché : attendez, puis prenez une des quatre lumières suivantes. Répartissez-les de gauche à droite : tanks et soigneurs les deux de gauche, DPS les deux de droite. Comptez-les depuis la gauche : elles peuvent partir à trois, voire quatre, du même côté. Répartissez-vous Rétorsion (Reprisal) et vos protections de groupe : une à chaque gros coup.", court: "Pas touché : 1res tours. Touché : 2es"}
+      soin: {long: "Aion agonia (Aionagonia) blesse très fort tout le groupe et le fait saigner, trois fois en tout, et chaque attaque du boss fait plus mal que la précédente. Entre elles, deux fois, un grand coup frappe toute l'arène, et un cercle éclate sur quatre joueurs, deux de chaque camp : écartez-vous, un par case. Quatre lumières partent alors en éventail et deviennent des tours au bord. Pas touché par un cercle : suivez une lumière et restez dedans jusqu'à l'explosion. Touché : attendez, puis prenez une des quatre lumières suivantes. Répartissez-les de gauche à droite : tanks et soigneurs les deux de gauche, DPS les deux de droite. Comptez-les depuis la gauche : elles peuvent partir à trois, voire quatre, du même côté. Gardez vos plus gros soins pour la fin, et soignez pendant le saignement.", court: "Pas touché : 1res tours. Touché : 2es"}
+      dps: {long: "Aion agonia (Aionagonia) blesse très fort tout le groupe et le fait saigner, trois fois en tout, et chaque attaque du boss fait plus mal que la précédente. Entre elles, deux fois, un grand coup frappe toute l'arène, et un cercle éclate sur quatre joueurs, deux de chaque camp : écartez-vous, un par case. Quatre lumières partent alors en éventail et deviennent des tours au bord. Pas touché par un cercle : suivez une lumière et restez dedans jusqu'à l'explosion. Touché : attendez, puis prenez une des quatre lumières suivantes. Répartissez-les de gauche à droite : tanks et soigneurs les deux de gauche, DPS les deux de droite. Comptez-les depuis la gauche : elles peuvent partir à trois, voire quatre, du même côté. Au corps à corps, gardez Restreinte (Feint) pour le grand coup, qui est physique.", court: "Pas touché : 1res tours. Touché : 2es"}
+
+  s2-limite:
+    titre: "La dernière incantation"
+    quand: "À la toute fin"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-purgatoire-4.md#purgatoire4-sadique-2"
+    consignes:
+      tous: {long: "Après la troisième Aion agonia (Aionagonia), le boss relance l'incantation qui tue tout le groupe, et cette fois rien n'en protège. Elle est longue, une quinzaine de secondes : donnez tout pour le vaincre avant la fin. En cas de défaite, d'après le Console Games Wiki, on reprend au début de la seconde partie.", court: "À vaincre avant la fin du temps"}
