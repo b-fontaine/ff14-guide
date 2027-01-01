@@ -25,7 +25,7 @@ Premier des quatre combats du troisième et dernier palier du Pandæmonium, le r
 | Lodestone — notes 6.4, 6.5, 6.57, 6.58, 7.0 (texte anglais) | `https://na.finalfantasyxiv.com/lodestone/topics/detail/7533e7a9b6b72d8e5aad3c1e7c4247967b3ee196` (6.4), `…/e17ce5b98068f6972379cef5adbc6c4b664f9780` (6.5), `…/5178db4decaeb4dc6cd7d6843b6ab0798abe2b00` (6.57), `…/f679ab8855882f6c1d2415fb79067160ef629d31` (6.58), `…/d7db61f938f9cea65e4c5cd261918edb036b3004` (7.0) | 2027-01-01 | 6.4 à 7.0 | Accès, butin, Écho |
 | XIVAPI v2, feuilles ContentFinderCondition, InstanceContent, InstanceContentTextData, InstanceContentBuff, DawnContent, Map, PlaceName, Quest, Action, BNpcName, ParamGrow (en, fr) | https://v2.xivapi.com/api/sheet/… , carte : `/api/asset/map/n5r9/00` | 2027-01-01 | version de données a6763f1ad063eb10 | Noms français officiels, quêtes, formes et tailles des attaques, carte |
 
-Notes officielles aussi parcourues, sans rien sur ce combat : 6.41, 6.45, 6.48, 6.51, 6.55, 7.01, 7.05, 7.1, 7.11, 7.15, 7.16, 7.18, 7.2, 7.21, 7.25, 7.3, 7.31, 7.35, 7.38, 7.4, 7.5 (la 7.1 cite seulement le palier dans une liste). Les notes 7.41 à 7.58 n'ont pas été relues ; l'état actuel est lu dans les données et sur la fiche du Lodestone, à jour de 7.58.
+Notes officielles aussi parcourues, sans rien sur ce combat : 6.41, 6.45, 6.48, 6.51, 6.55, 7.01, 7.05, 7.1, 7.11, 7.15, 7.16, 7.18, 7.2, 7.21, 7.25, 7.3, 7.31, 7.35, 7.38, 7.4, 7.5, 7.56 (la 7.1 cite seulement le palier dans une liste). Les notes 7.41, 7.45, 7.51, 7.55, 7.57 et 7.58 n'ont pas été relues ; l'état actuel est lu dans les données et sur la fiche du Lodestone, à jour de 7.58.
 
 ## paradis1-notes
 
