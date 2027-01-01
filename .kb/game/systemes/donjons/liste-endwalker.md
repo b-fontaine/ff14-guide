@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour", "game.instances.reve-electrique-de-stigma-4.carrefour", "game.instances.risette-sur-lune.carrefour", "game.instances.donjon-niveau-89.carrefour", "game.instances.donjon-niveau-87.carrefour", "game.instances.donjon-niveau-85.carrefour", "game.instances.donjon-niveau-83.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour", "game.instances.reve-electrique-de-stigma-4.carrefour", "game.instances.risette-sur-lune.carrefour", "game.instances.donjon-niveau-89.carrefour", "game.instances.donjon-niveau-87.carrefour", "game.instances.donjon-niveau-85.carrefour", "game.instances.donjon-niveau-83.carrefour", "game.instances.tour-de-zott.carrefour"]
 ---
 
 Liste des donjons d'Endwalker (niveaux 81 à 90), au patch 7.58. Niveaux 81 à 89 : « gain de niveaux » ; niveau 90 : « donjons avancés ». Les noms marqués `SPOILER` révèlent des éléments d'intrigue.
@@ -58,5 +58,6 @@ Guides de combat sur le site :
 - [[game.instances.donjon-niveau-87.carrefour]] (le donjon de niveau 87)
 - [[game.instances.donjon-niveau-85.carrefour]] (le donjon de niveau 85)
 - [[game.instances.donjon-niveau-83.carrefour]] (le donjon de niveau 83)
+- [[game.instances.tour-de-zott.carrefour]] (La tour de Zott)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].
