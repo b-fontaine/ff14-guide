@@ -1,0 +1,514 @@
+# La base militaire des Pantins (The Puppets' Bunker) : raid en alliance de Shadowbringers (patch 5.3), 24 joueurs en trois
+# équipes de 8 (A, B, C), niveau 80, niveau d'objet 465. Deuxième raid de la série YoRHa: Dark Apocalypse.
+# Une seule version : clé `normal`.
+# Sources : sources/game/instances-base-militaire-des-pantins.md (pantins-noms, -mission, -deblocage, -patchs, -salles,
+# -rempart, -plateforme-b, -modules, -terrestre, -couloir, -dernier-1, -dernier-2, -limites).
+# Titre : il nomme un lieu, la base le publie déjà sans marque et les notes officielles ne le masquent pas ; il reste affiché.
+# SPOILER : le dernier boss porte un nom qui dévoile l'histoire de la série (`revelateur: true`). Il change de nom en cours de
+# combat : la fiche ne donne que celui de la page officielle et parle de « seconde forme ».
+# La quête qui ouvre le raid (69489) n'est pas citée : son nom dévoile l'histoire, et les notes 5.3 l'écrivent « ??? ».
+# Une attaque du troisième boss et deux du dernier sont abrégées ou données sans l'anglais, pour la même raison, ou parce que
+# l'anglais reprend le nom masqué. Ne pas ajouter ces noms.
+# Quatre cartes, n4r2/01 à /04. Pas de `trajet` : les salles de combat ne sont pas sur la même carte.
+# Schémas : indicatifs, en % du recadrage (côté 8 : 1,2 % par mètre ; côté 9 : 1,1 ; côté 10 : 1,0). Tailles lues dans la
+# feuille Action ; côtés, sens et places sont des exemples : le jeu les change à chaque fois.
+slug: base-militaire-des-pantins
+type: raid
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 736
+    deblocage:
+      - texte: "Raid facultatif, le deuxième de la série YoRHa: Dark Apocalypse. La série commence à Kholusia par la quête « Rencontre en noir et blanc » (Word about Komra) et continue une fois finie l'épopée de base de Shadowbringers. Suivez-la dans l'ordre, avec son premier raid, jusqu'à la quête ci-dessous."
+        fiab: O
+        source: "sources/game/instances-base-militaire-des-pantins.md#pantins-deblocage"
+      - {quete: 69488}
+      - texte: "Prenez ensuite la quête suivante de la série, à l'Entrée des ruines mécaniques : c'est elle qui ouvre le raid. Ce guide ne donne pas son nom, qui dévoile l'histoire."
+        fiab: V
+        source: "sources/game/instances-base-militaire-des-pantins.md#pantins-deblocage"
+      - texte: "Niveau 80 et niveau d'objet moyen de 465 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe. Un équipement au-dessus de 530 est ramené à 530."
+        fiab: O
+        source: "sources/game/instances-base-militaire-des-pantins.md#pantins-mission"
+    boss:
+      - id: rempart
+        nom: {fr: "813P : avec unité rempart", en: "813P-operated Aegis Unit"}
+        salle: {x: 55.9, y: 50.2, cote: 8, carte: "n4r2/01"}
+        parties:
+          - titre: "Les bases"
+            phases: [essentiel-raid, r-places, r-faisceaux, r-roulette, r-marques]
+          - titre: "Les renforts et les anneaux"
+            phases: [r-assaut, r-canons, r-missiles, r-anneaux]
+      - id: plateforme-b
+        passage: true
+        nom: {fr: "la plate-forme B", en: "the sunken detritus"}
+        salle: {x: 55.9, y: 30.0, cote: 8, carte: "n4r2/01"}
+        phases: [b-ennemis]
+      - id: modules
+        nom: {fr: "Modules de vol renforcés", en: "Superior Flight Units"}
+        salle: {x: 55.9, y: 52.2, cote: 9, carte: "n4r2/02"}
+        phases: [m-chacun, m-marques, m-laser, m-triangle, m-bord, m-trois, m-etoiles]
+      - id: terrestre
+        nom: {fr: "905P : avec unité terrestre lourde", en: "905P-operated Heavy Artillery Unit"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "n4r2/03"}
+        parties:
+          - titre: "Les lasers et les sauts"
+            phases: [t-tourelle, t-tanks, t-cones, t-sauts]
+          - titre: "Les écrans et les cercles"
+            phases: [t-billes, t-pods, t-pods-mixtes, t-cercles]
+      - id: couloir
+        passage: true
+        nom: {fr: "le couloir", en: "the passage"}
+        salle: {x: 50.0, y: 62.0, cote: 36, carte: "n4r2/04"}
+        phases: [c-lignes]
+      - id: dernier
+        nom: {fr: "Agglomérat de pantins", en: "The Compound"}
+        revelateur: true
+        salle: {x: 50.05, y: 26.6, cote: 10, carte: "n4r2/04"}
+        parties:
+          - titre: "Première forme"
+            phases: [p-anneau, p-ligne, p-cercles, p-moities]
+          - titre: "Seconde forme"
+            phases: [s-poses, s-teleport, s-partage, s-eclats, s-quatre, s-clones, s-cercles, s-pods]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune : vous êtes celui de la vôtre, et plusieurs attaques visent les trois tanks à la fois. Quatre boss, avec des groupes d'ennemis entre eux. Le dernier boss a deux formes.", court: "Un tank par équipe, trois en tout"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Quatre boss, avec des groupes d'ennemis entre eux. Le dernier boss a deux formes. Les queues de phénix ne marchent pas ici : vos sorts de résurrection comptent.", court: "Votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Quatre boss, avec des groupes d'ennemis entre eux. Le dernier boss a deux formes. Plusieurs attaques ne se dessinent pas au sol : elles se lisent sur les gestes du boss. Dans le doute, suivez le gros du groupe.", court: "Dans le doute, suivez le groupe"}
+
+  # --- Premier boss
+  r-places:
+    titre: "Une équipe par avancée du bord"
+    quand: "Dès le début"
+    fiab: R
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    schema:
+      boss: {x: 50, y: 50}
+      equipes: {A: [[27, 36]], B: [[50, 77]], C: [[75, 36]]}
+    consignes:
+      tous: {long: "Le boss est planté au milieu. L'arène a trois avancées, et chaque équipe se tient d'habitude sur la sienne, d'après un guide. Il n'y a pas de barrière : tomber du bord tue, et plusieurs attaques repoussent. Restez plutôt près du boss.", court: "Près du boss : on peut tomber"}
+    equipes:
+      A: {long: "Au nord-ouest.", court: "nord-ouest"}
+      B: {long: "Au sud.", court: "sud"}
+      C: {long: "Au nord-est.", court: "nord-est"}
+
+  r-faisceaux:
+    titre: "Tout est jaune : trouver le trou"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tous: {long: "Attaque : canons à particules chargés (Maneuver: Beam Cannons) couvre toute l'arène de grands éventails jaunes, qui se resserrent lentement. Là où deux éventails se recouvrent, le jaune est plus foncé. Si cette bande foncée est étroite, un trou s'y ouvre à temps ; si elle est large, non. Attendez entre deux bandes foncées, regardez laquelle rétrécit vite, puis allez-y. Le coup fait très mal et vous repousse : d'après le wiki, rester près du boss évite de tomber.", court: "Bande étroite : le trou s'y ouvre"}
+
+  r-roulette:
+    titre: "La roulette qui ralentit"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tous: {long: "Attaque : canons à particules rotatifs (Maneuver: Collider Cannons) : des éventails tournent autour du boss, ralentissent, puis frappent là où ils s'arrêtent. Attendez qu'ils ralentissent et placez-vous dans un espace vide. D'après un guide, comptez cinq passages sur vous, puis éloignez-vous du suivant. Le coup repousse : gare au bord.", court: "Au ralenti, dans un espace vide"}
+
+  r-marques:
+    titre: "Flèche sur vous : à l'écart"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tank: {long: "Ordre de tir : lasers antipersonnels (Firing Order: Anti-personnel Laser) : gros coup en petit cercle sur les trois tanks. Écartez-vous de tous, avec une action défensive. Ordre de tir : lasers terrestres (Firing Order: Surface Laser) marque un joueur par équipe d'une flèche rouge, puis frappe l'endroit plusieurs fois de suite : si c'est vous, posez-le à l'écart et sortez-en.", court: "Seul, avec une défense"}
+      soin: {long: "Ordre de tir : lasers antipersonnels (Firing Order: Anti-personnel Laser) frappe fort les trois tanks : restez loin d'eux. Attaque : canons à particules diffractifs (Maneuver: Diffusion Cannon) blesse tout le raid : soignez. Ordre de tir : lasers terrestres (Firing Order: Surface Laser) marque un joueur par équipe d'une flèche rouge, puis frappe l'endroit plusieurs fois : si c'est vous, posez-le à l'écart et sortez-en.", court: "Flèche : à l'écart, puis sortez"}
+      dps: {long: "Ordre de tir : lasers terrestres (Firing Order: Surface Laser) marque un joueur par équipe d'une flèche rouge, puis frappe l'endroit plusieurs fois de suite. Si c'est vous, posez-le à l'écart du groupe et sortez-en aussitôt. Ordre de tir : lasers antipersonnels (Firing Order: Anti-personnel Laser) vise les trois tanks : restez loin d'eux.", court: "Flèche : à l'écart, puis sortez"}
+
+  r-assaut:
+    titre: "Trois appareils traversent l'arène"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tous: {long: "Soutien aérien : assaut (Aerial Support: Swoop) : trois appareils se posent hors de l'arène, puis la traversent tout droit, le long des lignes dessinées au sol. Sortez de ces lignes : être touché blesse et repousse, parfois jusque dans le vide. Plus tard, cela tombe en même temps que les éventails : gardez un œil sur les bords.", court: "Sortez des trois lignes"}
+
+  r-canons:
+    titre: "Les canons sous les ailes"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tous: {long: "Attaque : canons à particules défléchissants (Maneuver: Refraction Cannons) : rien ne s'affiche au sol. Regardez les ailes du boss : elles penchent et découvrent de gros canons d'un côté. Tout ce qui est devant les canons est frappé. Mettez-vous de l'autre côté de l'aile, là où elle est lisse.", court: "Jamais devant les canons"}
+
+  r-missiles:
+    titre: "Trois appareils à abattre vite"
+    quand: "Après les canons"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tank: {long: "Soutien aérien : pilonnage (Aerial Support: Bombardment) fait venir trois appareils, un par équipe. Abattez celui de votre côté avant la fin d'Attaque : tir de missiles multidirectionnel (Maneuver: Saturation Bombing), qui blesse tout le monde. Pendant ce temps, un joueur par équipe porte une flèche à poser à l'écart, puis un autre une marque à partager : rejoignez ce dernier.", court: "L'appareil d'abord, puis partage"}
+      soin: {long: "Soutien aérien : pilonnage (Aerial Support: Bombardment) fait venir trois appareils, un par équipe, à abattre avant qu'ils ne frappent tout le raid. Pendant ce temps, un joueur par équipe porte une flèche à poser à l'écart, puis un autre une marque à partager : rejoignez ce dernier et soignez. D'après un guide, on survit s'il reste un appareil.", court: "Partagez la marque, puis soignez"}
+      dps: {long: "Soutien aérien : pilonnage (Aerial Support: Bombardment) fait venir trois appareils, un par équipe. Lâchez le boss et abattez celui de votre côté avant la fin d'Attaque : tir de missiles multidirectionnel (Maneuver: Saturation Bombing), qui blesse tout le monde. Pendant ce temps, un joueur par équipe porte une flèche à poser à l'écart, puis un autre une marque à partager : rejoignez ce dernier.", court: "L'appareil d'abord, puis partage"}
+
+  r-anneaux:
+    titre: "Les anneaux à trois trous"
+    quand: "Après les appareils à abattre"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-rempart"
+    consignes:
+      tous: {long: "Cantate funeste (Life's Last Song) : des anneaux dorés partent du boss et s'élargissent. Chacun a trois trous. L'anneau ne blesse pas : c'est un avertissement. Quand il atteint le bord, tout ce qu'il a traversé est frappé, sauf en face des trous. Mettez-vous donc dans l'axe d'un trou. Ensuite, plusieurs anneaux se suivent : d'après un guide, regardez surtout le plus loin du boss, le prochain à frapper, et changez de trou dès qu'il a frappé.", court: "Face au trou de l'anneau extérieur"}
+
+  # --- Plate-forme B
+  b-ennemis:
+    titre: "Un groupe par équipe"
+    quand: "Après le premier boss"
+    fiab: R
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-plateforme-b"
+    consignes:
+      tank: {long: "Plusieurs groupes d'ennemis : d'après un guide, le tank de chaque équipe prend le sien. D'après un autre, un gros ennemi prépare Attaque : arcs divergents (Maneuver: Volt Array), qui paralyse tout le raid : coupez son incantation avec Interjection (Interject). Si vous êtes marqué, posez la flaque de feu à l'écart.", court: "Un groupe chacun ; Interjection"}
+      soin: {long: "Plusieurs groupes d'ennemis, un par équipe d'après un guide. Un gros ennemi prépare Attaque : arcs divergents (Maneuver: Volt Array), qui paralyse tout le raid si personne ne l'interrompt. Si vous êtes marqué, posez la flaque de feu à l'écart.", court: "La flaque de feu à l'écart"}
+      dps: {long: "Plusieurs groupes d'ennemis, un par équipe d'après un guide. Un gros ennemi prépare Attaque : arcs divergents (Maneuver: Volt Array), qui paralyse tout le raid : un DPS physique à distance peut couper son incantation avec Écorche-tête (Head Graze). Si vous êtes marqué, posez la flaque de feu à l'écart.", court: "Coupez l'incantation du gros"}
+
+  # --- Modules de vol renforcés
+  m-chacun:
+    titre: "Chaque équipe a son ennemi"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    consignes:
+      tank: {long: "Trois boss à la fois, un par équipe. Activation du programme défensif (Apply Shield Protocol) relie chacun à son équipe : tant que le vôtre est en vie, vos coups ne font presque rien aux deux autres. Prenez le vôtre. D'après un guide, on le tourne vers l'intérieur de l'arène. Une fois le vôtre vaincu, aidez une autre équipe.", court: "Le vôtre d'abord, puis aidez"}
+      soin: {long: "Trois boss à la fois, un par équipe. Chacun n'est vulnérable qu'à son équipe, tant qu'elle ne l'a pas vaincu. Attaque : tirs de missiles en chaîne (Maneuver: Missile Command) blesse tout le raid une fois par boss encore en vie, donc trois fois de suite au début : posez un bouclier avant, puis soignez.", court: "Trois coups sur tous : bouclier"}
+      dps: {long: "Trois boss à la fois, un par équipe. Activation du programme défensif (Apply Shield Protocol) relie chacun à son équipe : tant que le vôtre est en vie, vos coups ne font presque rien aux deux autres. Ne frappez que le vôtre. Une fois qu'il est vaincu, aidez une autre équipe.", court: "Le vôtre d'abord, puis aidez"}
+    equipes:
+      A: {long: "Prenez celui qui porte la mention A-lpha.", court: "A-lpha"}
+      B: {long: "Prenez celui qui porte la mention B-êta (B-eta).", court: "B-êta"}
+      C: {long: "Prenez celui qui porte la mention C-hi.", court: "C-hi"}
+
+  m-marques:
+    titre: "Le feu au bord, le tank seul"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    consignes:
+      tank: {long: "Attaque : missiles à tête chercheuse ultraprécise (Maneuver: Precision Guided Missile) est un gros coup en cercle sur vous : écartez-vous de tous, avec une action défensive. Attaque : missiles incendiaires (Maneuver: Incendiary Bombing) marque deux joueurs par équipe et laisse du feu au sol : si c'est vous, posez-le au bord.", court: "Seul, avec une défense"}
+      soin: {long: "Attaque : missiles incendiaires (Maneuver: Incendiary Bombing) marque deux joueurs par équipe d'une flèche rouge et laisse du feu au sol, qui brûle même après en être sorti. Si c'est vous, posez-le au bord, jamais au centre. Attaque : missiles à tête chercheuse ultraprécise (Maneuver: Precision Guided Missile) frappe fort le tank : restez loin de lui et soignez-le.", court: "Posez le feu au bord"}
+      dps: {long: "Attaque : missiles incendiaires (Maneuver: Incendiary Bombing) marque deux joueurs par équipe d'une flèche rouge et laisse du feu au sol, qui brûle même après en être sorti. Si c'est vous, posez-le au bord, jamais au centre, dont tout le monde aura besoin. D'autres ronds se posent sous des joueurs : sortez-en. Restez loin du tank quand il est visé.", court: "Posez le feu au bord"}
+
+  m-laser:
+    titre: "Le rayon à partager entre vous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    consignes:
+      tous: {long: "Attaque : laser surpuissant (Maneuver: High-powered Laser) : chaque boss vise un joueur de son équipe avec un long rayon. Toute l'équipe se met en ligne entre les deux pour partager le coup. Ne recevez jamais deux rayons : le second tue. Le rayon ne doit donc traverser aucune autre équipe : d'après un guide, le joueur visé se place vers le bord.", court: "En ligne, loin des autres équipes"}
+
+  m-triangle:
+    titre: "Triangle : dedans ou dehors"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    schema:
+      objets:
+        - {x: 50, y: 25, etiquette: "1"}
+        - {x: 22, y: 74, etiquette: "2"}
+        - {x: 78, y: 74, etiquette: "3"}
+      dangers:
+        - {forme: bande, x1: 43, y1: 21, x2: 15, y2: 70, largeur: 16}
+        - {forme: bande, x1: 57, y1: 21, x2: 85, y2: 70, largeur: 16}
+        - {forme: bande, x1: 22, y1: 82, x2: 78, y2: 82, largeur: 16}
+      surs:
+        - {x: 50, y: 58, r: 8}
+    consignes:
+      tous: {long: "Combo : taillade en triangle (Formation: Sharp Turn) : les trois boss vont chacun dans un coin, reliés par des lignes qui dessinent un triangle. Chacun tend une lame d'un côté, puis fonce devant lui. Imaginez-le avancer le long de la ligne. Si sa lame passe à l'extérieur du triangle, allez au milieu. Si elle passe à l'intérieur, allez dehors, derrière un des coins. Ne vous fiez pas à « main droite » ou « main gauche » : les boss ne partent pas toujours dans le même sens. (Schéma : lames à l'extérieur.)", court: "Lame dehors : milieu. Dedans : coin"}
+
+  m-bord:
+    titre: "Le bord explose dans un sens"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    consignes:
+      tous: {long: "Combo : ruée explosive féroce (Formation: Air Raid) : les boss se rassemblent et de grands ronds couvrent le milieu. En même temps, des explosions font le tour du bord, dans le sens des flèches au sol. Tenez-vous au bord, juste à côté d'un premier rond. Dès qu'il a explosé, prenez sa place et suivez les explosions. D'autres séries arrivent d'ailleurs : restez derrière celle que vous suivez. Quand les ronds du milieu ont éclaté, le centre est libre.", court: "Au bord, derrière les explosions"}
+
+  m-trois:
+    titre: "Trois lames : retenir l'ordre"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    schema:
+      dangers:
+        - {forme: cercle, x: 24, y: 70, r: 29}
+        - {forme: cercle, x: 76, y: 70, r: 29}
+      surs:
+        - {x: 50, y: 22, r: 6}
+    consignes:
+      tous: {long: "Combo : taillade propulsée (Formation: Sliding Swipe) : deux ronds énormes couvrent deux coins. Allez dans le troisième, où les trois boss se rangent l'un derrière l'autre. Tournez-vous vers eux : ils tendent leur lame l'un après l'autre, à gauche ou à droite. Retenez les trois côtés dans l'ordre. Ils foncent ensuite dans ce même ordre, et chacun frappe la moitié de l'arène du côté de sa lame : mettez-vous à chaque fois du côté sans lame, même si c'est deux fois le même. (Schéma : exemple.)", court: "Même ordre, côté opposé à la lame"}
+
+  m-etoiles:
+    titre: "Les flèches en étoile"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-modules"
+    consignes:
+      tous: {long: "Attaque : ogive déflagrante (Maneuver: High-order Explosive Blast) : des ronds se posent sous des joueurs, avec huit flèches autour. Sortez du rond. Après l'explosion, une ligne part dans le sens de chaque flèche : mettez-vous entre deux flèches, ou assez loin. Attaque : déluge de missiles (Maneuver: Area Bombardment) mélange les marques de feu, des ronds sous des joueurs, puis des cercles sur deux joueurs : si vous en portez un, écartez-vous.", court: "Entre deux flèches, ou loin"}
+
+  # --- Unité terrestre lourde
+  t-tourelle:
+    titre: "Lumières hautes ou basses"
+    quand: "Dès le début, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    schema:
+      objets:
+        - {x: 50, y: 50, etiquette: "tour"}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 36}
+        - {forme: cone, x: 50, y: 50, angle: 120, ouverture: 60, rayon: 36}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 60, rayon: 36}
+      surs:
+        - {x: 76, y: 33, r: 4}
+      fleches: [[74, 27, 63, 20]]
+    consignes:
+      tous: {long: "Déploiement : tourelle laser (Operation: Activate Laser Turret) : des lumières rouges s'allument autour de la tour centrale, les unes en haut, les autres au ras du sol. Allez tout au bord de l'arène, en face de lumières hautes. Les lasers bas frappent d'abord et durent un moment. Les lasers hauts avancent du centre vers le bord, en trois coups. Dès que le laser bas voisin s'éteint, passez à sa place pour éviter le dernier coup. (Schéma : éventails rouges, les lasers bas.)", court: "Au bord, face aux lumières hautes"}
+
+  t-tanks:
+    titre: "Le rayon mortel des tanks"
+    quand: "Juste après la tourelle, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    consignes:
+      tank: {long: "Attaque : laser surpuissant (Maneuver: High-powered Laser) vise deux tanks avec une ligne, signalée par une bande rouge et jaune. Tournez-la vers un bord vide, loin de l'autre tank, avec une action défensive. D'après un guide, un autre joueur pris dedans meurt, et un tank ne survit pas aux deux.", court: "Vers un bord vide, avec défense"}
+      soin: {long: "Attaque : laser surpuissant (Maneuver: High-powered Laser) vise deux tanks avec une ligne, signalée par une bande rouge et jaune. Ne restez ni devant ni derrière un tank visé : la ligne traverse l'arène et vous tue, d'après un guide. Tenez les tanks pleins de vie avant le tir. Attaque : arcs divergents (Maneuver: Volt Array) blesse ensuite tout le raid, et revient souvent : soignez.", court: "Hors de la ligne des tanks visés"}
+      dps: {long: "Attaque : laser surpuissant (Maneuver: High-powered Laser) vise deux tanks avec une ligne, signalée par une bande rouge et jaune. Ne restez ni devant ni derrière un tank visé : la ligne traverse l'arène et vous tue, d'après un guide.", court: "Hors de la ligne des tanks visés"}
+
+  t-cones:
+    titre: "Éventail sur vous : un côté vide"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    consignes:
+      tous: {long: "Attaque : arcs convergents (Maneuver: Unconventional Voltage) pose sur quatre joueurs, parfois plus, un large éventail rouge qui part du boss et les suit. Si vous en avez un, éloignez-vous des autres, puis ne bougez plus : les joueurs sans marque peuvent alors l'éviter. En même temps, Tirs courbes (Energy Bombardment) fait tomber des ronds sous des joueurs : sortez-en.", court: "Écartez-vous, puis ne bougez plus"}
+
+  t-sauts:
+    titre: "Trois sauts, puis collé au boss"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    consignes:
+      tous: {long: "Attaque : marteau-piqueur (Maneuver: Impact Crusher) : trois grands ronds apparaissent l'un après l'autre, et le boss saute dans chacun, dans cet ordre. Attendez près du troisième, sans y entrer. Dès qu'il y retombe, courez contre le boss : Attaque : laser rotatif (Maneuver: Revolving Laser) frappe toute l'arène, sauf à ses pieds.", court: "Près du 3e rond, puis contre lui"}
+
+  t-billes:
+    titre: "Les billes venues du bord"
+    quand: "Après les premiers sauts"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    consignes:
+      tous: {long: "Déploiement : unité de tir annulaire (Operation: Activate Suppressive Unit) : des canons tout autour de l'arène envoient des billes roses lentes vers le centre. Glissez-vous entre elles. Chaque bille touchée blesse et vous rend plus fragile. Or Attaque : arcs divergents (Maneuver: Volt Array) frappe tout le raid à la fin : avec plusieurs billes reçues, elle peut vous tuer.", court: "Glissez-vous entre les billes"}
+
+  t-pods:
+    titre: "Les écrans : lignes ou ronds"
+    quand: "Après les billes"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    schema:
+      objets:
+        - {x: 50, y: 14, etiquette: "R030"}
+        - {x: 86, y: 50, etiquette: "R030"}
+        - {x: 50, y: 86, etiquette: "R030"}
+        - {x: 14, y: 50, etiquette: "R030"}
+      dangers:
+        - {forme: cercle, x: 50, y: 14, r: 22}
+        - {forme: cercle, x: 86, y: 50, r: 22}
+        - {forme: cercle, x: 50, y: 86, r: 22}
+        - {forme: cercle, x: 14, y: 50, r: 22}
+      surs:
+        - {x: 73, y: 27, r: 3}
+        - {x: 27, y: 27, r: 3}
+        - {x: 73, y: 73, r: 3}
+        - {x: 27, y: 73, r: 3}
+    consignes:
+      tous: {long: "Déploiement : programme de pod (Operation: Pod Program) : de petits robots volants se posent autour de l'arène, et l'écran derrière chacun annonce son attaque. R010, trois barres : une ligne tout droit. R030, un cercle : un grand rond autour de lui. Les deux premières fois, tous font la même chose, et la règle est la même : tout au bord, à mi-chemin entre deux robots voisins. Leur nombre change d'une fois à l'autre : repérez-les à chaque fois. (Schéma : les ronds.)", court: "Au bord, entre deux robots"}
+
+  t-pods-mixtes:
+    titre: "Lignes et ronds mélangés"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    consignes:
+      tous: {long: "Cette fois, les écrans R010 et R030 sont mêlés. Cherchez deux R010 côte à côte, ceux qui montrent trois barres, et mettez-vous au bord, à mi-chemin entre leurs deux robots. La fois suivante, les liens partent de travers : chaque écran commande le robot d'à côté. Suivez le lien et décalez-vous d'une place dans le même sens. Dans le doute, allez où va le groupe.", court: "Entre deux R010 ; suivez les liens"}
+
+  t-cercles:
+    titre: "Trois joueurs par cercle"
+    quand: "Après les écrans"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-terrestre"
+    consignes:
+      tous: {long: "Déploiement : composés explosifs fait apparaître plusieurs cercles jaunes. Il faut trois joueurs dans chacun : il devient alors bleu. Entrez dans un cercle encore jaune et restez-y jusqu'à l'explosion. Un cercle incomplet blesse tout le raid.", court: "Entrez dans un cercle encore jaune"}
+
+  # --- Le couloir
+  c-lignes:
+    titre: "Les lignes rouges, dans l'ordre"
+    quand: "Après le troisième boss"
+    fiab: R
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-couloir"
+    consignes:
+      tous: {long: "Des groupes d'ennemis dans un long couloir. Des lignes rouges apparaissent, puis des rayons frappent dans le même ordre : sortez de la première, puis des suivantes. D'autres rayons visent un joueur marqué : si c'est vous, tournez-le là où il n'y a personne, puis sortez-en. Plus loin, des billes roses s'ajoutent : ne les touchez pas.", court: "La première ligne frappe d'abord"}
+
+  # --- Dernier boss, première forme
+  p-anneau:
+    titre: "Rayons vers lui : collez-vous"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 10, r_ext: 42}
+      surs:
+        - {x: 50, y: 57, r: 2.5}
+    consignes:
+      tank: {long: "Rayons tailladants (Mechanical Decapitation) : des traits rouges se resserrent vers le boss, puis toute l'arène est frappée, sauf à ses pieds. Courez contre lui. D'après un guide, ce coup peut tuer.", court: "Contre le boss"}
+      soin: {long: "Rayons multidirectionnels (Mechanical Laceration) blesse tout le raid : soignez. Rayons tailladants (Mechanical Decapitation) : des traits rouges se resserrent vers le boss, puis toute l'arène est frappée, sauf à ses pieds. Courez contre lui. D'après un guide, ce coup peut tuer.", court: "Contre le boss"}
+      dps: {long: "Rayons tailladants (Mechanical Decapitation) : des traits rouges se resserrent vers le boss, puis toute l'arène est frappée, sauf à ses pieds. Courez contre lui. D'après un guide, ce coup peut tuer.", court: "Contre le boss"}
+
+  p-ligne:
+    titre: "Le trait rouge qui tourne"
+    quand: "Toute la première forme"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 11}
+      surs:
+        - {x: 34, y: 50, r: 6}
+        - {x: 66, y: 50, r: 6}
+    consignes:
+      tous: {long: "Rayons découpants (Mechanical Dissection) : un trait rouge traverse le boss, et toute l'arène est coupée en deux le long de ce trait, devant et derrière lui. Mettez-vous sur le côté du trait. (Schéma : exemple.)", court: "Sur le côté du trait rouge"}
+
+  p-cercles:
+    titre: "Ronds au sol, cercles sur vous"
+    quand: "Toute la première forme"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-1"
+    consignes:
+      tous: {long: "Rayons fracassants (Mechanical Contusion) : six joueurs portent un cercle, et des ronds tombent sous six autres. Sortez du rond. Si vous portez un cercle, écartez-vous de tout le monde, sans passer dans un rond.", court: "Sortez du rond, écartez-vous"}
+
+  p-moities:
+    titre: "Deux moitiés sur deux bords"
+    quand: "En cours de première forme"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-1"
+    schema:
+      objets:
+        - {x: 34, y: 8, etiquette: "boss"}
+        - {x: 92, y: 62, etiquette: "boss"}
+      dangers:
+        - {forme: bande, x1: 19, y1: 11, x2: 19, y2: 89, largeur: 16}
+        - {forme: bande, x1: 65, y1: 11, x2: 65, y2: 89, largeur: 48}
+        - {forme: bande, x1: 11, y1: 32.5, x2: 89, y2: 32.5, largeur: 43}
+        - {forme: bande, x1: 11, y1: 79, x2: 89, y2: 79, largeur: 20}
+      surs:
+        - {x: 34, y: 62, r: 4}
+    consignes:
+      tous: {long: "Rotation calcinante (Incongruous Spin) : le boss quitte l'arène et reparaît sur deux bords voisins, chaque fois ouvert en deux moitiés. Ces deux boss vont foncer tout droit et tout brûler, sauf la bande qui passe entre leurs deux moitiés. Trouvez la bande devant le premier, puis celle devant le second : allez là où elles se croisent. D'après un guide, être touché tue. (Schéma : exemple.)", court: "Au croisement des deux bandes"}
+
+  # --- Dernier boss, seconde forme
+  s-poses:
+    titre: "Trois poses d'épée à connaître"
+    quand: "Dès le début de la seconde forme"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+      surs:
+        - {x: 50, y: 22, r: 5}
+        - {x: 22, y: 50, r: 5}
+        - {x: 78, y: 50, r: 5}
+        - {x: 50, y: 78, r: 5}
+    consignes:
+      tous: {long: "Un choc sur tout le raid vous met à terre et annonce la seconde forme : c'est normal, mais d'après un guide il tue si vous avez peu de vie. D'après Millenium, en cas d'échec ensuite, on repart d'ici. Brise-machine : coup chargé (Prime Blade) a toujours le même nom, mais trois effets. Regardez l'épée. Tenue bas, sur le côté : grand rond autour du boss, éloignez-vous. Levée au-dessus de la tête : large ligne devant lui, passez derrière. Plantée au sol : toute l'arène sauf ses pieds, collez-vous. Entre les poses, Spirale rémanente (Relentless Spiral) fait tomber des ronds sous des joueurs : sortez-en. D'après un guide, les trois premières viennent dans cet ordre. (Schéma : épée tenue bas.)", court: "Bas : loin. Haut : dos. Sol : collé"}
+
+  s-teleport:
+    titre: "Le lien à étincelles dit où"
+    quand: "Après les trois poses"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 25, y: 25, etiquette: "vrai"}
+        - {x: 75, y: 75, etiquette: "faux"}
+      dangers:
+        - {forme: cercle, x: 75, y: 75, r: 8}
+      fleches: [[45, 45, 31, 31]]
+      surs:
+        - {x: 33.5, y: 24, r: 2.5}
+    consignes:
+      tous: {long: "Téléportation forcée (Forced Transfer) : le boss prend sa pose, puis des liens le relient à des cercles dorés. Un seul lien est parcouru d'étincelles : le boss va frapper depuis ce cercle-là. Les autres sont des leurres, qui explosent : n'y restez pas. Lisez la pose, puis placez-vous par rapport au bon cercle. La première fois, l'épée est toujours plantée au sol, d'après deux guides : allez contre le cercle aux étincelles. (Schéma : exemple.)", court: "Suivez le lien à étincelles"}
+
+  s-partage:
+    titre: "Trois coups à partager"
+    quand: "Après la première téléportation"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    consignes:
+      tank: {long: "Triple impact tailladant (Three Parts Disdain) : un joueur est marqué, tout le monde le rejoint. Le coup tombe trois fois et repousse à chaque fois. Placez-vous pour avoir beaucoup de place derrière vous : le bord de l'arène est nocif. D'après un guide, n'annulez pas la poussée avec Portée de bras (Arm's Length) : le groupe serait poussé sans vous avant le coup suivant.", court: "Ensemble, avec du recul derrière"}
+      soin: {long: "Triple impact tailladant (Three Parts Disdain) : un joueur est marqué, tout le monde le rejoint. Le coup tombe trois fois et repousse à chaque fois : soignez entre les coups. Gardez beaucoup de place derrière vous, car le bord de l'arène est nocif. D'après un guide, n'annulez pas la poussée avec Stoïcisme (Surecast). Brise-machine étendu (Centrifugal Slice) blesse aussi tout le raid, plusieurs fois dans le combat.", court: "Ensemble, avec du recul derrière"}
+      dps: {long: "Triple impact tailladant (Three Parts Disdain) : un joueur est marqué, tout le monde le rejoint. Le coup tombe trois fois et repousse à chaque fois. Gardez beaucoup de place derrière vous : le bord de l'arène est nocif. D'après un guide, n'annulez pas la poussée avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast) : le groupe serait poussé sans vous avant le coup suivant.", court: "Ensemble, avec du recul derrière"}
+
+  s-eclats:
+    titre: "Un cercle pour presque tous"
+    quand: "Après le partage"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    consignes:
+      tank: {long: "« Pods : R012 » : gros coup en cercle sur les trois tanks. Ce cercle ne se dessine pas au sol, seule une marque rouge vous signale, et il tue les autres joueurs, d'après un guide. Écartez-vous nettement de tous, avec une action défensive, et évitez les ronds.", court: "Loin de tous, avec une défense"}
+      soin: {long: "« Pods : R012 » : des cercles sur des joueurs, des ronds au sol et un gros coup sur les trois tanks, tout à la fois. Écartez-vous sans superposer vos cercles : deux coups de suite font bien plus mal. Ne vous approchez pas d'un tank à marque rouge, son cercle ne se voit pas. Tenez les tanks pleins de vie.", court: "Écartez-vous, loin des tanks"}
+      dps: {long: "« Pods : R012 » : des cercles sur des joueurs, des ronds au sol et un gros coup sur les trois tanks, tout à la fois. Écartez-vous sans superposer vos cercles : deux coups de suite font bien plus mal. Ne vous approchez pas d'un tank à marque rouge : son cercle ne se voit pas, et il tue d'après un guide.", court: "Écartez-vous, loin des tanks"}
+
+  s-quatre:
+    titre: "Un numéro de 1 à 4 sur vous"
+    quand: "Après les cercles"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    consignes:
+      tous: {long: "Grand impact tailladant (Four Parts Resolve) : quatre joueurs reçoivent un numéro. Le boss les frappe dans l'ordre. Il saute sur le 1 et le 3, avec un rond autour d'eux. Il envoie une ligne vers le 2 et le 4, depuis l'endroit où il vient de retomber. Si vous avez un numéro, éloignez-vous du groupe. Sinon, ne restez ni près d'un joueur marqué, ni entre lui et le boss.", court: "Un numéro : loin du groupe"}
+
+  s-clones:
+    titre: "Les copies refont le même coup"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 20, y: 20, etiquette: "copie"}
+        - {x: 80, y: 20, etiquette: "copie"}
+        - {x: 20, y: 80, etiquette: "copie"}
+        - {x: 80, y: 80, etiquette: "copie"}
+      fleches: [[45, 45, 29, 29]]
+      surs:
+        - {x: 28.5, y: 19, r: 2.5}
+    consignes:
+      tous: {long: "Clonage (Reproduce) : quatre copies apparaissent dans les coins. Le boss frappe au centre avec une des trois poses, puis les copies font aussitôt la même chose. Évitez le premier coup, puis bougez pour éviter celui des copies. La première fois, l'épée est plantée au sol, d'après un guide : collez-vous au boss, puis courez contre une copie. Plus tard, des liens déplacent aussi les copies : fiez-vous aux étincelles. (Schéma : la première fois.)", court: "Évitez le boss, puis les copies"}
+
+  s-cercles:
+    titre: "Un joueur par cercle"
+    quand: "Après les copies"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    consignes:
+      tous: {long: "Condensation énergétique (Energy Compression) : plusieurs cercles apparaissent, un joueur dans chacun suffit. Un cercle vide blesse tout le raid. Ensuite, certains cercles sont reliés à un autre endroit : ils vont s'y déplacer. Attendez au bout du lien parcouru d'étincelles, pas dans le cercle de départ.", court: "Un chacun, au bout des étincelles"}
+
+  s-pods:
+    titre: "Les tirs venus des bords"
+    quand: "Après les cercles"
+    fiab: V
+    source: "sources/game/instances-base-militaire-des-pantins.md#pantins-dernier-2"
+    consignes:
+      tous: {long: "« Pods : R011 » : de petits robots se posent sur les bords et vont tirer une large ligne tout droit. Certains sont reliés à un autre endroit du bord : ils s'y déplacent avant de tirer, là encore le long du lien à étincelles. Cherchez une place qui ne soit en face d'aucun robot, une fois les déplacements faits. Si c'est trop difficile à lire, d'après un guide, évitez au moins d'être pris par deux tirs à la fois, ou suivez le groupe.", court: "En face d'aucun robot"}
