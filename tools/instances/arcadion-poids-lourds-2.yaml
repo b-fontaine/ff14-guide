@@ -1,0 +1,506 @@
+# Poids lourds CCA - match 2 (AAC Heavyweight M2) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-2.md (match2-noms, match2-notes, match2-normal, match2-sadique).
+# Carte x6ra/00 (« Ring extrême »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le carré clair va de 45.1 à 54.9 (50 unités du jeu) ; le ring praticable en fait 40, le reste est le bord mortel (bandes de 9.8 des schémas).
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,96 % du recadrage ; le ring praticable va de 10.8 à 89.2.
+# Les rayons et largeurs viennent de la feuille Action. Les places des joueurs et des boss sont indicatives.
+brouillon: true
+slug: arcadion-poids-lourds-2
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1070
+    deblocage:
+      - texte: "Il faut avoir fini les deux premiers paliers de l'Arcadion en normal, poids mi-lourds puis poids lourds-légers, et gagné le match 1 des poids lourds. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-noms"
+      - {quete: 70971}
+      - {quete: 70972}
+      - {quete: 70973}
+    boss:
+      - id: xtremes
+        nom: {fr: "Les Xtrêmes", en: "The Xtremes"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Red Hot, le feu"
+            phases: [n-impact, n-flaques, n-riposte, n-esprit]
+          - titre: "Deep Blue, l'eau"
+            phases: [n-vague, n-barriere, n-puissant]
+          - titre: "Les deux ensemble"
+            phases: [n-spectacle, n-duo, n-tours, n-rotation, n-cones]
+          - titre: "Les marques de couleur"
+            phases: [n-marques, n-figure, n-melange]
+
+  sadique:
+    mission: 1071
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-noms"
+      - texte: "L'inscription passe par l'outil de raid (Raid Finder), pas par l'outil de mission : on y cherche ou on y amène un groupe de huit."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-notes"
+    boss:
+      - id: xtremes
+        nom: {fr: "Les Xtrêmes", en: "The Xtremes"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Red Hot, le feu"
+            phases: [s-regles, s-impact, s-surfeur, s-riposte]
+          - titre: "Deep Blue, l'eau"
+            phases: [s-vague, s-alley, s-puissant]
+          - titre: "Les deux ensemble"
+            phases: [s-spectacle, s-figure]
+          - titre: "Une équipe d'eau, une équipe de feu"
+            phases: [s-marques, s-eau, s-feu, s-sortie]
+          - titre: "La bulle et le ring coupé"
+            phases: [s-bulle, s-coupe, s-coupe-fin]
+          - titre: "La fin"
+            phases: [s-echange, s-derniere, s-limite]
+
+phases:
+  # --- normal
+  n-impact:
+    titre: "Le gros coup à partager entre tanks"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Impact brûlant (Hot Impact) frappe très fort le tank que vise Red Hot, dans un cercle. Mettez-vous tous les deux dedans pour partager les dégâts, à l'écart du groupe, avec une réduction de dégâts. Pendant tout le combat, ne touchez jamais le bord du ring : il tue.", court: "Les 2 tanks dans le cercle"}
+      soin: {long: "Impact brûlant (Hot Impact) frappe très fort le tank que vise Red Hot ; les deux tanks se partagent le coup dans un cercle. Restez en dehors et remontez leur vie. Pendant tout le combat, ne touchez jamais le bord du ring : il tue.", court: "Hors du cercle ; soignez les tanks"}
+      dps: {long: "Impact brûlant (Hot Impact) frappe très fort le tank que vise Red Hot ; les deux tanks se partagent le coup dans un cercle. Restez en dehors. Pendant tout le combat, ne touchez jamais le bord du ring : il tue.", court: "Hors du cercle ; loin du bord"}
+
+  n-flaques:
+    titre: "Une flaque de feu par joueur"
+    quand: "Après le premier gros coup"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+      surs: [{x: 50, y: 66, r: 7}]
+      roles: {tank: [[22, 22], [78, 22]], soin: [[22, 50], [78, 50]], dps: [[22, 78], [41, 80], [59, 80], [78, 78]]}
+    consignes:
+      tous: {long: "Alley-oop enflammé (Alley-oop Inferno) : chaque joueur porte un cercle, qui laisse une flaque de feu à l'endroit où il éclate. Écartez-vous les uns des autres et posez la vôtre vers l'extérieur, sans toucher le bord mortel, pour garder le centre libre. Sortez aussitôt de la flaque : rester dedans brûle. Schéma : exemple de places.", court: "Flaque vers l'extérieur, puis sortez"}
+
+  n-riposte:
+    titre: "Deux cônes de feu"
+    quand: "Avant ou après les flaques"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 170, ouverture: 60, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 190, ouverture: 60, rayon: 56}
+      surs: [{x: 50, y: 28, r: 9}]
+    consignes:
+      tous: {long: "Riposte enflammée (Cutback Blaze) marque deux joueurs. Un cône part de Red Hot vers chacun d'eux, et tout ce qu'il couvre reste en feu. Marqué : mettez-vous du même côté que l'autre joueur marqué, loin du groupe, pour que les deux cônes se recouvrent, puis sortez du feu. Les autres : restez à l'opposé. Plus les deux cônes se recouvrent, plus il reste de place.", court: "Marqués : même côté, loin du groupe"}
+
+  n-esprit:
+    titre: "Dégâts sur tous, et le feu s'éteint"
+    quand: "À la fin de chaque série"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Esprit combatif (Divers' Dare) touche tout le groupe, sans esquive possible, et éteint toutes les flaques. Red Hot refait ensuite la même série, les cônes avant les flaques, puis laisse la place à Deep Blue. Plus tard, les deux boss le lancent ensemble : gardez une réduction de dégâts.", court: "Dégâts sur tous, le feu s'éteint"}
+      soin: {long: "Esprit combatif (Divers' Dare) touche tout le groupe, sans esquive possible, et éteint toutes les flaques. Remontez la vie de chacun. Red Hot refait ensuite la même série, les cônes avant les flaques, puis laisse la place à Deep Blue. Plus tard, les deux boss le lancent ensemble.", court: "Soignez le groupe, le feu s'éteint"}
+      dps: {long: "Esprit combatif (Divers' Dare) touche tout le groupe, sans esquive possible, et éteint toutes les flaques. Red Hot refait ensuite la même série, les cônes avant les flaques, puis laisse la place à Deep Blue.", court: "Dégâts sur tous, le feu s'éteint"}
+
+  n-vague:
+    titre: "La vague qui pousse"
+    quand: "Au début du passage de Deep Blue"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 10.8, x2: 50, y2: 89.2, largeur: 29.4}
+      surs: [{x: 23, y: 22, r: 8}, {x: 77, y: 22, r: 8}]
+      fleches: [[23, 34, 23, 52], [77, 34, 77, 52]]
+    consignes:
+      tous: {long: "Vague déchaînée (Sick Swell) lève une vague sur un bord du ring. Ascension déchaînée (Sickest Take-off) : Deep Blue monte dessus et frappe toute la bande qui est droit devant lui. Regardez où il est sur la vague : au milieu la première fois, parfois sur un côté ensuite. Écartez-vous de cette bande et tenez-vous du côté de la vague : elle vous pousse vers le bord d'en face, qui tue. Les actions qui empêchent d'être repoussé fonctionnent. Schéma : exemple d'une vague venue du nord.", court: "Près de la vague, pas face à lui"}
+
+  n-barriere:
+    titre: "Suivez la flèche"
+    quand: "Après la vague, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: cone, x: 50, y: 10.8, angle: 180, ouverture: 120, rayon: 82}
+      surs: [{x: 19, y: 16, r: 5}, {x: 81, y: 16, r: 5}]
+    consignes:
+      tous: {long: "Barrière hydrique (Deep Varial) : une grande flèche au sol, sous Deep Blue, montre le bord vers lequel il va sauter. De là, il se retourne et frappe presque tout le ring d'un très grand cône. Courez dès que la flèche apparaît et collez-vous à ce même bord, à sa gauche ou à sa droite, sans toucher la limite. Il recommence aussitôt vers un autre bord. Schéma : exemple d'une flèche vers le nord.", court: "Au bord que montre la flèche"}
+
+  n-puissant:
+    titre: "Un gros coup sur un tank"
+    quand: "Après les deux sauts"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Impact puissant (Deep Impact) frappe fort le tank que vise Deep Blue, dans un cercle. Cette fois, rien à partager : éloignez-vous du groupe et de l'autre tank, et utilisez une réduction de dégâts.", court: "Seul, à l'écart du groupe"}
+      soin: {long: "Impact puissant (Deep Impact) frappe fort le tank que vise Deep Blue, dans un cercle. Restez loin de lui et remontez sa vie.", court: "Loin du tank, puis soignez-le"}
+      dps: {long: "Impact puissant (Deep Impact) frappe fort le tank que vise Deep Blue, dans un cercle. Restez loin de lui.", court: "Restez loin du tank visé"}
+
+  n-spectacle:
+    titre: "Tout au nord ou tout au sud"
+    quand: "Quand les deux boss se rejoignent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 10.8, y1: 50, x2: 89.2, y2: 50, largeur: 58.8}
+      surs: [{x: 50, y: 15.7, r: 4.5}, {x: 50, y: 84.3, r: 4.5}]
+    consignes:
+      tank: {long: "Spectacle Xtrême (Xtreme Spectacular) : une ligne explose au milieu du ring, d'est en ouest. Plus vous en êtes loin, moins elle blesse : allez tout au nord ou tout au sud, sans toucher le bord. Sept vagues de dégâts suivent sur tout le groupe : utilisez une réduction de dégâts.", court: "Au nord ou au sud, loin de la ligne"}
+      soin: {long: "Spectacle Xtrême (Xtreme Spectacular) : une ligne explose au milieu du ring, d'est en ouest. Plus vous en êtes loin, moins elle blesse : allez tout au nord ou tout au sud, sans toucher le bord. Sept vagues de dégâts suivent sur tout le groupe : soignez sans vous arrêter.", court: "Nord ou sud, puis 7 coups à soigner"}
+      dps: {long: "Spectacle Xtrême (Xtreme Spectacular) : une ligne explose au milieu du ring, d'est en ouest. Plus vous en êtes loin, moins elle blesse : allez tout au nord ou tout au sud, sans toucher le bord. Sept vagues de dégâts suivent sur tout le groupe.", court: "Au nord ou au sud, loin de la ligne"}
+
+  n-duo:
+    titre: "Deux boss côte à côte"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Red Hot et Deep Blue restent tous les deux jusqu'à la fin. Prenez-en un chacun et tenez-les côte à côte quand c'est possible : ils n'en deviennent pas plus forts, et le groupe les frappe ensemble. Retenez surtout ceci : quand une attaque d'eau touche une flaque de feu, une boule apparaît dessus et explose en un cercle plus large que la flaque. Écartez-vous-en.", court: "Un boss chacun, côte à côte"}
+      soin: {long: "Red Hot et Deep Blue restent tous les deux jusqu'à la fin. Retenez surtout ceci : quand une attaque d'eau touche une flaque de feu, une boule apparaît dessus et explose en un cercle plus large que la flaque. Écartez-vous-en.", court: "Eau sur feu : ça explose, écartez-vous"}
+      dps: {long: "Red Hot et Deep Blue restent tous les deux jusqu'à la fin. Ils se remettent à égalité de vie quand l'un baisse trop : inutile de s'acharner sur un seul, utilisez vos attaques de zone quand ils sont côte à côte. Retenez surtout ceci : quand une attaque d'eau touche une flaque de feu, une boule apparaît dessus et explose en un cercle plus large que la flaque. Écartez-vous-en.", court: "Frappez les 2 ; eau sur feu : explosion"}
+
+  n-tours:
+    titre: "Quatre tours, puis la vague"
+    quand: "Première attaque à deux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+      objets: [{x: 24.5, y: 24.5, etiquette: "tour"}, {x: 75.5, y: 24.5, etiquette: "tour"}, {x: 75.5, y: 75.5, etiquette: "tour"}, {x: 24.5, y: 75.5, etiquette: "tour"}]
+    consignes:
+      tank: {long: "Flamme aérienne (Hot Aerial) : quatre tours, des cercles au sol où il faut se tenir, apparaissent l'une après l'autre vers les quatre coins. Un joueur doit être dans chacune quand Red Hot y saute, sinon elle explose. Il y laisse une flaque : sortez-en. Deep Blue relance la vague pendant qu'Impact brûlant (Hot Impact) est à partager entre tanks : hors de la bande en face de lui, placez-vous pour ne pas être poussé dans une flaque, puis fuyez les boules qui naissent dessus.", court: "1 joueur par tour ; puis coup partagé"}
+      soin: {long: "Flamme aérienne (Hot Aerial) : quatre tours, des cercles au sol où il faut se tenir, apparaissent l'une après l'autre vers les quatre coins. Un joueur doit être dans chacune quand Red Hot y saute, sinon elle explose. Il y laisse une flaque : sortez-en. Deep Blue relance ensuite la vague : hors de sa bande, placez-vous pour ne pas être poussé dans une flaque, puis fuyez les boules qui naissent dessus.", court: "1 joueur par tour ; puis la vague"}
+      dps: {long: "Flamme aérienne (Hot Aerial) : quatre tours, des cercles au sol où il faut se tenir, apparaissent l'une après l'autre vers les quatre coins. Un joueur doit être dans chacune quand Red Hot y saute, sinon elle explose ; un même joueur peut en prendre plusieurs. Il y laisse une flaque : sortez-en. Deep Blue relance ensuite la vague : hors de sa bande, placez-vous pour ne pas être poussé dans une flaque, puis fuyez les boules qui naissent dessus.", court: "1 joueur par tour ; puis la vague"}
+
+  n-rotation:
+    titre: "Tous ensemble sur le joueur marqué"
+    quand: "Après la vague"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Rotation enflammée (Pyrotation) marque un joueur : mettez-vous tous sur lui pour partager les dégâts. Une flaque reste à cet endroit : choisissez un côté du ring plutôt que son milieu, puis sortez-en.", court: "Tous ensemble, puis sortez du feu"}
+      soin: {long: "Rotation enflammée (Pyrotation) marque un joueur, souvent un soigneur : tout le groupe se met sur lui pour partager les dégâts. Si c'est vous, allez sur un côté du ring, pas au milieu : une flaque reste à cet endroit. Sortez-en aussitôt et soignez.", court: "Marqué : sur un côté, tous ensemble"}
+      dps: {long: "Rotation enflammée (Pyrotation) marque un joueur : mettez-vous tous sur lui pour partager les dégâts. Une flaque reste à cet endroit : choisissez un côté du ring plutôt que son milieu, puis sortez-en.", court: "Tous ensemble, puis sortez du feu"}
+
+  n-cones:
+    titre: "Huit cônes, puis huit autres entre eux"
+    quand: "Juste après le coup partagé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 30, rayon: 56}
+    consignes:
+      tous: {long: "Alley-oop hydrique (Alley-oop Maelstrom) : huit cônes partent de Deep Blue. Mettez-vous entre deux d'entre eux, puis entrez là où l'un vient de frapper : huit autres, plus fins, touchent aussitôt les espaces du départ. L'eau fait exploser toutes les flaques, y compris la dernière posée : choisissez un espace loin d'elles. Esprit combatif (Divers' Dare), lancé par les deux boss, éteint ensuite le feu. Schéma : les huit premiers cônes.", court: "Entre 2 cônes, puis là où ça a frappé"}
+
+  n-marques:
+    titre: "Rouge ou bleu : à chacun son boss"
+    quand: "Quand des liens apparaissent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Ondulation enflammée (Firesnaking) et Ondulation hydrique (Watersnaking) blessent tout le groupe. Chaque boss se lie à quatre joueurs, qui portent ensuite une marque de sa couleur : rouge pour Red Hot, bleue pour Deep Blue. Retenez la vôtre : dans l'attaque suivante, seul le boss de votre couleur vous vise.", court: "Retenez votre couleur : rouge ou bleu"}
+      soin: {long: "Ondulation enflammée (Firesnaking) et Ondulation hydrique (Watersnaking) blessent tout le groupe : soignez. Chaque boss se lie à quatre joueurs, qui portent ensuite une marque de sa couleur : rouge pour Red Hot, bleue pour Deep Blue. Retenez la vôtre : dans l'attaque suivante, seul le boss de votre couleur vous vise.", court: "Soignez ; retenez votre couleur"}
+      dps: {long: "Ondulation enflammée (Firesnaking) et Ondulation hydrique (Watersnaking) blessent tout le groupe. Chaque boss se lie à quatre joueurs, qui portent ensuite une marque de sa couleur : rouge pour Red Hot, bleue pour Deep Blue. Retenez la vôtre : dans l'attaque suivante, seul le boss de votre couleur vous vise.", court: "Retenez votre couleur : rouge ou bleu"}
+
+  n-figure:
+    titre: "Les planches de surf"
+    quand: "Juste après les marques"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: cone, x: 24.5, y: 24.5, angle: 290, ouverture: 45, rayon: 18}
+        - {forme: cone, x: 24.5, y: 24.5, angle: 340, ouverture: 45, rayon: 18}
+        - {forme: cone, x: 75.5, y: 75.5, angle: 110, ouverture: 45, rayon: 18}
+        - {forme: cone, x: 75.5, y: 75.5, angle: 160, ouverture: 45, rayon: 18}
+      objets: [{x: 24.5, y: 24.5, etiquette: "bleu"}, {x: 75.5, y: 75.5, etiquette: "rouge"}]
+    consignes:
+      tous: {long: "Figure démentielle (Insane Air) : chaque boss saute vers une planche de surf dessinée au sol, à sa couleur, puis vers une autre, et ainsi de suite. À chaque planche, il vise deux joueurs de sa couleur, signalés par une goutte bleue ou une flamme rouge, et leur envoie un cône. Suivez les planches de votre couleur ; visé, placez-vous entre la planche et le bord le plus proche, pour que le cône parte vers l'extérieur sans toucher personne. Chacun est visé deux fois. Le feu reste au sol, et l'eau qui le touche crée des boules qui explosent. Schéma : exemple de deux planches.", court: "Votre planche, cône vers l'extérieur"}
+
+  n-melange:
+    titre: "Tout s'enchaîne, la place manque"
+    quand: "Après les planches, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-normal"
+    consignes:
+      tank: {long: "Après un saut de Deep Blue, Barrière hydrique (Deep Varial), les boss enchaînent Riposte enflammée (Cutback Blaze), les huit cônes d'eau, une deuxième Riposte, puis un cercle de feu sur chacun. Les joueurs marqués par Riposte se serrent à chaque fois du même côté : sinon il ne reste plus de place pour les cercles. Ensuite, les boss reprennent des attaques déjà vues jusqu'à leur défaite.", court: "Cônes de feu tous du même côté"}
+      soin: {long: "Après un saut de Deep Blue, Barrière hydrique (Deep Varial), les boss enchaînent Riposte enflammée (Cutback Blaze), les huit cônes d'eau, une deuxième Riposte, puis un cercle de feu sur chacun. Les joueurs marqués par Riposte se serrent à chaque fois du même côté : sinon il ne reste plus de place pour les cercles. Ensuite, les boss reprennent des attaques déjà vues jusqu'à leur défaite.", court: "Cônes de feu tous du même côté"}
+      dps: {long: "Après un saut de Deep Blue, Barrière hydrique (Deep Varial), les boss enchaînent Riposte enflammée (Cutback Blaze), les huit cônes d'eau, une deuxième Riposte, puis un cercle de feu sur chacun. Les joueurs marqués par Riposte se serrent à chaque fois du même côté : sinon il ne reste plus de place pour les cercles. Ensuite, les boss reprennent des attaques déjà vues jusqu'à leur défaite.", court: "Cônes de feu tous du même côté"}
+
+  # --- sadique
+  s-regles:
+    titre: "Deux équipes, huit places fixes"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Formez d'avance deux équipes de quatre (un tank, un soigneur, deux DPS) et donnez à chacun une place fixe autour du boss, comme les heures d'une horloge : elles servent jusqu'à la fin. Comme en normal, le bord tue, et l'eau qui touche une flaque de feu la fait exploser.", court: "2 équipes de 4, 8 places fixes"}
+
+  s-impact:
+    titre: "Le gros coup à partager entre tanks"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Impact brûlant (Hot Impact) : comme en normal, mettez-vous tous les deux dans le cercle, à l'écart du groupe, avec vos réductions de dégâts prêtes dès le départ.", court: "Les 2 tanks dans le cercle"}
+      soin: {long: "Impact brûlant (Hot Impact) : comme en normal, les deux tanks se partagent le coup. Restez hors du cercle et remontez leur vie.", court: "Hors du cercle ; soignez les tanks"}
+      dps: {long: "Impact brûlant (Hot Impact) : comme en normal, les deux tanks se partagent le coup. Restez hors du cercle.", court: "Restez hors du cercle"}
+
+  s-surfeur:
+    titre: "Quatre traînées de feu"
+    quand: "Après le premier gros coup"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Surfeur enflammé (Flame Floater) : Red Hot va à un bord, puis fonce sur quatre joueurs numérotés de 1 à 4, l'un après l'autre, en laissant une ligne de feu. Numéroté : allez à la place convenue et étirez le lien, car le coup est plus fort de près. Les quatre lignes doivent rester dans un même coin. Ensuite, sortez le boss du feu. Un cercle éclate sur chaque joueur, Alley-oop enflammé (Alley-oop Inferno) : posez le vôtre près de ces lignes ou au bord.", court: "Lien étiré ; feu dans un seul coin"}
+      soin: {long: "Surfeur enflammé (Flame Floater) : Red Hot va à un bord, puis fonce sur quatre joueurs numérotés de 1 à 4, l'un après l'autre, en laissant une ligne de feu. Numéroté : allez à la place convenue et étirez le lien, car le coup est plus fort de près. Les quatre lignes doivent rester dans un même coin. Un cercle éclate ensuite sur chaque joueur, Alley-oop enflammé (Alley-oop Inferno) : posez le vôtre près de ces lignes ou au bord.", court: "Lien étiré ; feu dans un seul coin"}
+      dps: {long: "Surfeur enflammé (Flame Floater) : Red Hot va à un bord, puis fonce sur quatre joueurs numérotés de 1 à 4, l'un après l'autre, en laissant une ligne de feu. Numéroté : allez à la place convenue et étirez le lien, car le coup est plus fort de près. Les quatre lignes doivent rester dans un même coin. Un cercle éclate ensuite sur chaque joueur, Alley-oop enflammé (Alley-oop Inferno) : posez le vôtre près de ces lignes ou au bord.", court: "Lien étiré ; feu dans un seul coin"}
+
+  s-riposte:
+    titre: "Tout brûle, sauf un cône étroit"
+    quand: "Juste après les cercles de feu"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 330, rayon: 56}
+      surs: [{x: 32, y: 68, r: 6}]
+      fleches: [[59, 41, 42, 58]]
+    consignes:
+      tous: {long: "Riposte enflammée (Cutback Blaze) vise le joueur le plus éloigné de Red Hot et enflamme presque tout le ring : seul reste un cône étroit, derrière le boss, à l'opposé de ce joueur. Serrez-vous donc tous entre le boss et le coin déjà en feu, puis passez dans le cône épargné. Rotation incandescente (Pyrotation) frappe alors trois fois un joueur, à partager tous ensemble : chaque coup laisse une flaque, avancez un peu dans le cône après chacun. Schéma : exemple avec le feu au nord-est.", court: "Côté feu, puis passez dans le cône sûr"}
+
+  s-vague:
+    titre: "Comptez les boules d'eau"
+    quand: "À l'arrivée de Deep Blue"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 10.8, x2: 50, y2: 89.2, largeur: 29.4}
+      surs: [{x: 23, y: 22, r: 8}, {x: 77, y: 22, r: 8}]
+      fleches: [[23, 34, 23, 52], [77, 34, 77, 52]]
+    consignes:
+      tous: {long: "Ascension déchaînée (Sickest Take-off) : la vague et la bande du normal, suivies d'une seconde attaque que rien n'affiche au sol. Pendant l'incantation, comptez les boules autour de Deep Blue. Huit boules : chacun sera frappé d'un cercle, écartez-vous. Deux boules : deux coups à partager, une équipe de quatre sur chaque soigneur. Regardez où est Deep Blue sur la vague. Au milieu : une équipe de chaque côté de sa bande. Sur un côté : les deux équipes se partagent le reste du ring, la première à gauche, la seconde à droite. Laissez la vague vous pousser, puis restez écartés ou groupés. Schéma : exemple d'une vague venue du nord, bande au milieu.", court: "8 boules : écart ; 2 : à 4 par équipe"}
+
+  s-alley:
+    titre: "Rester sur place ou se décaler"
+    quand: "Après la vague, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 56}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 30, rayon: 56}
+      roles: {tank: [[50, 32], [68, 50]], soin: [[50, 68], [32, 50]], dps: [[63, 37], [63, 63], [37, 63], [37, 37]]}
+    consignes:
+      tous: {long: "Deep Blue envoie un cône vers chaque joueur, puis une seconde salve. Prenez votre place fixe, comptée depuis la direction que regarde le boss, et lisez le nom de l'attaque. Alley-oop inversé (Reverse Alley-oop) : la seconde salve frappe entre les premiers cônes, ne bougez pas. Double alley-oop (Alley-oop Double-dip) : elle frappe aux mêmes endroits, décalez-vous d'un pas entre deux cônes dès le premier coup. Prenez l'habitude de tourner dans le sens horaire : cela servira à la fin. Schéma : la première salve, exemple de places.", court: "Inversé : sur place ; double : décalez"}
+
+  s-puissant:
+    titre: "Le coup sur le joueur le plus loin"
+    quand: "Juste après les cônes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Impact puissant (Deep Impact) frappe le joueur le plus éloigné de Deep Blue et le repousse. Ce doit être le tank convenu d'avance : placez-vous juste un peu plus loin que le groupe, encore à portée de frappe, avec une réduction de dégâts ; l'autre tank reste avec le groupe. N'allez plus loin qu'avec Portée de bras (Arm's Length), qui empêche d'être repoussé : sinon le coup peut vous jeter dans le bord mortel.", court: "Un tank, un peu plus loin que tous"}
+      soin: {long: "Impact puissant (Deep Impact) frappe le joueur le plus éloigné de Deep Blue et le repousse. Ce doit être un tank : rapprochez-vous du boss jusqu'au coup, puis soignez. Esprit combatif (Divers' Dare) touche ensuite tout le groupe.", court: "Près du boss ; le tank part loin"}
+      dps: {long: "Impact puissant (Deep Impact) frappe le joueur le plus éloigné de Deep Blue et le repousse. Ce doit être un tank : restez près du boss jusqu'au coup.", court: "Près du boss ; le tank part loin"}
+
+  s-spectacle:
+    titre: "Tout au nord ou tout au sud"
+    quand: "Quand les deux boss se rejoignent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Spectacle Xtrême (Xtreme Spectacular) : comme en normal, éloignez-vous de la ligne qui explose au milieu, d'est en ouest. Tout le groupe va du même côté convenu, au nord ou au sud, puis encaisse une série de coups : réduisez les dégâts.", court: "Nord ou sud, réduisez les dégâts"}
+      soin: {long: "Spectacle Xtrême (Xtreme Spectacular) : comme en normal, éloignez-vous de la ligne qui explose au milieu, d'est en ouest. Tout le groupe va du même côté convenu, au nord ou au sud, puis encaisse une série de coups : soignez sans vous arrêter.", court: "Nord ou sud, soignez la série"}
+      dps: {long: "Spectacle Xtrême (Xtreme Spectacular) : comme en normal, éloignez-vous de la ligne qui explose au milieu, d'est en ouest. Tout le groupe va du même côté convenu, au nord ou au sud, puis encaisse une série de coups.", court: "Tous au nord ou au sud"}
+
+  s-figure:
+    titre: "Lisez le sens de la planche"
+    quand: "Figure démentielle, quatre planches"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Figure démentielle (Insane Air) : une équipe suit Red Hot, l'autre Deep Blue, sur quatre planches de suite. Le sens de la planche annonce l'attaque, qui vise les joueurs les plus proches. Pointe vers le haut : gros coup en cercle sur un tank, vous seul près de la planche, avec une réduction de dégâts. De côté : un cône à partager à quatre. Pointe vers le bas : un cône sur chacun, alignés côte à côte. Envoyez toujours les cônes vers l'extérieur : au milieu, ils toucheraient l'autre équipe.", court: "Haut : vous ; côté : à 4 ; bas : écart"}
+      soin: {long: "Figure démentielle (Insane Air) : une équipe suit Red Hot, l'autre Deep Blue, sur quatre planches de suite. Le sens de la planche annonce l'attaque, qui vise les joueurs les plus proches. Pointe vers le haut : gros coup en cercle sur le tank, écartez-vous. De côté : un cône à partager à quatre. Pointe vers le bas : un cône sur chacun, alignés côte à côte. Envoyez toujours les cônes vers l'extérieur : au milieu, ils toucheraient l'autre équipe.", court: "Haut : fuyez ; côté : à 4 ; bas : écart"}
+      dps: {long: "Figure démentielle (Insane Air) : une équipe suit Red Hot, l'autre Deep Blue, sur quatre planches de suite. Le sens de la planche annonce l'attaque, qui vise les joueurs les plus proches. Pointe vers le haut : gros coup en cercle sur le tank, écartez-vous. De côté : un cône à partager à quatre. Pointe vers le bas : un cône sur chacun, alignés côte à côte. Envoyez toujours les cônes vers l'extérieur : au milieu, ils toucheraient l'autre équipe.", court: "Haut : fuyez ; côté : à 4 ; bas : écart"}
+
+  s-marques:
+    titre: "Une couleur par équipe"
+    quand: "Après les planches"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Ondulation enflammée (Firesnaking) et Ondulation hydrique (Watersnaking) donnent une couleur aux quatre joueurs les plus proches de chaque boss, ou aux quatre plus éloignés : on ne sait pas d'avance. Groupez-vous donc par équipe, chacune sous son boss : toute l'équipe reçoit la même couleur, qui n'est pas toujours celle du boss. Lisez la vôtre : jusqu'à la prochaine extinction du feu, seul le boss de cette couleur vous vise. Apprenez les deux rôles qui suivent.", court: "Par équipe, puis lisez votre couleur"}
+
+  s-eau:
+    titre: "Si votre équipe a la marque d'eau"
+    quand: "Pendant que l'autre équipe pose le feu"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Restez près du bord, sans le toucher, du côté de Deep Blue, pour ses deux salves de cônes (les alley-oop) : envoyez-les loin de l'équipe de feu, puis glissez vers le milieu. Partagez l'Impact brûlant (Hot Impact) avec l'autre tank. Barrière hydrique (Deep Varial) : allez au bord visé, du côté sans feu, et comptez les boules sur la vague. Quatre : écartez-vous ; une : groupez-vous. Même lecture pour Ascension déchaînée (Sickest Take-off). Terminez seul, plus loin de Deep Blue que le reste de l'équipe, pour Impact puissant (Deep Impact), avec Portée de bras (Arm's Length) pour ne pas être jeté dans le bord.", court: "4 boules : écart ; 1 : groupés"}
+      soin: {long: "Restez près du bord, sans le toucher, du côté de Deep Blue, pour ses deux salves de cônes (les alley-oop) : envoyez-les loin de l'équipe de feu, puis glissez vers le milieu. Barrière hydrique (Deep Varial) : allez au bord visé, du côté sans feu, et comptez les boules sur la vague. Quatre : écartez-vous ; une : groupez-vous. Même lecture pour Ascension déchaînée (Sickest Take-off). À la fin, rejoignez les autres : le tank d'eau doit être le plus loin.", court: "4 boules : écart ; 1 : groupés"}
+      dps: {long: "Restez près du bord, sans le toucher, du côté de Deep Blue, pour ses deux salves de cônes (les alley-oop) : envoyez-les loin de l'équipe de feu, puis glissez vers le milieu. Barrière hydrique (Deep Varial) : allez au bord visé, du côté sans feu, et comptez les boules sur la vague. Quatre : écartez-vous ; une : groupez-vous. Même lecture pour Ascension déchaînée (Sickest Take-off). À la fin, rejoignez les autres : le tank d'eau doit être le plus loin.", court: "4 boules : écart ; 1 : groupés"}
+
+  s-feu:
+    titre: "Si votre équipe a la marque de feu"
+    quand: "Pendant que l'autre équipe compte les boules"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Serrez vos quatre flaques près du bord opposé à Deep Blue, sans le toucher. Ramenez Red Hot au milieu et partagez Impact brûlant (Hot Impact) avec l'autre tank. Au bord que vise Barrière hydrique (Deep Varial), posez une deuxième série de flaques du côté déjà en feu. Flamme aérienne (Hot Aerial) saute quatre fois sur le joueur de feu le plus éloigné : vous d'abord, puis les autres dans l'ordre convenu. Ne vous éloignez qu'à votre tour, en alternant deux endroits le long du feu ; le reste du temps, restez près du boss. Après la vague, groupez-vous du côté du feu : Riposte enflammée (Cutback Blaze) épargnera l'autre côté.", court: "Feu d'un seul côté ; 1er saut pour vous"}
+      soin: {long: "Serrez vos quatre flaques près du bord opposé à Deep Blue, sans le toucher. Au bord que vise Barrière hydrique (Deep Varial), posez une deuxième série de flaques du côté déjà en feu. Flamme aérienne (Hot Aerial) saute quatre fois sur le joueur de feu le plus éloigné : le tank d'abord, puis chacun dans l'ordre convenu. Ne vous éloignez qu'à votre tour, en alternant deux endroits le long du feu ; le reste du temps, restez près du boss. Après la vague, groupez-vous du côté du feu : Riposte enflammée (Cutback Blaze) épargnera l'autre côté.", court: "Feu d'un seul côté ; sauts en ordre"}
+      dps: {long: "Serrez vos quatre flaques près du bord opposé à Deep Blue, sans le toucher. Au bord que vise Barrière hydrique (Deep Varial), posez une deuxième série de flaques du côté déjà en feu. Flamme aérienne (Hot Aerial) saute quatre fois sur le joueur de feu le plus éloigné : le tank d'abord, puis chacun dans l'ordre convenu. Ne vous éloignez qu'à votre tour, en alternant deux endroits le long du feu ; le reste du temps, restez près du boss. Après la vague, groupez-vous du côté du feu : Riposte enflammée (Cutback Blaze) épargnera l'autre côté.", court: "Feu d'un seul côté ; sauts en ordre"}
+
+  s-sortie:
+    titre: "La vague fait tout exploser"
+    quand: "À la fin des deux couleurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "La dernière vague passe sur le feu : toutes les flaques rondes explosent, plus largement que leur dessin. Éloignez-vous-en avant le choc. Sauf si vous êtes le tank d'eau, utilisez ici Portée de bras (Arm's Length) ou Stoïcisme (Surecast), pour ne pas être repoussé. Riposte enflammée (Cutback Blaze) ne laisse ensuite qu'un cône étroit : tout le monde s'y retrouve, et Esprit combatif (Divers' Dare) éteint le feu.", court: "Loin des flaques, puis au cône sûr"}
+
+  s-bulle:
+    titre: "Deux joueurs dans la bulle"
+    quand: "Quand le ring devient rond"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.2, r_ext: 72}
+        - {forme: bande, x1: 75.5, y1: 24.5, x2: 38, y2: 86, largeur: 15.7}
+        - {forme: bande, x1: 24.5, y1: 24.5, x2: 24.5, y2: 78, largeur: 15.7}
+      objets: [{x: 50, y: 50, etiquette: "bulle"}, {x: 75.5, y: 24.5, etiquette: "feu"}, {x: 24.5, y: 24.5, etiquette: "eau"}]
+    consignes:
+      tank: {long: "Flot aérien (Deep Aerial) : une tour au centre enferme deux joueurs, souvent les soigneurs, dans une bulle à briser avant qu'ils y meurent. Puis, six fois, Vague Xtrême (Xtreme Wave) lie un joueur au feu et un autre à l'eau. Lié : partez à l'opposé, le plus loin possible, car de près le coup tue. La ligne de feu doit traverser la bulle, c'est elle qui la casse ; celle d'eau doit passer à côté, sinon la bulle résiste. Les autres frappent la bulle hors des deux lignes. Schéma : exemple de lignes.", court: "Feu sur la bulle, eau à côté"}
+      soin: {long: "Flot aérien (Deep Aerial) : une tour au centre enferme deux joueurs dans une bulle à briser avant qu'ils y meurent. Beaucoup de groupes y mettent les deux soigneurs, qui peuvent encore soigner. Six fois, Vague Xtrême (Xtreme Wave) lie ensuite un joueur au feu et un autre à l'eau. La ligne de feu doit traverser la bulle, celle d'eau passer à côté. Hors de la bulle et lié : partez à l'opposé, le plus loin possible, car de près le coup tue. Chaque coup de feu sur la bulle blesse aussi tout le groupe : soignez à chaque fois. Schéma : exemple de lignes.", court: "Souvent dans la bulle ; soignez 6 fois"}
+      dps: {long: "Flot aérien (Deep Aerial) : une tour au centre enferme deux joueurs, souvent les soigneurs, dans une bulle à briser avant qu'ils y meurent. Puis, six fois, Vague Xtrême (Xtreme Wave) lie un joueur au feu et un autre à l'eau. Lié : partez à l'opposé, le plus loin possible, car de près le coup tue. La ligne de feu doit traverser la bulle, c'est elle qui la casse ; celle d'eau doit passer à côté, sinon la bulle résiste. Les autres frappent la bulle hors des deux lignes : il faut lui retirer le reste de sa vie. Schéma : exemple de lignes.", court: "Feu sur la bulle, eau à côté"}
+
+  s-coupe:
+    titre: "Le ring coupé en deux"
+    quand: "Après la bulle"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1, y1: 5.9, x2: 99, y2: 5.9, largeur: 9.8}
+        - {forme: bande, x1: 1, y1: 94.1, x2: 99, y2: 94.1, largeur: 9.8}
+        - {forme: bande, x1: 5.9, y1: 10.8, x2: 5.9, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 94.1, y1: 10.8, x2: 94.1, y2: 89.2, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 10.8, x2: 50, y2: 89.2, largeur: 15.7}
+      objets: [{x: 26, y: 50, etiquette: "équipe 1"}, {x: 74, y: 50, etiquette: "équipe 2"}]
+    consignes:
+      tous: {long: "Surfeur enflammé (Flame Floater) trace une ligne de feu du nord au sud : une équipe de chaque côté. Notez aussi le bord où Deep Blue prépare sa vague. Un cercle de feu éclate sur chacun : posez-le près du bord, sans le toucher, deux joueurs vers le nord, deux vers le sud. Deep Blue saute ensuite d'un côté et lance ses deux salves de cônes (un alley-oop). L'équipe de ce côté se rapproche de lui, cônes loin de l'autre moitié. L'équipe éloignée prend ses places exactes, puis bouge après la première salve : en inversé, seuls le tank et le DPS au corps à corps se rapprochent du milieu de leur côté ; en double, chacun va vers son partenaire. Fuyez ensuite les flaques, qui explosent.", court: "Une équipe par côté, flaques au bord"}
+
+  s-coupe-fin:
+    titre: "À deux, puis à quatre"
+    quand: "Toujours dans le ring coupé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Rotation incandescente chaotique (Freaky Pyrotation) marque soit les quatre DPS, soit les tanks et les soigneurs : mettez-vous à deux, toujours avec le même partenaire, entre les flaques et la ligne de feu. Sortez du feu qu'elle laisse. Puis la vague annoncée arrive, toujours avec deux coups à partager : évitez la bande en face de Deep Blue, utilisez Portée de bras (Arm's Length) ou Stoïcisme (Surecast) pour ne pas être repoussé, et regroupez-vous par équipe de quatre. Le feu explose au passage de l'eau : restez à l'écart des flaques et de la ligne.", court: "Par 2, puis par équipe de 4"}
+
+  s-echange:
+    titre: "Les planches, avec un échange"
+    quand: "Après le ring coupé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Les planches de Figure démentielle (Insane Air) reviennent, avec une marque que seul l'autre élément efface. Comme la première fois, groupez-vous par équipe, chacune sous son boss, pour recevoir la même couleur, puis commencez du côté de celle-ci. Une fois, vous devez être frappé par l'autre boss : votre marque explose alors en grand cercle et disparaît. Restez du côté de l'extérieur, loin du milieu, jusqu'à l'explosion. Pour les tanks, c'est au gros coup, planche pointe en haut : échangez vos places à ce moment-là. Il ne doit y avoir qu'un échange par équipe à chaque planche. Une marque gardée jusqu'au bout met le groupe à terre.", court: "Échange au gros coup, planche en haut"}
+      soin: {long: "Les planches de Figure démentielle (Insane Air) reviennent, avec une marque que seul l'autre élément efface. Comme la première fois, groupez-vous par équipe, chacune sous son boss, pour recevoir la même couleur, puis commencez du côté de celle-ci. Une fois, à votre tour convenu d'avance, passez chez l'autre boss et faites-vous frapper : votre marque explose alors en grand cercle et disparaît. Restez du côté de l'extérieur, loin du milieu, jusqu'à l'explosion. Il ne doit y avoir qu'un échange par équipe à chaque planche ; restez ensuite avec ce boss. Planche pointe en haut : c'est le tour des tanks, ne changez pas, votre tour passe à la planche suivante. Une marque gardée jusqu'au bout met le groupe à terre.", court: "Changez de boss 1 fois, à votre tour"}
+      dps: {long: "Les planches de Figure démentielle (Insane Air) reviennent, avec une marque que seul l'autre élément efface. Comme la première fois, groupez-vous par équipe, chacune sous son boss, pour recevoir la même couleur, puis commencez du côté de celle-ci. Une fois, à votre tour convenu d'avance, passez chez l'autre boss et faites-vous frapper : votre marque explose alors en grand cercle et disparaît. Restez du côté de l'extérieur, loin du milieu, jusqu'à l'explosion. Il ne doit y avoir qu'un échange par équipe à chaque planche ; restez ensuite avec ce boss. Planche pointe en haut : c'est le tour des tanks, ne changez pas, votre tour passe à la planche suivante. Une marque gardée jusqu'au bout met le groupe à terre.", court: "Changez de boss 1 fois, à votre tour"}
+
+  s-derniere:
+    titre: "Un dernier tour d'horloge"
+    quand: "Après les planches"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Les deux boss sont au milieu. Reprenez votre place fixe, près du bord : un cercle de feu et un alley-oop tombent ensemble. Double : tournez d'un cran dans le sens horaire ; inversé : restez en place. Dans les deux cas, sortez ensuite du feu, qui explose. Ensuite, le tank de Deep Blue s'écarte seul pour Impact puissant (Deep Impact), avec Portée de bras (Arm's Length) s'il va loin, et l'autre reste avec le groupe pour les trois coups de Rotation incandescente (Pyrotation).", court: "Places fixes, puis un tank s'écarte"}
+      soin: {long: "Les deux boss sont au milieu. Reprenez votre place fixe, près du bord : un cercle de feu et un alley-oop tombent ensemble. Double : tournez d'un cran dans le sens horaire ; inversé : restez en place. Dans les deux cas, sortez ensuite du feu, qui explose. Ensuite, groupez-vous contre les boss pour les trois coups de Rotation incandescente (Pyrotation), en vous décalant après chaque flaque.", court: "Places fixes, puis 3 coups groupés"}
+      dps: {long: "Les deux boss sont au milieu. Reprenez votre place fixe, près du bord : un cercle de feu et un alley-oop tombent ensemble. Double : tournez d'un cran dans le sens horaire ; inversé : restez en place. Dans les deux cas, sortez ensuite du feu, qui explose. Ensuite, groupez-vous contre les boss pour les trois coups de Rotation incandescente (Pyrotation), en vous décalant après chaque flaque.", court: "Places fixes, puis 3 coups groupés"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Vers 10 minutes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Les boss enchaînent Esprit combatif (Divers' Dare), puis lancent Traversée cataclysmique (Over the Falls), qui met tout le groupe à terre vers la dixième minute. Il faut avoir vaincu les deux avant. L'Écho, un bonus de 17 % aux PV, aux dégâts et aux soins depuis le patch 7.58, actif dès le début du combat, rend cette limite plus facile à tenir.", court: "Les 2 boss vaincus avant 10 minutes"}
