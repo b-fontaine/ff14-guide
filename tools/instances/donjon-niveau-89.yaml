@@ -85,10 +85,10 @@ phases:
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     schema:
-      # Cône de 9 unités (11 %) : données. Ouverture de 120° : BossMod. Direction : un exemple.
+      # Cône de 9 unités (11 %) : données. Ouverture de 120° : calcul de BossMod (son commentaire dit 90°). Direction : un exemple.
       boss: {x: 50, y: 50}
       dangers: [{forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 11}]
-      roles: {tank: [[50, 36]], soin: [[40, 62]], dps: [[60, 62], [50, 66]]}
+      roles: {tank: [[50, 41]], soin: [[40, 62]], dps: [[60, 62], [50, 66]]}
     consignes:
       tank: {long: "Le boss prépare un gros coup sur vous. Il frappe aussi en cône devant lui : tournez-le à l'écart des autres et lancez une action qui réduit les dégâts.", court: "Boss de côté ; protégez-vous"}
       soin: {long: "Le boss prépare un gros coup sur le tank : gardez-lui un soin. Il frappe aussi en cône devant lui : ne restez pas près du tank.", court: "Loin du tank ; soignez-le"}
@@ -129,15 +129,15 @@ phases:
         - {forme: bande, x1: 50, y1: 50, x2: 33.3, y2: 33.3, largeur: 4.9}
       surs: [{x: 57, y: 33.1, r: 3.6}, {x: 66.9, y: 57, r: 3.6}, {x: 43, y: 66.9, r: 3.6}, {x: 33.1, y: 43, r: 3.6}]
     consignes:
-      tous: {long: "Le boss tire huit lignes en étoile, du centre vers le bord. Mettez-vous entre deux lignes, plutôt vers le bord, où l'écart est plus large. Les tirs restent en l'air au bord de la salle, puis reviennent par le même chemin une dizaine de secondes plus tard, presque sans prévenir. Ne vous replacez pas sur une ligne : restez dans votre écart jusqu'au retour.", court: "Entre deux lignes, et restez-y"}
+      tous: {long: "Le boss tire huit lignes en étoile, du centre vers le bord. Mettez-vous entre deux lignes, plutôt vers le bord, où l'écart est plus large. Les tirs restent en l'air au bord de la salle, puis reviennent par le même chemin une dizaine de secondes plus tard, presque sans prévenir. Jusqu'au retour, ne vous arrêtez pas sur une ligne. Si un cercle ou un bras qui brille vous oblige à bouger, allez dans un autre écart.", court: "Entre deux lignes, même au retour"}
 
   un-marques:
     titre: "Deux cercles, tous ensemble, puis un cône"
-    quand: "Pendant le combat"
+    quand: "Après les lignes"
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     consignes:
-      tous: {long: "Trois attaques se suivent. D'abord, un cercle se pose sous deux joueurs : sortez-en. Ensuite, un joueur est marqué : rejoignez-le tous, pour partager les dégâts. Juste après, le boss frappe en large cône devant lui, en général vers ce joueur : dès que le partage est passé, courez sur le côté du boss ou dans son dos.", court: "Écartés, groupés, puis hors du cône"}
+      tous: {long: "Trois attaques se suivent. D'abord, un cercle se pose sous chacun de deux joueurs : sortez-en. Ensuite, un joueur est marqué : rejoignez-le tous, pour partager les dégâts. Juste après, le boss frappe en large cône devant lui, en général vers ce joueur : dès que le partage est passé, courez sur le côté du boss ou dans son dos.", court: "Écartés, groupés, puis hors du cône"}
 
   un-ensemble:
     titre: "Les bras et les lignes à la fois"
@@ -172,7 +172,7 @@ phases:
 
   deux-ligne:
     titre: "Une ligne vers un joueur au hasard"
-    quand: "Pendant le combat"
+    quand: "Après le premier coup de groupe"
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     consignes:
@@ -199,18 +199,18 @@ phases:
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     schema:
-      # Charge de 14 unités (17,1 %) : données. Places des quatre niches, et paires en diagonale : BossMod. Laquelle : un exemple.
+      # Charge de 14 unités : données ; dessinée à la largeur du couloir, 13 unités (15,9 %). Places des quatre niches, et paires en diagonale : BossMod. Laquelle : un exemple.
       boss: {x: 50, y: 29}
       dangers: [{forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 15.9}]
       objets: [{x: 62, y: 40.2, etiquette: "lent"}, {x: 38, y: 59.8, etiquette: "lent"}]
-      surs: [{x: 39.6, y: 40.2, r: 2.4}, {x: 60.4, y: 59.8, r: 2.4}]
+      surs: [{x: 39, y: 40.2, r: 1.8}, {x: 61, y: 59.8, r: 1.8}]
       fleches: [[46, 46, 41.5, 42], [54, 54, 58.5, 58]]
     consignes:
-      tous: {long: "Le boss prépare une charge qui remplit tout le couloir, avec un très gros coup pour qui s'y trouve. Quatre cristaux sont pris dans les murs, deux à gauche et deux à droite, chacun avec une jauge qui se vide. Deux se vident plus vite, un de chaque côté : ils noircissent, puis se brisent et laissent une niche dans le mur. Repérez-en un, attendez devant, et entrez dans la niche dès qu'elle est libre. Restez-y jusqu'à la fin de la charge. Tout le groupe peut prendre la même.", court: "Niche du cristal qui se vide vite"}
+      tous: {long: "Le boss prépare une charge qui remplit tout le couloir, avec un très gros coup pour qui s'y trouve. Quatre cristaux sont pris dans les murs, deux à gauche et deux à droite, chacun avec une jauge qui se vide. Deux se vident plus vite, un de chaque côté : ils noircissent, puis se brisent et laissent une niche dans le mur. Repérez-en un, attendez devant, et entrez bien au fond de la niche dès qu'elle est libre. Restez-y jusqu'à la fin de la charge. Tout le groupe peut prendre la même.", court: "Niche du cristal qui se vide vite"}
 
   deux-tank:
     titre: "Le gros coup sur le tank"
-    quand: "Pendant le combat"
+    quand: "Après la charge"
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     consignes:
@@ -220,7 +220,7 @@ phases:
 
   deux-obus:
     titre: "Des obus dans deux coins : prenez les deux autres"
-    quand: "Pendant le combat"
+    quand: "Après le gros coup sur le tank"
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     schema:
@@ -278,7 +278,7 @@ phases:
         - {forme: cercle, x: 29.2, y: 62.2, r: 6.1}
         - {forme: cercle, x: 29.2, y: 70.8, r: 6.1}
       objets: [{x: 62, y: 40.2, etiquette: "lent"}]
-      surs: [{x: 60.4, y: 59.8, r: 2.4}]
+      surs: [{x: 61, y: 59.8, r: 1.8}]
       fleches: [[54, 54, 58.5, 58]]
     consignes:
       tous: {long: "Les murs, les quatre cristaux et la charge reviennent, et cette fois les deux cibles partent du même côté : les obus couvriront toute cette moitié de la salle. Regardez d'abord de quel côté elles vont. Ne cherchez ensuite qu'en face, et prenez la niche du cristal qui se vide vite de ce côté-là : elle est soit au nord, soit au sud.", court: "Niche rapide, du côté sans cible"}
@@ -291,7 +291,7 @@ phases:
     consignes:
       tank: {long: "Le boss ne quitte pas le bord de la salle : inutile de le déplacer. Il ouvre le combat par un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
       soin: {long: "Le boss ne quitte pas le bord de la salle. Il ouvre le combat par un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
-      dps: {long: "Le boss ne quitte pas le bord de la salle, et vos attaques comptent toutes, d'où que vous frappiez. Il ouvre le combat par un gros coup sur le tank seul : rien à faire pour vous.", court: "Coup sur le tank : rien à faire"}
+      dps: {long: "Le boss ne quitte pas le bord de la salle, et il est inutile de chercher son dos ou son flanc : vos attaques n'y gagnent rien. Il ouvre le combat par un gros coup sur le tank seul : rien à faire pour vous.", court: "Coup sur le tank : rien à faire"}
 
   fin-foudre:
     titre: "Au bord, puis d'une part lente à une part rapide"
@@ -323,7 +323,7 @@ phases:
       objets: [{x: 50, y: 50, etiquette: "disque"}]
       surs: [{x: 34, y: 50, r: 5}, {x: 66, y: 50, r: 5}]
     consignes:
-      tous: {long: "Un grand disque apparaît au milieu, puis se redresse en tournant. Une fois debout, il tire une large ligne par chacune de ses deux faces, presque sans prévenir. Regardez vers où ses faces se tournent, et mettez-vous sur sa tranche, à gauche ou à droite des lignes.", court: "Jamais face au disque"}
+      tous: {long: "Un grand disque apparaît au milieu, puis se redresse en tournant. Une fois debout, il tire une large ligne par chacune de ses deux faces, presque sans prévenir. Regardez vers où ses faces se tournent, et placez-vous du côté de sa tranche, à gauche ou à droite des lignes.", court: "Pas devant les faces du disque"}
 
   fin-moitie:
     titre: "Gauche ou droite : le nom dit où aller"
@@ -349,12 +349,12 @@ phases:
       dps: {long: "Le boss blesse tout le groupe. Il ne s'évite pas : continuez à frapper.", court: "Rien à éviter : continuez"}
 
   fin-cercles:
-    titre: "Un grand cercle sous deux joueurs"
+    titre: "Deux grands cercles, sous deux joueurs"
     quand: "Pendant le combat"
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     consignes:
-      tous: {long: "Un grand cercle se pose sous deux joueurs au hasard. Sortez-en tout de suite, du côté opposé à l'autre cercle.", court: "Sortez des cercles"}
+      tous: {long: "Un grand cercle se pose sous chacun de deux joueurs au hasard. Sortez-en tout de suite, sans entrer dans l'autre.", court: "Sortez des cercles"}
 
   fin-abri:
     titre: "La longue incantation : derrière la glace"
@@ -377,4 +377,4 @@ phases:
     fiab: V
     source: "sources/game/instances-donjon-niveau-89.md#donjon-89-normal"
     consignes:
-      tous: {long: "Les attaques du début reviennent, mais deux disques se dressent maintenant en même temps. Chacun tire par ses deux faces. Regardez vers où ils se tournent et imaginez les deux lignes. Le bord de la salle, à gauche ou à droite, est sûr dans les deux cas connus : quand les lignes sont côte à côte, et quand elles se croisent d'un côté de la salle. N'attendez pas entre deux lignes côte à côte.", court: "Au bord, hors des deux lignes"}
+      tous: {long: "Les attaques du début reviennent, mais deux disques se dressent maintenant en même temps. Chacun tire par ses deux faces. Regardez vers où ils se tournent et imaginez les deux lignes. D'après un guide, le bord de la salle, à gauche ou à droite, est sûr dans les deux cas connus : quand les lignes sont côte à côte, et quand elles se croisent d'un côté de la salle. N'attendez pas entre deux lignes côte à côte.", court: "Au bord, hors des deux lignes"}

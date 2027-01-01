@@ -15,7 +15,7 @@ Le donjon date du patch 6.0 (décembre 2021) `[R]` (Console Games Wiki ; guides 
 | Lodestone FR — notes de la mise à jour 7.4 | https://fr.finalfantasyxiv.com/lodestone/topics/detail/4432a2b957590a2292334c1e1e8f84954a90b25f/ | 2027-01-01 | 7.4 | Officiel : effet « Volonté inébranlable » |
 | Lodestone FR — les autres notes de 6.0 à 7.58 | liées depuis https://fr.finalfantasyxiv.com/lodestone/special/patchnote_log/ | 2027-01-01 | 6.0 à 7.58 | Cherchées pour le nom du donjon et des boss : rien d'autre sur les combats |
 | CGW — la mission | https://ffxiv.consolegameswiki.com/wiki/The_Aitiascope (texte brut, `action=raw`) | 2027-01-01 | 6.0 | Attaques, objectifs, coffres |
-| Thonky — Dungeon Guide | https://www.thonky.com/final-fantasy-xiv/duties/the-aitiascope | 2027-01-01 | 6.0, non daté | Attaques, placement |
+| Thonky — Dungeon Guide | https://www.thonky.com/final-fantasy-xiv/duties/the-aitiascope | 2027-01-01 | mis à jour le 5 novembre 2022 | Attaques, placement |
 | Icy Veins — guide complet et guide rapide | https://www.icy-veins.com/ffxiv/the-aitiascope-full-dungeon-guide , `…/the-aitiascope-quick-dungeon-tips-and-guide` | 2027-01-01 | 6.0, 10 décembre 2021 | Attaques, ennemis du chemin |
 | Prima Games | https://primagames.com/gaming/endwalker-the-aitiascope-guide | 2027-01-01 | 6.0, 15 décembre 2021 | Attaques, conseils. Texte venu de PC Invasion : compté une fois |
 | Gamer Guides — accès et trois boss | https://www.gamerguides.com/final-fantasy-xiv-endwalker/guide/dungeons/the-aitiascope/how-to-unlock-the-aitiascope , et une page par boss | 2027-01-01 | décembre 2021, modifié en septembre 2022 | Chemin, ordre des attaques, conseils par rôle |
@@ -96,24 +96,24 @@ Salles : repères à icône de chaque carte, dans l'ordre des objectifs `[O]` ; 
 
 Premier boss :
 
-- Coup sur tous (Action 25672) et gros coup sur le tank (25673) `[V]` (les six). En ouverture, dans cet ordre `[R]` (Gamer Guides). Le coup sur le tank frappe aussi en cône devant le boss `[V]` (Prima Games ; forme : Action 25673). Ouverture de 120° `[R]` (BossMod).
+- Coup sur tous (Action 25672) et gros coup sur le tank (25673) `[V]` (les six). En ouverture, dans cet ordre `[R]` (Gamer Guides). Le coup sur le tank frappe aussi en cône devant le boss `[V]` (Prima Games ; forme : Action 25673). Ouverture de 120° `[R]` (calcul de BossMod ; son commentaire dit 90°).
 - Bras (25666 à 25668) : deux brillent, un devant et un derrière, en diagonale ; chacun frappe un quart `[V]` (CGW, Gamer Guides ; les six pour le principe). Se mettre sous un bras éteint `[V]` (CGW, Thonky, Gamer Guides). Recommence avec les deux autres `[V]` (Thonky : parfois ; Gamer Guides). Reliefs du sol `[V]` (Thonky, Prima Games).
 - Lignes (25669 à 25671) : huit directions `[V]` (CGW, Gamer Guides, Game8 ; Prima Games en compte quatre, qui traversent la salle), retour une dizaine de secondes plus tard `[V]` (CGW, Gamer Guides), presque sans marque `[V]` (CGW, Thonky). Rester où l'on était `[R]` (Thonky).
-- Deux cercles, puis partage, puis cône `[V]` (les six). Cône vers le joueur marqué `[V]` (CGW, Gamer Guides) ; Thonky dit un joueur au hasard : la fiche écrit « en général ».
+- Deux cercles, puis partage `[V]` (les six ; Game8 sans l'ordre), puis cône juste après `[V]` (CGW, Icy Veins, Gamer Guides ; Thonky, Prima Games et Game8 le décrivent à part). Après les lignes `[R]` (Gamer Guides). Cône vers le joueur marqué `[V]` (CGW, Gamer Guides) ; Thonky dit un joueur au hasard : la fiche écrit « en général ».
 - Bras et lignes ensemble `[V]` (CGW, Icy Veins, Gamer Guides, Game8) ; le retour des lignes tombe sur les bras `[V]` (Gamer Guides, Game8), souvent sur la deuxième paire `[R]` (Gamer Guides).
 
 Deuxième boss :
 
 - Coup sur tous (25685), gros coup sur le tank (25686) `[V]` (les six). Ligne sur un joueur au hasard (25687) `[V]` (CGW, Thonky, Icy Veins, Gamer Guides).
 - Murs (25678, 25679) : boss au bord `[V]` (Icy Veins, Gamer Guides : au nord), les deux côtés se soulèvent, rester au milieu `[V]` (les six).
-- Charge (25680) : quatre cristaux, jauges, niche du plus rapide `[V]` (les six). Deux rapides, un de chaque côté `[V]` (Prima Games : deux ; Game8 : un à gauche, un à droite), en diagonale `[R]` (BossMod). Cristaux noircis `[R]` (Prima Games). Tout le groupe dans la même niche `[R]` (Gamer Guides). Les murs tombent ensuite `[R]` (Thonky). Recul `[R]` (CGW), non repris.
+- Charge (25680) : niche du cristal qui se vide le plus vite `[V]` (les six). Quatre cristaux `[V]` (CGW, Thonky, Gamer Guides). Deux rapides, un de chaque côté `[V]` (Prima Games : deux ; Game8 : un à gauche, un à droite), en diagonale `[R]` (BossMod). Cristaux noircis `[R]` (Prima Games). Tout le groupe dans la même niche `[R]` (Gamer Guides). Les murs tombent ensuite `[R]` (Thonky). Recul `[R]` (CGW), non repris.
 - Obus (25682, 25684) : deux cibles vers deux coins opposés, aller dans les deux autres `[V]` (Thonky ; CGW, Icy Veins, Gamer Guides, Prima Games pour le principe ; places : BossMod).
 - Charge et obus : un côté bombardé, niche de l'autre côté `[V]` (Thonky, Icy Veins, Prima Games, Gamer Guides, Game8). Nord ou sud `[R]` (Game8). Le guide rapide d'Icy Veins nomme ici la ligne au lieu des obus : écart avec son guide complet et les autres, non repris.
 
 Dernier boss :
 
-- Reste au bord `[V]` (CGW : au nord ; Thonky, Prima Games). Pas de dégâts selon la position `[V]` (Thonky, Prima Games).
-- Gros coup sur le tank (25700) `[V]` (les six), en ouverture `[R]` (Gamer Guides). Coup sur tous (25701) `[V]` (CGW, Thonky, Icy Veins, Gamer Guides, Game8).
+- Reste au bord `[V]` (CGW : au nord ; Thonky, Prima Games). Pas de bonus de dégâts selon la position `[V]` (Thonky, Prima Games, Icy Veins).
+- Gros coup sur le tank (25700) `[V]` (les six), en ouverture `[R]` (Gamer Guides). Coup sur tous (25701) `[V]` (les six).
 - Foudre (25690 à 25692) : moins forte loin du centre, puis huit parts, lentes et rapides en alternance ; attendre dans une lente, passer dans une rapide `[V]` (CGW, Thonky, Prima Games, Gamer Guides, Game8 ; Icy Veins pour le principe).
 - Disque (25693 à 25695) : une ligne par face `[V]` (les six). Seul et au centre la première fois `[V]` (CGW, Gamer Guides). Presque sans marque `[R]` (Thonky).
 - Moitié de la salle (25696, 25697) : gauche et droite du boss `[V]` (les six) ; face à lui, aller du côté que dit le nom `[V]` (CGW, Thonky, Icy Veins).
@@ -126,5 +126,5 @@ Consignes par rôle : les guides distinguent peu les rôles. « Soignez » et «
 Limites :
 
 - Pas de schéma pour les deux disques, la suite de trois attaques du premier boss, la ligne du deuxième et les cercles du dernier : aucune source n'en donne le tracé.
-- Ordre exact des attaques : peu documenté. La fiche écrit « pendant le combat » quand aucune source ne le donne.
+- Ordre des attaques : donné par le seul Gamer Guides `[R]`. Deuxième boss : coup sur tous, ligne, murs et charge, gros coup sur le tank, obus, puis charge et obus ensemble. La fiche écrit « pendant le combat » quand la place d'une attaque n'est pas dite, ou qu'elle revient souvent.
 - Schémas indicatifs `[?]` : bras qui brillent, orientation des lignes et des parts de foudre, coins et côté des obus, cristaux rapides, direction du disque, moitié enflammée.
