@@ -66,7 +66,8 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Wheel | Roue | Action 25525 (une cible, 5 s) |
 | Atomic Flame | Flammes atomiques | Action 25524 (rayon 40, 5 s) |
 | Auto-mobile Assault Cannon | Assaut plasmique | Action 25515 (5,9 s) |
-| Entrench | Manœuvre d'assaut violent | Action 25518, annonce des charges (largeur 8, 1,5 s) ; 25521, ligne rouge du milieu (rectangle 41 × 8, 7,5 s) |
+| Entrench | Manœuvre d'assaut violent | Action 25521, ligne rouge du milieu (rectangle 41 × 8, 7,5 s) |
+| (sans nom) | (sans nom) | Action 25518, annonce des charges (largeur 8, 1,5 s) |
 | Wave Cannon | Canon plasma | Action 25519 (demi-cercle de rayon 40, 2,5 s) |
 | Auto-mobile Sniper Cannon | Canon plasma longue portée | Action 25520 (7 s), 25522 (rectangle, longueur 40, largeur 6) |
 | AI Takeover | Appel de renforts | Action 25641 (5 s) |
@@ -147,9 +148,9 @@ Premier boss `SPOILER` :
 Arch-Lambda :
 
 - Roue (*Wheel*), première attaque, gros coup sur le tank ; Flammes atomiques (*Atomic Flame*), dégâts sur tous `[V]` (toutes).
-- Assaut plasmique (*Auto-mobile Assault Cannon*) : retour au centre, quatre lignes rouges montrées l'une après l'autre puis effacées, puis quatre charges sur ce trajet `[V]` (toutes). Attendre à côté du dernier arrêt, hors du trajet `[V]` (Gamer Guides, Game8, Gamer Escape, ゆい). Le canon fait plus mal que la charge : en cas de doute, l'éviter d'abord `[R]` (攻略の虎). Largeur des charges : 8 unités `[O]` (Action 25518). Pendant l'annonce, aucune charge ne passe au bord de la salle derrière le boss `[R]` (FF14予習室).
+- Assaut plasmique (*Auto-mobile Assault Cannon*) : retour au centre, quatre lignes rouges montrées l'une après l'autre puis effacées, puis quatre charges sur ce trajet `[V]` (toutes). Attendre à côté du dernier arrêt, hors du trajet `[V]` (Gamer Guides, Game8, Gamer Escape, ゆい). Le canon fait plus mal que la charge : en cas de doute, l'éviter d'abord `[R]` (攻略の虎). Largeur des charges : 8 unités `[O]` (Action 25518). Pendant l'annonce, aucune charge ne passe au bord de la salle derrière le boss `[R]` (FF14予習室) : non repris, l'orientation du boss n'est pas documentée.
 - Canon plasma (*Wave Cannon*), aussitôt après : il se retourne vers le centre et frappe toute la moitié devant lui ; se mettre derrière `[V]` (TheGamer, Gamer Guides, CGW, 攻略の虎).
-- Canon plasma longue portée (*Auto-mobile Sniper Cannon*) : boss au bord, au nord `[V]` (CGW, TheGamer, Gamer Guides) ; ligne au milieu de la salle avec quatre marques de un à quatre points, une marque sur chaque joueur ; se placer à côté de la sienne, hors de la ligne, que le boss parcourt ensuite `[V]` (toutes). Un tir part de chaque marque vers son joueur `[V]`. De 1 à 4 en partant du boss `[R]` (ゆい). Être seul de son côté suffit aussi `[R]` (Game8) : non repris.
+- Canon plasma longue portée (*Auto-mobile Sniper Cannon*) : boss au bord, au nord `[V]` (CGW, TheGamer, Gamer Guides) ; ligne au milieu de la salle avec quatre marques de un à quatre points, une marque sur chaque joueur ; se placer à côté de la sienne, hors de la ligne `[V]` (toutes), que le boss parcourt ensuite `[V]` (Gamer Escape, Gamer Guides, TheGamer). Un tir part de chaque marque vers son joueur `[V]`. De 1 à 4 en partant du boss `[R]` (ゆい). Être seul de son côté suffit aussi `[R]` (Game8) : non repris.
 - Ensuite il recommence `[V]` (Gamer Escape, Gamer Guides, TheGamer).
 
 Stigma-4 :
