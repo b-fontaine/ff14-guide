@@ -132,16 +132,16 @@ AR = Arutora, TA = Takke Alexander, PD = Pon Daikon, WI = wimn-ff14, JP = XIV JP
 - Souffle de cellules parasites : dans l'ordre, un quart d'arène (les cinq) `[V]` ; impairs et pairs face à face, ouest et est (G8, AR, JP, MR) ou nord et sud (PF, TA, PD) `[V]`. CGW et PF décrivent aussi une méthode en cercle. Deuxième souffle : parasite (CGW, AR) `[V]`.
 - Panaché ténébreux, première et troisième fois : quatre cercles, trois anneaux, un coup à partager (G8), cercles aux coins, le reste au centre (CGW, G8, AR, TA) ; les fils échangent les marques (tous) `[V]`. Choros Ixou en deux coups, le second sur les côtés épargnés (les cinq) `[V]`.
 - Parasitage : serpent devant, aile derrière (CGW, G8, AR, TA, BM) `[V]`.
-- Σ et Dôme ténébreux : une seule case, au milieu (AR, G8) ; lecture « fil parallèle au fond, case du milieu en bas à gauche » (AR, TA) `[V]`. G8 donne une autre lecture (la case la plus proche du × relié par le fil oblique) : omise. Attendre au coin intérieur puis aller au coin opposé (AR, G8, TA) `[V]`.
+- Σ et Dôme ténébreux : une seule case, au milieu (AR, G8) ; lecture « fil parallèle au fond, case du milieu en bas à gauche » (AR, TA, PD) `[V]`. G8 donne une autre lecture (la case la plus proche du × relié par le fil oblique) : omise. Attendre au coin intérieur puis aller au coin opposé (AR, G8, TA) `[V]`.
 - Panaché ténébreux, deuxième fois : deux cercles, deux coups à partager, tanks et soigneurs à l'ouest, DPS à l'est (G8, JP, MR, PF, TA ; PD nord et sud) `[V]`.
 - Σ et Miracle ténébreux : deux cases du milieu en diagonale, près du coin où les signes se serrent (AR, G8, TA) `[V]`. Le schéma est le premier exemple d'AR, recalculé avec les règles de BM.
 - Cendres ténébreuses et Choros Ixou (CGW, G8, AR, TA) `[V]`.
 - Cachexie : violet (mollusques) à l'ouest, côté de l'aile ; vert (crustacés) à l'est, côté du serpent (G8, AR, JP, MR, PF, PD, CGW) ; 8, 12, 16, 20 s (les sept) ; ordre 20, 8, 12, 16 (G8, AR, PF, TA, PD) ; explosion puis coup physique mortel (AR, CGW) `[V]`. Les joueurs à 20 explosent après le premier coup (WI, BM, G8) `[V]`. Placement du schéma : G8, AR, JP ; une autre méthode range chaque côté en colonne par rôle (JP, MR) `[R]`.
 - Ptera Ixou : changer de côté (CGW, G8, PF) ; même règle des couleurs (AR, TA) `[V]`.
-- Polyomino, Sphère sombre et Dôme ténébreux : deux × au milieu en diagonale, quatre joueurs au milieu, quatre au bord (AR, G8) `[V]`. G8 écrit « Cendres ténébreuses » dans ce passage : les autres sources et BM disent Sphère sombre.
+- Polyomino, Sphère sombre et Dôme ténébreux : deux × au milieu en diagonale, quatre joueurs au milieu, quatre au bord (AR, G8), ceux du milieu au nord, à l'est, au sud et à l'ouest du boss (PD) `[V]`. G8 écrit « Cendres ténébreuses » dans ce passage : les autres sources et BM disent Sphère sombre.
 - Σ et Choros Ixou : deux cases au bord, dont une couverte (AR, G8, TA) ; attendre au centre (CGW) `[V]`. Les lectures rapides diffèrent d'un guide à l'autre : omises.
 - Seconde Cachexie : couleur seule, côté fixe, parasites, quatre cases sûres, un cercle et un coup à partager par groupe (AR, G8, TA, CGW, JP) ; trois joueurs au milieu, le cercle au bord, deux cases plus loin (AR, TA, JP) `[V]`.
-- Transcendance de tank conseillée (CGW, G8, AR, TA, WI) `[V]` ; à 3 secondes (AR) `[R]`.
-- Fin : Polyomino et Dôme ténébreux, deux + et Choros Ixou, coup lourd, attaque sur le groupe, lancer final (CGW, G8, AR, TA, BM) `[V]`, vers 10 min 40 s (SX) `[R]`.
+- Transcendance de tank conseillée (CGW, G8, AR, TA, WI) `[V]` ; à 3 secondes (AR) ou environ 5 (PD) `[R]`.
+- Fin : Polyomino et Dôme ténébreux (une case du milieu, G8), deux + et Choros Ixou, coup lourd, attaque sur le groupe, lancer final (CGW, G8, AR, TA, BM) `[V]`, vers 10 min 40 s (SX) `[R]`.
 
 Schémas : les places des joueurs, des numéros et des durées sont indicatives `[?]`.
