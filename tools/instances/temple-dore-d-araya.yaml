@@ -1,0 +1,287 @@
+# Le temple doré d'Araya (the Gilded Araya) : défi facultatif d'Endwalker (6.55), une seule version, sans extrême.
+# Sources : sources/game/instances-temple-dore-d-araya.md. Combat non refait à l'écran.
+# SPOILERS : le boss n'est pas nommé (« Le boss ») : sa venue est la surprise de la fin de la série, et la note officielle 6.55 masque le PNJ et
+# le lieu de la dernière quête. Le premier coup du combat est décrit sans son nom français, le « Cercle rituel » est donné sans son nom anglais.
+# Pas de {quete: …} au déblocage : la première quête est une coche du parcours (« hildibrand »), et la pastille de la fiche dirait le défi
+# ouvert dès qu'on la coche ; le compteur de la fiche annoncerait aussi « 1 quête » pour une série de 48.
+# Schémas : carte m5fb/00 (SizeFactor 400), recadrage de 9,3 %, soit 1 unité du jeu = 2,1 %. Plateau de 20 unités de rayon (42 %), bord mortel à
+# partir de 19. Tailles des attaques tirées des données du jeu ; la copie géante est à environ 52 unités du centre, hors cadre : ses zones rondes
+# sont rapprochées par un cercle centré sur le bord du cadre. Joueurs, images et sens de rotation : exemples.
+brouillon: true
+slug: temple-dore-d-araya
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 944
+    deblocage:
+      - texte: "Ce défi est facultatif : rien dans l'épopée ne le demande. Il termine la partie Endwalker des aventures de Hildibrand, une série de quêtes annexes comique qui traverse les extensions. Il faut la suivre depuis le début, soit 48 quêtes : c'est un projet de longue haleine."
+        fiab: V
+        source: "sources/game/instances-temple-dore-d-araya.md#araya-acces"
+      - texte: "Pour commencer : la quête « Le gentilhomme détective » (The Rise and Fall of Gentlemen), auprès de Wymond, à Ul'dah, dans le Faubourg de Nald. Il faut être au niveau 50 et avoir fini l'épopée d'origine, avec « L'ultime passe d'armes » (The Ultimate Weapon). La page du parcours montre Wymond sur la carte, à l'entrée « Hildibrand, gentilhomme détective »."
+        fiab: O
+        source: "sources/game/instances-temple-dore-d-araya.md#araya-acces"
+      - texte: "La série continue à chaque extension, une fois finie l'épopée de celle-ci telle qu'à sa sortie : « Détective à détecter » (A Gentleman Falls, Rather than Flies) à Ishgard après Heavensward, « La Miqo'te sur une affaire brûlante » (A Hingan Tale: Nashu Goes East) à Kugane après Stormblood, « Il dit “pardonné” ? » (The Sleeping Gentleman) à Radz-at-Han après Endwalker. Shadowbringers n'a pas de quête de la série."
+        fiab: O
+        source: "sources/game/instances-temple-dore-d-araya.md#araya-acces"
+      - texte: "Quatre quêtes de la série demandent déjà un défi à 8 joueurs : trois au niveau 50, et le Pont Ohashi (Kugane Ohashi) au niveau 70. L'attente peut y être longue : une recherche d'équipe aide."
+        fiab: V
+        source: "sources/game/instances-temple-dore-d-araya.md#araya-acces"
+      - texte: "La toute dernière quête, « Le cadeau des Dieux » (Gentlemen at Heart), de niveau 90, ouvre le défi. Il faut un niveau d'objet moyen de 625 ou plus ; un équipement plus fort est ramené à 660. Le combat se joue à 8, sans Renforts (Duty Support). Il fait ensuite partie de la mission aléatoire des défis."
+        fiab: O
+        source: "sources/game/instances-temple-dore-d-araya.md#araya-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, l'effet Écho renforce tout le monde de 10 %, et cela s'ajoute jusqu'à 50 %. Et si vous avez dépassé le niveau 90, un groupe déjà formé peut aussi y entrer « Sans restriction »."
+        fiab: O
+        source: "sources/game/instances-temple-dore-d-araya.md#araya-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Les attaques de base"
+            phases: [bord, anneaux, coup, images]
+          - titre: "La copie géante"
+            phases: [g-cercle, g-anneau, g-bande]
+          - titre: "Lames et couleurs"
+            phases: [six-lames, visages, eventails, lignes]
+          - titre: "La copie se déplace"
+            phases: [g-deplace, dispersion]
+
+phases:
+  bord:
+    titre: "Dégâts sur tous, et le bord devient mortel"
+    quand: "Première attaque du combat"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+      roles: {tank: [[50, 36], [60, 40]], soin: [[42, 66], [58, 66]], dps: [[36, 54], [64, 54], [44, 60], [56, 60]]}
+    consignes:
+      tank: {long: "Le combat se joue sur un plateau rond. La première attaque blesse tout le groupe, sans rien à esquiver. Elle laisse aussi un anneau lumineux tout autour du plateau : le toucher met K.O., et il reste là jusqu'à la fin. Gardez le boss au milieu, et gardez toujours un pas de marge avec le bord.", court: "Boss au milieu ; loin du bord"}
+      soin: {long: "Le combat se joue sur un plateau rond. La première attaque blesse tout le groupe, sans rien à esquiver : soin de groupe juste après. Elle laisse aussi un anneau lumineux tout autour du plateau : le toucher met K.O., et il reste là jusqu'à la fin. Gardez toujours un pas de marge avec le bord.", court: "Soin de groupe ; loin du bord"}
+      dps: {long: "Le combat se joue sur un plateau rond. La première attaque blesse tout le groupe, sans rien à esquiver. Elle laisse aussi un anneau lumineux tout autour du plateau : le toucher met K.O., et il reste là jusqu'à la fin. Gardez toujours un pas de marge avec le bord.", court: "Ne touchez plus le bord du plateau"}
+
+  anneaux:
+    titre: "Des anneaux au sol : tenez-vous entre deux"
+    quand: "Un cercle et des anneaux orange couvrent tout le plateau"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10.5}
+        - {forme: anneau, x: 50, y: 50, r_int: 12.6, r_ext: 16.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.9, r_ext: 23.1}
+        - {forme: anneau, x: 50, y: 50, r_int: 25.2, r_ext: 29.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 31.5, r_ext: 35.7}
+        - {forme: anneau, x: 50, y: 50, r_int: 37.8, r_ext: 42}
+      roles: {tank: [[50, 38.4], [58.2, 41.8]], soin: [[37.1, 62.9], [62.9, 62.9]], dps: [[38.4, 50], [61.6, 50], [41.8, 58.2], [58.2, 58.2]]}
+    consignes:
+      tous: {long: "Cercle rituel et Circonférentaille (Chakra) : un cercle sous le boss et cinq anneaux s'affichent en même temps. Placez-vous dans l'un des espaces étroits qui les séparent, n'importe lequel, puis ne bougez plus. C'est la position de votre personnage qui compte : il suffit que ses pieds soient hors de l'orange.", court: "Entre deux anneaux, puis ne bougez plus"}
+
+  coup:
+    titre: "Un gros coup sur le tank"
+    quand: "Une marque apparaît sur le tank que le boss attaque"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cercle, x: 50, y: 33, r: 8.4}
+      roles: {tank: [[50, 33], [34, 42]], soin: [[40, 68], [60, 68]], dps: [[42, 60], [58, 60], [50, 62], [50, 72]]}
+    consignes:
+      tank: {long: "Illumination guerrière (Cutting Jewel) : un gros coup, qui touche aussi un petit cercle autour de vous. Lancez une protection et restez à l'écart des autres. L'autre tank ne s'approche pas.", court: "Protection, à l'écart du groupe"}
+      soin: {long: "Illumination guerrière (Cutting Jewel) : un gros coup sur le tank, avec un petit cercle autour de lui. Restez à l'écart de lui, et soignez-le aussitôt.", court: "Loin du tank, puis soignez-le"}
+      dps: {long: "Illumination guerrière (Cutting Jewel) : un gros coup sur le tank, avec un petit cercle autour de lui. Restez à l'écart de lui le temps du coup.", court: "À l'écart du tank visé"}
+
+  images:
+    titre: "Cinq images du boss explosent"
+    quand: "Des dégâts sur tous, puis cinq silhouettes dorées restent sur le plateau"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cercle, x: 24, y: 58, r: 18.9}
+        - {forme: cercle, x: 30, y: 26, r: 18.9}
+        - {forme: cercle, x: 56, y: 19, r: 18.9}
+        - {forme: cercle, x: 78, y: 34, r: 18.9}
+        - {forme: cercle, x: 76, y: 66, r: 18.9}
+      objets:
+        - {x: 24, y: 58, etiquette: "image"}
+        - {x: 30, y: 26, etiquette: "image"}
+        - {x: 56, y: 19, etiquette: "image"}
+        - {x: 78, y: 34, etiquette: "image"}
+        - {x: 76, y: 66, etiquette: "image"}
+      roles: {tank: [[48, 41], [54, 44]], soin: [[46, 78], [54, 80]], dps: [[47, 60], [53, 60], [48, 69], [54, 70]]}
+    consignes:
+      tank: {long: "Transmigration (Ephemerality) : tout le groupe est blessé, puis cinq images dorées du boss restent autour du plateau. Chacune frappe un large cercle autour d'elle, et le dessin orange ne s'affiche qu'au dernier moment. N'attendez pas de le voir : allez tout de suite là où il n'y a pas d'image. Les places du schéma sont un exemple.", court: "Loin des images dorées, sans attendre"}
+      soin: {long: "Transmigration (Ephemerality) : tout le groupe est blessé, puis cinq images dorées du boss restent autour du plateau. Chacune frappe un large cercle autour d'elle, et le dessin orange ne s'affiche qu'au dernier moment. Allez d'abord là où il n'y a pas d'image, puis faites votre soin de groupe. Les places du schéma sont un exemple.", court: "Loin des images, puis soin de groupe"}
+      dps: {long: "Transmigration (Ephemerality) : tout le groupe est blessé, puis cinq images dorées du boss restent autour du plateau. Chacune frappe un large cercle autour d'elle, et le dessin orange ne s'affiche qu'au dernier moment. N'attendez pas de le voir : allez tout de suite là où il n'y a pas d'image. Les places du schéma sont un exemple.", court: "Loin des images dorées, sans attendre"}
+
+  g-cercle:
+    titre: "Le cercle : partez loin de la copie"
+    quand: "Le boss prépare Danselame tournoyante"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cercle, x: 50, y: 0, r: 67}
+      objets:
+        - {x: 50, y: 4, etiquette: "copie géante"}
+      fleches: [[36, 58, 36, 73], [64, 58, 64, 73]]
+      roles: {tank: [[44, 74], [56, 74]], soin: [[40, 80], [60, 80]], dps: [[36, 76], [64, 76], [47, 81], [53, 81]]}
+    consignes:
+      tous: {long: "Une copie géante du boss se dresse au nord, hors du plateau. Désormais, le boss fait une attaque, puis la copie refait la même en beaucoup plus grand : Danselame incarnée (Iconic Execution). Il y en a trois, dans un ordre qui change. Danselame tournoyante (Iconography: Pedestal Purge) : un cercle autour du boss, puis un cercle géant autour de la copie, qui dépasse le milieu du plateau. Allez au sud, hors du cercle du boss : vous êtes alors déjà à l'abri du second. Le schéma montre le second.", court: "Cercle : loin du boss et de la copie"}
+
+  g-anneau:
+    titre: "L'anneau : près du boss, du côté de la copie"
+    quand: "Le boss prépare Danselame circulaire"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: anneau, x: 50, y: 0, r_int: 41, r_ext: 100}
+      objets:
+        - {x: 50, y: 4, etiquette: "copie géante"}
+      fleches: [[40, 48, 42, 35], [60, 48, 58, 35]]
+      roles: {tank: [[50, 36], [56, 35]], soin: [[43, 31], [57, 28]], dps: [[44, 36], [50, 30], [38, 31], [62, 31]]}
+    consignes:
+      tous: {long: "Danselame circulaire (Iconography: Wheel of Deincarnation) : tout est frappé sauf un rond autour du boss. Puis la copie fait de même : seule la partie du plateau la plus proche d'elle est sûre. Collez-vous au boss, du côté de la copie. Dès que la première attaque est passée, avancez encore un peu vers la copie. Le schéma montre la seconde.", court: "Anneau : au boss, puis vers la copie"}
+
+  g-bande:
+    titre: "La ligne : allez tout à gauche ou tout à droite"
+    quand: "Le boss prépare Danselame rayonnante"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: bande, x1: 50, y1: 2, x2: 50, y2: 98, largeur: 58.8}
+      objets:
+        - {x: 50, y: 4, etiquette: "copie géante"}
+      fleches: [[34, 58, 19, 58], [66, 58, 81, 58]]
+      roles: {tank: [[15, 50], [85, 50]], soin: [[16, 58], [84, 58]], dps: [[15, 42], [85, 42], [17, 65], [83, 65]]}
+    consignes:
+      tous: {long: "Danselame rayonnante (Iconography: Bladewise) : une ligne part du boss vers un joueur au hasard ; faites un pas de côté. Ensuite la copie frappe devant elle une bande très large, qui ne laisse qu'un petit espace à gauche et un à droite. Allez-y, sans toucher l'anneau du bord, qui met K.O. Le schéma montre la bande de la copie.", court: "Ligne : sur un côté, pas dans le bord"}
+
+  six-lames:
+    titre: "Six demi-plateaux : gauche, droite, gauche"
+    quand: "Des moitiés de plateau numérotées de 1 à 6 s'affichent"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 42}
+      fleches: [[58, 66, 42, 66]]
+      roles: {tank: [[54, 55], [58, 54]], soin: [[56, 66], [62, 66]], dps: [[54, 60], [59, 60], [55, 72], [64, 60]]}
+    consignes:
+      tous: {long: "Sextuor de lames (Six-bladed Khadga) : le boss annonce six coups numérotés, puis les donne dans le même ordre. Chacun frappe une moitié du plateau : celle du nord, celle de gauche ou celle de droite, et les trois derniers répètent les trois premiers. La moitié sud n'est jamais visée en entier : restez-y, près du boss et de la ligne du milieu. Commencez du côté que les deux premiers coups épargnent, puis passez de l'autre côté de la ligne avant chaque coup qui viserait le vôtre. Le schéma montre les coups 1 et 2, en exemple.", court: "Au sud, près du milieu : gauche, droite"}
+
+  visages:
+    titre: "Rouge ou bleu : allez sur l'autre couleur"
+    quand: "Le plateau se colore, moitié rouge, moitié bleue"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 42}
+      objets:
+        - {x: 74, y: 24, etiquette: "rouge"}
+        - {x: 26, y: 24, etiquette: "bleu"}
+      fleches: [[60, 60, 40, 60]]
+      roles: {tank: [[42, 44], [38, 50]], soin: [[32, 62], [40, 68]], dps: [[42, 56], [36, 56], [28, 50], [44, 62]]}
+    consignes:
+      tous: {long: "Un grand visage apparaît à l'écran, rouge pour Fureur incarnée (The Face of Wrath), bleu pour Jubilation incarnée (The Face of Delight). C'est la moitié de la même couleur qui va exploser : allez sur l'autre. Si vous êtes touché, vous restez quelques secondes sans pouvoir bouger, et l'attaque suivante arrive vite. Le schéma montre le visage rouge.", court: "Visage rouge : bleu. Visage bleu : rouge"}
+
+  eventails:
+    titre: "Des éventails, deux fois de suite"
+    quand: "Des parts de gâteau orange s'affichent autour du boss"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 30, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 30, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 210, ouverture: 30, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 330, ouverture: 30, rayon: 42}
+      fleches: [[65, 40, 60.5, 32.5]]
+      roles: {tank: [[63.9, 42], [50, 34]], soin: [[36.1, 58], [63.9, 58]], dps: [[36.1, 42], [50, 26], [50, 66], [50, 74]]}
+    consignes:
+      tous: {long: "Illumination fulgurante (Myriad Aspects) : des éventails partent du boss, puis d'autres frappent entre les premiers. Attendez entre deux éventails, près du boss pour avoir peu à marcher. Dès que les premiers ont explosé, faites un pas de côté dans l'un d'eux : cette place ne sera plus frappée.", court: "Attendez à côté, puis entrez dedans"}
+
+  lignes:
+    titre: "Des lignes qui tournent : suivez-les par derrière"
+    quand: "Une ligne orange part du boss, puis la suivante juste à côté"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 8, largeur: 12.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 71, y2: 13.6, largeur: 12.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 86.4, y2: 29, largeur: 12.6}
+      fleches: [[80, 46, 80, 62], [44, 36, 55, 32]]
+      roles: {tank: [[42, 42], [39, 47]], soin: [[36, 38], [33, 45]], dps: [[41, 36], [37, 52], [30, 40], [44, 58]]}
+    consignes:
+      tous: {long: "Illumination chaotique (Bladescatter) : des lignes partent du boss l'une après l'autre, en tournant autour de lui, dans un sens ou dans l'autre. Regardez de quel côté elles tournent, placez-vous derrière elles et suivez-les. Restez près du boss : le tour est plus court. Le schéma montre les trois premières, dans un sens pris en exemple.", court: "Près du boss, derrière les lignes"}
+
+  g-deplace:
+    titre: "La copie change de côté avant de frapper"
+    quand: "Le boss refait une des trois danses, puis lance Transmigration incarnée"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.9, r_ext: 44}
+        - {forme: cercle, x: 100, y: 50, r: 67}
+      objets:
+        - {x: 96, y: 50, etiquette: "copie géante"}
+      fleches: [[46, 42, 28, 42], [46, 58, 28, 58]]
+      roles: {tank: [[25, 46], [25, 54]], soin: [[18, 42], [18, 58]], dps: [[24, 38], [24, 62], [17, 50], [29, 66]]}
+    consignes:
+      tous: {long: "Les trois attaques reviennent, mais Transmigration incarnée (Iconic Execution) envoie la copie d'un autre côté du plateau avant qu'elle frappe. Retenez la danse que le boss vient de faire, restez vers le milieu, et cherchez la copie des yeux. Puis faites comme avant, par rapport à sa nouvelle place : cercle, loin d'elle ; anneau, près d'elle ; ligne, sur ses côtés. Le schéma montre le cercle, avec la copie à l'est.", court: "Retenez la danse, puis cherchez la copie"}
+
+  dispersion:
+    titre: "Les anneaux, et un cercle sur quatre joueurs"
+    quand: "Vers la fin, les anneaux reviennent et quatre joueurs sont marqués"
+    fiab: V
+    source: "sources/game/instances-temple-dore-d-araya.md#araya-combat"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10.5}
+        - {forme: anneau, x: 50, y: 50, r_int: 12.6, r_ext: 16.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.9, r_ext: 23.1}
+        - {forme: anneau, x: 50, y: 50, r_int: 25.2, r_ext: 29.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 31.5, r_ext: 35.7}
+        - {forme: anneau, x: 50, y: 50, r_int: 37.8, r_ext: 42}
+        - {forme: cercle, x: 28.4, y: 28.4, r: 10.5}
+        - {forme: cercle, x: 71.6, y: 28.4, r: 10.5}
+        - {forme: cercle, x: 28.4, y: 71.6, r: 10.5}
+        - {forme: cercle, x: 71.6, y: 71.6, r: 10.5}
+      roles: {tank: [[50, 38.4], [71.6, 28.4]], soin: [[28.4, 71.6], [50, 61.6]], dps: [[28.4, 28.4], [71.6, 71.6], [38.4, 50], [61.6, 50]]}
+    consignes:
+      tous: {long: "Le boss refait les anneaux, et Nirvâna (Ordered Chaos) pose en même temps un cercle sur quatre joueurs. Choisissez votre espace entre deux anneaux. Si vous êtes marqué, prenez-en un à l'écart des autres ; sinon, éloignez-vous des joueurs marqués. Ensuite, les attaques déjà vues reviennent jusqu'à la fin : il n'y a plus de surprise.", court: "Entre les anneaux, loin des autres"}
