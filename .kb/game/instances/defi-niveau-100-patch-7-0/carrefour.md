@@ -26,7 +26,7 @@ Ce qui distingue la version normale :
 - Le bord de l'arène n'a pas de mur : on peut tomber `[V]`.
 - La main du boss qui brille montre la moitié de l'arène qui va être frappée, puis une seconde frappe suit `[V]`.
 - L'arène change de forme en plein combat : un sablier, où deux souffles cherchent à vous faire tomber, puis deux îlots, où l'on flotte ou non selon la gravité `[V]`.
-- La grande attaque enchaîne des marques sur les DPS, des regroupements par deux, puis un compte à rebours pendant lequel il faut s'arrêter et tourner le dos aux soigneurs `[V]`.
+- La grande attaque enchaîne des marques sur les DPS, des regroupements par deux, puis un compte à rebours à la fin duquel il faut être arrêté, le dos tourné aux soigneurs `[V]`.
 - Après un échec survenu au bout de 3 minutes ou plus, l'effet Écho renforce le groupe de 10 %, jusqu'à 50 % `[O]`.
 
 L'extrême passe par trois arènes (vent, terre, glace), demande des places fixes et des relais entre tanks, et compte une seconde partie que l'on n'atteint qu'en vidant à temps la jauge du boss `[V]`. C'est un combat pour un groupe préparé. Sa monture est décrite dans [[game.systemes.montures.defis-extremes-endwalker-dawntrail]] ; elle tombe plus souvent depuis la 7.3 et s'échange aussi contre 99 totems `[O]`.
