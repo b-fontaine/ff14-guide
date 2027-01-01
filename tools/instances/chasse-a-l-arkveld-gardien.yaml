@@ -1,0 +1,513 @@
+# Chasse à l'Arkveld Gardien (The Windward Wilds) : défi facultatif de Dawntrail (7.35), normal et extrême.
+# Rencontre avec le jeu Monster Hunter Wilds, hors épopée : ni le titre ni le boss ne dévoilent l'histoire.
+# Sources : sources/game/instances-chasse-a-l-arkveld-gardien.md. Combat non refait à l'écran.
+# Schémas : recadrage de 9 % de la carte (SizeFactor 400), soit 1 unité du jeu = 2,17 %. La carte dessine un disque
+# de 30 unités de rayon, mais la zone de combat n'en a que 20 (43,4 %) : l'anneau rouge de chaque schéma est le bord
+# mortel. Tailles des attaques tirées des données du jeu ; joueurs, tours, cristaux et trajets placés en exemple.
+slug: chasse-a-l-arkveld-gardien
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1043
+    deblocage:
+      - texte: "Ce défi est facultatif et ne raconte rien de l'épopée : c'est une rencontre avec un autre jeu, Monster Hunter Wilds. Il faut être au niveau 100 et avoir fini la quête d'épopée « Le sentier de l'aurore » (Dawntrail)."
+        fiab: V
+        source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-deblocage"
+      - {quete: 70910}
+      - texte: "Le combat se fait pendant la quête, à 8 et sans Renforts. L'événement est permanent : rien ne presse."
+        fiab: R
+        source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-deblocage"
+      - texte: "Deux règles propres à ce défi. Dix méga potions (Mega Potion) par joueur, à boire avec la touche de mission, rendent beaucoup de PV. Et chacun commence avec Steak à point (Well-done, Steak), qui augmente les PV maximums et en rend en continu."
+        fiab: V
+        source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-regles"
+    boss:
+      - id: arkveld
+        nom: {fr: "Arkveld Gardien", en: "Guardian Arkveld"}
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Avant sa colère"
+            phases: [n-bras, n-rouge, n-blanc, n-ruee, n-demi, n-partage, n-tours, n-energie]
+          - titre: "Sa colère et la suite"
+            phases: [n-colere, n-rayon, n-grille, n-tours-lignes]
+
+  extreme:
+    mission: 1044
+    deblocage:
+      - texte: "Il faut avoir fini la quête « Le Spectre Blanc » (The White Wanderer), celle du défi normal. Pas d'autre quête : parlez au ménestrel errant (Wandering Minstrel), à Tuliyollal, et l'extrême s'ouvre."
+        fiab: O
+        source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-deblocage"
+      - texte: "C'est un combat difficile, à préparer avec un groupe organisé, à 8 comme le normal. Avant d'entrer, formez deux groupes de quatre (les corps à corps ensemble, les distants ensemble) et donnez une tour à chacun. Les dix méga potions et le steak sont là aussi."
+        fiab: V
+        source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    boss:
+      - id: arkveld
+        nom: {fr: "Arkveld Gardien", en: "Guardian Arkveld"}
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Avant sa colère"
+            phases: [x-bras, x-rouge, x-blanc, x-ruee, x-demi, x-partage, x-tours, x-energie]
+          - titre: "Sa colère et la suite"
+            phases: [n-colere, x-chasse, x-rayon, x-grille, x-vagues, x-fin]
+
+phases:
+  n-bras:
+    titre: "Il lève un bras : passez de l'autre côté"
+    quand: "Dès le début, puis entre presque toutes les autres attaques"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 32.6, y1: 2, x2: 32.6, y2: 98, largeur: 60.8}
+      fleches: [[50, 30, 72, 30]]
+      roles: {tank: [[72, 38], [72, 60]], soin: [[81, 44], [81, 56]], dps: [[71, 49], [79, 33], [79, 67], [88, 50]]}
+    consignes:
+      tank: {long: "L'Arkveld Gardien n'affiche aucune barre d'incantation : on lit ses gestes. S'il se ramasse sur lui-même, il va rugir : tout le groupe est blessé, sans rien à esquiver. S'il lève un bras, c'est Chaîne écrasante (Chainblade Blow) : il l'abat, puis le sol explose de ce côté, jusque sous son ventre. Passez du côté du bras resté au sol, un peu à l'écart de lui. Gardez un œil sur ses bras : il peut recommencer de l'autre côté. Pour une urgence, la touche de mission donne dix méga potions (Mega Potion), qui rendent beaucoup de PV.", court: "Bras levé : allez de l'autre côté"}
+      soin: {long: "L'Arkveld Gardien n'affiche aucune barre d'incantation : on lit ses gestes. S'il se ramasse sur lui-même, il va rugir : préparez un soin de groupe. S'il lève un bras, c'est Chaîne écrasante (Chainblade Blow) : il l'abat, puis le sol explose de ce côté, jusque sous son ventre. Passez du côté du bras resté au sol, un peu à l'écart de lui. Gardez un œil sur ses bras : il peut recommencer de l'autre côté. Chacun a dix méga potions (Mega Potion), sur la touche de mission : elles vous aident si vous êtes débordé, sans vous remplacer.", court: "Bras levé : autre côté ; rugit : soin"}
+      dps: {long: "L'Arkveld Gardien n'affiche aucune barre d'incantation : on lit ses gestes. S'il se ramasse sur lui-même, il va rugir : tout le groupe est blessé, sans rien à esquiver. S'il lève un bras, c'est Chaîne écrasante (Chainblade Blow) : il l'abat, puis le sol explose de ce côté, jusque sous son ventre. Passez du côté du bras resté au sol, juste hors du cercle dessiné à ses pieds. Gardez un œil sur ses bras : il peut recommencer de l'autre côté. Touché ? La touche de mission donne dix méga potions (Mega Potion) : elles rendent beaucoup de PV, mais le geste vous fige un instant.", court: "Bras levé : allez de l'autre côté"}
+
+  n-rouge:
+    titre: "Fissures rouges : revenez au milieu"
+    quand: "Il saute au bord de l'arène et des fissures rouges se dessinent devant lui"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 26.1, y1: 2, x2: 26.1, y2: 98, largeur: 39}
+        - {forme: bande, x1: 73.9, y1: 2, x2: 73.9, y2: 98, largeur: 39}
+      fleches: [[30, 50, 46, 50], [70, 50, 54, 50]]
+      roles: {tank: [[50, 24], [50, 36]], soin: [[50, 60], [50, 76]], dps: [[50, 30], [50, 44], [50, 52], [50, 68]]}
+    consignes:
+      tous: {long: "Il saute au bord et va charger tout droit jusqu'au bord opposé : c'est Charge aérienne de la wyverne (Wyvern's Siegeflight). Écartez-vous d'abord de la ligne des fissures. Dès qu'il est passé, revenez sur cette ligne : si les fissures sont rouges, les deux côtés explosent et seule une bande étroite au milieu est sûre. Le schéma montre ce second temps.", court: "Évitez la charge, puis au milieu"}
+
+  n-blanc:
+    titre: "Fissures blanches : restez sur le côté"
+    quand: "Même saut, mais les fissures sont blanches"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 2, x2: 50, y2: 98, largeur: 34.7}
+      fleches: [[22, 24, 22, 44], [78, 24, 78, 44]]
+      roles: {tank: [[26, 28], [74, 28]], soin: [[20, 50], [80, 50]], dps: [[26, 38], [74, 38], [24, 62], [76, 62]]}
+    consignes:
+      tous: {long: "Même charge d'un bord à l'autre, mais avec des fissures blanches : c'est le milieu qui explose ensuite. Écartez-vous de la ligne avant la charge et restez sur le côté. À d'autres moments, ou juste après, une large bande marquée de flèches balaie l'arène par étapes : placez-vous devant elle sans y entrer, attendez l'explosion, puis avancez là où elle vient d'exploser. Le schéma montre la bande du milieu, et par des flèches le sens du balayage.", court: "Blanc : côtés ; puis suivez les bandes"}
+
+  n-ruee:
+    titre: "Trois charges : entrez dans le troisième cercle"
+    quand: "Trois lignes rouges et trois cercles s'affichent l'un après l'autre"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 12, x2: 84, y2: 72, largeur: 26}
+        - {forme: bande, x1: 84, y1: 72, x2: 16, y2: 72, largeur: 26}
+        - {forme: bande, x1: 16, y1: 72, x2: 50, y2: 12, largeur: 26}
+      objets:
+        - {x: 84, y: 72, etiquette: "1"}
+        - {x: 16, y: 72, etiquette: "2"}
+        - {x: 50, y: 12, etiquette: "3"}
+      fleches: [[28, 22, 42, 15]]
+      roles: {tank: [[26, 17], [22, 24]], soin: [[20, 31], [16, 34]], dps: [[23, 18], [26, 24], [19, 25], [15, 29]]}
+    consignes:
+      tank: {long: "Il saute au bord et trace trois longues lignes rouges, chacune terminée par un cercle : c'est le trajet de ses trois charges, Ruée (Rush). Repérez le troisième cercle et attendez juste à côté, hors des lignes, du côté du deuxième cercle. Quand ce cercle a explosé, entrez dedans : des anneaux partent de chaque point d'arrivée vers l'extérieur, et l'endroit qui vient d'exploser est sûr. Le schéma numérote les cercles dans l'ordre, sur un trajet pris en exemple. Si vous êtes touché, buvez une méga potion tout de suite.", court: "Attendez près du 3e cercle, puis entrez"}
+      soin: {long: "Il saute au bord et trace trois longues lignes rouges, chacune terminée par un cercle : c'est le trajet de ses trois charges, Ruée (Rush). Repérez le troisième cercle et attendez juste à côté, hors des lignes, du côté du deuxième cercle. Quand ce cercle a explosé, entrez dedans : des anneaux partent de chaque point d'arrivée vers l'extérieur, et l'endroit qui vient d'exploser est sûr. Le schéma numérote les cercles dans l'ordre, sur un trajet pris en exemple. C'est l'attaque qui blesse le plus de monde, et un partage de dégâts peut suivre de près : soignez aussitôt.", court: "3e cercle, puis soignez aussitôt"}
+      dps: {long: "Il saute au bord et trace trois longues lignes rouges, chacune terminée par un cercle : c'est le trajet de ses trois charges, Ruée (Rush). Repérez le troisième cercle et attendez juste à côté, hors des lignes, du côté du deuxième cercle. Quand ce cercle a explosé, entrez dedans : des anneaux partent de chaque point d'arrivée vers l'extérieur, et l'endroit qui vient d'exploser est sûr. Le schéma numérote les cercles dans l'ordre, sur un trajet pris en exemple. Si vous êtes touché, buvez une méga potion tout de suite : les soigneurs auront du travail.", court: "Attendez près du 3e cercle, puis entrez"}
+
+  n-demi:
+    titre: "Il arme tout un côté, puis lève la queue"
+    quand: "Il penche la tête et lève un bras, le corps tourné d'un côté"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 43.4}
+      fleches: [[40, 38, 62, 38]]
+      roles: {tank: [[66, 34], [64, 62]], soin: [[76, 42], [74, 58]], dps: [[60, 46], [60, 54], [68, 46], [84, 52]]}
+    consignes:
+      tous: {long: "Il penche la tête et le haut du corps d'un côté, un bras levé : Tourbillon de la wyverne (Wyvern's Ouroblade) va frapper toute cette moitié de l'arène, exactement à partir du milieu de son corps. Passez de l'autre côté. Ensuite, s'il lève la queue, Queue d'acier (Steeltail Thrust) frappe une bande étroite derrière lui : ne restez pas dans son dos.", court: "Autre côté, puis pas derrière lui"}
+
+  n-partage:
+    titre: "Tous sur le joueur marqué"
+    quand: "Un joueur reçoit une marque de partage"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      surs:
+        - {x: 50, y: 66, r: 13}
+      roles: {tank: [[50, 58], [57, 61]], soin: [[43, 70], [57, 70]], dps: [[43, 62], [50, 66], [50, 74], [61, 66]]}
+    consignes:
+      tank: {long: "Chaîne oppressante (Chainblade Charge) : il bondit sur un joueur marqué, et les dégâts se partagent entre tous ceux qui sont avec lui. Rejoignez-le, comme tout le monde, et restez groupés jusqu'au choc.", court: "Tous ensemble sur la marque"}
+      soin: {long: "Chaîne oppressante (Chainblade Charge) : il bondit sur un joueur marqué, souvent un soigneur, et les dégâts se partagent entre tous ceux qui sont avec lui. Si c'est vous, restez près de lui et laissez venir les autres. Soin de groupe juste après.", court: "Tous ensemble, puis soin de groupe"}
+      dps: {long: "Chaîne oppressante (Chainblade Charge) : il bondit sur un joueur marqué, et les dégâts se partagent entre tous ceux qui sont avec lui. Rejoignez-le, comme tout le monde, et restez groupés jusqu'au choc.", court: "Tous ensemble sur la marque"}
+
+  n-tours:
+    titre: "Six tours : évitez d'abord, entrez ensuite"
+    quand: "Il revient au centre et six cercles lumineux apparaissent, deux grands et quatre petits"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      surs:
+        - {x: 50, y: 22, r: 8.7}
+        - {x: 50, y: 78, r: 8.7}
+        - {x: 29, y: 29, r: 4.3}
+        - {x: 71, y: 29, r: 4.3}
+        - {x: 29, y: 71, r: 4.3}
+        - {x: 71, y: 71, r: 4.3}
+      roles: {tank: [[50, 22], [50, 78]], soin: [[36, 50], [64, 50]], dps: [[29, 29], [71, 29], [29, 71], [71, 71]]}
+    consignes:
+      tank: {long: "Résonance éthérée (Aetheric Resonance) : six tours, des cercles où il faut quelqu'un. Les deux grandes sont pour les tanks, une chacun, en face l'une de l'autre : regardez où va l'autre tank. N'y courez pas. Des cercles explosent d'abord au sol, plusieurs fois, et certains vous visent : posez-les loin des tours. Entrez quand ils ont fini, avec une protection : la tour frappe fort.", court: "Une grande tour chacun, avec protection"}
+      soin: {long: "Résonance éthérée (Aetheric Resonance) : six tours, des cercles où il faut quelqu'un. Les quatre petites sont pour les soigneurs et les DPS. N'y courez pas : des cercles explosent d'abord au sol, plusieurs fois, et certains vous visent. Posez-les loin des tours, puis entrez dans une petite tour encore vide. Vous êtes six pour quatre tours : il suffit que chacune soit occupée. Soignez ensuite les deux tanks.", court: "Petite tour libre, puis soin des tanks"}
+      dps: {long: "Résonance éthérée (Aetheric Resonance) : six tours, des cercles où il faut quelqu'un. Les quatre petites sont pour les soigneurs et les DPS ; laissez les deux grandes aux tanks. N'y courez pas : des cercles explosent d'abord au sol, plusieurs fois, et certains vous visent. Posez-les loin des tours, puis entrez dans une petite tour encore vide.", court: "Évitez, puis une petite tour libre"}
+
+  n-energie:
+    titre: "Cercles qui avancent et cristaux qui explosent"
+    quand: "Message : « L'Arkveld Gardien concentre son énergie... »"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: cercle, x: 41, y: 41, r: 13}
+        - {forme: cercle, x: 59, y: 41, r: 13}
+        - {forme: cercle, x: 41, y: 59, r: 13}
+        - {forme: cercle, x: 59, y: 59, r: 13}
+      objets:
+        - {x: 50, y: 22, etiquette: "grand cristal"}
+        - {x: 50, y: 78, etiquette: "grand cristal"}
+        - {x: 29, y: 29, etiquette: "cristal"}
+        - {x: 71, y: 29, etiquette: "cristal"}
+        - {x: 29, y: 71, etiquette: "cristal"}
+        - {x: 71, y: 71, etiquette: "cristal"}
+      fleches: [[36, 36, 24, 24], [64, 36, 76, 24], [36, 64, 24, 76], [64, 64, 76, 76]]
+      roles: {tank: [[22, 50], [78, 50]], soin: [[12, 44], [88, 56]], dps: [[16, 57], [12, 51], [84, 43], [88, 49]]}
+    consignes:
+      tous: {long: "Le message « L'Arkveld Gardien concentre son énergie... » s'affiche. Quatre cercles partent de lui et avancent vers le bord, Vengeance de la wyverne (Wyvern's Vengeance), en croix puis en diagonale, quatre fois. Les tours ont laissé des cristaux : au premier passage, un cristal touché explose. Éloignez-vous d'eux, surtout des deux grands, et n'y allez qu'après l'explosion. Ensuite, des joueurs reçoivent un cercle, Énergie sauvage (Wild Energy) : portez le vôtre à l'écart, car deux cercles sur la même personne peuvent la mettre K.O. Le schéma montre le premier passage, en exemple.", court: "Loin des cristaux, puis écartez-vous"}
+
+  n-colere:
+    titre: "Sa colère : trois coups, puis une blessure qui dure"
+    quand: "Message : « L'Arkveld Gardien libère sa colère ! »"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      roles: {tank: [[50, 34], [62, 40]], soin: [[40, 68], [60, 68]], dps: [[34, 54], [66, 54], [46, 64], [54, 64]]}
+    consignes:
+      tank: {long: "Le message « L'Arkveld Gardien libère sa colère ! » annonce Fureur du Gardien (Forged Fury) : trois coups de suite sur tout le groupe, le dernier plus fort. Rien à esquiver. Lancez vos protections de groupe. Ensuite, jusqu'à la fin, tout le monde perd des PV en continu et subit plus de dégâts : c'est Pression du Gardien (Guardian Will), que rien ne retire. Les attaques s'enchaînent ensuite plus vite.", court: "Protections de groupe avant le 3e coup"}
+      soin: {long: "Le message « L'Arkveld Gardien libère sa colère ! » annonce Fureur du Gardien (Forged Fury) : trois coups de suite sur tout le groupe, le dernier plus fort. Rien à esquiver. Posez boucliers et réduction avant, soignez entre les coups. Ensuite, jusqu'à la fin, tout le monde perd des PV en continu et subit plus de dégâts : c'est Pression du Gardien (Guardian Will), que rien ne retire. Gardez un soin qui dure sur le groupe.", court: "Boucliers, soins, puis soin qui dure"}
+      dps: {long: "Le message « L'Arkveld Gardien libère sa colère ! » annonce Fureur du Gardien (Forged Fury) : trois coups de suite sur tout le groupe, le dernier plus fort. Rien à esquiver. Ensuite, jusqu'à la fin, tout le monde perd des PV en continu et subit plus de dégâts : c'est Pression du Gardien (Guardian Will), que rien ne retire. Quand vos PV baissent, buvez une méga potion. Les attaques s'enchaînent ensuite plus vite.", court: "Tenez ; méga potion si besoin"}
+
+  n-rayon:
+    titre: "Le rayon qui tourne : passez derrière, puis écartez-vous"
+    quand: "Il saute au bord ; une ligne violette avec des flèches apparaît"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 9, x2: 62, y2: 92, largeur: 13}
+      fleches: [[54, 62, 34, 62], [52, 44, 38, 44]]
+      roles: {tank: [[66, 24], [82, 31]], soin: [[70, 39], [86, 46]], dps: [[73, 53], [86, 61], [71, 67], [76, 80]]}
+    consignes:
+      tous: {long: "Euphorie de la wyverne (Wyvern's Weal) : un rayon part de lui et balaie une grande partie de l'arène, dans le sens des flèches. Allez derrière la ligne, du côté d'où elle vient : les flèches doivent s'éloigner de vous. Dès que le rayon tourne, écartez-vous les uns des autres, car les huit joueurs reçoivent un cercle chacun, Énergie sauvage (Wild Energy). Sur le schéma, le rayon part vers la gauche.", court: "Derrière les flèches, puis écartez-vous"}
+
+  n-grille:
+    titre: "Des bandes s'écartent du centre, puis reviennent"
+    quand: "Une bande à flèches apparaît au milieu de l'arène"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 2, x2: 50, y2: 98, largeur: 17.4}
+      fleches: [[36, 28, 20, 28], [36, 72, 20, 72], [64, 28, 80, 28], [64, 72, 80, 72]]
+      roles: {tank: [[66, 40], [66, 60]], soin: [[72, 46], [72, 54]], dps: [[64, 50], [72, 36], [72, 64], [78, 50]]}
+    consignes:
+      tous: {long: "Grondement de la wyverne (Wrathful Rattle) : une bande explose au milieu, puis d'autres, plus fines, avancent vers les deux bords. Attendez juste à côté de la prochaine, puis entrez là où elle vient d'exploser. Arrivées au bord, elles repartent dans l'autre sens : refaites la même chose. Gardez un œil sur ses bras : Chaîne écrasante peut tomber pendant ce temps.", court: "Entrez où ça vient d'exploser ; ses bras"}
+
+  n-tours-lignes:
+    titre: "Encore les tours, puis des bandes"
+    quand: "Après sa colère, une fois les tours revenues"
+    fiab: R
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 6, y1: 16, x2: 94, y2: 16, largeur: 17.4}
+        - {forme: cercle, x: 50, y: 22, r: 26}
+      objets:
+        - {x: 50, y: 22, etiquette: "grand cristal"}
+        - {x: 50, y: 78, etiquette: "grand cristal"}
+        - {x: 29, y: 29, etiquette: "cristal"}
+        - {x: 71, y: 29, etiquette: "cristal"}
+        - {x: 29, y: 71, etiquette: "cristal"}
+        - {x: 71, y: 71, etiquette: "cristal"}
+      fleches: [[22, 30, 22, 46], [78, 30, 78, 46]]
+      roles: {tank: [[30, 50], [70, 50]], soin: [[16, 48], [84, 48]], dps: [[22, 54], [78, 54], [14, 58], [86, 58]]}
+    consignes:
+      tous: {long: "Les six tours reviennent, comme la première fois : évitez les cercles au sol, puis entrez. La suite change : les bandes viennent maintenant du bord de l'arène et la traversent. Un cristal qu'une bande touche explose, et les deux grands très largement : tenez-vous loin des cristaux, et avancez derrière la bande qui vient d'exploser. Le schéma montre la première bande, en exemple.", court: "Loin des cristaux, suivez les bandes"}
+
+  x-bras:
+    titre: "Un bras, puis l'autre"
+    quand: "Dès le début, puis entre presque toutes les autres attaques"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 32.6, y1: 2, x2: 32.6, y2: 98, largeur: 60.8}
+      fleches: [[50, 30, 72, 30]]
+      roles: {tank: [[72, 38], [72, 60]], soin: [[81, 44], [81, 56]], dps: [[71, 49], [79, 33], [79, 67], [88, 50]]}
+    consignes:
+      tank: {long: "Comme en normal, mais Chaîne écrasante (Chainblade Blow) frappe deux fois. Il lève un bras : allez du côté de l'autre bras. Dès que le sol a explosé, traversez : le second coup tombe là où vous étiez. Restez juste hors du cercle dessiné à ses pieds pour ne pas avoir trop à courir.", court: "Autre côté, puis traversez aussitôt"}
+      soin: {long: "Comme en normal, mais Chaîne écrasante (Chainblade Blow) frappe deux fois. Il lève un bras : allez du côté de l'autre bras. Dès que le sol a explosé, traversez : le second coup tombe là où vous étiez. Le rugissement (Roar) qui suit souvent blesse tout le groupe : soin de groupe prêt.", court: "Traversez après le 1er coup ; soin"}
+      dps: {long: "Comme en normal, mais Chaîne écrasante (Chainblade Blow) frappe deux fois. Il lève un bras : allez du côté de l'autre bras. Dès que le sol a explosé, traversez : le second coup tombe là où vous étiez. Restez juste hors du cercle dessiné à ses pieds. Il n'a ni dos ni flanc : vos attaques à placement marchent de partout.", court: "Autre côté, puis traversez aussitôt"}
+
+  x-rouge:
+    titre: "Fissures rouges : au milieu, en deux groupes"
+    quand: "Il saute au bord et les fissures sont rouges"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 26.1, y1: 2, x2: 26.1, y2: 98, largeur: 39}
+        - {forme: bande, x1: 73.9, y1: 2, x2: 73.9, y2: 98, largeur: 39}
+      surs:
+        - {x: 50, y: 27, r: 9}
+        - {x: 50, y: 68, r: 9}
+      fleches: [[30, 50, 46, 50], [70, 50, 54, 50]]
+      roles: {tank: [[50, 20], [50, 61]], soin: [[50, 28], [50, 69]], dps: [[50, 24], [50, 33], [50, 65], [50, 74]]}
+    consignes:
+      tous: {long: "Comme en normal : évitez la charge, puis revenez sur la ligne, car les deux côtés explosent. En plus, les deux soigneurs reçoivent une marque, Étincelle draconique (Dragonspark) : les dégâts se partagent. Formez les deux groupes de quatre décidés avant le combat, l'un près de lui là où il s'est arrêté, l'autre plus loin, tous les deux sur la ligne du milieu.", court: "Milieu : un groupe près, un groupe loin"}
+
+  x-blanc:
+    titre: "Fissures blanches : sur le côté, en deux groupes"
+    quand: "Même saut, mais les fissures sont blanches"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 2, x2: 50, y2: 98, largeur: 34.7}
+      surs:
+        - {x: 76, y: 28, r: 11}
+        - {x: 80, y: 62, r: 11}
+      fleches: [[22, 24, 22, 44], [78, 24, 78, 44]]
+      roles: {tank: [[72, 25], [76, 59]], soin: [[80, 32], [85, 66]], dps: [[80, 24], [73, 32], [84, 58], [77, 67]]}
+    consignes:
+      tous: {long: "Écartez-vous de la ligne et restez sur le côté : le milieu explose. Les deux soigneurs reçoivent une marque, Éclair blanc (White Flash) : partagez en deux groupes de quatre, l'un près de lui, l'autre plus loin. Ensuite, deux cercles de suite se posent sous vos pieds pendant qu'une bande balaie l'arène depuis lui : sortez d'abord des cercles, puis passez derrière la bande qui vient d'exploser. Le schéma met les deux groupes du même côté, à gauche quand on regarde le boss avant la charge : à convenir avant d'entrer.", court: "Côté, deux groupes, puis cercles, bande"}
+
+  x-ruee:
+    titre: "Trois charges : entrez dans le troisième cercle"
+    quand: "Trois lignes rouges et trois cercles s'affichent l'un après l'autre"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 12, x2: 84, y2: 72, largeur: 26}
+        - {forme: bande, x1: 84, y1: 72, x2: 16, y2: 72, largeur: 26}
+        - {forme: bande, x1: 16, y1: 72, x2: 50, y2: 12, largeur: 26}
+      objets:
+        - {x: 84, y: 72, etiquette: "1"}
+        - {x: 16, y: 72, etiquette: "2"}
+        - {x: 50, y: 12, etiquette: "3"}
+      fleches: [[28, 22, 42, 15]]
+      roles: {tank: [[26, 17], [22, 24]], soin: [[20, 31], [16, 34]], dps: [[23, 18], [26, 24], [19, 25], [15, 29]]}
+    consignes:
+      tous: {long: "Comme en normal. Ruée (Rush) : repérez le troisième cercle, attendez à côté, hors des lignes et du côté du deuxième cercle, puis entrez dedans dès qu'il a explosé. Restez près du bord, au plus près du point d'arrivée, pour que les anneaux des deux autres ne vous touchent pas. L'attaque suivante arrive vite : préparez-vous à regarder de quel côté il s'arme.", court: "Attendez près du 3e cercle, puis entrez"}
+
+  x-demi:
+    titre: "Une moitié sûre, huit cercles à écarter"
+    quand: "Juste après les trois charges"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 43.4}
+      roles: {tank: [[60, 20], [60, 78]], soin: [[78, 24], [78, 74]], dps: [[62, 36], [62, 62], [76, 42], [80, 58]]}
+    consignes:
+      tous: {long: "Il s'arme d'un côté : Tourbillon de la wyverne (Wyvern's Ouroblade) frappe cette moitié de l'arène ; la moitié où se trouve sa queue est sûre. En même temps, chaque joueur reçoit un cercle, Énergie sauvage (Wild Energy) : écartez-vous dans la moitié sûre, les premiers arrivés allant au fond. Deux cercles superposés tuent ; s'il faut choisir, mieux vaut prendre le coup de bras. Puis il lève la queue, Queue d'acier (Steeltail Thrust) : quittez la bande derrière lui.", court: "Moitié sûre, écartés ; puis pas derrière"}
+
+  x-partage:
+    titre: "Tous ensemble, puis les deux bras"
+    quand: "Un joueur reçoit une marque de partage"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 42}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      surs:
+        - {x: 50, y: 66, r: 13}
+      roles: {tank: [[50, 58], [57, 61]], soin: [[43, 70], [57, 70]], dps: [[43, 62], [50, 66], [50, 74], [61, 66]]}
+    consignes:
+      tank: {long: "Chaîne oppressante (Chainblade Charge) : tout le groupe partage, devant lui, au bord du cercle dessiné à ses pieds. Chaîne écrasante suit, avec ses deux coups. Après sa colère, un grand cercle s'ajoute à l'endroit du partage : sortez-en aussitôt.", court: "Partage devant lui, puis sortez"}
+      soin: {long: "Chaîne oppressante (Chainblade Charge) vise un soigneur : tout le groupe partage, devant lui, au bord du cercle dessiné à ses pieds. Soignez aussitôt, car Chaîne écrasante suit avec ses deux coups. Après sa colère, un grand cercle s'ajoute à l'endroit du partage : sortez-en aussitôt.", court: "Partage, soin, puis sortez du cercle"}
+      dps: {long: "Chaîne oppressante (Chainblade Charge) : tout le groupe partage, devant lui, au bord du cercle dessiné à ses pieds. Chaîne écrasante suit, avec ses deux coups. Après sa colère, un grand cercle s'ajoute à l'endroit du partage : sortez-en aussitôt.", court: "Partage devant lui, puis sortez"}
+
+  x-tours:
+    titre: "Six tours : trois cercles à poser d'abord"
+    quand: "Il revient au centre et six tours apparaissent"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      surs:
+        - {x: 50, y: 22, r: 8.7}
+        - {x: 50, y: 78, r: 8.7}
+        - {x: 29, y: 29, r: 4.3}
+        - {x: 71, y: 29, r: 4.3}
+        - {x: 29, y: 71, r: 4.3}
+        - {x: 71, y: 71, r: 4.3}
+      roles: {tank: [[50, 22], [50, 78]], soin: [[36, 50], [64, 50]], dps: [[29, 29], [71, 29], [29, 71], [71, 71]]}
+    consignes:
+      tank: {long: "Comme en normal, plus vite. Convenez avant le combat : le premier tank prend la grande tour au nord ou à l'ouest, le second celle au sud ou à l'est. Trois cercles de suite tombent à vos pieds : posez le premier au centre, le deuxième vers votre tour, le troisième hors des tours. Entrez pendant que le dernier explose, avec une protection.", court: "Centre, dehors, puis grande tour"}
+      soin: {long: "Comme en normal, plus vite. Trois cercles de suite tombent à vos pieds : posez le premier au centre, le deuxième vers l'extérieur, le troisième loin des tours. Les quatre DPS suffisent pour les petites tours : remplacez un absent, ou entrez avec l'un d'eux, c'est permis. Soignez les tanks tout de suite après.", court: "3 cercles posés, puis tour à remplacer"}
+      dps: {long: "Comme en normal, plus vite. Chaque DPS prend une petite tour, en diagonale : par exemple les deux distants au nord, les deux corps à corps au sud. Si aucune tour n'est à votre place, prenez la suivante dans le sens des aiguilles d'une montre. Trois cercles de suite tombent à vos pieds : posez le premier au centre, le deuxième vers votre tour, le troisième hors des tours, puis entrez pendant que le dernier explose.", court: "Centre, dehors, puis petite tour"}
+
+  x-energie:
+    titre: "Cercles qui avancent : chaque rôle son tour"
+    quand: "Message : « L'Arkveld Gardien concentre son énergie... »"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: cercle, x: 41, y: 41, r: 13}
+        - {forme: cercle, x: 59, y: 41, r: 13}
+        - {forme: cercle, x: 41, y: 59, r: 13}
+        - {forme: cercle, x: 59, y: 59, r: 13}
+      objets:
+        - {x: 50, y: 22, etiquette: "grand cristal"}
+        - {x: 50, y: 78, etiquette: "grand cristal"}
+        - {x: 29, y: 29, etiquette: "cristal"}
+        - {x: 71, y: 29, etiquette: "cristal"}
+        - {x: 29, y: 71, etiquette: "cristal"}
+        - {x: 71, y: 71, etiquette: "cristal"}
+      fleches: [[36, 36, 24, 24], [64, 36, 76, 24], [36, 64, 24, 76], [64, 64, 76, 76]]
+      roles: {tank: [[22, 50], [78, 50]], soin: [[12, 44], [88, 56]], dps: [[16, 57], [12, 51], [84, 43], [88, 49]]}
+    consignes:
+      tous: {long: "Comme en normal : les cercles de Vengeance de la wyverne (Wyvern's Vengeance) partent de lui et font exploser les cristaux laissés par les tours. Éloignez-vous d'abord des cristaux, surtout des deux grands. Ensuite Énergie sauvage (Wild Energy) marque quatre joueurs, les DPS ou bien les tanks et soigneurs, puis les quatre autres : éloignez votre cercle des autres joueurs tout en esquivant.", court: "Loin des cristaux ; cercle à l'écart"}
+
+  x-chasse:
+    titre: "Huit numéros, huit charges"
+    quand: "Juste après sa colère : un numéro de 1 à 8 au-dessus de chacun"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      surs:
+        - {x: 50, y: 50, r: 15}
+      objets:
+        - {x: 8, y: 50, etiquette: "1 et 5"}
+        - {x: 50, y: 87, etiquette: "2 et 6"}
+        - {x: 92, y: 50, etiquette: "3 et 7"}
+        - {x: 50, y: 8, etiquette: "4 et 8"}
+      fleches: [[40, 50, 20, 50], [20, 62, 38, 80], [62, 80, 80, 62], [80, 38, 62, 20]]
+    consignes:
+      tous: {long: "Chasse vociférante (Clamorous Chase), l'attaque qui fait le plus échouer les groupes. Il charge les joueurs un par un, dans l'ordre des numéros, et balaie chaque fois un demi-cercle, du côté de son bras levé, depuis l'endroit où il arrive. Le 1 va au bord, à l'est ou à l'ouest, du côté opposé à ce bras ; le 2 au sud ; le 3 en face du 1 ; le 4 au nord. Les 1, 2 et 3 se placent tout de suite, le 4 dès que le premier balayage est passé. Les 5, 6, 7 et 8 attendent au centre et partent dès que le joueur de leur place a été chargé. Allez bien jusqu'au bord, car une charge trop courte tue ; une fois chargé, revenez aussitôt vers le centre pour éviter le balayage. Le schéma montre le cas où le bras levé est à l'est.", court: "Au bord à l'avance, puis vite au centre"}
+
+  x-rayon:
+    titre: "Le rayon poursuit un joueur, trois fois"
+    quand: "Après les tours : il saute au bord et un joueur est marqué"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 9}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 9, x2: 88, y2: 20.6, largeur: 13}
+        - {forme: cercle, x: 72, y: 26, r: 26}
+      objets:
+        - {x: 72, y: 26, etiquette: "grand cristal"}
+      fleches: [[64, 30, 34, 40]]
+      roles: {tank: [[22, 34], [26, 42]], soin: [[17, 52], [23, 57]], dps: [[20, 42], [27, 50], [18, 62], [73, 16]]}
+    consignes:
+      tous: {long: "Euphorie de la wyverne (Wyvern's Weal) : le rayon part vers le joueur marqué, puis balaie l'arène, et fait exploser les cristaux qu'il touche. Repérez le grand cristal le plus proche de lui : le joueur marqué se met de ce côté, au bord et tout près de lui, les sept autres en face. Dès que la ligne s'affiche, le joueur marqué court rejoindre les autres. Deuxième rayon : dès que la nouvelle ligne s'affiche, tous changent de côté ensemble, puis partagent en deux groupes de quatre, l'un près de lui, l'autre loin. Troisième rayon : même chose dans l'autre sens, puis s'écartent, un cercle chacun.", court: "Attirez-le, puis changez de côté"}
+
+  x-grille:
+    titre: "Bandes dans les deux sens, avec ses bras"
+    quand: "Une croix de bandes à flèches part du centre"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 2, x2: 50, y2: 98, largeur: 17.4}
+        - {forme: bande, x1: 2, y1: 50, x2: 98, y2: 50, largeur: 17.4}
+      fleches: [[62, 24, 78, 24], [24, 62, 24, 78], [38, 76, 22, 76], [76, 38, 76, 22]]
+      roles: {tank: [[63, 36], [37, 64]], soin: [[72, 30], [30, 72]], dps: [[64, 28], [37, 72], [72, 38], [28, 64]]}
+    consignes:
+      tous: {long: "Grondement de la wyverne (Wrathful Rattle) : des bandes partent du centre, en long et en large, vont jusqu'au bord, reviennent, puis repartent. Entrez là où elles viennent d'exploser. Pendant ce temps, Chaîne écrasante frappe ses deux coups : regardez ses bras, sans oublier les bandes. Au retour, le centre est frappé deux fois : évitez-le. Une méga potion rattrape une erreur.", court: "Suivez les bandes, surveillez ses bras"}
+
+  x-vagues:
+    titre: "Des cercles arrivent d'un seul côté"
+    quand: "Après un retour des trois charges, de la moitié sûre, du partage et des tours"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+        - {forme: cercle, x: 88, y: 28, r: 13}
+        - {forme: cercle, x: 88, y: 62, r: 13}
+      objets:
+        - {x: 50, y: 22, etiquette: "grand cristal"}
+        - {x: 50, y: 78, etiquette: "grand cristal"}
+        - {x: 29, y: 29, etiquette: "cristal"}
+        - {x: 71, y: 29, etiquette: "cristal"}
+        - {x: 29, y: 71, etiquette: "cristal"}
+        - {x: 71, y: 71, etiquette: "cristal"}
+      fleches: [[74, 38, 52, 38], [74, 62, 52, 62]]
+      roles: {tank: [[12, 38], [12, 62]], soin: [[16, 44], [16, 56]], dps: [[10, 50], [18, 50], [36, 50], [27, 50]]}
+    consignes:
+      tous: {long: "Cette fois, les cercles de Vengeance de la wyverne (Wyvern's Vengeance) viennent tous du même bord, décalés les uns des autres, et traversent l'arène. Entrez là où un cercle vient d'exploser, loin des grands cristaux, qui explosent si un cercle les touche. Ne prenez jamais un cercle et un cristal à la fois : les deux ensemble mettent K.O. Le partage puis les deux coups de bras suivent. Le schéma montre les premiers cercles venant de l'est.", court: "Loin des cristaux, suivez les cercles"}
+
+  x-fin:
+    titre: "Tout recommence, puis le temps s'épuise"
+    quand: "Après les cercles venus du bord"
+    fiab: V
+    source: "sources/game/instances-chasse-a-l-arkveld-gardien.md#arkveld-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 71}
+      roles: {tank: [[50, 34], [62, 40]], soin: [[40, 68], [60, 68]], dps: [[34, 54], [66, 54], [46, 64], [54, 64]]}
+    consignes:
+      tous: {long: "Aucune attaque nouvelle : les deux charges à fissures, les bras, les trois charges, la moitié sûre avec les huit cercles, le partage. Si le message « L'Arkveld Gardien libère sa colère ! » revient, c'est la dernière attaque et elle met tout le groupe K.O. : il faut l'avoir vaincu avant. Donnez tout avant ce moment.", court: "2e colère : il faut l'avoir vaincu"}
