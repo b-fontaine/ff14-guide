@@ -1,0 +1,437 @@
+# Défi de l'épopée d'Endwalker au patch 6.3, et sa version extrême.
+# Sources : sources/game/instances-defi-niveau-90-patch-6-3.md.
+# SPOILER : le titre de la mission est masqué sur le site ; la fiche ne nomme ni le boss, ni la quête d'épopée, et ne dit
+# rien de l'histoire (voir #defi-niveau-90-patch-6-3-spoiler). nom.en répète nom.fr pour cette raison. L'attaque des
+# anneaux n'est donnée qu'en français : son nom anglais contient un mot du titre anglais de la mission.
+# Les schémas sont indicatifs : ceux de l'extrême sont relevés sur les schémas d'un guide, ceux du normal traduisent le
+# texte des sources. Échelle : l'arène est un cercle de 20 unités du jeu de rayon, de 8 à 92 dans le recadrage ;
+# une unité vaut 2,1.
+slug: defi-niveau-90-patch-6-3
+brouillon: true
+titre_revelateur: true
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 886
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : la mission s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.3. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+      - texte: "Il faut un niveau d'objet moyen de 595 ou plus. Au-dessus de 660, votre équipement est ramené à 660. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : les anneaux"
+            phases: [normal-coups, normal-anneaux, normal-tourbillons, normal-anneaux-tournent]
+          - titre: "Interlude : quatre ennemis"
+            phases: [normal-ennemis]
+          - titre: "Dernière partie : le manteau ouvert"
+            phases: [normal-manteau, normal-griffes, normal-lignes, normal-tanks, normal-moitie]
+
+  extreme:
+    mission: 924
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) jusqu'à la fin de la quête qui ouvre aussi la version normale, au niveau 90. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+      - {quete: 69707}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Vieille Sharlayan : il ouvre l'extrême, sans autre quête. Il faut un niveau d'objet moyen de 610 ou plus ; au-dessus de 660, votre équipement est ramené à 660."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+      - texte: "Au niveau 90, c'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun une place fixe autour du boss (par exemple : tanks au nord et au sud, soigneurs à l'est et à l'ouest, DPS dans les diagonales), un groupe de quatre (un tank, un soigneur, deux DPS) et un partenaire (un DPS avec un tank ou un soigneur)."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+      - texte: "Votre personnage a dépassé le niveau 90 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : les anneaux"
+            phases: [extreme-regle, extreme-deux-carres, extreme-tourbillons, extreme-deux-triangles, extreme-trait-coude]
+          - titre: "Interlude : six ennemis"
+            phases: [extreme-ennemis]
+          - titre: "Deuxième partie : le manteau ouvert"
+            phases: [extreme-marques, extreme-lignes, extreme-moitie, extreme-tanks, extreme-triangle-carre]
+          - titre: "Dernière partie : les numéros"
+            phases: [extreme-numeros, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-coups:
+    titre: "Un coup sur tous, un coup sur le tank"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    consignes:
+      tank: {long: "Flambée (Inferno) blesse tout le groupe : rien à éviter. Plus tard, Attaque de feu (Shattering Heat) frappe fort le tank que le boss attaque, dans un petit cercle. Si c'est vous, réduisez les dégâts et restez à l'écart des autres.", court: "Attaque de feu : réduisez, à l'écart"}
+      soin: {long: "Flambée (Inferno) blesse tout le groupe : rien à éviter, soignez ensuite. Plus tard, Attaque de feu (Shattering Heat) frappe fort le tank que le boss attaque, dans un petit cercle : restez loin de lui et remontez ses PV.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Flambée (Inferno) blesse tout le groupe : rien à éviter. Plus tard, Attaque de feu (Shattering Heat) frappe fort le tank que le boss attaque, dans un petit cercle : restez loin du tank. Attention au bord pendant tout le combat : il n'y a pas de barrière, et on peut tomber.", court: "Loin du tank ; gare au bord"}
+
+  normal-anneaux:
+    titre: "Suivez la ligne bleue jusqu'au triangle"
+    quand: "Peu après le début"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 8, y: 50, angle: 90, ouverture: 60, rayon: 84}
+      objets: [{x: 12, y: 50, etiquette: "triangle"}]
+      fleches: [[44, 50, 20, 50]]
+      surs: [{x: 26, y: 26, r: 7}, {x: 26, y: 74, r: 7}]
+    consignes:
+      tous: {long: "Avec Purgatoire vermillon, trois anneaux couvrent le sol, parcourus de lignes bleues. Huit triangles bleus attendent au bord. Une boule de feu va partir du boss et suivre la ligne qui touche le centre : suivez-la des yeux jusqu'au bord. Le triangle où elle arrive frappe un large cône à travers l'arène. Allez près du bord, à côté de ce triangle, jamais en face. Dépêchez-vous : à la fin de l'incantation, vos pieds sont bloqués jusqu'à l'explosion.", court: "À côté du triangle visé, avant la fin"}
+
+  normal-tourbillons:
+    titre: "Tournez avec les cercles, sans vous arrêter"
+    quand: "Après les premiers anneaux"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10.5}
+        - {forme: cercle, x: 26, y: 26, r: 21}
+        - {forme: cercle, x: 74, y: 74, r: 21}
+      fleches: [[68, 21, 82, 37], [32, 79, 18, 63]]
+      surs: [{x: 73, y: 29, r: 7}, {x: 27, y: 71, r: 7}]
+    consignes:
+      tous: {long: "Enfer tourbillonnant (Arch Inferno) enflamme le milieu de l'arène : n'y restez pas. Deux séries de grands cercles, face à face, tournent le long du bord dans le sens des aiguilles d'une montre. Tournez dans le même sens, en gardant votre avance. Des petits cercles visent aussi des joueurs, et Jets enflammés (Conflagration) traverse l'arène en ligne droite, devant et derrière le boss : évitez-les sans cesser d'avancer. À la fin, huit cônes étroits partent du boss : glissez-vous entre deux cônes, un peu plus loin devant vous, car les cercles vous suivent encore.", court: "Avancez dans le sens d'une montre"}
+
+  normal-anneaux-tournent:
+    titre: "Les anneaux tournent : refaites le trajet"
+    quand: "Après les cercles, puis à chaque retour des anneaux"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 79.7, y: 20.3, angle: 225, ouverture: 60, rayon: 84}
+      objets: [{x: 77, y: 23, etiquette: "triangle"}]
+      fleches: [[50, 44, 50, 35], [51, 33, 62, 37], [63, 36, 73, 27]]
+      surs: [{x: 50, y: 15, r: 6}, {x: 85, y: 50, r: 6}]
+    consignes:
+      tous: {long: "Purgatoire vermillon revient, en plus compliqué. Certaines lignes de l'anneau violet, au milieu, sont coudées : elles mènent au triangle voisin. Ensuite, des flèches apparaissent sur cet anneau : il tournera d'un cran dans leur sens à la fin de l'incantation. Le chemin affiché au départ n'est alors plus le bon. Imaginez l'anneau violet décalé d'un cran, suivez la ligne jusqu'au bord, puis mettez-vous à côté du triangle d'arrivée. Si vous êtes perdu, suivez le groupe. Le schéma montre un trajet coudé, en exemple.", court: "Un cran, puis à côté du triangle"}
+
+  normal-ennemis:
+    titre: "Quatre ennemis à battre avant la fin de la jauge"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    consignes:
+      tank: {long: "Le boss se retire et quatre ennemis arrivent : un grand et trois petits. Battez-les vite, avant que la jauge arrive à 100 : d'après un guide, tout le groupe meurt sinon. Attaquez-les pour attirer leur attention, et rassemblez-les si vous le pouvez. L'un d'eux frappe fort un des deux tanks (Attaque de feu, Shattering Heat) : réduisez les dégâts. Évitez les cercles au sol et les cônes. Quand ils sont vaincus, Flammes folles (Blazing Rapture) blesse lourdement tout le monde : protection de groupe.", court: "Attirez-les ; puis protégez le groupe"}
+      soin: {long: "Le boss se retire et quatre ennemis arrivent : un grand et trois petits. Le grand blesse sans cesse tout le groupe et laisse une brûlure qui s'accumule : soignez en continu. Évitez les cercles au sol et les cônes. Gardez un gros soin de groupe pour la suite : une fois les ennemis vaincus, Flammes folles (Blazing Rapture) blesse lourdement tout le monde, avec une nouvelle brûlure.", court: "Soins de groupe, sans arrêt"}
+      dps: {long: "Le boss se retire et quatre ennemis arrivent : un grand et trois petits. Battez-les vite, avant que la jauge arrive à 100 : d'après un guide, tout le groupe meurt sinon. Commencez par le grand : il blesse sans cesse tout le monde, et sa brûlure s'accumule. Évitez les cercles au sol et les cônes. Une fois les ennemis vaincus, Flammes folles (Blazing Rapture) blesse lourdement tout le groupe.", court: "Le grand d'abord, puis les petits"}
+
+  normal-manteau:
+    titre: "Manteau ouvert : chacun son cercle"
+    quand: "Dès que le boss a ouvert son manteau"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 24, r: 10.5}
+        - {forme: cercle, x: 69, y: 31, r: 10.5}
+        - {forme: cercle, x: 76, y: 50, r: 10.5}
+        - {forme: cercle, x: 69, y: 69, r: 10.5}
+        - {forme: cercle, x: 50, y: 76, r: 10.5}
+        - {forme: cercle, x: 31, y: 69, r: 10.5}
+        - {forme: cercle, x: 24, y: 50, r: 10.5}
+        - {forme: cercle, x: 31, y: 31, r: 10.5}
+      roles: {tank: [[50, 24], [50, 76]], soin: [[24, 50], [76, 50]], dps: [[31, 31], [69, 31], [31, 69], [69, 69]]}
+    consignes:
+      tank: {long: "Le boss a changé, et Flambée (Inferno) aussi : chaque joueur porte maintenant un cercle. Écartez-vous les uns des autres, sans tomber. L'attaque laisse un saignement de quelques secondes. Ramenez le boss au milieu s'il s'en éloigne.", court: "Écartés ; boss au milieu"}
+      soin: {long: "Le boss a changé, et Flambée (Inferno) aussi : chaque joueur porte maintenant un cercle. Écartez-vous les uns des autres, sans tomber. L'attaque laisse un saignement de quelques secondes : soignez tout le groupe.", court: "Écartés, puis soin de groupe"}
+      dps: {long: "Le boss a changé, et Flambée (Inferno) aussi : chaque joueur porte maintenant un cercle. Écartez-vous les uns des autres, sans tomber. L'attaque laisse un saignement de quelques secondes.", court: "Écartés les uns des autres"}
+
+  normal-griffes:
+    titre: "À côté de la ligne, puis dedans"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 8, x2: 50, y2: 92, largeur: 25.2}
+      fleches: [[68, 64, 55, 64], [32, 64, 45, 64]]
+      surs: [{x: 70, y: 64, r: 5}, {x: 30, y: 64, r: 5}]
+    consignes:
+      tous: {long: "Griffes écarlates (Flamerake) fait tourner une flèche sous le boss. Quand elle s'arrête, elle montre la ligne qui va être frappée, d'un bord à l'autre. Mettez-vous juste à côté de cette ligne. Dès qu'elle a frappé, entrez dedans : les coups suivants s'écartent de chaque côté, jusqu'aux bords. Tout va très vite. Le schéma montre la première ligne et le pas à faire ensuite.", court: "Juste à côté, puis dans la ligne"}
+
+  normal-lignes:
+    titre: "Une ligne sur chacun, puis elle revient"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 8, x2: 50, y2: 92, largeur: 12.6}
+        - {forme: bande, x1: 8, y1: 50, x2: 92, y2: 50, largeur: 12.6}
+        - {forme: bande, x1: 20.3, y1: 20.3, x2: 79.7, y2: 79.7, largeur: 12.6}
+        - {forme: bande, x1: 79.7, y1: 20.3, x2: 20.3, y2: 79.7, largeur: 12.6}
+      surs: [{x: 63, y: 18.6, r: 5}, {x: 81.4, y: 37, r: 5}, {x: 81.4, y: 63, r: 5}, {x: 63, y: 81.4, r: 5}, {x: 37, y: 81.4, r: 5}, {x: 18.6, y: 63, r: 5}, {x: 18.6, y: 37, r: 5}, {x: 37, y: 18.6, r: 5}]
+    consignes:
+      tous: {long: "Calcination terrestre (Soulscald) tire une ligne du boss vers chaque joueur. Répartissez-vous tout autour de lui, comme les heures d'une horloge, pour ne toucher personne. Ces lignes reviennent aussitôt au même endroit, et traversent cette fois toute l'arène. Dès la première salve passée, faites un pas de côté, entre deux lignes.", court: "Autour de lui, puis un pas de côté"}
+
+  normal-tanks:
+    titre: "Un très large cône sur chaque tank"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 120, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 120, rayon: 42}
+      roles: {tank: [[35, 35], [65, 35]], soin: [[42, 78], [58, 78]], dps: [[44, 67], [56, 67], [32, 69], [68, 69]]}
+    consignes:
+      tank: {long: "Jets enflammés jumeaux (Dualfire) vise les deux tanks à la fois, chacun avec un cône énorme. Mettez-vous tous les deux du même côté du boss, l'un à gauche, l'autre à droite, assez écartés pour ne pas être dans le cône de l'autre. Gardez ces cônes loin du groupe et réduisez les dégâts.", court: "Un à gauche, un à droite ; réduisez"}
+      soin: {long: "Jets enflammés jumeaux (Dualfire) vise les deux tanks, chacun avec un cône énorme. Passez derrière le boss, à l'opposé des tanks, et soignez-les.", court: "À l'opposé des tanks ; soignez-les"}
+      dps: {long: "Jets enflammés jumeaux (Dualfire) vise les deux tanks, chacun avec un cône énorme. Passez derrière le boss, à l'opposé des tanks.", court: "À l'opposé des tanks"}
+
+  normal-moitie:
+    titre: "Derrière lui, puis regardez les marques"
+    quand: "À la fin de la série, puis tout recommence"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 42}
+      roles: {tank: [[30, 58], [70, 58]], soin: [[22, 72], [78, 72]], dps: [[43, 62], [57, 62], [38, 79], [62, 79]]}
+    consignes:
+      tous: {long: "Avec Vague écarlate (Sweeping Immolation), le boss va brûler toute la moitié de l'arène devant lui : passez derrière. En même temps, chacun porte un cercle : écartez-vous les uns des autres, sans quitter la bonne moitié. D'après deux guides, c'est parfois l'inverse : un seul joueur est marqué, et on se serre sur lui pour partager les dégâts. Ensuite, le boss referme son manteau, les anneaux reviennent, et ses deux formes se répètent jusqu'à la victoire.", court: "Derrière lui, écartés ou serrés"}
+
+  # --- version extrême
+  extreme-regle:
+    titre: "Les anneaux : la règle, et le premier essai"
+    quand: "Peu après le début"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 42}
+      objets: [{x: 12, y: 50, etiquette: "carré"}]
+      fleches: [[44, 50, 20, 50]]
+      surs: [{x: 74, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Purgatoire vermillon garde la règle du normal : la boule part du centre, suit les lignes, et vos pieds se bloquent à la fin de l'incantation. Deux nouveautés. Chaque anneau qui porte des flèches tourne d'un cran dans leur sens, même l'anneau du bord avec ses symboles. Et il y a maintenant deux symboles : le triangle bleu frappe un cône (mettez-vous à côté), le carré orange brûle toute sa moitié d'arène (mettez-vous en face). Au premier essai, une seule boule part, et l'anneau du centre tourne en même temps que celui du bord. Le plus simple : une personne trouve la place, porte une marque, et les autres la suivent. Le schéma montre un carré.", court: "Triangle : à côté ; carré : en face"}
+
+  extreme-deux-carres:
+    titre: "Deux boules, deux carrés : à l'opposé"
+    quand: "Juste après le premier essai"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 180, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 180, rayon: 42}
+      objets: [{x: 23, y: 23, etiquette: "carré"}, {x: 77, y: 23, etiquette: "carré"}]
+      fleches: [[46, 46, 30, 30], [54, 46, 70, 30]]
+      surs: [{x: 50, y: 74, r: 9}]
+    consignes:
+      tank: {long: "Deux lignes partent du centre. L'anneau du bord tourne d'un cran : même si elles semblent viser des triangles, elles finissent toujours sur deux carrés orange. Chaque carré brûle sa moitié d'arène : il ne reste qu'un quart libre, du côté opposé à celui où partent les deux lignes. Courez-y avant la fin de l'incantation. Attaque de feu (Shattering Heat) frappe ensuite le premier tank dans un petit cercle : réduisez les dégâts, à l'écart des autres.", court: "À l'opposé des lignes, puis réduisez"}
+      soin: {long: "Deux lignes partent du centre. L'anneau du bord tourne d'un cran : même si elles semblent viser des triangles, elles finissent toujours sur deux carrés orange. Chaque carré brûle sa moitié d'arène : il ne reste qu'un quart libre, du côté opposé à celui où partent les deux lignes. Courez-y avant la fin de l'incantation. Attaque de feu (Shattering Heat) frappe ensuite le premier tank : restez loin de lui et soignez-le.", court: "À l'opposé des lignes ; puis le tank"}
+      dps: {long: "Deux lignes partent du centre. L'anneau du bord tourne d'un cran : même si elles semblent viser des triangles, elles finissent toujours sur deux carrés orange. Chaque carré brûle sa moitié d'arène : il ne reste qu'un quart libre, du côté opposé à celui où partent les deux lignes. Courez-y avant la fin de l'incantation. Attaque de feu (Shattering Heat) frappe ensuite le premier tank : restez loin de lui.", court: "À l'opposé des deux lignes"}
+
+  extreme-tourbillons:
+    titre: "Tournez par quatre, en répondant aux marques"
+    quand: "Après le coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10.5}
+        - {forme: cercle, x: 26, y: 26, r: 21}
+        - {forme: cercle, x: 74, y: 74, r: 21}
+      fleches: [[68, 18, 84, 35], [32, 82, 16, 65]]
+      roles: {tank: [[62, 40], [38, 60]], soin: [[74, 31], [26, 69]], dps: [[65, 31], [72, 40], [35, 69], [28, 60]]}
+    consignes:
+      tank: {long: "Enfer tourbillonnant (Arch Inferno) lance les grands cercles, qui tournent comme les aiguilles d'une montre. Partez à quatre de chaque côté du boss (un tank, un soigneur, deux DPS) et tournez devant les cercles, hors du milieu. En route, le boss lance deux attaques prises parmi trois : un partage à quatre sur chaque soigneur, un partage à deux (chacun avec son partenaire), ou un cercle sur chacun. Dans ce dernier cas, écartez-vous, en restant près du boss. Entre les deux, une ligne traverse l'arène. À la fin, huit cônes étroits visent les huit joueurs : chacun reprend sa place fixe autour du boss.", court: "Tournez par 4 ; puis suivez les marques"}
+      soin: {long: "Enfer tourbillonnant (Arch Inferno) lance les grands cercles, qui tournent comme les aiguilles d'une montre. Partez à quatre de chaque côté du boss (un tank, un soigneur, deux DPS) et tournez devant les cercles, hors du milieu. En route, le boss lance deux attaques prises parmi trois : un partage à quatre sur chaque soigneur, un partage à deux (chacun avec son partenaire), ou un cercle sur chacun. Dans ce dernier cas, écartez-vous, vers le bord. Entre les deux, une ligne traverse l'arène. À la fin, huit cônes étroits visent les huit joueurs : chacun reprend sa place fixe autour du boss.", court: "Tournez par 4 ; puis suivez les marques"}
+      dps: {long: "Enfer tourbillonnant (Arch Inferno) lance les grands cercles, qui tournent comme les aiguilles d'une montre. Partez à quatre de chaque côté du boss (un tank, un soigneur, deux DPS) et tournez devant les cercles, hors du milieu. En route, le boss lance deux attaques prises parmi trois : un partage à quatre sur chaque soigneur, un partage à deux (chacun avec son partenaire), ou un cercle sur chacun. Dans ce dernier cas, écartez-vous : au corps à corps près du boss, à distance vers le bord. Entre les deux, une ligne traverse l'arène. À la fin, huit cônes étroits visent les huit joueurs : chacun reprend sa place fixe autour du boss.", court: "Tournez par 4 ; puis suivez les marques"}
+
+  extreme-deux-triangles:
+    titre: "Deux triangles : entre les deux lignes"
+    quand: "Après un coup sur tout le groupe"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 8, angle: 180, ouverture: 60, rayon: 84}
+        - {forme: cone, x: 92, y: 50, angle: 270, ouverture: 60, rayon: 84}
+      objets: [{x: 50, y: 12, etiquette: "triangle"}, {x: 86, y: 50, etiquette: "triangle"}]
+      fleches: [[50, 44, 50, 22], [56, 50, 76, 50]]
+      surs: [{x: 66, y: 18, r: 4}, {x: 82, y: 34, r: 4}]
+    consignes:
+      tous: {long: "Flambée (Inferno) blesse d'abord tout le groupe. Puis les anneaux reviennent, avec huit triangles et deux boules. Seul l'anneau violet tourne. Inutile de calculer : repérez les deux lignes qui partent du centre, allez tout au bord entre les deux, et arrêtez-vous à mi-chemin entre deux symboles. Cette place évite les deux cônes, que l'anneau dévie une boule ou non. Elle est étroite : ne vous mettez pas juste devant un symbole.", court: "Au bord, entre deux symboles"}
+
+  extreme-trait-coude:
+    titre: "Deux carrés : sur la ligne coudée"
+    quand: "Juste après les deux triangles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 180, rayon: 42}
+      objets: [{x: 50, y: 12, etiquette: "carré"}, {x: 23, y: 77, etiquette: "carré"}]
+      fleches: [[61, 61, 67, 67], [68, 66, 72, 55]]
+      surs: [{x: 79.6, y: 62.2, r: 6}]
+    consignes:
+      tous: {long: "Cette fois, huit carrés entourent l'arène, et les deux lignes du centre partent dans des directions opposées. L'anneau violet tourne et va dévier une des deux boules : il ne restera qu'une part étroite, un huitième de l'arène. Pour la trouver, regardez les deux lignes coudées de l'anneau violet, avant qu'il tourne. Partez du centre : l'une d'elles tourne dans le même sens que les flèches. Tenez-vous dessus, dans la part d'arène qu'elle traverse. Le schéma montre les flèches dans le sens inverse d'une montre, et la ligne coudée à droite.", court: "Sur le coude qui suit les flèches"}
+
+  extreme-ennemis:
+    titre: "Six ennemis, et des liens à gérer"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 33, y: 67, angle: 210, ouverture: 60, rayon: 30}
+        - {forme: cone, x: 67, y: 67, angle: 150, ouverture: 60, rayon: 30}
+      objets:
+        - {x: 50, y: 29, etiquette: "petit"}
+        - {x: 33, y: 34, etiquette: "petit"}
+        - {x: 67, y: 34, etiquette: "petit"}
+        - {x: 33, y: 67, etiquette: "petit"}
+        - {x: 67, y: 67, etiquette: "petit"}
+      roles: {tank: [[18, 34], [82, 34]], soin: [[40, 59], [60, 59]], dps: [[26, 81], [74, 81], [44, 69], [56, 69]]}
+    consignes:
+      tank: {long: "Le boss se retire. Un grand ennemi apparaît au centre (le « B » du schéma) et cinq petits autour. Si la jauge arrive à 100, tout le groupe meurt. Les deux petits du nord-est et du nord-ouest lancent un lien sur un joueur : prenez-en un chacun, en passant dans le lien, et emmenez-le loin des autres, car il annonce un gros coup. Battez le grand en premier et évitez les cercles au sol. Quand tous sont vaincus, Flammes folles (Blazing Rapture) blesse très fort tout le groupe : protection de groupe.", court: "Prenez chacun un lien, au nord"}
+      soin: {long: "Le boss se retire. Un grand ennemi apparaît au centre (le « B » du schéma) et cinq petits autour. Le grand blesse sans cesse tout le groupe, et sa brûlure s'accumule : soignez en continu. Si un lien violet part d'un petit du sud vers vous, courez vers le bord derrière lui : son cône doit partir loin du groupe. Si le lien vient d'un petit du nord, laissez un tank le prendre. Évitez les cercles au sol. À la fin, Flammes folles (Blazing Rapture) blesse très fort tout le groupe.", court: "Lien violet : vers le bord, au sud"}
+      dps: {long: "Le boss se retire. Un grand ennemi apparaît au centre (le « B » du schéma) et cinq petits autour. Si la jauge arrive à 100, tout le groupe meurt. Battez le grand en premier, avec le petit tout proche : sa brûlure s'accumule sur tout le monde. Si un lien violet part d'un petit du sud vers vous, courez vers le bord derrière lui : son cône doit partir loin du groupe. Si le lien vient d'un petit du nord, laissez un tank le prendre. Évitez les cercles au sol. À la fin, Flammes folles (Blazing Rapture) blesse très fort tout le groupe.", court: "Le grand d'abord ; lien : au bord sud"}
+
+  extreme-marques:
+    titre: "Trois temps : croix, bord ou centre, écartés"
+    quand: "Dès que le boss a ouvert son manteau"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 29, y1: 8, x2: 29, y2: 92, largeur: 16.8}
+        - {forme: bande, x1: 71, y1: 8, x2: 71, y2: 92, largeur: 16.8}
+        - {forme: bande, x1: 8, y1: 29, x2: 92, y2: 29, largeur: 16.8}
+        - {forme: bande, x1: 8, y1: 71, x2: 92, y2: 71, largeur: 16.8}
+      roles: {tank: [[50, 12], [50, 88]], soin: [[12, 50], [88, 50]], dps: [[46, 44], [54, 44], [46, 56], [54, 56]]}
+    consignes:
+      tank: {long: "Deux attaques à la fois. Marque de flamme maudite (Flamespire Brand) donne des marques : tout un rôle (les quatre DPS, ou les tanks et les soigneurs) porte une explosion à emmener loin ; un joueur de l'autre rôle porte un partage ; et chacun aura un cercle à la fin. En même temps, Griffes écarlates (Flamerake) frappe en croix, droite ou en biais. Partez de votre place fixe. Un : sortez de la croix. Deux : dès qu'elle a frappé, le rôle à l'explosion court au bord, là où la croix vient de passer ; les quatre autres se serrent au centre pour le partage. Trois : ceux du bord avancent un peu, ceux du centre ressortent par où ils sont venus, et tout le monde s'écarte. Le schéma montre le deuxième temps, avec l'explosion sur les tanks et les soigneurs. Flambée (Inferno) suit, avec un cercle sur chacun : restez écartés.", court: "Explosion : au bord ; sinon au centre"}
+      soin: {long: "Deux attaques à la fois. Marque de flamme maudite (Flamespire Brand) donne des marques : tout un rôle (les quatre DPS, ou les tanks et les soigneurs) porte une explosion à emmener loin ; un joueur de l'autre rôle porte un partage ; et chacun aura un cercle à la fin. En même temps, Griffes écarlates (Flamerake) frappe en croix, droite ou en biais. Partez de votre place fixe. Un : sortez de la croix. Deux : dès qu'elle a frappé, le rôle à l'explosion court au bord, là où la croix vient de passer ; les quatre autres se serrent au centre pour le partage. Trois : ceux du bord avancent un peu, ceux du centre ressortent par où ils sont venus, et tout le monde s'écarte. Le schéma montre le deuxième temps, avec l'explosion sur les tanks et les soigneurs. Flambée (Inferno) suit, avec un cercle sur chacun : restez écartés. Gardez un soin de groupe pour le saignement.", court: "Explosion : au bord ; sinon au centre"}
+      dps: {long: "Deux attaques à la fois. Marque de flamme maudite (Flamespire Brand) donne des marques : tout un rôle (les quatre DPS, ou les tanks et les soigneurs) porte une explosion à emmener loin ; un joueur de l'autre rôle porte un partage ; et chacun aura un cercle à la fin. En même temps, Griffes écarlates (Flamerake) frappe en croix, droite ou en biais. Partez de votre place fixe. Un : sortez de la croix. Deux : dès qu'elle a frappé, le rôle à l'explosion court au bord, là où la croix vient de passer ; les quatre autres se serrent au centre pour le partage. Trois : ceux du bord avancent un peu, ceux du centre ressortent par où ils sont venus, et tout le monde s'écarte. Le schéma montre le deuxième temps, avec le partage chez les DPS. Flambée (Inferno) suit, avec un cercle sur chacun : restez écartés.", court: "Explosion : au bord ; sinon au centre"}
+
+  extreme-lignes:
+    titre: "Dedans ou dehors, avec une ligne sur chacun"
+    quand: "Après les marques"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 21, r_ext: 42}
+      roles: {tank: [[50, 34], [50, 66]], soin: [[34, 50], [66, 50]], dps: [[39, 39], [61, 39], [39, 61], [61, 61]]}
+    consignes:
+      tous: {long: "Lisez le nom de l'attaque. Calcination terrestre circulaire (Scalding Ring) brûle tout sauf le cercle aux pieds du boss : entrez dedans. Calcination terrestre ascendante (Scalding Signal) brûle ce cercle : sortez-en. Dans les deux cas, une ligne part aussitôt vers chaque joueur. Soyez tous à votre place fixe autour du boss, exactement sur les huit traits dessinés au sol : ces lignes vont revenir, et des lignes mal placées fermeraient les places suivantes. Le schéma montre la version circulaire.", court: "Votre place, pile sur le trait au sol"}
+
+  extreme-moitie:
+    titre: "Derrière lui, entre les traits du sol"
+    quand: "Juste après les lignes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 42}
+        - {forme: bande, x1: 8, y1: 50, x2: 92, y2: 50, largeur: 12.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 8, largeur: 12.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 20.3, y2: 20.3, largeur: 12.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 79.7, y2: 20.3, largeur: 12.6}
+      roles: {tank: [[26.7, 40.4], [73.3, 40.4]], soin: [[15.1, 35.5], [84.9, 35.5]], dps: [[40.4, 26.7], [59.6, 26.7], [35.5, 15.1], [64.5, 15.1]]}
+    consignes:
+      tous: {long: "Vague écarlate (Sweeping Immolation) brûle la moitié de l'arène devant le boss, et les huit lignes reviennent en même temps. Passez derrière lui, entre deux traits du sol. Puis regardez son manteau. Un seul grand motif : serrez-vous tous dans le même espace, pour un partage. Plusieurs petits motifs : écartez-vous, deux joueurs par espace, un près du boss et un au bord, selon des places choisies avant le combat (toujours par rapport au dos du boss). Le schéma montre les joueurs écartés, le boss tourné vers le sud.", court: "Grand motif : serrés ; petits : écartés"}
+
+  extreme-tanks:
+    titre: "Les deux cônes des tanks"
+    quand: "Après la moitié d'arène brûlée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 120, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 120, rayon: 42}
+      roles: {tank: [[35, 35], [65, 35]], soin: [[42, 78], [58, 78]], dps: [[44, 67], [56, 67], [32, 69], [68, 69]]}
+    consignes:
+      tank: {long: "Jets enflammés jumeaux (Dualfire) vise les deux tanks avec un cône énorme. Allez l'un au nord-est, l'autre au nord-ouest, pour que les cônes ne touchent ni le groupe ni l'autre tank, et réduisez les dégâts.", court: "Nord-est et nord-ouest ; réduisez"}
+      soin: {long: "Jets enflammés jumeaux (Dualfire) vise les deux tanks avec un cône énorme. Rejoignez le groupe au sud et soignez les tanks.", court: "Au sud ; soignez les tanks"}
+      dps: {long: "Jets enflammés jumeaux (Dualfire) vise les deux tanks avec un cône énorme. Allez au sud avec le groupe.", court: "Au sud avec le groupe"}
+
+  extreme-triangle-carre:
+    titre: "Un seul symbole, puis un triangle et un carré"
+    quand: "Quand le boss a refermé son manteau"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 180, rayon: 42}
+        - {forme: cone, x: 92, y: 50, angle: 270, ouverture: 60, rayon: 84}
+      objets: [{x: 77, y: 23, etiquette: "carré"}, {x: 86, y: 50, etiquette: "triangle"}]
+      surs: [{x: 65, y: 82, r: 5}]
+    consignes:
+      tous: {long: "Encore deux séries d'anneaux. À la première, une seule boule part, mais l'anneau du centre et l'anneau violet tournent tous les deux : refaites le trajet, puis triangle (à côté) ou carré (en face). À la seconde, seul l'anneau violet tourne, et deux boules finissent sur un triangle et un carré voisins. Trouvez d'abord le triangle. Éloignez-vous de lui le long du bord, du côté opposé au carré, et arrêtez-vous à mi-chemin entre le premier et le deuxième symbole après lui : vous êtes hors du cône et hors de la moitié brûlée. Le schéma montre cette seconde série. Flambée (Inferno) blesse ensuite tout le groupe.", court: "Triangle, un cran et demi, loin du carré"}
+
+  extreme-numeros:
+    titre: "Huit numéros : un cône, puis un lien"
+    quand: "Au début de la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 120, rayon: 42}
+      objets:
+        - {x: 37, y: 37, etiquette: "1"}
+        - {x: 63, y: 37, etiquette: "2"}
+        - {x: 40, y: 64, etiquette: "7"}
+        - {x: 60, y: 64, etiquette: "8"}
+        - {x: 30, y: 72, etiquette: "3"}
+        - {x: 70, y: 72, etiquette: "4"}
+        - {x: 37, y: 79, etiquette: "5"}
+        - {x: 63, y: 79, etiquette: "6"}
+    consignes:
+      tous: {long: "Griffes enflammées maudites (Flamespire Claw). Chacun reçoit un numéro, de 1 à 8, et le boss va frapper un large cône sur chaque joueur, dans l'ordre. D'après deux guides, les impairs vont au nord-ouest et les pairs au nord-est : confirmez-le avec le groupe avant de commencer. Les autres attendent au sud, chacun de son côté, les 7 et 8 le plus près du boss : ils portent un lien dès le départ. Quand vous avez pris votre cône, revenez au sud prendre le lien de votre côté : le 1 le prend au 7, le 2 au 8, le 3 au 1, et ainsi de suite. Le suivant avance aussitôt à votre place. Deux règles : ne prenez jamais un cône avec un lien sur vous, et ne gardez pas un lien trop longtemps (à cinq charges, tout le groupe meurt). Contournez les autres en avançant, pour ne pas voler un lien.", court: "Votre cône, puis le lien de votre côté"}
+
+  extreme-fin:
+    titre: "Tout revient une dernière fois"
+    quand: "Jusqu'à la victoire"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-3.md#defi-niveau-90-patch-6-3-extreme"
+    consignes:
+      tank: {long: "Rien de nouveau. Flambée (Inferno), manteau ouvert : écartés. Puis les huit lignes et la moitié d'arène : d'après un guide, tout y est l'inverse de la première fois (dedans ou dehors, serrés ou écartés). Puis les deux cônes sur les tanks : nord-est et nord-ouest. Enfin deux séries d'anneaux, comme les troisième et quatrième : entre les deux lignes, puis sur la ligne coudée. Une longue Flambée tue alors tout le groupe : il faut avoir gagné avant.", court: "Gagnez avant la longue Flambée"}
+      soin: {long: "Rien de nouveau. Flambée (Inferno), manteau ouvert : écartés, puis soin de groupe. Puis les huit lignes et la moitié d'arène : d'après un guide, tout y est l'inverse de la première fois (dedans ou dehors, serrés ou écartés). Puis les deux cônes sur les tanks : restez au sud. Enfin deux séries d'anneaux, comme les troisième et quatrième : entre les deux lignes, puis sur la ligne coudée. Une longue Flambée tue alors tout le groupe : il faut avoir gagné avant.", court: "Gagnez avant la longue Flambée"}
+      dps: {long: "Rien de nouveau. Flambée (Inferno), manteau ouvert : écartés. Puis les huit lignes et la moitié d'arène : d'après un guide, tout y est l'inverse de la première fois (dedans ou dehors, serrés ou écartés). Puis les deux cônes sur les tanks : restez au sud. Enfin deux séries d'anneaux, comme les troisième et quatrième : entre les deux lignes, puis sur la ligne coudée. Frappez aussi fort que possible : une longue Flambée tue ensuite tout le groupe.", court: "Frappez fort : le temps est compté"}
