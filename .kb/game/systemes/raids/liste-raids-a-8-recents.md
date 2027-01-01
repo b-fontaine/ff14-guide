@@ -55,8 +55,7 @@ Guides sur le site :
 - Paradis du Pandæmonium : [[game.instances.pandaemonium-paradis-1.carrefour]] (premier combat), [[game.instances.pandaemonium-paradis-2.carrefour]] (deuxième combat), [[game.instances.pandaemonium-paradis-3.carrefour]] (troisième combat), [[game.instances.pandaemonium-paradis-4.carrefour]] (quatrième et dernier combat)
 - Purgatoire du Pandæmonium : [[game.instances.pandaemonium-purgatoire-1.carrefour]] (premier combat), [[game.instances.pandaemonium-purgatoire-2.carrefour]] (deuxième combat), [[game.instances.pandaemonium-purgatoire-3.carrefour]] (troisième combat), [[game.instances.pandaemonium-purgatoire-4.carrefour]] (quatrième et dernier combat)
 - Limbes du Pandæmonium : [[game.instances.pandaemonium-limbes-1.carrefour]] (premier combat), [[game.instances.pandaemonium-limbes-2.carrefour]] (deuxième combat), [[game.instances.pandaemonium-limbes-3.carrefour]] (troisième combat), [[game.instances.pandaemonium-limbes-4.carrefour]] (quatrième et dernier combat)
-- Promesse d'Éden : [[game.instances.eden-promesse-4.carrefour]] (quatrième et dernier combat)
-- La Promesse d'Éden : [[game.instances.eden-promesse-3.carrefour]] (troisième combat)
+- La Promesse d'Éden : [[game.instances.eden-promesse-3.carrefour]] (troisième combat), [[game.instances.eden-promesse-4.carrefour]] (quatrième et dernier combat)
 
 Remarques :
 - Les noms de combats (« Cloaque », « Fournaise »…) ne sont pas listés : ils révèlent des éléments d'intrigue.

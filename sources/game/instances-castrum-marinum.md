@@ -33,7 +33,7 @@ Non lus : Gamer Escape (403), Icy Veins (page absente). Non regardées : les vid
 - Le jeu n'a pas d'objectif « Vaincre … » parmi les textes de la mission (InstanceContentTextData 25800 à 25822) : seulement des répliques `[O]`, dont aucune n'est reprise.
 - SPOILER : l'adversaire qui remplace le boss dans la deuxième partie est l'image de Gaius van Baelsar (*Black Wolf's Image*). La fiche écrit « un adversaire » et ne dit rien de son identité.
 - Attaques non nommées, ou abrégées, parce que leur nom évoque le boss ou ce personnage : Rayon émeraude, Tir émeraude, Écraseur émeraude ; Terminus Est : Unus, Duo et Tres (écrits « Unus », « Duo », « Tres ») ; Legio Phantasmatis ; Fléau de l'héritier. Terminus Est et Fléau de l'héritier sont déjà, dans la fiche du Praetorium, les attaques de ce personnage.
-- Les quêtes 69319, 69431 et 69516 sont affichées : leur PNJ (officier mhigois) et leurs lieux ne dévoilent rien, et le joueur a besoin de leur nom. Le nom anglais de 69516 (*Blood of Emerald*) laisse deviner celui du boss : choix assumé.
+- Les quêtes 69319 et 69431 sont affichées : leur PNJ (officier mhigois) et leurs lieux ne dévoilent rien. Le nom de 69516 (*Blood of Emerald*) laisse deviner celui du boss : la fiche la décrit sans la nommer, comme celle du Tillac des Cirrus.
 
 ## castrum-marinum-acces
 

@@ -58,7 +58,7 @@ Ce que la fiche tait ou masque :
 Déblocage du normal `[O]` (Quest) :
 
 - La série commence par « Le vrai visage du premier reflet » (*In the Middle of Nowhere*, 68791), soldat zélé, Cristarium, après « Porteurs d'ombre » (*Shadowbringers*, 69190), dernière quête d'épopée de la 5.0.
-- « Quand nous en aurons fini » (*Empty Promise*, 69511), Yalfort, Amh Araeng X:26.8 Y:16.7, ouvre le palier. Elle demande deux quêtes : « Le temps de l'émancipation » (*Worlds Apart*, 69329), fin du palier précédent, et « Rémanences de cristal » (*Reflections in Crystal*, 69318), dernière quête d'épopée du patch 5.3. Son nom est masqué avec le titre.
+- « Quand nous en aurons fini » (*Empty Promise*, 69511), Yalfort, Amh Araeng X:26.8 Y:16.7, ouvre le palier. Elle demande deux quêtes : « Le temps de l'émancipation » (*Worlds Apart*, 69329), fin du palier précédent, et « Rémanences de cristal » (*Reflections in Crystal*, 69318), dernière quête d'épopée du patch 5.3. La fiche la cite en texte : en étape `quete`, le titre masqué aurait masqué son nom sur tout le site.
 - Puis, `SPOILER`, « Nuage à l'horizon » (69512, Gaïa, premier combat, INSTANCEDUNGEON0 = 30097), « Une ombre du passé » (69513, Gaïa, deuxième combat, 30099), « Une promesse pour l'éternité » (*Voice of the Soul*, 69514, Ryne), qui porte à la fois le troisième combat (30101) et celui-ci (30103), confirmé par CGW `[V]`. « Le jardin de l'espoir » (*Where I Belong*, 69515) ferme le palier sans combat.
 
 Déblocage du sadique : aucune quête ne porte la mission 30104 `[O]`, donc pas d'entrée au catalogue du site. Il faut parler à Lewrey `[O]`, après « Le jardin de l'espoir » (CGW) ; aucun sadique antérieur n'est cité `[R]`.

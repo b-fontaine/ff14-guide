@@ -75,7 +75,6 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 Guides de combat sur le site :
 
 - [[game.instances.tillac-des-cirrus.carrefour]] : Le Tillac des Cirrus, normal et extrême.
-- Guides de combat sur le site :
-  - [[game.instances.castrum-marinum.carrefour]] (Castrum Marinum, normal et extrême)
+- [[game.instances.castrum-marinum.carrefour]] : Castrum Marinum, normal et extrême.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.defis.carrefour]].
