@@ -1,0 +1,469 @@
+# La Vallée des Pampas : donjon facultatif de niveau 100 (IL 670, synchronisé à 730), Dawntrail (patch 7.0), une seule version.
+# Sources : sources/game/instances-vallee-des-pampas.md (pampas-noms, pampas-normal).
+# Guides rédigés séparément : Console Games Wiki, Gamer Escape, Icy Veins, Game8 (japonais). La version anglaise de Game8
+# reprend le wiki : elle ne compte pas. Les formes d'attaques viennent des données du jeu ; le code de BossMod Reborn n'a
+# servi qu'à des mesures (taille des salles, distances de poussée, place des statues et des trous).
+# Pas de Renforts ni d'Adjuration : la mission n'est pas dans la feuille DawnContent.
+# Spoilers : titre, quête et deux premiers boss en clair ; le dernier boss est masqué (Gamer Escape prévient que c'est une
+# surprise). Deux de ses attaques, et le nom de sa salle, contiennent un mot de son nom : la fiche donne ces attaques en
+# anglais seulement et ne nomme pas la salle. Le nom anglais de deux autres (Labyrinthe turalien, Inondation turalienne)
+# contient aussi un mot du nom anglais : il est omis, seul le français est écrit.
+# Deux cartes (x6d4/01 et 02, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte ; c'est la première,
+# celle que le jeu donne à la mission. La suite est une ligne droite, décrite en mots.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu ≈ 1,22 %). La taille des zones et des
+# salles suit les données et les mesures ; leur place et leur orientation sont des exemples, sauf mention.
+slug: vallee-des-pampas
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 834
+    deblocage:
+      - {texte: "Terminez d'abord l'épopée de Dawntrail (l'histoire principale) telle qu'elle est sortie, avant les suites ajoutées par les mises à jour. Il faut aussi un job de combat au niveau 100.", fiab: V, source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"}
+      - {quete: 70549}
+      - {texte: "Il faut un niveau d'objet moyen de 670 pour s'inscrire. Au-delà de 730, l'équipement est ramené à 730.", fiab: O, source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"}
+      - {texte: "Ce donjon se fait avec d'autres joueurs : il n'est proposé ni en Renforts (Duty Support) ni en Adjuration (Trust).", fiab: O, source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"}
+    trajet:
+      points:
+        - [67.4, 96.3]   # 0 bout du sud : départ supposé
+        - [67.5, 91.1]
+        - [66.8, 87.5]
+        - [64.2, 83.3]
+        - [62.4, 81.0]
+        - [61.1, 76.6]
+        - [58.5, 71.9]
+        - [56.7, 69.4]
+        - [56.4, 65.7]
+        - [56.3, 61.9]   # 9 Jardin épineux : le maousse-pampa
+        - [56.4, 58.5]
+        - [56.5, 54.5]
+        - [54.3, 51.8]
+        - [50.2, 47.7]
+        - [48.9, 45.5]
+        - [46.8, 41.4]
+        - [46.3, 36.7]
+        - [46.8, 30.3]
+        - [46.6, 25.9]
+        - [48.1, 21.2]
+        - [49.7, 17.1]
+        - [50.0, 11.0]   # 21 Citerne colossale : Anthracite
+        - [50.0, 3.8]
+      consignes:
+        tous: "Un seul chemin, du sud au nord. Ce plan va jusqu'au deuxième boss ; le point de départ est supposé. Après ce boss, une deuxième carte prend la suite : des salles en ligne droite, la salle des statues, puis le dernier boss. Avant le premier boss, méfiez-vous du pampa champion de la vallée (Valley Campeador) : 100 000 aiguilles (100,000 Needles) frappe très fort dans un cercle autour de lui. Éloignez-vous dès que l'attaque se prépare. D'après un guide, des cases au sol vous transportent quand vous marchez dessus ; vous les retrouverez contre le dernier boss. Après le deuxième boss, l'autel yok huy de la vallée (Yok Huy Altar) frappe un cercle autour de lui, Déplacement tectonique (Tectonic Shift) : éloignez-vous de lui quand il le prépare. Contre les boss, toujours d'après un guide, chaque erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule."
+        tank: "Prenez un groupe d'ennemis à la fois si c'est votre première visite. Après le deuxième boss, les réceptacles yok huy de la vallée (Yok Huy Vessel) frappent sans arrêt devant eux, d'après un guide : tournez-les dos au groupe."
+        soin: "Après le deuxième boss, les réceptacles yok huy de la vallée (Yok Huy Vessel) frappent sans arrêt devant eux, d'après un guide : restez derrière eux, et soignez le tank."
+        dps: "Après le deuxième boss, les réceptacles yok huy de la vallée (Yok Huy Vessel) frappent sans arrêt devant eux, d'après un guide : attaquez-les de dos."
+      fiab: R
+      source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    boss:
+      - id: maousse-pampa
+        nom: {fr: "maousse-pampa", en: "Barreltender"}
+        # Jardin épineux : salle carrée, centre 56.35, 61.9, demi-côté 2,4 %. Dans le recadrage : 30 %, dont 24,4 % sans épines.
+        salle: {x: 56.35, y: 61.9, cote: 8}
+        point: 9
+        phases: [pampa-coups, pampa-aiguilles, pampa-projection, pampa-pilon, pampa-flanc, pampa-cactus]
+      - id: anthracite
+        nom: {fr: "Anthracite", en: "Anthracite"}
+        # Citerne colossale : salle carrée, centre 50, 11, demi-côté 1,76 %. Dans le recadrage : 22 %.
+        salle: {x: 50.0, y: 11.0, cote: 8}
+        point: 21
+        phases: [anthra-noires, anthra-jaune, anthra-mixte, anthra-coups, anthra-carnaval, anthra-partage]
+      - id: statues
+        nom: {fr: "La salle des statues", en: "Yok Huy Attestant"}
+        passage: true
+        # Salle rectangulaire, centre 50, 38.2 sur la deuxième carte. Dans le recadrage : 22 % sur 27 %.
+        salle: {x: 50.0, y: 38.2, cote: 8, carte: "x6d4/02"}
+        phases: [statues-rayons]
+      - id: dernier
+        nom: {fr: "grand serpent du Tural ?", en: "Greatest Serpent of Tural"}
+        revelateur: true
+        # Salle carrée, centre 50, 30.5 sur la deuxième carte. Dans le recadrage : 17,7 %, dont 14,6 % sans épines.
+        salle: {x: 50.0, y: 30.5, cote: 8, carte: "x6d4/02"}
+        phases: [dernier-coups, dernier-lignes, dernier-cercles, dernier-labyrinthe, dernier-mixte, dernier-flaques, dernier-inondation, dernier-chute]
+
+phases:
+  pampa-coups:
+    titre: "Dégâts sur tous, et le gros coup sur le tank"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 65]], dps: [[39, 57], [61, 57]]}
+    consignes:
+      tank: {long: "Rugissement épineux (Barbed Bellow) frappe tout le groupe : on ne peut pas l'éviter. Maousse fracas (Tender Fury) est un gros coup sur vous seul : utilisez une action de protection pendant l'incantation.", court: "Maousse fracas : protégez-vous"}
+      soin: {long: "Rugissement épineux (Barbed Bellow) frappe tout le groupe et ne s'évite pas : soignez tout le monde. Maousse fracas (Tender Fury) est un gros coup sur le tank : préparez un soin pour lui.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Rugissement épineux (Barbed Bellow) frappe tout le groupe : on ne peut pas l'éviter. Maousse fracas (Tender Fury) ne vise que le tank : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  pampa-aiguilles:
+    titre: "Les cônes qui s'élargissent"
+    quand: "Dès le début du combat, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Cônes dessinés à leur taille finale (50°, d'après les données). Leur nombre et leur place sont des exemples.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 50, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 50, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 50, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 50, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 50, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 50, rayon: 32}
+      surs: [{x: 50, y: 33, r: 5}, {x: 50, y: 67, r: 5}]
+      roles: {tank: [[50, 32]], soin: [[50, 71]], dps: [[47, 64], [53, 64]]}
+    consignes:
+      tous: {long: "Aiguilles trapues (Heavyweight Needles) dessine plusieurs cônes autour du boss. Juste avant de frapper, ils s'élargissent et recouvrent les petits espaces. Choisissez l'un des espaces les plus larges et tenez-vous bien au milieu. À partir de là, le bord de la salle est couvert d'épines qui font saigner : n'y marchez plus.", court: "Au milieu du plus large espace"}
+
+  pampa-projection:
+    titre: "Les cactus, et il vous repousse"
+    quand: "Après avoir lancé des cactus partout"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Boss non dessiné : il est au centre, sous les joueurs. Poussée de 20 unités (24,4 %), cercles de 11 et 6 unités : mesures. Place exacte des cactus : exemple, en carré.
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 13.4}
+        - {forme: cercle, x: 67, y: 33, r: 13.4}
+        - {forme: cercle, x: 33, y: 50, r: 13.4}
+        - {forme: cercle, x: 67, y: 50, r: 13.4}
+        - {forme: cercle, x: 33, y: 67, r: 13.4}
+        - {forme: cercle, x: 50, y: 67, r: 13.4}
+        - {forme: cercle, x: 35.5, y: 35.5, r: 7.3}
+        - {forme: cercle, x: 64.5, y: 64.5, r: 7.3}
+      objets: [{x: 35.5, y: 35.5, etiquette: "nu"}, {x: 64.5, y: 64.5, etiquette: "nu"}]
+      surs: [{x: 28.2, y: 28.2, r: 2.6}, {x: 71.8, y: 71.8, r: 2.6}]
+      fleches: [[42, 42, 28.5, 28.5], [58, 58, 71.5, 71.5]]
+      # Chaque joueur est sur la diagonale : la poussée l'amène dans le coin, hors du petit cercle et des épines.
+      roles: {tank: [[46.5, 46.5]], soin: [[56.4, 56.4]], dps: [[43.6, 43.6], [53.5, 53.5]]}
+    consignes:
+      tous: {long: "Lancer de globulaires (Tender Drop) pose huit cactus. Cherchez les deux qui n'ont ni épines ni fleur : ils explosent dans un cercle plus petit. Puis Maousse costaud (Barrel Breaker) repousse tout le monde depuis le centre de la salle. Mettez-vous près du centre, du côté d'un cactus nu, pour être poussé vers le coin où il se trouve. Les cactus explosent juste après : restez hors du petit cercle. Autre solution : attendez déjà près d'un cactus nu et annulez la poussée avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job.", court: "Poussé vers un cactus sans épines"}
+
+  pampa-pilon:
+    titre: "Une marque : tous ensemble"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Joueur marqué au hasard ; ici le soigneur.
+      boss: {x: 50, y: 42}
+      surs: [{x: 50, y: 62, r: 7.3}]
+      fleches: [[60, 40, 55, 56], [37, 52, 44, 59], [65, 55, 57, 61]]
+      roles: {tank: [[61, 37]], soin: [[50, 62]], dps: [[35, 50], [67, 54]]}
+    consignes:
+      tous: {long: "Maousse pilon (Succulent Stomp) pose une marque de regroupement sur un joueur au hasard, puis le boss lui saute dessus. Venez tous sur ce joueur pour partager les dégâts. Si c'est vous, restez près des autres.", court: "Tous sur le joueur marqué"}
+
+  pampa-flanc:
+    titre: "Un côté, puis presque toute la salle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Zone dessinée à sa taille finale : 330° d'après les données. Côté : exemple, zone d'abord à droite de l'image.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 330, rayon: 30}
+      surs: [{x: 31, y: 50, r: 4}]
+      fleches: [[48, 66, 35, 52]]
+      roles: {tank: [[36, 50]], soin: [[27, 50]], dps: [[34, 53], [31, 47.5]]}
+    consignes:
+      tous: {long: "Avec Flanc épineux (Prickly Left ou Prickly Right), une moitié de la salle s'allume, à gauche ou à droite du boss. Juste avant de frapper, la zone s'élargit et couvre presque tout. Il ne reste qu'un coin étroit, juste à l'opposé du côté allumé. Placez-vous sur le flanc libre du boss, bien au milieu. L'incantation porte le même nom en français pour les deux côtés : fiez-vous à la zone au sol.", court: "Flanc opposé à la zone, au milieu"}
+
+  pampa-cactus:
+    titre: "Les cactus et les cônes ensemble"
+    quand: "Plus tard, quand les cactus reviennent"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Seuls les deux cactus nus sont dessinés. Place des cônes et des cactus : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 50, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 50, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 50, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 50, rayon: 25}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 50, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 50, rayon: 25}
+        - {forme: cercle, x: 35.5, y: 35.5, r: 7.3}
+        - {forme: cercle, x: 64.5, y: 64.5, r: 7.3}
+      objets: [{x: 35.5, y: 35.5, etiquette: "nu"}, {x: 64.5, y: 64.5, etiquette: "nu"}]
+      surs: [{x: 28.2, y: 28.2, r: 2.6}, {x: 71.8, y: 71.8, r: 2.6}]
+    consignes:
+      tous: {long: "Les huit cactus reviennent, cette fois avec Aiguilles trapues (Heavyweight Needles). Cherchez un large espace entre les cônes, avec un cactus nu (sans épines ni fleur) à côté. Tenez-vous au milieu de cet espace pour laisser passer les cônes. Les cactus explosent environ deux secondes plus tard : écartez-vous alors du cactus nu, sans vous approcher d'un cactus à épines.", court: "Large espace, près d'un cactus nu"}
+
+  anthra-noires:
+    titre: "Les bombes noires : des cercles"
+    quand: "Au début du combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Rayon 10 d'après les données ; place des bombes : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 38, y: 38, r: 12.2}
+        - {forme: cercle, x: 63, y: 43, r: 12.2}
+        - {forme: cercle, x: 44, y: 64, r: 12.2}
+      surs: [{x: 67, y: 67, r: 4.5}]
+      fleches: [[54, 54, 63, 65]]
+      roles: {tank: [[65, 65]], soin: [[69, 69]], dps: [[64, 69], [69, 64]]}
+    consignes:
+      tous: {long: "Avec Anthrabombo (Anthrabomb), trois flèches noires montrent où le boss va jeter ses bombes. Chacune explose dans un grand cercle, qui ne se dessine qu'au dernier moment. Repérez les points d'arrivée des flèches et éloignez-vous-en tout de suite.", court: "Loin des points noirs au sol"}
+
+  anthra-jaune:
+    titre: "La bombe jaune : les couloirs"
+    quand: "Quand une flèche jaune vise un trou"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Les trous se voient sur le fond de carte ; ici un trou rond est visé, et les étiquettes disent la forme de chaque couloir.
+      # Mur de chaque forme : exemple, les guides divergent. Couloirs de 6 unités (7,3 %). Lesquels sont dangereux : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28, y1: 31.7, x2: 72, y2: 31.7, largeur: 7.3}
+        - {forme: bande, x1: 28, y1: 46.3, x2: 72, y2: 46.3, largeur: 7.3}
+        - {forme: bande, x1: 28, y1: 61, x2: 72, y2: 61, largeur: 7.3}
+      objets:
+        - {x: 76, y: 31.7, etiquette: "rond"}
+        - {x: 76, y: 46.3, etiquette: "rond"}
+        - {x: 76, y: 61, etiquette: "rond"}
+        - {x: 24, y: 39, etiquette: "carré"}
+        - {x: 24, y: 53.7, etiquette: "carré"}
+        - {x: 24, y: 68.3, etiquette: "carré"}
+      surs: [{x: 44, y: 53.7, r: 3.4}, {x: 54, y: 39, r: 3.4}, {x: 46, y: 68.3, r: 3.4}]
+    consignes:
+      tous: {long: "Le sol a des trous ronds et des trous carrés ; les murs des côtés ont des ouvertures de même forme, avec un couloir tracé au sol devant chacune. Quand une flèche jaune d'Anthrabombo (Anthrabomb) entre dans un trou, regardez sa forme : le feu sort de toutes les ouvertures de cette forme. Peu importe où est le trou, seule sa forme compte. Placez-vous dans un couloir de l'autre forme. Les deux formes alternent : le bon couloir est juste à côté. Le côté de chaque forme, sur le dessin, est un exemple.", court: "Trou rond : couloir carré, et inverse"}
+
+  anthra-mixte:
+    titre: "Bombes noires et bombe jaune ensemble"
+    quand: "À partir de la troisième fois"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28, y1: 31.7, x2: 72, y2: 31.7, largeur: 7.3}
+        - {forme: bande, x1: 28, y1: 46.3, x2: 72, y2: 46.3, largeur: 7.3}
+        - {forme: bande, x1: 28, y1: 61, x2: 72, y2: 61, largeur: 7.3}
+        - {forme: cercle, x: 38, y: 39, r: 12.2}
+        - {forme: cercle, x: 62, y: 54, r: 12.2}
+      surs: [{x: 55.5, y: 39, r: 2.7}, {x: 44.5, y: 53.7, r: 2.7}, {x: 41, y: 68.3, r: 3.4}]
+    consignes:
+      tous: {long: "Anthrabombo (Anthrabomb) lance maintenant deux bombes noires et une jaune. Regardez d'abord la forme du trou visé par la flèche jaune et prenez un couloir de l'autre forme. Puis avancez le long de ce couloir jusqu'à être loin des deux bombes noires.", court: "Bon couloir, puis loin des cercles"}
+
+  anthra-coups:
+    titre: "Dégâts sur tous, et le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 39]], soin: [[50, 64]], dps: [[40, 57], [60, 57]]}
+    consignes:
+      tank: {long: "Combustion carbonique (Carbonaceous Combustion) frappe tout le groupe : on ne peut pas l'éviter. Charbons ardents (Chimney Smack) est un gros coup sur vous seul : utilisez une action de protection. Ne le confondez pas avec Charbons actifs (Burning Coals), qui se partage.", court: "Charbons ardents : protégez-vous"}
+      soin: {long: "Combustion carbonique (Carbonaceous Combustion) frappe tout le groupe et ne s'évite pas : soignez tout le monde. Charbons ardents (Chimney Smack) est un gros coup sur le tank : préparez un soin pour lui.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Combustion carbonique (Carbonaceous Combustion) frappe tout le groupe : on ne peut pas l'éviter. Charbons ardents (Chimney Smack) ne vise que le tank : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  anthra-carnaval:
+    titre: "Trois séries de bombes à la suite"
+    quand: "Carnaval anthracite, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Moment dessiné : la troisième série, avec un cercle de rayon 6 sur chaque joueur.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28, y1: 31.7, x2: 72, y2: 31.7, largeur: 7.3}
+        - {forme: bande, x1: 28, y1: 46.3, x2: 72, y2: 46.3, largeur: 7.3}
+        - {forme: bande, x1: 28, y1: 61, x2: 72, y2: 61, largeur: 7.3}
+        - {forme: cercle, x: 38, y: 39, r: 12.2}
+        - {forme: cercle, x: 62, y: 54, r: 12.2}
+      roles: {tank: [[55.5, 39]], soin: [[40, 69]], dps: [[44.5, 53.7], [67, 69]]}
+    consignes:
+      tous: {long: "Carnaval anthracite (Carniflagration) enchaîne trois séries : chaque fois deux bombes noires et une jaune. Les flèches de la série suivante apparaissent avant l'explosion de la précédente : réglez la première, puis regardez aussitôt la suivante. À la troisième, chaque joueur reçoit aussi un cercle qui le suit : restez dans un bon couloir, mais écartez-vous les uns des autres.", court: "Une série à la fois ; puis écartés"}
+
+  anthra-partage:
+    titre: "Une marque : tous ensemble"
+    quand: "Charbons actifs, pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Joueur marqué au hasard ; ici le soigneur.
+      boss: {x: 50, y: 42}
+      surs: [{x: 48, y: 57, r: 7.3}]
+      fleches: [[59, 40, 52, 52], [37, 49, 43, 54], [62, 53, 54, 56]]
+      roles: {tank: [[60, 37]], soin: [[48, 57]], dps: [[35, 47], [65, 52]]}
+    consignes:
+      tous: {long: "Charbons actifs (Burning Coals) pose une marque de regroupement sur un joueur au hasard. Venez tous sur lui pour partager les dégâts. Si c'est vous, restez près des autres.", court: "Tous sur le joueur marqué"}
+
+  statues-rayons:
+    titre: "Derrière une pierre"
+    quand: "Quand des statues se relient à lui"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Largeur 8 et longueurs 12, 22 et 35 d'après les données ; place des pierres et de deux rangées d'après BossMod ;
+      # nombre et place des autres rangées et côté qui tire : exemple.
+      boss: {x: 50, y: 45}
+      dangers:
+        - {forme: bande, x1: 71, y1: 36, x2: 45, y2: 36, largeur: 9.8}
+        - {forme: bande, x1: 29, y1: 45.5, x2: 71, y2: 45.5, largeur: 9.8}
+        - {forme: bande, x1: 29, y1: 54.5, x2: 55.5, y2: 54.5, largeur: 9.8}
+        - {forme: bande, x1: 29, y1: 26.8, x2: 71, y2: 26.8, largeur: 9.8}
+        - {forme: bande, x1: 29, y1: 72.7, x2: 71, y2: 72.7, largeur: 9.8}
+        - {forme: bande, x1: 71, y1: 63.5, x2: 29, y2: 63.5, largeur: 9.8}
+      objets: [{x: 44, y: 36, etiquette: "pierre"}, {x: 56.5, y: 54.5, etiquette: "pierre"}]
+      surs: [{x: 35, y: 36, r: 4}, {x: 65, y: 54.5, r: 4}]
+      roles: {tank: [[35, 34]], soin: [[65, 53]], dps: [[35, 39], [65, 57]]}
+    consignes:
+      tank: {long: "L'observateur yok huy (Yok Huy Attestant) n'est pas un boss, mais il est solide. Avec Onde de rage (Ancient Wrath), il se relie à des statues, à gauche et à droite : chacune frappe toute sa rangée en ligne droite. Deux rangées ont une pierre qui arrête le tir. Mettez-vous derrière une pierre, du côté opposé à la statue reliée, et ne comptez sur aucun autre endroit. Jet de pierre (Boulder Toss) est un coup sur vous. Émission lumineuse (Sun Toss) est un cercle au sol : sortez-en.", court: "Derrière une pierre, loin du tir"}
+      soin: {long: "L'observateur yok huy (Yok Huy Attestant) n'est pas un boss, mais il est solide. Avec Onde de rage (Ancient Wrath), il se relie à des statues, à gauche et à droite : chacune frappe toute sa rangée en ligne droite. Deux rangées ont une pierre qui arrête le tir. Mettez-vous derrière une pierre, du côté opposé à la statue reliée, et ne comptez sur aucun autre endroit. Jet de pierre (Boulder Toss) blesse le tank : soignez-le. Émission lumineuse (Sun Toss) est un cercle au sol : sortez-en.", court: "Derrière une pierre, loin du tir"}
+      dps: {long: "L'observateur yok huy (Yok Huy Attestant) n'est pas un boss, mais il est solide. Avec Onde de rage (Ancient Wrath), il se relie à des statues, à gauche et à droite : chacune frappe toute sa rangée en ligne droite. Deux rangées ont une pierre qui arrête le tir. Mettez-vous derrière une pierre, du côté opposé à la statue reliée, et ne comptez sur aucun autre endroit. Émission lumineuse (Sun Toss) est un cercle au sol : sortez-en.", court: "Derrière une pierre, loin du tir"}
+
+  dernier-coups:
+    titre: "Dégâts sur tous, et le gros coup sur le tank"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Moment dessiné : le coup sur le tank, cercle de rayon 3 d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 40, r: 3.7}
+      roles: {tank: [[50, 40]], soin: [[50, 61]], dps: [[41, 55], [59, 55]]}
+    consignes:
+      tank: {long: "Catastrophe turalienne (Dubious Tulidisaster) frappe tout le groupe : on ne peut pas l'éviter. La première fois, le bord de la salle se couvre de pointes qui font saigner : n'y marchez plus. Taillade turalienne (Screes of Fury) est un gros coup sur vous, qui touche aussi juste autour : écartez-vous un peu et utilisez une action de protection.", court: "Taillade : protégé, un peu à part"}
+      soin: {long: "Catastrophe turalienne (Dubious Tulidisaster) frappe tout le groupe et ne s'évite pas : soignez tout le monde. La première fois, le bord de la salle se couvre de pointes qui font saigner : n'y marchez plus. Taillade turalienne (Screes of Fury) est un gros coup sur le tank, qui touche aussi juste autour : ne soyez pas collé à lui, et préparez un soin.", court: "Soignez ; pas collé au tank"}
+      dps: {long: "Catastrophe turalienne (Dubious Tulidisaster) frappe tout le groupe : on ne peut pas l'éviter. La première fois, le bord de la salle se couvre de pointes qui font saigner : n'y marchez plus. Taillade turalienne (Screes of Fury) est un gros coup sur le tank, qui touche aussi juste autour : ne soyez pas collé à lui.", court: "Loin du bord, pas collé au tank"}
+
+  dernier-lignes:
+    titre: "Ses copies frappent en ligne"
+    quand: "La première fois qu'il appelle ses copies"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Largeur 5 d'après les données ; nombre, place et sens des lignes : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 35.4, y1: 42.7, x2: 64.6, y2: 42.7, largeur: 6.1}
+        - {forme: bande, x1: 35.4, y1: 57.3, x2: 64.6, y2: 57.3, largeur: 6.1}
+        - {forme: bande, x1: 57.3, y1: 35.4, x2: 57.3, y2: 64.6, largeur: 6.1}
+        - {forme: bande, x1: 35.4, y1: 64.6, x2: 64.6, y2: 35.4, largeur: 6.1}
+      surs: [{x: 38.5, y: 50, r: 3}, {x: 62.4, y: 50, r: 1.9}, {x: 49, y: 62.6, r: 2}]
+    consignes:
+      tous: {long: "Avec Bouncy Council, le boss fait venir des copies de lui-même. Regardez les flèches bleues au-dessus d'elles : chaque copie va frapper tout droit dans ce sens, avec Mystère turalien (Misplaced Mystery) ; d'après un guide, devant et derrière elle. Les lignes ne se dessinent qu'au dernier moment : cherchez tout de suite un espace que les flèches ne traversent pas.", court: "Hors du sens des flèches bleues"}
+
+  dernier-cercles:
+    titre: "Ses copies frappent en cercle"
+    quand: "La deuxième fois qu'il les appelle"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Rayon 9 d'après les données ; copies au centre et dans trois coins d'après un guide ; coin libre : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 42, y: 42, r: 11}
+        - {forme: cercle, x: 58, y: 42, r: 11}
+        - {forme: cercle, x: 42, y: 58, r: 11}
+        - {forme: cercle, x: 50, y: 50, r: 11}
+      surs: [{x: 61.5, y: 61.5, r: 3}]
+      fleches: [[53, 53, 59, 59]]
+      roles: {tank: [[59, 62]], soin: [[63, 63]], dps: [[62, 58]]}
+    consignes:
+      tous: {long: "Encore Bouncy Council, mais cette fois les flèches tournent autour des copies : chacune frappe un grand cercle, Fantasmagorie turalienne (Exalted Wobble). Un seul coin n'a pas de copie : allez-y tout de suite, sans marcher sur les pointes du bord.", court: "Dans le coin sans copie"}
+
+  dernier-labyrinthe:
+    titre: "Le labyrinthe de flèches"
+    quand: "Une fois, au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Cases de 4 unités, quatre cases neutres au centre. Pour un rond bleu dans ce coin, l'entrée dessinée est celle que
+      # donne BossMod ; le détail du parcours n'est dans aucune source, il n'est pas dessiné.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 62.2, y: 37.8, etiquette: "O bleu"}
+        - {x: 37.8, y: 37.8, etiquette: "X"}
+        - {x: 37.8, y: 62.2, etiquette: "X"}
+        - {x: 62.2, y: 62.2, etiquette: "X"}
+        - {x: 47.6, y: 57.3, etiquette: "entrée"}
+      surs: [{x: 62.2, y: 37.8, r: 2.4}]
+      fleches: [[47.6, 51.5, 47.6, 56]]
+    consignes:
+      tous: {long: "Labyrinthe turalien ramène tout le monde au centre et vous donne une malédiction : vous avez une quinzaine de secondes pour atteindre le rond bleu, dans un coin, sinon c'est le K.O. Les cases à flèche verte vous transportent dans leur sens. Lisez le chemin à l'envers : partez du rond bleu et remontez les flèches jusqu'à la case qui touche le centre, puis prenez-la. Ce n'est pas forcément la plus proche du rond : elle est souvent de l'autre côté. Les croix violettes blessent : si vous tombez dessus, repartez vers le rond. Une fois guéri, revenez au boss.", court: "Du rond bleu, remontez les flèches"}
+
+  dernier-mixte:
+    titre: "Copies en ligne et en cercle ensemble"
+    quand: "Après le labyrinthe, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Cercles toujours voisins d'après deux guides ; côté et sens des lignes : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 42, y: 42, r: 11}
+        - {forme: cercle, x: 42, y: 58, r: 11}
+        - {forme: bande, x1: 35.4, y1: 42, x2: 64.6, y2: 42, largeur: 6.1}
+        - {forme: bande, x1: 58, y1: 35.4, x2: 58, y2: 64.6, largeur: 6.1}
+        - {forme: bande, x1: 35.4, y1: 64.6, x2: 64.6, y2: 35.4, largeur: 6.1}
+      surs: [{x: 62.8, y: 50, r: 1.7}, {x: 62.8, y: 61.5, r: 1.7}]
+    consignes:
+      tous: {long: "Bouncy Council mélange maintenant les deux attaques. Deux copies voisines, dont les flèches tournent, frappent en cercle : quittez cette moitié de la salle. Les autres, et parfois une de plus au centre, frappent en ligne : dans la bonne moitié, trouvez un espace que leurs flèches ne traversent pas.", court: "Loin des cercles, puis hors des lignes"}
+
+  dernier-flaques:
+    titre: "Trois regroupements, trois flaques"
+    quand: "Après les copies mélangées"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Rayons 6, 5 et 4 d'après les données, du premier au dernier. Moment dessiné : le troisième. Place : exemple.
+      boss: {x: 55, y: 44}
+      dangers:
+        - {forme: cercle, x: 41, y: 59, r: 7.3}
+        - {forme: cercle, x: 41, y: 44, r: 6.1}
+      surs: [{x: 54, y: 59, r: 4.9}]
+      objets: [{x: 41, y: 59, etiquette: "1"}, {x: 41, y: 44, etiquette: "2"}]
+      roles: {tank: [[56, 57]], soin: [[54, 61]], dps: [[52, 58]]}
+    consignes:
+      tous: {long: "Avec Moist Summoning, un allié du boss arrive et saute trois fois sur un joueur marqué : Impact turalien (Mighty Blorp). Restez tous ensemble pour partager les dégâts. Chaque saut laisse une flaque : sortez-en et préparez le suivant à côté. Un guide conseille de ranger les flaques près d'un mur ou d'un coin, pour garder de la place ; ne marchez pas pour autant sur les pointes du bord.", court: "Ensemble ; bougez après chaque saut"}
+
+  dernier-inondation:
+    titre: "Il vous repousse depuis un coin"
+    quand: "Juste après les trois flaques"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Poussée de 15 unités (18,3 %) d'après BossMod. Coin et place des flaques : exemple. Boss non dessiné.
+      dangers:
+        - {forme: cercle, x: 40.5, y: 59.5, r: 7.3}
+        - {forme: cercle, x: 54, y: 60, r: 6.1}
+        - {forme: cercle, x: 41, y: 45, r: 4.9}
+      objets: [{x: 64, y: 36, etiquette: "poussée"}]
+      surs: [{x: 49, y: 51, r: 2.5}]
+      fleches: [[61, 39, 49, 51]]
+    consignes:
+      tous: {long: "Inondation turalienne part d'un coin de la salle et vous repousse loin de lui, alors que les flaques sont encore là. Approchez-vous de ce coin et choisissez votre angle pour arriver à un endroit sans flaque et sans toucher les pointes du bord. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, annule la poussée.", court: "Près du coin, visez un sol sans flaque"}
+
+  dernier-chute:
+    titre: "Des cercles qui font le tour de la salle"
+    quand: "Vers la fin, puis de nouveau"
+    fiab: V
+    source: "sources/game/instances-vallee-des-pampas.md#pampas-normal"
+    schema:
+      # Moment dessiné : le premier cercle vient d'exploser. Rayon 6 d'après les données ; départ d'un coin puis tour du bord d'après un guide ; coin, sens et nombre : exemple. Boss non dessiné.
+      dangers:
+        - {forme: cercle, x: 50, y: 40, r: 7.3}
+        - {forme: cercle, x: 60, y: 40, r: 7.3}
+        - {forme: cercle, x: 60, y: 50, r: 7.3}
+        - {forme: cercle, x: 60, y: 60, r: 7.3}
+      objets:
+        - {x: 40, y: 40, etiquette: "1"}
+        - {x: 50, y: 40, etiquette: "2"}
+        - {x: 60, y: 40, etiquette: "3"}
+        - {x: 60, y: 50, etiquette: "4"}
+        - {x: 60, y: 60, etiquette: "5"}
+      surs: [{x: 40, y: 40, r: 2.6}]
+      fleches: [[40, 51, 40, 42]]
+    consignes:
+      tous: {long: "Chute turalienne (Great Torrent) pose des cercles l'un après l'autre, depuis un coin, jusqu'à couvrir toute la salle. Repérez le premier posé. Attendez à côté de lui, mais pas dans le deuxième ; d'après un guide, le mieux est là où tombe le dernier. Entrez dans le premier dès qu'il a explosé. Chaque joueur reçoit aussi un cercle qui le suit : écartez-vous les uns des autres dans la partie déjà libérée.", court: "Dans le premier explosé, puis écartés"}

@@ -1,0 +1,686 @@
+# Worqor Lar Dor : premier défi de l'épopée de Dawntrail (niveau 93), et sa version extrême (niveau 100).
+# Sources : sources/game/instances-worqor-lar-dor.md.
+# SPOILER : le nom du boss est masqué (revelateur). Aucun texte de la fiche ne le cite, même en partie : « le boss ».
+# Les messages du jeu qui contiennent ce nom sont décrits, pas recopiés. Rien de l'histoire, aucun allié des Renforts nommé.
+# Échelle : l'arène est un rectangle de 40 sur 30 unités du jeu, mesuré sur la carte ; une unité vaut 1,953 du recadrage.
+# Le boss reste au nord, hors de l'arène : son repère est posé au-dessus du bord.
+# Les schémas sont indicatifs : tailles lues dans les données du jeu, places relevées sur les schémas des sources ou
+# données en exemple (voir #worqor-lar-dor-schemas).
+# Le format ne dessine ni case carrée ni ligne courbe : les dalles vertes sont des ronds sûrs ou des repères « verte ».
+slug: worqor-lar-dor
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 832
+    renforts: true
+    deblocage:
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le défi s'ouvre au niveau 93, pendant une quête qui n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+      - texte: "Impossible de passer à côté : il faut le réussir pour continuer l'histoire. Aucun niveau d'objet n'est exigé. Il se joue à 8 avec d'autres joueurs, ou seul avec sept alliés dirigés par le jeu grâce aux Renforts (Duty Support)."
+        fiab: O
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+      - texte: "Avec les Renforts, votre première mise à terre est pardonnée : vous restez immobile quelques secondes, puis vous repartez. Mais tomber de la plateforme fait tout recommencer."
+        fiab: R
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes de combat, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Valigarmanda", en: "Valigarmanda"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : trois gestes à reconnaître"
+            phases: [normal-anneau, normal-griffes, normal-souffle, normal-serres]
+          - titre: "Le sol de foudre (avant ou après la neige)"
+            phases: [normal-levitation, normal-plumes, normal-lignes]
+          - titre: "Le sol de neige (avant ou après la foudre)"
+            phases: [normal-avalanche, normal-poussiere, normal-etoiles]
+          - titre: "Entre les deux, puis le milieu du combat"
+            phases: [normal-plongeon, normal-pylones, normal-eruption]
+          - titre: "Dernière partie : les mêmes attaques, mélangées"
+            phases: [normal-foudre-deux, normal-neige-deux]
+
+  extreme:
+    mission: 833
+    deblocage:
+      - texte: "Terminez l'épopée de Dawntrail (l'histoire principale) telle qu'elle est sortie avec l'extension, au niveau 100."
+        fiab: O
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+      - {quete: 70540}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Tuliyollal, et choisissez le récit de ce combat : il ouvre l'extrême, sans autre quête. Il faut un niveau d'objet moyen de 690 ou plus."
+        fiab: V
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+      - texte: "C'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, formez deux groupes de quatre (un tank, un soigneur, deux DPS), l'un à l'ouest, l'autre à l'est, et donnez à chaque DPS un partenaire tank ou soigneur."
+        fiab: V
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Valigarmanda", en: "Valigarmanda"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : l'ouverture et les flammes"
+            phases: [extreme-pointes, extreme-volcan, extreme-duo, extreme-feu-de-montagne, extreme-flaques, extreme-eclairs]
+          - titre: "Les trois pylônes"
+            phases: [extreme-pylones]
+          - titre: "Le sol de neige (avant ou après la foudre)"
+            phases: [extreme-glace-ouverture, extreme-avalanche, extreme-etoiles, extreme-pointes-deux, extreme-poussiere]
+          - titre: "Le sol de foudre (avant ou après la neige)"
+            phases: [extreme-foudre-ouverture, extreme-plumes, extreme-dalles, extreme-geste-foudre, extreme-souffle, extreme-plongeon]
+          - titre: "La fin"
+            phases: [extreme-fin]
+
+phases:
+  # --- version normale
+  normal-anneau:
+    titre: "Il tourne autour de l'arène : allez au centre"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 15.6, r_ext: 49.5}
+      surs:
+        - {x: 50.0, y: 50.0, r: 11.7}
+    consignes:
+      tous: {long: "Le boss se met à tourner autour de l'arène et le vent se lève : Enroulement sinueux (Strangling Coil) va frapper partout, sauf un rond au milieu. Allez tout de suite au centre et attendez le coup. Cette attaque et les deux suivantes n'ont pas de barre d'incantation, et la zone ne s'affiche qu'au dernier moment : regardez ses gestes, pas le sol. Touché deux fois, vous restez sonné quelques secondes.", court: "Il tourne : allez au centre"}
+
+  normal-griffes:
+    titre: "Il lève les griffes : reculez au fond"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50.0, y: 20.7, angle: 180, ouverture: 180, rayon: 46.9}
+      surs:
+        - {x: 28.5, y: 73.4, r: 4.7}
+        - {x: 50.0, y: 73.4, r: 4.7}
+        - {x: 71.5, y: 73.4, r: 4.7}
+    consignes:
+      tous: {long: "Le boss se dresse et tend ses griffes au-dessus de l'arène : Frappe sinueuse (Slithering Strike) va écraser tout ce qui est près de lui, plus loin que le cercle rouge à ses pieds. Reculez jusqu'au bord opposé, sans tomber de la plateforme, puis revenez dès que le coup est passé.", court: "Il lève les griffes : au fond"}
+
+  normal-souffle:
+    titre: "Il ouvre le bec : dans les coins près de lui"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50.0, y: 5.1, angle: 180, ouverture: 80, rayon: 95.7}
+      surs:
+        - {x: 15.8, y: 26.6, r: 3.9}
+        - {x: 84.2, y: 26.6, r: 3.9}
+    consignes:
+      tous: {long: "Le boss recule la tête et de la lumière s'amasse dans son bec : Souffle sinueux (Susurrant Breath) va couvrir presque toute l'arène d'un large cône. Ne reculez pas : courez dans l'un des deux coins du côté du boss, à sa gauche ou à sa droite.", court: "Il ouvre le bec : coin près de lui"}
+
+  normal-serres:
+    titre: "Un cercle sur chaque tank"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 30.5, y: 34.4, r: 11.7}
+        - {forme: cercle, x: 69.5, y: 34.4, r: 11.7}
+      roles: {tank: [[30.5, 34.4], [69.5, 34.4]], soin: [[42.2, 63.7], [57.8, 63.7]], dps: [[32.4, 57.8], [67.6, 57.8], [46.1, 53.9], [53.9, 53.9]]}
+    consignes:
+      tank: {long: "Serres de glace (Ice Talon) frappe fort les deux tanks, chacun dans un cercle. Écartez-vous l'un de l'autre et du groupe, et lancez une action qui réduit les dégâts.", court: "Écartez-vous, réduisez les dégâts"}
+      soin: {long: "Serres de glace (Ice Talon) frappe fort les deux tanks, chacun dans un cercle. Restez hors des deux cercles, puis soignez les tanks : ils continuent de perdre de la vie quelques secondes.", court: "Hors des cercles, soignez les tanks"}
+      dps: {long: "Serres de glace (Ice Talon) frappe fort les deux tanks, chacun dans un cercle. Restez hors de ces deux cercles et continuez de frapper.", court: "Restez loin des deux tanks"}
+
+  normal-levitation:
+    titre: "Dalles vertes : montez dessus pour flotter"
+    quand: "Quand le sol se charge de foudre"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      surs:
+        - {x: 20.7, y: 30.5, r: 7.8}
+        - {x: 79.3, y: 30.5, r: 7.8}
+        - {x: 40.2, y: 50.0, r: 7.8}
+        - {x: 59.8, y: 50.0, r: 7.8}
+        - {x: 20.7, y: 69.5, r: 7.8}
+        - {x: 79.3, y: 69.5, r: 7.8}
+    consignes:
+      tank: {long: "Désastre vivant (Skyruin) blesse tout le groupe et change le sol : foudre ou neige, l'ordre varie. Sous la foudre, six dalles brillent en vert : les quatre coins et les deux du milieu. Marcher dessus vous fait flotter. Quand le boss lance Souffle du dragon (Thunderous Breath), il frappe toute l'arène au ras du sol : montez sur une dalle verte et restez-y jusqu'au coup. Une action qui protège le groupe aide au moment où le sol change.", court: "Souffle : sur une dalle verte"}
+      soin: {long: "Désastre vivant (Skyruin) blesse tout le groupe et change le sol : foudre ou neige, l'ordre varie. Sous la foudre, six dalles brillent en vert : les quatre coins et les deux du milieu. Marcher dessus vous fait flotter. Quand le boss lance Souffle du dragon (Thunderous Breath), il frappe toute l'arène au ras du sol : montez sur une dalle verte et restez-y jusqu'au coup. Préparez un soin de groupe pour le changement de sol.", court: "Souffle : sur une dalle verte"}
+      dps: {long: "Désastre vivant (Skyruin) blesse tout le groupe et change le sol : foudre ou neige, l'ordre varie. Sous la foudre, six dalles brillent en vert : les quatre coins et les deux du milieu. Marcher dessus vous fait flotter. Quand le boss lance Souffle du dragon (Thunderous Breath), il frappe toute l'arène au ras du sol : montez sur une dalle verte et restez-y jusqu'au coup.", court: "Souffle : sur une dalle verte"}
+
+  normal-plumes:
+    titre: "Plumes : redescendez, et loin d'elles"
+    quand: "Sous la foudre, après le souffle"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 40.2, y: 30.5, r: 13.7}
+        - {forme: cercle, x: 59.8, y: 30.5, r: 13.7}
+        - {forme: cercle, x: 79.3, y: 50.0, r: 13.7}
+        - {forme: cercle, x: 59.8, y: 69.5, r: 13.7}
+      surs:
+        - {x: 20.7, y: 50.0, r: 7.8}
+        - {x: 39.3, y: 69.5, r: 5.9}
+      objets:
+        - {x: 40.2, y: 30.5, etiquette: "plume"}
+        - {x: 59.8, y: 30.5, etiquette: "plume"}
+        - {x: 79.3, y: 50.0, etiquette: "plume"}
+        - {x: 59.8, y: 69.5, etiquette: "plume"}
+    consignes:
+      tank: {long: "Déluge de plumes (Hail of Feathers) plante quatre plumes dans le sol, et chacune blesse tout le groupe en tombant. Ensuite, avec Éclairs de foudre catastrophiques (Blighted Bolt), la foudre tombe sur ceux qui flottent et un cercle explose autour de chaque plume. Quittez les dalles vertes et placez-vous au sol, loin des quatre plumes. Le schéma montre un exemple : leur place peut changer. Gardez une réduction de dégâts pour les quatre chocs.", court: "Au sol, loin des plumes"}
+      soin: {long: "Déluge de plumes (Hail of Feathers) plante quatre plumes dans le sol, et chacune blesse tout le groupe en tombant. Ensuite, avec Éclairs de foudre catastrophiques (Blighted Bolt), la foudre tombe sur ceux qui flottent et un cercle explose autour de chaque plume. Quittez les dalles vertes et placez-vous au sol, loin des quatre plumes. Le schéma montre un exemple : leur place peut changer. Soignez le groupe entre les quatre chocs.", court: "Au sol, loin des plumes ; soignez"}
+      dps: {long: "Déluge de plumes (Hail of Feathers) plante quatre plumes dans le sol, et chacune blesse tout le groupe en tombant. Ensuite, avec Éclairs de foudre catastrophiques (Blighted Bolt), la foudre tombe sur ceux qui flottent et un cercle explose autour de chaque plume. Quittez les dalles vertes et placez-vous au sol, loin des quatre plumes. Le schéma montre un exemple : leur place peut changer.", court: "Au sol, loin des plumes"}
+
+  normal-lignes:
+    titre: "Cinq cercles violets : prenez la rangée vide"
+    quand: "Sous la foudre, après les plumes"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 25.6, x2: 89.1, y2: 25.6, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 35.4, x2: 89.1, y2: 35.4, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 45.1, x2: 89.1, y2: 45.1, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 64.6, x2: 89.1, y2: 64.6, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 74.4, x2: 89.1, y2: 74.4, largeur: 9.8}
+      surs:
+        - {x: 30.5, y: 54.9, r: 4.3}
+        - {x: 50.0, y: 54.9, r: 4.3}
+        - {x: 69.5, y: 54.9, r: 4.3}
+      objets:
+        - {x: 8.0, y: 25.6, etiquette: "tir"}
+        - {x: 8.0, y: 35.4, etiquette: "tir"}
+        - {x: 8.0, y: 45.1, etiquette: "tir"}
+        - {x: 8.0, y: 64.6, etiquette: "tir"}
+        - {x: 8.0, y: 74.4, etiquette: "tir"}
+    consignes:
+      tous: {long: "Cinq cercles violets apparaissent le long d'un côté de l'arène. Chacun tire une large ligne droite qui traverse tout (Éclairs foudroyants, Arcane Lightning). Il y a six rangées pour cinq cercles : cherchez la rangée où il en manque un et placez-vous dedans (sur le schéma, les carrés sont les cercles violets). Ensuite, Zone de désastre (Disaster Zone) blesse tout le groupe et le sol redevient normal.", court: "Dans la rangée sans cercle"}
+
+  normal-avalanche:
+    titre: "Avalanche : quittez le côté des flèches"
+    quand: "Quand le sol se couvre de neige"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 37, ouverture: 180, rayon: 49.5}
+      surs:
+        - {x: 30.5, y: 63.7, r: 8.8}
+    consignes:
+      tous: {long: "Après Désastre vivant (Skyruin), quand l'arène est enneigée, un message annonce une avalanche et de grandes flèches bleues glissent depuis le bord du fond. Croix du nord (Northern Cross) va balayer en biais la moitié de l'arène que visent ces flèches. Allez dans l'autre moitié. Une personne touchée est aussi repoussée. Le schéma montre un des deux côtés, en exemple.", court: "Hors du chemin des flèches"}
+
+  normal-poussiere:
+    titre: "Bougez sans arrêt pour ne pas geler"
+    quand: "Sous la neige, après l'avalanche"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    consignes:
+      tous: {long: "Poussière glaçante (Freezing Dust) pose un compte à rebours sur tout le monde. À la fin, bougez sans vous arrêter pendant deux ou trois secondes, jusqu'à ce que l'effet Réfrigération (Freezing Up) disparaisse. Si vous vous arrêtez, vous êtes pris dans la glace. Si un autre joueur est gelé, frappez son bloc de glace pour le libérer.", court: "Bougez jusqu'à la fin de l'effet"}
+
+  normal-etoiles:
+    titre: "Deux sphères de glace : glissez-vous entre les lignes"
+    quand: "Sous la neige, après la poussière"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: bande, x1: 26.6, y1: 20.7, x2: 26.6, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 73.4, y1: 20.7, x2: 73.4, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 50.0, x2: 89.1, y2: 50.0, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 24.6, x2: 55.9, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 75.4, x2: 55.9, y2: 20.7, largeur: 9.8}
+        - {forme: bande, x1: 98.8, y1: 24.6, x2: 44.1, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 98.8, y1: 75.4, x2: 44.1, y2: 20.7, largeur: 9.8}
+      surs:
+        - {x: 50.0, y: 40.2, r: 4.1}
+        - {x: 50.0, y: 59.8, r: 4.1}
+      objets:
+        - {x: 26.6, y: 50.0, etiquette: "sphère"}
+        - {x: 73.4, y: 50.0, etiquette: "sphère"}
+    consignes:
+      tous: {long: "Deux sphères de glace apparaissent et montrent chacune huit lignes, comme une étoile. Les deux étoiles éclatent ensemble (Désastre glaçant, Chilling Cataclysm) : toutes les lignes frappent d'un coup et gèlent les joueurs touchés. Placez-vous dans un espace libre, là où aucune ligne ne vous vise. C'est souvent plus facile en s'éloignant un peu des sphères. Le schéma montre un exemple. Zone de désastre (Disaster Zone) blesse ensuite le groupe et la neige disparaît.", court: "Entre les lignes des deux étoiles"}
+
+  normal-plongeon:
+    titre: "Tour des tanks, puis un souffle vous repousse"
+    quand: "Entre les deux changements de sol"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 50.0, y: 50.0, r: 11.7}
+        - {forme: cercle, x: 26.2, y: 74.2, r: 11.7}
+        - {forme: cercle, x: 59.2, y: 74.2, r: 11.7}
+        - {forme: cercle, x: 91.2, y: 74.2, r: 11.7}
+      objets:
+        - {x: 50.0, y: 50.0, etiquette: "tour"}
+      fleches: [[42.6, 27.5, 42.6, 64.6], [75.2, 27.5, 75.2, 64.6]]
+      roles: {tank: [[47.1, 43.2], [52.9, 43.2]], soin: [[42.6, 23.6], [75.2, 23.6]], dps: [[37.7, 23.6], [47.5, 23.6], [70.3, 23.6], [80.1, 23.6]]}
+    consignes:
+      tank: {long: "Plongeon calamiteux (Ruinfall) fait apparaître une tour au milieu : entrez-y tous les deux, dans la moitié côté boss, et réduisez les dégâts. Dès que la tour a frappé, courez vers le boss : un souffle repousse tout le monde vers le fond, où des cercles explosent. Visez un espace entre deux cercles. Portée de bras (Arm's Length) annule la poussée.", court: "Tour à deux, puis vers le boss"}
+      soin: {long: "Plongeon calamiteux (Ruinfall) combine trois choses. La tour du milieu est pour les deux tanks : n'y entrez pas. Un souffle repousse tout le monde depuis le boss vers le fond, où des cercles explosent. Placez-vous tout près du boss, face à un espace entre deux cercles, pour ne pas tomber de la plateforme. Stoïcisme (Surecast) annule la poussée. Soignez les tanks.", court: "Près du boss ; visez un espace libre"}
+      dps: {long: "Plongeon calamiteux (Ruinfall) combine trois choses. La tour du milieu est pour les deux tanks : n'y entrez pas. Un souffle repousse tout le monde depuis le boss vers le fond, où des cercles explosent. Placez-vous tout près du boss, face à un espace entre deux cercles, pour ne pas tomber de la plateforme. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annule la poussée.", court: "Près du boss ; visez un espace libre"}
+
+  normal-pylones:
+    titre: "Détruisez les trois pylônes avant 100"
+    quand: "Après un passage de foudre et un de neige"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50.0, y: 20.7, angle: 117, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 153, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 189, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 225, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 261, ouverture: 18, rayon: 76.2}
+      objets:
+        - {x: 29.1, y: 31.1, etiquette: "feu"}
+        - {x: 50.0, y: 52.0, etiquette: "foudre"}
+        - {x: 70.9, y: 31.1, etiquette: "glace"}
+      roles: {tank: [[39.6, 26.0], [35.9, 28.9]], soin: [[18.6, 34.8], [16.6, 39.3]], dps: [[31.6, 28.9], [29.1, 32.8], [25.0, 31.8], [22.9, 36.3]]}
+    consignes:
+      tank: {long: "Signe de désastre (Ruin Foretold) : le boss devient intouchable et trois pylônes apparaissent. Détruisez les trois avant que sa jauge atteigne 100, sinon tout le groupe est vaincu. Pendant ce temps, des cônes frappent une bande sur deux, puis les autres : changez de bande à chaque fois. Cri calamiteux (Calamitous Cry) vise un joueur d'une longue ligne à partager : restez tous ensemble, sur la même bande. Après le dernier pylône, protection de groupe : Désastre du Tural (Tulidisaster) frappe trois fois.", court: "Groupés, frappez les pylônes"}
+      soin: {long: "Signe de désastre (Ruin Foretold) : le boss devient intouchable et trois pylônes apparaissent. Détruisez les trois avant que sa jauge atteigne 100, sinon tout le groupe est vaincu. Pendant ce temps, des cônes frappent une bande sur deux, puis les autres : changez de bande à chaque fois. Cri calamiteux (Calamitous Cry) vise un joueur d'une longue ligne à partager : restez tous ensemble, sur la même bande. Après le dernier pylône, remontez tout le monde : Désastre du Tural (Tulidisaster) frappe trois fois, avec le temps de soigner entre les coups.", court: "Groupés ; 3 gros coups ensuite"}
+      dps: {long: "Signe de désastre (Ruin Foretold) : le boss devient intouchable et trois pylônes apparaissent. Détruisez les trois avant que sa jauge atteigne 100, sinon tout le groupe est vaincu. Pendant ce temps, des cônes frappent une bande sur deux, puis les autres : changez de bande à chaque fois. Cri calamiteux (Calamitous Cry) vise un joueur d'une longue ligne à partager : restez tous ensemble, sur la même bande. Après le dernier pylône, Désastre du Tural (Tulidisaster) frappe trois fois tout le groupe.", court: "Groupés, frappez les pylônes"}
+
+  normal-eruption:
+    titre: "Vous brûlez jusqu'à la fin ; sortez des cercles"
+    quand: "Après les trois pylônes, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    consignes:
+      tank: {long: "L'effet Flammes catastrophiques (Perpetual Conflagration) fait perdre de la vie à tout le groupe jusqu'à la victoire et augmente les dégâts reçus : c'est normal. Éruption (Eruption) fait apparaître des cercles sous quelques joueurs, trois fois de suite : sortez-en, toujours dans la même direction. Les Serres de glace (Ice Talon) reviennent aussi.", court: "Sortez des cercles, trois fois"}
+      soin: {long: "L'effet Flammes catastrophiques (Perpetual Conflagration) fait perdre de la vie à tout le groupe jusqu'à la victoire et augmente les dégâts reçus. Lancez des soins de groupe plus souvent qu'avant, surtout des soins qui durent. Éruption (Eruption) fait apparaître des cercles sous quelques joueurs, trois fois de suite : sortez-en, toujours dans la même direction.", court: "Soin de groupe ; quittez les cercles"}
+      dps: {long: "L'effet Flammes catastrophiques (Perpetual Conflagration) fait perdre de la vie à tout le groupe jusqu'à la victoire et augmente les dégâts reçus : c'est normal. Éruption (Eruption) fait apparaître des cercles sous quelques joueurs, trois fois de suite : sortez-en, toujours dans la même direction, sans traverser le groupe.", court: "Sortez des cercles, trois fois"}
+
+  normal-foudre-deux:
+    titre: "La foudre revient : deux attaques à la fois"
+    quand: "Au deuxième passage de foudre"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 25.6, x2: 89.1, y2: 25.6, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 35.4, x2: 89.1, y2: 35.4, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 45.1, x2: 89.1, y2: 45.1, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 64.6, x2: 89.1, y2: 64.6, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 74.4, x2: 89.1, y2: 74.4, largeur: 9.8}
+      surs:
+        - {x: 40.2, y: 54.9, r: 4.3}
+        - {x: 59.8, y: 54.9, r: 4.3}
+      objets:
+        - {x: 8.0, y: 25.6, etiquette: "tir"}
+        - {x: 8.0, y: 35.4, etiquette: "tir"}
+        - {x: 8.0, y: 45.1, etiquette: "tir"}
+        - {x: 8.0, y: 64.6, etiquette: "tir"}
+        - {x: 8.0, y: 74.4, etiquette: "tir"}
+    consignes:
+      tous: {long: "Le même sol revient, mais les attaques se combinent. Souffle du dragon (Thunderous Breath) arrive avec les cinq cercles violets : trouvez d'abord la rangée sans cercle, puis montez sur une dalle verte de cette rangée. Chaque rangée croise deux dalles vertes. Plus tard, les cercles violets arrivent avec le bec ouvert : évitez les lignes, puis filez dans un coin près du boss.", court: "Rangée vide et dalle verte à la fois"}
+
+  normal-neige-deux:
+    titre: "La neige revient : deux attaques à la fois"
+    quand: "Au deuxième passage de neige"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-normal"
+    consignes:
+      tous: {long: "Les sphères de glace arrivent d'abord avec l'avalanche : choisissez la moitié que les flèches ne visent pas, puis un espace entre les lignes. Elles reviennent avec Poussière glaçante (Freezing Dust) : entrez dans un espace libre et bougez-y à petits pas, sans vous arrêter et sans en sortir. Ensuite, tout recommence jusqu'à la victoire.", court: "Bon côté, entre les lignes, et bougez"}
+
+
+  # --- version extrême
+  extreme-pointes:
+    titre: "Dix lignes courbes, puis des blocs de glace"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 59.8, y: 79.3, r: 25.4}
+      surs:
+        - {x: 50.0, y: 49.2, r: 3.9}
+      objets:
+        - {x: 14.8, y: 52.0, etiquette: "départ"}
+      fleches: [[20.7, 52.0, 52.0, 50.0]]
+    consignes:
+      tous: {long: "Stalactopointe (Spikesicle) affiche dix tracés, l'un après l'autre. Ils frappent dans cet ordre et laissent au bout des blocs de glace, qui explosent à leur tour dans le même ordre. Regardez vers quel côté va le deuxième tracé, là où il finit, et attendez contre le bord de ce côté, à mi-longueur. Après deux coups, traversez vers le milieu de l'arène, un peu de l'autre côté du repère au sol qui marque le devant du boss. Après deux explosions, placez-vous juste devant ce repère, du côté du boss (le côté large, pas la pointe), et n'en bougez plus. Le schéma montre le trajet et une explosion, en exemple.", court: "Là où finit le 2e tracé, puis milieu"}
+
+  extreme-volcan:
+    titre: "Fuyez le volcan qui bouillonne"
+    quand: "Sous les flammes, deux fois"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 24.6, y: 50.0, r: 39.1}
+      surs:
+        - {x: 79.3, y: 50.0, r: 9.8}
+      objets:
+        - {x: 12.9, y: 38.3, etiquette: "volcan"}
+    consignes:
+      tank: {long: "Désastre vivant (Skyruin) amène les volcans, puis Tri-fléau (Triscourge) donne à chacun des effets à retardement. Regardez-les : Petite catastrophe de glace (Calamity's Chill) finit plus tôt pour une moitié du groupe (DPS, ou tanks et soigneurs). Un des deux volcans, à l'est ou à l'ouest, se met à bouillonner : allez de l'autre côté. De petits cercles tombent ensuite deux fois sous les joueurs : avancez ou reculez, sans revenir vers le milieu. Protection de groupe pour Désastre vivant.", court: "Loin du volcan actif, puis bougez"}
+      soin: {long: "Désastre vivant (Skyruin) amène les volcans, puis Tri-fléau (Triscourge) donne à chacun des effets à retardement. Regardez-les : Petite catastrophe de glace (Calamity's Chill) finit plus tôt pour une moitié du groupe (DPS, ou tanks et soigneurs). Un des deux volcans, à l'est ou à l'ouest, se met à bouillonner : allez de l'autre côté. De petits cercles tombent ensuite deux fois sous les joueurs : avancez ou reculez, sans revenir vers le milieu. Gros soin de groupe après Désastre vivant et Tri-fléau.", court: "Loin du volcan actif, puis bougez"}
+      dps: {long: "Désastre vivant (Skyruin) amène les volcans, puis Tri-fléau (Triscourge) donne à chacun des effets à retardement. Regardez-les : Petite catastrophe de glace (Calamity's Chill) finit plus tôt pour une moitié du groupe (DPS, ou tanks et soigneurs). Un des deux volcans, à l'est ou à l'ouest, se met à bouillonner : allez de l'autre côté. De petits cercles tombent ensuite deux fois sous les joueurs : avancez ou reculez, sans revenir vers le milieu.", court: "Loin du volcan actif, puis bougez"}
+
+  extreme-duo:
+    titre: "Un geste du boss, et par deux juste après"
+    quand: "Sous les flammes, après chaque volcan"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 15.6, r_ext: 49.5}
+      roles: {tank: [[40.2, 42.2], [55.9, 42.2]], soin: [[40.2, 58.8], [55.9, 58.8]], dps: [[44.1, 42.2], [59.8, 42.2], [44.1, 58.8], [59.8, 58.8]]}
+    consignes:
+      tous: {long: "Le boss fait un de ses trois gestes : il tourne (au centre), lève les griffes (au fond) ou ouvre le bec (coins près de lui). Évitez le coup avec votre partenaire, un tank ou un soigneur avec un DPS, à l'écart des autres paires. Aussitôt après, Désastre brûlant (Charring Cataclysm) frappe par deux : si l'un des deux manque, l'autre tombe. Ensuite, si la glace s'affiche sur vous, bougez sans arrêt environ deux secondes dès la fin du compte à rebours. Le schéma montre les paires au centre, quand le boss tourne.", court: "Évitez à deux, restez collés"}
+
+  extreme-feu-de-montagne:
+    titre: "Derrière le tank, à l'opposé du boss"
+    quand: "Après les premières paires, puis à la toute fin"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50.0, y: 28.5, angle: 0, ouverture: 330, rayon: 76.2}
+      objets:
+        - {x: 50.0, y: 28.5, etiquette: "tour"}
+      roles: {tank: [[50.0, 32.4]], soin: [[48.4, 48.0], [52.0, 48.0]], dps: [[50.0, 52.9], [46.5, 57.8], [53.5, 57.8], [50.0, 61.7]]}
+    consignes:
+      tank: {long: "Feu de montagne (Mountain Fire) pose une petite tour devant le boss, frappée six fois. Chaque coup affaiblit contre le feu : prenez-la à tour de rôle, avec une réduction de dégâts à chaque fois. Avant chaque coup, le boss se place à gauche, au milieu ou à droite. Quand ce n'est pas votre tour, abritez-vous avec le groupe derrière l'autre tank.", court: "Une tour sur deux, dégâts réduits"}
+      soin: {long: "Feu de montagne (Mountain Fire) frappe six fois une petite tour tenue par un tank et brûle toute l'arène, sauf un cône étroit derrière lui. Avant chaque coup, le boss se place à gauche, au milieu ou à droite : mettez-vous derrière la tour, à l'opposé de lui. Soignez le tank après chaque coup.", court: "Derrière la tour ; soignez le tank"}
+      dps: {long: "Feu de montagne (Mountain Fire) frappe six fois une petite tour tenue par un tank et brûle toute l'arène, sauf un cône étroit derrière lui. Avant chaque coup, le boss se place à gauche, au milieu ou à droite : mettez-vous derrière la tour, à l'opposé de lui. S'il va à gauche, décalez-vous à droite.", court: "Derrière la tour, à l'opposé du boss"}
+
+  extreme-flaques:
+    titre: "Trois partages de suite, en avançant"
+    quand: "Juste après les six tours"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 38.3, y: 63.7, r: 11.7}
+        - {forme: cercle, x: 61.7, y: 63.7, r: 11.7}
+        - {forme: cercle, x: 38.3, y: 47.1, r: 11.7}
+        - {forme: cercle, x: 61.7, y: 47.1, r: 11.7}
+        - {forme: cercle, x: 38.3, y: 30.5, r: 11.7}
+        - {forme: cercle, x: 61.7, y: 30.5, r: 11.7}
+      objets:
+        - {x: 31.4, y: 63.7, etiquette: "1"}
+        - {x: 68.6, y: 63.7, etiquette: "1"}
+        - {x: 31.4, y: 47.1, etiquette: "2"}
+        - {x: 68.6, y: 47.1, etiquette: "2"}
+        - {x: 31.4, y: 30.5, etiquette: "3"}
+        - {x: 68.6, y: 30.5, etiquette: "3"}
+      fleches: [[38.3, 63.7, 38.3, 34.4], [61.7, 63.7, 61.7, 34.4]]
+    consignes:
+      tank: {long: "Grande catastrophe de feu (Calamity's Inferno) se déclenche sur les deux soigneurs : trois coups à partager, qui laissent chacun une flaque de feu. Formez deux groupes de quatre, côte à côte au fond de l'arène. Après chaque coup, avancez ensemble vers le boss, jusqu'à sortir entièrement de la flaque, et quittez aussi la dernière. L'autre moitié du groupe reçoit ensuite la glace : bougez. Un deuxième volcan et un deuxième geste par paires suivent. Réduisez les dégâts du groupe.", court: "À quatre ; avancez à chaque coup"}
+      soin: {long: "Grande catastrophe de feu (Calamity's Inferno) se déclenche sur les deux soigneurs : trois coups à partager, qui laissent chacun une flaque de feu. Formez deux groupes de quatre, côte à côte au fond de l'arène. Après chaque coup, avancez ensemble vers le boss, jusqu'à sortir entièrement de la flaque, et quittez aussi la dernière. L'autre moitié du groupe reçoit ensuite la glace : bougez. Un deuxième volcan et un deuxième geste par paires suivent. Le groupe se serre sur vous : soignez entre les coups.", court: "À quatre ; avancez et soignez"}
+      dps: {long: "Grande catastrophe de feu (Calamity's Inferno) se déclenche sur les deux soigneurs : trois coups à partager, qui laissent chacun une flaque de feu. Formez deux groupes de quatre, côte à côte au fond de l'arène. Après chaque coup, avancez ensemble vers le boss, jusqu'à sortir entièrement de la flaque, et quittez aussi la dernière. L'autre moitié du groupe reçoit ensuite la glace : bougez. Un deuxième volcan et un deuxième geste par paires suivent.", court: "À quatre ; avancez à chaque coup"}
+
+  extreme-eclairs:
+    titre: "Un cercle sur chacun : écartez-vous"
+    quand: "À la fin des flammes"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 18.8, y: 28.5, r: 9.8}
+        - {forme: cercle, x: 39.6, y: 28.5, r: 9.8}
+        - {forme: cercle, x: 60.4, y: 28.5, r: 9.8}
+        - {forme: cercle, x: 81.2, y: 28.5, r: 9.8}
+        - {forme: cercle, x: 18.8, y: 52.9, r: 9.8}
+        - {forme: cercle, x: 39.6, y: 52.9, r: 9.8}
+        - {forme: cercle, x: 60.4, y: 52.9, r: 9.8}
+        - {forme: cercle, x: 81.2, y: 52.9, r: 9.8}
+      roles: {tank: [[18.8, 28.5], [81.2, 28.5]], soin: [[39.6, 52.9], [60.4, 52.9]], dps: [[39.6, 28.5], [60.4, 28.5], [18.8, 52.9], [81.2, 52.9]]}
+    consignes:
+      tank: {long: "Catastrophe de foudre (Calamity's Bolt) se termine sur tout le monde à la fois : chacun est frappé dans un cercle. Écartez-vous, avec une place fixe pour chacun. Zone de désastre (Disaster Zone) et Signe de désastre (Ruin Foretold) blessent ensuite tout le groupe. Protection de groupe.", court: "Écartez-vous, puis protégez le groupe"}
+      soin: {long: "Catastrophe de foudre (Calamity's Bolt) se termine sur tout le monde à la fois : chacun est frappé dans un cercle. Écartez-vous, avec une place fixe pour chacun. Zone de désastre (Disaster Zone) et Signe de désastre (Ruin Foretold) blessent ensuite tout le groupe. Remontez tout le monde entre les deux.", court: "Écartez-vous, puis gros soin"}
+      dps: {long: "Catastrophe de foudre (Calamity's Bolt) se termine sur tout le monde à la fois : chacun est frappé dans un cercle. Écartez-vous, avec une place fixe pour chacun. Zone de désastre (Disaster Zone) et Signe de désastre (Ruin Foretold) blessent ensuite tout le groupe.", court: "Écartez-vous les uns des autres"}
+
+  extreme-pylones:
+    titre: "Trois pylônes, deux groupes, les tanks devant"
+    quand: "Quand le boss devient intouchable"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50.0, y: 20.7, angle: 117, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 153, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 189, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 225, ouverture: 18, rayon: 76.2}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 261, ouverture: 18, rayon: 76.2}
+      objets:
+        - {x: 29.1, y: 31.1, etiquette: "feu"}
+        - {x: 50.0, y: 52.0, etiquette: "foudre"}
+        - {x: 70.9, y: 31.1, etiquette: "glace"}
+      roles: {tank: [[37.9, 27.0], [59.6, 30.3]], soin: [[22.1, 35.0], [72.1, 42.8]], dps: [[32.6, 29.5], [27.3, 32.2], [63.9, 34.6], [68.0, 38.7]]}
+    consignes:
+      tank: {long: "Trois pylônes apparaissent : détruisez-les avant que la jauge du boss atteigne 100. Un groupe de quatre à l'ouest, l'autre à l'est, puis les deux groupes au milieu, toujours séparés : une ligne par groupe, car chaque coup rend plus fragile au suivant. Cri calamiteux (Calamitous Cry) lance une ligne à partager par groupe, sur les deux tanks ou les deux soigneurs à tour de rôle. Le plus proche du boss prend le plus gros coup : soyez toujours devant votre groupe, avec de petites réductions de dégâts. Changez de bande à chaque série de cônes. Désastre du Tural (Tulidisaster) frappe ensuite trois fois : protection de groupe.", court: "Devant votre groupe, à chaque coup"}
+      soin: {long: "Trois pylônes apparaissent : détruisez-les avant que la jauge du boss atteigne 100. Un groupe de quatre à l'ouest, l'autre à l'est, puis les deux groupes au milieu, toujours séparés : une ligne par groupe, car chaque coup rend plus fragile au suivant. Cri calamiteux (Calamitous Cry) lance une ligne à partager par groupe, sur les deux tanks ou les deux soigneurs à tour de rôle. Restez derrière votre tank et changez de bande à chaque série de cônes. Désastre du Tural (Tulidisaster) frappe ensuite trois fois : soignez entre chaque coup.", court: "Derrière le tank ; 3 gros coups après"}
+      dps: {long: "Trois pylônes apparaissent : détruisez-les avant que la jauge du boss atteigne 100. Un groupe de quatre à l'ouest, l'autre à l'est, puis les deux groupes au milieu, toujours séparés : une ligne par groupe, car chaque coup rend plus fragile au suivant. Cri calamiteux (Calamitous Cry) lance une ligne à partager par groupe : restez derrière votre tank, avec votre groupe. Changez de bande à chaque série de cônes, du côté du pylône pour continuer de frapper. Les coups du boss montent à chaque cri : ne traînez pas.", court: "Pylône de votre côté, derrière le tank"}
+
+  extreme-glace-ouverture:
+    titre: "Tanks dans les coins, les autres au fond"
+    quand: "Quand la neige arrive"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 24.6, y: 22.7, r: 31.2}
+        - {forme: cercle, x: 75.4, y: 22.7, r: 31.2}
+      roles: {tank: [[24.6, 22.7], [75.4, 22.7]], soin: [[40.2, 63.7], [59.8, 63.7]], dps: [[37.7, 59.8], [42.8, 59.8], [57.2, 59.8], [62.3, 59.8]]}
+    consignes:
+      tank: {long: "Neige ou foudre : l'ordre change d'un combat à l'autre. Tri-fléau (Triscourge) donne cette fois Grande catastrophe de glace (Calamity's Bite) aux deux tanks : un énorme cercle explose presque aussitôt sur chacun. Allez chacun dans un coin du côté du boss et lancez une forte protection.", court: "Coin près du boss, forte protection"}
+      soin: {long: "Neige ou foudre : l'ordre change d'un combat à l'autre. Tri-fléau (Triscourge) donne cette fois Catastrophe de feu (Calamity's Flames) aux deux soigneurs : un coup à partager. Placez-vous vers le fond, chacun avec les deux DPS de son groupe, loin des deux tanks.", court: "Au fond, à trois, loin des tanks"}
+      dps: {long: "Neige ou foudre : l'ordre change d'un combat à l'autre. Tri-fléau (Triscourge) donne cette fois un énorme cercle à chaque tank et un coup à partager à chaque soigneur. Allez vers le fond et serrez-vous sur le soigneur de votre groupe, loin des deux tanks.", court: "Au fond, serrés sur votre soigneur"}
+
+  extreme-avalanche:
+    titre: "Avalanche et geste du boss en même temps"
+    quand: "Sous la neige, après l'ouverture"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 37, ouverture: 180, rayon: 49.5}
+        - {forme: cone, x: 50.0, y: 20.7, angle: 180, ouverture: 180, rayon: 46.9}
+      surs:
+        - {x: 18.8, y: 72.5, r: 5.9}
+    consignes:
+      tous: {long: "Un message annonce une avalanche, avec les flèches bleues au fond, et le boss fait au même moment un de ses trois gestes. Choisissez d'abord la moitié que les flèches ne visent pas. Dans cette moitié, allez ensuite au centre (il tourne), au fond (il lève les griffes) ou dans un coin près de lui (il ouvre le bec) : contre le bord de côté, un peu en retrait du boss, car l'avalanche frôle le coin. Le schéma montre l'avalanche avec les griffes, en exemple.", court: "Bon côté, puis bon endroit"}
+
+  extreme-etoiles:
+    titre: "Cinq étoiles : deux places possibles"
+    quand: "Sous la neige, après chaque geste du boss"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      surs:
+        - {x: 64.6, y: 35.4, r: 2.0}
+      objets:
+        - {x: 35.4, y: 25.6, etiquette: "sphère"}
+        - {x: 84.2, y: 45.1, etiquette: "sphère"}
+        - {x: 25.6, y: 54.9, etiquette: "sphère"}
+        - {x: 45.1, y: 64.6, etiquette: "sphère"}
+        - {x: 15.8, y: 74.4, etiquette: "sphère"}
+    consignes:
+      tous: {long: "Cinq sphères de glace éclatent en étoile (Désastre glaçant, Chilling Cataclysm) et ne laissent presque aucune place. L'abri est toujours l'un de ces deux endroits, près du boss : un peu à gauche ou un peu à droite du milieu. Trouvez la sphère la plus proche du boss et allez du côté opposé. La place est petite : une fois dedans, ne bougez plus. La première fois, une moitié du groupe reçoit ensuite Catastrophe de foudre (Calamity's Bolt) : si l'éclair s'affiche sur vous, éloignez-vous des autres. Le schéma montre un des motifs.", court: "À l'opposé de la sphère près du boss"}
+
+  extreme-pointes-deux:
+    titre: "Les lignes courbes, avec une avalanche"
+    quand: "Au milieu de la neige"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    consignes:
+      tous: {long: "Stalactopointe (Spikesicle) revient comme au début : même départ contre le bord, du côté où finit le deuxième tracé, même traversée. Une avalanche s'y ajoute pendant la traversée. Lisez les flèches : terminez votre déplacement un peu plus loin ou revenez vers votre départ, selon la moitié épargnée. Un seul coup reçu se rattrape ; plusieurs à la suite, rarement.", court: "Comme au début, côté sans flèches"}
+
+  extreme-poussiere:
+    titre: "Geste, étoiles, avalanche, puis bougez"
+    quand: "À la fin de la neige"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    consignes:
+      tank: {long: "Quatre attaques s'enchaînent : un geste du boss, les cinq étoiles, une avalanche, puis Poussière glaçante (Freezing Dust). Évitez-les une par une. Dès que l'incantation de Poussière glaçante se termine, bougez sans arrêt pendant deux ou trois secondes, ou vous gelez. Les quatre derniers joueurs marqués par l'éclair s'écartent juste après. Zone de désastre (Disaster Zone) blesse le groupe. Serres de glace (Ice Talon) suit : un cercle sur les deux joueurs les plus hauts dans la liste d'hostilité du boss. Gardez les deux premières places, écartez-vous et réduisez les dégâts.", court: "Bougez ; puis serres, écartés"}
+      soin: {long: "Quatre attaques s'enchaînent : un geste du boss, les cinq étoiles, une avalanche, puis Poussière glaçante (Freezing Dust). Évitez-les une par une. Dès que l'incantation de Poussière glaçante se termine, bougez sans arrêt pendant deux ou trois secondes, ou vous gelez. Les quatre derniers joueurs marqués par l'éclair s'écartent juste après. Zone de désastre (Disaster Zone) blesse le groupe. Serres de glace (Ice Talon) frappe ensuite les deux tanks : restez loin d'eux, puis soignez-les.", court: "Bougez ; puis soignez les tanks"}
+      dps: {long: "Quatre attaques s'enchaînent : un geste du boss, les cinq étoiles, une avalanche, puis Poussière glaçante (Freezing Dust). Évitez-les une par une. Dès que l'incantation de Poussière glaçante se termine, bougez sans arrêt pendant deux ou trois secondes, ou vous gelez. Les quatre derniers joueurs marqués par l'éclair s'écartent juste après. Zone de désastre (Disaster Zone) blesse le groupe. Serres de glace (Ice Talon) frappe ensuite les deux tanks : restez loin d'eux.", court: "Bougez ; puis loin des tanks"}
+
+  extreme-foudre-ouverture:
+    titre: "À quatre, au sol, hors des dalles vertes"
+    quand: "Quand la foudre arrive"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      surs:
+        - {x: 40.2, y: 69.5, r: 8.8}
+        - {x: 59.8, y: 69.5, r: 8.8}
+      objets:
+        - {x: 20.7, y: 30.5, etiquette: "verte"}
+        - {x: 79.3, y: 30.5, etiquette: "verte"}
+        - {x: 40.2, y: 50.0, etiquette: "verte"}
+        - {x: 59.8, y: 50.0, etiquette: "verte"}
+        - {x: 20.7, y: 69.5, etiquette: "verte"}
+        - {x: 79.3, y: 69.5, etiquette: "verte"}
+    consignes:
+      tous: {long: "Six dalles vertes vous font flotter : les quatre coins et les deux du milieu. Tri-fléau (Triscourge) donne une Petite catastrophe de feu (Calamity's Embers) à chaque soigneur : un coup à partager par groupe de quatre. Serrez-vous au fond, au sol, sur les deux dalles sombres du milieu. Lisez ensuite vos deux autres effets, la foudre et la glace : celui qui finit le premier décide de votre place un peu plus tard.", court: "À quatre, au sol, au fond"}
+
+  extreme-plumes:
+    titre: "Six plumes : tournez, puis détruisez la première"
+    quand: "Sous la foudre, après le partage"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 40.2, y: 30.5, r: 15.6}
+        - {forme: cercle, x: 59.8, y: 30.5, r: 15.6}
+        - {forme: cercle, x: 79.3, y: 50.0, r: 15.6}
+        - {forme: cercle, x: 59.8, y: 69.5, r: 15.6}
+        - {forme: cercle, x: 40.2, y: 69.5, r: 15.6}
+      surs:
+        - {x: 20.7, y: 50.0, r: 7.8}
+      objets:
+        - {x: 40.2, y: 69.5, etiquette: "2"}
+        - {x: 59.8, y: 69.5, etiquette: "3"}
+        - {x: 79.3, y: 50.0, etiquette: "4"}
+        - {x: 59.8, y: 30.5, etiquette: "5"}
+        - {x: 40.2, y: 30.5, etiquette: "6"}
+    consignes:
+      tank: {long: "Déluge de plumes (Hail of Feathers) plante six plumes l'une après l'autre, en tournant autour de l'arène. Plus vous êtes près, plus le choc est fort. La première tombe à l'est ou à l'ouest : partez à l'opposé et tournez avec elles. Arrivés à la première, détruisez-la et restez à sa place, au sol : chaque plume restante explose, et la foudre tue ceux qui flottent.", court: "Tournez, puis détruisez la 1re plume"}
+      soin: {long: "Déluge de plumes (Hail of Feathers) plante six plumes l'une après l'autre, en tournant autour de l'arène. Plus vous êtes près, plus le choc est fort. La première tombe à l'est ou à l'ouest : partez à l'opposé, tournez avec elles et soignez le groupe. Arrêtez-vous à la place de la première, au sol, une fois détruite : chaque plume restante explose, et la foudre tue ceux qui flottent.", court: "Tournez, soignez, place de la 1re"}
+      dps: {long: "Déluge de plumes (Hail of Feathers) plante six plumes l'une après l'autre, en tournant autour de l'arène. Plus vous êtes près, plus le choc est fort. La première tombe à l'est ou à l'ouest : partez à l'opposé et tournez avec elles. Arrivés à la première, détruisez-la vite et restez à sa place, au sol : chaque plume restante explose, et la foudre tue ceux qui flottent.", court: "Tournez, puis détruisez la 1re plume"}
+
+  extreme-dalles:
+    titre: "Foudre : au sol. Glace : en l'air"
+    quand: "Sous la foudre, deux fois"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      objets:
+        - {x: 20.7, y: 37.1, etiquette: "verte"}
+        - {x: 79.3, y: 37.1, etiquette: "verte"}
+        - {x: 40.2, y: 56.6, etiquette: "verte"}
+        - {x: 59.8, y: 50.0, etiquette: "verte"}
+        - {x: 20.7, y: 76.2, etiquette: "verte"}
+        - {x: 79.3, y: 76.2, etiquette: "verte"}
+      roles: {tank: [[39.6, 27.1], [15.0, 50.0]], soin: [[39.6, 70.5], [58.6, 69.9]], dps: [[79.3, 29.5], [40.2, 48.0], [19.3, 68.6], [79.3, 70.9]]}
+    consignes:
+      tous: {long: "Deux effets se terminent ensemble. Grande catastrophe de foudre (Calamity's Fulgur) : restez au sol, sur une dalle sombre, loin des autres. Catastrophe de glace (Calamity's Frost) : montez sur une dalle verte, sinon le bloc qui surgit sous vous vous enferme, et gardez les blocs loin les uns des autres. Chacun sa dalle : tanks et mêlée devant, soigneurs et DPS à distance au fond. La deuxième fois, chacun a l'effet contraire. Le schéma donne la foudre aux tanks et aux soigneurs, en exemple.", court: "Foudre : dalle sombre. Glace : verte"}
+
+  extreme-geste-foudre:
+    titre: "Évitez le geste, puis bougez aussitôt"
+    quand: "Sous la foudre, deux fois"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cone, x: 50.0, y: 5.1, angle: 180, ouverture: 80, rayon: 95.7}
+        - {forme: cercle, x: 18.8, y: 27.5, r: 11.7}
+        - {forme: cercle, x: 81.2, y: 27.5, r: 11.7}
+      fleches: [[21.7, 32.4, 38.3, 50.0], [78.3, 32.4, 61.7, 50.0]]
+    consignes:
+      tous: {long: "Le boss fait un de ses trois gestes. Allez tous ensemble au bon endroit : au centre, au fond ou dans les coins près de lui. Dès que le coup est passé, un cercle se pose sous chaque joueur (Désastre foudroyant, Crackling Cataclysm) : quittez votre place tout de suite, sans aller là où se trouvait un autre. Le schéma montre le bec ouvert, avec la sortie à prendre.", court: "Évitez, puis changez de place"}
+
+  extreme-souffle:
+    titre: "La rangée vide, sur une dalle verte"
+    quand: "Sous la foudre, après le premier geste"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 25.6, x2: 89.1, y2: 25.6, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 35.4, x2: 89.1, y2: 35.4, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 45.1, x2: 89.1, y2: 45.1, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 64.6, x2: 89.1, y2: 64.6, largeur: 9.8}
+        - {forme: bande, x1: 10.9, y1: 74.4, x2: 89.1, y2: 74.4, largeur: 9.8}
+      surs:
+        - {x: 40.2, y: 54.9, r: 4.3}
+        - {x: 59.8, y: 54.9, r: 4.3}
+      objets:
+        - {x: 8.0, y: 25.6, etiquette: "tir"}
+        - {x: 92.0, y: 35.4, etiquette: "tir"}
+        - {x: 8.0, y: 45.1, etiquette: "tir"}
+        - {x: 92.0, y: 64.6, etiquette: "tir"}
+        - {x: 92.0, y: 74.4, etiquette: "tir"}
+    consignes:
+      tous: {long: "Souffle du dragon (Thunderous Breath) frappe toute l'arène au ras du sol, et cinq cercles violets, à l'est et à l'ouest, tirent chacun une ligne sur toute une rangée. Trouvez la seule rangée sans cercle, des deux côtés, et montez sur une dalle verte de cette rangée.", court: "Rangée vide et dalle verte à la fois"}
+
+  extreme-plongeon:
+    titre: "Tour des tanks, puis la poussée"
+    quand: "Juste après la foudre"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: cercle, x: 50.0, y: 50.0, r: 11.7}
+        - {forme: cercle, x: 26.2, y: 74.2, r: 11.7}
+        - {forme: cercle, x: 59.2, y: 74.2, r: 11.7}
+        - {forme: cercle, x: 91.2, y: 74.2, r: 11.7}
+      objets:
+        - {x: 50.0, y: 50.0, etiquette: "tour"}
+      roles: {tank: [[47.1, 47.1], [53.9, 50.0]], soin: [[68.6, 41.2], [82.2, 42.2]], dps: [[23.6, 44.1], [28.5, 42.2], [33.4, 42.2], [75.4, 41.2]]}
+    consignes:
+      tank: {long: "Zone de désastre (Disaster Zone) rend l'arène normale, puis Plongeon calamiteux (Ruinfall) pose une tour au milieu : entrez-y tous les deux, avec de fortes réductions de dégâts. Lancez Portée de bras (Arm's Length) avant la poussée qui suit : vous restez sur place, loin des cercles du fond.", court: "Tour à deux, puis Portée de bras"}
+      soin: {long: "Zone de désastre (Disaster Zone) rend l'arène normale, puis Plongeon calamiteux (Ruinfall) pose une tour au milieu pour les deux tanks : n'y entrez pas. Une poussée part du boss et trois cercles frappent le fond. Le plus simple : Stoïcisme (Surecast), pour ne pas bouger. Sinon, partez de tout près du boss, face à un espace entre deux cercles. Soignez les tanks.", court: "Stoïcisme ; hors de la tour"}
+      dps: {long: "Zone de désastre (Disaster Zone) rend l'arène normale, puis Plongeon calamiteux (Ruinfall) pose une tour au milieu pour les deux tanks : n'y entrez pas. Une poussée part du boss et trois cercles frappent le fond. Le plus simple : Portée de bras (Arm's Length) ou Stoïcisme (Surecast), pour ne pas bouger. Sinon, partez de tout près du boss, face à un espace entre deux cercles.", court: "Annulez la poussée ; hors de la tour"}
+
+  extreme-fin:
+    titre: "Six tours, puis le coup qui tue"
+    quand: "Après la neige et la foudre"
+    fiab: V
+    source: "sources/game/instances-worqor-lar-dor.md#worqor-lar-dor-extreme"
+    consignes:
+      tank: {long: "Rage déployée (Wrath Unfurled) blesse tout le groupe et rend le boss plus fort. Feu de montagne (Mountain Fire) revient pour six coups : même alternance entre tanks. Désastre du Tural (Tulidisaster) est alors lancé une dernière fois : le troisième coup tue tout le monde si le boss est encore debout.", court: "Alternez les tours, puis achevez-le"}
+      soin: {long: "Rage déployée (Wrath Unfurled) blesse tout le groupe et rend le boss plus fort. Feu de montagne (Mountain Fire) revient pour six coups : restez derrière la tour et soignez les tanks. Désastre du Tural (Tulidisaster) est alors lancé une dernière fois : le troisième coup tue tout le monde si le boss est encore debout.", court: "Derrière la tour, puis achevez-le"}
+      dps: {long: "Rage déployée (Wrath Unfurled) blesse tout le groupe et rend le boss plus fort. Feu de montagne (Mountain Fire) revient pour six coups : restez derrière la tour. Désastre du Tural (Tulidisaster) est alors lancé une dernière fois : le troisième coup tue tout le monde si le boss est encore debout. Gardez vos meilleures actions pour ce moment.", court: "Derrière la tour, puis achevez-le"}
