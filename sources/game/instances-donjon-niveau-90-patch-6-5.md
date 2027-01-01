@@ -51,7 +51,7 @@ Non lus : Destructoid et Fanbyte (refus 403). Vidéo liée par CGW non regardée
 | Ruinous Confluence | Cruci-cannes | Action 35205 (5 s) ; dégâts : Déflagration (*Ruinous Hex*) 34789, 35254 (croix, longueur 40, largeur 8) |
 | Shadowy Sigil | Sceau des ténèbres | Action 34779, 34780 (6 s) ; dégâts : Explosion 34787 (case de 8 × 8) |
 | Sorcerous Shroud | Disparition ténébreuse | Action 34778 (5 s) |
-| Void Dark II | Extra Ténèbres du néant | Action 34781, 34788 (cercle de rayon 6, 5 s) |
+| Void Dark II | Extra Ténèbres du néant | Action 34781, 34788 (cercle de rayon 6, 5 s) ; nom non repris |
 | Staff Smite | Coup de canne | Action 35204 (une cible, 5 s) |
 | Abyssal Outburst | Onde noire | Action 34782 (rayon 60, 5 s) |
 | Sandblast | Explosion sableuse | Action 34813 (rayon 60, 5 s) |
