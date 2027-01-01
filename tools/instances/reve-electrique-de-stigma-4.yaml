@@ -1,0 +1,345 @@
+# Rêve électrique de Stigma-4 : donjon facultatif de niveau 90 (IL 540, synchronisé à 600), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-reve-electrique-de-stigma-4.md (stigma-noms, stigma-normal).
+# Guides rédigés séparément : Console Games Wiki, Gamer Escape, Gamer Guides, TheGamer, Game8 et cinq autres sites japonais.
+# Pas de Renforts ni d'Adjuration : la mission n'est pas dans la feuille DawnContent.
+# Spoilers : titre, deuxième et dernier boss en clair ; premier boss masqué. Une de ses attaques contient un mot de son nom :
+# elle est donnée en anglais seulement ; le nom anglais de Canon plasma expérimental en contient un autre, il est omis. La quête, son PNJ et la zone de l'entrée sont remplacés par une phrase neutre.
+# Trois cartes (u5d3/01 à 03, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte ; c'est la première.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu ≈ 1,22 %). La taille des zones et des
+# salles suit les données et les mesures ; les côtés, les flaques, les trajets et la place des joueurs sont des exemples.
+# Salles carrées : 25,6 à 74,4 sans le bord qui fait saigner.
+brouillon: true
+slug: reve-electrique-de-stigma-4
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 784
+    deblocage:
+      - {texte: "Terminez d'abord l'épopée d'Endwalker (l'histoire principale) telle qu'elle est sortie, avant les suites ajoutées par les mises à jour. Il faut aussi un job de combat au niveau 90.", fiab: V, source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"}
+      - {texte: "Allez ensuite à Vieille Sharlayan, près de la petite éthérite du Port de l'Érudit : une quête annexe de niveau 90, à icône bleue, vous y attend. Suivez-la, elle vous conduit jusqu'au donjon. Ni la quête ni son personnage ne sont nommés ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 540 pour s'inscrire. Au-delà de 600, l'équipement est ramené à 600.", fiab: O, source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"}
+      - {texte: "Ce donjon se fait normalement avec d'autres joueurs : il n'est proposé ni en Renforts (Duty Support) ni en Adjuration (Trust). L'option « Sans restriction » (Unrestricted Party) de l'outil de mission permet d'y entrer sans groupe complet.", fiab: O, source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"}
+    trajet:
+      points:
+        - [59.8, 69.0]   # 0 bout sud du chemin principal : départ supposé
+        - [59.8, 64.5]
+        - [59.8, 60.4]
+        - [64.1, 60.4]
+        - [64.1, 55.8]
+        - [64.1, 49.0]
+        - [57.0, 48.7]
+        - [50.0, 48.7]
+        - [50.0, 43.5]
+        - [50.0, 35.35]  # 9 poste de commandement A-4 : premier boss
+      consignes:
+        tous: "Un seul chemin, sans embranchement. Ce plan va jusqu'au premier boss ; le point de départ est supposé. Après chacun des deux premiers boss, une nouvelle carte prend la suite : un chemin, puis un boss tout au nord. D'après un guide, les ennemis ordinaires tirent des lignes droites ou posent des cercles au sol, autour d'eux ou sous un joueur : quittez la zone dès qu'elle s'allume. Contre les boss, toujours d'après un guide, chaque erreur vous fait subir plus de dégâts pendant deux minutes, et cela se cumule."
+        tank: "Prenez un groupe d'ennemis à la fois si c'est votre première visite. Dans la deuxième partie, les envahisseurs Lambda (Lambda Invader) vous frappent fort avec Roue (Wheel), que rien n'annonce au sol : surveillez leur incantation et protégez-vous."
+        soin: "Dans la deuxième partie, les envahisseurs Lambda (Lambda Invader) frappent fort le tank avec Roue (Wheel), que rien n'annonce au sol : gardez un soin prêt pour lui."
+      fiab: R
+      source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Proto-Oméga", en: "Proto-Omega"}
+        revelateur: true
+        salle: {x: 50.0, y: 35.35, cote: 8}
+        point: 9
+        phases: [un-moitie, un-avant-arriere, un-napalm, un-poussee, un-missiles, un-tank]
+      - id: arch-lambda
+        nom: {fr: "Arch-Lambda", en: "Arch-Lambda"}
+        # Salle ronde, rayon 24,4 % du recadrage.
+        salle: {x: 50.0, y: 35.35, cote: 8, carte: "u5d3/02"}
+        phases: [lambda-coups, lambda-charges, lambda-canon, lambda-marques]
+      - id: stigma-4
+        nom: {fr: "Stigma-4", en: "Stigma-4"}
+        salle: {x: 50.0, y: 35.35, cote: 8, carte: "u5d3/03"}
+        phases: [stigma-machine, stigma-dragon, stigma-poings, stigma-spirale, stigma-anneau, stigma-marche, stigma-rayon, stigma-double]
+
+phases:
+  un-moitie:
+    titre: "Des flèches d'un côté : passez de l'autre"
+    quand: "Dès le début, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Boss tourné vers le nord ; côté frappé : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 74.4, largeur: 24.4}
+      surs: [{x: 37, y: 50, r: 8}]
+      fleches: [[57, 66, 43, 66]]
+      roles: {tank: [[44, 36]], soin: [[31, 51]], dps: [[37, 43], [39, 58]]}
+    consignes:
+      tank: {long: "Salve d'obus latérale (Side Cannons) frappe toute une moitié de la salle, à gauche ou à droite du boss. Des flèches au sol montrent le côté touché : passez de l'autre. Gardez le boss immobile, tout le monde s'y retrouvera mieux. Après cette première attaque, le bord de la salle fait saigner : n'y marchez plus.", court: "Côté sans flèches, boss immobile"}
+      soin: {long: "Salve d'obus latérale (Side Cannons) frappe toute une moitié de la salle, à gauche ou à droite du boss. Des flèches au sol montrent le côté touché : passez de l'autre. Après cette première attaque, le bord de la salle fait saigner : n'y marchez plus.", court: "Du côté sans flèches"}
+      dps: {long: "Salve d'obus latérale (Side Cannons) frappe toute une moitié de la salle, à gauche ou à droite du boss. Des flèches au sol montrent le côté touché : passez de l'autre. Restez près du boss, vous aurez moins de chemin à faire. Après cette première attaque, le bord de la salle fait saigner : n'y marchez plus.", court: "Du côté sans flèches"}
+
+  un-avant-arriere:
+    titre: "Devant ou derrière : lisez le nom de l'attaque"
+    quand: "Après la première salve, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Exemple : Contre-salve arrière, boss tourné vers le nord.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 62.2, x2: 74.4, y2: 62.2, largeur: 24.4}
+      surs: [{x: 50, y: 36, r: 8}]
+      fleches: [[32, 60, 32, 44]]
+      roles: {tank: [[50, 34]], soin: [[69, 42]], dps: [[40, 37], [60, 37]]}
+    consignes:
+      tous: {long: "Cette fois, pas de flèches : c'est le nom de l'attaque qui dit où elle tombe. Contre-salve avant (Forward Interceptors) frappe toute la moitié devant le boss : allez derrière lui. Contre-salve arrière (Rear Interceptors) frappe toute la moitié derrière lui : allez devant. Partez dès que vous avez lu le nom : si vous attendez de voir la zone, il est souvent trop tard.", court: "Avant : derrière lui. Arrière : devant"}
+
+  un-napalm:
+    titre: "Trois marques roses : posez-les au bord"
+    quand: "Après la contre-salve"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Cercles de rayon 6 (7,3 %) ; joueurs marqués : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 33.5, y: 33.5, r: 7.3}
+        - {forme: cercle, x: 33.5, y: 66.5, r: 7.3}
+        - {forme: cercle, x: 66.5, y: 66.5, r: 7.3}
+      fleches: [[43, 43, 37, 37], [43, 57, 37, 63], [57, 57, 63, 63]]
+      roles: {tank: [[50, 38]], soin: [[33.5, 66.5]], dps: [[33.5, 33.5], [66.5, 66.5]]}
+    consignes:
+      tous: {long: "Missile au napalm (Chemical Missile) marque trois joueurs d'un cercle. Si vous en portez un, éloignez-vous du boss et des autres, près d'un coin mais sans marcher sur le bord qui fait saigner. Chaque cercle laisse une flaque brûlante. Gardez le milieu de la salle libre : une attaque qui repousse suit aussitôt. Sans marque, écartez-vous des joueurs marqués.", court: "Marqué : loin des autres, près d'un coin"}
+
+  un-poussee:
+    titre: "Regroupez-vous, puis tout le monde est repoussé"
+    quand: "Juste après les flaques"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Joueur marqué au centre, ici le soigneur. Poussée de 15 unités (18,3 %), mesure. Flaques : exemple.
+      boss: {x: 38, y: 50}
+      dangers:
+        - {forme: cercle, x: 33.5, y: 33.5, r: 7.3}
+        - {forme: cercle, x: 33.5, y: 66.5, r: 7.3}
+        - {forme: cercle, x: 66.5, y: 66.5, r: 7.3}
+      surs: [{x: 50, y: 50, r: 7.3}]
+      # Joueurs du côté du coin sans flaque (nord-est) : arrivées calculées vers (66, 34), (72, 42) et (58, 28).
+      fleches: [[56, 44, 66, 34]]
+      roles: {tank: [[53.5, 46.5]], soin: [[50, 50]], dps: [[55, 48.2], [51.8, 45]]}
+    consignes:
+      tous: {long: "Electric Slide pose une marque de regroupement sur un joueur, qui va au centre de la salle. Collez-vous à lui pour partager les dégâts : le boss lui saute dessus et tous les autres sont repoussés. Avant le choc, placez-vous pour n'avoir ni flaque ni bord de salle derrière vous : le mieux est de viser un coin sans flaque, où il y a le plus de place. Le joueur marqué, lui, ne bouge pas. Autre solution : annulez la poussée avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job.", court: "Groupés, sans flaque dans le dos"}
+
+  un-missiles:
+    titre: "Un missile vous suit : emmenez-le au loin"
+    quand: "Après la poussée, puis avec les marques roses"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Joueurs suivis : exemple, ici les deux DPS.
+      boss: {x: 50, y: 50}
+      objets: [{x: 30, y: 56, etiquette: "missile"}, {x: 70, y: 56, etiquette: "missile"}]
+      fleches: [[30, 38, 30, 29], [70, 38, 70, 29]]
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[30, 43], [70, 43]]}
+    consignes:
+      tous: {long: "Missile à tête chercheuse (Guided Missile) relie deux joueurs à un missile lent. Si c'est vous, courez le long du bord, sans marcher dessus, loin du groupe, jusqu'à ce qu'il explose tout seul. S'il touche quelqu'un, il le blesse. Il laisse une petite flaque brûlante, et la poussée peut revenir juste après. Plus tard, les missiles et les marques roses arrivent ensemble, suivis de la poussée : posez tout près du bord et gardez le centre libre.", court: "Fuyez-le le long du bord"}
+
+  un-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Cercle de rayon 5 (6,1 %), d'après les données.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cercle, x: 50, y: 37, r: 6.1}]
+      roles: {tank: [[50, 37]], soin: [[50, 65]], dps: [[40, 57], [60, 57]]}
+    consignes:
+      tank: {long: "Obus d'ypérite (Mustard Bomb) est un gros coup sur vous. Utilisez une action de protection pendant l'incantation, et restez à l'écart des autres : l'explosion déborde un peu autour de vous.", court: "Obus d'ypérite : protégez-vous"}
+      soin: {long: "Obus d'ypérite (Mustard Bomb) est un gros coup sur le tank : préparez un soin pour lui, sans vous coller à lui.", court: "Soignez le tank, restez à distance"}
+      dps: {long: "Obus d'ypérite (Mustard Bomb) vise le tank. Ne restez pas collé à lui et continuez d'attaquer.", court: "Loin du tank, continuez d'attaquer"}
+
+  lambda-coups:
+    titre: "Le coup sur le tank, et les dégâts sur tous"
+    quand: "Au début, puis entre les autres attaques"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 65]], dps: [[39, 57], [61, 57]]}
+    consignes:
+      tank: {long: "Roue (Wheel) ouvre le combat : c'est un gros coup sur vous, utilisez une action de protection. Flammes atomiques (Atomic Flame) frappe tout le groupe et ne s'évite pas.", court: "Roue : protégez-vous"}
+      soin: {long: "Roue (Wheel) est un gros coup sur le tank : préparez un soin. Flammes atomiques (Atomic Flame) frappe tout le groupe juste après les charges : soignez tout le monde, surtout ceux qui viennent d'être touchés.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Roue (Wheel) ne vise que le tank. Flammes atomiques (Atomic Flame) frappe tout le groupe et ne s'évite pas : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  lambda-charges:
+    titre: "Quatre charges : suivez-les jusqu'au bout"
+    quand: "Quand il revient au centre de la salle"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Trajet : exemple. Largeur des charges : 8 unités (9,8 %), mesure. Départ au centre.
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 66, y2: 35, largeur: 9.8}
+        - {forme: bande, x1: 66, y1: 35, x2: 58, y2: 70, largeur: 9.8}
+        - {forme: bande, x1: 58, y1: 70, x2: 31, y2: 62, largeur: 9.8}
+        - {forme: bande, x1: 31, y1: 62, x2: 38, y2: 37, largeur: 9.8}
+      objets: [{x: 66, y: 35, etiquette: "1"}, {x: 58, y: 70, etiquette: "2"}, {x: 31, y: 62, etiquette: "3"}, {x: 38, y: 37, etiquette: "4"}]
+      surs: [{x: 46.5, y: 37.5, r: 3.2}]
+    consignes:
+      tous: {long: "Assaut plasmique (Auto-mobile Assault Cannon) montre quatre lignes rouges, l'une après l'autre, puis les efface. Le boss suit ensuite ce trajet en quatre charges. Repérez surtout où finit la quatrième ligne : attendez juste à côté de ce point, hors du trajet. L'attaque suivante part de là, presque aussitôt. Si vous ne pouvez pas tout éviter, d'après un guide, mieux vaut prendre une charge que le tir qui suit.", court: "Attendez près du quatrième arrêt"}
+
+  lambda-canon:
+    titre: "Il se retourne : passez derrière lui"
+    quand: "Aussitôt après la quatrième charge"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Suite du schéma précédent : boss arrêté au point 4, tourné vers le centre.
+      boss: {x: 38, y: 37}
+      dangers: [{forme: cone, x: 38, y: 37, angle: 137, ouverture: 180, rayon: 42}]
+      # Joueurs non dessinés : la place manque derrière le boss.
+      surs: [{x: 33.4, y: 32.2, r: 3.2}, {x: 44, y: 28.5, r: 3.2}, {x: 29.5, y: 40.5, r: 3.2}]
+      fleches: [[48, 37, 45, 31.5]]
+    consignes:
+      tous: {long: "À la fin des charges, le boss se retourne vers le centre et tire Canon plasma (Wave Cannon) sur toute la moitié devant lui. Le seul abri est derrière lui, entre lui et le bord de la salle. Vous avez à peine le temps de bouger : il faut déjà être tout près de son point d'arrêt.", court: "Vite, dans son dos"}
+
+  lambda-marques:
+    titre: "Des points sur votre tête : trouvez les mêmes"
+    quand: "Après les dégâts sur tous"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Ligne large de 8 unités (9,8 %). Marques de 1 à 4 en partant du boss ; côté de chaque joueur : exemple.
+      boss: {x: 50, y: 25}
+      dangers: [{forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 9.8}]
+      objets: [{x: 50, y: 35, etiquette: "1"}, {x: 50, y: 47, etiquette: "2"}, {x: 50, y: 59, etiquette: "3"}, {x: 50, y: 70, etiquette: "4"}]
+      roles: {tank: [[61, 35]], soin: [[39, 47]], dps: [[61, 59], [39, 69]]}
+    consignes:
+      tous: {long: "Canon plasma longue portée (Auto-mobile Sniper Cannon) : le boss va au bord, au nord, et une ligne rouge traverse le milieu de la salle. Elle porte quatre marques, d'un à quatre points, comme les faces d'un dé. Chaque joueur reçoit une de ces marques au-dessus de la tête. Mettez-vous juste à côté de la même marque que la vôtre, mais hors de la ligne, car le boss va la parcourir. Chaque marque tire droit sur son joueur : ainsi, les tirs ne se croisent pas.", court: "À côté de votre marque, hors ligne"}
+
+  stigma-machine:
+    titre: "La grande machine : évitez, puis détruisez"
+    quand: "Premier appel de renforts"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Machine au sud, tournée vers le nord ; côté frappé : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 37.8, y1: 25.6, x2: 37.8, y2: 74.4, largeur: 24.4}
+      objets: [{x: 50, y: 69, etiquette: "machine"}]
+      surs: [{x: 64, y: 63, r: 8}]
+      roles: {tank: [[60, 69]], soin: [[70, 57]], dps: [[60, 58], [70, 68]]}
+    consignes:
+      tank: {long: "Appel de renforts (AI Takeover) fait venir une grande machine, qui ressemble au premier boss. Canon plasma expérimental frappe la moitié de la salle que montrent ses flèches : passez de l'autre côté. Puis attaquez-la : elle doit tomber avant la fin d'Auto-destruction (Self-destruct), qui blesse tout le groupe. Dans tout ce combat, le boss ne bouge pas et n'a pas de gros coup sur vous, d'après un guide. Le bord de la salle fait saigner.", court: "Côté sans flèches, puis détruisez-la"}
+      soin: {long: "Appel de renforts (AI Takeover) fait venir une grande machine, qui ressemble au premier boss. Canon plasma expérimental frappe la moitié de la salle que montrent ses flèches : passez de l'autre côté. Ensuite, aidez à la détruire : si Auto-destruction (Self-destruct) va au bout, tout le groupe est blessé et il faut le soigner. Le bord de la salle fait saigner.", court: "Côté sans flèches, puis détruisez-la"}
+      dps: {long: "Appel de renforts (AI Takeover) fait venir une grande machine, qui ressemble au premier boss. Canon plasma expérimental frappe la moitié de la salle que montrent ses flèches : passez de l'autre côté. Laissez alors le boss et attaquez-la : elle doit tomber avant la fin d'Auto-destruction (Self-destruct), qui blesse tout le groupe. Le bord de la salle fait saigner.", court: "Côté sans flèches, puis détruisez-la"}
+
+  stigma-dragon:
+    titre: "Le dragon : courez à côté de lui"
+    quand: "Deuxième appel de renforts"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Dragon à l'est : exemple. Cône de 120° d'après les données.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cone, x: 70, y: 50, angle: 270, ouverture: 120, rayon: 46}]
+      objets: [{x: 70, y: 50, etiquette: "dragon"}]
+      surs: [{x: 70, y: 39, r: 5}, {x: 70, y: 65, r: 5}]
+      fleches: [[52, 40, 64, 38]]
+      roles: {tank: [[66.5, 36]], soin: [[65.5, 66]], dps: [[73.8, 40], [73.8, 65]]}
+    consignes:
+      tous: {long: "Un dragon tombe du ciel à l'est ou à l'ouest : ne restez pas sous son point de chute. Courez ensuite tout près de lui, à son côté ou derrière. Son Souffle enflammé (Fire Breath) couvre un cône si large que, de loin, il est presque impossible à éviter. Puis attaquez-le tous : lui aussi se fait exploser avec Auto-destruction (Self-destruct) si vous tardez.", court: "Collé à son côté, puis tuez-le"}
+
+  stigma-poings:
+    titre: "Les poings volants : la rangée vide"
+    quand: "Troisième appel de renforts"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Huit rangées de 5 unités (6,1 %), six occupées. Côté de départ et rangées vides : exemple.
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 28.65, x2: 74.4, y2: 28.65, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 34.75, x2: 74.4, y2: 34.75, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 46.95, x2: 74.4, y2: 46.95, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 53.05, x2: 74.4, y2: 53.05, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 65.25, x2: 74.4, y2: 65.25, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 71.35, x2: 74.4, y2: 71.35, largeur: 6.1}
+      roles: {tank: [[42, 40.85]], soin: [[58, 59.15]], dps: [[58, 40.85], [42, 59.15]]}
+    consignes:
+      tous: {long: "Six poings mécaniques s'alignent le long d'un côté de la salle, à l'est ou à l'ouest. Ils vont la traverser tout droit : c'est Ruée (Rush). Tournez la caméra vers eux et cherchez une rangée sans poing. Les lignes au sol marquent huit rangées, dont deux restent libres d'après un guide. Placez-vous au milieu de l'une d'elles.", court: "Dans une rangée sans poing"}
+
+  stigma-spirale:
+    titre: "Il devient une spirale : éloignez-vous"
+    quand: "Après les trois appels de renforts"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Cercle de rayon 16 (19,5 %), d'après les données.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cercle, x: 50, y: 50, r: 19.5}]
+      surs: [{x: 69.5, y: 69.5, r: 4}, {x: 30.5, y: 30.5, r: 4}, {x: 69.5, y: 30.5, r: 4}, {x: 30.5, y: 69.5, r: 4}]
+      fleches: [[57, 57, 65, 65]]
+      roles: {tank: [[69.5, 30.5]], soin: [[30.5, 69.5]], dps: [[30.5, 30.5], [69.5, 69.5]]}
+    consignes:
+      tous: {long: "Le boss annonce une transformation, change de forme, puis frappe sans incantation et sans zone dessinée au sol : seule sa forme vous dit où. S'il s'étire en spirale, toute en hauteur, il frappe un grand cercle autour de lui. Éloignez-vous, par exemple vers un coin, sans toucher le bord qui fait saigner.", court: "Spirale : loin de lui"}
+
+  stigma-anneau:
+    titre: "Il devient un anneau : collez-vous à lui"
+    quand: "Après les trois appels de renforts"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Zone sûre de rayon 7 (8,5 %), mesure. Boss non dessiné : il est au centre, sous les joueurs.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 8.5, r_ext: 34}]
+      surs: [{x: 50, y: 50, r: 8.5}]
+      fleches: [[66, 66, 54, 54]]
+      roles: {tank: [[50, 44]], soin: [[50, 56]], dps: [[44, 50], [56, 50]]}
+    consignes:
+      tous: {long: "L'autre forme est un anneau. Cette fois, le boss frappe toute la salle sauf tout près de lui. Allez sous lui, au milieu de l'anneau. Là encore, aucune zone n'est dessinée au sol : regardez sa forme.", court: "Anneau : sous lui"}
+
+  stigma-marche:
+    titre: "Une flèche vous fera marcher malgré vous"
+    quand: "Après les deux formes, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Exemple avec l'anneau : chacun se fait ramener vers le boss. Distance de marche : environ 12 unités, calcul à partir d'une durée de 2 s.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 8.5, r_ext: 34}]
+      surs: [{x: 50, y: 50, r: 8.5}]
+      fleches: [[50, 36, 50, 46], [50, 64, 50, 54], [36, 50, 46, 50], [64, 50, 54, 50]]
+      roles: {tank: [[50, 33]], soin: [[50, 67]], dps: [[33, 50], [67, 50]]}
+    consignes:
+      tous: {long: "Piratage mental (Mindhack) blesse tout le groupe et donne à chacun un effet marqué d'une flèche : avancer, reculer, gauche ou droite. Au bout d'une dizaine de secondes, votre personnage marche tout seul dans ce sens. Juste après, le boss frappe selon sa forme. Regardez-la, puis tournez-vous pour être emmené au bon endroit : vers lui pour l'anneau, loin de lui pour la spirale, en gardant de la place avant le bord qui fait saigner. Avec la flèche « reculer », tournez le dos à cet endroit ; avec « gauche » ou « droite », mettez-le de ce côté-là. C'est le sens où regarde votre personnage qui compte, pas la caméra. Attaquer le fait pivoter : arrêtez d'attaquer le temps de vous placer.", court: "Stop, tournez-vous du bon côté"}
+
+  stigma-rayon:
+    titre: "Dégâts sur tous, et un saignement"
+    quand: "Plusieurs fois, à partir du milieu du combat"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 65]], dps: [[39, 57], [61, 57]]}
+    consignes:
+      tank: {long: "Rayon atomique (Atomic Ray) frappe tout le groupe et le fait saigner. On ne peut pas l'éviter : une protection de groupe aide le soigneur.", court: "Protégez le groupe"}
+      soin: {long: "Rayon atomique (Atomic Ray) frappe tout le groupe et le fait saigner. Soignez tout le monde. D'après un guide, Guérison (Esuna) retire le saignement.", court: "Soignez tout le groupe"}
+      dps: {long: "Rayon atomique (Atomic Ray) frappe tout le groupe et le fait saigner. On ne peut pas l'éviter : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  stigma-double:
+    titre: "Les poings et un renfort en même temps"
+    quand: "En fin de combat, en alternance avec la marche forcée"
+    fiab: V
+    source: "sources/game/instances-reve-electrique-de-stigma-4.md#stigma-normal"
+    schema:
+      # Exemple : poings et dragon à l'est. Le souffle arrive après les poings.
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 28.65, x2: 74.4, y2: 28.65, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 40.85, x2: 74.4, y2: 40.85, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 46.95, x2: 74.4, y2: 46.95, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 53.05, x2: 74.4, y2: 53.05, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 59.15, x2: 74.4, y2: 59.15, largeur: 6.1}
+        - {forme: bande, x1: 25.6, y1: 71.35, x2: 74.4, y2: 71.35, largeur: 6.1}
+      objets: [{x: 70, y: 50, etiquette: "dragon"}]
+      fleches: [[52, 34.75, 65, 34.75], [52, 65.25, 65, 65.25]]
+      roles: {tank: [[48, 34.75]], soin: [[48, 65.25]], dps: [[38, 34.75], [38, 65.25]]}
+    consignes:
+      tous: {long: "Appel de renforts polyvalents (Multi-AI Takeover) combine les six poings avec la machine ou le dragon. Les poings passent d'abord : trouvez une rangée vide. Tout de suite après, occupez-vous du renfort : le côté sans flèches pour la machine, tout contre son flanc pour le dragon. Cherchez-le des yeux pendant que vous attendez les poings. Détruisez-le ensuite avant qu'il n'explose. D'après un guide, la marche forcée peut arriver avant que la machine soit détruite : surveillez vos effets.", court: "Les poings d'abord, puis le renfort"}
