@@ -1,0 +1,373 @@
+# Poids lourds CCA - match 4 (AAC Heavyweight M4) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-4.md (match4-noms, match4-notes, match4-normal, match4-sadique).
+# SPOILERS : le nom du boss et celui de la dernière quête dévoilent l'histoire. Aucun texte de cette fiche ne les cite ;
+# plusieurs noms d'attaque, qui les trahissent, sont décrits sans être nommés (liste dans le fichier de sources, match4-noms).
+# Carte x6rc/01 (« Ring arcadien »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le ring est le rectangle clair au centre : x de 46.1 à 53.9, y de 47.1 à 52.9, soit 40 × 30 unités du jeu.
+# Avec le recadrage (x 50, y 50, côté 9), 1 unité = 2,17 % : x de 6.6 à 93.4, y de 17.45 à 82.55.
+# Les tailles des zones viennent de la feuille Action. Les places des joueurs sont indicatives.
+# La seconde partie du sadique se joue sur un ring rond (carte x6rc/02) : ses phases n'ont pas de schéma.
+brouillon: true
+slug: arcadion-poids-lourds-4
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1074
+    deblocage:
+      - texte: "Il faut avoir fini les deux premiers paliers de l'Arcadion en normal, poids mi-lourds puis poids lourds-légers : huit combats. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-noms"
+      - {quete: 70971}
+      - texte: "Suivez ensuite les quêtes de Yaana, dans les Locaux de la Société de l'Arcadion, et gagnez les matchs 1, 2 et 3 : chacun ouvre la suite. La dernière quête de la série ouvre ce combat ; son nom dévoile l'histoire, nous ne l'écrivons pas."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-noms"
+    boss:
+      - id: dernier
+        nom: {fr: "Lindwurm", en: "Lindwurm"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Les attaques de base"
+            phases: [n-degats, n-souffle, n-voracite, n-spirale, n-tanks, n-detonantes]
+          - titre: "Le sol qui s'effondre"
+            phases: [n-effondrement, n-lignes, n-projection, n-partage, n-cones]
+          - titre: "Les mêmes attaques, mélangées"
+            phases: [n-melange]
+          - titre: "Seconde partie"
+            phases: [n-frenesie]
+
+  sadique:
+    mission: 1075
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-noms"
+      - texte: "L'inscription passe par l'outil de raid (Raid Finder), pas par l'outil de mission : on y cherche ou on y amène un groupe de huit."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-notes"
+    boss:
+      - id: dernier
+        nom: {fr: "Lindwurm", en: "Lindwurm"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Première partie : le début"
+            phases: [s-regles, s-mortelle, s-cellules-1, s-cellules-2]
+          - titre: "Première partie : la fin"
+            phases: [s-cellules-3, s-tetes, s-cellules-4, s-abattoir, s-limite-1]
+          - titre: "Seconde partie : le début"
+            phases: [s-copies, s-coup-double, s-mimetiques, s-mutantes, s-sphere]
+          - titre: "Seconde partie : la fin"
+            phases: [s-reve, s-tours, s-reve-fin, s-limite-2]
+
+phases:
+  # --- normal
+  n-degats:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Le boss ouvre sur une attaque qui touche tout le groupe, sans esquive possible. Pulvérisation de chair (Splattershed), plus tard, est du même genre. Réduisez les dégâts si vous le pouvez. Le boss reste au bord nord et frappe les deux tanks à la fois. Le ring n'a pas de barrière : en tomber tue.", court: "Dégâts sur tous ; loin du vide"}
+      soin: {long: "Le boss ouvre sur une attaque qui touche tout le groupe, sans esquive possible. Pulvérisation de chair (Splattershed), plus tard, est du même genre et peut enlever environ la moitié de la vie d'un joueur qui n'est pas tank : soignez ou protégez avant qu'elle parte. Le ring n'a pas de barrière : en tomber tue.", court: "Dégâts sur tous : soignez avant"}
+      dps: {long: "Le boss ouvre sur une attaque qui touche tout le groupe, sans esquive possible. Pulvérisation de chair (Splattershed), plus tard, est du même genre ; les soigneurs s'en occupent. Le ring n'a pas de barrière : en tomber tue.", court: "Dégâts sur tous ; loin du vide"}
+
+  n-souffle:
+    titre: "Une moitié du ring"
+    quand: "Après Afflux de sang"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: bande, x1: 28.3, y1: 17.45, x2: 28.3, y2: 82.55, largeur: 43.4}
+      surs: [{x: 72, y: 50, r: 10}]
+    consignes:
+      tous: {long: "Afflux de sang (Bloodshed) : un des bras du boss gonfle et se termine par une gueule. Toute la moitié du ring de ce côté est frappée peu après, et la zone ne s'affiche qu'au dernier moment. Regardez le bras et passez de l'autre côté sans attendre. Schéma : exemple où l'ouest est frappé.", court: "À l'opposé du bras gonflé"}
+
+  n-voracite:
+    titre: "La gueule qui s'allonge, puis trois amas"
+    quand: "Juste après la moitié du ring"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "Voracité putride (Ravenous Reach) : le bras s'allonge vers un côté du ring, puis la gueule se retourne et frappe devant elle dans un très large cône. Allez du côté où se trouve la gueule et passez derrière elle. Le bras laisse ensuite trois amas au sol : ils grossissent, puis explosent en très grands cercles. Éloignez-vous des trois.", court: "Derrière la gueule, puis loin des amas"}
+
+  n-spirale:
+    titre: "Enfermés au centre, une seule sortie"
+    quand: "Spirale cruelle, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 28.2}
+    consignes:
+      tous: {long: "Spirale cruelle (Cruel Coil) attire tout le monde au centre et vous immobilise quelques secondes. Le boss vous encercle et ne laisse qu'une ouverture, qui avance d'un quart de tour à chaque rotation. La première est presque impossible à atteindre : visez la suivante et sortez du cercle dès qu'elle arrive. Si le boss vous heurte en tournant, il vous repousse au centre. Après trois rotations, tous ceux qui sont encore dans le cercle meurent. Les fois suivantes, il y a une rotation de moins : sortez encore plus vite. Schéma : le cercle mortel.", court: "Sortez par la 2e ouverture"}
+
+  n-tanks:
+    titre: "Le gros coup sur les deux tanks"
+    quand: "Après la spirale"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: cercle, x: 22, y: 36, r: 13}
+        - {forme: cercle, x: 78, y: 36, r: 13}
+      roles: {tank: [[22, 36], [78, 36]], soin: [[44, 62], [56, 62]], dps: [[38, 72], [46, 72], [54, 72], [62, 72]]}
+    consignes:
+      tank: {long: "Explosion viscérale (Visceral Burst) frappe fort les deux tanks, chacun dans un cercle. Écartez-vous l'un de l'autre et du groupe, et utilisez une réduction de dégâts.", court: "Tanks écartés, réduction de dégâts"}
+      soin: {long: "Explosion viscérale (Visceral Burst) frappe fort les deux tanks, chacun dans un cercle. Restez loin d'eux et remontez leur vie.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Explosion viscérale (Visceral Burst) frappe fort les deux tanks, chacun dans un cercle. Restez loin d'eux.", court: "Restez loin des deux tanks"}
+
+  n-detonantes:
+    titre: "Une explosion à retardement sur chacun"
+    quand: "Premières Cellules parasites"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Cellules parasites (Grotesquerie) donne à chacun l'effet Cellules détonantes, un compte à rebours d'une trentaine de secondes. Entre-temps, le boss refait la gueule qui s'allonge et les trois amas : esquivez-les d'abord. Un cercle apparaît sur vous dans les dernières secondes : écartez-vous alors les uns des autres.", court: "Esquivez, puis écartez-vous"}
+      soin: {long: "Cellules parasites (Grotesquerie) donne à chacun l'effet Cellules détonantes, un compte à rebours d'une trentaine de secondes. Entre-temps, le boss refait la gueule qui s'allonge et les trois amas : esquivez-les d'abord. Un cercle apparaît sur vous dans les dernières secondes : écartez-vous alors les uns des autres. Soignez tout de suite après : Pulvérisation de chair (Splattershed) suit de près.", court: "Écartez-vous, puis soignez vite"}
+      dps: {long: "Cellules parasites (Grotesquerie) donne à chacun l'effet Cellules détonantes, un compte à rebours d'une trentaine de secondes. Entre-temps, le boss refait la gueule qui s'allonge et les trois amas : esquivez-les d'abord. Un cercle apparaît sur vous dans les dernières secondes : écartez-vous alors les uns des autres.", court: "Esquivez, puis écartez-vous"}
+
+  n-effondrement:
+    titre: "Des morceaux du ring disparaissent"
+    quand: "Après Pulvérisation de chair"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 17.45, x2: 17.45, y2: 50, largeur: 21.7}
+        - {forme: bande, x1: 60.85, y1: 17.45, x2: 60.85, y2: 50, largeur: 21.7}
+        - {forme: bande, x1: 39.15, y1: 50, x2: 39.15, y2: 82.55, largeur: 21.7}
+        - {forme: bande, x1: 82.55, y1: 50, x2: 82.55, y2: 82.55, largeur: 21.7}
+      surs: [{x: 39.15, y: 34, r: 6}, {x: 82.55, y: 34, r: 6}, {x: 17.45, y: 66, r: 6}, {x: 60.85, y: 66, r: 6}]
+    consignes:
+      tous: {long: "Fission sauvage (Feral Fission) : des séries de petits cercles apparaissent au sol, et les bras du boss surgissent à ces endroits. Effondrement brutal (Bring Down the House) détruit ensuite ces morceaux du ring, et tue ceux qui s'y trouvent. Placez-vous sur un morceau sans cercle et n'en bougez plus : il reste quatre rectangles séparés, et vous ne pouvez plus sauter de l'un à l'autre. Une bande est-ouest revient peu après au milieu et les relie. Schéma : exemple, les morceaux détruits peuvent changer.", court: "Sur un morceau sans cercle, sans bouger"}
+
+  n-lignes:
+    titre: "Deux bandes frappées, puis un cercle sur chacun"
+    quand: "Dès que le milieu du ring revient"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 17.45, x2: 17.45, y2: 82.55, largeur: 21.7}
+        - {forme: bande, x1: 60.85, y1: 17.45, x2: 60.85, y2: 82.55, largeur: 21.7}
+    consignes:
+      tous: {long: "Deux gueules se dressent au nord ou au sud, chacune face à une des quatre bandes du ring, et frappent toute sa longueur. Passez par le milieu pour rejoindre une bande libre. Aussitôt après, Pestilence larguée (Venomous Scourge) pose un cercle sur chaque joueur : écartez-vous les uns des autres, sans tomber. Schéma : exemple, les deux bandes visées changent ; il ne montre pas les trous du ring, qui sont toujours là.", court: "Bande sans gueule, puis écartez-vous"}
+
+  n-projection:
+    titre: "Une flèche vous projette"
+    quand: "Cellules parasites suivantes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "Cellules parasites (Grotesquerie) vous donne deux effets. Le premier, Cellules déflagrantes, dure 7 secondes : des flèches au sol, vers l'avant ou vers l'arrière de votre personnage, montrent où vous serez projeté, à environ la moitié de la longueur du ring. Tournez-vous pour qu'elles suivent le sol et non le vide. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annule la projection. Le second effet, un cône, attend encore environ 25 secondes.", court: "Flèches vers le sol, pas vers le vide"}
+
+  n-partage:
+    titre: "Ensemble derrière la gueule"
+    quand: "Juste après la projection"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tank: {long: "Un joueur, d'ordinaire un soigneur, porte un coup à partager, pendant que Voracité putride (Ravenous Reach) revient. Allez derrière la gueule et serrez-vous tous sur lui. Le ring redevient entier, puis trois amas explosent : éloignez-vous-en.", court: "Tous groupés derrière la gueule"}
+      soin: {long: "Un joueur, d'ordinaire l'un des soigneurs, porte un coup à partager, pendant que Voracité putride (Ravenous Reach) revient. Si c'est vous, allez derrière la gueule sans tarder : le groupe se serre sur vous. Soignez ensuite. Le ring redevient entier, puis trois amas explosent : éloignez-vous-en.", court: "Groupés derrière la gueule, soignez"}
+      dps: {long: "Un joueur, d'ordinaire un soigneur, porte un coup à partager, pendant que Voracité putride (Ravenous Reach) revient. Allez derrière la gueule et serrez-vous tous sur lui. Le ring redevient entier, puis trois amas explosent : éloignez-vous-en.", court: "Tous groupés derrière la gueule"}
+
+  n-cones:
+    titre: "Le cône qui part de vous"
+    quand: "À la fin du second effet"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "L'amas accroché à votre personnage va lancer un cône étroit : devant, derrière, à gauche ou à droite de vous. La zone s'affiche quelques secondes avant. Allez près d'un bord et tournez-vous pour que le cône parte vers l'extérieur, sans toucher personne.", court: "Au bord, cône vers l'extérieur"}
+
+  n-melange:
+    titre: "Les attaques connues, combinées"
+    quand: "Jusqu'à la fin de la première barre de vie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    consignes:
+      tous: {long: "Le boss recommence, avec des combinaisons. Projection et amas : orientez vos flèches vers un endroit sans amas. Vient ensuite, selon votre effet, une explosion autour de vous ou un cône : écartez-vous, ou tournez-le vers l'extérieur. Moitié du ring et amas : changez de côté en vous tenant loin d'eux. Puis tout reprend à partir du sol qui s'effondre.", court: "Flèches vers un endroit sans amas"}
+
+  n-frenesie:
+    titre: "Cinq bandes, puis presque tout le ring"
+    quand: "Quand la première barre de vie est vide"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 12}
+      dangers:
+        - {forme: bande, x1: 44.6, y1: 17.45, x2: 44.6, y2: 82.55, largeur: 75.9}
+      surs: [{x: 88, y: 50, r: 5}]
+    consignes:
+      tank: {long: "Le combat continue avec une nouvelle barre de vie, plus courte. Frénésie cellulaire (Mindless Flesh) frappe une à une les cinq bandes du ring. Un cercle apparaît aussi sur chaque joueur : esquivez en vous écartant. Regardez alors le bras chargé de vert : il frappe presque tout le ring, et seul le bord opposé est sûr. Pulvérisation de chair (Splattershed) suit, puis tout recommence jusqu'à la victoire. Schéma : le dernier coup, venu de l'ouest.", court: "Écartés, puis au bord opposé au bras"}
+      soin: {long: "Le combat continue avec une nouvelle barre de vie, plus courte. Frénésie cellulaire (Mindless Flesh) frappe une à une les cinq bandes du ring. Un cercle apparaît aussi sur chaque joueur : esquivez en vous écartant. Regardez alors le bras chargé de vert : il frappe presque tout le ring, et seul le bord opposé est sûr. Pulvérisation de chair (Splattershed) touche ensuite tout le groupe : soignez, puis tout recommence jusqu'à la victoire. Schéma : le dernier coup, venu de l'ouest.", court: "Bord opposé au bras, puis soignez"}
+      dps: {long: "Le combat continue avec une nouvelle barre de vie, plus courte. Frénésie cellulaire (Mindless Flesh) frappe une à une les cinq bandes du ring. Un cercle apparaît aussi sur chaque joueur : esquivez en vous écartant. Regardez alors le bras chargé de vert : il frappe presque tout le ring, et seul le bord opposé est sûr. Pulvérisation de chair (Splattershed) suit, puis tout recommence jusqu'à la victoire. Schéma : le dernier coup, venu de l'ouest.", court: "Écartés, puis au bord opposé au bras"}
+
+  # --- sadique
+  s-regles:
+    titre: "Deux combats à la suite"
+    quand: "Avant de commencer"
+    fiab: R
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Ce combat est très difficile : venez avec un groupe préparé, réparti d'avance en deux équipes de quatre (un tank, un soigneur, deux DPS), avec une place fixe pour chacun. Il se joue en deux parties, chacune avec sa limite de temps. Une défaite dans la seconde ramène au début de la seconde, pas au tout début. Les attaques sur tout le groupe tuent si personne ne réduit les dégâts. L'Écho, un bonus de 17 % aux PV, aux dégâts et aux soins depuis le patch 7.58, aide dès le départ.", court: "2 équipes de 4, places fixes"}
+
+  s-mortelle:
+    titre: "Huit boules, deux par deux"
+    quand: "Au début, puis avant Abattoir"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Pestilence mortelle (Mortal Slayer) : quatre boules apparaissent de chaque côté du boss, deux par deux. Chacune frappe, dans l'ordre d'apparition, le joueur le plus proche de son côté. Les deux violettes sont pour vous, une par tank, avec une réduction de dégâts ; elles sont toujours du même côté. Selon la méthode du groupe, un tank échange sa place avec un DPS à distance, ou les tanks et les soigneurs prennent ensemble ce côté. Approchez à votre tour, encaissez, puis sortez sur le côté.", court: "Une boule violette par tank"}
+      soin: {long: "Pestilence mortelle (Mortal Slayer) : quatre boules apparaissent de chaque côté du boss, deux par deux. Chacune frappe, dans l'ordre d'apparition, le joueur le plus proche de son côté. Les six vertes sont pour les soigneurs et les DPS, une seule par personne, dans un ordre fixé d'avance. Approchez à votre tour, encaissez, puis sortez sur le côté.", court: "Une boule verte chacun, dans l'ordre"}
+      dps: {long: "Pestilence mortelle (Mortal Slayer) : quatre boules apparaissent de chaque côté du boss, deux par deux. Chacune frappe, dans l'ordre d'apparition, le joueur le plus proche de son côté. Les six vertes sont pour les soigneurs et les DPS, une seule par personne, dans un ordre fixé d'avance. Les deux violettes sont du même côté : selon la méthode du groupe, un DPS à distance échange sa place avec un tank, ou les DPS prennent ensemble l'autre côté. Approchez à votre tour, encaissez, puis sortez sur le côté.", court: "Une boule verte chacun, dans l'ordre"}
+
+  s-cellules-1:
+    titre: "Cône pour tous, partage ou écart"
+    quand: "Premières Cellules parasites"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Cellules parasites (Grotesquerie) : chacun porte un cône. En plus, un groupe (tanks et soigneurs, ou DPS) doit s'écarter, et l'autre se serrer à quatre. Posez ensemble quatre cercles au sol en partant du nord-ouest, puis allez du côté de la gueule : ceux qui partagent dans le coin, les autres étalés, cônes loin de tous. Ensuite, des amas explosent et Explosion viscérale (Visceral Burst) vous vise : partez à deux dans la zone sûre opposée au groupe.", court: "Côté gueule, puis tanks à l'opposé"}
+      soin: {long: "Cellules parasites (Grotesquerie) : chacun porte un cône. En plus, un groupe (tanks et soigneurs, ou DPS) doit s'écarter, et l'autre se serrer à quatre. Posez ensemble quatre cercles au sol en partant du nord-ouest, puis allez du côté de la gueule : ceux qui partagent dans le coin, les autres étalés, cônes loin de tous. Ensuite, des amas explosent et un soigneur porte un coup à partager : restez avec les DPS dans la zone sûre, les tanks vont à l'opposé.", court: "Côté gueule, puis partage avec les DPS"}
+      dps: {long: "Cellules parasites (Grotesquerie) : chacun porte un cône. En plus, un groupe (tanks et soigneurs, ou DPS) doit s'écarter, et l'autre se serrer à quatre. Posez ensemble quatre cercles au sol en partant du nord-ouest, puis allez du côté de la gueule : ceux qui partagent dans le coin, les autres étalés, cônes loin de tous. Ensuite, des amas explosent et un soigneur porte un coup à partager : rejoignez-le, pendant que les tanks vont à l'opposé.", court: "Côté gueule, puis partage au soigneur"}
+
+  s-cellules-2:
+    titre: "Liens à rompre, tours à prendre"
+    quand: "Pendant Spirale cruelle"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Chacun reçoit une lettre, alpha ou bêta, et un numéro de 1 à 4. Retenez où tombent quatre cercles au sol, et dans quel ordre. Spirale cruelle (Cruel Coil) enferme ensuite le groupe au centre. À chaque rotation, un alpha et un bêta du même numéro sont liés : l'alpha sort par l'ouverture, le bêta part à l'opposé sans sortir, et le lien se rompt. Un cercle sans marque au sol explose alors sur chacun des deux : loin des autres, et personne devant la sortie. Des tours naissent là où étaient les cercles (pour les alphas) et là où les bêtas ont rompu leur lien (pour les bêtas). Les liens se rompent dans l'ordre des numéros. Les joueurs 3 prennent les premières tours, puis les 4, les 1 et les 2. Sortez avant la dernière rotation.", court: "Liens : 1-2-3-4. Tours : joueurs 3-4-1-2"}
+
+  s-cellules-3:
+    titre: "Une tour pour un autre joueur"
+    quand: "Quand le ring se brise"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "L'amas que vous portez pointe vers le nord, l'est, le sud ou l'ouest, et ne tourne pas avec vous. Il fera naître une tour dans cette direction : placez-vous du côté opposé, pour qu'il pointe vers le centre. Le ring se brise en quatre plateformes, en croix ou en X. Si c'est en X, décalez-vous d'un cran dans le sens des aiguilles d'une montre. Vous êtes deux par plateforme, à des places fixées d'avance : chacun prend la tour envoyée par un autre. Une tour vide met presque toujours fin à l'essai.", court: "Amas vers le centre, 2 par plateforme"}
+
+  s-tetes:
+    titre: "Les gueules à l'est et à l'ouest"
+    quand: "Juste après les tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Pestilence fractionnée (Split Scourge) : deux gueules, une à l'est et une à l'ouest, frappent chacune le joueur le plus proche dans une large bande. Un tank devant chaque gueule, avec une grosse réduction de dégâts ou une invulnérabilité. Aussitôt après, trois joueurs de chaque côté reçoivent un cercle : retirez-vous vers le centre de la plateforme pour les laisser s'écarter.", court: "Devant la gueule, puis vers le centre"}
+      soin: {long: "Pestilence fractionnée (Split Scourge) : deux gueules, une à l'est et une à l'ouest, frappent chacune le joueur le plus proche dans une large bande. Laissez les tanks devant. Aussitôt après, trois joueurs de chaque côté reçoivent un cercle : vous en êtes, écartez-vous des autres et du tank.", court: "Laissez le tank devant, écartez-vous"}
+      dps: {long: "Pestilence fractionnée (Split Scourge) : deux gueules, une à l'est et une à l'ouest, frappent chacune le joueur le plus proche dans une large bande. Laissez les tanks devant. Aussitôt après, trois joueurs de chaque côté reçoivent un cercle : vous en êtes, écartez-vous des autres et du tank.", court: "Laissez le tank devant, écartez-vous"}
+
+  s-cellules-4:
+    titre: "Se faire toucher, ou surtout pas"
+    quand: "Dernières Cellules parasites"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Posez ensemble cinq cercles au sol, en partant de l'ouest ou du nord-ouest. Regardez votre effet. Cellules létales (Rotting Flesh), violet : il faut être touché par Voracité putride (Ravenous Reach), c'est ce qui vous en libère. Cellules détonantes, jaune : restez hors de cette zone. Écartez-vous dans les deux cas. Revenez ensuite au centre : chacun est lié à un joueur de l'autre groupe. Tanks et soigneurs partent à l'ouest, DPS à l'est, pour rompre les liens sans vous toucher ; puis fuyez les amas.", court: "Violet : dans le cône. Jaune : dehors"}
+
+  s-abattoir:
+    titre: "Trois séries rapides"
+    quand: "Fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Abattoir (Slaughtershed) blesse tout le groupe : réduisez les dégâts. Un groupe s'écarte, l'autre partage : au nord-est et au nord-ouest, le petit espace sans amas est pour le partage, le grand pour l'écart. Regardez en même temps quel bras pousse en premier. Bras à gueule : allez à l'opposé du premier, puis traversez dès que le coup est parti. Bras ordinaire : allez vite du côté du premier, au nord, près du bord ; il vous pousse vers l'autre côté, puis le second bras vous renvoie. Mal placé, vous risquez de tomber. Portée de bras (Arm's Length) annule la poussée, mais couvre difficilement les deux. Le tout trois fois.", court: "Écart ou partage, puis lisez les bras"}
+      soin: {long: "Abattoir (Slaughtershed) blesse tout le groupe : remontez vite la vie de chacun, car la suite ne laisse pas de répit. Un groupe s'écarte, l'autre partage : au nord-est et au nord-ouest, le petit espace sans amas est pour le partage, le grand pour l'écart. Regardez en même temps quel bras pousse en premier. Bras à gueule : allez à l'opposé du premier, puis traversez dès que le coup est parti. Bras ordinaire : allez vite du côté du premier, au nord, près du bord ; il vous pousse vers l'autre côté, puis le second bras vous renvoie. Mal placé, vous risquez de tomber. Stoïcisme (Surecast) annule la poussée, mais couvre difficilement les deux. Le tout trois fois.", court: "Soignez vite, puis lisez les bras"}
+      dps: {long: "Abattoir (Slaughtershed) blesse tout le groupe. Un groupe s'écarte, l'autre partage : au nord-est et au nord-ouest, le petit espace sans amas est pour le partage, le grand pour l'écart. Regardez en même temps quel bras pousse en premier. Bras à gueule : allez à l'opposé du premier, puis traversez dès que le coup est parti. Bras ordinaire : allez vite du côté du premier, au nord, près du bord ; il vous pousse vers l'autre côté, puis le second bras vous renvoie. Mal placé, vous risquez de tomber. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annule la poussée, mais couvre difficilement les deux. Le tout trois fois.", court: "Écart ou partage, puis lisez les bras"}
+
+  s-limite-1:
+    titre: "La limite de la première partie"
+    quand: "Après le troisième Abattoir"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Le boss lance une dernière attaque, qui met tout le groupe à terre un peu après la septième minute. Sa vie doit être presque à zéro avant la fin de l'incantation. Même si vous y arrivez, le coup blesse encore : gardez des soins et une réduction de dégâts.", court: "Boss presque à 0 avant 7 minutes"}
+
+  s-copies:
+    titre: "Jamais deux fois le même élément"
+    quand: "Réplication, au début"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Le ring est maintenant rond, et son bord est mortel. La partie s'ouvre sur Enfer arcadien (Arcadia Aflame), de très gros dégâts sur tous, à réduire. Réplication (Replication) : quatre copies du boss attaquent. Placez-vous par deux, entre les points cardinaux, hors des cônes. Une copie lance un coup de feu à partager à deux, une autre des cercles de ténèbres à prendre seul. Passez ensuite dans le dos du boss, qui frappe devant lui. Les copies deviennent huit et recommencent : ceux qui ont pris les ténèbres prennent le feu, tous les autres prennent les ténèbres. Deux fois le même tue.", court: "Ténèbres puis feu, sinon ténèbres"}
+
+  s-coup-double:
+    titre: "Trois coups pour les tanks"
+    quand: "Double coup de pied, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Double coup de pied (Double Sobat) : le premier en inimitié encaisse un très gros coup, devant le boss ; une invulnérabilité convient bien, à tour de rôle entre les deux tanks. Le boss pivote et frappe encore tout devant lui : passez dans son dos. Un grand cercle tombe enfin sur chacun des deux tanks : allez là où il vient de frapper, loin l'un de l'autre.", court: "1er tank invulnérable, puis écartés"}
+      soin: {long: "Double coup de pied (Double Sobat) : le boss frappe le tank devant lui, pivote, et frappe encore tout devant lui. Restez dans son dos les deux fois. Un grand cercle tombe enfin sur chacun des deux tanks : ne les suivez pas, et remontez leur vie.", court: "Dans le dos du boss, loin des tanks"}
+      dps: {long: "Double coup de pied (Double Sobat) : le boss frappe le tank devant lui, pivote, et frappe encore tout devant lui. Restez dans son dos les deux fois. Un grand cercle tombe enfin sur chacun des deux tanks : ne les suivez pas.", court: "Dans le dos du boss, loin des tanks"}
+
+  s-mimetiques:
+    titre: "Votre copie refera votre attaque"
+    quand: "Cellules mimétiques"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Cellules mimétiques (Staging) crée une copie de chaque joueur. Six copies du boss proposent ensuite chacune un lien : cône, très grand cercle ou coup à partager. Le boss en propose un septième : il saute sur celui qui le prend. Le joueur sans lien porte lui aussi un grand cercle. Votre copie refait plus tard votre attaque, à sa place. Grands cercles au bord, loin de tous ; partages groupés ; cônes tournés vers l'extérieur. Il existe plusieurs méthodes pour choisir son lien : mettez-vous d'accord sur une seule.", court: "Votre lien selon le plan du groupe"}
+
+  s-mutantes:
+    titre: "Être touché, ou ne pas l'être"
+    quand: "Cellules mutantes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Cellules mutantes (Mutating Cells) donne un effet à chacun. Alpha : ne subissez aucun dégât avant la fin du compte à rebours, pas même une attaque simple du boss. Bêta : il faut en subir. Le tank bêta prend donc le boss avec Provocation (Provoke). Les effets s'inversent ensuite : changez de tank une seconde fois.", court: "Le tank bêta prend le boss"}
+      soin: {long: "Cellules mutantes (Mutating Cells) donne un effet à chacun. Alpha : ne subissez aucun dégât avant la fin du compte à rebours. Bêta : il faut en subir. Les effets s'inversent ensuite : relisez le vôtre.", court: "Alpha : aucun dégât. Bêta : un coup"}
+      dps: {long: "Cellules mutantes (Mutating Cells) donne un effet à chacun. Alpha : ne subissez aucun dégât avant la fin du compte à rebours. Bêta : il faut en subir. Les effets s'inversent ensuite : relisez le vôtre.", court: "Alpha : aucun dégât. Bêta : un coup"}
+
+  s-sphere:
+    titre: "Les formes attirées par deux sphères"
+    quand: "Pendant les Cellules mutantes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Sphère de mana (Blood Mana) : des formes de couleur glissent vers deux sphères, à l'est et à l'ouest. Chaque forme annonce une attaque. D'un côté, elles sont à égale distance de la sphère ; de l'autre, deux sont plus proches. Repérez ces deux-là : les bêtas touchent les mêmes du côté régulier, pour les retarder, le tank au nord, les trois autres au sud. Le choc blesse autour : les alphas restent loin. Allez ensuite au nord ou au sud de la sphère qui a avalé en premier la verte et l'orange, puis passez à l'autre sphère après l'explosion. Enfin, lisez l'attaque. Outre-monde : proche (Netherworld Near) : les nouveaux bêtas sous le boss, les alphas loin. Outre-monde : éloigné (Netherworld Far) : l'inverse.", court: "Bêtas : 2 formes. Puis proche ou loin"}
+
+  s-reve:
+    titre: "Retenir ce qui viendra plus tard"
+    quand: "Rêve arcadien, la grande épreuve"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Rêve arcadien (Idyllic Dream) frappe tout le groupe très fort, puis lance une épreuve de plus de trois minutes. Projection mentale (Twisted Vision) fait passer d'un décor à l'autre et met les attaques en attente. Retenez quatre choses : si les copies des joueurs sont apparues d'abord en croix ou en X ; les zones sûres des trois copies du boss ; si la première paire suivante donne un grand cercle ou un partage ; la tour au sol que vous prendrez. Notez-les dans une macro de groupe. Grands cercles et partages alternent ensuite, deux fois chacun : cercles loin de tous, partages groupés.", court: "Retenez : croix ou X, zones, tour au sol"}
+
+  s-tours:
+    titre: "Quatre tours par plateforme"
+    quand: "Dans le décor coupé en deux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Une attaque sur tout le groupe coupe le ring en deux plateformes. Une équipe sur chacune, une tour par joueur. Ténèbres : orientez le rayon vers l'extérieur. Vent : placez-vous du côté de l'autre plateforme, vous y serez projeté. Feu : ne bougez plus du tout tant que l'effet dure ; attaquez, mais sans action qui vous déplace. Terre : quittez la tour aussitôt. Si vous avez été touché par Merveilles de l'inconnu (Arcadian Arcanum), ne prenez ni ténèbres ni vent : échangez avec votre voisin. Les joueurs des tours de feu et de terre attirent ensuite les cônes de ceux des deux autres.", court: "Feu : immobile. Terre : sortez"}
+      soin: {long: "Une attaque sur tout le groupe coupe le ring en deux plateformes. Une équipe sur chacune, une tour par joueur. Ténèbres : orientez le rayon vers l'extérieur. Vent : placez-vous du côté de l'autre plateforme, vous y serez projeté. Feu : ne bougez plus du tout tant que l'effet dure ; soignez sur place. Terre : quittez la tour aussitôt. Si vous avez été touché par Merveilles de l'inconnu (Arcadian Arcanum), ne prenez ni ténèbres ni vent : échangez avec votre voisin. Les tours de ténèbres donnent Glas (Doom), mortel : retirez-le tout de suite avec Guérison (Esuna), un joueur par soigneur. Les joueurs des tours de feu et de terre attirent ensuite les cônes de ceux des deux autres.", court: "Guérison sur Glas, tout de suite"}
+      dps: {long: "Une attaque sur tout le groupe coupe le ring en deux plateformes. Une équipe sur chacune, une tour par joueur. Ténèbres : orientez le rayon vers l'extérieur. Vent : placez-vous du côté de l'autre plateforme, vous y serez projeté. Feu : ne bougez plus du tout tant que l'effet dure ; attaquez, mais sans action qui vous déplace. Terre : quittez la tour aussitôt. Si vous avez été touché par Merveilles de l'inconnu (Arcadian Arcanum), ne prenez ni ténèbres ni vent : échangez avec votre voisin. Les joueurs des tours de feu et de terre attirent ensuite les cônes de ceux des deux autres.", court: "Feu : immobile. Terre : sortez"}
+
+  s-reve-fin:
+    titre: "Ce que vous avez retenu arrive"
+    quand: "Fin du Rêve arcadien"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Rupture spatiale (Temporal Curtain) : une copie du boss entre dans une faille, les deux autres sautent chacune sur une plateforme. Retenez laquelle part, et la plateforme où ne saute pas la copie qui frappe en cercle autour d'elle. Les copies des joueurs agissent ensuite en deux fois, croix puis X ou l'inverse, selon ce que vous avez retenu : groupez-vous sur les partages, loin des grands cercles. Entre les deux, allez sur la plateforme retenue et esquivez le cône. À la fin, la copie partie dans la faille revient : même esquive qu'au début.", court: "Partages groupés, plateforme sûre"}
+
+  s-limite-2:
+    titre: "La limite de la seconde partie"
+    quand: "Après le Rêve arcadien"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Un dernier Double coup de pied (Double Sobat) tombe sur les tanks : gardez une invulnérabilité. Enfer arcadien (Arcadian Hell) touche ensuite tout le groupe, cette fois deux fois de suite et de plus en plus fort : réduisez les dégâts. Le troisième met tout le monde à terre, un peu après la neuvième minute de cette partie. Le boss doit être vaincu avant.", court: "Boss vaincu avant 9 minutes"}
+      soin: {long: "Enfer arcadien (Arcadian Hell) touche tout le groupe, cette fois deux fois de suite et de plus en plus fort : gardez vos meilleures protections pour ce moment. Le troisième met tout le monde à terre, un peu après la neuvième minute de cette partie. Le boss doit être vaincu avant.", court: "Gardez vos protections pour la fin"}
+      dps: {long: "Enfer arcadien (Arcadian Hell) touche tout le groupe, cette fois deux fois de suite et de plus en plus fort. Le troisième met tout le monde à terre, un peu après la neuvième minute de cette partie. Le boss doit être vaincu avant : gardez de quoi frapper fort pour la fin.", court: "Boss vaincu avant 9 minutes"}
