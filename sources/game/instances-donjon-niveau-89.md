@@ -98,7 +98,7 @@ Premier boss :
 
 - Coup sur tous (Action 25672) et gros coup sur le tank (25673) `[V]` (les six). En ouverture, dans cet ordre `[R]` (Gamer Guides). Le coup sur le tank frappe aussi en cône devant le boss `[V]` (Prima Games ; forme : Action 25673). Ouverture de 120° `[R]` (calcul de BossMod ; son commentaire dit 90°).
 - Bras (25666 à 25668) : deux brillent, un devant et un derrière, en diagonale ; chacun frappe un quart `[V]` (CGW, Gamer Guides ; les six pour le principe). Se mettre sous un bras éteint `[V]` (CGW, Thonky, Gamer Guides). Recommence avec les deux autres `[V]` (Thonky : parfois ; Gamer Guides). Reliefs du sol `[V]` (Thonky, Prima Games).
-- Lignes (25669 à 25671) : huit directions `[V]` (CGW, Gamer Guides, Game8 ; Prima Games en compte quatre, qui traversent la salle), retour une dizaine de secondes plus tard `[V]` (CGW, Gamer Guides), presque sans marque `[V]` (CGW, Thonky). Rester où l'on était `[R]` (Thonky).
+- Lignes (25669 à 25671) : huit directions `[V]` (CGW, Gamer Guides, Game8 ; Prima Games en compte quatre, qui traversent la salle), retour une dizaine de secondes plus tard `[V]` (CGW, Gamer Guides), presque sans marque `[V]` (CGW, Thonky). Rester où l'on était `[R]` (Thonky) ; ne pas se tenir sur le trajet des tirs jusqu'au retour `[R]` (Prima Games), repris. Changer d'écart si une autre attaque y oblige : déduit de la forme des lignes et de l'ordre de Gamer Guides, aucun guide ne le dit.
 - Deux cercles, puis partage `[V]` (les six ; Game8 sans l'ordre), puis cône juste après `[V]` (CGW, Icy Veins, Gamer Guides ; Thonky, Prima Games et Game8 le décrivent à part). Après les lignes `[R]` (Gamer Guides). Cône vers le joueur marqué `[V]` (CGW, Gamer Guides) ; Thonky dit un joueur au hasard : la fiche écrit « en général ».
 - Bras et lignes ensemble `[V]` (CGW, Icy Veins, Gamer Guides, Game8) ; le retour des lignes tombe sur les bras `[V]` (Gamer Guides, Game8), souvent sur la deuxième paire `[R]` (Gamer Guides).
 
@@ -106,13 +106,13 @@ Deuxième boss :
 
 - Coup sur tous (25685), gros coup sur le tank (25686) `[V]` (les six). Ligne sur un joueur au hasard (25687) `[V]` (CGW, Thonky, Icy Veins, Gamer Guides).
 - Murs (25678, 25679) : boss au bord `[V]` (Icy Veins, Gamer Guides : au nord), les deux côtés se soulèvent, rester au milieu `[V]` (les six).
-- Charge (25680) : niche du cristal qui se vide le plus vite `[V]` (les six). Quatre cristaux `[V]` (CGW, Thonky, Gamer Guides). Deux rapides, un de chaque côté `[V]` (Prima Games : deux ; Game8 : un à gauche, un à droite), en diagonale `[R]` (BossMod). Cristaux noircis `[R]` (Prima Games). Tout le groupe dans la même niche `[R]` (Gamer Guides). Les murs tombent ensuite `[R]` (Thonky). Recul `[R]` (CGW), non repris.
+- Charge (25680) : niche du cristal qui se vide le plus vite `[V]` (les six). Quatre cristaux `[V]` (CGW, Thonky, Gamer Guides). Deux rapides, un de chaque côté `[V]` (Prima Games : deux ; Game8 : un à gauche, un à droite), en diagonale `[R]` (BossMod). Cristaux noircis `[R]` (Prima Games). Tout le groupe dans la même niche `[R]` (Gamer Guides). « Bien au fond » : déduit des mesures (charge de 14 unités, couloir de 13), aucun guide ne le dit. Les murs tombent ensuite `[R]` (Thonky). Recul `[R]` (CGW), non repris.
 - Obus (25682, 25684) : deux cibles vers deux coins opposés, aller dans les deux autres `[V]` (Thonky ; CGW, Icy Veins, Gamer Guides, Prima Games pour le principe ; places : BossMod).
 - Charge et obus : un côté bombardé, niche de l'autre côté `[V]` (Thonky, Icy Veins, Prima Games, Gamer Guides, Game8). Nord ou sud `[R]` (Game8). Le guide rapide d'Icy Veins nomme ici la ligne au lieu des obus : écart avec son guide complet et les autres, non repris.
 
 Dernier boss :
 
-- Reste au bord `[V]` (CGW : au nord ; Thonky, Prima Games). Pas de bonus de dégâts selon la position `[V]` (Thonky, Prima Games, Icy Veins).
+- Reste au bord `[V]` (CGW : au nord ; Thonky, Prima Games). Inutile de chercher son dos ou son flanc `[V]` (Thonky, Prima Games, Icy Veins) ; pas de bonus de dégâts selon la position `[R]` (Thonky seul), non repris.
 - Gros coup sur le tank (25700) `[V]` (les six), en ouverture `[R]` (Gamer Guides). Coup sur tous (25701) `[V]` (les six).
 - Foudre (25690 à 25692) : moins forte loin du centre, puis huit parts, lentes et rapides en alternance ; attendre dans une lente, passer dans une rapide `[V]` (CGW, Thonky, Prima Games, Gamer Guides, Game8 ; Icy Veins pour le principe).
 - Disque (25693 à 25695) : une ligne par face `[V]` (les six). Seul et au centre la première fois `[V]` (CGW, Gamer Guides). Presque sans marque `[R]` (Thonky).
