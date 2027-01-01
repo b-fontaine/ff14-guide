@@ -444,13 +444,20 @@ def _noms_en_abrege(fiche, noms):
 
     Le site ne masque que le nom entier (site/src/lib/noms.ts) : « Éternelle » seul resterait lisible.
     """
-    noms = sorted({re.sub(r"\s*\([^)]*\)$", "", n) for n in noms}, key=len, reverse=True)
+    def droit(t):
+        return re.sub(r"\s+", " ", re.sub("[–—]", "-", t.replace("’", "'")))
+
+    noms = sorted({re.sub(r"^(l'|les? |la |the )", "", re.sub(r"\s*\([^)]*\)$", "", droit(n)), flags=re.I) for n in noms},
+                  key=len, reverse=True)
     mots = {m for n in noms for m in re.findall(r"\w{3,}", n) if m[0].isupper()} - {"Les", "Des", "The"}
+    mots |= {n.lower() for n in noms if " " not in n}   # un seul mot : le site n'en masque pas la forme sans majuscule
     textes = [(f"phase {pid} / {ou}", t) for pid, p in (fiche.get("phases") or {}).items() for ou, t in _textes(p)]
     textes += list(_textes(fiche["difficultes"]))
     for ou, t in textes:
+        t = droit(t)
         for n in noms:
-            t = re.sub(re.escape(n), " ", t, flags=re.I)
+            initiale = f"[{n[0].lower()}{n[0].upper()}]" if " " in n or n[0].islower() else re.escape(n[0])
+            t = re.sub(rf"(?<!\w){initiale}{re.escape(n[1:])}(?!\w)", " ", t)
         for m in dict.fromkeys(re.findall(r"\w+", t)):
             if m in mots:
                 yield f"{ou} : « {m} » vient d'un nom marqué révélateur et resterait lisible"

@@ -774,3 +774,14 @@ def test_boss_revelateur_sans_nom():
     assert erreurs(f) == ["normal / boss ifrit : revelateur : « Le boss » n'est pas un nom à masquer"]
     boss["revelateur"] = False
     assert erreurs(f) == []
+
+
+def test_nom_revelateur_reconnu_comme_sur_le_site():
+    """Article contracté, apostrophe typographique, initiale minuscule : le site les masque, pas d'avertissement."""
+    f = fiche_valide()
+    f["titre_revelateur"] = True
+    f["difficultes"]["normal"]["boss"][0].update(nom={"fr": "Reine d'Or Zorgua", "en": "Nullchu"}, revelateur=True)
+    f["phases"]["souffle"]["quand"] = "Au fond du Cratère des Tisons, la reine d’Or Zorgua frappe"
+    f["phases"]["clou"]["quand"] = "Le nullchu arrive"
+    avert = assembler(f, MISSIONS, quete=lambda i: QUETE_66584, coche=lambda i: None, epopee=lambda c: None)[1]
+    assert avert == ["phase clou / quand : « nullchu » vient d'un nom marqué révélateur et resterait lisible"]

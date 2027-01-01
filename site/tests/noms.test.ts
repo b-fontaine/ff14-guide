@@ -162,6 +162,44 @@ test('le nom anglais qui suit le français ne répète pas le libellé', () => {
   assert.equal(lisible(h), 'Quête (nom masqué) ');
   assert.match(h, /<span data-nom-reel hidden>Reunion<\/span>/);
 });
+test('un nom anglais seul garde un libellé', () => {
+  assert.equal(lisible(page('<p>Retrouvailles</p><p>puis</p><span lang="en">Reunion</span>')), 'Quête (nom masqué)puisQuête (nom masqué)');
+});
+test('data-nom-reel sans hidden (collections) : le nom est visible, donc masqué', () =>
+  assert.equal(lisible(page('<span class="c-nom" data-nom-reel><b>Éveil de Zorg</b></span>')), 'Défi de niveau 100 (nom masqué)'));
+test('un script qui contient « <lettre » ne découvre pas la suite de la page', () => {
+  const h = page('<script>for(let i=0;i<n;i++)f("Éveil de Zorg")</script><p>Éveil de Zorg</p>');
+  assert.match(h, /^<script>for\(let i=0;i<n;i\+\+\)f\("Éveil de Zorg"\)<\/script>/);
+  assert.equal(lisible(h.slice(h.indexOf('</script>'))), 'Défi de niveau 100 (nom masqué)');
+});
+test('un nom coupé par une balise est signalé, un nom masqué ou caché ne l\'est pas', () => {
+  const vus: string[] = [];
+  masquerPage('<p>Éveil <em>de</em> Zorg</p><p>Éveil de Zorg</p><span data-nom-reel hidden>Éveil de Zorg</span>', M, (nom) => vus.push(nom));
+  assert.deepEqual(vus, ['Éveil de Zorg']);
+  vus.length = 0;
+  masquerPage('<ul><li>Éveil de</li><li>Zorg</li></ul>', M, (nom) => vus.push(nom));
+  assert.deepEqual(vus, []);
+});
+test('nom partagé par deux fiches : la sienne dans sa page, la plus tardive ailleurs', () => {
+  const f = (slug: string, chapitre: number) =>
+    fiche({ slug, titre_revelateur: false, difficultes: [diff('normal', 'x', 'x', { ouverture: { chapitre }, boss: [boss('Zorgua', 'Zorgua', { revelateur: true })] })] });
+  const toutes = marques([f('tot', 3), f('tard', 5), f('moyen', 4)]);
+  const slugs = (chemin: string) => marquesDeLaPage(toutes, chemin).map((m) => m.slug);
+  assert.deepEqual(slugs('/instances/tot/'), ['tot']);
+  assert.deepEqual(slugs('/instances/moyen/'), ['moyen']);
+  assert.deepEqual(slugs('/parcours/'), ['tard']);
+  assert.deepEqual(marquesDeLaPage(marques([f('tot', 3), f('inconnu', 0)]), '/parcours/').map((m) => m.slug), ['inconnu']);
+});
+test('quête qui porte le nom d\'une extension : jamais masquée', () => {
+  const f = fiche({ difficultes: [diff('normal', 'x', 'x', { deblocage: [quete('Vers le nord', 'Heavensward')] })] });
+  const m = marques([f], ['Heavensward']);
+  assert.equal(neutraliser('Heavensward', m), 'Heavensward');
+  assert.equal(neutraliser('Vers le nord', m), 'Quête (nom masqué)');
+});
+test('nom de plusieurs mots : trouvé avec ou sans majuscule initiale', () => {
+  const m = marques([fiche({ titre_revelateur: false, difficultes: [diff('normal', 'x', 'x', { boss: [boss('Reine Zorgua', 'Queen', { revelateur: true })] })] })]);
+  assert.equal(neutraliser('La reine Zorgua frappe', m), 'La [nom masqué] frappe');
+});
 test('masquer deux fois donne la même page', () => {
   const h = page('<h3 title="Éveil de Zorg">L\'Éveil de Zorg</h3><p>Vers « Retrouvailles »</p>');
   assert.equal(page(h), h);

@@ -24,7 +24,7 @@ export { meta, chapitres, parcours, jobs, vol, guides, collections, cesoir, equi
 export type { Instance };
 
 /** Noms à masquer dans les pages : ceux que marquent les fiches construites (lib/noms.ts). */
-export const MARQUES = marques(instances);
+export const MARQUES = marques(instances, meta.extensions);
 
 /**
  * Vrai quand la construction doit aussi produire les rôles de la rubrique Équipement en brouillon
