@@ -12,7 +12,8 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-2.carrefour", "game.instances.arcadion-poids-lourds-3.carrefour", "game.instances.arcadion-poids-lourds-4.carrefour", "game.instances.arcadion-poids-lourds-legers-1.carrefour", "game.instances.arcadion-poids-lourds-legers-2.carrefour", "game.instances.arcadion-poids-lourds-legers-3.carrefour"]
+  - sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-noms
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-2.carrefour", "game.instances.arcadion-poids-lourds-3.carrefour", "game.instances.arcadion-poids-lourds-4.carrefour", "game.instances.arcadion-poids-lourds-legers-1.carrefour", "game.instances.arcadion-poids-lourds-legers-2.carrefour", "game.instances.arcadion-poids-lourds-legers-3.carrefour", "game.instances.arcadion-poids-mi-lourds-1.carrefour"]
 ---
 
 Les trois séries de raids à 8 les plus récentes, avec un palier à chaque patch pair (x.0, x.2, x.4) `[R]`. Fonctionnement : [[game.systemes.raids.raids-normaux-fonctionnement]] ; séries plus anciennes : [[game.systemes.raids.liste-raids-a-8-anciens]].
@@ -44,12 +45,13 @@ Quête de départ : « “Tous les démons” » (*The Crystal from Beyond*), Ne
 | Poids lourds-légers CCA (Arcadion) | AAC Cruiserweight | 4 | 715 |
 | Poids lourds CCA (Arcadion) | AAC Heavyweight | 4 | 745 |
 
-Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), homme au chapeau de cow-boy (*Stylish Stranger*, c'est-à-dire Metem), Solution Neuf (*Solution Nine*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.dawntrail.carrefour]].
+Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), homme au chapeau de cow-boy (*Stylish Stranger*, c'est-à-dire Metem), Solution Neuf (*Solution Nine*) X:19.2 Y:18.8 `[O]`. Voir [[game.extensions.dawntrail.carrefour]].
 
 Guides sur le site :
 
 - Poids lourds : [[game.instances.arcadion-poids-lourds-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-3.carrefour]] (match 3), [[game.instances.arcadion-poids-lourds-4.carrefour]] (match 4) ;
-- Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-legers-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-legers-3.carrefour]] (match 3).
+- Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-legers-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-legers-3.carrefour]] (match 3) ;
+- Poids mi-lourds : [[game.instances.arcadion-poids-mi-lourds-1.carrefour]] (match 1).
 
 Remarques :
 - Les noms de combats (« Cloaque », « Fournaise »…) ne sont pas listés : ils révèlent des éléments d'intrigue.
