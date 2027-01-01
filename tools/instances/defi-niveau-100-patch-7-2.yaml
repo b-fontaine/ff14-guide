@@ -1,0 +1,539 @@
+# Le Sanctuaire du Serment (Recollection) : défi de l'épopée de Dawntrail au patch 7.2, et sa version extrême.
+# Sources : sources/game/instances-defi-niveau-100-patch-7-2.md.
+# SPOILER : la fiche ne nomme ni le boss ni le personnage allié, et ne dit rien de l'histoire (voir
+# #defi-niveau-100-patch-7-2-spoiler). nom.en répète nom.fr pour cette raison. Les noms sont dans le fichier de sources.
+# Le nom anglais de plusieurs attaques cite un lieu de l'histoire : ces attaques ne portent ici que leur nom français.
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent le texte ou les schémas des sources.
+# Échelle : la carte dessine un disque plus grand que la zone de combat. Le combat se joue dans un disque centré en
+# 50, 50, de rayon 39 du recadrage (16 unités du jeu) ; l'anneau rouge de chaque schéma est le bord qui blesse.
+# Une unité du jeu vaut 2,44. Le format ne sait pas dessiner une case (un morceau d'anneau) : en extrême, les cases
+# rouges sont des repères « rose ».
+brouillon: true
+slug: defi-niveau-100-patch-7-2
+titre_revelateur: true
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1030
+    deblocage:
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : la mission s'ouvre au niveau 100, pendant les quêtes ajoutées par la mise à jour 7.2. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-acces"
+      - texte: "Il faut un niveau d'objet moyen de 715 ou plus. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : les attaques de base"
+            phases: [normal-anneaux, normal-choc, normal-moitie, normal-peril, normal-spectrale, normal-foudrolle, normal-recul]
+          - titre: "Deuxième partie : le sol se couvre de roses"
+            phases: [normal-roses, normal-roses-moitie, normal-fente, normal-sphere, normal-sphere-peril, normal-mortimer, normal-roses-anneaux]
+
+  extreme:
+    mission: 1031
+    deblocage:
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) jusqu'à la fin de la quête qui ouvre aussi la version normale, au niveau 100. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-acces"
+      - {quete: 70540}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Tuliyollal : il ouvre l'extrême, sans autre quête. Il faut un niveau d'objet moyen de 730 ou plus."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-acces"
+      - texte: "C'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun une place fixe autour du boss, comme les heures d'une horloge (tanks et soigneurs au nord, au sud, à l'est et à l'ouest, DPS dans les diagonales), un partenaire, et un groupe de quatre (un tank, un soigneur, deux DPS)."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : l'ouverture et les sphères"
+            phases: [extreme-choc, extreme-spectrale, extreme-peril, extreme-spheres]
+          - titre: "Deuxième partie : trois sols de roses"
+            phases: [extreme-roses-un, extreme-roses-deux, extreme-roses-trois, extreme-peril-deux]
+          - titre: "Troisième partie : trois autres, puis la fin"
+            phases: [extreme-roses-quatre, extreme-epines, extreme-peril-trois, extreme-roses-cinq, extreme-roses-six, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-anneaux:
+    titre: "Près puis loin du boss, ou l'inverse"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+      fleches: [[50, 24, 50, 36]]
+      roles: {tank: [[50, 22], [70, 30]], soin: [[22, 50], [78, 50]], dps: [[30, 30], [30, 70], [50, 78], [70, 70]]}
+    consignes:
+      tous: {long: "Avec Giga Foudre chevaleresque, deux zones violettes s'affichent l'une après l'autre : un rond autour du boss et un anneau tout autour, dans un ordre qui change. Elles explosent dans l'ordre où elles sont apparues. Le rond d'abord (le schéma) : restez dehors, puis rapprochez-vous dès qu'il a explosé. L'anneau d'abord : commencez près du boss, puis sortez. Ne touchez jamais le bord de l'arène, en rouge sur tous les schémas : il blesse.", court: "Évitez la 1re zone, puis entrez-y"}
+
+  normal-choc:
+    titre: "Un cercle sur chacun : posez-le, puis sortez"
+    quand: "Peu après le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 22, r: 9.8}
+        - {forme: cercle, x: 70, y: 30, r: 9.8}
+        - {forme: cercle, x: 78, y: 50, r: 9.8}
+        - {forme: cercle, x: 70, y: 70, r: 9.8}
+        - {forme: cercle, x: 50, y: 78, r: 9.8}
+        - {forme: cercle, x: 30, y: 70, r: 9.8}
+        - {forme: cercle, x: 22, y: 50, r: 9.8}
+        - {forme: cercle, x: 30, y: 30, r: 9.8}
+      roles: {tank: [[50, 22], [70, 30]], soin: [[22, 50], [78, 50]], dps: [[30, 30], [30, 70], [50, 78], [70, 70]]}
+    consignes:
+      tous: {long: "Choc (Shock) pose un cercle et un compte à rebours sur chaque joueur. Écartez-vous les uns des autres, vers l'extérieur, sans toucher le bord. Dès que le compte à rebours se termine, le cercle reste au sol et frappe plusieurs fois de suite : sortez-en aussitôt, sans entrer dans celui d'un voisin. Inutile de courir avant.", court: "Écartez-vous, puis quittez le cercle"}
+
+  normal-moitie:
+    titre: "L'épée montre le côté frappé"
+    quand: "Après les cercles, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 39}
+      roles: {tank: [[42, 36], [32, 40]], soin: [[24, 46], [24, 58]], dps: [[42, 62], [34, 54], [32, 68], [40, 74]]}
+    consignes:
+      tous: {long: "Avec Fente puissante (Power Break), le boss tend son épée brillante d'un côté : toute cette moitié de l'arène va être frappée, et la zone ne s'affiche qu'au dernier moment. Regardez l'épée et passez de l'autre côté. Le schéma montre la moitié est frappée, en exemple.", court: "Allez du côté sans l'épée"}
+
+  normal-peril:
+    titre: "Deux paires de larges cônes"
+    quand: "Dans la première partie, deux fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 120, rayon: 39}
+      surs: [{x: 26, y: 50, r: 9}, {x: 74, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Péril miraculeux (Holy Hazard) montre deux larges cônes opposés, puis les efface et en montre deux autres ailleurs. Ils frappent ensuite dans le même ordre, une fois l'incantation finie. Retenez la première paire : placez-vous dans l'un des deux passages qu'elle laisse libres, puis passez dans un passage laissé par la seconde. Le schéma montre la première paire, en exemple.", court: "Retenez la 1re paire, puis décalez-vous"}
+
+  normal-spectrale:
+    titre: "Un cône sur chaque tank"
+    quand: "Après les larges cônes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 50, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 50, rayon: 39}
+      roles: {tank: [[35, 35], [65, 35]], soin: [[40, 74], [60, 74]], dps: [[36, 62], [64, 62], [50, 68], [50, 80]]}
+    consignes:
+      tank: {long: "Fente spectrale (Specter of the Lost) frappe fort les deux tanks, chacun d'un cône qui part du boss. Écartez-vous l'un de l'autre et du groupe, et lancez une action qui réduit les dégâts. Le schéma prend le nord-ouest et le nord-est en exemple.", court: "Loin du groupe, réduisez les dégâts"}
+      soin: {long: "Fente spectrale (Specter of the Lost) frappe fort les deux tanks, chacun d'un cône qui part du boss. Passez du côté opposé aux tanks, puis soignez-les.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Fente spectrale (Specter of the Lost) frappe fort les deux tanks, chacun d'un cône qui part du boss. Passez du côté opposé aux tanks et continuez de frapper.", court: "Du côté opposé aux tanks"}
+
+  normal-foudrolle:
+    titre: "Trois paires de cônes, avec le rond et l'anneau"
+    quand: "Vers la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 210, ouverture: 60, rayon: 39}
+      objets:
+        - {x: 64, y: 26, etiquette: "1"}
+        - {x: 36, y: 74, etiquette: "1"}
+        - {x: 78, y: 50, etiquette: "2"}
+        - {x: 22, y: 50, etiquette: "2"}
+        - {x: 36, y: 26, etiquette: "3"}
+        - {x: 57, y: 79, etiquette: "3"}
+      surs: [{x: 69, y: 71, r: 7}]
+    consignes:
+      tous: {long: "Foudrolle (Thunder Slash) couvre l'arène de trois paires de cônes, qui frappent dans l'ordre où elles sont apparues, pendant que le rond et l'anneau du début explosent aussi. Commencez sur un cône de la troisième paire, hors de la première zone violette. Dès que la première paire a frappé, passez dans la place qu'elle libère, en changeant de distance pour la seconde zone. Les cônes sont assez lents : pensez d'abord au rond et à l'anneau. Le schéma montre un ordre possible.", court: "Sur la 3e paire, puis dans la 1re"}
+
+  normal-recul:
+    titre: "Un souffle vous repousse : restez près du boss"
+    quand: "À la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+      fleches: [[50, 29, 50, 17], [71, 50, 83, 50], [50, 71, 50, 83], [29, 50, 17, 50]]
+      roles: {tank: [[50, 36], [60, 40]], soin: [[36, 50], [64, 50]], dps: [[40, 40], [40, 60], [50, 64], [60, 60]]}
+    consignes:
+      tous: {long: "Le boss repousse tout le groupe depuis le centre, sans qu'on puisse l'éviter. Tenez-vous près de lui avant le souffle, pour ne pas être projeté sur le bord qui blesse. Une courte scène suit, et le groupe encaisse Quietus de la rose (Perfumed Quietus). La deuxième partie commence.", court: "Près du boss avant le souffle"}
+
+  normal-roses:
+    titre: "Hors des quartiers rouges et du centre"
+    quand: "Au début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 210, ouverture: 60, rayon: 39}
+        - {forme: cercle, x: 63, y: 73, r: 14}
+      objets:
+        - {x: 64, y: 26, etiquette: "rose"}
+        - {x: 36, y: 74, etiquette: "rose"}
+      surs: [{x: 25, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Déploiement arcanique (Roseblood Bloom) coupe l'arène en six quartiers et en couvre certains de roses rouges. La règle vaut pour toute la suite : une attaque qui touche un quartier rouge le fait exploser en entier, avec les quartiers rouges qui le touchent. Placez-vous sur un quartier sans roses, hors des cercles de Méga Foudre chevaleresque. Ne marchez pas au centre : la flaque sous le boss donne Saignement (Bleeding). Faites le tour.", court: "Quartier sans roses, hors du centre"}
+
+  normal-roses-moitie:
+    titre: "Un seul quartier sûr : du côté sans l'épée"
+    quand: "Au deuxième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 210, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 330, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 39}
+      objets:
+        - {x: 64, y: 26, etiquette: "rose"}
+        - {x: 64, y: 74, etiquette: "rose"}
+        - {x: 36, y: 74, etiquette: "rose"}
+        - {x: 36, y: 26, etiquette: "rose"}
+      surs: [{x: 25, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Quatre quartiers sont rouges : il n'en reste que deux sans roses, face à face. Le boss ajoute Fente puissante (Power Break) sur une moitié de l'arène. Regardez de quel côté il tend l'épée, et allez dans le quartier sans roses de l'autre côté, en contournant la flaque du centre. Le schéma montre la moitié est frappée, en exemple.", court: "Quartier sans roses, sans l'épée"}
+
+  normal-fente:
+    titre: "Regroupez-vous sur le joueur marqué"
+    quand: "Entre deux sols de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+      surs: [{x: 50, y: 72, r: 13}]
+      roles: {tank: [[43, 66], [57, 66]], soin: [[50, 72], [50, 80]], dps: [[42, 74], [58, 74], [45, 81], [55, 81]]}
+    consignes:
+      tank: {long: "D'après un guide, des cercles de Choc (Shock) viennent d'abord : posez-les près du bord, sans le toucher, et sortez-en aussitôt. Puis Fente (Stock Break) marque un joueur, un soigneur d'après un guide, et frappe quatre fois de suite. Serrez-vous tous sur lui pour partager les dégâts, et restez-y jusqu'au quatrième coup.", court: "Serrés jusqu'au 4e coup"}
+      soin: {long: "D'après un guide, des cercles de Choc (Shock) viennent d'abord : posez-les près du bord, sans le toucher, et sortez-en aussitôt. Puis Fente (Stock Break) marque un joueur, un soigneur d'après un guide, et frappe quatre fois de suite. Serrez-vous tous sur lui et restez-y jusqu'au quatrième coup. Si c'est vous, ne vous éloignez pas du groupe. Soignez entre les coups.", court: "Serrés ; soignez entre les coups"}
+      dps: {long: "D'après un guide, des cercles de Choc (Shock) viennent d'abord : posez-les près du bord, sans le toucher, et sortez-en aussitôt. Puis Fente (Stock Break) marque un joueur, un soigneur d'après un guide, et frappe quatre fois de suite. Serrez-vous tous sur lui pour partager les dégâts, et restez-y jusqu'au quatrième coup.", court: "Serrés jusqu'au 4e coup"}
+
+  normal-sphere:
+    titre: "Une sphère va rougir un quartier de plus"
+    quand: "Au troisième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 60, rayon: 39}
+      objets:
+        - {x: 64, y: 26, etiquette: "rose"}
+        - {x: 64, y: 74, etiquette: "rose"}
+        - {x: 22, y: 50, etiquette: "rose"}
+        - {x: 78, y: 50, etiquette: "sphère"}
+      surs: [{x: 37, y: 27, r: 8}, {x: 37, y: 73, r: 8}]
+    consignes:
+      tous: {long: "Un quartier sur deux est rouge. Une sphère flotte lentement jusqu'à un quartier sans roses et le rend rouge à son tour : il explosera avec ses voisins. Suivez-la des yeux et choisissez un quartier sans roses où elle ne va pas, hors des cercles de foudre. D'autres cercles suivent avec Fente puissante (Power Break) : passez alors dans un quartier sans roses du côté sans l'épée.", court: "Sans roses, et loin de la sphère"}
+
+  normal-sphere-peril:
+    titre: "La sphère et les larges cônes"
+    quand: "Au quatrième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 120, rayon: 39}
+      objets:
+        - {x: 64, y: 26, etiquette: "rose"}
+        - {x: 36, y: 74, etiquette: "rose"}
+        - {x: 78, y: 50, etiquette: "sphère"}
+      surs: [{x: 25, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Deux quartiers opposés sont rouges, une sphère part en rougir un troisième, et Péril miraculeux (Holy Hazard) montre ses deux paires de cônes. Chaque paire laisse deux passages opposés. Pour la première, prenez le passage à l'opposé de l'endroit où va la sphère. Pour la seconde, passez dans un des nouveaux passages, toujours sur un quartier sans roses. Le schéma montre la première paire, en exemple.", court: "Passage libre, à l'opposé de la sphère"}
+
+  normal-mortimer:
+    titre: "Une moitié, puis l'autre, avec un cercle sur vous"
+    quand: "Après le quatrième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: bande, x1: 20.7, y1: 11, x2: 20.7, y2: 89, largeur: 19.5}
+        - {forme: bande, x1: 40.2, y1: 11, x2: 40.2, y2: 89, largeur: 19.5}
+      objets:
+        - {x: 40, y: 17, etiquette: "1"}
+        - {x: 24, y: 28, etiquette: "1"}
+        - {x: 60, y: 17, etiquette: "2"}
+        - {x: 76, y: 28, etiquette: "2"}
+      fleches: [[62, 62, 40, 62]]
+      surs: [{x: 68, y: 50, r: 9}]
+    consignes:
+      tank: {long: "Mortimer (Valorous Ascension) blesse tout le groupe plusieurs fois : protection de groupe. En même temps, deux arcs de ronces se posent au bord, puis deux autres à côté, et tirent de larges lignes droites dans cet ordre. Tenez-vous face aux deux derniers, puis passez là où les premiers ont tiré. Choc (Shock) a aussi mis un cercle sur chacun : écartez-vous, puis quittez-le. Regardez enfin l'épée : Fente puissante (Power Break) suit aussitôt.", court: "Face aux 2es ronces, puis aux 1res"}
+      soin: {long: "Mortimer (Valorous Ascension) blesse tout le groupe plusieurs fois : soin de groupe. En même temps, deux arcs de ronces se posent au bord, puis deux autres à côté, et tirent de larges lignes droites dans cet ordre. Tenez-vous face aux deux derniers, puis passez là où les premiers ont tiré. Choc (Shock) a aussi mis un cercle sur chacun : écartez-vous, puis quittez-le. Regardez enfin l'épée : Fente puissante (Power Break) suit aussitôt.", court: "Face aux 2es ronces ; soin de groupe"}
+      dps: {long: "Deux arcs de ronces se posent au bord de l'arène avec Mortimer (Valorous Ascension), puis deux autres à côté, et tirent de larges lignes droites dans cet ordre. Tenez-vous face aux deux derniers, puis passez là où les premiers ont tiré. Choc (Shock) a aussi mis un cercle sur chacun : écartez-vous, puis quittez-le. Regardez enfin l'épée : Fente puissante (Power Break) suit aussitôt.", court: "Face aux 2es ronces, puis aux 1res"}
+
+  normal-roses-anneaux:
+    titre: "Roses, sphère, rond et anneau à la fois"
+    quand: "Au cinquième sol de roses, puis tout recommence"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: cone, x: 50, y: 50, angle: 30, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 60, rayon: 39}
+      objets:
+        - {x: 64, y: 26, etiquette: "rose"}
+        - {x: 64, y: 74, etiquette: "rose"}
+        - {x: 22, y: 50, etiquette: "rose"}
+        - {x: 78, y: 50, etiquette: "sphère"}
+      surs: [{x: 36, y: 25, r: 7}, {x: 36, y: 75, r: 7}]
+    consignes:
+      tank: {long: "Roses cathartiques (Thorned Catharsis) blesse tout le groupe : protection de groupe. Puis un quartier sur deux rougit, une sphère en rougit un de plus, et Giga Foudre chevaleresque ajoute le rond et l'anneau. Choisissez un quartier sans roses où la sphère ne va pas, et n'en bougez plus que pour avancer ou reculer. Près du boss, arrêtez-vous avant la flaque du centre. Des ronces tirent ensuite : évitez leurs lignes sur un quartier sans roses. Quand les roses disparaissent, passez du bon côté. Tout recommence jusqu'à la victoire.", court: "Sans roses ; avancez ou reculez"}
+      soin: {long: "Roses cathartiques (Thorned Catharsis) blesse tout le groupe : soin de groupe. Puis un quartier sur deux rougit, une sphère en rougit un de plus, et Giga Foudre chevaleresque ajoute le rond et l'anneau. Choisissez un quartier sans roses où la sphère ne va pas, et n'en bougez plus que pour avancer ou reculer. Près du boss, arrêtez-vous avant la flaque du centre. Des ronces tirent ensuite : évitez leurs lignes sur un quartier sans roses. Quand les roses disparaissent, passez du bon côté. Tout recommence jusqu'à la victoire.", court: "Soin ; sans roses, avancez ou reculez"}
+      dps: {long: "Un quartier sur deux rougit, une sphère en rougit un de plus, et Giga Foudre chevaleresque ajoute le rond et l'anneau. Choisissez un quartier sans roses où la sphère ne va pas, et n'en bougez plus que pour avancer ou reculer. Près du boss, arrêtez-vous avant la flaque du centre. Des ronces tirent ensuite : évitez leurs lignes sur un quartier sans roses. Quand les roses disparaissent, passez du bon côté. Tout recommence jusqu'à la victoire.", court: "Sans roses ; avancez ou reculez"}
+
+  # --- version extrême
+  extreme-choc:
+    titre: "Anneaux dans les tours, cercles à l'écart"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 50, y: 21, r: 9.8}
+        - {forme: cercle, x: 79, y: 50, r: 9.8}
+        - {forme: cercle, x: 50, y: 79, r: 9.8}
+        - {forme: cercle, x: 21, y: 50, r: 9.8}
+      objets:
+        - {x: 29, y: 24, etiquette: "tour"}
+        - {x: 71, y: 24, etiquette: "tour"}
+        - {x: 71, y: 74, etiquette: "tour"}
+        - {x: 29, y: 74, etiquette: "tour"}
+      roles: {tank: [[50, 21], [50, 79]], soin: [[21, 50], [79, 50]], dps: [[34, 30], [66, 30], [66, 69], [34, 69]]}
+    consignes:
+      tank: {long: "Roses cathartiques (Thorned Catharsis) ouvre le combat : protection de groupe. Choc (Shock) donne ensuite un anneau à tout un rôle (les DPS, ou les tanks et soigneurs) et un cercle à l'autre. Avec un anneau, entrez dans la tour de votre paire, en diagonale, et n'en bougez plus jusqu'à la fin. Avec un cercle, allez à la place de votre paire au nord, au sud, à l'est ou à l'ouest, loin des tours, et sortez du cercle dès qu'il se pose. Le schéma donne les anneaux aux DPS, en exemple. Préparez-vous : deux liens arrivent juste après. Ne touchez jamais le bord, en rouge sur les schémas : d'après un guide, il tue.", court: "Anneau : tour ; cercle : à l'écart"}
+      soin: {long: "Roses cathartiques (Thorned Catharsis) ouvre le combat : soin de groupe. Choc (Shock) donne ensuite un anneau à tout un rôle (les DPS, ou les tanks et soigneurs) et un cercle à l'autre. Avec un anneau, entrez dans la tour de votre paire, en diagonale, et n'en bougez plus jusqu'à la fin. Avec un cercle, allez à la place de votre paire au nord, au sud, à l'est ou à l'ouest, loin des tours, et sortez du cercle dès qu'il se pose. Le schéma donne les anneaux aux DPS, en exemple. Ne restez pas trop près du centre : les tanks viennent y prendre deux liens. Ne touchez jamais le bord, en rouge sur les schémas : d'après un guide, il tue.", court: "Anneau : tour ; cercle : à l'écart"}
+      dps: {long: "Choc (Shock) donne un anneau à tout un rôle (les DPS, ou les tanks et soigneurs) et un cercle à l'autre. Avec un anneau, entrez dans la tour de votre paire, en diagonale, et n'en bougez plus jusqu'à la fin. Avec un cercle, allez à la place de votre paire au nord, au sud, à l'est ou à l'ouest, loin des tours, et sortez du cercle dès qu'il se pose. Être touché par deux attaques de suite tue. Le schéma donne les anneaux aux DPS, en exemple. Ne restez pas trop près du centre : les tanks viennent y prendre deux liens. Ne touchez jamais le bord, en rouge sur les schémas : d'après un guide, il tue.", court: "Anneau : tour ; cercle : à l'écart"}
+
+  extreme-spectrale:
+    titre: "Les tanks prennent les deux liens"
+    quand: "Juste après les tours, puis trois autres fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 50, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 50, rayon: 39}
+      roles: {tank: [[33, 33], [67, 33]], soin: [[42, 72], [58, 72]], dps: [[40, 64], [60, 64], [50, 70], [50, 79]]}
+    consignes:
+      tank: {long: "Fente spectrale (Specter of the Lost) relie le boss à deux joueurs qui ne sont pas tanks. Passez chacun sur un lien pour le prendre, emmenez-le loin du groupe et de l'autre tank, et lancez une forte protection : un cône frappe au bout.", court: "Un lien chacun, loin du groupe"}
+      soin: {long: "Fente spectrale (Specter of the Lost) relie le boss à deux joueurs qui ne sont pas tanks. Relié, ne bougez pas trop : laissez un tank couper le lien, puis éloignez-vous de lui. Soignez les deux tanks après le coup.", court: "Donnez le lien, puis soignez les tanks"}
+      dps: {long: "Fente spectrale (Specter of the Lost) relie le boss à deux joueurs qui ne sont pas tanks. Relié, ne bougez pas trop : laissez un tank couper le lien, puis restez loin des deux tanks.", court: "Laissez le lien à un tank"}
+
+  extreme-peril:
+    titre: "Quatre coups : les plus proches ou les plus loin"
+    quand: "Après les liens"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 39}
+      roles: {tank: [[50, 40], [50, 60]], soin: [[40, 50], [60, 50]], dps: [[29, 29], [71, 29], [71, 71], [29, 71]]}
+    consignes:
+      tous: {long: "Péril cruciforme (Escelons' Fall) frappe quatre fois, chaque fois quatre joueurs d'un cône. Lisez les losanges au-dessus du boss, affichés dans l'ordre : serrés, il vise les quatre plus proches ; espacés, les quatre plus éloignés. Un joueur touché ne supporte pas le coup suivant : partagez-vous en deux équipes, l'une pour les coups 1 et 3, l'autre pour les coups 2 et 4. Chacun reste dans son axe et avance ou recule. Le schéma montre un premier coup « proche » pris par les tanks et les soigneurs. Fente (Stock Break) suit : serrez-vous tous pour ses quatre coups.", court: "1-3 ou 2-4 ; losanges serrés = près"}
+
+  extreme-spheres:
+    titre: "Détruisez quatre sphères avant que la jauge soit pleine"
+    quand: "Quand le boss devient intouchable"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+      objets:
+        - {x: 27, y: 25, etiquette: "sphère"}
+        - {x: 73, y: 25, etiquette: "sphère"}
+        - {x: 27, y: 75, etiquette: "sphère"}
+        - {x: 73, y: 75, etiquette: "sphère"}
+        - {x: 33, y: 57, etiquette: "tour"}
+        - {x: 67, y: 36, etiquette: "tour"}
+        - {x: 12, y: 50, etiquette: "double"}
+        - {x: 88, y: 50, etiquette: "double"}
+      fleches: [[14, 46, 20, 41], [86, 54, 80, 59]]
+      roles: {tank: [[24, 38], [26, 57]], soin: [[33, 49], [41, 57]], dps: [[76, 62], [59, 36], [67, 28], [75, 36]]}
+    consignes:
+      tank: {long: "Mur sacré (Blessed Barricade) : quatre sphères arcaniques apparaissent dans les diagonales. Détruisez-les avant que la jauge du boss atteigne 100. Tanks et soigneurs vont à l'ouest, DPS à l'est. De chaque côté, un double du boss se relie à un joueur, puis fonce sur lui en frappant la moitié de l'arène du côté de son épée (Ruée fulgurante, Spearpoint Push). Relié : placez-vous pour que ce côté tombe dehors, pas vers le milieu. Les trois autres entrent dans la tour de leur côté. Cela recommence trois ou quatre fois, et le lien change de joueur. À la fin, protection de groupe pour Quietus de la rose (Perfumed Quietus).", court: "Ouest : épée vers dehors, ou tour à 3"}
+      soin: {long: "Mur sacré (Blessed Barricade) : quatre sphères arcaniques apparaissent dans les diagonales. Détruisez-les avant que la jauge du boss atteigne 100. Tanks et soigneurs vont à l'ouest, DPS à l'est. De chaque côté, un double du boss se relie à un joueur, puis fonce sur lui en frappant la moitié de l'arène du côté de son épée (Ruée fulgurante, Spearpoint Push). Relié : placez-vous pour que ce côté tombe dehors, pas vers le milieu. Les trois autres entrent dans la tour de leur côté. Cela recommence trois ou quatre fois, et le lien change de joueur. À la fin, remontez tout le monde avant Quietus de la rose (Perfumed Quietus).", court: "Ouest : épée vers dehors, ou tour à 3"}
+      dps: {long: "Mur sacré (Blessed Barricade) : quatre sphères arcaniques apparaissent dans les diagonales. Détruisez-les vite, avant que la jauge du boss atteigne 100. DPS à l'est, tanks et soigneurs à l'ouest. De chaque côté, un double du boss se relie à un joueur, puis fonce sur lui en frappant la moitié de l'arène du côté de son épée (Ruée fulgurante, Spearpoint Push). Relié : placez-vous pour que ce côté tombe dehors, pas vers le milieu. Les trois autres entrent dans la tour de leur côté. Cela recommence trois ou quatre fois, et le lien change de joueur. Quietus de la rose (Perfumed Quietus) suit.", court: "Est : épée vers dehors, ou tour à 3"}
+
+  extreme-roses-un:
+    titre: "Suivez les cônes qui tournent, puis écartez-vous"
+    quand: "Au premier sol de roses, puis à la fin"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tous: {long: "Déploiement arcanique (Roseblood Bloom) coupe maintenant l'arène en seize cases : huit près du centre, huit au bord. La règle du normal reste : une attaque qui touche une case rouge la fait exploser, avec les cases rouges voisines, et le centre fait saigner. Trois cônes (Méga Foudre chevaleresque) tournent d'un peu plus d'un quart de tour : regardez le sens, suivez-les par derrière sans les toucher, hors des cases rouges. Un guide part du sud-est s'ils tournent dans le sens des aiguilles d'une montre, du nord-ouest sinon. Ensuite chacun reçoit un cercle : écartez-vous, sans poser le vôtre sur une case rouge.", court: "Derrière les cônes, puis dispersés"}
+
+  extreme-roses-deux:
+    titre: "Cônes, rond et anneau : trouvez les cases libres"
+    quand: "Au deuxième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tank: {long: "Foudrolle (Thunder Slash) revient avec le rond et l'anneau. Un côté de l'arène a deux cases libres près du centre, l'autre en a deux au bord. Lisez la seconde zone violette. Si c'est l'anneau, il faudra finir près du centre : allez du côté qui a deux cases libres au centre. Si c'est le rond, du côté qui en a deux au bord. Commencez de ce côté, sur la seule case libre hors de la première zone. Les trois paires de cônes frappent en même temps que les zones : à chaque coup, changez de case libre. Juste après, les deux liens de Fente spectrale (Specter of the Lost) sont pour vous.", court: "Côté sûr pour la 2e zone ; puis liens"}
+      soin: {long: "Foudrolle (Thunder Slash) revient avec le rond et l'anneau. Un côté de l'arène a deux cases libres près du centre, l'autre en a deux au bord. Lisez la seconde zone violette. Si c'est l'anneau, il faudra finir près du centre : allez du côté qui a deux cases libres au centre. Si c'est le rond, du côté qui en a deux au bord. Commencez de ce côté, sur la seule case libre hors de la première zone. Les trois paires de cônes frappent en même temps que les zones : à chaque coup, changez de case libre. Les tanks sont frappés juste après : soignez-les.", court: "Côté sûr pour la 2e zone"}
+      dps: {long: "Foudrolle (Thunder Slash) revient avec le rond et l'anneau. Un côté de l'arène a deux cases libres près du centre, l'autre en a deux au bord. Lisez la seconde zone violette. Si c'est l'anneau, il faudra finir près du centre : allez du côté qui a deux cases libres au centre. Si c'est le rond, du côté qui en a deux au bord. Commencez de ce côté, sur la seule case libre hors de la première zone. Les trois paires de cônes frappent en même temps que les zones : à chaque coup, changez de case libre. Laissez les liens qui suivent aux tanks.", court: "Côté sûr pour la 2e zone"}
+
+  extreme-roses-trois:
+    titre: "Quatre roses à poser sans relier les tours"
+    quand: "Au troisième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+      objets:
+        - {x: 64, y: 17, etiquette: "tour"}
+        - {x: 17, y: 36, etiquette: "tour"}
+        - {x: 83, y: 64, etiquette: "tour"}
+        - {x: 36, y: 83, etiquette: "tour"}
+        - {x: 43, y: 36, etiquette: "rose"}
+        - {x: 64, y: 44, etiquette: "rose"}
+      roles: {tank: [[55, 35], [45, 65]], soin: [[35, 56], [55, 65]], dps: [[70, 24], [26, 33], [74, 67], [30, 76]]}
+    consignes:
+      tous: {long: "Quatre tours s'ouvrent sur les cases rouges du bord. Cercle d'exhortation (Emblazon) marque les quatre joueurs d'un rôle : la case où chacun se tient deviendra rouge. Deux tours reliées par des cases rouges explosent sur tout le groupe. Prenez un quart de l'arène par paire. Marqué : posez votre rose sur une case du centre, puis passez sur une case sans roses. Celui qui a, dans son quart, la case du centre entre deux cases rouges prend celle-là ; les trois autres se serrent du côté opposé. Non marqué : entrez dans la tour de votre quart et restez-y jusqu'à son explosion. Le schéma marque les tanks et les soigneurs, en exemple.", court: "Marqué : case du centre ; sinon : tour"}
+
+  extreme-peril-deux:
+    titre: "Un rôle immobile, l'autre prend le premier coup"
+    quand: "Juste après les quatre tours"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tous: {long: "Le double du boss vise des joueurs d'un même rôle avec les anneaux de Choc (Shock), et deux autres avec un cercle à partager. Péril cruciforme (Escelons' Fall) part en même temps. Serrez-vous par rôle, chaque rôle de son côté du boss, collé à lui : nord et sud, ou ouest et est, à fixer avant le combat. Le rôle pris dans ses anneaux ne bouge pas avant leur fin. L'autre se déploie et prend toujours le premier coup, proche ou éloigné. Alternez ensuite comme la première fois. Fente (Stock Break) suit : serrez-vous tous.", court: "Par rôle ; sans anneau : 1er coup"}
+
+  extreme-roses-quatre:
+    titre: "Roses d'un côté, cercles de l'autre"
+    quand: "Au quatrième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+        - {forme: cercle, x: 22, y: 30, r: 9.8}
+        - {forme: cercle, x: 41, y: 22, r: 9.8}
+        - {forme: cercle, x: 51.5, y: 34, r: 9.8}
+        - {forme: cercle, x: 78, y: 30, r: 9.8}
+        - {forme: cercle, x: 37.6, y: 38.5, r: 9.8}
+        - {forme: cercle, x: 65.7, y: 38.5, r: 9.8}
+      objets:
+        - {x: 62, y: 18, etiquette: "rose"}
+        - {x: 20, y: 62, etiquette: "rose"}
+        - {x: 80, y: 62, etiquette: "rose"}
+        - {x: 37, y: 45, etiquette: "rose"}
+        - {x: 64, y: 47, etiquette: "rose"}
+      roles: {tank: [[44, 63], [56, 63]], soin: [[39, 77], [61, 77]], dps: [[41, 22], [51.5, 34], [22, 30], [78, 30]]}
+    consignes:
+      tous: {long: "Un rôle reçoit les quatre roses de Cercle d'exhortation (Emblazon), l'autre quatre cercles de foudre. Repérez le côté de l'arène où quatre cases voisines sont libres. Marqué d'une rose : allez-y, une case chacun, deux au centre et deux au bord. Marqué d'un cercle : allez du côté opposé, écartez-vous, évitez aussi les deux cercles au sol que montrent les schémas des guides, et ne touchez aucune case rouge reliée au côté des roses, sinon vos équipiers tombent. Le schéma donne les roses aux tanks et aux soigneurs, en exemple.", court: "Rose : côté libre ; cercle : en face"}
+
+  extreme-epines:
+    titre: "Cassez les liens, puis finissez tous sur les roses"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39, r_ext: 49.5}
+      objets:
+        - {x: 20, y: 70, etiquette: "rose"}
+        - {x: 39, y: 80, etiquette: "rose"}
+        - {x: 61, y: 80, etiquette: "rose"}
+        - {x: 80, y: 70, etiquette: "rose"}
+      fleches: [[42, 40, 24, 56], [58, 40, 76, 56]]
+      surs: [{x: 50, y: 37, r: 5}]
+      roles: {tank: [[78, 57], [84, 61]], soin: [[74, 62], [80, 65]], dps: [[22, 57], [16, 61], [26, 62], [20, 65]]}
+    consignes:
+      tous: {long: "Épine de rose (Encircling Thorns) relie chaque DPS à un tank ou à un soigneur : le lien blesse jusqu'à ce que la distance le casse. Serrez-vous d'abord sur les deux cases libres près du centre, du côté opposé aux roses posées, puis partez, tanks et soigneurs à gauche et DPS à droite en regardant le boss. Arrêtez-vous sur les cases rouges du bord : un soigneur reçoit un coup très fort, et les cases rouges reliées le partagent entre tous ceux qui s'y tiennent.", court: "Écartez-vous ; finissez sur le rouge"}
+
+  extreme-peril-trois:
+    titre: "Une moitié, quatre coups, une moitié"
+    quand: "Après les liens cassés"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tous: {long: "Deux doubles du boss, au nord et au sud, frappent chacun une moitié de l'arène du côté de leur épée (Fente puissante, Power Break) : le premier avant Péril cruciforme (Escelons' Fall), le second après. Restez tous du côté sûr pour la première moitié, prenez aussitôt vos places et alternez les quatre coups comme d'habitude, puis repassez vite du côté sûr du second double : ce peut être le même ou l'autre. Fente (Stock Break) suit : serrez-vous tous.", court: "Côté sûr, 4 coups, côté sûr"}
+
+  extreme-roses-cinq:
+    titre: "Les ronces, puis les cônes, sans passer au centre"
+    quand: "Au cinquième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tank: {long: "Mortimer (Valorous Ascension) blesse tout le groupe et pose des ronces au bord, qui tirent de larges lignes : deux d'abord, deux ensuite. Foudrolle (Thunder Slash) ajoute ses trois paires de cônes, le rond et l'anneau. Commencez là où les premières ronces ne tirent pas, sur une case libre, puis passez là où elles ont tiré, en changeant de distance pour la seconde zone. Ne coupez pas par le centre. Les deux liens de Fente spectrale (Specter of the Lost) suivent aussitôt.", court: "Face aux 2es ronces ; puis les liens"}
+      soin: {long: "Mortimer (Valorous Ascension) blesse tout le groupe et pose des ronces au bord, qui tirent de larges lignes : deux d'abord, deux ensuite. Foudrolle (Thunder Slash) ajoute ses trois paires de cônes, le rond et l'anneau. Commencez là où les premières ronces ne tirent pas, sur une case libre, puis passez là où elles ont tiré, en changeant de distance pour la seconde zone. Ne coupez pas par le centre. Les tanks sont frappés juste après : soignez-les.", court: "Face aux 2es ronces, puis aux 1res"}
+      dps: {long: "Mortimer (Valorous Ascension) pose des ronces au bord, qui tirent de larges lignes : deux d'abord, deux ensuite. Foudrolle (Thunder Slash) ajoute ses trois paires de cônes, le rond et l'anneau. Commencez là où les premières ronces ne tirent pas, sur une case libre, puis passez là où elles ont tiré, en changeant de distance pour la seconde zone. Ne coupez pas par le centre. Laissez les liens qui suivent aux tanks.", court: "Face aux 2es ronces, puis aux 1res"}
+
+  extreme-roses-six:
+    titre: "Posez les roses pour agrandir les tours"
+    quand: "Au sixième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tous: {long: "C'est le passage le plus difficile. Un groupe de quatre va au nord, l'autre au sud. Quatre joueurs reçoivent une rose, les autres prennent les tours pendant que Péril miraculeux (Holy Hazard) frappe ses deux paires de cônes. Une tour posée sur une case rouge s'étend à toutes les cases rouges reliées : posez les deux roses de votre groupe côte à côte, toutes deux au bord ou toutes deux au centre, pour que ceux des tours puissent les tenir à l'abri des cônes. Au bord si les tours du centre sont frappées d'abord, au centre si ce sont celles du bord. Mais deux tours reliées entre elles explosent sur tout le groupe. Sans rose : tank ou DPS de mêlée, tour du centre ; soigneur ou DPS à distance, tour du bord. Avec une rose, mettez-vous ensuite sur une case libre, hors des cônes.", court: "Roses côte à côte ; tours à l'abri"}
+
+  extreme-fin:
+    titre: "Dernière ligne droite"
+    quand: "Après le sixième sol de roses"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-2.md#defi-niveau-100-patch-7-2-extreme"
+    consignes:
+      tank: {long: "Le premier sol de roses revient : suivez les cônes qui tournent, puis écartez-vous. Reprenez les deux liens de Fente spectrale (Specter of the Lost), puis serrez-vous pour trois Fentes (Stock Break) de suite : gardez-leur vos protections de groupe. Enfin toute l'arène rougit et Rose finale (Rose Red) tue tout le monde : le boss doit tomber avant.", court: "Liens, puis 3 Fentes : protections"}
+      soin: {long: "Le premier sol de roses revient : suivez les cônes qui tournent, puis écartez-vous. Les tanks reprennent les deux liens, puis tout le groupe se serre pour trois Fentes (Stock Break) de suite : gardez-leur vos plus gros soins. Enfin toute l'arène rougit et Rose finale (Rose Red) tue tout le monde : le boss doit tomber avant.", court: "Gros soins pour 3 Fentes de suite"}
+      dps: {long: "Le premier sol de roses revient : suivez les cônes qui tournent, puis écartez-vous. Les tanks reprennent les deux liens, puis tout le groupe se serre pour trois Fentes (Stock Break) de suite. Enfin toute l'arène rougit et Rose finale (Rose Red) tue tout le monde : le boss doit tomber avant.", court: "Serrés pour 3 Fentes ; frappez fort"}

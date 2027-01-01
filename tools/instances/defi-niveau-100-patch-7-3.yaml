@@ -1,0 +1,558 @@
+# Défi d'épopée de niveau 100 du patch 7.3 (Dawntrail), version normale et extrême.
+# Sources : sources/game/instances-defi-niveau-100-patch-7-3.md (noms révélateurs : voir son ancre -spoiler).
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, boss non nommé. Le déblocage est un texte, sans numéro de
+# quête : la page afficherait un PNJ et un lieu, et ce lieu dévoile l'histoire. Deux attaques sont décrites sans leur
+# nom anglais (Aile guide, et la grande attaque qui mène à l'abysse), parce qu'il reprend un mot d'un nom masqué.
+# Salle : rectangle de 36 unités sur 30, centré sur la carte ; une unité vaut 2,44 % du recadrage. Le boss se tient hors
+# de l'arène, au nord ; son point est posé au bord du recadrage. Largeurs et rayons suivent les données du jeu ; le
+# rayon de la petite arène ronde et la place des mains sont des exemples. Extrême : places relevées sur un guide.
+slug: defi-niveau-100-patch-7-3
+type: defi
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1061
+    renforts: true
+    deblocage:
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le défi s'ouvre au niveau 100, pendant les quêtes ajoutées par la mise à jour 7.3, après le donjon de cette même mise à jour. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+      - texte: "Il faut un niveau d'objet moyen de 725 pour s'inscrire."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+      - texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support). Dans ce cas, un effet vous évite deux fois le K.-O. ; mais si vous tombez du bord, le combat recommence."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+      - texte: "Si tout le groupe est vaincu, l'essai suivant est plus facile : l'Écho ajoute à chaque fois 10 % de points de vie, de dégâts et de soins, jusqu'à 50 %, sauf si l'essai a duré moins de 3 minutes."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : ne tombez pas du bord"
+            phases: [normal-mains, fouet, normal-memento, normal-onde, normal-ame, normal-croix, normal-croix-fin]
+          - titre: "Les mains, puis l'abysse"
+            phases: [normal-jauge, normal-abysse]
+          - titre: "Le boss revient"
+            phases: [normal-agrippe, normal-chaine, normal-panique, normal-suite]
+
+  extreme:
+    mission: 1062
+    deblocage:
+      - texte: "Réussissez d'abord la version normale et terminez sa quête d'épopée."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+      - texte: "Parlez ensuite au ménestrel errant, à Tuliyollal : il ouvre l'extrême, sans autre quête propre à ce combat."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+      - texte: "Il faut un niveau d'objet moyen de 740 pour s'inscrire."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+      - texte: "C'est un combat difficile, d'une dizaine de minutes, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun un partenaire (un tank avec un DPS de mêlée, un soigneur avec un DPS à distance), un groupe de quatre, à l'ouest ou à l'est, et une place fixe : tanks et mêlée au nord, soigneurs et distance au sud."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+      - texte: "Si tout le groupe est vaincu, l'Écho aide aussi l'essai suivant : 5 % à chaque fois, jusqu'à 25 %, sauf si l'essai a duré moins de 3 minutes."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : sur la grande arène"
+            phases: [extreme-onde, extreme-mains, fouet, extreme-memento, extreme-ame, extreme-aile]
+          - titre: "La petite arène ronde"
+            phases: [extreme-croix, extreme-tours, extreme-croix-fin]
+          - titre: "Les mains, puis l'abysse"
+            phases: [extreme-jauge, extreme-abysse]
+          - titre: "Le boss revient"
+            phases: [extreme-agrippe, extreme-chaine, extreme-spheres, extreme-panique, extreme-panique-suite, extreme-fin]
+
+phases:
+  # --- commune aux deux versions
+  fouet:
+    titre: "Au milieu, puis loin du bras sombre"
+    quand: "Peu après les mains, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 13.4, x2: 20.7, y2: 86.6, largeur: 29.3}
+        - {forme: bande, x1: 79.3, y1: 13.4, x2: 79.3, y2: 86.6, largeur: 29.3}
+      surs: [{x: 50, y: 50, r: 12}]
+      objets: [{x: 32, y: 7, etiquette: "sombre"}]
+      fleches: [[52, 66, 76, 66]]
+      roles: {tank: [[46, 32], [55, 32]], soin: [[45, 60], [55, 60]], dps: [[44, 42], [56, 42], [45, 51], [55, 51]]}
+    consignes:
+      tous: {long: "Fouet létal (Cold Grip) écrase d'abord les deux côtés de l'arène : restez dans la bande du milieu. Pendant ce temps, regardez les bras du boss : l'un des deux devient sombre et violet. Juste après le premier coup, Jaillissement obscur (Existential Dread) frappe ce côté et le milieu : courez vers le bord opposé au bras sombre, sans tomber. Sur le schéma, le bras sombre est à gauche, en exemple.", court: "Au milieu, puis loin du bras sombre"}
+
+  # --- version normale
+  normal-mains:
+    titre: "Des mains sortent du sol et tirent tout droit"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 32, y1: 23, x2: 91, y2: 23, largeur: 14.6}
+        - {forme: bande, x1: 22, y1: 39, x2: 22, y2: 86.6, largeur: 14.6}
+        - {forme: bande, x1: 74, y1: 61, x2: 15, y2: 61, largeur: 14.6}
+      objets:
+        - {x: 32, y: 23, etiquette: "main"}
+        - {x: 22, y: 39, etiquette: "main"}
+        - {x: 74, y: 61, etiquette: "main"}
+      surs: [{x: 18, y: 23, r: 7}, {x: 86, y: 61, r: 7}]
+    consignes:
+      tank: {long: "Thanatophobie (Fear of Death) blesse tout le groupe et pose huit ronds violets : n'y restez pas. Une main (attrape-mort, icy hands) sort de chaque rond, puis tire une ligne droite du côté où pointent ses doigts (Pression écrasante, Choking Grasp). Placez-vous derrière une main, là où aucune autre ne vise. Le schéma n'en montre que trois, en exemple.", court: "Hors des ronds, derrière une main"}
+      soin: {long: "Thanatophobie (Fear of Death) blesse tout le groupe : faites un soin de groupe. Huit ronds violets apparaissent : n'y restez pas. Une main (attrape-mort, icy hands) sort de chaque rond, puis tire une ligne droite du côté où pointent ses doigts (Pression écrasante, Choking Grasp). Placez-vous derrière une main, là où aucune autre ne vise. Le schéma n'en montre que trois, en exemple.", court: "Soin de groupe ; derrière une main"}
+      dps: {long: "Thanatophobie (Fear of Death) blesse tout le groupe et pose huit ronds violets : n'y restez pas. Une main (attrape-mort, icy hands) sort de chaque rond, puis tire une ligne droite du côté où pointent ses doigts (Pression écrasante, Choking Grasp). Placez-vous derrière une main, là où aucune autre ne vise. Inutile de les frapper : on ne peut pas les cibler ici. Le schéma n'en montre que trois, en exemple.", court: "Hors des ronds, derrière une main"}
+
+  normal-memento:
+    titre: "Une ligne au milieu, puis cinq mains dedans"
+    quand: "Après Fouet létal"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13.4, x2: 50, y2: 86.6, largeur: 29.3}
+        - {forme: bande, x1: 35.4, y1: 20.7, x2: 6, y2: 20.7, largeur: 14.6}
+        - {forme: bande, x1: 64.6, y1: 35.4, x2: 94, y2: 35.4, largeur: 14.6}
+        - {forme: bande, x1: 35.4, y1: 50, x2: 6, y2: 50, largeur: 14.6}
+        - {forme: bande, x1: 64.6, y1: 64.6, x2: 94, y2: 64.6, largeur: 14.6}
+        - {forme: bande, x1: 35.4, y1: 79.3, x2: 6, y2: 79.3, largeur: 14.6}
+      objets:
+        - {x: 50, y: 20.7, etiquette: "main"}
+        - {x: 50, y: 35.4, etiquette: "main"}
+        - {x: 50, y: 50, etiquette: "main"}
+        - {x: 50, y: 64.6, etiquette: "main"}
+        - {x: 50, y: 79.3, etiquette: "main"}
+      surs: [{x: 20, y: 35.4, r: 6}, {x: 20, y: 64.6, r: 6}, {x: 80, y: 20.7, r: 6}, {x: 80, y: 50, r: 6}, {x: 80, y: 79.3, r: 6}]
+    consignes:
+      tous: {long: "Memento mori (Memento Mori) frappe une large bande au milieu, devant le boss : partez à gauche ou à droite. La bande reste au sol et fait saigner : n'y retournez pas tout de suite. Cinq mains y apparaissent, tournées vers la gauche ou vers la droite, et chacune tire droit devant elle. Dans votre côté, tenez-vous à la hauteur d'une main qui vous tourne le dos. Le schéma montre une disposition en exemple.", court: "Sur un côté, derrière une main"}
+
+  normal-onde:
+    titre: "Un grand cône suit le tank"
+    quand: "Après la ligne au milieu, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cone, x: 50, y: 0, angle: 245, ouverture: 90, rayon: 100}
+      fleches: [[36, 26, 16, 19]]
+      roles: {tank: [[11, 19], [72, 26]], soin: [[60, 64], [76, 64]], dps: [[62, 38], [82, 38], [56, 78], [80, 78]]}
+    consignes:
+      tank: {long: "Onde bleue (Blue Shockwave) lance un coup très fort en cône large, et le cône vous suit. Si vous tenez le boss, partez tout de suite dans un coin proche de lui pour laisser le reste de l'arène au groupe, avec une action qui réduit les dégâts. L'autre tank reste avec le groupe.", court: "Dans un coin près du boss, protection"}
+      soin: {long: "Onde bleue (Blue Shockwave) lance un coup très fort en cône large sur le tank qui tient le boss. Allez du côté opposé au tank, sortez du cône, et soignez-le juste après.", court: "Loin du tank, puis soignez-le"}
+      dps: {long: "Onde bleue (Blue Shockwave) lance un coup très fort en cône large sur le tank qui tient le boss. Le cône bouge avec lui : allez du côté opposé.", court: "Du côté opposé au tank"}
+
+  normal-ame:
+    titre: "Retenez la forme : cercle ou anneau"
+    quand: "Deux fois dans la première partie, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cercle, x: 50, y: 0, r: 44}
+      objets: [{x: 50, y: 22, etiquette: "cercle"}]
+      surs: [{x: 50, y: 66, r: 16}]
+      fleches: [[50, 34, 50, 52]]
+      roles: {tank: [[38, 52], [62, 52]], soin: [[36, 68], [64, 68]], dps: [[44, 60], [56, 60], [43, 74], [57, 74]]}
+    consignes:
+      tous: {long: "Avec Âme bleue (Soul Reaping), le boss montre devant lui une forme bleue, puis la range dans un petit rond marqué d'un losange. Retenez-la : elle frappe ensuite avec Voie bleue (Aetherblight). Un cercle plein : éloignez-vous du boss. Un anneau (un cercle creux) : collez-vous à lui, bien à l'intérieur du cercle affiché à ses pieds. La première fois, elle part juste après ; la deuxième fois, seulement après la ligne au milieu et ses mains. Le schéma montre le cercle.", court: "Cercle : loin. Anneau : collé au boss"}
+
+  normal-croix:
+    titre: "Petite arène ronde : deux lignes tournent"
+    quand: "À la fin de la première partie, puis de nouveau plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 70}
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 9.8}
+        - {forme: bande, x1: 29, y1: 38, x2: 71, y2: 62, largeur: 9.8}
+      objets:
+        - {x: 50, y: 22, etiquette: "sphère"}
+        - {x: 50, y: 78, etiquette: "sphère"}
+        - {x: 25, y: 36, etiquette: "sphère"}
+        - {x: 75, y: 64, etiquette: "sphère"}
+      surs: [{x: 62, y: 42, r: 6}, {x: 38, y: 58, r: 6}]
+    consignes:
+      tank: {long: "Croix suprême (Grand Cross) : allez au centre dès l'incantation, car l'arène se réduit à un petit cercle et tout le groupe est blessé. Utilisez une protection de groupe. Des sphères tournent ensuite autour, reliées deux à deux par une ligne avec un compte à rebours. La ligne ne blesse qu'à la fin du compte : vous pouvez la traverser avant. Évitez aussi les petits ronds au sol.", court: "Au centre, puis hors des lignes à zéro"}
+      soin: {long: "Croix suprême (Grand Cross) : allez au centre dès l'incantation, car l'arène se réduit à un petit cercle et tout le groupe est blessé. Faites un soin de groupe. Des sphères tournent ensuite autour, reliées deux à deux par une ligne avec un compte à rebours. La ligne ne blesse qu'à la fin du compte : vous pouvez la traverser avant. Évitez aussi les petits ronds au sol.", court: "Au centre, soin ; gare aux lignes"}
+      dps: {long: "Croix suprême (Grand Cross) : allez au centre dès l'incantation, car l'arène se réduit à un petit cercle et tout le groupe est blessé. Des sphères tournent ensuite autour, reliées deux à deux par une ligne avec un compte à rebours. La ligne ne blesse qu'à la fin du compte : vous pouvez la traverser avant. Évitez aussi les petits ronds au sol.", court: "Au centre, puis hors des lignes à zéro"}
+
+  normal-croix-fin:
+    titre: "Les sphères s'arrêtent : au bord, entre deux"
+    quand: "Quand les lignes ont fini de tourner"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 70}
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 14}
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 14}
+      objets:
+        - {x: 50, y: 22, etiquette: "sphère"}
+        - {x: 50, y: 78, etiquette: "sphère"}
+        - {x: 22, y: 50, etiquette: "sphère"}
+        - {x: 78, y: 50, etiquette: "sphère"}
+      surs: [{x: 35, y: 35, r: 5}, {x: 65, y: 35, r: 5}, {x: 35, y: 65, r: 5}, {x: 65, y: 65, r: 5}]
+    consignes:
+      tank: {long: "Les quatre sphères s'arrêtent au nord, au sud, à l'est et à l'ouest, et leurs lignes se croisent au centre. Plus vous êtes loin de la croix, moins elle fait mal : allez tout au bord, entre deux sphères. Ensuite, Anneau de neutrons (Neutron Ring) blesse fort tout le groupe et rend la grande arène : gardez une protection de groupe.", court: "Au bord, entre deux sphères"}
+      soin: {long: "Les quatre sphères s'arrêtent au nord, au sud, à l'est et à l'ouest, et leurs lignes se croisent au centre. Plus vous êtes loin de la croix, moins elle fait mal : allez tout au bord, entre deux sphères. Relevez vite la vie du groupe : Anneau de neutrons (Neutron Ring) le blesse fort juste après, et rend la grande arène.", court: "Au bord, entre deux ; gros soins"}
+      dps: {long: "Les quatre sphères s'arrêtent au nord, au sud, à l'est et à l'ouest, et leurs lignes se croisent au centre. Plus vous êtes loin de la croix, moins elle fait mal : allez tout au bord, entre deux sphères. Ensuite, Anneau de neutrons (Neutron Ring) blesse tout le groupe et rend la grande arène.", court: "Au bord, entre deux sphères"}
+
+  normal-jauge:
+    titre: "Tuez les mains avant que la jauge soit pleine"
+    quand: "Quand le boss disparaît"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    consignes:
+      tank: {long: "On ne peut plus frapper le boss et une jauge monte. Des mains apparaissent par petits groupes, et cette fois on peut les tuer : frappez-les vite, en sortant des lignes qu'elles tirent. Si la jauge atteint 100, le groupe est vaincu. Une fois les mains mortes, le boss blesse très fort tout le groupe : protection de groupe.", court: "Tuez les mains ; protection ensuite"}
+      soin: {long: "On ne peut plus frapper le boss et une jauge monte. Des mains apparaissent par petits groupes : aidez à les tuer vite, en sortant des lignes qu'elles tirent. Si la jauge atteint 100, le groupe est vaincu. Gardez un gros soin de groupe : une fois les mains mortes, le boss blesse très fort tout le monde, puis vous serez seul.", court: "Aidez à tuer ; gros soin ensuite"}
+      dps: {long: "On ne peut plus frapper le boss et une jauge monte. Des mains apparaissent par petits groupes, et cette fois on peut les tuer : c'est votre priorité, en sortant des lignes qu'elles tirent. Si la jauge atteint 100, le groupe est vaincu.", court: "Tuez vite toutes les mains"}
+
+  normal-abysse:
+    titre: "Seul contre trois mains : 40 secondes"
+    quand: "Juste après la grande attaque du boss"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    consignes:
+      tous: {long: "Chaque joueur se retrouve seul sur une petite plateforme, avec Glas (Doom) : 40 secondes avant de mourir, et aucun soin ne l'enlève. Tuez les trois mains en sortant de leurs lignes. Un cercle lumineux apparaît alors : marchez dessus, il vous fait sauter vers la plateforme du dessus. Continuez ainsi jusqu'en haut : vous revenez dans l'arène et Glas disparaît. Soigneur ou tank, attaquez sans attendre : personne ne vous aidera.", court: "Tuez 3 mains, puis montez vite"}
+
+  normal-agrippe:
+    titre: "Deux mains géantes : une seule rangée est sûre"
+    quand: "Au retour dans l'arène, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 6, y1: 25.6, x2: 94, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 6, y1: 50, x2: 94, y2: 50, largeur: 24.4}
+      objets:
+        - {x: 11, y: 25.6, etiquette: "main"}
+        - {x: 89, y: 50, etiquette: "main"}
+      surs: [{x: 50, y: 74.4, r: 11}]
+      roles: {tank: [[34, 70], [66, 70]], soin: [[40, 80], [60, 80]], dps: [[28, 79], [45, 71], [55, 71], [72, 79]]}
+    consignes:
+      tous: {long: "Agrippe-morts (Specter of Death) : deux liens partent du boss vers les bords gauche et droit, et une main géante apparaît au bout de chacun. Chaque main balaie toute la rangée devant elle (Entraînement, Invitation). L'arène compte trois rangées, du boss vers le fond : allez dans celle qu'aucune main ne vise. Touché, vous retournez seul dans l'abysse, avec les trois mains à refaire. Fouet létal (Cold Grip) suit aussitôt : revenez au milieu, puis fuyez le bras sombre. La rangée sûre du schéma est un exemple.", court: "Dans la rangée sans main géante"}
+
+  normal-chaine:
+    titre: "Quatre formes à la suite : dedans, dehors"
+    quand: "Après les mains géantes, puis à chaque tour"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 0, r_int: 33, r_ext: 100}
+      surs: [{x: 50, y: 22, r: 8}]
+      fleches: [[41, 34, 41, 54], [59, 54, 59, 34]]
+      roles: {tank: [[38, 20], [62, 20]], soin: [[44, 28], [56, 28]], dps: [[36, 27], [47, 20], [53, 20], [64, 27]]}
+    consignes:
+      tous: {long: "Âmes bleues enchaînées (Relentless Reaping) montre quatre formes, numérotées par 1 à 4 losanges. Cercle et anneau alternent toujours : retenez seulement la première. Rotation des âmes (Crop Rotation) fait ensuite tourner les quatre ronds. Regardez celui qui arrive en bas, face à vous : il part en premier. S'il porte 1 ou 3 losanges, refaites ce que vous avez vu, dans le même ordre. S'il en porte 2 ou 4, commencez par l'autre forme. Les quatre coups partent vite (Motifs bleus enchaînés, Seasons of Blight) : collé au boss pour un anneau, loin pour un cercle, en alternant. Le schéma montre un anneau.", court: "1 ou 3 : même ordre. 2 ou 4 : inversé"}
+
+  normal-panique:
+    titre: "Quatre cercles à remplir à quatre"
+    quand: "Après les quatre formes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      objets:
+        - {x: 28, y: 26, etiquette: "4"}
+        - {x: 72, y: 26, etiquette: "4"}
+        - {x: 28, y: 73, etiquette: "4"}
+        - {x: 72, y: 73, etiquette: "4"}
+      fleches: [[28, 46, 28, 62], [72, 46, 72, 62]]
+      roles: {tank: [[18, 24], [82, 24]], soin: [[38, 24], [62, 24]], dps: [[18, 35], [38, 35], [62, 35], [82, 35]]}
+    consignes:
+      tous: {long: "Panique collective (Mass Macabre) pose quatre cercles, chacun avec quatre petits ronds dedans : il faut quatre joueurs ensemble sur un cercle pour qu'il disparaisse. Le plus simple : allez tous ensemble d'un cercle à l'autre, vous avez le temps. Chaque cercle oublié blesse tout le groupe. Pendant ce temps, les mains sorties du sol reviennent : évitez leurs lignes. Les places du schéma sont un exemple.", court: "À quatre sur chaque cercle"}
+
+  normal-suite:
+    titre: "La suite reprend tout, plus vite"
+    quand: "Après les cercles, jusqu'à la victoire"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-normal"
+    consignes:
+      tank: {long: "Le boss range une forme bleue (Âme bleue, Soul Reaping), puis enchaîne la ligne au milieu, les mains géantes et le cône sur le tank avant de la lâcher. Retenez-la et, si vous tenez le boss, partez dans un coin pour le cône. La petite arène ronde revient ensuite, puis tout recommence à partir des quatre formes.", court: "Retenez la forme ; cône dans un coin"}
+      soin: {long: "Le boss range une forme bleue (Âme bleue, Soul Reaping), puis enchaîne la ligne au milieu, les mains géantes et le cône sur le tank avant de la lâcher. Retenez-la, et gardez un soin pour le tank. La petite arène ronde revient ensuite, puis tout recommence à partir des quatre formes.", court: "Retenez la forme ; soignez le tank"}
+      dps: {long: "Le boss range une forme bleue (Âme bleue, Soul Reaping), puis enchaîne la ligne au milieu, les mains géantes et le cône sur le tank avant de la lâcher. Retenez-la : cercle, loin ; anneau, collé au boss. La petite arène ronde revient ensuite, puis tout recommence à partir des quatre formes.", court: "Retenez la forme jusqu'au bout"}
+
+  # --- version extrême
+  extreme-onde:
+    titre: "Deux cônes de suite sur le tank"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cone, x: 50, y: 0, angle: 265, ouverture: 90, rayon: 100}
+        - {forme: cone, x: 50, y: 0, angle: 95, ouverture: 90, rayon: 100}
+      surs: [{x: 50, y: 55, r: 12}]
+      roles: {tank: [[9, 17], [91, 17]], soin: [[45, 63], [55, 63]], dps: [[45, 48], [55, 48], [44, 55], [56, 55]]}
+    consignes:
+      tank: {long: "Onde bleue (Blue Shockwave) frappe deux fois en grand cône le joueur que le boss vise, et le premier coup augmente les dégâts du second. Premier tank au coin nord-ouest, second au coin nord-est, tournés vers l'extérieur. Le second tank provoque (Provocation, Provoke) pendant l'incantation, d'après un guide, pour prendre un des coups ; sinon, le premier prend les deux avec son action d'invulnérabilité.", court: "Chacun son coin ; échange au 2e coup"}
+      soin: {long: "Onde bleue (Blue Shockwave) frappe deux fois en grand cône, sur les tanks, dans les coins nord. Restez au milieu de l'arène et soignez-les entre les deux coups.", court: "Au milieu ; soignez les tanks"}
+      dps: {long: "Onde bleue (Blue Shockwave) frappe deux fois en grand cône, sur les tanks, dans les coins nord. Restez au milieu de l'arène.", court: "Au milieu de l'arène"}
+
+  extreme-mains:
+    titre: "Chacun attire une main vers l'extérieur"
+    quand: "Après les cônes, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 21, y1: 38.5, x2: 6, y2: 38.5, largeur: 14.6}
+        - {forme: bande, x1: 33, y1: 23, x2: 33, y2: 13.4, largeur: 14.6}
+        - {forme: bande, x1: 64, y1: 38.5, x2: 64, y2: 13.4, largeur: 14.6}
+        - {forme: bande, x1: 75, y1: 23, x2: 94, y2: 23, largeur: 14.6}
+        - {forme: bande, x1: 20, y1: 74, x2: 6, y2: 74, largeur: 14.6}
+        - {forme: bande, x1: 32, y1: 61, x2: 32, y2: 86.6, largeur: 14.6}
+        - {forme: bande, x1: 61, y1: 74, x2: 61, y2: 86.6, largeur: 14.6}
+        - {forme: bande, x1: 74, y1: 60, x2: 94, y2: 60, largeur: 14.6}
+      roles: {tank: [[12, 38.5], [84, 23]], soin: [[32, 70], [61, 81]], dps: [[33, 17], [64, 30], [12, 74], [84, 60]]}
+    consignes:
+      tank: {long: "Thanatophobie (Fear of Death) blesse tout le groupe et pose huit ronds : sortez-en. Une main sort de chaque rond et tire aussitôt sur le joueur le plus proche, sans rien afficher. Chacun prend la main de sa place, se met juste à côté, du côté extérieur, et l'attire hors du groupe. Les tanks prennent les deux bouts de la ligne nord.", court: "Votre main, attirée vers l'extérieur"}
+      soin: {long: "Thanatophobie (Fear of Death) blesse tout le groupe et pose huit ronds : sortez-en, puis faites un soin de groupe. Une main sort de chaque rond et tire aussitôt sur le joueur le plus proche, sans rien afficher. Chacun prend la main de sa place, se met juste à côté, du côté extérieur, et l'attire hors du groupe. Les soigneurs prennent le milieu de la ligne sud ; un guide les met plutôt aux deux bouts : décidez-en avant.", court: "Soin ; votre main vers l'extérieur"}
+      dps: {long: "Thanatophobie (Fear of Death) blesse tout le groupe et pose huit ronds : sortez-en. Une main sort de chaque rond et tire aussitôt sur le joueur le plus proche, sans rien afficher. Chacun prend la main de sa place, se met juste à côté, du côté extérieur, et l'attire hors du groupe. Mêlée au milieu de la ligne nord, distance aux deux bouts de la ligne sud.", court: "Votre main, attirée vers l'extérieur"}
+
+  extreme-memento:
+    titre: "Deux tanks d'un côté, six de l'autre"
+    quand: "Après Fouet létal"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13.4, x2: 50, y2: 86.6, largeur: 29.3}
+        - {forme: bande, x1: 64.6, y1: 20.7, x2: 94, y2: 20.7, largeur: 14.6}
+        - {forme: bande, x1: 64.6, y1: 35.4, x2: 94, y2: 35.4, largeur: 14.6}
+        - {forme: bande, x1: 35.4, y1: 50, x2: 6, y2: 50, largeur: 14.6}
+        - {forme: bande, x1: 64.6, y1: 64.6, x2: 94, y2: 64.6, largeur: 14.6}
+        - {forme: bande, x1: 64.6, y1: 79.3, x2: 94, y2: 79.3, largeur: 14.6}
+      objets:
+        - {x: 68, y: 7, etiquette: "sombre"}
+      roles: {tank: [[69, 50], [91, 50]], soin: [[9, 38], [32, 38]], dps: [[9, 16], [32, 16], [9, 84], [32, 84]]}
+    consignes:
+      tank: {long: "Memento mori (Memento Mori) frappe le milieu, puis cinq mains y apparaissent. Regardez les bras du boss : du côté sombre, quatre mains tirent et une seule bande reste libre. Les deux tanks y vont, l'un au bord du milieu, l'autre au bord de l'arène. Coup des ténèbres (Smite of Gloom) met ensuite un grand cercle sur chacun : ils ne doivent pas se toucher.", court: "Côté sombre, dans la bande libre"}
+      soin: {long: "Memento mori (Memento Mori) frappe le milieu, puis cinq mains y apparaissent. Regardez les bras du boss : allez avec les DPS du côté opposé au bras sombre, où une seule main tire. Les soigneurs sont au centre de ce côté, et avancent ou reculent pour éviter la main. Coup des ténèbres (Smite of Gloom) met ensuite un grand cercle sur chacun : ils ne doivent pas se toucher.", court: "Côté clair, au centre, écartés"}
+      dps: {long: "Memento mori (Memento Mori) frappe le milieu, puis cinq mains y apparaissent. Regardez les bras du boss : allez avec les soigneurs du côté opposé au bras sombre, où une seule main tire. Mêlée près du boss, distance au fond, l'un au bord du milieu et l'autre au bord de l'arène. Coup des ténèbres (Smite of Gloom) met ensuite un grand cercle sur chacun : ils ne doivent pas se toucher.", court: "Côté clair, mêlée devant, écartés"}
+
+  extreme-ame:
+    titre: "Une forme, et un partage à deux ou à quatre"
+    quand: "Deux fois dans la première partie, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13.4, x2: 50, y2: 86.6, largeur: 29.3}
+      roles: {tank: [[22, 36], [78, 36]], soin: [[28, 50], [72, 50]], dps: [[20, 43], [80, 43], [29, 43], [71, 43]]}
+    consignes:
+      tous: {long: "Âme bleue (Soul Reaping) a maintenant quatre formes. Cercle ou ligne au milieu : allez dehors, sur les côtés et loin du boss. Anneau ou deux lignes sur les côtés : allez dedans, au milieu et près du boss. La forme part avec un partage en ligne. Voie bleue doublée (Twofold Blight) : deux groupes de quatre. Voie bleue quadruplée (Fourfold Blight) : quatre paires, avec votre partenaire. La première forme part tout de suite ; la seconde attend les mains, les petits cercles et les deux cônes sur les tanks. Le schéma montre la ligne au milieu et deux groupes de quatre.", court: "Doublée : à quatre. Quadruplée : à deux"}
+
+  extreme-aile:
+    titre: "Posez votre rond, puis fuyez la main"
+    quand: "Après la seconde forme mémorisée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cercle, x: 20, y: 28, r: 7.3}
+        - {forme: cercle, x: 36, y: 38, r: 7.3}
+        - {forme: cercle, x: 62, y: 29, r: 7.3}
+        - {forme: cercle, x: 80, y: 38, r: 7.3}
+        - {forme: cercle, x: 20, y: 62, r: 7.3}
+        - {forme: cercle, x: 36, y: 72, r: 7.3}
+        - {forme: cercle, x: 61, y: 64, r: 7.3}
+        - {forme: cercle, x: 80, y: 73, r: 7.3}
+      roles: {tank: [[20, 28], [80, 38]], soin: [[36, 72], [61, 64]], dps: [[36, 38], [62, 29], [20, 62], [80, 73]]}
+    consignes:
+      tank: {long: "Attirez d'abord votre main, comme la première fois. Aile guide met ensuite un petit cercle sur chacun : posez-le à l'endroit de cette main. Une nouvelle main en sort et vise le joueur le plus proche : sortez du rond vers l'extérieur pour que la ligne parte loin du groupe, puis écartez-vous dès qu'elle s'affiche. Onde bleue (Blue Shockwave) arrive aussitôt : courez dans vos coins. La forme mémorisée part juste après.", court: "Posez, esquivez, puis dans votre coin"}
+      soin: {long: "Attirez d'abord votre main, comme la première fois. Aile guide met ensuite un petit cercle sur chacun : posez-le à l'endroit de cette main. Une nouvelle main en sort et vise le joueur le plus proche : sortez du rond vers l'extérieur pour que la ligne parte loin du groupe, puis écartez-vous dès qu'elle s'affiche. Revenez au milieu pour les deux cônes sur les tanks, en soignant, puis placez-vous pour la forme mémorisée.", court: "Posez, esquivez, puis au milieu"}
+      dps: {long: "Attirez d'abord votre main, comme la première fois. Aile guide met ensuite un petit cercle sur chacun : posez-le à l'endroit de cette main. Une nouvelle main en sort et vise le joueur le plus proche : sortez du rond vers l'extérieur pour que la ligne parte loin du groupe, puis écartez-vous dès qu'elle s'affiche. Revenez au milieu pour les deux cônes sur les tanks, puis placez-vous pour la forme mémorisée.", court: "Posez, esquivez, puis au milieu"}
+
+  extreme-croix:
+    titre: "Serrés au centre, puis chacun sa diagonale"
+    quand: "À la fin de la première partie, puis en fin de combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 70}
+      fleches: [[46, 46, 38, 38], [54, 46, 62, 38], [46, 54, 38, 62], [54, 54, 62, 62]]
+      roles: {tank: [[32, 38], [68, 38]], soin: [[32, 62], [68, 62]], dps: [[38, 32], [62, 32], [38, 68], [62, 68]]}
+    consignes:
+      tank: {long: "Croix suprême (Grand Cross) réduit l'arène à un petit cercle et blesse très fort : protection de groupe. Serrez-vous au centre : des ronds apparaissent sous des joueurs, et groupés vous les posez tous au même endroit. Partez ensuite au bord, dans la diagonale de votre paire : un tank au nord-ouest, l'autre au nord-est. Les lignes des sphères tournent comme en normal ; au bord de la diagonale, les deux premières vous évitent.", court: "Centre, puis votre diagonale au nord"}
+      soin: {long: "Croix suprême (Grand Cross) réduit l'arène à un petit cercle et blesse très fort : gros soin de groupe. Serrez-vous au centre : des ronds apparaissent sous des joueurs, et groupés vous les posez tous au même endroit. Partez ensuite au bord, dans la diagonale de votre paire : un soigneur au sud-ouest, l'autre au sud-est. Les lignes des sphères tournent comme en normal ; au bord de la diagonale, les deux premières vous évitent.", court: "Centre, puis votre diagonale au sud"}
+      dps: {long: "Croix suprême (Grand Cross) réduit l'arène à un petit cercle et blesse très fort. Serrez-vous au centre : des ronds apparaissent sous des joueurs, et groupés vous les posez tous au même endroit. Partez ensuite au bord, dans la diagonale de votre paire : mêlée au nord avec un tank, distance au sud avec un soigneur. Les lignes des sphères tournent comme en normal ; au bord de la diagonale, les deux premières vous évitent.", court: "Centre, puis la diagonale de la paire"}
+
+  extreme-tours:
+    titre: "Une tour ou un cercle, puis l'inverse"
+    quand: "Sur la petite arène, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 70}
+      surs: [{x: 50, y: 31, r: 5}, {x: 69, y: 50, r: 5}, {x: 50, y: 69, r: 5}, {x: 31, y: 50, r: 5}]
+      roles: {tank: [[50, 31], [69, 50]], soin: [[31, 50], [50, 69]], dps: [[36, 36], [64, 36], [36, 64], [64, 64]]}
+    consignes:
+      tous: {long: "Quatre tours (des cercles à occuper) apparaissent, toutes au nord, au sud, à l'est et à l'ouest, ou toutes dans les diagonales. En même temps, quatre joueurs reçoivent un cercle autour d'eux : tous les DPS, ou bien les tanks et les soigneurs. Sans cercle, entrez dans la tour de votre quart d'arène, une fois les deux premières lignes passées. Avec un cercle, prenez la place libre de ce quart, loin de la tour. Ensuite, les rôles s'échangent et les tours changent de place ; les lignes tournent toujours, surveillez-les avant d'entrer dans la tour suivante. Sur le schéma, les DPS ont le cercle et les autres les tours.", court: "Sans cercle : la tour. Puis l'inverse"}
+
+  extreme-croix-fin:
+    titre: "Au centre, puis au bord d'une diagonale"
+    quand: "Après les deux séries de tours"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 70}
+        - {forme: bande, x1: 50, y1: 26, x2: 50, y2: 74, largeur: 14}
+        - {forme: bande, x1: 26, y1: 50, x2: 74, y2: 50, largeur: 14}
+      surs: [{x: 35, y: 35, r: 5}, {x: 65, y: 35, r: 5}, {x: 35, y: 65, r: 5}, {x: 65, y: 65, r: 5}]
+    consignes:
+      tank: {long: "Retournez au centre pour y poser ensemble les derniers ronds, puis courez au bord d'une diagonale : une grande croix part du centre, moins forte quand on en est loin. Anneau de neutrons (Neutron Ring) suit et rend la grande arène : gardez une forte protection de groupe.", court: "Ronds au centre, puis bord ; protection"}
+      soin: {long: "Retournez au centre pour y poser ensemble les derniers ronds, puis courez au bord d'une diagonale : une grande croix part du centre, moins forte quand on en est loin. Anneau de neutrons (Neutron Ring) suit et rend la grande arène : remontez la vie de tous entre les deux.", court: "Ronds au centre, puis bord ; gros soin"}
+      dps: {long: "Retournez au centre pour y poser ensemble les derniers ronds, puis courez au bord d'une diagonale : une grande croix part du centre, moins forte quand on en est loin. Anneau de neutrons (Neutron Ring) suit et rend la grande arène.", court: "Ronds au centre, puis au bord"}
+
+  extreme-jauge:
+    titre: "Petites mains pour tous, grandes pour les tanks"
+    quand: "Quand le boss disparaît"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    consignes:
+      tank: {long: "Tout doit mourir avant que la jauge atteigne 100. Deux grandes mains (grand attrape-mort, beckoning hands) arrivent l'une après l'autre : chaque tank en prend une et la tourne vers l'extérieur, car Frappe écrasante (Muted Struggle) tire une ligne sur celui qu'elle vise. Quand tout est mort, le boss blesse très fort le groupe : protection de groupe.", court: "Une grande main chacun, vers le bord"}
+      soin: {long: "Tout doit mourir avant que la jauge atteigne 100. Évitez les lignes des petites mains, ne passez pas devant les grandes, tenues par les tanks, et aidez à tuer. Quand tout est mort, le boss blesse très fort le groupe : préparez votre plus gros soin, puis partez seul avec toute votre vie.", court: "Aidez à tuer ; gros soin à la fin"}
+      dps: {long: "Tout doit mourir avant que la jauge atteigne 100. Tuez vite les petites mains qui arrivent par vagues, en évitant leurs lignes, puis les deux grandes que tiennent les tanks, sans passer devant elles.", court: "Tuez tout ; pas devant les grandes"}
+
+  extreme-abysse:
+    titre: "Seul, avec une épreuve propre à votre rôle"
+    quand: "Juste après la grande attaque du boss"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    consignes:
+      tank: {long: "Glas (Doom) vous laisse 50 secondes, sur une plateforme où vous êtes seul face à une main. Interrompez Désagrégement (Spreading Fear) avec Interjection (Interject). Le reste du temps, elle vous frappe fort avec Pression écrasante (Choking Grasp) : servez-vous de vos protections. Puis sautez de cercle en cercle jusqu'en haut.", court: "Coupez son sort : Interjection"}
+      soin: {long: "Glas (Doom) vous laisse 50 secondes, sur une plateforme où vous êtes seul face à une main. Elle vous fait saigner très fort : soignez-vous sans arrêt, même juste après sa mort. Enroulement (Chilling Fingers) vous ralentit : retirez cet effet avec Guérison (Esuna). Attaquez entre les soins, puis sautez de cercle en cercle jusqu'en haut.", court: "Soignez-vous, Guérison, attaquez"}
+      dps: {long: "Glas (Doom) vous laisse 50 secondes, sur une plateforme où vous êtes seul face à deux mains. Blessez-les autant l'une que l'autre, en évitant leurs lignes. L'une des deux finit par lancer Désagrégement (Spreading Fear), fatal : tuez-la tout de suite, avant la fin de l'incantation, puis l'autre. Sautez ensuite de cercle en cercle jusqu'en haut.", court: "Blessez les deux ; tuez celle qui lance"}
+
+  extreme-agrippe:
+    titre: "Mains géantes, ronds à poser, bras sombre"
+    quand: "Au retour dans l'arène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 6, y1: 25.6, x2: 94, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 6, y1: 74.4, x2: 94, y2: 74.4, largeur: 24.4}
+      objets:
+        - {x: 89, y: 25.6, etiquette: "main"}
+        - {x: 11, y: 74.4, etiquette: "main"}
+      roles: {tank: [[18, 44], [82, 44]], soin: [[31, 57], [69, 57]], dps: [[31, 44], [69, 44], [18, 57], [82, 57]]}
+    consignes:
+      tous: {long: "Agrippe-morts (Specter of Death) : deux mains géantes balaient deux des trois rangées. Allez tous dans la rangée libre, chacun à sa place habituelle, et posez-y le petit cercle d'Aile guide. Attirez vers l'extérieur les mains qui en sortent, pour garder le milieu libre, écartez-vous de leurs lignes, puis suivez Fouet létal (Cold Grip) : au milieu, puis loin du bras sombre. Touché par une main géante, vous retournez dans l'abysse : un guide conseille de s'y laisser mourir pour être relevé aussitôt dans l'arène.", court: "Rangée libre, posez, puis bras sombre"}
+
+  extreme-chaine:
+    titre: "Quatre formes différentes à retenir"
+    quand: "Après les mains géantes, puis de nouveau plus tard"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 50, y: 0, r_int: 33, r_ext: 100}
+      fleches: [[34, 36, 26, 50], [66, 36, 74, 50]]
+      roles: {tank: [[34, 19], [66, 19]], soin: [[34, 26], [66, 26]], dps: [[40, 19], [60, 19], [40, 26], [60, 26]]}
+    consignes:
+      tous: {long: "Âmes bleues enchaînées (Relentless Reaping) montre les quatre formes, une fois chacune, numérotées par 1 à 4 losanges. Notez-les dans la discussion du groupe, en deux mots : « dedans » (anneau, lignes sur les côtés) ou « dehors » (cercle, ligne au milieu). Après Rotation des âmes (Crop Rotation), commencez par le numéro du bas, puis suivez l'ordre : 3, 4, 1, 2 par exemple. Le dernier coup part avec un partage : Motifs bleus doublés (The Second Season), à quatre ; Motifs bleus quadruplés (The Fourth Season), à deux. Le schéma montre un anneau.", court: "Notez dedans/dehors, partez du bas"}
+
+  extreme-spheres:
+    titre: "Courez à la sphère qui va éclater"
+    quand: "Après les quatre formes, puis en fin de combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: anneau, x: 79, y: 73.4, r_int: 7.5, r_ext: 100}
+      objets:
+        - {x: 19, y: 24, etiquette: "sphère"}
+        - {x: 79, y: 24, etiquette: "sphère"}
+        - {x: 50, y: 50, etiquette: "sphère"}
+        - {x: 19, y: 73.4, etiquette: "sphère"}
+      surs: [{x: 79, y: 73.4, r: 7}]
+      fleches: [[79, 62, 79, 36]]
+    consignes:
+      tous: {long: "Sphères d'énergie bleues (Circle of Lives) pose cinq sphères : quatre vers les coins, une au centre. Elles éclatent l'une après l'autre en frappant toute l'arène, sauf l'endroit même de la sphère. Repérez celle qui s'anime, mettez-vous dessus, puis courez à la suivante. Une main géante balaie une rangée entre le deuxième et le troisième éclat : attendez son passage s'il le faut. Pendant ce temps, le boss montre une forme (Âme bleue, Soul Reaping) : retenez-la pour le partage qui suit. Le schéma est un exemple.", court: "Sur la sphère qui s'anime ; et la forme"}
+
+  extreme-panique:
+    titre: "Dix cercles : d'abord à quatre, puis à deux"
+    quand: "Après les sphères"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      objets:
+        - {x: 50, y: 30, etiquette: "4"}
+        - {x: 50, y: 70, etiquette: "4"}
+        - {x: 13, y: 42, etiquette: "2"}
+        - {x: 13, y: 57, etiquette: "2"}
+        - {x: 87, y: 42, etiquette: "2"}
+        - {x: 87, y: 57, etiquette: "2"}
+        - {x: 25, y: 19, etiquette: "3"}
+        - {x: 75, y: 19, etiquette: "3"}
+        - {x: 25, y: 81, etiquette: "3"}
+        - {x: 75, y: 81, etiquette: "3"}
+      fleches: [[34, 36, 21, 41], [66, 36, 79, 41], [34, 68, 21, 60], [66, 68, 79, 60]]
+      roles: {tank: [[41, 26], [59, 26]], soin: [[41, 67], [59, 67]], dps: [[41, 36], [59, 36], [41, 77], [59, 77]]}
+    consignes:
+      tous: {long: "Panique collective (Mass Macabre) pose dix cercles : le nombre de petits ronds dit combien de joueurs il faut. D'abord les deux cercles à quatre, au milieu : tanks et mêlée au nord, soigneurs et distance au sud. Chaque cercle augmente quelques secondes les dégâts magiques reçus : attendez la fin de l'effet avant le suivant. Memento mori (Memento Mori) frappe alors le milieu : chaque groupe de quatre part de son côté et remplit ses deux cercles à deux : tank et mêlée au nord, soigneur et distance au sud. Tenez-vous sur la moitié du cercle que les mains ne visent pas.", court: "À quatre au milieu, puis en paires"}
+
+  extreme-panique-suite:
+    titre: "Les cercles à trois, sans les tanks"
+    quand: "Pendant les deux cônes sur les tanks"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cone, x: 50, y: 0, angle: 265, ouverture: 90, rayon: 100}
+      objets:
+        - {x: 25, y: 19, etiquette: "3"}
+        - {x: 75, y: 19, etiquette: "3"}
+        - {x: 25, y: 81, etiquette: "3"}
+        - {x: 75, y: 81, etiquette: "3"}
+      roles: {tank: [[9, 17], [92, 17]], soin: [[35, 75], [66, 18]], dps: [[35, 84], [44, 80], [67, 29], [83, 30]]}
+    consignes:
+      tank: {long: "Onde bleue (Blue Shockwave) frappe deux fois : n'entrez plus dans les cercles. Chacun dans son coin nord, tourné vers l'extérieur pour épargner les cercles du sud, et le second tank provoque comme au début du combat. Le premier cône passe sur le cercle du nord-ouest : ce sont les autres qui l'évitent.", court: "Dans votre coin, échange au 2e coup"}
+      soin: {long: "Il reste quatre cercles à trois, pour les six joueurs qui ne sont pas tanks, trois de chaque côté. Du côté du tank visé, commencez par le cercle du sud ; de l'autre côté, par celui du nord. Attendez la fin de l'effet, puis échangez : le second cône vise l'autre coin. Soignez les tanks entre les deux.", court: "Cercle loin du cône, puis l'autre"}
+      dps: {long: "Il reste quatre cercles à trois, pour les six joueurs qui ne sont pas tanks, trois de chaque côté. Du côté du tank visé, commencez par le cercle du sud ; de l'autre côté, par celui du nord. Attendez la fin de l'effet, puis échangez : le second cône vise l'autre coin.", court: "Cercle loin du cône, puis l'autre"}
+
+  extreme-fin:
+    titre: "Tout revient, avant une attaque fatale"
+    quand: "Après les dix cercles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-3.md#defi-100-73-extreme"
+    consignes:
+      tous: {long: "Les mécaniques reviennent avec peu de changements : le bras sombre, les quatre formes, les mains à attirer, puis les sphères. Cette fois elles sont quatre, plus près du centre, et les mains géantes couvrent une partie de l'endroit sûr : restez dans l'autre moitié. Suivent la ligne au milieu avec ses grands cercles, puis toute la petite arène ronde. Enfin, le boss relance sa grande attaque, fatale cette fois : il faut l'avoir vaincu avant.", court: "Mêmes règles ; gagnez avant la fin"}
