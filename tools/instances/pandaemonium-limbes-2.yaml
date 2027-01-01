@@ -1,0 +1,508 @@
+# Deuxième combat des Limbes du Pandæmonium, premier palier du raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-limbes-2.md (limbes2-noms, limbes2-notes, limbes2-normal, limbes2-sadique).
+# SPOILERS : le titre de la mission et le nom du boss sont masqués (`titre_revelateur`, `revelateur`). Les quêtes qui suivent la première
+# de la série ne sont pas nommées (leur PNJ et leur lieu dévoilent l'histoire), ni l'attaque aux numéros, dont le nom rappelle celui du boss.
+# Carte n5r2/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400, un rectangle clair centré de 39 × 48,5 unités.
+# Le combat se joue dans un rectangle de 35 × 45 unités (ffxiv_bossmod) : la bande rouge du tour est le bord mortel.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage ; l'arène va de 15,8 à 84,2 (est-ouest) et de 6,1 à 93,9 (nord-sud).
+# Plateformes (centre à 9,6 unités, côté 8,75) et grilles (4 × 11) : ffxiv_bossmod. Zones : feuille Action. Places des joueurs : indicatives.
+brouillon: true
+slug: pandaemonium-limbes-2
+type: raid
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 810
+    deblocage:
+      - texte: "Le Pandæmonium est une série de raids facultative d'Endwalker, en trois paliers de quatre combats. Celui-ci est le deuxième du premier palier. La série s'ouvre une fois finie l'épopée d'Endwalker telle qu'à sa sortie (6.0), par cette quête :"
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-noms"
+      - {quete: 70011}
+      - texte: "Suivez la série et finissez le premier combat. La quête proposée ensuite ouvre celui-ci. Nous taisons son nom, et qui la donne, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-noms"
+      - texte: "Il faut un niveau d'objet moyen de 565 ou plus. Le combat se joue à 8 et n'a pas de Renforts (Duty Support). On s'y inscrit seul par l'outil de mission (Duty Finder). Depuis le patch 6.1, ses récompenses n'ont plus de limite par semaine."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Hippokampos", en: "Hippokampos"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "L'arène au sec"
+            phases: [n-coups, n-cataracte]
+          - titre: "L'eau monte"
+            phases: [n-eau, n-inondation, n-onde]
+          - titre: "La tête se détache"
+            phases: [n-tete, n-coherence]
+          - titre: "Les attaques se combinent"
+            phases: [n-eruption, n-onde-tete, n-trio, n-suite]
+
+  sadique:
+    mission: 811
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Nemjiji, au Labyrinthos."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-notes"
+      - texte: "Depuis le patch 6.18, on entre directement dans le combat de son choix, et il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-notes"
+      - texte: "On s'inscrit par l'outil de mission (Duty Finder) depuis le patch 6.2. Il faut un niveau d'objet moyen de 575 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici. Depuis le patch 6.3, l'Écho augmente de 20 % les PV, les dégâts et les soins de tout le groupe."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Hippokampos", en: "Hippokampos"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les bases"
+            phases: [s-groupe, s-coups, s-eau, s-cataracte]
+          - titre: "La première montée de l'eau"
+            phases: [s-coherence, s-bulles, s-marques]
+          - titre: "Flèches et numéros"
+            phases: [s-fleches, s-numeros, s-debord]
+          - titre: "La fin du combat"
+            phases: [s-quart, s-traine, s-retour, s-fin]
+
+phases:
+  n-coups:
+    titre: "Dégâts sur tous, puis coup à partager entre tanks"
+    quand: "Dès le début, et pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    consignes:
+      tank: {long: "Tréfonds troubles (Murky Depths) blesse tout le groupe, sans esquive possible. Double impact (Doubled Impact) frappe très fort le tank que le boss attaque : l'autre tank vient se coller à lui pour partager le coup, chacun avec une réduction de dégâts, loin des autres. Ne touchez jamais le bord de l'arène : il tue.", court: "Les deux tanks ensemble, à l'écart"}
+      soin: {long: "Tréfonds troubles (Murky Depths) blesse tout le groupe, sans esquive possible : soignez. Double impact (Doubled Impact) frappe très fort les deux tanks, qui se collent pour partager le coup : restez loin d'eux, puis soignez-les. Ne touchez jamais le bord de l'arène : il tue.", court: "Soignez ; loin des deux tanks"}
+      dps: {long: "Tréfonds troubles (Murky Depths) blesse tout le groupe, sans esquive possible. Double impact (Doubled Impact) est un coup que les deux tanks se partagent : restez loin d'eux. Ne touchez jamais le bord de l'arène : il tue.", court: "Loin des deux tanks, et du bord"}
+
+  n-cataracte:
+    titre: "La tête et le corps visent deux endroits"
+    quand: "Souffle et cataracte, souvent"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 50, y1: 6.1, x2: 50, y2: 93.9, largeur: 29.3}
+        - {forme: bande, x1: 67.1, y1: 6.1, x2: 67.1, y2: 93.9, largeur: 34.2}
+      surs: [{x: 25.5, y: 31, r: 8}, {x: 25.5, y: 69, r: 8}]
+      fleches: [[52, 50, 68, 50]]
+    consignes:
+      tous: {long: "Souffle et cataracte (Spoken Cataract) : la tête et le corps du boss se tournent chacun de leur côté. La flèche rouge montre la tête : toute la moitié de l'arène devant elle est touchée. La flèche jaune montre le corps : une large bande est touchée, devant lui et derrière lui, sur toute la longueur. Allez derrière la tête et sur le côté du corps. Placez-vous d'après les flèches : la zone dessinée au sol n'apparaît qu'au dernier moment. Schéma : exemple, la tête regarde l'est.", court: "Derrière la tête, à côté du corps"}
+
+  n-eau:
+    titre: "L'eau monte : restez au sec"
+    quand: "Déluge d'eaux usées"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+      objets: [{x: 50, y: 31.4, etiquette: grille}, {x: 50, y: 68.6, etiquette: grille}]
+    consignes:
+      tank: {long: "Déluge d'eaux usées (Sewage Deluge) blesse tout le groupe, puis l'eau recouvre le centre et le tour de l'arène. Il ne reste que les quatre plateformes et les grilles qui les relient : n'en sortez plus. Toucher l'eau inflige des dégâts qui durent. Un message annonce que l'eau se retire ; en attendant, passez d'une plateforme à l'autre par les grilles. Réduisez les dégâts du Déluge.", court: "Sur les dalles ou les grilles"}
+      soin: {long: "Déluge d'eaux usées (Sewage Deluge) blesse tout le groupe, puis l'eau recouvre le centre et le tour de l'arène. Il ne reste que les quatre plateformes et les grilles qui les relient : n'en sortez plus. Toucher l'eau inflige des dégâts qui durent. Un message annonce que l'eau se retire ; en attendant, passez d'une plateforme à l'autre par les grilles. Soignez tout de suite après le Déluge, et surveillez ceux qui ont touché l'eau.", court: "Au sec ; soignez tout le monde"}
+      dps: {long: "Déluge d'eaux usées (Sewage Deluge) blesse tout le groupe, puis l'eau recouvre le centre et le tour de l'arène. Il ne reste que les quatre plateformes et les grilles qui les relient : n'en sortez plus. Toucher l'eau inflige des dégâts qui durent. Un message annonce que l'eau se retire ; en attendant, passez d'une plateforme à l'autre par les grilles.", court: "Sur les dalles ou les grilles"}
+
+  n-inondation:
+    titre: "Écartés, puis par deux"
+    quand: "Dans l'eau, l'un après l'autre"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    consignes:
+      tank: {long: "Inondation infâme (Tainted Flood) pose un cercle sur six joueurs : écartez-vous sans toucher l'eau, par exemple un joueur par plateforme et les autres sur les grilles. Marque de la proie (Predatory Sight) suit : un triangle rouge apparaît au-dessus de chacun. Collez-vous à au moins un autre joueur avant la fin. Si vous tenez le boss loin des autres, demandez à quelqu'un de vous rejoindre : seul, vous prendriez très cher.", court: "Écartés, puis collés à quelqu'un"}
+      soin: {long: "Inondation infâme (Tainted Flood) pose un cercle sur six joueurs : écartez-vous sans toucher l'eau, par exemple un joueur par plateforme et les autres sur les grilles. Marque de la proie (Predatory Sight) suit : un triangle rouge apparaît au-dessus de chacun. Collez-vous à au moins un autre joueur avant la fin, puis soignez tout le monde.", court: "Écartés, puis collés à quelqu'un"}
+      dps: {long: "Inondation infâme (Tainted Flood) pose un cercle sur six joueurs : écartez-vous sans toucher l'eau, par exemple un joueur par plateforme et les autres sur les grilles. Marque de la proie (Predatory Sight) suit : un triangle rouge apparaît au-dessus de chacun. Collez-vous à au moins un autre joueur avant la fin. Si le tank est seul devant le boss, rejoignez-le.", court: "Écartés, puis collés à quelqu'un"}
+
+  n-onde:
+    titre: "Le boss saute : ne tombez pas dans l'eau"
+    quand: "Onde de choc"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    schema:
+      boss: {x: 31.2, y: 31.2}
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+      surs: [{x: 68.8, y: 31.2, r: 7}, {x: 31.2, y: 68.8, r: 7}]
+      fleches: [[38, 31.2, 62, 31.2], [31.2, 38, 31.2, 62]]
+    consignes:
+      tous: {long: "Onde de choc (Shockwave) : un repère apparaît sur l'une des quatre plateformes. Le boss y saute et repousse tout le monde à partir de ce point. Le plus simple : utilisez Portée de bras (Arm's Length) ou Stoïcisme (Surecast) pendant l'incantation, et vous ne bougerez pas. Sinon, mettez-vous au départ d'une grille, entre le repère et la plateforme voisine : vous glisserez le long de la grille, au sec. Schéma : exemple.", court: "Sort contre le recul, ou sur la grille"}
+
+  n-tete:
+    titre: "La tête se détache et fonce"
+    quand: "Dissociation, l'eau retirée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 67.1, y1: 6.1, x2: 67.1, y2: 93.9, largeur: 34.2}
+      surs: [{x: 32, y: 50, r: 10}]
+      objets: [{x: 67.1, y: 9, etiquette: tête}]
+      fleches: [[67.1, 15, 67.1, 80]]
+    consignes:
+      tous: {long: "Dissociation : une tête se détache et va se placer au bord nord de l'arène, du côté est ou du côté ouest. Un peu plus tard, elle traverse tout droit la moitié où elle se trouve. Repérez-la dès qu'elle se pose, et passez dans l'autre moitié. Le boss a déjà une nouvelle tête et continue d'attaquer : gardez celle du bord à l'œil. Schéma : exemple, la tête est à l'est.", court: "Dans la moitié sans la tête"}
+
+  n-coherence:
+    titre: "Un tank s'éloigne, tous les autres ensemble"
+    quand: "Cohérence"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+      surs: [{x: 50, y: 74, r: 7}]
+      objets: [{x: 50, y: 14, etiquette: marqué}]
+      roles: {tank: [[50, 20], [46, 74]], soin: [[50, 71], [50, 77]], dps: [[54, 72], [54, 76], [57, 74], [43, 76]]}
+    consignes:
+      tank: {long: "Cohérence (Coherence) : l'un des deux tanks porte un marqueur blanc fait de trois flèches. Si c'est vous, éloignez-vous du groupe, de l'autre côté du boss, avec une réduction de dégâts : plus on est près de vous, plus on a mal. Si ce n'est pas vous, rejoignez les autres : un joueur porte un marqueur de partage, et le boss envoie sur lui un rayon que tout le groupe doit encaisser ensemble.", court: "Marqué : loin. Sinon : groupé"}
+      soin: {long: "Cohérence (Coherence) : un tank marqué de trois flèches blanches s'éloigne ; plus on est près de lui, plus on a mal. Un autre joueur porte un marqueur de partage : regroupez-vous tous sur lui, pour encaisser ensemble le rayon du boss. Deux coups se suivent : soignez le groupe entre les deux, et n'oubliez pas le tank parti seul.", court: "Groupé ; soignez entre les deux coups"}
+      dps: {long: "Cohérence (Coherence) : un tank marqué de trois flèches blanches s'éloigne ; plus on est près de lui, plus on a mal. Un autre joueur porte un marqueur de partage : regroupez-vous tous sur lui, pour encaisser ensemble le rayon du boss. Si c'est vous qui le portez, ne bougez plus et laissez les autres venir.", court: "Groupé, loin du tank marqué"}
+
+  n-eruption:
+    titre: "Posez les cercles tous ensemble"
+    quand: "Éruption d'eaux usées, dans l'eau"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    consignes:
+      tous: {long: "Éruption d'eaux usées (Sewage Eruption) dessine des cercles sous plusieurs joueurs, trois fois de suite. Regroupez-vous tous sur la même plateforme pendant l'incantation : les cercles se superposent. Dès que les premiers apparaissent, avancez ensemble de quelques pas, puis encore, et encore. Si chacun court de son côté, il ne reste plus de place au sec. Un Souffle et cataracte (Spoken Cataract) a lieu juste avant et juste après : gardez les flèches à l'œil.", court: "Groupés, puis avancez trois fois"}
+
+  n-onde-tete:
+    titre: "Poussé du bon côté"
+    quand: "Dissociation avec Onde de choc"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    schema:
+      boss: {x: 68.8, y: 31.2}
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 67.1, y1: 6.1, x2: 67.1, y2: 93.9, largeur: 34.2}
+      surs: [{x: 31.2, y: 31.2, r: 7}]
+      objets: [{x: 67.1, y: 9, etiquette: tête}]
+      fleches: [[61, 31.2, 38, 31.2]]
+    consignes:
+      tous: {long: "L'eau est encore là. Une tête se pose au bord nord pour Dissociation : une moitié de l'arène va être traversée. Aussitôt, le boss saute sur une plateforme avec Onde de choc (Shockwave). Le recul vient d'abord, la tête ensuite : il faut finir dans la moitié sans tête. Soit vous y êtes déjà, avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast) ; soit vous vous placez au départ de la grille qui mène à une plateforme de ce côté. Schéma : exemple, tête à l'est.", court: "Finissez dans la moitié sans tête"}
+
+  n-trio:
+    titre: "Tête, cercles, rayon : trois attaques de suite"
+    quand: "Une fois l'eau retirée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    consignes:
+      tank: {long: "Le moment le plus chargé du combat. 1. Dissociation : voyez de quel côté est la tête. 2. Éruption d'eaux usées (Sewage Eruption) : restez groupés, posez les premiers cercles du côté de la tête, puis passez ensemble dans la moitié sûre avant qu'elle ne fonce. 3. Cohérence (Coherence) : si vous portez le marqueur blanc, éloignez-vous du groupe avec une réduction de dégâts ; sinon, rejoignez le joueur au marqueur de partage. Des dégâts sur tous et Double impact (Doubled Impact) suivent.", court: "Côté tête, côté sûr, puis marqué : loin"}
+      soin: {long: "Le moment le plus chargé du combat. 1. Dissociation : voyez de quel côté est la tête. 2. Éruption d'eaux usées (Sewage Eruption) : restez groupés, posez les premiers cercles du côté de la tête, puis passez ensemble dans la moitié sûre avant qu'elle ne fonce. 3. Cohérence (Coherence) : rejoignez le joueur au marqueur de partage, loin du tank marqué, et soignez entre les deux coups. Des dégâts sur tous suivent, deux fois.", court: "Côté tête, côté sûr, puis groupé"}
+      dps: {long: "Le moment le plus chargé du combat. 1. Dissociation : voyez de quel côté est la tête. 2. Éruption d'eaux usées (Sewage Eruption) : restez groupés, posez les premiers cercles du côté de la tête, puis passez ensemble dans la moitié sûre avant qu'elle ne fonce. 3. Cohérence (Coherence) : rejoignez le joueur au marqueur de partage, loin du tank marqué.", court: "Côté tête, côté sûr, puis groupé"}
+
+  n-suite:
+    titre: "L'eau revient, tout recommence"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-normal"
+    consignes:
+      tous: {long: "Le boss relance Déluge d'eaux usées (Sewage Deluge), et les attaques déjà vues reviennent jusqu'à la victoire. Il n'y a rien de nouveau à apprendre. Chaque fois que l'eau monte, pensez à trois choses : rester au sec, regarder les flèches, garder votre sort contre le recul pour Onde de choc (Shockwave).", court: "Au sec ; lisez les flèches"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+      objets: [{x: 50, y: 31.4, etiquette: '1'}, {x: 68.6, y: 50, etiquette: '2'}, {x: 50, y: 68.6, etiquette: '3'}, {x: 31.4, y: 50, etiquette: '4'}]
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Décidez d'avance de deux équipes de quatre (un tank, un soigneur, deux DPS), et posez au sol les repères 1, 2, 3 et 4 au milieu des grilles nord, est, sud et ouest : ils servent plus loin. Une fois l'eau montée, le groupe attend toujours sur la même plateforme, en diagonale de celle qui est noyée. Le bord de l'arène tue. Le boss doit tomber avant le dernier Déluge, un peu avant dix minutes et demie.", court: "Deux équipes ; repères sur les grilles"}
+
+  s-coups:
+    titre: "De gros dégâts à réduire"
+    quand: "Souvent dans le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    consignes:
+      tank: {long: "Tréfonds troubles (Murky Depths) blesse tout le groupe. Double impact (Doubled Impact) se partage à deux tanks collés, avec une réduction de dégâts chacun et loin du groupe ; un tank seul peut aussi l'encaisser avec sa capacité d'invincibilité. Déluge d'eaux usées (Sewage Deluge) est bien plus fort que Tréfonds troubles : gardez-lui vos meilleures réductions pour le groupe.", court: "À deux, à l'écart ; gros coup : Déluge"}
+      soin: {long: "Tréfonds troubles (Murky Depths) blesse tout le groupe. Double impact (Doubled Impact) frappe les deux tanks, qui s'écartent du groupe. Déluge d'eaux usées (Sewage Deluge) est bien plus fort que Tréfonds troubles : tout le monde doit avoir tous ses PV et un bouclier.", court: "Bouclier et PV pleins au Déluge"}
+      dps: {long: "Tréfonds troubles (Murky Depths) blesse tout le groupe. Double impact (Doubled Impact) se partage entre les deux tanks : restez loin d'eux. Déluge d'eaux usées (Sewage Deluge) est bien plus fort : si vous avez une capacité qui protège le groupe, c'est pour lui.", court: "Loin des tanks ; aidez au Déluge"}
+
+  s-eau:
+    titre: "L'eau monte, et une plateforme se noie"
+    quand: "Trois fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 60.3, y1: 31.2, x2: 77.3, y2: 31.2, largeur: 17}
+      surs: [{x: 31.2, y: 68.8, r: 8}]
+      objets: [{x: 68.8, y: 31.2, etiquette: noyée}]
+    consignes:
+      tous: {long: "Après Déluge d'eaux usées (Sewage Deluge), vous avez quelques secondes avant que l'eau ne monte. Comme en normal, seules les plateformes et les grilles restent au sec, mais l'une des quatre plateformes se noie aussi : y marcher tue, et toucher l'eau ailleurs est presque toujours mortel. Attendez au centre de voir laquelle déborde, puis allez sur celle d'en face, en diagonale. Revenez-y après chaque attaque. Schéma : exemple, la plateforme nord-est est noyée.", court: "En diagonale de la dalle noyée"}
+
+  s-cataracte:
+    titre: "Lisez le nom : Souffle ou Aile"
+    quand: "Quatre fois, dans l'eau ou au sec"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 50, y1: 6.1, x2: 50, y2: 93.9, largeur: 29.3}
+        - {forme: bande, x1: 67.1, y1: 6.1, x2: 67.1, y2: 93.9, largeur: 34.2}
+      surs: [{x: 25.5, y: 31, r: 8}, {x: 25.5, y: 69, r: 8}]
+      fleches: [[52, 50, 68, 50]]
+    consignes:
+      tous: {long: "La tête et le corps se tournent chacun de leur côté, comme en normal. Le corps touche toujours une large bande devant et derrière lui : restez sur son côté. Pour la tête, lisez la barre d'incantation. Souffle et cataracte (Spoken Cataract) : elle frappe devant elle, allez derrière. Aile et cataracte (Winged Cataract) : elle frappe derrière elle, allez devant. Les deux coups tuent. Schéma : exemple, un Souffle vers l'est ; pour Aile, c'est l'autre moitié qui est sûre.", court: "Souffle : derrière. Aile : devant"}
+
+  s-coherence:
+    titre: "Un tank prend le lien, l'autre passe devant"
+    quand: "Cohérence"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+      objets: [{x: 68.8, y: 24, etiquette: lien}]
+      fleches: [[50, 50, 66, 31]]
+      roles: {tank: [[68.8, 31.2], [35.5, 64.5]], soin: [[31, 69], [28, 72]], dps: [[33, 71], [29, 67], [26, 70], [31, 75]]}
+    consignes:
+      tank: {long: "Cohérence (Coherence) : un lien relie le boss à un joueur au hasard. Un tank le lui prend, en passant entre les deux, et l'emmène à l'opposé du groupe, sans toucher l'eau : plus on est près de lui, plus on a mal. L'autre tank se place devant le groupe, face au boss : un rayon suit aussitôt, et le premier joueur de la file prend le plus gros des dégâts. Une réduction de dégâts pour chacun.", court: "Un au loin, l'autre devant le groupe"}
+      soin: {long: "Cohérence (Coherence) : un tank prend le lien du boss et l'emmène loin du groupe ; l'autre se place devant vous. Restez en file derrière lui pour partager le rayon qui suit. Entre les deux coups, soignez le groupe ; gardez aussi un soin pour le tank parti seul. Tréfonds troubles (Murky Depths) ou Double impact (Doubled Impact) arrive ensuite.", court: "Derrière le tank ; soignez entre deux"}
+      dps: {long: "Cohérence (Coherence) : si le lien du boss est sur vous, laissez un tank vous le prendre. Il l'emmène loin du groupe ; l'autre tank se place devant vous. Restez en file derrière lui pour partager le rayon qui suit : ne soyez jamais plus près du boss que ce tank.", court: "En file, derrière le tank"}
+
+  s-bulles:
+    titre: "Recul et deux partages à la fois"
+    quand: "Hydro-agression, puis Onde de choc"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 31.2, y: 31.2}
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 60.3, y1: 31.2, x2: 77.3, y2: 31.2, largeur: 17}
+      objets: [{x: 68.8, y: 31.2, etiquette: noyée}]
+      roles: {tank: [[28, 28], [31.4, 47]], soin: [[34, 28], [31.4, 51]], dps: [[28, 34], [34, 34], [29.5, 55], [33.5, 55]]}
+    consignes:
+      tous: {long: "Hydro-agression (Ominous Bubbling) prépare un partage sur chaque soigneur, sans rien montrer tout de suite. Le boss se tourne vers une plateforme sèche, puis y saute avec Onde de choc (Shockwave). Méthode courante : une équipe de quatre va sur cette plateforme, l'autre sur la grille voisine, et tout le monde utilise Portée de bras (Arm's Length) ou Stoïcisme (Surecast) à la moitié de l'incantation. Les deux partages tombent juste après : quatre joueurs par soigneur, et jamais les deux à la fois. Schéma : exemple.", court: "Dalle ou grille, à quatre ; anti-recul"}
+
+  s-marques:
+    titre: "Trois marques : deux partent, le reste groupé"
+    quand: "Double marque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 60.3, y1: 31.2, x2: 77.3, y2: 31.2, largeur: 17}
+        - {forme: cercle, x: 27, y: 29, r: 19.5}
+        - {forme: cercle, x: 72, y: 73, r: 19.5}
+      objets: [{x: 68.8, y: 31.2, etiquette: noyée}]
+      roles: {tank: [[27, 29], [34, 65]], soin: [[29, 70], [33, 70]], dps: [[72, 73], [26, 73], [30, 75], [35, 74]]}
+    consignes:
+      tank: {long: "Double marque (Predatory Avarice) marque trois joueurs : un tank, un DPS et un soigneur. Regardez d'abord votre marque, puis esquivez la cataracte (Souffle ou Aile). Les marques agissent quelques secondes après. Marque du torrent (Mark of the Tides), sur un tank et un DPS : un cercle très large, mortel pour les autres. Si vous l'avez, courez vers la plateforme de gauche, en regardant le centre. Sinon, restez groupé sur le soigneur marqué : c'est un partage qui fait mal.", court: "Torrent : à gauche. Sinon : groupé"}
+      soin: {long: "Double marque (Predatory Avarice) marque trois joueurs : un tank, un DPS et un soigneur. Regardez d'abord votre marque, puis esquivez la cataracte (Souffle ou Aile). Les marques agissent quelques secondes après. Marque d'oppression (Mark of the Depths), sur un soigneur : un partage. Revenez sur la plateforme du groupe et restez-y ; tous ceux qui n'ont pas la marque du torrent se collent à lui. Boucliers et soins, le coup est lourd.", court: "Groupé sur le soigneur marqué"}
+      dps: {long: "Double marque (Predatory Avarice) marque trois joueurs : un tank, un DPS et un soigneur. Regardez d'abord votre marque, puis esquivez la cataracte (Souffle ou Aile). Les marques agissent quelques secondes après. Marque du torrent (Mark of the Tides), sur un tank et un DPS : un cercle très large, mortel pour les autres. Si vous l'avez, courez vers la plateforme de droite, en regardant le centre. Sinon, restez groupé sur le soigneur marqué : c'est un partage.", court: "Torrent : à droite. Sinon : groupé"}
+
+  s-fleches:
+    titre: "Chacun sa flèche : heurtez votre partenaire"
+    quand: "Courant canalisant, l'eau retirée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+      fleches: [[43.2, 28, 43.2, 44], [56.8, 28, 56.8, 44], [43.2, 72, 43.2, 56], [56.8, 72, 56.8, 56]]
+      roles: {tank: [[43.2, 23.5], [56.8, 76.5]], soin: [[23.5, 56.8], [76.5, 43.2]], dps: [[56.8, 23.5], [43.2, 76.5], [23.5, 43.2], [76.5, 56.8]]}
+    consignes:
+      tous: {long: "Courant canalisant (Channeling Flow) donne à chacun une flèche : à la fin du compte à rebours, elle vous projette tout droit. Sans personne en face, vous finissez dans le bord et vous mourez. Il y a deux joueurs par direction : mettez-vous en face de quelqu'un dont la flèche est l'inverse de la vôtre, pour vous heurter. Trop près l'un de l'autre, le choc tue : restez chacun plus loin du centre que les grilles. Méthode courante, en croix : en regardant le centre, tanks et soigneurs à droite, DPS à gauche.", court: "Face à la flèche inverse, et de loin"}
+
+  s-numeros:
+    titre: "Huit numéros : bleus et violets"
+    quand: "Après la deuxième montée de l'eau"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 68.8, y: 68.8}
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 60.3, y1: 31.2, x2: 77.3, y2: 31.2, largeur: 17}
+      objets: [{x: 50, y: 31.4, etiquette: '1'}, {x: 68.6, y: 50, etiquette: '2'}, {x: 50, y: 68.6, etiquette: '3'}, {x: 31.4, y: 50, etiquette: '4'}, {x: 29, y: 29, etiquette: b1}, {x: 24, y: 24, etiquette: b3}, {x: 72, y: 72, etiquette: b2}, {x: 77, y: 77, etiquette: b4}]
+      fleches: [[65, 65, 33, 33]]
+    consignes:
+      tous: {long: "Onde de choc (Shockwave) d'abord : sort contre le recul. Puis un numéro de 1 à 4 apparaît au-dessus de chacun, et le boss disparaît. Violet, sans lien : la tête saute sur vous en grand cercle ; attendez sur la grille qui porte votre numéro. Bleu, avec un lien : le corps vous charge en ligne droite. 1 et 3 vont sur la plateforme en face du boss, 2 et 4 restent sur la sienne, au fond, derrière les grilles. 1 devant 3, 2 devant 4. Dès que vous êtes chargé, échangez avec celui de derrière. Un second coup vous tuerait. Schéma : exemple, « b » pour bleu.", court: "Violet : sa grille. Bleu : 1-3 en face"}
+
+  s-debord:
+    titre: "Flèches et cercles, quatre par quatre"
+    quand: "Déversement canalisant"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.3, y1: 2.6, x2: 17.3, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 82.7, y1: 2.6, x2: 82.7, y2: 97.4, largeur: 10.8}
+        - {forme: bande, x1: 22.7, y1: 12.7, x2: 77.3, y2: 12.7, largeur: 20.1}
+        - {forme: bande, x1: 22.7, y1: 87.3, x2: 77.3, y2: 87.3, largeur: 20.1}
+        - {forme: bande, x1: 39.7, y1: 25.1, x2: 60.3, y2: 25.1, largeur: 4.8}
+        - {forme: bande, x1: 39.7, y1: 74.9, x2: 60.3, y2: 74.9, largeur: 4.8}
+        - {forme: bande, x1: 25.1, y1: 39.7, x2: 25.1, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 74.9, y1: 39.7, x2: 74.9, y2: 60.3, largeur: 4.8}
+        - {forme: bande, x1: 50, y1: 35.4, x2: 50, y2: 64.6, largeur: 20.6}
+        - {forme: bande, x1: 37.6, y1: 39.7, x2: 37.6, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 62.4, y1: 39.7, x2: 62.4, y2: 60.3, largeur: 4.3}
+        - {forme: bande, x1: 60.3, y1: 31.2, x2: 77.3, y2: 31.2, largeur: 17}
+      objets: [{x: 54, y: 31.4, etiquette: cercle}, {x: 68.6, y: 46, etiquette: cercle}]
+      fleches: [[36, 24.5, 36, 46], [36, 75.5, 36, 54], [24.5, 64, 46, 64], [75.5, 64, 54, 64]]
+    consignes:
+      tous: {long: "Déversement canalisant (Channeling Overflow) : chacun reçoit une flèche, mais quatre comptes à rebours sont courts et quatre sont longs. Les courts se placent au bord des plateformes, face à face, avec une grille entre eux. Pendant ce temps, Inondation infâme (Tainted Flood) pose un cercle sur chacun des longs : ils s'écartent sur les grilles proches de la plateforme noyée, hors du chemin des flèches. Recevoir un cercle avec une flèche tue. Puis on échange les rôles, et une cataracte suit aussitôt. Schéma : exemple.", court: "Court : flèche. Long : cercle ; échangez"}
+
+  s-quart:
+    titre: "Un seul quart sûr, et trois marques"
+    quand: "Double marque, Dissociation, cataracte"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11.9, y1: 4.4, x2: 88.1, y2: 4.4, largeur: 3.5}
+        - {forme: bande, x1: 11.9, y1: 95.6, x2: 88.1, y2: 95.6, largeur: 3.5}
+        - {forme: bande, x1: 13.9, y1: 6.1, x2: 13.9, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 86.1, y1: 6.1, x2: 86.1, y2: 93.9, largeur: 3.9}
+        - {forme: bande, x1: 67.1, y1: 6.1, x2: 67.1, y2: 93.9, largeur: 34.2}
+        - {forme: bande, x1: 15.8, y1: 50, x2: 84.2, y2: 50, largeur: 29.3}
+        - {forme: bande, x1: 15.8, y1: 79.3, x2: 50, y2: 79.3, largeur: 29.3}
+      surs: [{x: 32, y: 29, r: 5}]
+      objets: [{x: 67.1, y: 9, etiquette: tête}]
+      roles: {tank: [[18.5, 9]], dps: [[46, 9]]}
+    consignes:
+      tank: {long: "L'eau est retirée. 1. Double marque (Predatory Avarice) : regardez si vous êtes marqué. 2. Dissociation : une tête se pose au bord nord ou sud et va traverser une moitié. 3. Souffle ou Aile et cataracte : il ne reste qu'un quart de l'arène. Tout tombe en même temps. Le groupe reste près du boss, sur la plateforme de ce quart, collé au soigneur marqué. Méthode courante : le tank marqué du torrent court jusqu'au coin extérieur, le DPS marqué au bord, du côté du milieu.", court: "Torrent : au coin. Sinon : groupé"}
+      soin: {long: "L'eau est retirée. 1. Double marque (Predatory Avarice) : regardez si vous êtes marqué. 2. Dissociation : une tête se pose au bord nord ou sud et va traverser une moitié. 3. Souffle ou Aile et cataracte : il ne reste qu'un quart de l'arène. Tout tombe en même temps. Restez près du boss, sur la plateforme de ce quart, collé au soigneur marqué, et soignez. Le tank et le DPS marqués du torrent partent vers le bord.", court: "Groupé dans le quart sûr"}
+      dps: {long: "L'eau est retirée. 1. Double marque (Predatory Avarice) : regardez si vous êtes marqué. 2. Dissociation : une tête se pose au bord nord ou sud et va traverser une moitié. 3. Souffle ou Aile et cataracte : il ne reste qu'un quart de l'arène. Tout tombe en même temps. Le groupe reste près du boss, sur la plateforme de ce quart, collé au soigneur marqué. Méthode courante : le DPS marqué du torrent court au bord, du côté du milieu, le tank marqué au coin extérieur.", court: "Torrent : au bord. Sinon : groupé"}
+
+  s-traine:
+    titre: "Cercles, écartés, puis le lien"
+    quand: "Dissociation, et trois attaques de suite"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    consignes:
+      tank: {long: "1. Dissociation : voyez quelle moitié la tête va traverser. Groupez-vous au nord ou au sud, sur la ligne du milieu. 2. Éruption d'eaux usées (Sewage Eruption) : trois séries de cercles ; dès la première, avancez tous ensemble dans la moitié sûre. 3. Inondation infâme (Tainted Flood) : un cercle sur chacun, écartez-vous. 4. Cohérence (Coherence) : un tank reste près du boss pour prendre le lien et l'emmène à l'opposé du groupe ; l'autre se place devant le groupe. Double impact (Doubled Impact) suit.", court: "Groupés, écartés, puis lien ou devant"}
+      soin: {long: "1. Dissociation : voyez quelle moitié la tête va traverser. Groupez-vous au nord ou au sud, sur la ligne du milieu. 2. Éruption d'eaux usées (Sewage Eruption) : trois séries de cercles ; dès la première, avancez tous ensemble dans la moitié sûre. 3. Inondation infâme (Tainted Flood) : un cercle sur chacun, écartez-vous. 4. Cohérence (Coherence) : revenez en file derrière le tank, et soignez entre les deux coups.", court: "Groupés, écartés, derrière le tank"}
+      dps: {long: "1. Dissociation : voyez quelle moitié la tête va traverser. Groupez-vous au nord ou au sud, sur la ligne du milieu. 2. Éruption d'eaux usées (Sewage Eruption) : trois séries de cercles ; dès la première, avancez tous ensemble dans la moitié sûre. 3. Inondation infâme (Tainted Flood) : un cercle sur chacun, écartez-vous. 4. Cohérence (Coherence) : revenez en file derrière le tank.", court: "Groupés, écartés, derrière le tank"}
+
+  s-retour:
+    titre: "Flèches et lien en même temps"
+    quand: "Après la troisième montée de l'eau"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    consignes:
+      tank: {long: "Le passage le plus difficile. Déversement canalisant (Channeling Overflow) redonne des flèches courtes et longues, sans cercles ; Cohérence (Coherence) les accompagne. Ne bougez pas tout de suite. Le tank à la flèche longue prend le lien et l'emmène sur une grille proche de la plateforme noyée. Ensuite seulement, les flèches courtes vont en place. Le tank à la flèche courte, lui, se heurte à son partenaire, puis revient vite devant le groupe pour le rayon. Les flèches longues finissent. Beaucoup de groupes gardent pour ce rayon la Transcendance (Limit Break) de niveau 3 d'un tank.", court: "Longue : le lien. Courte : puis devant"}
+      soin: {long: "Le passage le plus difficile. Déversement canalisant (Channeling Overflow) redonne des flèches courtes et longues, sans cercles ; Cohérence (Coherence) les accompagne. Ne bougez pas avant qu'un tank ait emmené le lien. Ensuite, les flèches courtes vont en place ; les longues attendent sur la plateforme du groupe, à l'angle du centre. Après le premier choc, tous derrière le tank pour le rayon : remontez les PV de ceux qui viennent de se heurter. Puis les flèches longues y vont.", court: "Courtes, tous groupés, puis longues"}
+      dps: {long: "Le passage le plus difficile. Déversement canalisant (Channeling Overflow) redonne des flèches courtes et longues, sans cercles ; Cohérence (Coherence) les accompagne. Ne bougez pas avant qu'un tank ait emmené le lien. Ensuite, les flèches courtes vont en place ; les longues attendent sur la plateforme du groupe, à l'angle du centre. Après le premier choc, tous derrière le tank pour le rayon. Puis les flèches longues y vont à leur tour.", court: "Courtes, tous groupés, puis longues"}
+
+  s-fin:
+    titre: "Encore trois attaques connues, puis la limite"
+    quand: "L'eau ne se retire plus"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-2.md#limbes2-sadique"
+    consignes:
+      tous: {long: "L'eau reste jusqu'à la fin. Dissociation et Éruption d'eaux usées (Sewage Eruption) : regardez la tête, groupez-vous, et marchez à petits pas vers la moitié sûre sans quitter les plateformes et les grilles. Puis Hydro-agression (Ominous Bubbling) et Onde de choc (Shockwave), comme la première fois : deux équipes, sort contre le recul. Double impact (Doubled Impact), deux Tréfonds troubles (Murky Depths), et un dernier Déluge d'eaux usées (Sewage Deluge), très long à lancer, qui tue tout le monde : le boss doit tomber avant.", court: "Petits pas groupés, puis deux équipes"}
