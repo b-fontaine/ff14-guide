@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour", "game.instances.tillac-des-cirrus.carrefour", "game.instances.castrum-marinum.carrefour", "game.instances.defi-niveau-80-patch-5-3.carrefour", "game.instances.defi-niveau-80-patch-5-25.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour", "game.instances.tillac-des-cirrus.carrefour", "game.instances.castrum-marinum.carrefour", "game.instances.defi-niveau-80-patch-5-3.carrefour", "game.instances.defi-niveau-80-patch-5-25.carrefour", "game.instances.nuees-de-brandons.carrefour"]
 ---
 
 Liste des défis de Stormblood (niveau 70) et de Shadowbringers (niveau 80), patch 7.58. Tous se font à 8 joueurs, sauf Chasse au Rathalos (extrême) à 4 `[R]`.
@@ -78,5 +78,6 @@ Guides de combat sur le site :
 - [[game.instances.castrum-marinum.carrefour]] : Castrum Marinum, normal et extrême.
 - [[game.instances.defi-niveau-80-patch-5-3.carrefour]] : Le Trône du Sacrifice (`SPOILER` par son nom), normal et extrême.
 - [[game.instances.defi-niveau-80-patch-5-25.carrefour]] : Memoria Misera (`SPOILER` par son nom), en extrême seulement.
+- [[game.instances.nuees-de-brandons.carrefour]] : Les Nuées de Brandons, normal et extrême.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.defis.carrefour]].

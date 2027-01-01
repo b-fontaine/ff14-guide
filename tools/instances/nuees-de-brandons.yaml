@@ -1,0 +1,636 @@
+# Les Nuées de Brandons (Cinder Drift) : défi facultatif de niveau 80 (patch 5.2, Shadowbringers), et sa version extrême.
+# Sources : sources/game/instances-nuees-de-brandons.md.
+# SPOILER : le titre ne dévoile rien, il reste lisible ; le nom du boss est masqué (`revelateur`). La fiche ne dit pas qui
+# prend sa suite dans la deuxième partie, ni qui sont ses deux doubles. Les attaques dont le nom évoque l'un ou l'autre
+# sont décrites sans être nommées, abrégées entre guillemets ou données en français seulement (voir
+# #nuees-de-brandons-spoiler).
+# Pas de `salle` : le jeu ne rattache aucune carte à cette mission, et le site refuse une carte qu'il ne connaît pas.
+# Les schémas sont donc sans fond, et indicatifs. Échelle : une unité du jeu vaut 2 ; l'arène est un cercle de rayon 40,
+# et l'anneau de danger qui l'entoure partout est le mur (sans danger au début, mortel dans la deuxième partie en extrême).
+brouillon: true
+slug: nuees-de-brandons
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 717
+    deblocage:
+      - texte: "C'est un défi facultatif, hors de l'épopée (l'histoire principale). Il ouvre la série de quêtes « Complainte de Werlyt », de niveau 80, accessible une fois finie « Une menace inattendue » (Old Enemies, New Threats), la première quête d'épopée de la mise à jour 5.2."
+        fiab: V
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+      - {quete: 69319}
+      - texte: "Le combat se fait pendant cette quête. Il faut un niveau d'objet moyen de 455 ou plus. Au-dessus de 530, votre équipement est ramené à 530. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Arme Rubis", en: "the Ruby Weapon"}
+        revelateur: true
+        parties:
+          - titre: "Première partie : les griffes et les fissures"
+            phases: [normal-coups, normal-griffes, normal-sables, normal-souterraine, rayon]
+          - titre: "Première partie, suite : spirales et charges"
+            phases: [normal-spirales, normal-partage, normal-charges, normal-anneau]
+          - titre: "Deuxième partie : les doubles et les comètes"
+            phases: [normal-doubles, normal-rochers, normal-cometes, normal-lignes, normal-fin]
+
+  extreme:
+    mission: 718
+    deblocage:
+      - texte: "Terminez d'abord la version normale, avec sa quête."
+        fiab: O
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+      - {quete: 69378}
+      - texte: "Cette quête se fait en une seule conversation. Le même personnage ouvre ensuite les extrêmes des deux autres défis de la série : une fois leur version normale finie, il suffira de lui reparler."
+        fiab: R
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+      - texte: "Il faut un niveau d'objet moyen de 470 ou plus ; au-dessus de 530, votre équipement est ramené à 530. Pas de Renforts (Duty Support)."
+        fiab: O
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+      - texte: "Au niveau 80, c'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, donnez à chaque joueur une des huit directions, et formez deux groupes de quatre avec un soigneur dans chacun."
+        fiab: V
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+      - texte: "Votre personnage a dépassé le niveau 80 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile. Même ainsi, d'après un guide, le bord de l'arène tue encore dans la deuxième partie, et il faut frapper le double de l'autre couleur."
+        fiab: R
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Arme Rubis", en: "the Ruby Weapon"}
+        revelateur: true
+        parties:
+          - titre: "Première partie : les fissures et les boules"
+            phases: [extreme-coups, extreme-spirales, extreme-places, extreme-sables, extreme-feu, rayon]
+          - titre: "Première partie, suite : les charges"
+            phases: [extreme-charges-1, extreme-ruee, extreme-charges-2]
+          - titre: "Deuxième partie : les deux doubles"
+            phases: [extreme-doubles, extreme-formes, extreme-tetes, extreme-couleurs]
+          - titre: "Fin de la deuxième partie : rochers et comètes"
+            phases: [extreme-rochers, extreme-abri, extreme-cometes, extreme-fin]
+
+phases:
+  # --- commun aux deux versions
+  rayon:
+    titre: "Une large bande devant le boss"
+    quand: "Le boss se tourne et se charge de rouge"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 10, largeur: 34}
+      surs:
+        - {x: 50, y: 72, r: 12}
+      fleches: [[30, 34, 30, 62], [70, 34, 70, 62]]
+    consignes:
+      tous: {long: "Le boss se tourne vers un joueur pris au hasard, se charge, puis tire un rayon aussi large que lui, tout droit. Passez derrière lui ou sur le côté dès qu'il se charge.", court: "Passez derrière le boss"}
+
+  # --- normal, première partie
+  normal-coups:
+    titre: "Le coup sur le tank, puis le coup sur tous"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    consignes:
+      tank: {long: "Piétinement sévère (Stamp) vous porte un gros coup : utilisez une défense. Ultima magitek (Optimized Ultima) blesse tout le groupe ; on ne peut pas l'éviter. Plus tard, si le combat traîne, le boss en prépare une version plus longue, qui tue tout le monde : il faut le vaincre avant.", court: "Défense sur le gros coup"}
+      soin: {long: "Piétinement sévère (Stamp) porte un gros coup au tank : protégez-le, puis soignez-le. Ultima magitek (Optimized Ultima) blesse tout le groupe et ne s'évite pas : soignez tout le monde. Plus tard, si le combat traîne, le boss en prépare une version plus longue, qui tue tout le monde.", court: "Le tank, puis tout le groupe"}
+      dps: {long: "Piétinement sévère (Stamp) vise le tank, Ultima magitek (Optimized Ultima) blesse tout le groupe : rien à éviter, continuez de frapper. Plus tard, si le combat traîne, le boss prépare une version plus longue d'Ultima magitek, qui tue tout le monde : il faut le vaincre avant.", court: "Rien à éviter : frappez"}
+
+  normal-griffes:
+    titre: "Huit fissures : derrière une courte, au mur"
+    quand: "Griffes du rapace, après Flexigriffes (Flexiclaw)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: cercle, x: 50, y: 50, r: 16}
+        - {forme: cercle, x: 50, y: 14, r: 16}
+        - {forme: cercle, x: 86, y: 50, r: 16}
+        - {forme: cercle, x: 50, y: 86, r: 16}
+        - {forme: cercle, x: 14, y: 50, r: 16}
+        - {forme: cercle, x: 64.4, y: 35.6, r: 12}
+        - {forme: cercle, x: 64.4, y: 64.4, r: 12}
+        - {forme: cercle, x: 35.6, y: 64.4, r: 12}
+        - {forme: cercle, x: 35.6, y: 35.6, r: 12}
+      surs:
+        - {x: 75.1, y: 24.9, r: 3.5}
+        - {x: 75.1, y: 75.1, r: 3.5}
+        - {x: 24.9, y: 75.1, r: 3.5}
+        - {x: 24.9, y: 24.9, r: 3.5}
+    consignes:
+      tous: {long: "Le boss plante ses griffes : huit fissures partent de lui, une longue, une courte, et ainsi de suite. Un grand cercle va éclater sous le boss, et un autre au bout de chaque fissure. Mettez-vous contre le mur, derrière une fissure courte. Sur les schémas, le rouge tout autour montre le mur de l'arène.", court: "Au mur, derrière une fissure courte"}
+
+  normal-sables:
+    titre: "Sables mouvants : montez sur une fissure"
+    quand: "Une fois sur deux, juste après les fissures"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: cercle, x: 50, y: 50, r: 40}
+      surs:
+        - {x: 50, y: 40, r: 3.5}
+        - {x: 50, y: 32, r: 3.5}
+        - {x: 50, y: 24, r: 3.5}
+        - {x: 50, y: 16, r: 3.5}
+        - {x: 60, y: 50, r: 3.5}
+        - {x: 68, y: 50, r: 3.5}
+        - {x: 76, y: 50, r: 3.5}
+        - {x: 84, y: 50, r: 3.5}
+        - {x: 50, y: 60, r: 3.5}
+        - {x: 50, y: 68, r: 3.5}
+        - {x: 50, y: 76, r: 3.5}
+        - {x: 50, y: 84, r: 3.5}
+        - {x: 40, y: 50, r: 3.5}
+        - {x: 32, y: 50, r: 3.5}
+        - {x: 24, y: 50, r: 3.5}
+        - {x: 16, y: 50, r: 3.5}
+        - {x: 57.1, y: 42.9, r: 3.5}
+        - {x: 62.7, y: 37.3, r: 3.5}
+        - {x: 57.1, y: 57.1, r: 3.5}
+        - {x: 62.7, y: 62.7, r: 3.5}
+        - {x: 42.9, y: 57.1, r: 3.5}
+        - {x: 37.3, y: 62.7, r: 3.5}
+        - {x: 42.9, y: 42.9, r: 3.5}
+        - {x: 37.3, y: 37.3, r: 3.5}
+    consignes:
+      tous: {long: "Sables mouvants (Liquefaction) : tout le sol s'enfonce, sauf les fissures. Montez aussitôt sur la plus proche et restez-y jusqu'à ce que le boss retire ses griffes. Rester dans le sable tue en quelques secondes.", court: "Le sol tourne : sur une fissure"}
+
+  normal-souterraine:
+    titre: "Griffe souterraine : fuyez les fissures"
+    quand: "L'autre fois, juste après les fissures"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 14, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 86, y2: 50, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 86, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 14, y2: 50, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 64.4, y2: 35.6, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 64.4, y2: 64.4, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 35.6, y2: 64.4, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 35.6, y2: 35.6, largeur: 8}
+      surs:
+        - {x: 72.6, y: 27.4, r: 6}
+        - {x: 72.6, y: 72.6, r: 6}
+        - {x: 27.4, y: 72.6, r: 6}
+        - {x: 27.4, y: 27.4, r: 6}
+    consignes:
+      tous: {long: "Griffe souterraine (Undermine) : cette fois, ce sont les fissures qui explosent, sur toute leur longueur. Elles brillent avant. Placez-vous entre deux fissures, sans en toucher aucune.", court: "Fissures qui brillent : entre deux"}
+
+  normal-spirales:
+    titre: "Trois spirales : attendez au bord, puis rentrez"
+    quand: "Héliogriffes (Helicoclaw), après Flexigriffes"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    consignes:
+      tous: {long: "Trois lignes en spirale partent du boss, et des explosions vont les suivre du centre vers le bord. Attendez au bord, dans l'espace vide entre deux lignes. Dès que les explosions ont quitté le centre, avancez vers le boss : elles passent derrière vous.", court: "Au bord, puis vers le boss"}
+
+  normal-partage:
+    titre: "Deux marques : quatre joueurs sur chacune"
+    quand: "Lasers autoguidés surpuissants"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      surs:
+        - {x: 28, y: 50, r: 12}
+        - {x: 72, y: 50, r: 12}
+      roles: {tank: [[23, 45], [77, 45]], soin: [[33, 45], [67, 45]], dps: [[23, 56], [33, 56], [67, 56], [77, 56]]}
+    consignes:
+      tank: {long: "Deux joueurs reçoivent une marque de partage : le coup se divise entre ceux qui sont dessus. Faites deux groupes de quatre, bien séparés. Ne soyez jamais dans les deux à la fois : le second coup ferait bien plus mal.", court: "Deux groupes de quatre"}
+      soin: {long: "Deux joueurs reçoivent une marque de partage : les deux soigneurs d'après un guide, n'importe qui d'après un autre. Si vous en avez une, éloignez-vous de l'autre marqué et laissez trois joueurs venir sur vous. Ne soyez jamais dans les deux à la fois. Soignez ensuite.", court: "Marqué : loin de l'autre, puis soins"}
+      dps: {long: "Deux joueurs reçoivent une marque de partage : le coup se divise entre ceux qui sont dessus. Faites deux groupes de quatre, bien séparés : allez vers la marque où il manque du monde. Ne soyez jamais dans les deux à la fois.", court: "Deux groupes de quatre"}
+
+  normal-charges:
+    titre: "Le boss traverse l'arène plusieurs fois"
+    quand: "Vol du rapace : des traces apparaissent au sol"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 12, x2: 50, y2: 88, largeur: 40}
+      surs:
+        - {x: 20, y: 50, r: 8}
+        - {x: 80, y: 50, r: 8}
+      fleches: [[50, 26, 50, 82]]
+    consignes:
+      tous: {long: "Le boss saute au bord, puis fonce plusieurs fois d'un bord à l'autre, sur une très large bande. Des traces au sol montrent ses trajets, dans l'ordre où elles sont apparues. Ne cherchez pas à tout retenir : trouvez un endroit hors des premiers trajets, restez-y, puis replacez-vous pour les suivants. D'après un guide, la dernière charge passe souvent par le milieu.", court: "Hors des premiers trajets, puis bougez"}
+
+  normal-anneau:
+    titre: "Contre le boss, puis chacun de son côté"
+    quand: "Le boss va au bord et un grand anneau se prépare"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 18}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: anneau, x: 50, y: 18, r_int: 17, r_ext: 100}
+      surs:
+        - {x: 50, y: 22, r: 12}
+      fleches: [[50, 62, 50, 40], [26, 54, 38, 37], [74, 54, 62, 37]]
+    consignes:
+      tous: {long: "Toute l'arène est frappée, sauf l'endroit où se tient le boss : courez vous coller à lui. Aussitôt après, chaque joueur porte un cercle avec Lasers autoguidés (Homing Lasers) : repartez et écartez-vous tous les uns des autres.", court: "Collés au boss, puis écartés"}
+
+  # --- normal, deuxième partie
+  normal-doubles:
+    titre: "Deux doubles à séparer et à tuer vite"
+    quand: "Après la scène, au début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: cercle, x: 36, y: 30, r: 8}
+        - {forme: cercle, x: 64, y: 30, r: 8}
+        - {forme: cercle, x: 36, y: 70, r: 8}
+        - {forme: cercle, x: 64, y: 70, r: 8}
+      objets:
+        - {x: 26, y: 50, etiquette: "double"}
+        - {x: 74, y: 50, etiquette: "double"}
+      roles: {tank: [[17, 50], [83, 50]], soin: [[50, 44], [50, 56]], dps: [[36, 30], [64, 30], [36, 70], [64, 70]]}
+    consignes:
+      tank: {long: "Après une scène, un autre adversaire prend la suite ; si le groupe échoue à partir d'ici, il reprend à cet endroit. Deux doubles apparaissent : prenez-en un, l'autre tank prend l'autre, et tenez-les loin l'un de l'autre. Chacun porte bientôt cinq coups de suite à son tank : utilisez une défense.", court: "Un chacun, loin l'un de l'autre"}
+      soin: {long: "Après une scène, un autre adversaire prend la suite ; si le groupe échoue à partir d'ici, il reprend à cet endroit. Chaque tank tient un double, qui lui porte cinq coups de suite : surveillez les deux. À la fin d'un compte à rebours, une énorme attaque blesse tout le groupe : que tout le monde ait sa vie pleine.", court: "Les deux tanks, puis tout le groupe"}
+      dps: {long: "Après une scène, un autre adversaire prend la suite ; si le groupe échoue à partir d'ici, il reprend à cet endroit. Tuez les deux doubles le plus vite possible, avant la fin du compte à rebours. Rayon météore (Meteor Stream) pose un cercle sur chaque DPS : écartez-vous les uns des autres.", court: "Tuez les doubles, cercles écartés"}
+
+  normal-rochers:
+    titre: "Au centre, puis caché derrière un rocher"
+    quand: "Comète magitek (Magitek Comet), après le premier compte à rebours"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      surs:
+        - {x: 74.4, y: 25.6, r: 4.5}
+        - {x: 74.4, y: 74.4, r: 4.5}
+        - {x: 25.6, y: 74.4, r: 4.5}
+        - {x: 25.6, y: 25.6, r: 4.5}
+      objets:
+        - {x: 67, y: 33, etiquette: "rocher"}
+        - {x: 67, y: 67, etiquette: "rocher"}
+        - {x: 33, y: 67, etiquette: "rocher"}
+        - {x: 33, y: 33, etiquette: "rocher"}
+    consignes:
+      tous: {long: "Quatre rochers tombent autour de l'adversaire : plus vous en êtes près, plus vous avez mal. Attendez au centre. Un énorme météore tombe ensuite au milieu et tue tous ceux qu'il voit : cachez-vous derrière un rocher, côté mur. Éloignez-vous du rocher juste après : d'après les données du jeu, il éclate à son tour.", court: "Au centre, puis derrière un rocher"}
+
+  normal-cometes:
+    titre: "Quatre comètes à retenir, puis à casser"
+    quand: "Comète magitek II (Mark II Magitek Comet)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      objets:
+        - {x: 69.8, y: 30.2, etiquette: "repère"}
+        - {x: 69.8, y: 69.8, etiquette: "repère"}
+        - {x: 30.2, y: 69.8, etiquette: "repère"}
+        - {x: 30.2, y: 30.2, etiquette: "repère"}
+      fleches: [[50, 20, 62, 24], [80, 50, 76, 62], [50, 80, 38, 76], [20, 50, 24, 38]]
+    consignes:
+      tank: {long: "Quatre repères glissent au sol en suivant leurs flèches. Quand ils s'arrêtent, il faut un joueur sous chacun pour retenir la comète : sinon, tout le groupe prend d'énormes dégâts, qui peuvent le faire échouer. D'après un guide, le mieux est que chaque tank en prenne un, défense prête. Vous ne pouvez plus agir, et vous êtes blessé jusqu'à ce que les autres cassent la comète.", court: "Un repère chacun, défense prête"}
+      soin: {long: "Quatre repères glissent au sol, et il faut un joueur sous chacun quand ils s'arrêtent : sinon, tout le groupe prend d'énormes dégâts, qui peuvent le faire échouer. Celui qui retient une comète ne peut plus agir et perd de la vie sans arrêt. S'il reste un repère libre, prenez-le. Sinon, soignez ceux qui les retiennent.", court: "Soignez ceux qui les retiennent"}
+      dps: {long: "Quatre repères glissent au sol, et il faut un joueur sous chacun quand ils s'arrêtent : sinon, tout le groupe prend d'énormes dégâts, qui peuvent le faire échouer. S'il en reste un libre, prenez-le. Sinon, cassez vite les comètes ; d'après un guide, d'abord celles que retiennent les soigneurs et les DPS, puis celles des tanks.", court: "Un libre ? Prenez-le. Sinon, cassez"}
+
+  normal-lignes:
+    titre: "Deux longues lignes"
+    quand: "Pendant que les comètes sont retenues"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 50, x2: 82, y2: 26, largeur: 12}
+        - {forme: bande, x1: 50, y1: 50, x2: 26, y2: 82, largeur: 12}
+    consignes:
+      tous: {long: "L'adversaire tire deux longues lignes droites vers des joueurs. Elles s'affichent au sol : faites un pas de côté, puis retournez aux comètes.", court: "Un pas de côté"}
+
+  normal-fin:
+    titre: "La fin : des coups sur tous, à la suite"
+    quand: "Après le deuxième compte à rebours"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-normal"
+    consignes:
+      tank: {long: "Indignation (Outrage) blesse tout le groupe, encore et encore. Rayon météore (Meteor Stream) pose des cercles sur les DPS, puis sur les autres, vous compris : écartez-vous. Gardez vos défenses de groupe pour ces coups répétés. D'après un guide, il faut gagner avant la fin du troisième compte à rebours.", court: "Écartez-vous, défenses de groupe"}
+      soin: {long: "Indignation (Outrage) blesse tout le groupe, encore et encore : gardez du mana pour ce moment. Rayon météore (Meteor Stream) pose des cercles sur les DPS, puis sur les autres, vous compris : écartez-vous. D'après un guide, il faut gagner avant la fin du troisième compte à rebours.", court: "Soins de groupe sans arrêt"}
+      dps: {long: "Indignation (Outrage) blesse tout le groupe, encore et encore. Rayon météore (Meteor Stream) pose un cercle sur chaque DPS, puis sur les autres joueurs : écartez-vous. D'après un guide, il faut gagner avant la fin du troisième compte à rebours : donnez tout.", court: "Écartez-vous et frappez fort"}
+
+  # --- extrême, première partie
+  extreme-coups:
+    titre: "Échangez le boss après chaque gros coup"
+    quand: "Ultima magitek dès le début, puis Piétinement sévère"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    consignes:
+      tank: {long: "Piétinement sévère (Stamp) laisse sur vous un effet qui rendrait le suivant mortel : après chaque coup, l'autre tank prend le boss avec Provocation (Provoke). Ultima magitek (Optimized Ultima) blesse tout le groupe.", court: "Un coup, puis échangez le boss"}
+      soin: {long: "Piétinement sévère (Stamp) frappe très fort le tank, et les deux tanks échangent le boss après chaque coup : suivez celui qui le reprend. Ultima magitek (Optimized Ultima) blesse tout le groupe, dès le début du combat.", court: "Suivez le tank qui reprend le boss"}
+      dps: {long: "Ultima magitek (Optimized Ultima) blesse tout le groupe dès le début du combat. Après chaque Piétinement sévère (Stamp), les tanks échangent le boss : laissez l'autre tank le reprendre.", court: "Laissez les tanks échanger"}
+
+  extreme-spirales:
+    titre: "Deux fois les spirales, avec les drones"
+    quand: "Éjection de drones (Magitek Bit), au début"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    consignes:
+      tous: {long: "Quatre drones au bord tirent des lignes fines vers des joueurs au hasard, plusieurs fois. En même temps, les trois spirales d'Héliogriffes (Helicoclaw) partent deux fois de suite. Attendez entre deux lignes, puis avancez vers le boss dès que les explosions ont quitté le centre. Ne restez pas au milieu : la seconde série en repart.", court: "Entre deux lignes, rentrez, deux fois"}
+
+  extreme-places:
+    titre: "Huit fissures, huit places"
+    quand: "Griffes du rapace, deux fois dans cette partie"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: cercle, x: 50, y: 50, r: 16}
+        - {forme: cercle, x: 50, y: 14, r: 16}
+        - {forme: cercle, x: 86, y: 50, r: 16}
+        - {forme: cercle, x: 50, y: 86, r: 16}
+        - {forme: cercle, x: 14, y: 50, r: 16}
+        - {forme: cercle, x: 64.4, y: 35.6, r: 12}
+        - {forme: cercle, x: 64.4, y: 64.4, r: 12}
+        - {forme: cercle, x: 35.6, y: 64.4, r: 12}
+        - {forme: cercle, x: 35.6, y: 35.6, r: 12}
+      surs:
+        - {x: 75.1, y: 24.9, r: 3.5}
+        - {x: 75.1, y: 75.1, r: 3.5}
+        - {x: 24.9, y: 75.1, r: 3.5}
+        - {x: 24.9, y: 24.9, r: 3.5}
+    consignes:
+      tous: {long: "Avant le combat, donnez à chacun une des huit directions. Les fissures longues forment un + ou un ×, selon les fois. Un grand cercle éclate sous le boss et au bout de chaque fissure : la place sûre est contre le mur, derrière une fissure courte. Votre direction a une fissure longue ? Allez à la place sûre voisine, dans un sens convenu avant le combat, puis revenez. Regardez ensuite quelle attaque le boss prépare : Sables mouvants ou Griffe souterraine. La seconde fois, ce sera l'autre.", court: "Au mur, derrière une fissure courte"}
+
+  extreme-sables:
+    titre: "Sables : une fissure chacun, trois boules"
+    quand: "Sables mouvants (Liquefaction)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: cercle, x: 50, y: 50, r: 40}
+      surs:
+        - {x: 50, y: 40, r: 3.5}
+        - {x: 50, y: 32, r: 3.5}
+        - {x: 50, y: 24, r: 3.5}
+        - {x: 50, y: 16, r: 3.5}
+        - {x: 60, y: 50, r: 3.5}
+        - {x: 68, y: 50, r: 3.5}
+        - {x: 76, y: 50, r: 3.5}
+        - {x: 84, y: 50, r: 3.5}
+        - {x: 50, y: 60, r: 3.5}
+        - {x: 50, y: 68, r: 3.5}
+        - {x: 50, y: 76, r: 3.5}
+        - {x: 50, y: 84, r: 3.5}
+        - {x: 40, y: 50, r: 3.5}
+        - {x: 32, y: 50, r: 3.5}
+        - {x: 24, y: 50, r: 3.5}
+        - {x: 16, y: 50, r: 3.5}
+        - {x: 57.1, y: 42.9, r: 3.5}
+        - {x: 62.7, y: 37.3, r: 3.5}
+        - {x: 57.1, y: 57.1, r: 3.5}
+        - {x: 62.7, y: 62.7, r: 3.5}
+        - {x: 42.9, y: 57.1, r: 3.5}
+        - {x: 37.3, y: 62.7, r: 3.5}
+        - {x: 42.9, y: 42.9, r: 3.5}
+        - {x: 37.3, y: 37.3, r: 3.5}
+      fleches: [[50, 14, 50, 28], [86, 50, 72, 50], [50, 86, 50, 72], [14, 50, 28, 50]]
+    consignes:
+      tous: {long: "Montez sur la fissure de votre direction, chacun la sienne, tout au bout. Trois boules rouges tombent sur vous, l'une après l'autre, et restent au sol. Après chaque boule, avancez vers le centre juste assez pour en sortir, sans quitter la fissure. N'en lâchez pas au centre, et ne touchez aucune boule : elle explose.", court: "Du bout vers le centre, 3 boules"}
+
+  extreme-feu:
+    titre: "Fissures en feu : deux joueurs par quart"
+    quand: "Griffe souterraine (Undermine)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 14, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 86, y2: 50, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 86, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 14, y2: 50, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 64.4, y2: 35.6, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 64.4, y2: 64.4, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 35.6, y2: 64.4, largeur: 8}
+        - {forme: bande, x1: 50, y1: 50, x2: 35.6, y2: 35.6, largeur: 8}
+      roles: {tank: [[62.7, 18.5], [37.3, 81.5]], soin: [[81.5, 62.7], [18.5, 37.3]], dps: [[81.5, 37.3], [62.7, 81.5], [18.5, 62.7], [37.3, 18.5]]}
+    consignes:
+      tous: {long: "Les fissures restent en feu un moment et coupent l'arène en quatre, d'une fissure longue à l'autre. Mettez-vous à deux par quart, contre le mur. Trois boules rouges tombent sur vous, l'une après l'autre, et restent au sol : lâchez les deux premières le long du mur et la troisième un peu en dedans, sans barrer la route à votre voisin. Ne touchez aucune boule : elle explose.", court: "Deux par quart, 3 boules au mur"}
+
+  extreme-charges-1:
+    titre: "Premières charges : du centre vers le bord"
+    quand: "Premier Vol du rapace, sables au bord"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: cercle, x: 50, y: 50, r: 20}
+        - {forme: bande, x1: 66, y1: 10, x2: 66, y2: 90, largeur: 60}
+      surs:
+        - {x: 20, y: 50, r: 8}
+      objets:
+        - {x: 68, y: 18, etiquette: "griffe"}
+      fleches: [[38, 50, 29, 50], [50, 26, 50, 82]]
+    consignes:
+      tous: {long: "Seul le centre est sûr. Le boss part au bord et fonce : la première charge s'arrête au milieu. Mettez-vous à l'opposé de lui, et du côté où il ne va pas ensuite. À la marque de griffe, il sort une griffe et frappe très loin de ce côté : passez de l'autre. À la marque de tourbillon, les sables prennent le centre et le bord devient sûr : courez-y aussitôt. Attention, la griffe reste dans la même main : quand le boss se retourne, elle change de côté dans l'arène. Regardez d'avance la dernière flèche, et allez du côté où la griffe ne passera pas (schéma).", court: "Côté sans griffe, puis au bord"}
+
+  extreme-ruee:
+    titre: "Deux groupes, puis le long des murs"
+    quand: "Le boss va au bord ; une marque sur chaque soigneur"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 10, x2: 50, y2: 90, largeur: 60}
+      fleches: [[50, 26, 50, 82]]
+      roles: {tank: [[18.9, 30], [81.1, 30]], soin: [[13.7, 57], [86.3, 57]], dps: [[13.7, 43], [86.3, 43], [18.9, 70], [81.1, 70]]}
+    consignes:
+      tank: {long: "Un grand anneau frappe tout, sauf l'endroit où se tient le boss : collez-vous à lui, en deux groupes de quatre, un à sa gauche et un à sa droite, chacun avec un soigneur marqué. Puis Ruée de griffes (Cut and Run) : il traverse l'arène en frappant des deux côtés. Chaque groupe s'étale le long de son mur (schéma), car chacun porte un cercle. Deux explosions suivent sur ces deux bords : revenez vers la ligne du milieu.", court: "Collés, puis au mur, puis au milieu"}
+      soin: {long: "Un grand anneau frappe tout, sauf l'endroit où se tient le boss. Les deux soigneurs portent une marque de partage : collez-vous à lui, un à sa gauche et un à sa droite, avec trois joueurs chacun. Puis Ruée de griffes (Cut and Run) : il traverse l'arène en frappant des deux côtés. Chaque groupe s'étale le long de son mur (schéma), car chacun porte un cercle. Deux explosions suivent sur ces deux bords : revenez vers la ligne du milieu, et soignez.", court: "Collés, puis au mur, puis au milieu"}
+      dps: {long: "Un grand anneau frappe tout, sauf l'endroit où se tient le boss : collez-vous à lui, en deux groupes de quatre, un à sa gauche et un à sa droite, chacun avec un soigneur marqué. Puis Ruée de griffes (Cut and Run) : il traverse l'arène en frappant des deux côtés. Chaque groupe s'étale le long de son mur (schéma), car chacun porte un cercle. Deux explosions suivent sur ces deux bords : revenez vers la ligne du milieu.", court: "Collés, puis au mur, puis au milieu"}
+
+  extreme-charges-2:
+    titre: "Secondes charges : du bord vers le centre"
+    quand: "Second Vol du rapace, sables au centre"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 16}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: anneau, x: 50, y: 50, r_int: 20, r_ext: 40}
+        - {forme: bande, x1: 66, y1: 10, x2: 66, y2: 90, largeur: 60}
+      surs:
+        - {x: 33, y: 50, r: 2.8}
+      objets:
+        - {x: 68, y: 18, etiquette: "griffe"}
+      fleches: [[50, 26, 50, 82]]
+    consignes:
+      tous: {long: "Cette fois, le bord est sûr et le centre ne l'est pas. D'après un guide, attendez près du boss, un peu sur son côté, puis passez derrière lui quand il part. À la marque de tourbillon, tout s'inverse : courez au centre. La marque de griffe vient en dernier : mettez-vous au bord du centre, du côté sans griffe (schéma). À la fin de cette partie, le boss prépare une longue Ultima magitek, qui tue tout le monde : il faut le vaincre avant qu'elle parte.", court: "Au bord, au centre, côté sans griffe"}
+
+  # --- extrême, deuxième partie
+  extreme-doubles:
+    titre: "Frappez le double de l'autre couleur"
+    quand: "Ipséité négative (Negative Personae)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      objets:
+        - {x: 24, y: 50, etiquette: "orange"}
+        - {x: 76, y: 50, etiquette: "bleu"}
+      roles: {tank: [[16, 50], [84, 50]]}
+    consignes:
+      tank: {long: "Après une scène, un autre adversaire prend la suite ; un échec vous ramène ici. Le bord de l'arène tue désormais. Un double orange et un double bleu apparaissent, et chaque joueur reçoit un effet d'une des deux couleurs. Prenez le double de l'autre couleur et tenez-le à un bord, l'autre tank au bord opposé : trop proches, ils se renforcent.", court: "Autre couleur, aux bords opposés"}
+      soin: {long: "Après une scène, un autre adversaire prend la suite ; un échec vous ramène ici. Le bord de l'arène tue désormais. Un double orange et un double bleu apparaissent, et chaque joueur ne blesse que celui de l'autre couleur. Une jauge est montée à 100 : chaque double tué en retire 50. Si elle n'est pas à zéro à la fin du compte à rebours, tout le groupe meurt.", court: "Frappez l'autre couleur, soignez"}
+      dps: {long: "Après une scène, un autre adversaire prend la suite ; un échec vous ramène ici. Le bord de l'arène tue désormais. Un double orange et un double bleu apparaissent : effet orange sur vous, frappez le bleu ; effet bleu, frappez l'orange. Chaque double tué retire 50 à une jauge montée à 100. Si elle n'est pas à zéro à la fin du compte à rebours, tout le groupe meurt.", court: "Effet orange : le bleu, et inversement"}
+
+  extreme-formes:
+    titre: "Anneau ou cercle autour de chaque double"
+    quand: "Plusieurs fois, au hasard pour chacun des deux"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: anneau, x: 16, y: 50, r_int: 10, r_ext: 44}
+        - {forme: cercle, x: 84, y: 50, r: 18}
+      surs:
+        - {x: 50, y: 84, r: 3.5}
+      objets:
+        - {x: 16, y: 50, etiquette: "Dynamo"}
+        - {x: 84, y: 50, etiquette: "Char"}
+    consignes:
+      tank: {long: "Chaque double lance un anneau ou un cercle. « Dynamo » : un grand anneau, sûr tout contre lui. « Char » : un cercle autour de lui, qui vous jette vers le bord mortel ; éloignez-vous en longeant le bord, jamais vers le centre, où l'anneau de l'autre peut vous toucher.", court: "Dynamo : contre lui. Char : loin"}
+      soin: {long: "Chaque double lance un anneau ou un cercle. Si les tanks les tiennent bien aux deux bords, un endroit est sûr contre les deux attaques : près du mur, à égale distance des deux (schéma). Restez-y, sans toucher le bord, qui tue.", court: "Près du mur, loin des deux"}
+      dps: {long: "Chaque double lance un anneau ou un cercle. À distance, restez près du mur, à égale distance des deux (schéma) : rien ne vous y touche. Au corps à corps, regardez le nom de l'attaque. « Dynamo » : tout contre lui. « Char » : loin de lui, en longeant le bord, jamais vers le centre.", court: "Dynamo : contre lui. Char : loin"}
+
+  extreme-tetes:
+    titre: "Deux têtes à mener dans l'autre double"
+    quand: "Affect négatif (Negative Affect)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      objets:
+        - {x: 24, y: 50, etiquette: "orange"}
+        - {x: 76, y: 50, etiquette: "bleu"}
+        - {x: 44, y: 34, etiquette: "tête orange"}
+        - {x: 56, y: 64, etiquette: "tête bleue"}
+      fleches: [[50, 36, 69, 47], [50, 62, 31, 53]]
+    consignes:
+      tank: {long: "Deux têtes, une orange et une bleue, suivent chacune un DPS. Elles doivent toucher le double de l'autre couleur, pas vous : décalez-vous sur le côté. Chacune lui retire un renfort de dégâts. Ensuite, votre double vous porte cinq coups de suite : gardez une grosse défense.", court: "Laissez passer, puis grosse défense"}
+      soin: {long: "Deux têtes, une orange et une bleue, suivent chacune un DPS, qui les mène dans un double. Ne vous mettez pas sur leur chemin : une tête qui touche un joueur blesse tout le groupe. Les tanks prennent ensuite cinq coups de suite, et les DPS portent des cercles : soignez.", court: "Hors du chemin, soignez les tanks"}
+      dps: {long: "Une tête vous suit ? Menez-la dans le double de l'autre couleur : tête orange, double bleu. Placez-vous pour que le double soit entre elle et vous. Si elle touche un joueur, tout le groupe est blessé. En même temps, Rayon météore (Meteor Stream) pose un cercle sur chaque DPS : écartez-vous des autres et des tanks.", court: "Tête orange au double bleu"}
+
+  extreme-couleurs:
+    titre: "Les couleurs s'échangent, puis tournez-vous"
+    quand: "Changement émotionnel (Change of Heart)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    consignes:
+      tank: {long: "Les deux doubles échangent leur couleur : changez de double avec l'autre tank. Anneaux, cercles et cinq coups reviennent. Quand un double meurt, les effets de couleur disparaissent. Juste avant la fin du compte à rebours, tournez le dos à l'adversaire du centre : Aura négative (Negative Aura) vous ferait courir dans le bord mortel.", court: "Changez de double, puis dos au centre"}
+      soin: {long: "Les deux doubles échangent leur couleur : changez de cible. Juste avant la fin du compte à rebours, tournez le dos à l'adversaire du centre : Aura négative (Negative Aura) vous ferait courir dans le bord mortel. Une énorme attaque blesse ensuite tout le groupe : que tout le monde ait sa vie pleine.", court: "Autre cible, dos au centre, soins"}
+      dps: {long: "Les deux doubles échangent leur couleur : changez de cible. Dès qu'un double meurt, les effets disparaissent : frappez tous l'autre. Juste avant la fin du compte à rebours, tournez le dos à l'adversaire du centre : Aura négative (Negative Aura) vous ferait courir dans le bord mortel.", court: "Autre cible, puis dos au centre"}
+
+  extreme-rochers:
+    titre: "Huit numéros, huit rochers"
+    quand: "Météore explosif (Meteor Mine)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      objets:
+        - {x: 50, y: 15, etiquette: "1"}
+        - {x: 74.7, y: 25.3, etiquette: "2"}
+        - {x: 85, y: 50, etiquette: "3"}
+        - {x: 74.7, y: 74.7, etiquette: "4"}
+        - {x: 50, y: 85, etiquette: "5"}
+        - {x: 25.3, y: 74.7, etiquette: "6"}
+        - {x: 15, y: 50, etiquette: "7"}
+        - {x: 31.6, y: 31.6, etiquette: "8"}
+      fleches: [[62, 38, 70, 30]]
+    consignes:
+      tous: {long: "Chaque joueur reçoit un numéro de 1 à 8 : un rocher tombera sur lui, dans cet ordre. Posez-les près du bord, sans le toucher car il tue, un par direction, en tournant depuis le nord dans le sens des aiguilles d'une montre. Le numéro 8 pose le sien un peu plus près du centre : il servira d'abri. Deux rochers trop proches tuent tout le groupe. Votre rocher posé, revenez au centre.", court: "Votre numéro au bord, puis au centre"}
+
+  extreme-abri:
+    titre: "Poussé derrière le rocher 8, puis fuyez"
+    quand: "Éclat de voix (Screech), avant le grand météore"
+    fiab: R
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+      surs:
+        - {x: 25.3, y: 25.3, r: 3.5}
+      objets:
+        - {x: 31.6, y: 31.6, etiquette: "8"}
+      fleches: [[39.4, 39.4, 25.3, 25.3]]
+    consignes:
+      tous: {long: "Éclat de voix (Screech) repousse tout le monde depuis le centre, puis un énorme météore tombe et tue tous ceux qui ne sont pas cachés. Partez à mi-chemin entre le centre et le rocher 8 : la poussée vous porte derrière lui. C'est un calcul d'après la longueur de la poussée : plus près du centre, vous resteriez devant ; plus près du rocher, vous toucheriez le bord, qui tue. Autre choix : placez-vous déjà derrière, et annulez le recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre rôle. Le météore tombé, éloignez-vous aussitôt : les rochers éclatent.", court: "Derrière le 8, puis loin des rochers"}
+
+  extreme-cometes:
+    titre: "Deux comètes : une par tank"
+    quand: "Comète magitek II (Mark II Magitek Comet)"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 40, r_ext: 71}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 12, largeur: 12}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 88, largeur: 12}
+      objets:
+        - {x: 16, y: 50, etiquette: "comète"}
+        - {x: 84, y: 50, etiquette: "comète"}
+      roles: {tank: [[23, 50], [77, 50]], dps: [[50, 20], [50, 80]]}
+    consignes:
+      tank: {long: "Deux séries de flèches tournent et s'arrêtent de deux côtés opposés. Chaque tank se place sur le dernier repère de la sienne, avec ses plus grosses défenses : il retient la comète et ne peut plus agir. Une comète manquée fait échouer le groupe.", court: "Le dernier repère, grosse défense"}
+      soin: {long: "Chaque tank retient une comète et perd de plus en plus de vie jusqu'à ce qu'elle soit cassée : soignez-les sans arrêt. Deux fois, l'adversaire vise deux joueurs d'une longue ligne. Si vous êtes marqué, placez-vous pour qu'elle ne touche ni les tanks ni les autres.", court: "Soignez les tanks, ligne loin d'eux"}
+      dps: {long: "Cassez les comètes que retiennent les tanks, toutes les deux, tous sur la même d'abord : chacune retire 50 à la jauge, qui doit revenir à zéro. Deux fois, l'adversaire vise deux joueurs d'une longue ligne. Si vous êtes marqué, écartez-vous pour qu'elle ne touche ni les tanks ni les autres.", court: "Une comète à la fois, ligne ailleurs"}
+
+  extreme-fin:
+    titre: "La fin : des coups sur tous, à la suite"
+    quand: "Après le deuxième compte à rebours"
+    fiab: V
+    source: "sources/game/instances-nuees-de-brandons.md#nuees-de-brandons-extreme"
+    consignes:
+      tank: {long: "La jauge remonte à 100 et plus rien ne la fait baisser : il faut vaincre l'adversaire avant la fin du dernier compte à rebours, qui tue tout le monde. Indignation (Outrage) blesse tout le groupe sans arrêt : utilisez vos défenses de groupe. Rayon météore (Meteor Stream) pose des cercles : restez écartés.", court: "Défenses de groupe, restez écartés"}
+      soin: {long: "La jauge remonte à 100 et plus rien ne la fait baisser : il faut vaincre l'adversaire avant la fin du dernier compte à rebours, qui tue tout le monde. Indignation (Outrage) blesse tout le groupe sans arrêt : gardez du mana et vos plus gros soins. Rayon météore (Meteor Stream) pose des cercles : restez écartés.", court: "Soins de groupe, restez écartés"}
+      dps: {long: "La jauge remonte à 100 et plus rien ne la fait baisser : il faut vaincre l'adversaire avant la fin du dernier compte à rebours, qui tue tout le monde. Indignation (Outrage) blesse tout le groupe sans arrêt. Rayon météore (Meteor Stream) pose des cercles : restez écartés, à des places fixées d'avance, et donnez tout.", court: "Restez écartés et donnez tout"}
