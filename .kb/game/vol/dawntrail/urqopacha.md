@@ -44,7 +44,7 @@ Coordonnées de départ : `[V]` = lues sur Console Games Wiki et concordantes av
 
 | Quête (FR / EN) | PNJ | Départ | Niv. | Prérequis | Fiab. |
 |---|---|---|---|---|---|
-| **Les grands rêveurs** (*The Feat of Ice*) — épopée | Thancred | Urqopacha X:5.4 Y:24.2 | 93 | après Calamité déchaînée (*The Skyruin*) | `[R]` |
+| **Les grands rêveurs** (*The Feat of Ice*) — épopée | Thancred | Urqopacha X:5.4 Y:24.2 | 93 | après la quête du défi de niveau 93 | `[R]` |
 | Mercenaire responsable (*A Traveler to the Rescue*) | Pelupelu paniquée | Urqopacha X:29.3 Y:13.7 | 90 | après Nos amis les Pelupelu (*Knowing the Pelupelu*) | `[R]` |
 | Une affaire à ne pas manquer ! (*A Crisis of Corruption*) | Nopli | Urqopacha X:29.2 Y:13.1 | 90 | après Nos amis les Pelupelu (*Knowing the Pelupelu*) | `[R]` |
 | De l'eau à la lumière (*An Illuminating Ritual*) | Garhorlur | Urqopacha X:29.5 Y:32.4 | 90 | après Les grands rêveurs (*The Feat of Ice*) | `[R]` |
