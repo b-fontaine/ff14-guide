@@ -98,7 +98,7 @@ Trajet :
 
 Albion :
 
-- Appel bestial : un troupeau traverse la salle en ligne, annoncé par un nuage de neige sur le bord est ou ouest, `[V]` (les sept) ; puis un second dans un autre couloir `[V]` (Gamer Escape, CGW, Thonky ; MP1st : deux passages). Quatre couloirs de 10 unités d'après BossMod ; CGW parle d'un tiers de la salle par troupeau. Dégâts dans la durée `[V]` (Gamer Escape, CGW, MP1st). Guérison les retire `[R]` (MP1st ; dans les données, plusieurs « Concussion » se retirent, mais l'effet exact n'est pas identifié).
+- Appel bestial : un troupeau traverse la salle en ligne `[V]` (les sept), annoncé par un nuage de neige `[V]` (Gamer Escape, CGW, Thonky, Game8, MP1st), sur le bord est ou ouest `[V]` (CGW, Thonky) ; puis un second dans un autre couloir `[V]` (Gamer Escape, CGW, Thonky ; MP1st : deux passages). Quatre couloirs de 10 unités d'après BossMod ; CGW parle d'un tiers de la salle par troupeau. Dégâts dans la durée `[V]` (Gamer Escape, CGW, MP1st). Guérison les retire `[R]` (MP1st ; dans les données, plusieurs « Concussion » se retirent, mais l'effet exact n'est pas identifié).
 - Étreinte d'Albion : gros coup sur le tank `[V]` (les sept). TheGamer parle d'une petite zone autour du tank : écarté, l'action vise une seule cible dans les données.
 - Claque droite ou gauche : la moitié de la salle du côté nommé, par rapport au boss `[V]` (les sept) ; zone dessinée brièvement `[R]` (CGW).
 - Toucher de la glace : trois cercles (rayon 5), trois blocs `[V]` (Gamer Escape, CGW, Game8, MP1st). Briseur de glace : le boss vise un bloc relié par un lien et le fait exploser (rayon 17) `[V]` (les sept ; lien : CGW, Thonky, Game8, MP1st).
