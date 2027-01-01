@@ -2,7 +2,7 @@
 # Sources : sources/game/instances-clyteum.md (clyteum-noms, clyteum-normal).
 # Quatre guides rédigés séparément (Console Games Wiki, Thonky, Icy Veins, Game8), recoupés avec les feuilles Action et
 # Status du jeu. EpicCarry et DVING reprennent en grande partie les deux premiers : ils ne comptent pas comme recoupement.
-# Pas de spoiler : la fiche nomme les trois boss comme les objectifs français du jeu et ne dit rien de ce qui s'y passe,
+# Pas de spoiler : les noms des trois boss sont masqués (`revelateur`), la quête d'épopée n'est pas nommée, et la fiche ne dit rien de ce qui s'y passe,
 # de ce qu'est le lieu, ni de la nature des ennemis. Le titre complet du dernier boss n'est pas repris.
 # Trois cartes (m6d2/01 à 03), une par boss. Limite du format : un seul trajet, sur une seule carte. C'est la première,
 # celle que le jeu donne à la mission ; la suite est décrite en mots. Point de départ (bout du sud) supposé : « ? ».
@@ -11,7 +11,6 @@
 # Les schémas sont indicatifs : positions en % du recadrage de la salle. La taille des cercles, l'ouverture des cônes du
 # boss et la largeur des bandes suivent les données du jeu quand elles y figurent (1 unité ≈ 1,22 % du recadrage) ; leur
 # place, leur nombre et leur orientation ne viennent d'aucune source, sauf mention.
-brouillon: true
 slug: clyteum
 type: donjon
 patch: "7.58"
@@ -22,8 +21,10 @@ difficultes:
     mission: 1011
     renforts: true
     deblocage:
-      - {quete: 71007}
-      - {texte: "Cette quête d'épopée vous envoie au donjon : il faut avoir suivi l'épopée jusque-là. L'entrée est à Garlemald, vers 32.1, 16.4.", fiab: R, source: "sources/game/instances-clyteum.md#clyteum-normal"}
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : la mission s'ouvre au niveau 100, pendant les quêtes ajoutées par la mise à jour 7.5. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-clyteum.md#clyteum-normal"
+      - {texte: "Cette quête d'épopée vous envoie au donjon et vous indique l'entrée.", fiab: R, source: "sources/game/instances-clyteum.md#clyteum-normal"}
       - {texte: "Il faut un niveau d'objet moyen de 750 ou plus. Le donjon se fait aussi avec des PNJ, en Renforts (Duty Support) ou en Adjuration (Trust).", fiab: O, source: "sources/game/instances-clyteum.md#clyteum-normal"}
     trajet:
       points:
@@ -40,13 +41,14 @@ difficultes:
         - [57.0, 44.0]
         - [57.1, 39.8]   # 11 Forum Floricomum : l'œil blindé
       consignes:
-        tous: "La carte montre la première partie, jusqu'à l'œil blindé : un seul chemin, sans embranchement. Le point de départ est supposé. Après ce boss, une deuxième zone mène au chort, puis une troisième à Malphas ; chacune a sa propre carte. Entre le premier et le deuxième boss, des trappeurs visiteurs (Visitant Trapper) posent de grands cercles au sol, Toile d'Arachné (Arachne Web), sur un chemin étroit : sortez-en, et ne vous laissez pas enfermer entre plusieurs cercles."
+        tous: "La carte montre la première partie, jusqu'au premier boss : un seul chemin, sans embranchement. Le point de départ est supposé. Après ce boss, une deuxième zone mène au deuxième boss, puis une troisième au dernier ; chacune a sa propre carte. Entre le premier et le deuxième boss, des trappeurs visiteurs (Visitant Trapper) posent de grands cercles au sol, Toile d'Arachné (Arachne Web), sur un chemin étroit : sortez-en, et ne vous laissez pas enfermer entre plusieurs cercles."
         tank: "D'après un guide, les groupes d'ennemis avant le premier et avant le dernier boss n'ont pas d'attaque à surveiller. Protégez-vous quand même à chaque groupe ; si le passage est étroit, avancez jusqu'à un endroit plus large avant de vous arrêter."
       fiab: R
       source: "sources/game/instances-clyteum.md#clyteum-normal"
     boss:
       - id: oeil-blinde
         nom: {fr: "Œil blindé", en: "Eye of the Scorpion"}
+        revelateur: true
         # Forum Floricomum : grande salle, centre 57.1, 39.8, rayon ≈ 3,1 % ; le combat se tient dans un carré plus petit,
         # dont la taille n'est donnée par aucune source.
         salle: {x: 57.1, y: 39.8, cote: 8}
@@ -54,11 +56,13 @@ difficultes:
         phases: [oeil-degats, oeil-rayon, oeil-missiles, oeil-balayage, oeil-partage, oeil-ecart]
       - id: chort
         nom: {fr: "Chort", en: "Chort"}
+        revelateur: true
         # Site de dépôt des ressources : salle ronde, centre 52.7, 35.5, rayon ≈ 1,9 % ; dans le recadrage, ≈ 24 %.
         salle: {x: 52.7, y: 35.5, cote: 8, carte: "m6d2/02"}
         phases: [chort-degats, chort-boule, chort-projection, chort-vomi, chort-tours, chort-ecart, chort-partage]
       - id: malphas
         nom: {fr: "Malphas", en: "Malphas"}
+        revelateur: true
         # Site d'essai sécurisé : salle ronde, centre 61.8, 24.1, rayon ≈ 2,4 % ; dans le recadrage, ≈ 30 %.
         salle: {x: 61.8, y: 24.1, cote: 8, carte: "m6d2/03"}
         phases: [malphas-coups, malphas-vide, malphas-bandes, malphas-fils, malphas-jeu, malphas-bouger, malphas-maitrise, malphas-partage]
@@ -91,7 +95,7 @@ phases:
       fleches: [[50, 37, 58, 37]]
       roles: {tank: [[62, 34]], soin: [[74, 45]], dps: [[64, 43], [71, 35]]}
     consignes:
-      tous: {long: "L'œil blindé va au bord nord et prépare Rayon pétrifiant (Petrifying Beam), un très grand cône rouge. Le cône bouge avant de se fixer à gauche ou à droite ; regardez la tête du boss, elle tourne du côté qu'il va frapper. Attendez tout près de lui, là où le cône est étroit, puis passez de l'autre côté dès que la direction se précise. Si le cône vous touche, vous êtes pétrifié : vous ne pouvez plus rien faire pendant un moment.", court: "Près de lui, puis côté opposé au cône"}
+      tous: {long: "Le boss va au bord nord et prépare Rayon pétrifiant (Petrifying Beam), un très grand cône rouge. Le cône bouge avant de se fixer à gauche ou à droite ; regardez la tête du boss, elle tourne du côté qu'il va frapper. Attendez tout près de lui, là où le cône est étroit, puis passez de l'autre côté dès que la direction se précise. Si le cône vous touche, vous êtes pétrifié : vous ne pouvez plus rien faire pendant un moment.", court: "Près de lui, puis côté opposé au cône"}
 
   oeil-missiles:
     titre: "Des petits cercles en plus"
@@ -190,7 +194,7 @@ phases:
       fleches: [[45, 46, 37, 46], [55, 54, 63, 54]]
       roles: {tank: [[35, 46]], soin: [[35, 56]], dps: [[65, 46], [65, 56]]}
     consignes:
-      tous: {long: "Avec Boule de chair (Mortifying Flesh), le chort tourne sur lui-même puis fonce tout droit devant lui : ne soyez pas en face. Il sort de la salle et roule tout autour. Suivez-le des yeux : quand il s'arrête, il traverse la salle par le milieu sur une large bande. Écartez-vous de cette ligne, sur un côté. Plus tard dans le combat, il traverse deux fois de suite : après la première, cherchez-le tout de suite dehors.", court: "Suivez-le des yeux, hors de sa ligne"}
+      tous: {long: "Avec Boule de chair (Mortifying Flesh), le boss tourne sur lui-même puis fonce tout droit devant lui : ne soyez pas en face. Il sort de la salle et roule tout autour. Suivez-le des yeux : quand il s'arrête, il traverse la salle par le milieu sur une large bande. Écartez-vous de cette ligne, sur un côté. Plus tard dans le combat, il traverse deux fois de suite : après la première, cherchez-le tout de suite dehors.", court: "Suivez-le des yeux, hors de sa ligne"}
 
   chort-projection:
     titre: "Il retombe au centre et vous repousse"
@@ -205,7 +209,7 @@ phases:
       fleches: [[37, 44, 43, 47], [63, 44, 57, 47], [38, 58, 43, 54], [62, 58, 57, 54]]
       roles: {tank: [[37, 43]], soin: [[37, 59]], dps: [[63, 43], [63, 59]]}
     consignes:
-      tous: {long: "Dès que la dernière traversée est finie (il y en a deux de suite plus tard dans le combat), courez vers le centre : le chort y retombe avec Chair écraseuse (Bodyweight Exorcism) et repousse tout le monde vers l'extérieur. Partir du centre vous évite de finir dans le bord dangereux. Une action qui empêche d'être repoussé convient aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job.", court: "Après la dernière traversée : au centre"}
+      tous: {long: "Dès que la dernière traversée est finie (il y en a deux de suite plus tard dans le combat), courez vers le centre : le boss y retombe avec Chair écraseuse (Bodyweight Exorcism) et repousse tout le monde vers l'extérieur. Partir du centre vous évite de finir dans le bord dangereux. Une action qui empêche d'être repoussé convient aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job.", court: "Après la dernière traversée : au centre"}
 
   chort-vomi:
     titre: "Le cône devant lui"
@@ -222,7 +226,7 @@ phases:
       fleches: [[56, 60, 64, 50]]
       roles: {tank: [[45, 38]], soin: [[37, 47]], dps: [[56, 60], [55, 38]]}
     consignes:
-      tous: {long: "Pour Vomi basique (Basic Vomit), le chort se tourne vers un joueur, pas forcément le tank d'après un guide, et frappe un large cône devant lui. La zone se dessine tard : regardez vers qui il se tourne et passez sur son côté ou dans son dos.", court: "Sur son côté ou dans son dos"}
+      tous: {long: "Pour Vomi basique (Basic Vomit), le boss se tourne vers un joueur, pas forcément le tank d'après un guide, et frappe un large cône devant lui. La zone se dessine tard : regardez vers qui il se tourne et passez sur son côté ou dans son dos.", court: "Sur son côté ou dans son dos"}
 
   chort-tours:
     titre: "Quatre tours, tous ensemble"
@@ -311,7 +315,7 @@ phases:
       fleches: [[60, 58, 61, 42]]
       roles: {tank: [[43, 38]], soin: [[50, 32]], dps: [[60, 58], [57, 38]]}
     consignes:
-      tous: {long: "Pour Vide ténébreux (Void Dark), Malphas se tourne vers un joueur et frappe toute la moitié de la salle qui est devant lui. La zone se dessine tard : passez vite dans son dos. Restez près de lui pendant le combat, vous aurez moins de chemin à faire.", court: "Vite dans son dos"}
+      tous: {long: "Pour Vide ténébreux (Void Dark), le boss se tourne vers un joueur et frappe toute la moitié de la salle qui est devant lui. La zone se dessine tard : passez vite dans son dos. Restez près de lui pendant le combat, vous aurez moins de chemin à faire.", court: "Vite dans son dos"}
 
   malphas-bandes:
     titre: "Les bandes qui laissent des marionnettes"
@@ -349,7 +353,7 @@ phases:
       fleches: [[56, 42, 65, 37]]
       roles: {tank: [[31, 38]], soin: [[72, 45]], dps: [[55, 43]]}
     consignes:
-      tous: {long: "Avec Fils de marionnette (Puppet Strings), Malphas tire les fils. D'après un guide, la pièce de bois à laquelle pendent les fils apparaît au-dessus des marionnettes qui vont attaquer. Une grande marionnette frappe un long cône qui passe par le milieu de la salle : mettez-vous sur son côté. Les petites frappent un cercle autour d'elles : éloignez-vous-en. D'après un guide, la grande attaque d'abord, puis les petites. Les zones se dessinent tard : décidez d'après ce signe.", court: "Grande : côté ; petites : loin"}
+      tous: {long: "Avec Fils de marionnette (Puppet Strings), le boss tire les fils. D'après un guide, la pièce de bois à laquelle pendent les fils apparaît au-dessus des marionnettes qui vont attaquer. Une grande marionnette frappe un long cône qui passe par le milieu de la salle : mettez-vous sur son côté. Les petites frappent un cercle autour d'elles : éloignez-vous-en. D'après un guide, la grande attaque d'abord, puis les petites. Les zones se dessinent tard : décidez d'après ce signe.", court: "Grande : côté ; petites : loin"}
 
   malphas-jeu:
     titre: "Grandes et petites en même temps"
@@ -374,7 +378,7 @@ phases:
       fleches: [[42, 50, 35, 50]]
       roles: {tank: [[30, 45]], soin: [[24, 54]], dps: [[42, 50]]}
     consignes:
-      tous: {long: "Jeu de marionnettes (Puppet Pair) lance toutes les marionnettes à la fois. Sortez d'abord des cônes des deux grandes : ne restez pas entre elles, ni en face de l'une ou de l'autre. Un guide conseille de se tenir près d'une grande, sur son côté. Puis vérifiez que vous êtes loin des petites. D'après un guide, Vide ténébreux (Void Dark) suit aussitôt : soyez prêt à courir dans le dos de Malphas.", court: "Pas entre les grandes, loin des petites"}
+      tous: {long: "Jeu de marionnettes (Puppet Pair) lance toutes les marionnettes à la fois. Sortez d'abord des cônes des deux grandes : ne restez pas entre elles, ni en face de l'une ou de l'autre. Un guide conseille de se tenir près d'une grande, sur son côté. Puis vérifiez que vous êtes loin des petites. D'après un guide, Vide ténébreux (Void Dark) suit aussitôt : soyez prêt à courir dans le dos du boss.", court: "Pas entre les grandes, loin des petites"}
 
   malphas-bouger:
     titre: "Le compte à rebours : bougez"

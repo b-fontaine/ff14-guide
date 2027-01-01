@@ -11,7 +11,7 @@ fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour", "game.instances.arche-du-neant.carrefour"]
+liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.windurst-troisieme-perambulation.carrefour"]
 ---
 
 Les raids en alliance (*Alliance Raids*) réunissent 24 joueurs en 3 groupes de 8. Chaque série compte 3 raids, à faire dans l'ordre ; ils sont optionnels pour l'épopée, à une exception : la série de niveau 50 (Tour de Cristal, *Crystal Tower*), qui fait partie du scénario d'après le wiki `[R]`. Fonctionnement : [[game.systemes.raids.raids-alliance]].
@@ -75,6 +75,8 @@ Quête de départ : « Le monde chimérique » (*A Mission in Mor Dhona*), membr
 | Windurst - La troisième perambulation (*Windurst: The Third Walk*) | 100 | 755 |
 
 Quête de départ : « À la croisée des mondes » (*An Otherworldly Encounter*), messager hoobigo (*Hoobigo Messenger*), Tuliyollal `[O]`.
+
+Guide du troisième raid : [[game.instances.windurst-troisieme-perambulation.carrefour]].
 
 ### Raid chaotique (Dawntrail)
 - La Tour de Ténèbres (chaotique) (*The Cloud of Darkness (Chaotic)*), niveau 100, IL min 710, synchro 735 `[O]` ; débloquée via le ménestrel errant (*Wandering Minstrel*) de Tuliyollal après l'épopée `[R]`.

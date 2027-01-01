@@ -1,0 +1,582 @@
+# Windurst - La troisième perambulation : raid en alliance de Dawntrail, 24 joueurs en trois équipes de 8 (A, B, C),
+# niveau 100, niveau d'objet 755. Troisième et dernier raid de la série Échos de Vana'diel. Une seule version : clé `normal`.
+# Sources : sources/game/instances-windurst-troisieme-perambulation.md (windurst-noms, -mission, -deblocage, -patchs,
+# -salles, -shantotto, -alzahbi, -alexander, -ruhmet, -promathia, -shinryu, -limites).
+# Noms des boss : les objectifs du jeu ne nomment que des lieux ; les quatre noms viennent de la page officielle de la mission.
+# SPOILER : le dernier boss change de forme en cours de combat. Ni la page officielle ni la fiche ne donnent ce second nom.
+# Six cartes, z6r3/01 à /06, une par lieu. Pas de `trajet` : chaque carte ne montre qu'une ou deux salles sans suite entre elles.
+# Salles : la plus grande pièce de la carte du lieu que nomme l'objectif ; arène du boss déduite ([?]).
+# Consignes par équipe : une seule phase (prom-plateformes), d'après une seule source (Game8) ([R]).
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,2 % par mètre). Tailles lues dans la feuille Action ;
+# côtés, sens et colonnes sont des exemples : le jeu les tire au sort.
+slug: windurst-troisieme-perambulation
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1117
+    deblocage:
+      - texte: "Raid facultatif. Il faut avoir fini l'épopée de base de Dawntrail (quête « Le sentier de l'aurore », Dawntrail), puis suivre dans l'ordre les quêtes de la série Échos de Vana'diel, avec ses deux premiers raids, jusqu'à « Apocalypse imminente » (Apocalypse Nigh)."
+        fiab: O
+        source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-deblocage"
+      - {quete: 71015}
+      - texte: "Niveau 100 et niveau d'objet moyen de 755 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe."
+        fiab: O
+        source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-mission"
+    boss:
+      - id: shantotto
+        nom: {fr: "Shantotto the Demon", en: "Shantotto the Demon"}
+        salle: {x: 49.9, y: 39.7, cote: 8, carte: "z6r3/01"}
+        phases: [essentiel-raid, shan-recherches, shan-seisme, shan-pas, shan-meteore, shan-vent, shan-partages]
+      - id: al-zahbi
+        passage: true
+        nom: {fr: "Al Zahbi", en: "Al Zahbi"}
+        salle: {x: 52.4, y: 50.0, cote: 8, carte: "z6r3/02"}
+        phases: [zahbi-vagues, zahbi-lion, zahbi-danse, zahbi-regard]
+      - id: alexander
+        nom: {fr: "Alexander Resurrected", en: "Alexander Resurrected"}
+        salle: {x: 50.0, y: 46.1, cote: 8, carte: "z6r3/03"}
+        phases: [alex-fleche, alex-jugement, alex-sacrement, alex-flammes, alex-gordeus, alex-fleche-croisee, alex-renforts, alex-lance]
+      - id: jardin-de-ruhmet
+        passage: true
+        nom: {fr: "le Jardin de Ru'Hmet", en: "The Garden of Ru'Hmet"}
+        salle: {x: 50.0, y: 48.2, cote: 8, carte: "z6r3/04"}
+        phases: [ruhmet-cones, ruhmet-cercles]
+      - id: promathia
+        nom: {fr: "Promathia", en: "Promathia"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z6r3/05"}
+        parties:
+          - titre: "Première partie"
+            phases: [prom-flaques, prom-anneaux, prom-cometes]
+          - titre: "Les trois plates-formes"
+            phases: [prom-plateformes, prom-graine, prom-aratama]
+          - titre: "Dernière partie"
+            phases: [prom-pluie, prom-grace, prom-doubles, prom-tours, prom-cometes]
+      - id: shinryu
+        nom: {fr: "Shinryu", en: "Shinryu Paradox"}
+        salle: {x: 50.0, y: 43.1, cote: 8, carte: "z6r3/06"}
+        parties:
+          - titre: "Première partie : deux étages"
+            phases: [shin-etages, shin-capes, shin-ordres, shin-lignes, shin-nova]
+          - titre: "Seconde partie : un seul étage"
+            phases: [shin-tours, shin-croix, shin-jumeaux, shin-lame, shin-eclair, shin-flamme, shin-rayon, shin-supernova]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: O
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune. Vous êtes donc le tank de la vôtre : plusieurs attaques visent les trois tanks à la fois. Six lieux se suivent : un boss, des vagues d'ennemis, un boss, un petit groupe d'ennemis, puis deux boss.", court: "Un tank par équipe, trois en tout"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Six lieux se suivent : un boss, des vagues d'ennemis, un boss, un petit groupe d'ennemis, puis deux boss.", court: "Votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Six lieux se suivent : un boss, des vagues d'ennemis, un boss, un petit groupe d'ennemis, puis deux boss.", court: "Restez avec le groupe"}
+
+  # --- Shantotto
+  shan-recherches:
+    titre: "Elle se tourne : quittez son axe"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shantotto"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 87, largeur: 15}
+      surs:
+        - {x: 32, y: 45, r: 7}
+        - {x: 68, y: 45, r: 7}
+    consignes:
+      tous: {long: "Recherches empiriques (Empirical Research) : elle se tourne vers un joueur, puis tire une longue ligne droite devant elle. La zone ne se dessine au sol qu'au dernier moment : dès qu'elle se tourne et incante, passez sur le côté ou derrière elle.", court: "Sur le côté dès qu'elle se tourne"}
+
+  shan-seisme:
+    titre: "Les deux murs : trouver le trou"
+    quand: "Deux fois au moins"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shantotto"
+    schema:
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 13.5, x2: 27.9, y2: 86.5, largeur: 14.7}
+        - {forme: bande, x1: 57.4, y1: 13.5, x2: 57.4, y2: 86.5, largeur: 14.7}
+        - {forme: bande, x1: 72.1, y1: 13.5, x2: 72.1, y2: 86.5, largeur: 14.7}
+      surs:
+        - {x: 42.6, y: 50, r: 6}
+    consignes:
+      tous: {long: "MultiPierre volante (Superior Stone II) blesse tout le monde et dresse deux murs de pierre en dents de scie, au nord et au sud. Puis Séisme ravageur (Groundbreaking Quake) les fait se refermer l'un sur l'autre. Comparez les quatre colonnes : dans l'une d'elles, les deux murs sont plus loin l'un de l'autre. Tenez-vous au milieu de cette colonne. (Schéma : la bonne colonne change.)", court: "Colonne au plus grand trou, au milieu"}
+
+  shan-pas:
+    titre: "Le chemin des cercles : la suivre"
+    quand: "Deux fois au moins, la seconde plus longue"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shantotto"
+    schema:
+      boss: {x: 32, y: 30}
+      surs:
+        - {x: 32, y: 30, r: 7}
+        - {x: 50, y: 50, r: 7}
+        - {x: 68, y: 30, r: 7}
+        - {x: 68, y: 68, r: 7}
+      fleches: [[36, 35, 45, 45], [55, 45, 64, 35], [68, 38, 68, 60]]
+    consignes:
+      tous: {long: "Pas arcanique (Diagrammatic Doorway) : douze cercles magiques apparaissent, et un trait violet en relie plusieurs. Retenez l'ordre : le trait disparaît. Elle saute ensuite de cercle en cercle et lance à chaque arrivée Feu rotatif (Circumscribed Fire), qui brûle tout sauf la place juste autour d'elle. Restez collé à elle et suivez-la à chaque saut. Au dernier cercle, faites l'inverse : après le feu, Glace débordante (Localized Blizzard) éclate autour d'elle. Écartez-vous tout de suite, et aussi des autres joueurs, car Foudre à tête chercheuse (Thunder and Error) en vise plusieurs. La première fois, le trait relie trois cercles, sans compter celui où elle se trouve ; la suivante, cinq.", court: "Collé à elle ; au dernier, écartez-vous"}
+
+  shan-meteore:
+    titre: "La pluie de météores"
+    quand: "Après le premier chemin de cercles"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shantotto"
+    consignes:
+      tank: {long: "Météore exaspéré (Meteoric Rhyme) : des cercles tombent au sol, évitez-les. Deux gros météores font d'autant plus mal qu'on est près : éloignez-vous-en. Puis un soigneur reçoit une marque de regroupement : rejoignez-le pour partager les dégâts. Enfin, Onde de choc (Shockwave) blesse tout le monde, et des débris tombent en cercles et en lignes.", court: "Loin des 2 gros, puis regroupez-vous"}
+      soin: {long: "Météore exaspéré (Meteoric Rhyme) : des cercles tombent au sol, évitez-les. Deux gros météores font d'autant plus mal qu'on est près : éloignez-vous-en. Puis l'un des soigneurs reçoit une marque de regroupement : si c'est vous, restez avec le groupe. Remontez les points de vie avant Onde de choc (Shockwave), qui blesse tout le monde, puis évitez les débris.", court: "Marqué : au groupe ; soin avant l'onde"}
+      dps: {long: "Météore exaspéré (Meteoric Rhyme) : des cercles tombent au sol, évitez-les. Deux gros météores font d'autant plus mal qu'on est près : éloignez-vous-en. Puis un soigneur reçoit une marque de regroupement : rejoignez-le pour partager les dégâts. Enfin, Onde de choc (Shockwave) blesse tout le monde, et des débris tombent en cercles et en lignes.", court: "Loin des 2 gros, puis regroupez-vous"}
+
+  shan-vent:
+    titre: "Le vent : se faire arrêter par un mur"
+    quand: "Avec les murs, dans la suite du combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shantotto"
+    schema:
+      objets:
+        - {x: 66, y: 26, etiquette: "mur"}
+      surs:
+        - {x: 54, y: 26, r: 5}
+      fleches: [[36, 26, 48, 26]]
+    consignes:
+      tous: {long: "On peut tomber de cette arène, et tomber tue. Vent ébourrifant (Aero Dynamics) met sur vous des flèches et un compte à rebours de 10 secondes : à la fin, vous êtes projeté très loin dans le sens des flèches. Les murs de pierre sont déjà dressés : placez-vous pour qu'une de leurs dents vous arrête. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent aussi la projection. Les murs se referment aussitôt après : courez vers le trou.", court: "Un mur dans le sens des flèches"}
+
+  shan-partages:
+    titre: "Les coups à partager"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shantotto"
+    consignes:
+      tank: {long: "Vidohunir : un gros coup marqué sur l'un des trois tanks. Regroupez-vous tous les trois pour le partager, avec une action défensive. Examen final (Final Exam) : trois coups de suite sur un soigneur ; rejoignez-le avec tout le monde. Brasier exaspéré (Flare Play) blesse tout le raid.", court: "Vidohunir : les 3 tanks ensemble"}
+      soin: {long: "Examen final (Final Exam) : trois coups de suite sur l'un des soigneurs. Si c'est vous, restez avec le groupe sans bouger jusqu'au troisième. Brasier exaspéré (Flare Play) blesse tout le raid. Vidohunir est un gros coup que les trois tanks partagent : n'allez pas dedans.", court: "Examen final : au groupe, trois coups"}
+      dps: {long: "Vidohunir est un gros coup que les trois tanks partagent entre eux : n'allez pas dedans. Examen final (Final Exam) : trois coups de suite sur un soigneur ; rejoignez-le et restez jusqu'au troisième. Brasier exaspéré (Flare Play) blesse tout le raid.", court: "Hors de Vidohunir ; Examen : ensemble"}
+
+  # --- Al Zahbi
+  zahbi-vagues:
+    titre: "Les deux premières vagues"
+    quand: "Dès l'entrée"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alzahbi"
+    consignes:
+      tank: {long: "Rassemblez les ennemis. Au début de la deuxième vague, on ne peut encore rien attaquer : des archères tirent des lignes en deux fois, passez de l'une à l'autre. Entre les deux tirs, Taillade bondissante (Leaping Cleave) projette tout le monde depuis le centre : placez-vous pour ne pas finir dans une des lignes suivantes ni dans le bord de la place, qui blesse une fois le combat lancé. D'après un guide, le plus simple est de rester près du centre. Deux grands cercles se posent ensuite : sortez-en. Rassemblez ensuite les ennemis.", court: "Hors des lignes, puis rassemblez"}
+      soin: {long: "Au début de la deuxième vague, on ne peut encore rien attaquer : des archères tirent des lignes en deux fois, passez de l'une à l'autre. Entre les deux tirs, Taillade bondissante (Leaping Cleave) projette tout le monde depuis le centre : placez-vous pour ne pas finir dans une des lignes suivantes ni dans le bord de la place, qui blesse une fois le combat lancé. D'après un guide, le plus simple est de rester près du centre. Deux grands cercles se posent ensuite : sortez-en.", court: "Hors des lignes, même projeté"}
+      dps: {long: "Des ennemis en nombre : servez-vous de vos attaques de zone. Au début de la deuxième vague, on ne peut encore rien attaquer : des archères tirent des lignes en deux fois, passez de l'une à l'autre. Entre les deux tirs, Taillade bondissante (Leaping Cleave) projette tout le monde depuis le centre : placez-vous pour ne pas finir dans une des lignes suivantes ni dans le bord de la place, qui blesse une fois le combat lancé. D'après un guide, le plus simple est de rester près du centre. Deux grands cercles se posent ensuite : sortez-en.", court: "Hors des lignes, puis attaques de zone"}
+
+  zahbi-lion:
+    titre: "Le lion et les spectres"
+    quand: "Troisième vague"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alzahbi"
+    consignes:
+      tank: {long: "Tourbillon (Tourbillion) frappe toute la moitié de l'arène devant le lion : passez derrière lui, tout en évitant les cercles au sol. Chaque cercle laisse un spectre : rassemblez-les. Épinglage (Pinning Shot) met un très grand cercle sur l'un des trois tanks : si c'est vous, éloignez-vous de tous et servez-vous d'une action défensive.", court: "Épinglage sur vous : loin de tous"}
+      soin: {long: "Tourbillon (Tourbillion) frappe toute la moitié de l'arène devant le lion : passez derrière lui, tout en évitant les cercles au sol. Éloignez-vous du tank marqué d'un très grand cercle par Épinglage (Pinning Shot). Puis Fulmination (Fulmination Khalkeos) blesse fort tout le raid : remontez les points de vie.", court: "Derrière le lion ; loin du tank marqué"}
+      dps: {long: "Tourbillon (Tourbillion) frappe toute la moitié de l'arène devant le lion : passez derrière lui, tout en évitant les cercles au sol. Chaque cercle laisse un spectre : tuez-les avec vos attaques de zone. Éloignez-vous du tank marqué d'un très grand cercle par Épinglage (Pinning Shot).", court: "Derrière le lion ; loin du tank marqué"}
+
+  zahbi-danse:
+    titre: "La danse des flèches"
+    quand: "Quatrième vague : Medusa Swarmsinger"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alzahbi"
+    schema:
+      boss: {x: 50, y: 50}
+      fleches: [[50, 44, 50, 30], [50, 56, 50, 70], [44, 50, 30, 50], [56, 50, 70, 50]]
+      surs:
+        - {x: 63, y: 37, r: 4}
+    consignes:
+      tous: {long: "Danse de la poussière (Dance to Dust) : quatre suites d'explosions partent du centre en croix, puis quatre autres en diagonale, ou l'inverse. Mettez-vous d'abord entre les branches de la première série ; quand elles se sont éloignées, glissez derrière l'une d'elles pour laisser passer la seconde. Juste après, Taillade ombrale droite ou gauche (Right / Left Shadow Slash) frappe la moitié de l'arène du côté nommé : passez de l'autre. C'est sans doute la droite ou la gauche de l'ennemi ; fiez-vous à la zone qui se dessine.", court: "Entre les flèches, puis derrière"}
+
+  zahbi-regard:
+    titre: "Les lignes et le regard"
+    quand: "Quatrième vague : Medusa Swarmsinger"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alzahbi"
+    consignes:
+      tank: {long: "Négligence (Disregard) blesse tout le monde, puis des lignes se croisent au sol en deux fois : tenez-vous dans un carré libre, puis allez là où les premières viennent de frapper. En même temps, Fossilisation (Petrifaction) change en pierre ceux qui la regardent : tournez-lui le dos avant la fin de l'incantation.", court: "Entre les lignes, dos tourné"}
+      soin: {long: "Négligence (Disregard) blesse tout le monde, puis des lignes se croisent au sol en deux fois : tenez-vous dans un carré libre, puis allez là où les premières viennent de frapper. En même temps, Fossilisation (Petrifaction) change en pierre ceux qui la regardent : tournez-lui le dos. Guérison (Esuna) libère un joueur changé en pierre.", court: "Dos tourné ; Guérison sur les pierres"}
+      dps: {long: "Négligence (Disregard) blesse tout le monde, puis des lignes se croisent au sol en deux fois : tenez-vous dans un carré libre, puis allez là où les premières viennent de frapper. En même temps, Fossilisation (Petrifaction) change en pierre ceux qui la regardent : tournez-lui le dos avant la fin de l'incantation.", court: "Entre les lignes, dos tourné"}
+
+  # --- Alexander
+  alex-fleche:
+    titre: "Le rayon tournant : le suivre par-derrière"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 38}
+      surs:
+        - {x: 27, y: 42, r: 6}
+      fleches: [[66, 26, 75, 40]]
+    consignes:
+      tous: {long: "Flèche divine (Divine Arrow) : une cible tourne autour du boss. Retenez où elle s'arrête et dans quel sens elle tournait : il tire là un large éventail, qui se met à tourner dans le même sens. Placez-vous juste derrière lui et suivez-le. Pendant ce temps, un cercle au centre et deux anneaux éclatent l'un après l'autre, du centre vers le bord ou l'inverse : avancez ou reculez pour les éviter, sans toucher le bord de l'arène : il blesse une fois le combat lancé, d'après le wiki. À la fin, des cercles visent plusieurs joueurs : écartez-vous les uns des autres. (Schéma : exemple dans le sens des aiguilles d'une montre.)", court: "Suivez l'éventail, puis écartez-vous"}
+
+  alex-jugement:
+    titre: "Les deux jauges : un côté, puis l'autre"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 13.5, x2: 31.7, y2: 86.5, largeur: 36.6}
+      surs:
+        - {x: 58, y: 55, r: 6}
+      fleches: [[56, 66, 42, 66]]
+    consignes:
+      tous: {long: "Jugement impartial (Impartial Ruling) : une jauge se remplit de chaque côté du boss. La moitié d'arène de la jauge pleine en premier est frappée, sans dessin au sol ; l'autre moitié suit. Mettez-vous du côté de la jauge la plus lente, près du milieu, puis traversez dès le premier coup.", court: "Côté lent, puis traversez"}
+
+  alex-sacrement:
+    titre: "Le damier bleu"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    consignes:
+      tous: {long: "Le sol devient un damier de cinq cases sur cinq. Sacrement radiant (Radiant Sacrament) : des cibles orange passent de case en case, et les cases explosent dans le même ordre. Attendez sur une des dernières cases visées, à côté d'une des premières. Dès que celle-ci a explosé, entrez dedans.", court: "Case visée en dernier, puis la première"}
+
+  alex-flammes:
+    titre: "Les traits de feu, puis le regroupement"
+    quand: "Après le damier"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    consignes:
+      tank: {long: "Flèche sacrée (Divine Spear) : des traits de feu bleu partent du boss, longent le bord et reviennent vers lui en dessinant quatre triangles. Tout ce qu'ils enferment brûle : restez près du milieu et sortez vers l'espace resté ouvert. Puis Méga Miracle (Mega Holy) : trois coups de suite sur un soigneur, à partager tous ensemble.", court: "Hors des triangles, puis ensemble"}
+      soin: {long: "Flèche sacrée (Divine Spear) : des traits de feu bleu partent du boss, longent le bord et reviennent vers lui en dessinant quatre triangles. Tout ce qu'ils enferment brûle : restez près du milieu et sortez vers l'espace resté ouvert. Puis Méga Miracle (Mega Holy) : trois coups de suite sur l'un des soigneurs. Si c'est vous, restez avec le groupe.", court: "Hors des triangles, puis au groupe"}
+      dps: {long: "Flèche sacrée (Divine Spear) : des traits de feu bleu partent du boss, longent le bord et reviennent vers lui en dessinant quatre triangles. Tout ce qu'ils enferment brûle : restez près du milieu et sortez vers l'espace resté ouvert. Puis Méga Miracle (Mega Holy) : trois coups de suite sur un soigneur, à partager tous ensemble.", court: "Hors des triangles, puis ensemble"}
+
+  alex-gordeus:
+    titre: "Les quatre machines à détruire"
+    quand: "Une fois, au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 30, y: 30, etiquette: "1"}
+        - {x: 70, y: 30, etiquette: "2"}
+        - {x: 30, y: 70, etiquette: "3"}
+        - {x: 70, y: 70, etiquette: "4"}
+    consignes:
+      tank: {long: "Le boss devient invulnérable et une jauge monte : si elle atteint 100, tout le raid meurt. Détruisez avant les quatre Gordeus System, près des coins. N'en frappez jamais un qui a une barrière : il vous blesse et vous repousse ; passez à un autre et revenez quand elle tombe. Ils lancent soit un cercle autour d'eux (écartez-vous), soit un anneau (collez-vous à eux). De petits cercles se posent aussi sous des joueurs : bougez.", court: "Machines sans barrière d'abord"}
+      soin: {long: "Le boss devient invulnérable et une jauge monte : si elle atteint 100, tout le raid meurt. Le raid doit détruire avant les quatre Gordeus System, près des coins : aidez sans frapper ceux qui ont une barrière. Ils lancent soit un cercle autour d'eux (écartez-vous), soit un anneau (collez-vous à eux). De petits cercles se posent aussi sous des joueurs : bougez. Ensuite, Verdict divin (Divine Judgment) blesse tout le raid : remontez les points de vie.", court: "Aidez, puis soin avant Verdict divin"}
+      dps: {long: "Le boss devient invulnérable et une jauge monte : si elle atteint 100, tout le raid meurt. Détruisez avant les quatre Gordeus System, près des coins. N'en frappez jamais un qui a une barrière : il vous blesse et vous repousse ; passez à un autre et revenez quand elle tombe. Ils lancent soit un cercle autour d'eux (écartez-vous), soit un anneau (collez-vous à eux). De petits cercles se posent aussi sous des joueurs : bougez.", court: "Machines sans barrière d'abord, vite"}
+
+  alex-fleche-croisee:
+    titre: "Le rayon tournant, avec des lignes"
+    quand: "Après les machines"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    consignes:
+      tous: {long: "Flèche divine (Divine Arrow) revient, mais des lignes croisées remplacent les anneaux. Suivez l'éventail par-derrière comme avant. Commencez dans un carré libre, puis entrez dans les lignes qui viennent de frapper, et ainsi de suite. À la fin, écartez-vous les uns des autres.", court: "Suivez l'éventail, entre les lignes"}
+
+  alex-renforts:
+    titre: "Deux machines, puis les deux autres"
+    quand: "Après les machines, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 32, y: 32, r: 22}
+        - {forme: cercle, x: 68, y: 68, r: 22}
+      objets:
+        - {x: 68, y: 32, etiquette: "2e"}
+        - {x: 32, y: 68, etiquette: "2e"}
+      surs:
+        - {x: 66, y: 40, r: 5}
+      fleches: [[69, 47, 69, 57]]
+    consignes:
+      tous: {long: "Ordonnance de renforts (Reinforcements) : quatre machines qu'on ne peut pas attaquer. Le boss se relie à deux d'entre elles, puis aux deux autres : elles éclatent dans cet ordre, en très grands cercles. Attendez près d'une machine reliée en second, puis passez là où la première vient d'éclater. (Schéma : la paire qui commence change.)", court: "Près des 2es, puis vers les 1res"}
+
+  alex-lance:
+    titre: "Lance divine : ensemble, puis écartés"
+    quand: "Après les machines, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-alexander"
+    consignes:
+      tank: {long: "Lance divine (Divine Bolt) : le tank qui tient le boss reçoit une ligne droite. Si c'est vous, tournez-la loin du groupe et servez-vous d'une action défensive. Les deux autres : restez hors de cette ligne. Des cercles se posent aussi sous des joueurs, d'abord d'après un guide, et d'autres suivent des joueurs : bougez, puis écartez-vous.", court: "La ligne loin du groupe, défense"}
+      soin: {long: "Lance divine (Divine Bolt) : d'après un guide, des cercles se posent d'abord sous des joueurs : groupez-vous, puis bougez. D'autres suivent ensuite des joueurs : écartez-vous les uns des autres, sans vous mettre dans la ligne qui vise le tank du boss. Il aura besoin de soins.", court: "Bougez, écartez-vous, hors de la ligne"}
+      dps: {long: "Lance divine (Divine Bolt) : d'après un guide, des cercles se posent d'abord sous des joueurs : groupez-vous, puis bougez. D'autres suivent ensuite des joueurs : écartez-vous les uns des autres, sans vous mettre dans la ligne qui vise le tank du boss.", court: "Bougez, écartez-vous, hors de la ligne"}
+
+  # --- Jardin de Ru'Hmet
+  ruhmet-cones:
+    titre: "Quatre séries d'éventails"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-ruhmet"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 290, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 325, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 35, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 70, ouverture: 30, rayon: 32}
+      surs:
+        - {x: 50, y: 66, r: 6}
+      fleches: [[62, 42, 57, 60]]
+    consignes:
+      tous: {long: "Un ennemi principal, Aw'aern, au centre, et quatre Aw'zdei autour. Briseur de glacier (Glacier Splitter) : Aw'aern frappe devant lui en cinq éventails ; son dos est libre. En même temps, chaque Aw'zdei tire un éventail devant lui. Passez derrière Aw'aern, à un endroit qu'aucun Aw'zdei ne vise. Quatre fois de suite, avec une disposition différente. (Schéma : Aw'aern seul.)", court: "Dos d'Aw'aern, hors des autres cônes"}
+
+  ruhmet-cercles:
+    titre: "Les cercles, puis on frappe"
+    quand: "Après les éventails"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-ruhmet"
+    consignes:
+      tank: {long: "Des cercles se posent au sol et d'autres visent plusieurs joueurs : écartez-vous. Ensuite, rassemblez Aw'aern et les quatre Aw'zdei. Courant d'impact (Impact Stream) blesse tout le raid.", court: "Écartez-vous, puis rassemblez-les"}
+      soin: {long: "Des cercles se posent au sol et d'autres visent plusieurs joueurs : écartez-vous. Ensuite, Courant d'impact (Impact Stream) blesse tout le raid : remontez les points de vie.", court: "Écartez-vous, puis soignez le raid"}
+      dps: {long: "Des cercles se posent au sol et d'autres visent plusieurs joueurs : écartez-vous. Ensuite, les ennemis se laissent rassembler : servez-vous de vos attaques de zone.", court: "Écartez-vous, puis attaques de zone"}
+
+  # --- Promathia
+  prom-flaques:
+    titre: "Les orbes violets : fuir l'arrivée"
+    quand: "Dès le début, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tous: {long: "Néant salvateur (Empty Salvation) blesse tout le monde et pose des flaques vertes : marcher dedans ralentit. Fugacité (Fleeting Eternity) relie des flaques entre elles, puis des orbes violets partent du centre et suivent ces liens. Seule compte la dernière flaque du chemin : c'est là que tout explose, très largement. Placez-vous près d'une flaque que l'orbe ne fait que traverser. Les flaques restantes explosent ensuite : allez là où ça vient d'éclater. Plus tard, il y a trois temps : les chemins courts, les longs, puis les flaques restantes. Perdu ? D'après un guide japonais, Alxaal, qui se bat à vos côtés, va vers les endroits sûrs, mais au dernier moment : restez tout près de ce personnage.", court: "Loin de la dernière flaque du chemin"}
+
+  prom-anneaux:
+    titre: "Orange : dehors. Vert : dedans"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: bande, x1: 50, y1: 30, x2: 50, y2: 80, largeur: 62}
+        - {forme: anneau, x: 50, y: 30, r_int: 16, r_ext: 29}
+      surs:
+        - {x: 50, y: 24, r: 5}
+    consignes:
+      tous: {long: "Deux anneaux l'un dans l'autre : le coup part quand le grand rejoint le petit. Orange, traits vers l'intérieur, Roue de l'illusion (Wheel of Impregnability) : l'intérieur du petit anneau explose, sortez. Vert, traits vers l'extérieur, Bastion de la pénombre (Bastion of Twilight) : tout explose sauf l'intérieur, entrez. Avec le vert, le boss saute au bord, se tourne vers le centre et frappe la moitié devant lui, Pénitence pestilentielle (Pestilent Penance) : suivez-le tout de suite, dans l'anneau et derrière son dos. Plus tard, d'après un guide, il peut aussi sauter avec l'orange : derrière lui, mais hors de l'anneau. (Schéma : le vert ; le bord change.)", court: "Orange : sortir. Vert : dans son dos"}
+
+  prom-cometes:
+    titre: "Comète et Météore : tanks à l'écart"
+    quand: "Comète dans la première partie, Météore dans la dernière"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tank: {long: "Comète (Comet), puis Météore (Meteor) dans la dernière partie : les trois tanks reçoivent chacun un gros coup en cercle. Éloignez-vous des autres joueurs et des deux autres tanks, avec une action défensive.", court: "Loin de tous, défense"}
+      soin: {long: "Comète (Comet) : gros coup en cercle sur chacun des trois tanks, éloignez-vous d'eux. Météore (Meteor), dans la dernière partie : pareil, et beaucoup d'autres joueurs reçoivent aussi un cercle. Écartez-vous les uns des autres.", court: "Loin des tanks ; Météore : écartés"}
+      dps: {long: "Comète (Comet) : gros coup en cercle sur chacun des trois tanks, éloignez-vous d'eux. Météore (Meteor), dans la dernière partie : pareil, et beaucoup d'autres joueurs reçoivent aussi un cercle. Écartez-vous les uns des autres.", court: "Loin des tanks ; Météore : écartés"}
+
+  prom-plateformes:
+    titre: "Une équipe par plate-forme"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tank: {long: "Monde de Néant (False Genesis) couvre tout le sol sauf trois carrés. Allez dans celui de votre équipe : il devient une plate-forme, d'où l'on peut tomber. Prenez la Memory Receptacle, le gros orbe qui s'y trouve. Les trois doivent être détruites avant que la jauge atteigne 100, sinon tout le raid meurt. Votre plate-forme finie, des téléporteurs s'ouvrent : allez aider les autres.", court: "Un carré par équipe, le gros orbe"}
+      soin: {long: "Monde de Néant (False Genesis) couvre tout le sol sauf trois carrés. Allez dans celui de votre équipe : il devient une plate-forme, d'où l'on peut tomber. Sur chacune, un gros orbe, la Memory Receptacle : les trois doivent être détruites avant que la jauge atteigne 100, sinon tout le raid meurt. Votre plate-forme finie, des téléporteurs s'ouvrent : allez aider les autres.", court: "Un carré par équipe, soignez la vôtre"}
+      dps: {long: "Monde de Néant (False Genesis) couvre tout le sol sauf trois carrés. Allez dans celui de votre équipe : il devient une plate-forme, d'où l'on peut tomber. Détruisez vite la Memory Receptacle, le gros orbe qui s'y trouve : les trois doivent tomber avant que la jauge atteigne 100, sinon tout le raid meurt. Votre plate-forme finie, des téléporteurs s'ouvrent : allez aider les autres.", court: "Un carré par équipe, le gros orbe"}
+    equipes:
+      A: {long: "Le carré de gauche, en regardant le boss, d'après un guide japonais. Si votre groupe fait autrement, suivez-le.", court: "carré de gauche"}
+      B: {long: "Le carré du milieu, en regardant le boss, d'après le même guide.", court: "carré du milieu"}
+      C: {long: "Le carré de droite, en regardant le boss, d'après le même guide.", court: "carré de droite"}
+
+  prom-graine:
+    titre: "Votre plate-forme : une attaque, puis une poussée"
+    quand: "Sur les plates-formes, en boucle"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tous: {long: "Chaque plate-forme a une attaque parmi trois, lancée par des ennemis qu'on ne peut pas viser. Un seul ennemi, Empty Thinker, et une flèche tournante : une ligne balaie la plate-forme ; mettez-vous du côté qu'elle quitte. Trois ennemis, Empty Weeper, avec des flèches : chacun frappe devant lui ; un seul quart reste libre, allez-y. Quatre ennemis, Empty Wanderer : des cercles éclatent deux par deux ; attendez près des seconds, puis entrez dans les premiers. Ensuite, Graine du Néant (Empty Seed) pousse tout le monde depuis le centre. Les murs ne sont qu'aux quatre coins : mettez-vous dos à un coin. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) marchent aussi.", court: "Évitez, puis dos à un coin muré"}
+
+  prom-aratama:
+    titre: "Aratama : gros dégâts sur tout le raid"
+    quand: "Après les plates-formes"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tank: {long: "L'arène redevient normale et le boss prépare Aratama (Deadly Rebirth) : de gros dégâts sur tout le raid, une poussée, puis 8 secondes sans pouvoir agir. Une action qui réduit les dégâts de l'équipe est bien placée ici.", court: "Réduisez les dégâts de l'équipe"}
+      soin: {long: "L'arène redevient normale et le boss prépare Aratama (Deadly Rebirth) : de gros dégâts sur tout le raid, une poussée, puis 8 secondes sans pouvoir agir. Remontez les points de vie et posez vos boucliers avant la fin de sa longue incantation.", court: "Soins et boucliers avant la fin"}
+      dps: {long: "L'arène redevient normale et le boss prépare Aratama (Deadly Rebirth) : de gros dégâts sur tout le raid, une poussée, puis 8 secondes sans pouvoir agir. Rien à éviter : profitez de la longue incantation pour frapper.", court: "Rien à éviter : frappez"}
+
+  prom-pluie:
+    titre: "Goutte de pluie : près des deux orbes voisins"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    schema:
+      dangers:
+        - {forme: cercle, x: 29, y: 38, r: 19}
+        - {forme: cercle, x: 71, y: 62, r: 19}
+        - {forme: cercle, x: 50, y: 26, r: 19}
+      surs:
+        - {x: 40, y: 70, r: 6}
+      fleches: [[29, 62, 29, 44], [50, 74, 66, 65], [71, 38, 55, 29]]
+    consignes:
+      tous: {long: "Les six flaques sont reliées deux par deux. Goutte de pluie (Earthbound Heaven) fait tomber un orbe violet sur une flaque de chaque paire ; il glisse vers l'autre, qui explose largement. Repérez l'endroit où deux orbes tombent côte à côte : ils vont s'en éloigner, c'est là qu'il faut être. (Schéma : principe seulement, les paires changent.)", court: "Là où 2 orbes tombent côte à côte"}
+
+  prom-grace:
+    titre: "Huit éventails et un côté"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 34.7, y1: 19.4, x2: 34.7, y2: 80.6, largeur: 30.6}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 23, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 23, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 23, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 23, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 23, rayon: 30}
+      surs:
+        - {x: 68.5, y: 57.6, r: 3}
+        - {x: 68.5, y: 42.4, r: 3}
+    consignes:
+      tous: {long: "Grâce malveillante (Malevolent Blessing) : huit éventails fins partent du boss et, en même temps, la moitié de l'arène du côté où il brille en vert est frappée. Allez du côté qui ne brille pas, entre deux éventails. Vers la fin, l'anneau vert s'y ajoute : restez alors aussi à l'intérieur.", court: "Côté sans lueur, entre deux éventails"}
+
+  prom-doubles:
+    titre: "L'anneau, avec des doubles"
+    quand: "Dernière partie"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tous: {long: "Bastion de la pénombre (Bastion of Twilight) et Pénitence pestilentielle (Pestilent Penance) reviennent : suivez le boss, dans l'anneau vert et derrière lui. Cette fois, une rangée de doubles, Link of Promathia, frappe juste après, chacun en ligne droite. Un trait de lumière montre où chacun regarde, vers le centre ou vers le bord : mettez-vous aussi derrière l'un d'eux. D'après un guide, l'anneau peut aussi être orange : restez alors derrière le boss, mais hors de l'anneau.", court: "Derrière le boss et derrière un double"}
+
+  prom-tours:
+    titre: "Trois tours, puis fuir la flaque"
+    quand: "Dernière partie"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-promathia"
+    consignes:
+      tous: {long: "Libération infernale (Infernal Deliverance) : trois tours apparaissent sur trois des flaques. Il faut du monde dans chacune : répartissez-vous, une équipe par tour si le groupe s'y tient. Restez près du bord de la tour, pas au milieu : juste après, la flaque s'élargit, vous ralentit, puis explose. Sortez aussitôt.", court: "Au bord de la tour, puis sortez vite"}
+
+  # --- Shinryu, première partie
+  shin-etages:
+    titre: "Souffle : en bas. Queue : en haut"
+    quand: "Première partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tank: {long: "L'arène a deux étages : un trou mène en bas, un téléporteur ramène en haut. Souffle cosmique (Cosmic Breath) couvre tout l'étage du haut : sautez dans le trou. Queue cosmique (Cosmic Tail) et Queue atomique (Atomic Tail) couvrent celui du bas : remontez par le téléporteur. On peut tomber de l'arène d'après un guide, et son bord blesse d'après le wiki. D'après un guide japonais, il faut cibler à nouveau le boss à chaque étage.", court: "Souffle : en bas. Queue : en haut"}
+      soin: {long: "L'arène a deux étages : un trou mène en bas, un téléporteur ramène en haut. Souffle cosmique (Cosmic Breath) couvre tout l'étage du haut : sautez dans le trou. Queue cosmique (Cosmic Tail) et Queue atomique (Atomic Tail) couvrent celui du bas : remontez par le téléporteur. On peut tomber de l'arène d'après un guide, et son bord blesse d'après le wiki.", court: "Souffle : en bas. Queue : en haut"}
+      dps: {long: "L'arène a deux étages : un trou mène en bas, un téléporteur ramène en haut. Souffle cosmique (Cosmic Breath) couvre tout l'étage du haut : sautez dans le trou. Queue cosmique (Cosmic Tail) et Queue atomique (Atomic Tail) couvrent celui du bas : remontez par le téléporteur. On peut tomber de l'arène d'après un guide, et son bord blesse d'après le wiki. D'après un guide japonais, il faut cibler à nouveau le boss à chaque étage.", court: "Souffle : en bas. Queue : en haut"}
+
+  shin-capes:
+    titre: "Jaune : en haut. Violet : en bas"
+    quand: "Première partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tous: {long: "Cape du crépuscule (Cloak of Twilight) entoure chaque joueur d'une couleur, la même pour toute votre équipe. Jaune, la Lumière : allez à l'étage du haut. Violet, les Ténèbres : allez à l'étage du bas. Soyez-y avant la fin de Nébuleuse du crépuscule (Twilight Nebula). L'effet dure 25 secondes et une attaque sur les étages peut tomber entre-temps : évitez-la d'abord, puis rejoignez votre étage.", court: "Jaune : en haut. Violet : en bas"}
+
+  shin-ordres:
+    titre: "L'ordre au-dessus de votre tête"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tank: {long: "Vortex cataclysmique (Cataclysmic Vortex) donne à chacun un ordre, à respecter quand le compte à rebours finit. Triangle « lecture » : bougez sans arrêt. Deux barres « pause » : ne bougez plus et n'attaquez plus. Œil barré : tournez le dos au boss. Œil barré avec un point d'interrogation : regardez le boss. Se tromper laisse 1 point de vie : pour le tank qui tient le boss, le coup suivant est souvent mortel.", court: "Selon le signe : bouger, stop, dos, face"}
+      soin: {long: "Vortex cataclysmique (Cataclysmic Vortex) donne à chacun un ordre, à respecter quand le compte à rebours finit. Triangle « lecture » : bougez sans arrêt. Deux barres « pause » : ne bougez plus et ne lancez plus rien. Œil barré : tournez le dos au boss. Œil barré avec un point d'interrogation : regardez le boss. Se tromper laisse 1 point de vie : si le tank du boss se trompe, soignez-le tout de suite.", court: "Selon le signe : bouger, stop, dos, face"}
+      dps: {long: "Vortex cataclysmique (Cataclysmic Vortex) donne à chacun un ordre, à respecter quand le compte à rebours finit. Triangle « lecture » : bougez sans arrêt. Deux barres « pause » : ne bougez plus et n'attaquez plus. Œil barré : tournez le dos au boss. Œil barré avec un point d'interrogation : regardez le boss. Se tromper laisse 1 point de vie.", court: "Selon le signe : bouger, stop, dos, face"}
+
+  shin-lignes:
+    titre: "Les lignes croisées"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tous: {long: "Brasier stellaire (Starflare) : des lignes se croisent en deux fois, sur les deux étages à la fois dans la première partie. Tenez-vous dans un carré libre de la première série. Dès qu'elle a frappé, entrez là où ses lignes se croisaient.", court: "Carré libre, puis où ça a frappé"}
+
+  shin-nova:
+    titre: "Nova noire : tanks à l'écart"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tank: {long: "Nova noire (Dark Nova) : les trois tanks reçoivent chacun un gros coup en cercle. Éloignez-vous des joueurs et des deux autres tanks, avec une action défensive.", court: "Loin de tous, défense"}
+      soin: {long: "Nova noire (Dark Nova) : gros coup en cercle sur chacun des trois tanks. Éloignez-vous d'eux, puis soignez le vôtre.", court: "Loin des tanks, puis soignez"}
+      dps: {long: "Nova noire (Dark Nova) : gros coup en cercle sur chacun des trois tanks. Éloignez-vous d'eux.", court: "Loin des tanks"}
+
+  # --- Shinryu, seconde partie
+  shin-tours:
+    titre: "Huit tours, deux fois"
+    quand: "Au début de la seconde partie"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tank: {long: "Après une scène, le combat reprend sur un seul étage, avec les points de vie que le boss avait. Trace céleste (Celestial Trail) : huit tours apparaissent à l'avant, une par joueur. Rouge, elle est vide ; bleue, elle est prise. Entrez dans une rouge. Huit autres suivent : elles sont pour ceux qui n'en ont pas pris, car chaque tour blesse fort et réduit les soins reçus pendant 20 secondes. Une tour vide blesse tout le raid et le fait saigner.", court: "Une tour rouge, une seule fois"}
+      soin: {long: "Après une scène, le combat reprend sur un seul étage, avec les points de vie que le boss avait. Trace céleste (Celestial Trail) : huit tours apparaissent à l'avant, une par joueur, puis huit autres pour ceux qui n'en ont pas pris. Rouge, une tour est vide ; bleue, elle est prise. Ceux qui en sortent sont blessés et reçoivent moins de soins pendant 20 secondes : surveillez-les. Une tour vide blesse tout le raid et le fait saigner. Proclamation vide (Empty Proclamation) blesse aussi tout le raid.", court: "Une seule fois ; soignez les sortants"}
+      dps: {long: "Après une scène, le combat reprend sur un seul étage, avec les points de vie que le boss avait. Trace céleste (Celestial Trail) : huit tours apparaissent à l'avant, une par joueur. Rouge, elle est vide ; bleue, elle est prise. Entrez dans une rouge. Huit autres suivent : elles sont pour ceux qui n'en ont pas pris, car chaque tour blesse fort et réduit les soins reçus pendant 20 secondes. Une tour vide blesse tout le raid et le fait saigner.", court: "Une tour rouge, une seule fois"}
+
+  shin-croix:
+    titre: "Croix d'acier : le côté nommé est sûr"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    schema:
+      boss: {x: 50, y: 13}
+      dangers:
+        - {forme: bande, x1: 74.7, y1: 19.5, x2: 74.7, y2: 80.5, largeur: 36.6}
+        - {forme: bande, x1: 88, y1: 23, x2: 12, y2: 77, largeur: 43.9}
+      surs:
+        - {x: 14, y: 26, r: 6}
+    consignes:
+      tous: {long: "Croix d'acier gauche ou droite (Left / Right Swordscross) : deux énormes coups couvrent presque toute l'arène. Face au boss, le côté nommé est le bon : gauche, allez dans le coin avant gauche ; droite, dans le coin avant droit. (Schéma : gauche.)", court: "Coin avant, du côté nommé"}
+
+  shin-jumeaux:
+    titre: "Deux orbes à l'avant : aller à l'anneau"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tous: {long: "Embrasements jumeaux (Twin Blaze) : un orbe apparaît de chaque côté, à l'avant de l'arène. L'un montre un cercle plein, l'autre un anneau. Allez du côté de l'anneau, tout à l'avant : le creux de l'anneau est la seule place sûre.", court: "À l'avant, du côté de l'anneau"}
+
+  shin-lame:
+    titre: "Deux éventails, plus votre ordre"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tous: {long: "Lame cataclysmique (Cataclysmic Blade) : deux éventails bleus partent de l'avant, et chacun reçoit en même temps un des quatre ordres de Vortex cataclysmique (bouger, ne rien faire, tourner le dos, regarder). Sortez d'abord des éventails, puis obéissez à votre ordre quand le compte à rebours finit.", court: "Hors des éventails, puis votre ordre"}
+
+  shin-eclair:
+    titre: "Les ondes qui s'élargissent"
+    quand: "Seconde partie"
+    fiab: R
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    schema:
+      dangers:
+        - {forme: cercle, x: 28, y: 50, r: 12}
+        - {forme: cercle, x: 72, y: 50, r: 12}
+      surs:
+        - {x: 44, y: 50, r: 4}
+      fleches: [[41, 58, 22, 58]]
+    consignes:
+      tous: {long: "Éclair (Burst) : deux cercles éclatent à deux endroits, puis chacun s'élargit en deux anneaux de plus en plus grands, qui finissent par se croiser. Restez juste au bord d'un des cercles, puis entrez dedans dès qu'il a éclaté et avancez vers le côté opposé à l'autre cercle : le dernier anneau de celui-ci peut arriver jusqu'à vous. (Schéma : les places changent.)", court: "Au bord d'un cercle, puis dedans"}
+
+  shin-flamme:
+    titre: "Les flammes qui traversent"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tous: {long: "Flamme cosmique (Cosmic Flame) : des explosions partent des bords gauche et droit, en alternance, et traversent l'arène pas à pas. Mettez-vous près d'un bord, juste à côté d'un cercle de départ. Dès qu'il a éclaté, entrez dedans et restez-y.", court: "Près d'un départ, puis dedans"}
+
+  shin-rayon:
+    titre: "Deux lignes qui se déplacent"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tous: {long: "Rayon atomique (Atomic Ray) : deux larges lignes, l'une en long, l'autre en travers, glissent sur le sol. Un compte à rebours de 3 secondes annonce l'arrêt : elles frappent là où elles se trouvent à zéro. Dès qu'il commence, éloignez-vous des deux, à l'opposé de leur mouvement.", court: "Au décompte, à l'opposé des lignes"}
+
+  shin-supernova:
+    titre: "Supernova : tous ensemble"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-windurst-troisieme-perambulation.md#windurst-shinryu"
+    consignes:
+      tank: {long: "Supernova (Super Nova) : trois coups de suite sur un joueur marqué, à partager tous ensemble. D'après un guide japonais, Nova noire (Dark Nova) peut suivre de près : gardez une action défensive et écartez-vous juste après.", court: "Ensemble 3 coups, puis gare à Nova noire"}
+      soin: {long: "Supernova (Super Nova) : trois coups de suite sur un joueur marqué, à partager tous ensemble. D'après un guide japonais, Nova noire (Dark Nova) peut suivre de près : remontez vite les points de vie, des tanks surtout.", court: "Ensemble 3 coups, puis soignez vite"}
+      dps: {long: "Supernova (Super Nova) : trois coups de suite sur un joueur marqué. Rejoignez-le et restez jusqu'au troisième, puis éloignez-vous des tanks : d'après un guide japonais, Nova noire (Dark Nova) peut suivre de près.", court: "Tous ensemble, trois coups"}
