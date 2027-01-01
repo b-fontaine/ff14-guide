@@ -1,0 +1,392 @@
+# Donjon d'épopée de niveau 100 (IL 720), Dawntrail (patch 7.3), une seule version.
+# Sources : sources/game/instances-mesoterminal.md (mesoterminal-noms, mesoterminal-normal).
+# Cinq guides rédigés séparément (Console Games Wiki, Thonky, Icy Veins, Gamer Escape, Game8), recoupés avec les feuilles
+# Action et Status du jeu. MMOGah résume une vidéo : il ne compte pas comme recoupement.
+# Pas de spoiler. Titre non masqué : les notes officielles 7.3 l'écrivent en clair alors qu'elles masquent (« ??? ») ce
+# qui dévoile l'histoire, et il ne dit rien de l'intrigue. Les trois noms de boss sont masqués (`revelateur`) : ils
+# disent ce que sont les ennemis. La quête, son PNJ et le lieu de l'entrée ne sont pas nommés. Les noms d'attaque, de
+# salle et d'ennemis qui répètent ces indices ne sont pas repris ; ils sont dans le fichier de sources.
+# Quatre cartes (x6d8/01 à 04). Limite du format : un seul trajet, sur une seule carte ; c'est la première, la suite est
+# décrite en mots. Point de départ (bout du sud) supposé : « ? ».
+# Schémas indicatifs, en % du recadrage de la salle. Tailles des cercles et largeurs des bandes d'après les données du jeu
+# (1 unité ≈ 1,22 % du recadrage) ; places, nombre et orientation supposés, sauf mention.
+# Deuxième boss : chacun se bat dans un petit cercle. Les schémas de `cellule` à `suite` montrent un seul cercle, agrandi
+# (1 unité = 3 %), rayon de 8 unités d'après BossMod.
+brouillon: true
+slug: mesoterminal
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1028
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 100, pendant les quêtes ajoutées par la mise à jour 7.3. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 720 ou plus. Au-dessus de 760, votre équipement est ramené à 760.", fiab: O, source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust).", fiab: O, source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"}
+    trajet:
+      points:
+        - [37.1, 65.0]   # 0 bout du sud : départ supposé
+        - [37.1, 57.0]
+        - [37.1, 54.4]
+        - [41.4, 54.3]
+        - [48.8, 52.8]
+        - [49.9, 54.7]
+        - [51.0, 54.9]
+        - [60.0, 50.8]
+        - [63.4, 49.0]
+        - [63.5, 44.5]
+        - [63.5, 40.2]   # 10 premier boss
+      consignes:
+        tous: "La carte montre la première partie, jusqu'au premier boss. Le point de départ est supposé. D'après un guide, un mur semble fermer le passage au deuxième groupe d'ennemis : approchez-vous, la route continue. Juste avant le premier boss, sept ennemis posent de grands cercles au sol qui enlèvent la moitié de vos PV : sortez-en. Les deux autres parties du donjon, avant le deuxième et le troisième boss, ont chacune leur carte."
+        tank: "Protégez-vous à chaque groupe d'ennemis, surtout le dernier avant le premier boss : ils sont sept. Avant le troisième boss, des ennemis lancent Lame de la foi (Steelforged Belief), un cercle autour d'eux : d'après un guide, on peut l'interrompre."
+      fiab: R
+      source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Mémoire d'un chef de clinique", en: "Chirurgeon General"}
+        revelateur: true
+        # Salle carrée, centre 63.5, 40.2, côté ≈ 4,2 % ; dans le recadrage, de 24 à 76.
+        salle: {x: 63.5, y: 40.2, cote: 8}
+        point: 10
+        phases: [un-degats, un-diffuseurs, un-moitie, un-leurre, un-tank, un-brouillard]
+      - id: deuxieme
+        nom: {fr: "Mémoires de bourreaux", en: "Hooded Headsmen"}
+        revelateur: true
+        # Salle rectangulaire, centre 46.9, 40.4 ; dans le recadrage, de 14 à 86 en largeur et de 23 à 77 en hauteur.
+        salle: {x: 46.9, y: 40.4, cote: 8, carte: "x6d8/02"}
+        phases: [deux-liens, deux-degats, deux-lames, deux-electrique, deux-boulets, deux-roles, deux-suite, deux-libre]
+      - id: troisieme
+        nom: {fr: "Memoria populi", en: "The Immortal Remains"}
+        revelateur: true
+        # Plateforme carrée, centre 50, 50, côté ≈ 3,9 % (≈ 40 unités) ; dans le recadrage, de 26 à 74.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "x6d8/04"}
+        phases: [trois-degats, trois-croix, trois-ligne, trois-explosions, trois-bras, trois-repousse, trois-tank, trois-course]
+
+phases:
+  # --- premier boss
+  un-degats:
+    titre: "Dégâts sur tous, et le bord devient dangereux"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Largeur du bord dangereux (1,5 unité) d'après BossMod.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 24, y1: 24.7, x2: 76, y2: 24.7, largeur: 1.8}
+        - {forme: bande, x1: 24, y1: 75.3, x2: 76, y2: 75.3, largeur: 1.8}
+        - {forme: bande, x1: 24.7, y1: 24, x2: 24.7, y2: 76, largeur: 1.8}
+        - {forme: bande, x1: 75.3, y1: 24, x2: 75.3, y2: 76, largeur: 1.8}
+      roles: {tank: [[50, 38]], soin: [[50, 65]], dps: [[38, 56], [62, 56]]}
+    consignes:
+      tank: {long: "Bain thérapeutique (Medicine Field) frappe tout le groupe : on ne peut pas l'éviter. Le bord de la salle devient dangereux : si vous le touchez, vous perdez des PV pendant quelques secondes. D'après un guide, chaque erreur dans ce donjon vous fait subir plus de dégâts pendant une minute, et cela se cumule.", court: "Inévitable ; loin du bord"}
+      soin: {long: "Bain thérapeutique (Medicine Field) frappe tout le groupe et ne s'évite pas : soignez tout le monde. Le bord de la salle devient dangereux : si vous le touchez, vous perdez des PV pendant quelques secondes. D'après un guide, chaque erreur dans ce donjon fait subir plus de dégâts pendant une minute, et cela se cumule.", court: "Soignez le groupe ; loin du bord"}
+      dps: {long: "Bain thérapeutique (Medicine Field) frappe tout le groupe : on ne peut pas l'éviter. Le bord de la salle devient dangereux : si vous le touchez, vous perdez des PV pendant quelques secondes. D'après un guide, chaque erreur dans ce donjon vous fait subir plus de dégâts pendant une minute, et cela se cumule.", court: "Inévitable ; loin du bord"}
+
+  un-diffuseurs:
+    titre: "On vous repousse, puis quatre cercles éclatent"
+    quand: "Quand quatre appareils sortent du sol"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Appareils aux quatre coins et repousse à l'est ou à l'ouest d'après un guide ; la répartition des cercles est un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 37, y: 37, r: 18.3}
+        - {forme: cercle, x: 37, y: 63, r: 18.3}
+        - {forme: cercle, x: 63, y: 37, r: 9.8}
+        - {forme: cercle, x: 63, y: 63, r: 9.8}
+      surs: [{x: 71, y: 28, r: 2}, {x: 71, y: 72, r: 2}]
+      objets: [{x: 28, y: 50, etiquette: "repousse"}]
+      fleches: [[46, 40, 69, 28.5], [46, 60, 69, 71.5]]
+      roles: {tank: [[35.5, 45.5]], soin: [[35.5, 56]], dps: [[43, 41.5], [43, 58.5]]}
+    consignes:
+      tous: {long: "Quatre appareils préparent deux grands et deux petits cercles, Diffusion circulaire (Sterile Sphere). En même temps, un repère vert annonce Solution explosive (Pungent Aerosol), qui vous repousse à l'opposé du repère. Placez-vous près du repère vert, entre lui et un coin qui a un petit cercle : vous serez poussé vers ce coin sans heurter le bord. Vous avez ensuite le temps de sortir des cercles. Un compte à rebours s'affiche sur chaque danger juste avant qu'il parte. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "Poussé vers un petit cercle, puis sortez"}
+
+  un-moitie:
+    titre: "La moitié de la salle devant lui"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 24, y1: 37, x2: 76, y2: 37, largeur: 26}
+      surs: [{x: 50, y: 62, r: 9}]
+      roles: {tank: [[50, 61]], soin: [[50, 71]], dps: [[40, 62], [60, 62]]}
+    consignes:
+      tous: {long: "Le boss se tourne, puis Pulvérisation avant (Biochemical Front) frappe toute la moitié de la salle devant lui. Passez dans son dos. Cette attaque suit parfois de près une poussée : revenez vite vers lui pour pouvoir changer de côté.", court: "Passez derrière lui"}
+
+  un-leurre:
+    titre: "Deux repères verts : le premier est le vrai"
+    quand: "Quand vos sens sont troublés"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Le faux repère est à l'opposé du vrai d'après un guide.
+      boss: {x: 50, y: 50}
+      objets: [{x: 28, y: 50, etiquette: "vrai (1er)"}, {x: 72, y: 50, etiquette: "faux"}]
+      fleches: [[46, 40, 69, 28.5], [46, 60, 69, 71.5]]
+      roles: {tank: [[35.5, 45.5]], soin: [[35.5, 56]], dps: [[43, 41.5], [43, 58.5]]}
+    consignes:
+      tous: {long: "Un repère vert apparaît. Retenez sa place ! Ensuite, Anesthésie sensorielle (Sensory Deprivation) trouble la vue : un second repère s'ajoute, et les comptes à rebours affichent n'importe quoi. Le premier repère est le vrai, l'autre est un leurre. Placez-vous près du vrai, du côté du milieu de la salle, pour ne pas être poussé dans le bord.", court: "Près du 1er repère vert, c'est le vrai"}
+
+  un-tank:
+    titre: "Le gros coup sur le tank, avec du poison"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tank: {long: "Injection concentrée (Concentrated Dose) : un gros coup sur vous, suivi d'un poison de quinze secondes. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Injection concentrée (Concentrated Dose) : un gros coup sur le tank, suivi d'un poison de quinze secondes. Soignez-le et retirez le poison avec Guérison (Esuna).", court: "Soignez le tank, retirez le poison"}
+      dps: {long: "Injection concentrée (Concentrated Dose) : un gros coup sur le tank, qui reste empoisonné. Vous n'avez rien à faire : continuez à frapper.", court: "Rien pour vous : frappez"}
+
+  un-brouillard:
+    titre: "Tout à la fois, et le sol est caché"
+    quand: "Plus tard, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Même exemple que la phase des appareils : les quatre cercles sont là, mais on ne les voit plus.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 37, y: 37, r: 18.3}
+        - {forme: cercle, x: 37, y: 63, r: 18.3}
+        - {forme: cercle, x: 63, y: 37, r: 9.8}
+        - {forme: cercle, x: 63, y: 63, r: 9.8}
+      # Le faux repère, à l'est, n'est pas dessiné : il tomberait sur les joueurs.
+      surs: [{x: 66, y: 50, r: 3}]
+      objets: [{x: 28, y: 50, etiquette: "vrai (1er)"}]
+      roles: {tank: [[59.5, 50]], soin: [[72.5, 50]], dps: [[66, 45.5], [66, 54.5]]}
+    consignes:
+      tous: {long: "Les quatre cercles et le repère vert apparaissent ensemble. Retenez tout de suite deux choses : un endroit sans cercle, et la place du repère vert. Puis Anesthésie sensorielle (Sensory Deprivation) cache le sol et ajoute un faux repère. Regardez où s'affichent les premiers comptes à rebours : ce danger part en premier. Si ce sont les cercles, attendez à l'endroit sûr, puis allez près du vrai repère. Si ce sont les repères verts, faites-vous pousser par le vrai, puis courez à l'endroit sûr.", court: "Retenez l'endroit sûr et le 1er repère"}
+
+  # --- deuxième boss
+  deux-liens:
+    titre: "Un adversaire chacun"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Soigneur au nord, tank au sud, DPS à l'est et à l'ouest d'après un guide (Game8) ; distances supposées.
+      surs: [{x: 50, y: 34, r: 9.8}, {x: 50, y: 66, r: 9.8}, {x: 28, y: 50, r: 9.8}, {x: 72, y: 50, r: 9.8}]
+      roles: {tank: [[50, 66]], soin: [[50, 34]], dps: [[28, 50], [72, 50]]}
+    consignes:
+      tank: {long: "Il y a quatre ennemis, un par joueur. Astreinte du condamné (Lawless Pursuit) vous relie au vôtre et vous donne une icône (α, β, γ ou δ) ; il porte la même. Vous ne pouvez blesser que lui. Enchaînement du condamné (Shackles of Fate) vous attire ensuite dans un petit cercle, d'après un guide au sud de la salle. N'en sortez pas tant que votre ennemi est debout : vous seriez blessé et ramené dedans.", court: "Frappez le vôtre ; restez dans le cercle"}
+      soin: {long: "Il y a quatre ennemis, un par joueur : vous aussi, vous avez un duel à gagner. Astreinte du condamné (Lawless Pursuit) vous relie au vôtre et vous donne une icône (α, β, γ ou δ) ; il porte la même. Vous ne pouvez blesser que lui. Enchaînement du condamné (Shackles of Fate) vous attire ensuite dans un petit cercle, d'après un guide au nord de la salle. N'en sortez pas. Vous pouvez soigner et relever les autres depuis votre cercle, s'ils sont à portée : restez plutôt du côté du milieu de la salle.", court: "Battez le vôtre ; soignez à distance"}
+      dps: {long: "Il y a quatre ennemis, un par joueur. Astreinte du condamné (Lawless Pursuit) vous relie au vôtre et vous donne une icône (α, β, γ ou δ) ; il porte la même. Vous ne pouvez blesser que lui. Enchaînement du condamné (Shackles of Fate) vous attire ensuite dans un petit cercle, d'après un guide à l'est ou à l'ouest de la salle. N'en sortez pas tant que votre ennemi est debout : vous seriez blessé et ramené dedans.", court: "Frappez le vôtre ; restez dans le cercle"}
+
+  deux-degats:
+    titre: "Dégâts sur tous"
+    quand: "Avant d'être enchaîné, puis pendant les duels"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tank: {long: "Un cri (Head-splitting Roar) frappe tout le groupe : on ne peut pas l'éviter. Si vous êtes bas en PV, utilisez une action de protection : le soigneur est occupé par son propre duel.", court: "Inévitable : protégez-vous"}
+      soin: {long: "Un cri (Head-splitting Roar) frappe tout le groupe et ne s'évite pas. Soignez tout le monde, même de loin, puis reprenez votre duel.", court: "Soignez tout le groupe"}
+      dps: {long: "Un cri (Head-splitting Roar) frappe tout le groupe : on ne peut pas l'éviter. Le soigneur est occupé par son propre duel : évitez bien le reste pour lui laisser le temps de vous soigner.", court: "Inévitable : évitez bien le reste"}
+
+  deux-lames:
+    titre: "Deux lames, puis deux autres"
+    quand: "Après avoir été enchaîné"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Un seul cercle, agrandi. Largeur des lames d'après les données ; leur place est un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 25.5}
+        - {forme: bande, x1: 38, y1: 29, x2: 38, y2: 71, largeur: 12}
+        - {forme: bande, x1: 62, y1: 27, x2: 62, y2: 73, largeur: 12}
+      surs: [{x: 50, y: 62, r: 5}]
+      objets: [{x: 38, y: 24, etiquette: "lame"}, {x: 62, y: 24, etiquette: "lame"}]
+      fleches: [[50, 66, 40, 66]]
+    consignes:
+      tous: {long: "Lames coupe-jambes (Dismemberment) : deux lames sortent au bord de votre cercle. Chacune frappe tout droit devant elle. Mettez-vous là où aucune lame ne pointe. Deux autres lames apparaissent ensuite : dès que les premières ont frappé, glissez-vous à l'endroit qu'elles viennent de toucher. Le schéma montre un seul cercle, agrandi.", court: "Hors des lames, puis là où ça a frappé"}
+
+  deux-electrique:
+    titre: "Des lames qui avancent, puis centre ou bord"
+    quand: "Après les lames droites"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Un seul cercle, agrandi. Quatre rangées décalées, deux de chaque côté, d'après deux guides ; places indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 25.5}
+        - {forme: bande, x1: 31, y1: 38, x2: 31, y2: 50, largeur: 4}
+        - {forme: bande, x1: 37, y1: 62, x2: 37, y2: 73, largeur: 4}
+        - {forme: bande, x1: 63, y1: 27, x2: 63, y2: 38, largeur: 4}
+        - {forme: bande, x1: 69, y1: 50, x2: 69, y2: 62, largeur: 4}
+      fleches: [[34, 44, 44, 44], [40, 67, 50, 67], [60, 33, 50, 33], [66, 56, 56, 56]]
+    consignes:
+      tous: {long: "Lames électriques de châtiment (Peal of Judgment) : quatre rangées de lames entrent par deux côtés opposés et traversent lentement votre cercle. Passez dans les trous, derrière une rangée qui s'éloigne de vous (sur le schéma, les flèches montrent la course des lames). Pendant ce temps, votre ennemi ajoute une attaque : si c'est Lune tranchante (Chopping Block), elle frappe autour de lui, allez au bord ; si c'est Éclipse tranchante (Execution Wheel), elle frappe tout sauf près de lui, collez-vous à lui. D'après un guide, une lame qui vous touche vous paralyse.", court: "Lune : au bord ; Éclipse : contre lui"}
+
+  deux-boulets:
+    titre: "Trois boulets au-dessus de vous"
+    quand: "Après les lames électriques"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Un seul cercle, agrandi. Rayon d'après les données ; boulets en triangle d'après un guide.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24, r_ext: 25.5}
+        - {forme: cercle, x: 50, y: 36, r: 15}
+        - {forme: cercle, x: 37.9, y: 57, r: 15}
+        - {forme: cercle, x: 62.1, y: 57, r: 15}
+      surs: [{x: 50, y: 71, r: 3}, {x: 31.8, y: 39.5, r: 3}, {x: 68.2, y: 39.5, r: 3}]
+    consignes:
+      tous: {long: "Boulets de châtiment (Flaying Flail) : trois boulets à pointes flottent au-dessus de votre cercle, reliés par un trait au point où ils vont tomber. Les trois explosions se touchent au milieu. Allez tout au bord du cercle, entre deux boulets. La place est petite : au moindre doute, reculez jusqu'au bord.", court: "Tout au bord, entre deux boulets"}
+
+  deux-roles:
+    titre: "À chacun son épreuve"
+    quand: "Après les boulets"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tank: {long: "Votre ennemi lance Bombe pulvérisante (Will Breaker), une longue incantation : coupez-la avec Interjection (Interject). Sinon, vous êtes blessé et vous encaissez bien plus mal les coups physiques : d'après un guide, la suite vous met K.O., sauf avec votre action d'invincibilité. Juste après vient Volée de coups puissante (Relentless Torment), trois gros coups sur vous : lancez une action qui réduit les dégâts.", court: "Interjection, puis réduisez les dégâts"}
+      soin: {long: "Votre ennemi lance Condamnation à mort (Death Penalty) : vous recevez Glas (Doom), et vous êtes K.O. si vous le gardez jusqu'au bout (dix secondes, d'après un guide). Lancez tout de suite Guérison (Esuna) sur vous-même. Puis gardez un œil sur le tank, qui prend de gros coups au même moment.", court: "Guérison sur vous, tout de suite"}
+      dps: {long: "Un appareil, le four de torture (Hellmaker), apparaît au bord de votre cercle et le sol vous brûle sans arrêt. Détruisez-le au plus vite : d'après un guide, la brûlure devient bien plus forte s'il reste trop longtemps. Pendant ce temps, les lames électriques et les boulets reviennent : continuez à les éviter.", court: "Détruisez vite le four de torture"}
+
+  deux-suite:
+    titre: "Les lames et les boulets à la suite"
+    quand: "Après l'épreuve de chacun, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tous: {long: "Châtiments multiples (Serial Torture) enchaîne ce que vous connaissez déjà. Dans l'ordre : les deux premières lames, les boulets, les deux autres lames, puis une attaque autour de lui (Lune tranchante, Chopping Block : allez au bord) ou partout sauf près de lui (Éclipse tranchante, Execution Wheel : collez-vous à lui). Ne regardez pas tout à la fois : évitez un danger, puis le suivant.", court: "Lames, boulets, lames, puis Lune/Éclipse"}
+
+  deux-libre:
+    titre: "Votre ennemi est vaincu : aidez les autres"
+    quand: "Quand votre duel est gagné"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tous: {long: "Une fois votre ennemi vaincu, votre cercle disparaît et vous pouvez frapper tous les autres. Entrez dans le cercle d'un joueur qui a encore du mal et aidez-le, en évitant ses attaques. Si un joueur est K.O., son ennemi s'arrête et attend : il enchaîne ensuite le joueur relevé, ou un joueur déjà libre, et un nouveau duel commence.", court: "Aidez un autre joueur dans son cercle"}
+
+  # --- troisième boss
+  trois-degats:
+    titre: "Dégâts sur tous, et le décor change"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tank: {long: "Une grande attaque frappe tout le groupe : on ne peut pas l'éviter. Attention, on peut tomber de la plateforme, et c'est le K.O. : ne restez pas au bord. Le décor change plusieurs fois ; des silhouettes apparaissent alors et montrent où les prochaines attaques vont tomber.", court: "Inévitable ; ne tombez pas"}
+      soin: {long: "Une grande attaque frappe tout le groupe et ne s'évite pas : soignez tout le monde. Attention, on peut tomber de la plateforme, et c'est le K.O. : ne restez pas au bord. Le décor change plusieurs fois ; des silhouettes apparaissent alors et montrent où les prochaines attaques vont tomber.", court: "Soignez le groupe ; ne tombez pas"}
+      dps: {long: "Une grande attaque frappe tout le groupe : on ne peut pas l'éviter. Attention, on peut tomber de la plateforme, et c'est le K.O. : ne restez pas au bord. Le décor change plusieurs fois ; des silhouettes apparaissent alors et montrent où les prochaines attaques vont tomber.", court: "Inévitable ; ne tombez pas"}
+
+  trois-croix:
+    titre: "Les rayons croisés, en deux fois"
+    quand: "Des appareils sur deux bords, des silhouettes au sol"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Cinq appareils à l'ouest et cinq au sud, deux silhouettes reliées puis trois (ou l'inverse), d'après un guide ;
+      # largeur des rayons d'après les données. Le choix des lignes est un exemple.
+      dangers:
+        - {forme: bande, x1: 40.2, y1: 26, x2: 40.2, y2: 74, largeur: 9.8}
+        - {forme: bande, x1: 59.8, y1: 26, x2: 59.8, y2: 74, largeur: 9.8}
+        - {forme: bande, x1: 26, y1: 40.2, x2: 74, y2: 40.2, largeur: 9.8}
+        - {forme: bande, x1: 26, y1: 59.8, x2: 74, y2: 59.8, largeur: 9.8}
+      surs: [{x: 50, y: 50, r: 4.5}, {x: 30.5, y: 30.5, r: 4.5}, {x: 69.5, y: 69.5, r: 4.5}]
+      objets: [{x: 40.2, y: 59.8, etiquette: "reliée"}, {x: 59.8, y: 40.2, etiquette: "reliée"}]
+      fleches: [[50, 50, 41.5, 58.5]]
+    consignes:
+      tous: {long: "Des appareils volants s'alignent sur deux bords et tirent Rayon électrique (Electray) en lignes qui se croisent. Un lien relie d'abord certaines silhouettes aux appareils : les premiers rayons passent sur elles. Mettez-vous sur une silhouette qui n'est pas reliée, en diagonale d'une silhouette reliée. Dès que les premiers rayons ont tiré, avancez en diagonale jusqu'à la place de la silhouette qui vient d'être touchée : les rayons suivants passent ailleurs.", court: "Sur une non reliée, puis en diagonale"}
+
+  trois-ligne:
+    titre: "Une ligne à partager"
+    quand: "Après les rayons croisés, et plus tard"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Largeur d'après les données ; direction : exemple.
+      surs: [{x: 50, y: 40, r: 7.3}, {x: 50, y: 50, r: 7.3}, {x: 50, y: 60, r: 7.3}]
+      fleches: [[32, 50, 41, 50], [68, 50, 59, 50]]
+      roles: {tank: [[50, 36]], soin: [[50, 64]], dps: [[50, 45.5], [50, 55]]}
+    consignes:
+      tous: {long: "Un joueur pris au hasard est visé par une longue et large ligne. Venez tous vous placer avec lui dans la ligne pour partager les dégâts. Si c'est vous, ne vous éloignez pas des autres.", court: "Tous ensemble dans la ligne"}
+
+  trois-explosions:
+    titre: "Évitez les groupes de silhouettes"
+    quand: "Des silhouettes seules et d'autres en groupe"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Trois groupes et trois silhouettes seules d'après un guide ; rayons d'après les données, places indicatives.
+      dangers:
+        - {forme: cercle, x: 33, y: 33, r: 17}
+        - {forme: cercle, x: 50, y: 35, r: 17}
+        - {forme: cercle, x: 67, y: 33, r: 17}
+        - {forme: cercle, x: 32, y: 66, r: 3.7}
+        - {forme: cercle, x: 50, y: 68, r: 3.7}
+        - {forme: cercle, x: 68, y: 66, r: 3.7}
+      surs: [{x: 41, y: 62, r: 5}, {x: 59, y: 62, r: 5}]
+      roles: {tank: [[41, 58]], soin: [[41, 67]], dps: [[59, 58], [59, 67]]}
+    consignes:
+      tous: {long: "Des silhouettes apparaissent, puis explosent : Bombardement (Bombardment). Celles qui sont en groupe de cinq font une très grande explosion ; celles qui sont seules n'en font qu'une toute petite. Allez du côté des silhouettes seules, loin des groupes, et faites un pas de côté pour ne pas rester sur l'une d'elles.", court: "Près des seules, loin des groupes"}
+
+  trois-bras:
+    titre: "Il lève un bras : la moitié de la plateforme"
+    quand: "Quand un message dit qu'il rassemble son énergie"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Le côté frappé est celui du bras levé. Place du boss (bord nord) supposée ; moitié frappée : exemple.
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 62, y1: 26, x2: 62, y2: 74, largeur: 24}
+      surs: [{x: 38, y: 48, r: 9}]
+      roles: {tank: [[42, 35]], soin: [[38, 60]], dps: [[33, 46], [43, 48]]}
+    consignes:
+      tous: {long: "Cette attaque n'a pas de barre d'incantation et rien ne s'affiche au sol. Un message annonce que le boss rassemble son énergie : regardez aussitôt ses bras. Il en lève un, puis l'abat sur toute la moitié de la plateforme de ce côté. Allez de l'autre côté.", court: "Du côté opposé au bras levé"}
+
+  trois-repousse:
+    titre: "Poussé vers une silhouette seule"
+    quand: "Un grand repère bleu au milieu"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Repousse depuis le milieu d'après deux guides ; coins : exemple. Cercle central (rayon 10) d'après les données,
+      # poussée de 11 unités d'après BossMod.
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12.2}
+        - {forme: cercle, x: 32, y: 32, r: 17}
+        - {forme: cercle, x: 68, y: 68, r: 17}
+        - {forme: cercle, x: 69, y: 31, r: 3.7}
+        - {forme: cercle, x: 31, y: 69, r: 3.7}
+      objets: [{x: 50, y: 50, etiquette: "repousse"}]
+      fleches: [[60, 40, 68, 32], [40, 60, 32, 68]]
+      roles: {tank: [[59, 38]], soin: [[38, 59]], dps: [[63, 42], [42, 63]]}
+    consignes:
+      tous: {long: "Les silhouettes, seules ou en groupe, sont de retour, et Impression terrestre (Impression) vous repousse depuis le milieu de la plateforme. Repérez un coin où une silhouette est seule. Placez-vous juste à l'extérieur du grand cercle bleu, du côté de ce coin : d'après une source, rester dans le cercle blesse. Vous serez poussé en diagonale ; poussé tout droit vers un bord, vous tomberiez. Ensuite, écartez-vous un peu de la silhouette. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "En diagonale, vers une silhouette seule"}
+
+  trois-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    consignes:
+      tank: {long: "Une attaque magique vous inflige un gros coup. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Une attaque magique inflige un gros coup au tank. Gardez-le haut en PV et soignez-le aussitôt après.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Une attaque magique inflige un gros coup au tank. Vous n'avez rien à faire : continuez à frapper.", court: "Rien pour vous : frappez"}
+
+  trois-course:
+    titre: "Les silhouettes qui courent"
+    quand: "Après le dernier changement de décor"
+    fiab: V
+    source: "sources/game/instances-mesoterminal.md#mesoterminal-normal"
+    schema:
+      # Départ au nord, une ligne droite le long d'un bord et une diagonale, d'après deux guides ; largeur d'après les données.
+      dangers:
+        - {forme: bande, x1: 38, y1: 26, x2: 38, y2: 74, largeur: 24}
+        - {forme: bande, x1: 71, y1: 29, x2: 29, y2: 71, largeur: 24}
+      surs: [{x: 68, y: 67, r: 6}]
+      fleches: [[33, 30, 33, 62], [68, 32, 42, 58]]
+      roles: {tank: [[60, 64]], soin: [[70, 70]], dps: [[60, 71.5], [71, 60]]}
+    consignes:
+      tous: {long: "Deux groupes de trois silhouettes se mettent à courir : l'un tout droit le long d'un bord, l'autre en diagonale. Deux très larges éclairs, Fulguration funeste (Keraunography), frappent ensuite sur leur passage. Regardez dans quelle direction elles partent et gagnez le coin qu'aucun des deux groupes ne traverse. Sur le schéma, les flèches montrent leur course, pas la vôtre. Vers la fin, les rayons croisés peuvent suivre aussitôt : gardez un œil sur les silhouettes suivantes.", court: "Le coin où personne ne court"}

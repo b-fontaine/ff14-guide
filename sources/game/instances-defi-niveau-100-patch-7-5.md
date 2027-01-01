@@ -2,7 +2,7 @@
 
 Compilé le 2027-01-01, état du jeu : patch 7.58 (Dawntrail). Faits reformulés ; étiquettes de fiabilité selon `.kb/CONVENTIONS.md`.
 
-SPOILER : ce fichier nomme l'adversaire et les alliés du dernier défi de l'épopée de Dawntrail (7.5). La fiche et la note carrefour n'en reprennent que ce que dit anticreation-spoiler.
+SPOILER : ce fichier nomme l'adversaire et les alliés du dernier défi de l'épopée de Dawntrail (7.5). La fiche et la note carrefour n'en reprennent que ce que dit defi-niveau-100-patch-7-5-spoiler.
 
 Deux missions du patch 7.5 : « L'Anticréation » (défi d'épopée) et « L'Anticréation (extrême) ».
 
@@ -25,7 +25,7 @@ Deux missions du patch 7.5 : « L'Anticréation » (défi d'épopée) et « L'An
 
 Refusées à la lecture automatique (403), donc non lues : Icy Veins (deux guides), Game8 (deux guides), Gamer Escape, MMOGah. Non regardées : les vidéos liées par CGW et WTFDIG.
 
-## anticreation-spoiler
+## defi-niveau-100-patch-7-5-spoiler
 
 - La base marque le nom de la mission `SPOILER` ; le titre de la page reste ce nom officiel.
 - SPOILER : l'adversaire s'appelle Énuo (*Enuo*), BNpcName 14749 `[O]`. La description française de la mission le nomme et raconte d'où il vient `[O]`. L'objectif français de la quête 71008 n'a pas pu être lu dans XIVAPI (feuille de texte absente) `[?]`. Le nom et la description dévoilent la fin du chapitre : la fiche écrit « le boss ».
@@ -33,7 +33,7 @@ Refusées à la lecture automatique (403), donc non lues : Icy Veins (deux guide
 - Aucun objectif « Vaincre … » dans les textes de la mission (InstanceContentTextData 45300 à 45325) : seulement des répliques, non reprises `[O]`.
 - Les armes, le totem et le barde de l'extrême portent un titre du boss (« de seigneur du néant ») : non repris dans la fiche ni dans la note.
 
-## anticreation-acces
+## defi-niveau-100-patch-7-5-acces
 
 Missions `[O]` (ContentFinderCondition) :
 
@@ -94,7 +94,7 @@ Effets `[O]` : Corrosion par le néant (*Unbecoming*, 4882), Vulnérabilité aug
 
 - La forme se déduit des champs `CastType` et `Omen`, dont le sens n'est documenté par aucune source lue `[?]` : la fiche ne s'en sert que là où un guide décrit la même forme.
 
-## anticreation-normal
+## defi-niveau-100-patch-7-5-normal
 
 L'Anticréation, mission 1115. CGW et Thonky concordent sur les attaques et leur ordre.
 
@@ -113,7 +113,7 @@ L'Anticréation, mission 1115. CGW et Thonky concordent sur les attaques et leur
 - Dimension zéro : ligne à partager, plusieurs coups `[V]`, trois `[R]` (CGW). Puis tout se répète `[R]` (CGW).
 - Positions des schémas : aucune source ne donne de coordonnées ; seuls repères lus, le centre, le bord, les coins. Tout est placé en exemple `[?]`.
 
-## anticreation-extreme
+## defi-niveau-100-patch-7-5-extreme
 
 L'Anticréation (extrême), mission 1116. WTFDIG et Seina écrivent séparément (l'un d'après une vidéo américaine, l'autre d'après des groupes japonais) et concordent sur l'ordre des attaques.
 
