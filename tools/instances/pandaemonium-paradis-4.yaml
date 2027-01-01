@@ -1,0 +1,447 @@
+# Quatrième et dernier combat du Paradis du Pandæmonium, raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-paradis-4.md (paradis4-noms, -notes, -normal, -sadique-1, -sadique-2).
+# SPOILERS : c'est le combat le plus révélateur de la série. Le titre et le nom du boss sont masqués (`titre_revelateur`, `revelateur`).
+# Les quêtes du palier après la première, leur PNJ et la seconde forme ne sont pas nommés. Les attaques qui portent un surnom du boss
+# sont décrites sans être citées (liste dans le fichier de sources, paradis4-noms). Aucune phrase ne dit « elle » en parlant du boss.
+# Carte n5rc/01 : 2048 × 2048, SizeFactor 400, un carré clair centré de 46,1 à 53,9 %, soit 40 unités de côté et huit dalles de 20 × 10.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage : le carré va de 10,9 à 89,1.
+# L'octogone a un rayon de 13,5 unités ; l'anneau rouge du schéma l'arrondit.
+# La seconde partie du sadique se joue sur une autre carte (n5rc/02, 40 × 30 unités) : ses phases n'ont pas de schéma.
+# Les tailles viennent de la feuille Action et du relevé bossmod ; les places des joueurs et les exemples sont indicatifs.
+slug: pandaemonium-paradis-4
+type: raid
+titre_revelateur: true
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 942
+    deblocage:
+      - texte: "Le Pandæmonium est une série de raids facultative d'Endwalker, en trois paliers de quatre combats. Elle commence à la Vieille Sharlayan (Old Sharlayan), auprès de Nemjiji, une fois finie l'épopée d'Endwalker telle qu'à sa sortie (6.0)."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-noms"
+      - texte: "Il faut avoir fini en normal les deux premiers paliers, soit huit combats, et les quêtes qui les suivent. La quête ci-dessous ouvre ensuite le troisième et dernier palier."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-noms"
+      - {quete: 70292}
+      - texte: "Gagnez les trois premiers combats du palier en normal. Une quête suit chacun d'eux et ouvre le combat d'après ; celle qui suit le troisième ouvre celui-ci. Nous ne les nommons pas, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-noms"
+      - texte: "L'inscription se fait par l'outil de mission (Duty Finder), seul ou en groupe. Il faut un niveau d'objet moyen de 615 ou plus ; les Renforts ne sont pas proposés. Le butin n'a plus de limite par semaine depuis le patch 6.5, et la récompense de victoire de ce combat depuis le patch 6.58."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Athéna", en: "Athena"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Le début"
+            phases: [n-ames, n-ailes, n-apparitions, n-tank]
+          - titre: "Chaînes et dalles"
+            phases: [n-chaines, n-bande, n-dalles]
+          - titre: "L'octogone"
+            phases: [n-ennemis, n-coupe]
+          - titre: "Tout se mélange"
+            phases: [n-chaine-bande, n-dialogos, n-melange]
+
+  sadique:
+    mission: 943
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Nemjiji, au Labyrinthos. Aucun palier sadique précédent n'est demandé."
+        fiab: R
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-noms"
+      - texte: "Depuis le patch 6.57, on entre directement dans le combat de son choix, et il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-notes"
+      - texte: "L'inscription passe par l'outil de mission (Duty Finder). Il faut un niveau d'objet moyen de 640 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Athéna", en: "Athena"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : le début"
+            phases: [s-regles, s-lasers, s-liens, s-tank, s-formes, s-couleurs, s-partage]
+          - titre: "Première partie : la fin"
+            phases: [s-dalles, s-des, s-chaines-2, s-chaines-3, s-limite-1]
+          - titre: "Seconde partie : le début"
+            phases: [s2-tank, s2-reduit, s2-formes, s2-cones, s2-casque, s2-chaleur, s2-vagues, s2-tours]
+          - titre: "Seconde partie : la fin"
+            phases: [s2-formes-2, s2-chaleur-2, s2-reduit-2, s2-duos, s2-limite]
+
+phases:
+  n-ames:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    consignes:
+      tank: {long: "Sur les âmes (On the Soul) touche tout le groupe : impossible à esquiver, réduisez les dégâts si vous le pouvez. L'arène est un carré de huit dalles, sans barrière : en tomber tue.", court: "Dégâts sur tous ; loin du vide"}
+      soin: {long: "Sur les âmes (On the Soul) touche tout le groupe : impossible à esquiver, soignez aussitôt. L'arène est un carré de huit dalles, sans barrière : en tomber tue.", court: "Soignez tout le monde ; loin du vide"}
+      dps: {long: "Sur les âmes (On the Soul) touche tout le groupe : impossible à esquiver, les soigneurs s'en occupent. L'arène est un carré de huit dalles, sans barrière : en tomber tue.", court: "Dégâts sur tous ; loin du vide"}
+
+  n-ailes:
+    titre: "Trois ailes, trois moitiés d'arène"
+    quand: "Juste après l'ouverture"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 30.5, y1: 10.9, x2: 30.5, y2: 89.1, largeur: 39}
+      surs: [{x: 64, y: 50, r: 8}]
+    consignes:
+      tank: {long: "Âmes trinité (Trinity of Souls) : trois ailes du boss s'allument l'une après l'autre. Retenez l'ordre des côtés. Il frappe ensuite trois fois une moitié de l'arène, dans le même ordre, à chaque fois du côté de l'aile qui s'était allumée. Commencez du côté opposé à la première aile, puis changez de côté si la suivante l'exige. La limite passe par le milieu du boss : gardez-le au centre de l'arène, tourné vers le nord, pour laisser de la place des deux côtés. Schéma : une aile allumée à gauche.", court: "À l'opposé de l'aile ; boss au centre"}
+      soin: {long: "Âmes trinité (Trinity of Souls) : trois ailes du boss s'allument l'une après l'autre. Retenez l'ordre des côtés. Il frappe ensuite trois fois une moitié de l'arène, dans le même ordre, à chaque fois du côté de l'aile qui s'était allumée. Commencez du côté opposé à la première aile, puis changez de côté si la suivante l'exige. Restez près du boss : le trajet est plus court. Schéma : une aile allumée à gauche.", court: "À l'opposé de chaque aile, dans l'ordre"}
+      dps: {long: "Âmes trinité (Trinity of Souls) : trois ailes du boss s'allument l'une après l'autre. Retenez l'ordre des côtés. Il frappe ensuite trois fois une moitié de l'arène, dans le même ordre, à chaque fois du côté de l'aile qui s'était allumée. Commencez du côté opposé à la première aile, puis changez de côté si la suivante l'exige. Restez près du boss : le trajet est plus court. Schéma : une aile allumée à gauche.", court: "À l'opposé de chaque aile, dans l'ordre"}
+
+  n-apparitions:
+    titre: "Quatre apparitions au bord"
+    quand: "Paradeigma"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 10.9, x2: 20.7, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 89.1, largeur: 19.5}
+      surs: [{x: 40.2, y: 50, r: 7}, {x: 79.3, y: 50, r: 7}]
+    consignes:
+      tous: {long: "Paradeigma (Paradeigma) envoie quatre apparitions au bord de l'arène, deux rouges et deux jaunes. Chaque rouge balaie une large bande qui traverse toute l'arène : placez-vous entre les bandes. Chaque jaune se relie à un joueur et tire une ligne fine dans sa direction : relié, écartez-vous pour que personne ne soit entre l'apparition et vous, ni derrière vous. Schéma : exemple de bandes rouges.", court: "Entre les bandes ; lien loin des autres"}
+
+  n-tank:
+    titre: "Le coup lourd en ligne"
+    quand: "Après le deuxième passage des ailes, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 10.9, largeur: 9.8}
+      roles: {tank: [[50, 36]], soin: [[42, 64], [58, 64]], dps: [[38, 56], [62, 56], [46, 70], [54, 70]]}
+    consignes:
+      tank: {long: "Une attaque en ligne frappe fort le tank que le boss vise, et tous ceux qui sont sur la ligne. Tournez le boss dos au groupe et utilisez une réduction de dégâts.", court: "Boss dos au groupe ; réduction"}
+      soin: {long: "Une attaque en ligne frappe fort le tank que le boss vise, et tous ceux qui sont sur la ligne. Ne restez pas devant le boss, protégez le tank et soignez-le ensuite.", court: "Pas devant le boss ; soignez le tank"}
+      dps: {long: "Une attaque en ligne frappe fort le tank que le boss vise, et tous ceux qui sont sur la ligne. Ne restez pas devant le boss.", court: "Pas devant le boss"}
+
+  n-chaines:
+    titre: "Les chaînes : cherchez l'anneau"
+    quand: "Théorie des superchaînes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    consignes:
+      tous: {long: "Théorie des superchaînes (Superchain Theory) pose des orbes, reliés par des chaînes à des boules ou à des anneaux qui glissent vers eux. Quand une boule arrive, son orbe explose en cercle. Quand un anneau arrive, toute l'arène est frappée sauf un petit disque autour de son orbe. Premier passage : trois boules et un anneau, allez à l'orbe de l'anneau. Deuxième passage : deux anneaux. La chaîne la plus courte arrive la première : allez d'abord à cet orbe-là, puis courez à l'autre dès que le premier a explosé.", court: "À l'orbe de l'anneau ; courte d'abord"}
+
+  n-bande:
+    titre: "La large bande qui repousse"
+    quand: "Juste après les chaînes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 31.3}
+      surs: [{x: 75, y: 50, r: 8}, {x: 25, y: 50, r: 8}]
+    consignes:
+      tous: {long: "Le boss se tourne vers un joueur pris au hasard, puis frappe une large bande droite, devant et derrière lui. Elle blesse et repousse : près du bord, elle vous jette dans le vide. Regardez où il est tourné et passez sur son flanc. La zone ne se dessine qu'au dernier moment. Schéma : le boss regarde vers le haut ; la bande peut être de travers.", court: "Sur le flanc du boss, loin du bord"}
+
+  n-dalles:
+    titre: "Le sol disparaît sous vos pieds"
+    quand: "Après la bande"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    consignes:
+      tank: {long: "Enchaînement d'âmes (Unnatural Enchainment) relie le boss à trois dalles du sol : elles tombent à la fin de l'incantation. Allez sur une dalle sans chaîne. Tant qu'il manque des dalles, personne ne peut sauter. Les apparitions reviennent alors qu'il reste peu de place, puis trois autres dalles tombent : il n'en reste que deux, et les trois ailes s'allument encore. Placez le boss au milieu des deux dalles, tourné vers le nord, pour qu'il y ait de la place à gauche et à droite. Sur les âmes (On the Soul) fait ensuite revenir toutes les dalles.", court: "Dalle sans chaîne ; boss face au nord"}
+      soin: {long: "Enchaînement d'âmes (Unnatural Enchainment) relie le boss à trois dalles du sol : elles tombent à la fin de l'incantation. Allez sur une dalle sans chaîne. Tant qu'il manque des dalles, personne ne peut sauter. Les apparitions reviennent alors qu'il reste peu de place, puis trois autres dalles tombent : il n'en reste que deux, et les trois ailes s'allument encore. Changez de côté comme au début, sans dépasser le bord. Sur les âmes (On the Soul) fait ensuite revenir toutes les dalles.", court: "Dalle sans chaîne, puis les trois ailes"}
+      dps: {long: "Enchaînement d'âmes (Unnatural Enchainment) relie le boss à trois dalles du sol : elles tombent à la fin de l'incantation. Allez sur une dalle sans chaîne. Tant qu'il manque des dalles, personne ne peut sauter. Les apparitions reviennent alors qu'il reste peu de place, puis trois autres dalles tombent : il n'en reste que deux, et les trois ailes s'allument encore. Changez de côté comme au début, sans dépasser le bord. Sur les âmes (On the Soul) fait ensuite revenir toutes les dalles.", court: "Dalle sans chaîne, puis les trois ailes"}
+
+  n-ennemis:
+    titre: "Quatre ennemis avant que la jauge soit pleine"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25.5, r_ext: 49}
+      objets: [{x: 38, y: 42, etiquette: "ennemi"}, {x: 62, y: 42, etiquette: "ennemi"}, {x: 38, y: 58, etiquette: "ennemi"}, {x: 62, y: 58, etiquette: "ennemi"}]
+    consignes:
+      tank: {long: "Une très grosse attaque touche tout le groupe, puis l'arène se réduit à un octogone au centre : n'en sortez pas. Le boss s'éloigne et quatre ennemis arrivent. Une jauge monte : il faut les vaincre tous les quatre avant 100, sinon c'est la défaite. Attirez-les et regroupez-les au milieu, pour que le groupe les frappe ensemble. Le boss charge aussi les joueurs l'un après l'autre : avec un cercle sur vous, allez au bord, loin des autres. Sans cercle, ne restez ni près d'un joueur marqué ni sur le trajet du boss. Tranchage balayant (Clear Cut) frappe presque tout autour d'un ennemi, sauf derrière lui ; Onde de lumière (Ray of Light) part en ligne droite.", court: "Regroupez-les ; cercle : au bord"}
+      soin: {long: "Une très grosse attaque touche tout le groupe, puis l'arène se réduit à un octogone au centre : n'en sortez pas. Le boss s'éloigne et quatre ennemis arrivent. Une jauge monte : il faut les vaincre tous les quatre avant 100, sinon c'est la défaite. Remontez d'abord la vie du groupe. Le boss charge aussi les joueurs l'un après l'autre : avec un cercle sur vous, allez au bord, loin des autres. Sans cercle, ne restez ni près d'un joueur marqué ni sur le trajet du boss. Tranchage balayant (Clear Cut) frappe presque tout autour d'un ennemi, sauf derrière lui ; Onde de lumière (Ray of Light) part en ligne droite.", court: "Soignez ; cercle sur vous : au bord"}
+      dps: {long: "Une très grosse attaque touche tout le groupe, puis l'arène se réduit à un octogone au centre : n'en sortez pas. Le boss s'éloigne et quatre ennemis arrivent. Une jauge monte : il faut les vaincre tous les quatre avant 100, sinon c'est la défaite. Utilisez vos attaques de zone dès que le tank les a regroupés. Le boss charge aussi les joueurs l'un après l'autre : avec un cercle sur vous, allez au bord, loin des autres. Sans cercle, ne restez ni près d'un joueur marqué ni sur le trajet du boss. Tranchage balayant (Clear Cut) frappe presque tout autour d'un ennemi, sauf derrière lui ; Onde de lumière (Ray of Light) part en ligne droite.", court: "Attaques de zone ; cercle : au bord"}
+
+  n-coupe:
+    titre: "Le milieu s'effondre"
+    quand: "Dès que les ennemis sont vaincus"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 50, x2: 89.1, y2: 50, largeur: 39}
+      surs: [{x: 50, y: 20.7, r: 7}, {x: 50, y: 79.3, r: 7}]
+    consignes:
+      tank: {long: "Une fois les quatre ennemis vaincus, le boss revient et détruit les quatre dalles du milieu. Courez sur la rangée du nord ou sur celle du sud, tous ensemble de préférence. Une très grosse attaque touche ensuite tout le groupe : réduisez les dégâts.", court: "Au nord ou au sud, puis réduction"}
+      soin: {long: "Une fois les quatre ennemis vaincus, le boss revient et détruit les quatre dalles du milieu. Courez sur la rangée du nord ou sur celle du sud, tous ensemble de préférence. Une très grosse attaque touche ensuite tout le groupe : soignez et protégez avant qu'elle parte.", court: "Au nord ou au sud, puis gros soins"}
+      dps: {long: "Une fois les quatre ennemis vaincus, le boss revient et détruit les quatre dalles du milieu. Courez sur la rangée du nord ou sur celle du sud, tous ensemble de préférence. Une très grosse attaque touche ensuite tout le groupe : restez près des soigneurs.", court: "Au nord ou au sud, puis groupés"}
+
+  n-chaine-bande:
+    titre: "Attendez la bande, puis entrez dans l'anneau"
+    quand: "Au retour du boss"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    consignes:
+      tous: {long: "Les chaînes reviennent en même temps que la large bande. Repérez l'orbe de l'anneau sans y aller tout de suite : restez groupés ailleurs, pour que le boss ne vise pas dans sa direction. Dès que vous voyez où il frappe, courez dans le disque sûr. S'il vise quand même cet orbe, attendez la fin de la bande, puis entrez aussitôt. Les trois ailes suivent tout de suite : regardez-les.", court: "Voir la bande, puis aller à l'anneau"}
+
+  n-dialogos:
+    titre: "Groupés, puis écartés"
+    quand: "Dialogos"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    consignes:
+      tous: {long: "Dialogos (Dialogos) fait deux choses de suite. D'abord un coup à partager : mettez-vous tous sur le joueur marqué. Aussitôt après, un cercle tombe sur chaque joueur : écartez-vous les uns des autres. Plus tard, l'attaque revient avec les apparitions : partagez, écartez-vous, puis sortez des bandes rouges ; relié à une apparition jaune, restez loin des autres. Un coup lourd sur le tank suit à chaque fois.", court: "Tous ensemble, puis chacun à part"}
+
+  n-melange:
+    titre: "Tout à la fois, puis cinq dalles tombent"
+    quand: "Vers la fin, puis en boucle"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-normal"
+    consignes:
+      tous: {long: "Les apparitions et les chaînes arrivent ensemble, avec trois boules et aucun anneau. Les cercles des boules sont petits : tenez-vous entre eux et hors des bandes rouges. Pendant ce temps, cinq dalles sont enchaînées : allez vite sur l'une des trois autres. La large bande suit sur ce petit espace : passez sur le flanc du boss, car être touché vous jette dans le vide. Sur les âmes (On the Soul) rend les dalles. Le combat répète ensuite ces attaques jusqu'à la victoire.", court: "Hors des cercles ; dalle ; flanc"}
+
+  s-regles:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tous: {long: "Le sadique est difficile et se joue en deux parties : venez avec un groupe préparé. Décidez d'avance de la place de chacun autour du boss, de deux équipes de quatre (un tank, un soigneur, deux DPS) et de quatre paires (un tank ou un soigneur avec un DPS). Une règle nouvelle revient partout : le clair et le sombre. Après certains coups, vous portez une couleur, à lire sur vos icônes : rouge pour le sombre, blanc bleuté pour le clair. Une attaque de la même couleur vous tue ; celle de la couleur opposée est pour vous.", court: "Votre place, votre équipe, votre paire"}
+
+  s-lasers:
+    titre: "Les tanks prennent les lignes"
+    quand: "Première attaque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tank: {long: "Paradeigma (Paradeigma) envoie quatre apparitions jaunes, toutes au nord ou toutes au sud. Deux fois de suite, elles tirent sur les deux joueurs les plus proches. En même temps, les trois ailes s'allument, cette fois de bas en haut : le boss se retourne entre deux coups, et le deuxième tombe du côté opposé à l'aile allumée. Le premier et le troisième se lisent comme en normal. Le plus simple : les deux tanks vont ensemble du côté des apparitions et lancent leur invulnérabilité vers la fin de l'incantation des ailes. Esquivez quand même les ailes, comme les autres. Gardez une réduction de dégâts pour l'attaque normale qui suit, elle fait très mal.", court: "Les deux tanks côté apparitions"}
+      soin: {long: "Paradeigma (Paradeigma) envoie quatre apparitions jaunes, toutes au nord ou toutes au sud. Deux fois de suite, elles tirent sur les deux joueurs les plus proches. En même temps, les trois ailes s'allument, cette fois de bas en haut : le boss se retourne entre deux coups, et le deuxième tombe du côté opposé à l'aile allumée. Le premier et le troisième se lisent comme en normal. Le plus simple : les deux tanks prennent toutes les lignes. Restez de l'autre côté, près du boss, avec le groupe. Soignez le tank juste après : l'attaque normale qui suit lui fait très mal.", court: "Côté opposé ; 2e aile : même côté"}
+      dps: {long: "Paradeigma (Paradeigma) envoie quatre apparitions jaunes, toutes au nord ou toutes au sud. Deux fois de suite, elles tirent sur les deux joueurs les plus proches. En même temps, les trois ailes s'allument, cette fois de bas en haut : le boss se retourne entre deux coups, et le deuxième tombe du côté opposé à l'aile allumée. Le premier et le troisième se lisent comme en normal. Le plus simple : les deux tanks prennent toutes les lignes. Restez de l'autre côté, près du boss, avec le groupe.", court: "Côté opposé ; 2e aile : même côté"}
+
+  s-liens:
+    titre: "Quatre liens, quatre tours"
+    quand: "Deuxième Paradeigma"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 40.2, y1: 10.9, x2: 40.2, y2: 89.1, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 89.1, largeur: 11.7}
+        - {forme: bande, x1: 10.9, y1: 40.2, x2: 89.1, y2: 40.2, largeur: 11.7}
+        - {forme: bande, x1: 10.9, y1: 59.8, x2: 89.1, y2: 59.8, largeur: 11.7}
+      objets: [{x: 27, y: 27, etiquette: "tour"}, {x: 73, y: 27, etiquette: "tour"}, {x: 73, y: 73, etiquette: "tour"}, {x: 27, y: 73, etiquette: "tour"}]
+    consignes:
+      tous: {long: "Quatre joueurs sont reliés à une apparition, par un lien clair ou sombre : tirez-le tout droit, jusqu'au côté opposé de l'arène. Les quatre autres portent une marque claire ou sombre : allez près d'un joueur relié par la couleur opposée à la vôtre, à côté de sa ligne et pas dedans. Les lignes partent, les marques laissent des tours au sol, et chaque joueur relié entre dans la tour de son voisin. Une tour vide, ou prise par la mauvaise couleur, tue tout le groupe. Deux apparitions rouges frappent enfin deux colonnes entières : glissez-vous dans une colonne libre. Schéma : exemple, avec une tour dans chaque quart.", court: "Lien tout droit ; tour d'autre couleur"}
+
+  s-tank:
+    titre: "Deux coups, deux tanks"
+    quand: "Après les dégâts sur tous"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tank: {long: "La ligne sur le tank frappe maintenant deux fois, et le premier coup affaiblit celui qui le reçoit. L'autre tank utilise Provocation (Provoke) pendant l'incantation et prend le deuxième coup. Le premier reprend le boss aussitôt, avec Provocation lui aussi : l'attaque suivante tuerait son partenaire.", court: "Échange pendant l'attaque, puis reprise"}
+      soin: {long: "La ligne sur le tank frappe maintenant deux fois, et le premier coup affaiblit celui qui le reçoit. Les tanks échangent leur place en pleine attaque : soignez les deux, et restez hors de la ligne.", court: "Soignez les deux tanks ; hors de ligne"}
+      dps: {long: "La ligne sur le tank frappe maintenant deux fois, et le premier coup affaiblit celui qui le reçoit. Les tanks échangent leur place en pleine attaque. Restez hors de la ligne.", court: "Restez hors de la ligne"}
+
+  s-formes:
+    titre: "Les chaînes : quatre formes à connaître"
+    quand: "Théorie des superchaînes I"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tous: {long: "Aux deux formes du normal s'ajoutent deux autres. Anneau : près de l'orbe. Boule verte : loin de l'orbe. Boule orange à pointes : un cône sur chaque joueur, donc huit directions différentes. Boule violette : quatre cônes à partager par paires. Le premier orbe à exploser a toujours une forme de distance et une forme de placement : lisez les deux. Par exemple, anneau et violette : tout près de l'orbe, par paires, dans quatre directions.", court: "Anneau près, verte loin ; seul ou à deux"}
+
+  s-couleurs:
+    titre: "Lignes de couleur, puis tours"
+    quand: "Deuxième et troisième orbes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tous: {long: "Chacun reçoit des marques pendant le premier orbe. Deuxième orbe : toujours l'anneau. Dans le disque sûr, en regardant le boss, la ligne sombre va à gauche et la claire à droite ; les autres se mettent du côté de la couleur opposée à la leur. Quatre joueurs partagent chaque ligne. Troisième orbe : un anneau et une boule verte, la chaîne courte d'abord. Ensuite, les quatre joueurs à la marque de feu s'écartent loin de tous. La tour claire se pose à gauche, la sombre à droite, et les deux joueurs qui portaient les lignes y entrent, chacun dans la couleur opposée à la sienne.", court: "Ligne sombre à gauche, claire à droite"}
+
+  s-partage:
+    titre: "Le groupe près, les tanks loin, ou l'inverse"
+    quand: "Après les chaînes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tank: {long: "Après les trois ailes (regardez si elles s'allument du bas ou du haut), le boss lance l'une de deux attaques. Apo dialogos (Apodialogos) : le plus proche reçoit un coup à partager, le plus éloigné un coup lourd. Péri dialogos (Peridialogos) : c'est l'inverse. Apo : les deux tanks ensemble, loin du boss. Péri : les deux tanks ensemble, sous le boss. Partagez le coup, avec une réduction chacun.", court: "Apo : loin. Péri : sous le boss"}
+      soin: {long: "Après les trois ailes (regardez si elles s'allument du bas ou du haut), le boss lance l'une de deux attaques. Apo dialogos (Apodialogos) : le plus proche reçoit un coup à partager, le plus éloigné un coup lourd. Péri dialogos (Peridialogos) : c'est l'inverse. Apo : avec le groupe, sous le boss. Péri : avec le groupe, loin derrière lui. Les dégâts sur tous suivent : soignez vite.", court: "Apo : sous le boss. Péri : loin"}
+      dps: {long: "Après les trois ailes (regardez si elles s'allument du bas ou du haut), le boss lance l'une de deux attaques. Apo dialogos (Apodialogos) : le plus proche reçoit un coup à partager, le plus éloigné un coup lourd. Péri dialogos (Peridialogos) : c'est l'inverse. Apo : avec le groupe, sous le boss. Péri : avec le groupe, loin derrière lui.", court: "Apo : sous le boss. Péri : loin"}
+
+  s-dalles:
+    titre: "Quatre dalles, une tâche chacun"
+    quand: "Troisième Paradeigma"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 20.7, x2: 89.1, y2: 20.7, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 40.2, x2: 50, y2: 40.2, largeur: 19.5}
+        - {forme: bande, x1: 50, y1: 59.8, x2: 89.1, y2: 59.8, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 79.3, x2: 50, y2: 79.3, largeur: 19.5}
+      objets: [{x: 19, y: 20.7, etiquette: "tour"}, {x: 81, y: 40.2, etiquette: "tour"}, {x: 19, y: 59.8, etiquette: "tour"}, {x: 81, y: 79.3, etiquette: "tour"}]
+    consignes:
+      tank: {long: "Quatre dalles tombent, quatre restent en quinconce, et personne ne peut sauter : choisissez votre dalle avant la fin de l'incantation. Un tank ou un soigneur par dalle, pour prendre la tour qui s'y trouve. La marque en croix droite (+) va sur la dalle la plus au nord, la marque en X sur la plus au sud. Les deux marques de couleur prennent les dalles du milieu. Ensuite, la croix droite se pose dans le coin extérieur de la dalle nord, et la croix en X contre le bord sud, au milieu de l'arène : c'est le coin intérieur de la dalle sud. Marque de couleur : regardez les liens des DPS de votre dalle. Couleur opposée à la vôtre, posez la tour sur votre dalle. Même couleur, posez-la au coin commun aux deux dalles du milieu, pour les DPS de l'autre dalle. Porteurs de croix : approchez-vous enfin du centre pour attirer les lignes des apparitions jaunes. Schéma : exemple, les dalles peuvent être inversées.", court: "Croix au nord, X au sud, tours au milieu"}
+      soin: {long: "Quatre dalles tombent, quatre restent en quinconce, et personne ne peut sauter : choisissez votre dalle avant la fin de l'incantation. Un tank ou un soigneur par dalle, pour prendre la tour qui s'y trouve. La marque en croix droite (+) va sur la dalle la plus au nord, la marque en X sur la plus au sud. Les deux marques de couleur prennent les dalles du milieu. Ensuite, la croix droite se pose dans le coin extérieur de la dalle nord, et la croix en X contre le bord sud, au milieu de l'arène : c'est le coin intérieur de la dalle sud. Marque de couleur : regardez les liens des DPS de votre dalle. Couleur opposée à la vôtre, posez la tour sur votre dalle. Même couleur, posez-la au coin commun aux deux dalles du milieu, pour les DPS de l'autre dalle. Porteurs de croix : approchez-vous enfin du centre pour attirer les lignes des apparitions jaunes. Le groupe perd beaucoup de vie : soignez sans attendre. Schéma : exemple, les dalles peuvent être inversées.", court: "Croix au nord, X au sud, tours au milieu"}
+      dps: {long: "Quatre dalles tombent, quatre restent en quinconce, et personne ne peut sauter : choisissez votre dalle avant la fin de l'incantation. Chaque DPS est relié à une apparition : tirez le lien jusqu'à la dalle du milieu qui est du côté opposé. Vous y serez deux, un lien droit et un lien en biais, pas collés. Regardez ensuite la couleur des tours posées par les tanks et les soigneurs. Couleur opposée à votre lien : prenez chacun une tour. Le plus courant : lien en biais, celle du centre de l'arène ; lien droit, celle de votre dalle. Convenez-en avant. Même couleur : n'y entrez pas, approchez-vous du centre pour attirer les lignes des apparitions jaunes. Schéma : exemple, les dalles peuvent être inversées.", court: "Étirez ; tour d'autre couleur ou lignes"}
+
+  s-des:
+    titre: "Huit charges dans l'ordre des numéros"
+    quand: "Dans l'octogone"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    schema:
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 25.5, r_ext: 49}
+      objets: [{x: 50, y: 72, etiquette: "1-3"}, {x: 62, y: 32, etiquette: "2-4"}, {x: 36, y: 42, etiquette: "5-7"}, {x: 71, y: 59, etiquette: "6-8"}]
+    consignes:
+      tous: {long: "L'arène se réduit à un octogone et chacun reçoit un numéro de 1 à 8. Le boss apparaît au bord. Il charge les joueurs dans l'ordre des numéros, et chaque coup se partage à deux : 1 avec 3, 2 avec 4, 5 avec 7, 6 avec 8. 1 et 3 attendent en face du boss ; 2 et 4 vont à l'endroit d'où il est parti dès sa première charge. Chaque charge laisse une flaque : n'y touchez pas, décalez-vous juste à côté, dans le sens des aiguilles d'une montre. Après leurs deux charges, 1 et 3 échangent leur place avec 5 et 7, puis 2 et 4 avec 6 et 8. Ne restez jamais sur le trajet du boss. Pendant ce temps, des lignes partent du centre sur les deux joueurs les plus proches : une paire s'avance pour les prendre, puis recule au bord. Ordre : 5-7, 6-8, 1-3, 2-4. À la fin, les quatre dalles du milieu tombent : tous au vrai nord de l'arène, groupés, pour de gros dégâts partagés entre les vivants. Schéma : départ, quand le boss apparaît au nord.", court: "À deux ; lignes : 5-7, 6-8, 1-3, 2-4"}
+
+  s-chaines-2:
+    titre: "Trois orbes et trois ailes"
+    quand: "Théorie des superchaînes IIA"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tous: {long: "Trois orbes : au nord, au milieu, au sud. Cherchez la boule violette à chaîne courte, au nord ou au sud : commencez là, par paires, du bon côté des ailes. Courez ensuite au milieu, dans l'anneau. Allez enfin à l'orbe, nord ou sud, qui garde une boule violette (par paires) ou orange (chacun seul) : ce peut être celui d'où vous êtes parti. Les trois ailes frappent pendant tout le trajet, de bas en haut : au deuxième coup, restez du côté de l'aile allumée. Les deux orbes sont proches du milieu, où une boule verte explose au début et à la fin : ne vous placez pas trop près. Apo ou Péri dialogos suit aussitôt.", court: "Violette courte, milieu, orbe à cônes"}
+
+  s-chaines-3:
+    titre: "Une seule dalle à la fin"
+    quand: "Théorie des superchaînes IIB"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tous: {long: "Quatre temps, plus lents. Un : allez à l'orbe de l'anneau, au nord ou au sud. Deux : la large bande du boss arrive, sortez vers l'est ou vers l'ouest, du côté de la boule orange ou violette, et faites-la seul ou par paires. Trois : deux apparitions rouges frappent deux colonnes, glissez-vous entre elles. Quatre : allez à l'orbe, nord ou sud, qui a la boule orange et la boule verte : loin de lui, et écartés les uns des autres. Sept dalles sur huit sont alors enchaînées : la bonne touche ce dernier orbe. Courez-y dès que les cônes sont partis.", court: "Anneau, cônes, colonne, loin, dalle"}
+
+  s-limite-1:
+    titre: "La limite de temps"
+    quand: "Après environ sept minutes et demie"
+    fiab: R
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-1"
+    consignes:
+      tous: {long: "Après la dernière dalle viennent encore des dégâts sur tous, puis deux attaques normales. Le boss devient alors impossible à toucher et tue tout le groupe : sa vie doit être vide avant. D'après un guide, une fois la seconde partie commencée, une défaite vous y ramène directement.", court: "À vaincre avant la fin du temps"}
+
+  s2-tank:
+    titre: "Le tank seul dans sa moitié"
+    quand: "Dès le début, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tank: {long: "La seconde partie commence par de gros dégâts sur tous. Un coup lourd double suit : il couvre toute la moitié de l'arène, est ou ouest, où se trouve le tank visé. Tank visé : seul d'un côté. Prenez les deux coups avec une invulnérabilité, ou échangez entre les deux avec Provocation (Provoke) : l'autre tank vient alors dans la moitié frappée et vous en sortez.", court: "Seul d'un côté ; échange au 2e coup"}
+      soin: {long: "La seconde partie commence par de gros dégâts sur tous. Un coup lourd double suit : il couvre toute la moitié de l'arène, est ou ouest, où se trouve le tank visé. Restez dans l'autre moitié avec le groupe, et soignez le tank.", court: "À l'opposé du tank ; soignez-le"}
+      dps: {long: "La seconde partie commence par de gros dégâts sur tous. Un coup lourd double suit : il couvre toute la moitié de l'arène, est ou ouest, où se trouve le tank visé. Restez dans l'autre moitié avec le groupe.", court: "Dans la moitié opposée au tank"}
+
+  s2-reduit:
+    titre: "L'arène devient minuscule"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Un petit cercle reste libre au sol, vers le nord de l'arène : entrez-y avant la fin de l'incantation. Le sol se réduit à ce disque, et vous devenez petits et lents. Trois apparitions au bord vont tirer une ligne chacune : deux bords opposés restent sûrs. Restez groupés au milieu jusqu'à ce que des chaînes vous relient, un DPS avec un tank ou un soigneur, puis courez chacun vers un de ces deux bords pour les rompre. Demi-parhélie (Demi Parhelion) dessine ensuite neuf cercles. Géocentrisme (Geocentrism) les étire ; regardez les tentacules du boss. Au nord et au sud : en colonnes. À l'est et à l'ouest : en rangées. Tout autour : en anneau ; l'espace libre est alors une bande étroite autour du cercle central, pas le centre lui-même. Écartez-vous dans l'espace resté libre, car un petit cercle tombe sur chacun.", court: "Groupés, rompre la chaîne, puis écartés"}
+
+  s2-formes:
+    titre: "Bloquez la bonne forme, à deux"
+    quand: "Concepts élémentaires"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Concepts élémentaires (The Classical Concepts) blesse tout le groupe, puis pose douze formes en quatre colonnes : bleues, rouges et jaunes. Un symbole au-dessus de la tête donne votre colonne et votre partenaire ; convenez de l'ordre avant. Ne vous éloignez pas de ce partenaire, le lien vous tuerait. Chaque colonne a une forme bleue. Placez-vous entre elle et une forme voisine : rouge si vous avez α, jaune si vous avez β. Si deux formes conviennent, prenez celle qui ne touche pas la bleue d'une autre colonne. Une seule erreur tue tout le groupe.", court: "α : bleue et rouge. β : bleue et jaune"}
+
+  s2-cones:
+    titre: "Quatre cônes de chaque côté"
+    quand: "Juste après les formes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Les douze formes explosent en cercle : allez entre elles, ou au bord. Deux tentacules se plantent à gauche et à droite, et chacun tire un cône sur les quatre joueurs les plus proches. Écartez-vous autour du vôtre, par exemple les α au nord et les β au sud, sans viser l'autre moitié de l'arène. Le cône reste au sol : dès qu'il vous a touché, sortez-en vers un espace vide. Deux cônes, ou un cône où l'on s'attarde, tuent.", court: "Écartés en éventail, puis sortez du cône"}
+
+  s2-casque:
+    titre: "Quatre petits coups, puis un énorme"
+    quand: "Après les cônes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tank: {long: "Bombardement céleste (Crush Helm) frappe les deux tanks quatre fois, et chaque coup les affaiblit un peu plus. Un cinquième coup, énorme, suit. Un soigneur doit vous retirer cet affaiblissement avant le dernier coup. Gardez une forte réduction de dégâts ou une invulnérabilité pour celui-là.", court: "Grosse réduction au cinquième coup"}
+      soin: {long: "Bombardement céleste (Crush Helm) frappe les deux tanks quatre fois, et chaque coup les affaiblit un peu plus. Un cinquième coup, énorme, suit. Retirez l'affaiblissement avec Guérison (Esuna), un tank par soigneur, juste après le quatrième coup : lancez-la au troisième, le temps de l'incantation.", court: "Guérison entre le 4e et le 5e coup"}
+      dps: {long: "Bombardement céleste (Crush Helm) frappe les deux tanks quatre fois, et chaque coup les affaiblit un peu plus. Un cinquième coup, énorme, suit. Seuls les tanks sont visés. Un barde peut aider à retirer l'affaiblissement.", court: "Rien à faire : attaquez"}
+
+  s2-chaleur:
+    titre: "Chaque pas compte"
+    quand: "Théorie du calorique"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Théorie du calorique (Caloric Theory) donne à chacun un compteur de chaleur. Il monte quand vous marchez trop et quand vous partagez un feu : à cinq, tout le groupe meurt. Pendant l'incantation, un DPS et un tank ou soigneur sont marqués : l'un des deux reçoit un coup à partager à deux, et tous deux auront un vent. Ensuite, quatre joueurs ont un feu et quatre un vent. D'abord, un feu et un vent ensemble, par paires. Puis les quatre vents s'éloignent, car leur cercle tue les autres, et deux nouveaux feux se partagent à deux avec les joueurs qui n'ont plus rien. Avancez toujours en ligne droite, d'un seul trait, à l'aide des lignes du sol. Ne bougez plus avant que le compteur ait disparu. Il existe plusieurs méthodes : choisissez la vôtre avant.", court: "Feu avec vent ; marchez peu et droit"}
+
+  s2-vagues:
+    titre: "Au bord, écartés, puis au centre"
+    quand: "Ekpyrosis, après chaque chaleur"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Ekpyrosis (Ekpyrosis) : deux grosses explosions, au nord et au sud ou à l'est et à l'ouest, font d'autant plus mal qu'on en est près. Allez en deux équipes contre les deux autres bords. Des cercles avancent en même temps à travers l'arène, en laissant des espaces entre eux. Après la première explosion, écartez-vous le long du bord : un cercle tombe sur chacun. Revenez ensuite au centre en passant là où les cercles sont déjà passés. Soignez-vous avant : la chaleur vient de vous blesser.", court: "Bord sûr, écartés, puis retour au centre"}
+
+  s2-tours:
+    titre: "Deux par tour, et des couleurs qui changent"
+    quand: "Pangenèse"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tank: {long: "Pangenèse (Pangenesis) blesse tout le groupe et distribue des marques. Des tours claires et sombres apparaissent ensuite de chaque côté, de plus en plus près du centre : une, puis deux, puis deux. Chaque tour demande deux joueurs, dont un de la couleur opposée. Collez-vous à votre partenaire dans la tour : cela fait baisser vos marques, qui tuent si elles restent. Qui prend la première tour, et où il va ensuite, se décide avant le combat : il existe deux méthodes. Après la deuxième tour, regardez-vous. Nouvelle couleur : prenez ensuite une tour de la couleur opposée. Rien : gardez la même couleur de tour. À la fin, des créatures se relient au groupe : les deux joueurs partis sans aucune marque prennent trois liens chacun et s'éloignent des autres, sans aller trop loin. Le coup lourd sur une moitié de l'arène tombe aussitôt après : tank visé, restez seul d'un côté, avec une invulnérabilité de préférence.", court: "Deux par tour ; puis seul d'un côté"}
+      soin: {long: "Pangenèse (Pangenesis) blesse tout le groupe et distribue des marques. Des tours claires et sombres apparaissent ensuite de chaque côté, de plus en plus près du centre : une, puis deux, puis deux. Chaque tour demande deux joueurs, dont un de la couleur opposée. Collez-vous à votre partenaire dans la tour : cela fait baisser vos marques, qui tuent si elles restent. Qui prend la première tour, et où il va ensuite, se décide avant le combat : il existe deux méthodes. Après la deuxième tour, regardez-vous. Nouvelle couleur : prenez ensuite une tour de la couleur opposée. Rien : gardez la même couleur de tour. À la fin, des créatures se relient au groupe : les deux joueurs partis sans aucune marque prennent trois liens chacun et s'éloignent des autres, sans aller trop loin. Le coup lourd sur une moitié de l'arène tombe aussitôt après : rejoignez vite celle où le tank n'est pas.", court: "Deux par tour ; puis loin du tank"}
+      dps: {long: "Pangenèse (Pangenesis) blesse tout le groupe et distribue des marques. Des tours claires et sombres apparaissent ensuite de chaque côté, de plus en plus près du centre : une, puis deux, puis deux. Chaque tour demande deux joueurs, dont un de la couleur opposée. Collez-vous à votre partenaire dans la tour : cela fait baisser vos marques, qui tuent si elles restent. Qui prend la première tour, et où il va ensuite, se décide avant le combat : il existe deux méthodes. Après la deuxième tour, regardez-vous. Nouvelle couleur : prenez ensuite une tour de la couleur opposée. Rien : gardez la même couleur de tour. À la fin, des créatures se relient au groupe : les deux joueurs partis sans aucune marque prennent trois liens chacun et s'éloignent des autres, sans aller trop loin. Le coup lourd sur une moitié de l'arène tombe aussitôt après : rejoignez vite celle où le tank n'est pas.", court: "Deux par tour ; puis loin du tank"}
+
+  s2-formes-2:
+    titre: "Les formes se retournent"
+    quand: "Concepts élémentaires, deuxième fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Trouvez d'abord votre place comme la première fois. Panta rhei (Panta Rhei) fait alors tourner l'ensemble d'un demi-tour : la place en haut à gauche passe en bas à droite. Marchez lentement jusqu'au point opposé de l'arène, avec votre partenaire, sans rompre le lien, et soyez-y avant la fin de l'incantation. L'ordre change aussi : les cônes partent d'abord, les formes explosent ensuite. Après votre cône, sortez-en vers un endroit libre, entre les formes ou au bord. Les coups sur les deux tanks suivent.", court: "Place opposée, cône, puis entre formes"}
+
+  s2-chaleur-2:
+    titre: "Le feu passe de main en main"
+    quand: "Théorie du calorique, deuxième fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Chacun a une place fixée d'avance : un joueur au centre, les autres autour. Le seul joueur à marque rouge prend le centre, et celui qui y était prend sa place. Ensuite, un joueur reçoit un feu qui fait tomber des cercles sous lui. Quand un cercle apparaît, il va tout droit toucher le joueur suivant, qui prend le feu, puis il s'écarte vers l'extérieur. Le feu fait ainsi le tour, toujours dans le sens convenu, sans passer par le centre. Le compteur de chaleur est toujours là : à cinq, tout le groupe meurt. À la fin, un cercle de vent part de chacun : restez écartés. Ekpyrosis suit.", court: "Passez le feu au suivant, puis écart"}
+
+  s2-reduit-2:
+    titre: "Le petit disque, une dernière fois"
+    quand: "Vers la fin"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "L'arène redevient minuscule : entrez encore dans le cercle libre avant la fin de l'incantation. Une seule apparition se place en diagonale : sa ligne traverse le disque, et les deux diagonales sur les côtés restent sûres. Les neuf cercles et les chaînes arrivent ensemble. Restez groupés au milieu jusqu'aux chaînes, lisez les tentacules (colonnes ou rangées), puis courez chacun vers un des deux côtés sûrs, à l'opposé de votre partenaire : par exemple, tanks et soigneurs au nord, DPS au sud. Une fois la ligne passée, écartez-vous dans l'espace libre pour les petits cercles.", court: "Groupés, rompre la chaîne, puis écartés"}
+
+  s2-duos:
+    titre: "Devant votre partenaire"
+    quand: "Juste après, deux fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Quatre joueurs du même groupe, les DPS ou bien les tanks et soigneurs, sont reliés chacun à une apparition. Un tir les tuerait. Relié : allez au bord opposé à votre apparition. Pas relié : mettez-vous juste devant votre partenaire, entre lui et l'apparition, sans trop avancer vers le centre pour ne prendre qu'un seul tir. De gros dégâts sur tous suivent, puis les rôles s'inversent. Avant le combat, désignez votre partenaire comme cible de focalisation (focus target) : son nom reste affiché à l'écran, et vous le retrouverez plus vite.", court: "Relié : au bord. Sinon : devant lui"}
+
+  s2-limite:
+    titre: "La dernière incantation"
+    quand: "À la toute fin"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-4.md#paradis4-sadique-2"
+    consignes:
+      tous: {long: "Après les deux séries de tirs et les derniers dégâts sur tous, le boss commence une très longue incantation. Il doit être vaincu avant qu'elle finisse, sinon tout le groupe meurt.", court: "À vaincre avant la fin du sort"}
