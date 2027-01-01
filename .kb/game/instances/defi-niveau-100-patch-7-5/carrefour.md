@@ -1,18 +1,18 @@
 ---
-id: game.instances.anticreation.carrefour
+id: game.instances.defi-niveau-100-patch-7-5.carrefour
 titre: "L'Anticréation — sommaire"
 type: carrefour
 resume: "L'Anticréation, dernier défi de l'épopée de Dawntrail au patch 7.5 (niveau 100, IL 755, sans Renforts), et sa version extrême (IL 770), ouverte par le ménestrel errant de Tuliyollal ; toutes deux à 8 joueurs."
-tags: ["instances", "defis", "anticreation", "the-unmaking", "dawntrail", "extreme"]
+tags: ["instances", "defis", "dawntrail", "extreme"]
 publics: ["niveau-max", "extension", "tous"]
 patch: "7.58"
 maj: 2027-01-01
 fiabilite: V
 perime_apres: 2027-02-19
 sources:
-  - sources/game/instances-anticreation.md#anticreation-acces
-  - sources/game/instances-anticreation.md#anticreation-normal
-  - sources/game/instances-anticreation.md#anticreation-extreme
+  - sources/game/instances-defi-niveau-100-patch-7-5.md#defi-niveau-100-patch-7-5-acces
+  - sources/game/instances-defi-niveau-100-patch-7-5.md#defi-niveau-100-patch-7-5-normal
+  - sources/game/instances-defi-niveau-100-patch-7-5.md#defi-niveau-100-patch-7-5-extreme
 liens: ["game.systemes.defis.carrefour", "game.systemes.defis.liste-endwalker-et-dawntrail", "game.systemes.defis.deblocage-extremes", "game.systemes.montures.defis-extremes-endwalker-dawntrail"]
 ---
 
@@ -30,7 +30,7 @@ Ce qui distingue la version normale :
 
 L'extrême reprend ces attaques et ajoute des partages à deux ou à quatre, des orbes à prendre par rôle, quatre tours et des rayons qui traversent l'arène `[V]`. C'est un combat pour un groupe préparé. Sa monture est décrite dans [[game.systemes.montures.defis-extremes-endwalker-dawntrail]] ; elle tombe plus souvent depuis la 7.58 `[O]`.
 
-Le guide des deux combats (déblocage, phases, consignes par rôle, schémas sur la carte de l'arène) est une fiche du site, rédigée dans `tools/instances/anticreation.yaml` et publiée sur la page `/instances/anticreation/`. Les faits et leurs sources sont dans `sources/game/instances-anticreation.md`, qui contient des noms révélateurs.
+Le guide des deux combats (déblocage, phases, consignes par rôle, schémas sur la carte de l'arène) est une fiche du site, rédigée dans `tools/instances/defi-niveau-100-patch-7-5.yaml` et publiée sur la page `/instances/defi-niveau-100-patch-7-5/`. Les faits et leurs sources sont dans `sources/game/instances-defi-niveau-100-patch-7-5.md`, qui contient des noms révélateurs.
 
 Voir aussi :
 
