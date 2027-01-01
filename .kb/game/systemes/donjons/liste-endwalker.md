@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour", "game.instances.reve-electrique-de-stigma-4.carrefour", "game.instances.risette-sur-lune.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour", "game.instances.reve-electrique-de-stigma-4.carrefour", "game.instances.risette-sur-lune.carrefour", "game.instances.donjon-niveau-89.carrefour"]
 ---
 
 Liste des donjons d'Endwalker (niveaux 81 à 90), au patch 7.58. Niveaux 81 à 89 : « gain de niveaux » ; niveau 90 : « donjons avancés ». Les noms marqués `SPOILER` révèlent des éléments d'intrigue.
@@ -25,7 +25,7 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 | La tour de Babil — The Tower of Babil | 83 | 505 | gain de niveaux | épopée (scénario principal) |
 | Vanaspati | 85 | 510 | gain de niveaux | épopée (scénario principal) |
 | L'Hyperborée — Ktisis Hyperboreia | 87 | 515 | gain de niveaux | épopée (scénario principal) |
-| Le Prisme de l'Aitia — The Aitiascope | 89 | 520 / 550 | gain de niveaux | épopée (scénario principal) |
+| Le Prisme de l'Aitia — The Aitiascope `SPOILER` | 89 | 520 / 550 | gain de niveaux | épopée (scénario principal) |
 | L'Issue aux Impasses — The Dead Ends `SPOILER` | 90 | 540 / 570 | donjons avancés | épopée (scénario principal) |
 | Risette-sur-lune — Smileton | 90 | 540 / 600 | donjons avancés | optionnel : « La face cachée de la lune » (Cutting the Cheese), Loporrite tout affolé, Vieille Sharlayan |
 | Rêve électrique de Stigma-4 — The Stigma Dreamscape | 90 | 540 / 600 | donjons avancés | optionnel : quête à Vieille Sharlayan après la fin de l'épopée 6.0 (non nommée, elle dévoile l'histoire) |
@@ -50,5 +50,6 @@ Guides de combat sur le site :
 - [[game.instances.donjon-niveau-90-patch-6-0.carrefour]] (le donjon de niveau 90 du patch 6.0)
 - [[game.instances.reve-electrique-de-stigma-4.carrefour]] (Rêve électrique de Stigma-4)
 - [[game.instances.risette-sur-lune.carrefour]] (Risette-sur-lune)
+- [[game.instances.donjon-niveau-89.carrefour]] (le donjon de niveau 89)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].
