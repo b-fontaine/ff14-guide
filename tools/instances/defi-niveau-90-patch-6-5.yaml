@@ -1,0 +1,587 @@
+# La Fracture abyssale (the Abyssal Fracture) : défi de l'épopée d'Endwalker au patch 6.5, et sa version extrême.
+# Sources : sources/game/instances-defi-niveau-90-patch-6-5.md.
+# SPOILER : la fiche ne nomme ni le boss, ni la quête d'épopée, ni les attaques dont le nom évoque l'histoire ou le
+# titre de la mission (voir #defi-niveau-90-patch-6-5-spoiler). nom.en répète nom.fr pour cette raison.
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent le texte ou les schémas des sources.
+# Échelle : l'arène est un carré de 8 à 92 dans le recadrage, soit 40 unités du jeu (une unité vaut 2,1). Le boss se
+# tient au bord nord. Les joueurs des schémas sont des exemples.
+slug: defi-niveau-90-patch-6-5
+titre_revelateur: true
+type: defi
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 964
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : la mission s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.5. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+      - texte: "Il faut un niveau d'objet moyen de 625 ou plus. Votre équipement est ramené au niveau d'objet 660 s'il est meilleur. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : les attaques de base"
+            phases: [normal-glas, normal-rayon, normal-griffes, normal-matiere, normal-brasier, normal-bulles]
+          - titre: "Deuxième partie : météores et trou noir"
+            phases: [normal-big-bang, normal-meteore, normal-trou-noir, normal-quatre-meteores, normal-big-crunch]
+          - titre: "Dernier quart : nouvelles attaques"
+            phases: [normal-sept-coups, normal-fissure, normal-cones]
+
+  extreme:
+    mission: 965
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) jusqu'à la fin de la quête qui ouvre aussi la version normale, au niveau 90. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+      - {quete: 69707}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Vieille Sharlayan : il ouvre l'extrême, sans autre quête. Il faut un niveau d'objet moyen de 640 ou plus ; l'équipement est ramené au niveau d'objet 660."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+      - texte: "Au niveau 90, c'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun un partenaire (un DPS avec un tank ou un soigneur), un coin de l'arène par paire, un groupe de quatre, et un ordre de gauche à droite pour les météores."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+      - texte: "Votre personnage a dépassé le niveau 90 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : l'ouverture"
+            phases: [extreme-glas, extreme-rayon, extreme-griffes, extreme-brasier, extreme-bulles]
+          - titre: "Deuxième partie : les huit météores"
+            phases: [extreme-big-bang, extreme-meteores, extreme-chaines, extreme-partage, extreme-trou-noir]
+          - titre: "Troisième partie : la boucle des tours"
+            phases: [extreme-etincelle-marque, extreme-boucle]
+          - titre: "Dernier quart : jusqu'à la victoire"
+            phases: [extreme-sept-coups, extreme-fissure, extreme-cones]
+
+phases:
+  # --- version normale
+  normal-glas:
+    titre: "Tout le monde à 1 PV : soignez, puis esquivez"
+    quand: "Dès le début, puis à chaque reprise"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 22, y: 22, r: 25.2}
+        - {forme: cercle, x: 78, y: 22, r: 25.2}
+        - {forme: cercle, x: 22, y: 78, r: 25.2}
+        - {forme: cercle, x: 78, y: 78, r: 25.2}
+      objets:
+        - {x: 22, y: 22, etiquette: "lumière"}
+        - {x: 78, y: 22, etiquette: "lumière"}
+        - {x: 22, y: 78, etiquette: "lumière"}
+        - {x: 78, y: 78, etiquette: "lumière"}
+      surs: [{x: 50, y: 50, r: 11}]
+    consignes:
+      tank: {long: "La première attaque laisse chacun à 1 PV, avec Glas (Doom) : qui n'est pas remonté à tous ses PV avant la fin du compte à rebours meurt. Servez-vous de vos propres soins. En même temps, évitez les points où s'arrêtent les lignes de lumière qui partent du centre, car un grand cercle y explose. Le bord n'a pas de mur : on peut tomber. Le schéma place les lumières dans les diagonales, en exemple.", court: "Soignez-vous ; loin des lumières"}
+      soin: {long: "La première attaque laisse chacun à 1 PV, avec Glas (Doom) : qui n'est pas remonté à tous ses PV avant la fin du compte à rebours meurt. Enchaînez les soins de groupe, puis complétez un par un, tanks compris. En même temps, évitez les points où s'arrêtent les lignes de lumière qui partent du centre, car un grand cercle y explose. Le bord n'a pas de mur : on peut tomber. Le schéma place les lumières dans les diagonales, en exemple.", court: "PV pleins pour tous ; évitez la lumière"}
+      dps: {long: "La première attaque laisse chacun à 1 PV, avec Glas (Doom) : qui n'est pas remonté à tous ses PV avant la fin du compte à rebours meurt. Restez à portée des soigneurs et servez-vous de vos propres soins. En même temps, évitez les points où s'arrêtent les lignes de lumière qui partent du centre, car un grand cercle y explose. Le bord n'a pas de mur : on peut tomber. Le schéma place les lumières dans les diagonales, en exemple.", court: "Près des soins ; loin des lumières"}
+
+  normal-rayon:
+    titre: "Tous dans la ligne, jusqu'au dernier coup"
+    quand: "Après l'ouverture"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      surs: [{x: 50, y: 46, r: 14}]
+      roles: {tank: [[45, 36], [55, 36]], soin: [[45, 52], [55, 52]], dps: [[42, 44], [50, 44], [58, 44], [50, 58]]}
+    consignes:
+      tank: {long: "Rayon sombre (Sable Thread) tire une large ligne sur un joueur marqué, cinq ou six fois de suite. Mettez-vous tous dedans pour partager les dégâts et restez-y jusqu'au bout. D'après un guide, les deux joueurs les plus proches du boss prennent plus de dégâts : placez-vous devant, avec une protection.", court: "Devant, dans la ligne, avec protection"}
+      soin: {long: "Rayon sombre (Sable Thread) tire une large ligne sur un joueur marqué, cinq ou six fois de suite. Mettez-vous tous dedans pour partager les dégâts, derrière les tanks, et restez-y jusqu'au bout. Soignez le groupe entre les coups.", court: "Dans la ligne ; soignez entre les coups"}
+      dps: {long: "Rayon sombre (Sable Thread) tire une large ligne sur un joueur marqué, cinq ou six fois de suite. Mettez-vous tous dedans pour partager les dégâts, derrière les tanks, et restez-y jusqu'au bout.", court: "Dans la ligne, derrière les tanks"}
+
+  normal-griffes:
+    titre: "Deux petits triangles sûrs, dans deux coins"
+    quand: "Après la ligne, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 100, x2: 100, y2: 0, largeur: 58.8}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 180, rayon: 60}
+      surs: [{x: 29, y: 16.5, r: 6.5}, {x: 83.5, y: 71, r: 6.5}]
+    consignes:
+      tous: {long: "Écorchure viscérale (Visceral Whirl) : le boss pose ses griffes sur l'arène, et deux énormes bandes rouges la couvrent presque toute. Il reste deux petits triangles sûrs, dans deux coins opposés : l'un près du boss, l'autre au fond. Courez vers le plus proche. Le schéma montre un des deux cas ; l'autre est le même, retourné comme dans un miroir.", court: "Courez au triangle le plus proche"}
+
+  normal-matiere:
+    titre: "Trois coups sur un tank"
+    quand: "Après les griffes, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 24, y: 30, r: 16.8}
+      roles: {tank: [[24, 30], [62, 44]], soin: [[56, 66], [70, 66]], dps: [[50, 54], [66, 54], [76, 56], [62, 76]]}
+    consignes:
+      tank: {long: "Matière sombre (Dark Matter) frappe trois fois de suite le tank que vise le boss, avec un large cercle autour de lui. Si c'est vous, éloignez-vous du groupe, lancez une forte protection et gardez-la pour les trois coups. Sinon, restez à l'écart.", court: "Loin du groupe ; protection pour 3 coups"}
+      soin: {long: "Matière sombre (Dark Matter) frappe trois fois de suite le tank que vise le boss, avec un large cercle autour de lui. Restez hors du cercle et soignez ce tank entre les coups.", court: "Hors du cercle ; soignez le tank"}
+      dps: {long: "Matière sombre (Dark Matter) frappe trois fois de suite le tank que vise le boss, avec un large cercle autour de lui. Restez hors du cercle jusqu'au troisième coup.", court: "Hors du cercle du tank"}
+
+  normal-brasier:
+    titre: "Une tour à huit, puis deux cercles qui suivent"
+    quand: "Après les coups sur le tank"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 10.5}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 100, largeur: 21}
+        - {forme: bande, x1: 50, y1: 50, x2: 0, y2: 34, largeur: 21}
+        - {forme: bande, x1: 50, y1: 50, x2: 100, y2: 34, largeur: 21}
+      objets:
+        - {x: 50, y: 50, etiquette: "feu"}
+      surs: [{x: 26, y: 76, r: 9}, {x: 74, y: 76, r: 9}]
+    consignes:
+      tous: {long: "Brasier (Flare) fait apparaître une tour : entrez-y tous pour partager les dégâts, puis sortez aussitôt, car la boule de feu qui reste vous blesse. Des flammes en sortent et montrent où vont partir de larges lignes : placez-vous entre elles. Nox marque en même temps deux joueurs : un grand cercle violet va suivre chacun et frapper trois fois. Marqué, allez vers le bord loin des autres, attendez que le cercle s'affiche, puis courez droit devant vous, sans traverser le groupe. Le schéma place la tour au centre, en exemple.", court: "Tour à 8, sortez ; marqué : au bord"}
+
+  normal-bulles:
+    titre: "Entre les bulles, vers le triangle sûr"
+    quand: "Après les cercles qui suivent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 0, x2: 100, y2: 100, largeur: 58.8}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 180, rayon: 60}
+      objets:
+        - {x: 15, y: 24, etiquette: "bulle"}
+        - {x: 29, y: 42, etiquette: "bulle"}
+        - {x: 43, y: 20, etiquette: "bulle"}
+        - {x: 57, y: 52, etiquette: "bulle"}
+        - {x: 86, y: 46, etiquette: "bulle"}
+      surs: [{x: 71, y: 16.5, r: 6.5}, {x: 16.5, y: 71, r: 6.5}]
+    consignes:
+      tous: {long: "Une rangée de bulles vertes apparaît devant le boss et descend vers le fond, chacune à sa vitesse. Une bulle qui vous touche vous empoisonne fortement. Écorchure viscérale (Visceral Whirl) arrive en même temps : repérez le triangle sûr, puis passez entre les bulles pour l'atteindre. Le temps suffit : pensez d'abord aux bulles.", court: "Évitez les bulles, puis triangle sûr"}
+
+  normal-big-bang:
+    titre: "Ne bougez plus, serrez-vous, écartez-vous"
+    quand: "Après les bulles ; le décor change"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 100, x2: 100, y2: 0, largeur: 58.8}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 180, rayon: 60}
+      objets:
+        - {x: 29, y: 16.5, etiquette: "1"}
+        - {x: 50, y: 50, etiquette: "2"}
+      fleches: [[36, 23, 46, 43]]
+      surs: [{x: 83.5, y: 71, r: 6.5}]
+    consignes:
+      tank: {long: "Pendant Big bang, évitez les nombreux cercles au sol. Le coup touche ensuite tout le groupe et réduit les PV maximum. Lancez une protection de groupe. Trois effets partent alors, dans cet ordre. Bombe à accélération (Acceleration Bomb) : allez au triangle sûr des griffes, puis ne bougez plus et n'attaquez plus quand le compte à rebours s'affiche. Cercle à partager : serrez-vous sur le joueur marqué. Cercle sur chacun : écartez-vous. Les attaques automatiques comptent : rengainez votre arme ou ne visez plus le boss.", court: "Immobile, puis serrés, puis écartés"}
+      soin: {long: "Pendant Big bang, évitez les nombreux cercles au sol. Le coup touche ensuite tout le groupe et réduit les PV maximum. Soignez tout de suite : des dégâts continuent quelques secondes. Trois effets partent alors, dans cet ordre. Bombe à accélération (Acceleration Bomb) : allez au triangle sûr des griffes, puis ne bougez plus et n'attaquez plus quand le compte à rebours s'affiche. Cercle à partager : serrez-vous sur le joueur marqué. Cercle sur chacun : écartez-vous. Les attaques automatiques comptent : rengainez votre arme ou ne visez plus le boss.", court: "Immobile, puis serrés, puis écartés"}
+      dps: {long: "Pendant Big bang, évitez les nombreux cercles au sol. Le coup touche ensuite tout le groupe et réduit les PV maximum. Trois effets partent alors, dans cet ordre. Bombe à accélération (Acceleration Bomb) : allez au triangle sûr des griffes, puis ne bougez plus et n'attaquez plus quand le compte à rebours s'affiche. Cercle à partager : serrez-vous sur le joueur marqué. Cercle sur chacun : écartez-vous. Les attaques automatiques comptent : rengainez votre arme ou ne visez plus le boss.", court: "Immobile, puis serrés, puis écartés"}
+
+  normal-meteore:
+    titre: "Un météore vise chacun : étirez votre lien"
+    quand: "Après les trois effets"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 65.7, y2: 12.1, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 87.9, y2: 34.3, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 87.9, y2: 65.7, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 65.7, y2: 87.9, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 34.3, y2: 87.9, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 12.1, y2: 65.7, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 12.1, y2: 34.3, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 34.3, y2: 12.1, largeur: 8.4}
+      objets:
+        - {x: 50, y: 50, etiquette: "météore"}
+      roles: {tank: [[34.3, 12.1], [65.7, 12.1]], soin: [[12.1, 34.3], [87.9, 34.3]], dps: [[12.1, 65.7], [87.9, 65.7], [34.3, 87.9], [65.7, 87.9]]}
+    consignes:
+      tous: {long: "Impact de météore (Meteor Impact) relie chaque joueur au centre. Éloignez-vous presque jusqu'au bord, chacun dans sa direction, jusqu'à ce que la flèche rose devienne une fine ligne jaune : d'après un guide, un lien trop court tue. Ne croisez pas le trajet bleu des autres. Chacun reçoit un coup, qu'on n'évite pas : les soigneurs remontent ensuite le groupe. Attention au bord, sans mur.", court: "Presque au bord, seul, lien étiré"}
+
+  normal-trou-noir:
+    titre: "Derrière le rayon, loin du trou noir"
+    quand: "Après les météores, puis une seconde fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 50, y1: 8, x2: 6, y2: 60.4, largeur: 16.8}
+        - {forme: cercle, x: 14, y: 86, r: 22}
+      objets:
+        - {x: 14, y: 86, etiquette: "trou noir"}
+        - {x: 86, y: 16, etiquette: "arrivée"}
+      surs: [{x: 18, y: 14, r: 5}]
+      fleches: [[30, 56, 42, 66], [46, 67, 62, 66], [66, 63, 80, 48]]
+    consignes:
+      tous: {long: "Un cercle noir apparaît dans un coin du fond et va grandir jusqu'à couvrir presque toute l'arène : y entrer tue. En même temps, Éclat crépusculaire (Fractured Eventide) montre un rayon qui part du boss, avec des flèches du côté où il va balayer. Placez-vous dans la partie étroite, derrière le rayon, près du boss. Quand il part, suivez-le sans le toucher, et finissez dans le coin opposé au trou noir. Le schéma montre un balayage de gauche à droite, en exemple.", court: "Suivez le rayon, fuyez le trou noir"}
+
+  normal-quatre-meteores:
+    titre: "Votre trajet ne doit toucher aucun rocher"
+    quand: "Entre les deux trous noirs"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 65.7, y2: 12.1, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 87.9, y2: 34.3, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 87.9, y2: 65.7, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 65.7, y2: 87.9, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 34.3, y2: 87.9, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 12.1, y2: 65.7, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 12.1, y2: 34.3, largeur: 8.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 34.3, y2: 12.1, largeur: 8.4}
+      objets:
+        - {x: 20, y: 20, etiquette: "rocher"}
+        - {x: 80, y: 20, etiquette: "rocher"}
+        - {x: 20, y: 80, etiquette: "rocher"}
+        - {x: 80, y: 80, etiquette: "rocher"}
+        - {x: 50, y: 50, etiquette: "météore"}
+      roles: {tank: [[34.3, 12.1], [65.7, 12.1]], soin: [[12.1, 34.3], [87.9, 34.3]], dps: [[12.1, 65.7], [87.9, 65.7], [34.3, 87.9], [65.7, 87.9]]}
+    consignes:
+      tous: {long: "Quatre météores tombent près des coins : attendez au centre, où ils font le moins mal. Ils laissent quatre rochers fendus. Impact de météore (Meteor Impact) relie aussitôt chacun au centre : étirez votre lien comme avant, entre les rochers. Si votre trajet devient rouge, il touche un rocher : décalez-vous, sinon tout le groupe prend de gros dégâts. Revenez ensuite vers le centre : les rochers explosent en grands cercles.", court: "Centre ; lien étiré entre les rochers"}
+
+  normal-big-crunch:
+    titre: "Le décor revient, et tout recommence"
+    quand: "Après le second trou noir"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    consignes:
+      tank: {long: "Big crunch ressemble à Big bang : évitez les cercles au sol, puis tout le groupe est touché, et des dégâts continuent quelques secondes. Les PV maximum reviennent. Lancez une protection de groupe. Le combat reprend depuis le début, jusqu'à ce qu'il reste environ un quart des PV du boss.", court: "Évitez les cercles ; protection"}
+      soin: {long: "Big crunch ressemble à Big bang : évitez les cercles au sol, puis tout le groupe est touché, et des dégâts continuent quelques secondes. Les PV maximum reviennent. Soignez pendant ces dégâts, mais gardez des soins : l'attaque qui laisse à 1 PV revient ensuite. Le combat reprend depuis le début, jusqu'à ce qu'il reste environ un quart des PV du boss.", court: "Évitez les cercles, puis soignez"}
+      dps: {long: "Big crunch ressemble à Big bang : évitez les cercles au sol, puis tout le groupe est touché, et des dégâts continuent quelques secondes. Les PV maximum reviennent. Le combat reprend depuis le début, jusqu'à ce qu'il reste environ un quart des PV du boss.", court: "Évitez les cercles au sol"}
+
+  normal-sept-coups:
+    titre: "Sept coups de suite sur tout le groupe"
+    quand: "Quand il reste environ un quart des PV"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    consignes:
+      tank: {long: "À environ un quart de ses PV, le boss frappe tout le groupe et le décor change. Évitez les cercles et les fines lignes qui s'affichent au sol. Sept coups sur tout le groupe suivent, le dernier plus fort que les autres. Répartissez les protections de groupe entre les deux tanks.", court: "Esquivez, puis protections de groupe"}
+      soin: {long: "À environ un quart de ses PV, le boss frappe tout le groupe et le décor change. Évitez les cercles et les fines lignes qui s'affichent au sol. Sept coups sur tout le groupe suivent, le dernier plus fort que les autres. Préparez vos boucliers, soignez pendant toute la série, et gardez un gros soin pour la fin.", court: "Boucliers, puis soins sans arrêt"}
+      dps: {long: "À environ un quart de ses PV, le boss frappe tout le groupe et le décor change. Évitez les cercles et les fines lignes qui s'affichent au sol. Sept coups sur tout le groupe suivent, le dernier plus fort que les autres. Si votre job a une action qui réduit les dégâts du groupe, c'est le moment.", court: "Esquivez ; aidez à réduire les dégâts"}
+
+  normal-fissure:
+    titre: "Un tiers de l'arène, et un cercle sous chacun"
+    quand: "Après les sept coups"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 50, x2: 100, y2: 50, largeur: 29.4}
+        - {forme: cercle, x: 38, y: 78, r: 10.5}
+        - {forme: cercle, x: 46, y: 80, r: 10.5}
+      objets:
+        - {x: 14, y: 50, etiquette: "fissure"}
+      fleches: [[50, 78, 66, 78]]
+      surs: [{x: 76, y: 78, r: 9}, {x: 24, y: 21, r: 9}]
+    consignes:
+      tous: {long: "Un lien relie le boss à une fissure blanche, hors de l'arène : une large bande va frapper le tiers de l'arène devant elle. Quittez cette rangée. Akh Rhai pose en même temps un cercle sous chaque joueur, qui frappe longtemps au même endroit : sortez-en dès qu'il apparaît et n'y revenez pas. Posés ensemble ou écartés, peu importe : gardez seulement de la place pour bouger. Le schéma place la fissure à l'ouest, au milieu, en exemple.", court: "Hors de la rangée ; quittez le cercle"}
+
+  normal-cones:
+    titre: "Cinq cônes : entrez là où l'un vient de frapper"
+    quand: "Après la bande ; puis tout recommence"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cone, x: 50, y: 8, angle: 252, ouverture: 36, rayon: 90}
+      objets:
+        - {x: 18, y: 18, etiquette: "1"}
+        - {x: 71, y: 37, etiquette: "2"}
+        - {x: 29, y: 37, etiquette: "3"}
+        - {x: 50, y: 62, etiquette: "4"}
+        - {x: 82, y: 18, etiquette: "5"}
+      surs: [{x: 38, y: 31, r: 5}]
+      fleches: [[33, 27, 24, 20]]
+    consignes:
+      tous: {long: "Cinq cônes partent du boss et couvrent toute l'arène. Ils s'affichent l'un après l'autre, puis frappent vite, dans le même ordre, sans jamais repasser au même endroit. Retenez le premier : tenez-vous juste à côté, puis entrez dans sa place dès qu'il a frappé. Le schéma montre un ordre possible. Touché, vous saignez : un soigneur peut retirer l'effet avec Guérison (Esuna). Les sept coups, la bande et les cônes se répètent jusqu'à la victoire.", court: "À côté du 1er cône, puis dedans"}
+
+  # --- version extrême
+  extreme-glas:
+    titre: "PV pleins, puis deux séries de cercles"
+    quand: "Dès le début, puis à chaque reprise"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 22, y: 22, r: 25.2}
+        - {forme: cercle, x: 78, y: 22, r: 25.2}
+        - {forme: cercle, x: 22, y: 78, r: 25.2}
+        - {forme: cercle, x: 78, y: 78, r: 25.2}
+        - {forme: cercle, x: 50, y: 50, r: 25.2}
+      surs: [{x: 50, y: 13.5, r: 3.5}]
+      fleches: [[46, 15, 32, 20]]
+    consignes:
+      tank: {long: "Tout le monde tombe à 1 PV avec Glas (Doom) : chacun doit revenir à tous ses PV avant la fin du compte à rebours. Servez-vous de vos propres soins : vous avez le plus de PV à reprendre. Deux séries de grands cercles explosent ensuite au bout des lignes de lumière, cinq puis quatre : attendez à un endroit sans lumière, puis passez là où un cercle vient d'exploser. Le schéma montre une première série, en exemple.", court: "Soignez-vous ; 2 séries de cercles"}
+      soin: {long: "Tout le monde tombe à 1 PV avec Glas (Doom) : chacun doit revenir à tous ses PV avant la fin du compte à rebours. Surveillez surtout les tanks. Les boucliers ne comptent pas. Deux séries de grands cercles explosent ensuite au bout des lignes de lumière, cinq puis quatre : attendez à un endroit sans lumière, puis passez là où un cercle vient d'exploser. Le schéma montre une première série, en exemple.", court: "PV pleins ; 2 séries de cercles"}
+      dps: {long: "Tout le monde tombe à 1 PV avec Glas (Doom) : chacun doit revenir à tous ses PV avant la fin du compte à rebours. Servez-vous de vos propres soins. Deux séries de grands cercles explosent ensuite au bout des lignes de lumière, cinq puis quatre : attendez à un endroit sans lumière, puis passez là où un cercle vient d'exploser. Le schéma montre une première série, en exemple.", court: "Sans lumière, puis là où ça explose"}
+
+  extreme-rayon:
+    titre: "Tanks devant, puis trois coups sur chacun d'eux"
+    quand: "Après les deux séries de cercles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      surs: [{x: 50, y: 46, r: 14}]
+      roles: {tank: [[45, 34], [55, 34]], soin: [[45, 52], [55, 52]], dps: [[42, 44], [50, 44], [58, 44], [50, 58]]}
+      fleches: [[41, 31, 24, 24], [59, 31, 76, 24]]
+    consignes:
+      tank: {long: "Rayon sombre (Sable Thread) tire six fois dans une large ligne, puis un coup de plus à chaque nouvelle fois. Les deux joueurs les plus proches du boss prennent bien plus de dégâts. Mettez-vous tous deux devant le groupe, avec une protection. Matière sombre (Dark Matter) frappe ensuite chacun des deux tanks, trois fois, avec un large cercle. Partez chacun de votre côté, loin du groupe et de l'autre tank, avec une forte protection.", court: "Devant ; puis chacun de son côté"}
+      soin: {long: "Rayon sombre (Sable Thread) tire six fois dans une large ligne, puis un coup de plus à chaque nouvelle fois. Les deux joueurs les plus proches du boss prennent bien plus de dégâts. Restez dans la ligne, derrière les tanks, et soignez entre les coups. Matière sombre (Dark Matter) frappe ensuite chacun des deux tanks, trois fois, avec un large cercle. Restez loin d'eux et soignez-les.", court: "Derrière les tanks, puis soignez-les"}
+      dps: {long: "Rayon sombre (Sable Thread) tire six fois dans une large ligne, puis un coup de plus à chaque nouvelle fois. Les deux joueurs les plus proches du boss prennent bien plus de dégâts. Restez dans la ligne, derrière les tanks, jusqu'au dernier coup. Matière sombre (Dark Matter) frappe ensuite chacun des deux tanks, trois fois, avec un large cercle. Restez loin d'eux.", court: "Derrière les tanks, puis loin d'eux"}
+
+  extreme-griffes:
+    titre: "Les griffes, puis trois croix"
+    quand: "Après les coups sur les tanks, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 0.0, x2: 100, y2: 100.0, largeur: 21}
+        - {forme: bande, x1: 0, y1: 70.6, x2: 70.6, y2: 0, largeur: 21}
+        - {forme: bande, x1: 29.4, y1: 0, x2: 100, y2: 70.6, largeur: 21}
+        - {forme: bande, x1: 0, y1: 100.0, x2: 100, y2: 0.0, largeur: 21}
+        - {forme: bande, x1: 0, y1: 31.5, x2: 68.5, y2: 100, largeur: 21}
+        - {forme: bande, x1: 0, y1: 68.5, x2: 68.5, y2: 0, largeur: 21}
+      objets:
+        - {x: 35.3, y: 35.3, etiquette: "croix"}
+        - {x: 64.7, y: 35.3, etiquette: "croix"}
+        - {x: 18.5, y: 50, etiquette: "croix"}
+      surs: [{x: 87.8, y: 35.7, r: 4}, {x: 34.3, y: 87.8, r: 4}]
+    consignes:
+      tous: {long: "Écorchure viscérale (Visceral Whirl) laisse deux triangles sûrs dans deux coins opposés, comme en normal. Trois croix apparaissent ensuite au sol, et leurs bras vont traverser toute l'arène en diagonale (Explosion miasmatique, Miasmic Blast). Il reste deux petits refuges, dans les deux autres coins, ceux que les griffes viennent de frapper : sur le coin même ou juste à côté. Cherchez l'endroit que ne vise aucun bras. Si vous hésitez, suivez quelqu'un qui sait : d'après un guide, un seul bras ne tue pas. Le schéma montre les croix, dans un des six motifs.", court: "Triangle sûr, puis un coin voisin"}
+
+  extreme-brasier:
+    titre: "Deux tours à quatre, puis évitez les lignes"
+    quand: "Après les premières croix"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 27, y: 19.5, r: 10.5}
+        - {forme: cercle, x: 72, y: 80.5, r: 10.5}
+      objets:
+        - {x: 27, y: 19.5, etiquette: "tour"}
+        - {x: 72, y: 80.5, etiquette: "tour"}
+      roles: {tank: [[24, 16], [30, 16]], soin: [[69, 77], [75, 77]], dps: [[24, 23], [30, 23], [69, 84], [75, 84]]}
+    consignes:
+      tous: {long: "Brasier (Flare) fait apparaître deux tours, au nord-ouest et au sud-est : il faut quatre joueurs dans chacune. Le plus courant : tanks et DPS de mêlée au nord-ouest, soigneurs et DPS à distance au sud-est. Sortez aussitôt, car les boules de feu blessent. Des flammes montrent ensuite où partiront de larges lignes : le refuge est souvent au centre, ou sur les côtés est et ouest, parfois au nord-est et au sud-ouest.", court: "4 par tour, sortez, évitez les lignes"}
+
+  extreme-bulles:
+    titre: "Les bulles, les griffes et les croix"
+    quand: "Après les deux tours, puis dans la boucle"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    consignes:
+      tous: {long: "Une rangée de bulles vertes descend du nord vers le sud, chacune à son moment : une bulle qui vous touche vous empoisonne, et c'est souvent mortel. Écorchure viscérale (Visceral Whirl) et ses trois croix arrivent en même temps. Passez d'abord entre les bulles, puis gagnez un triangle sûr. Un guide conseille celui du nord : les bulles y sont déjà passées quand il faut lire les croix.", court: "Évitez les bulles ; triangle du nord"}
+
+  extreme-big-bang:
+    titre: "Écartez-vous, puis lisez vos effets"
+    quand: "Au changement de décor"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 50, y: 20, r: 10.5}
+        - {forme: cercle, x: 20, y: 50, r: 10.5}
+        - {forme: cercle, x: 80, y: 50, r: 10.5}
+        - {forme: cercle, x: 50, y: 80, r: 10.5}
+        - {forme: cercle, x: 20, y: 20, r: 10.5}
+        - {forme: cercle, x: 80, y: 20, r: 10.5}
+        - {forme: cercle, x: 20, y: 80, r: 10.5}
+        - {forme: cercle, x: 80, y: 80, r: 10.5}
+      roles: {tank: [[20, 20], [80, 20]], soin: [[20, 80], [80, 80]], dps: [[50, 20], [20, 50], [80, 50], [50, 80]]}
+    consignes:
+      tank: {long: "Big bang : écartez-vous tous, car un cercle explose sur chacun, et évitez ceux du sol. Le coup touche ensuite tout le groupe et réduit les PV maximum. Lancez une protection de groupe. Regardez vos effets : ils serviront après les météores. Deux DPS ont Éclair ramifié (Forked Lightning), un soigneur a un cercle à partager.", court: "Écartés ; protection de groupe"}
+      soin: {long: "Big bang : écartez-vous tous, car un cercle explose sur chacun, et évitez ceux du sol. Le coup touche ensuite tout le groupe et réduit les PV maximum. Soignez fort : des dégâts continuent quelques secondes. Regardez vos effets : ils serviront après les météores. Deux DPS ont Éclair ramifié (Forked Lightning), un soigneur a un cercle à partager.", court: "Écartés, puis gros soins"}
+      dps: {long: "Big bang : écartez-vous tous, car un cercle explose sur chacun, et évitez ceux du sol. Le coup touche ensuite tout le groupe et réduit les PV maximum. Regardez vos effets : ils serviront après les météores. Deux DPS ont Éclair ramifié (Forked Lightning), un soigneur a un cercle à partager.", court: "Écartés ; retenez votre effet"}
+
+  extreme-meteores:
+    titre: "Huit météores à poser, sans en toucher un seul"
+    quand: "Juste après Big bang"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 12.1, y: 14.8, r: 3.5}
+        - {forme: cercle, x: 39.9, y: 13.3, r: 3.5}
+        - {forme: cercle, x: 60.5, y: 13.3, r: 3.5}
+        - {forme: cercle, x: 87.9, y: 14.8, r: 3.5}
+        - {forme: cercle, x: 21.5, y: 27.5, r: 3.5}
+        - {forme: cercle, x: 28.6, y: 16.6, r: 3.5}
+        - {forme: cercle, x: 50, y: 20, r: 3.5}
+        - {forme: cercle, x: 72.5, y: 16.6, r: 3.5}
+        - {forme: cercle, x: 78.9, y: 27.5, r: 3.5}
+        - {forme: cercle, x: 56.8, y: 32, r: 3.5}
+        - {forme: cercle, x: 21.5, y: 44.4, r: 3.5}
+        - {forme: cercle, x: 12.5, y: 54, r: 3.5}
+        - {forme: cercle, x: 87.5, y: 54, r: 3.5}
+        - {forme: cercle, x: 50.4, y: 87, r: 3.5}
+        - {forme: bande, x1: 62.8, y1: 87.9, x2: 30.1, y2: 25.6, largeur: 8.4}
+        - {forme: bande, x1: 62.8, y1: 87.9, x2: 39.5, y2: 22.6, largeur: 8.4}
+        - {forme: bande, x1: 62.8, y1: 87.9, x2: 66.5, y2: 24.5, largeur: 8.4}
+        - {forme: bande, x1: 62.8, y1: 87.9, x2: 87.9, y2: 30.5, largeur: 8.4}
+      objets:
+        - {x: 62.8, y: 90, etiquette: "1"}
+        - {x: 38, y: 90, etiquette: "2"}
+      roles: {tank: [[30.1, 25.6], [39.5, 22.6]], soin: [[66.5, 24.5], [87.9, 30.5]], dps: [[20, 66], [30, 58], [56, 46], [74, 43]]}
+    consignes:
+      tous: {long: "Quatorze comètes tombent : attendez un peu au sud du centre. Impact de météore (Meteor Impact) relie ensuite tout un rôle à un point du bord sud (les quatre DPS, ou les tanks et soigneurs), puis l'autre rôle à un second point. Le premier rôle va le plus au nord possible, dans un ordre de gauche à droite fixé d'avance, et le second se place dans les trous qui restent. Lien jaune : assez long. Trajet rouge : il touche une comète, et tout le groupe meurt. Sans place libre, mieux vaut garder un lien trop court et mourir seul. Ne restez jamais dans le trajet d'un autre : il tue. Après votre tour, revenez vers le centre, hors des trajets du second rôle, et restez-y : une fois les huit posés, tout explose. Le schéma montre le premier rôle, en exemple.", court: "Tout au nord ; jamais de trajet rouge"}
+
+  extreme-chaines:
+    titre: "Cassez la chaîne, arrêtez-vous, puis les croix"
+    quand: "Après les météores"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 0, x2: 100, y2: 100, largeur: 58.8}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 180, rayon: 60}
+      surs: [{x: 71, y: 16.5, r: 7}, {x: 16.5, y: 71, r: 7}]
+      roles: {tank: [[14, 66], [14, 75]], soin: [[19, 70], [13, 82]], dps: [[62, 13], [70, 13], [78, 13], [70, 20]]}
+    consignes:
+      tank: {long: "Une chaîne relie chaque DPS à un tank ou à un soigneur, pendant que le boss prépare Écorchure viscérale (Visceral Whirl). Partez du centre et allez au triangle sûr du sud, avec les soigneurs : la distance casse la chaîne. Une fois dans le triangle, Bombe à accélération (Acceleration Bomb) : ne bougez plus et n'attaquez plus. Gagnez ensuite le refuge des croix, puis écartez-vous, car un cercle explose sur chacun.", court: "Sud ; immobile ; croix ; écartés"}
+      soin: {long: "Une chaîne relie chaque DPS à un tank ou à un soigneur, pendant que le boss prépare Écorchure viscérale (Visceral Whirl). Partez du centre et allez au triangle sûr du sud, avec les tanks : la distance casse la chaîne. Une fois dans le triangle, Bombe à accélération (Acceleration Bomb) : ne bougez plus et n'attaquez plus. Gagnez ensuite le refuge des croix, puis écartez-vous, car un cercle explose sur chacun.", court: "Sud ; immobile ; croix ; écartés"}
+      dps: {long: "Une chaîne relie chaque DPS à un tank ou à un soigneur, pendant que le boss prépare Écorchure viscérale (Visceral Whirl). Partez du centre et allez tous les quatre au triangle sûr du nord : la distance casse la chaîne. Une fois dans le triangle, Bombe à accélération (Acceleration Bomb) : ne bougez plus et n'attaquez plus. Gagnez ensuite le refuge des croix, puis écartez-vous, car un cercle explose sur chacun.", court: "Nord ; immobile ; croix ; écartés"}
+
+  extreme-partage:
+    titre: "Les tanks et l'éclair dehors, les autres au centre"
+    quand: "Juste après les cercles sur chacun"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cercle, x: 29, y: 21, r: 16.8}
+        - {forme: cercle, x: 71, y: 21, r: 16.8}
+        - {forme: cercle, x: 20, y: 50, r: 10.5}
+        - {forme: cercle, x: 80, y: 50, r: 10.5}
+      surs: [{x: 50, y: 56, r: 12}]
+      roles: {tank: [[29, 21], [71, 21]], soin: [[46, 53], [54, 53]], dps: [[20, 50], [80, 50], [46, 61], [54, 61]]}
+    consignes:
+      tank: {long: "Matière sombre (Dark Matter) frappe trois fois chaque tank, alors que les PV maximum sont réduits. Allez chacun dans un coin du nord, loin des autres, avec vos plus grosses protections ; d'après un guide, l'ultime défensif (celui qui rend invincible) peut servir ici.", court: "Coins du nord, grosses protections"}
+      soin: {long: "Un cercle à partager explose sur un soigneur : tenez-vous au centre tous les deux, avec les deux DPS sans effet. Les tanks prennent trois gros coups au nord, loin de vous : soignez-les en même temps.", court: "Au centre à 4 ; soignez les tanks"}
+      dps: {long: "Avec Éclair ramifié (Forked Lightning), éloignez-vous de tout le monde, à l'est ou à l'ouest : l'éclair frappe ceux qui sont près de vous. Sans effet, allez au centre partager le cercle avec les soigneurs. Ne restez pas près des tanks, au nord.", court: "Éclair : à l'écart ; sinon, au centre"}
+
+  extreme-trou-noir:
+    titre: "Posez le trou noir, puis suivez le rayon"
+    quand: "Après le partage"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 50, y1: 8, x2: 6, y2: 60.4, largeur: 16.8}
+        - {forme: cercle, x: 11, y: 11, r: 10.5}
+      objets:
+        - {x: 11, y: 11, etiquette: "trou noir"}
+        - {x: 84, y: 62, etiquette: "arrivée"}
+      surs: [{x: 26, y: 13, r: 4}]
+      fleches: [[30, 56, 42, 66], [46, 68, 60, 68], [64, 68, 76, 66]]
+    consignes:
+      tous: {long: "Un joueur porte une marque bleue : le trou noir naîtra sous lui, grandira et tuera ceux qu'il touche. Regardez de quel côté le boss se tourne : c'est de là que part le rayon d'Éclat crépusculaire (Fractured Eventide). Le groupe se place au nord, de ce côté, derrière le rayon. Le joueur marqué va tout au bout du coin nord de ce même côté, attend que sa marque disparaisse, puis rejoint les autres. Suivez ensuite le rayon jusqu'à l'autre côté, le plus loin possible du trou noir. Big crunch suit : écartez-vous, évitez les cercles, et gardez protections et soins.", court: "Trou noir au coin nord, suivez le rayon"}
+
+  extreme-etincelle-marque:
+    titre: "Étincelle : écartés ; Marque : à deux"
+    quand: "Dans la boucle, deux fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 40.4, y1: 0, x2: 40.4, y2: 100, largeur: 21}
+        - {forme: bande, x1: 59.6, y1: 0, x2: 59.6, y2: 100, largeur: 21}
+        - {forme: bande, x1: 0, y1: 50, x2: 100, y2: 50, largeur: 21}
+      objets:
+        - {x: 40.4, y: 50, etiquette: "tour"}
+        - {x: 59.6, y: 50, etiquette: "tour"}
+      roles: {tank: [[14, 15], [86, 15]], soin: [[14, 85], [86, 85]], dps: [[22, 29], [78, 29], [22, 71], [78, 71]]}
+    consignes:
+      tank: {long: "Deux tours apparaissent côte à côte au centre : quatre joueurs dans chacune. Lisez le nom de l'attaque. Dès que les tours ont explosé, filez à deux dans votre coin, hors des lignes de feu. Étincelle de brasier (Sparking Flare) : restez dans le coin, mais écartés l'un de l'autre. Marque de brasier (Branding Flare) : serrez-vous à deux. Votre coin est au nord, avec un DPS de mêlée. Nox suit alors deux joueurs et frappe cinq fois. Marqué : attendez que le cercle s'affiche, puis courez vers le coin voisin, tous deux dans le même sens. Les autres reviennent au centre.", court: "Coin nord ; Étincelle : écartés"}
+      soin: {long: "Deux tours apparaissent côte à côte au centre : quatre joueurs dans chacune. Lisez le nom de l'attaque. Dès que les tours ont explosé, filez à deux dans votre coin, hors des lignes de feu. Étincelle de brasier (Sparking Flare) : restez dans le coin, mais écartés l'un de l'autre. Marque de brasier (Branding Flare) : serrez-vous à deux. Votre coin est au sud, avec un DPS à distance. Les deux coups se suivent de près : soignez entre les deux. Nox suit alors deux joueurs et frappe cinq fois. Marqué : attendez que le cercle s'affiche, puis courez vers le coin voisin, tous deux dans le même sens. Les autres reviennent au centre.", court: "Coin sud ; Étincelle : écartés"}
+      dps: {long: "Deux tours apparaissent côte à côte au centre : quatre joueurs dans chacune. Lisez le nom de l'attaque. Dès que les tours ont explosé, filez à deux dans votre coin, hors des lignes de feu. Étincelle de brasier (Sparking Flare) : restez dans le coin, mais écartés l'un de l'autre. Marque de brasier (Branding Flare) : serrez-vous à deux. Mêlée : coin du nord, avec un tank. À distance : coin du sud, avec un soigneur. Nox suit alors deux joueurs et frappe cinq fois. Marqué : attendez que le cercle s'affiche, puis courez vers le coin voisin, tous deux dans le même sens. Les autres reviennent au centre.", court: "Votre coin ; Étincelle : écartés"}
+
+  extreme-boucle:
+    titre: "Ce qui revient jusqu'au dernier quart"
+    quand: "Après Big crunch"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    consignes:
+      tous: {long: "La boucle reprend des attaques déjà vues, dans cet ordre : Glas (Doom) et ses deux séries de cercles, Rayon sombre (Sable Thread) avec un coup de plus, une Étincelle ou une Marque de brasier, les bulles avec les griffes et les croix, Matière sombre (Dark Matter) sur les deux tanks, puis celle des deux attaques de brasier qui n'est pas encore venue. Elle recommence jusqu'à ce qu'il reste environ un quart des PV du boss.", court: "Mêmes attaques ; 2e brasier : l'autre"}
+
+  extreme-sept-coups:
+    titre: "Sept coups sur tout le groupe"
+    quand: "Quand il reste environ un quart des PV"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    consignes:
+      tank: {long: "À environ un quart de ses PV, le boss frappe tout le groupe et le décor change. Des cercles s'affichent sous les joueurs pendant toute cette partie : bougez peu, mais bougez. Sept coups sur tout le groupe suivent, les derniers plus forts. Répartissez vos protections de groupe : la série revient plus tard.", court: "Protections de groupe, réparties"}
+      soin: {long: "À environ un quart de ses PV, le boss frappe tout le groupe et le décor change. Des cercles s'affichent sous les joueurs pendant toute cette partie : bougez peu, mais bougez. Sept coups sur tout le groupe suivent, les derniers plus forts. Boucliers avant, soins pendant, et un gros soin pour la fin. La série revient plus tard : gardez-en.", court: "Boucliers, puis soins jusqu'au 7e coup"}
+      dps: {long: "À environ un quart de ses PV, le boss frappe tout le groupe et le décor change. Des cercles s'affichent sous les joueurs pendant toute cette partie : bougez peu, mais bougez. Sept coups sur tout le groupe suivent, les derniers plus forts. Servez-vous de vos actions qui réduisent les dégâts du groupe.", court: "Évitez les cercles ; aidez à réduire"}
+
+  extreme-fissure:
+    titre: "Hors de la bande, avec l'une des trois marques"
+    quand: "Après les sept coups, et après les cônes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: bande, x1: 0, y1: 78, x2: 100, y2: 78, largeur: 29.4}
+      objets:
+        - {x: 14, y: 78, etiquette: "fissure"}
+      surs: [{x: 38, y: 29, r: 9}, {x: 62, y: 29, r: 9}, {x: 38, y: 50, r: 9}, {x: 62, y: 50, r: 9}]
+      roles: {tank: [[35, 27], [65, 27]], soin: [[35, 50], [65, 50]], dps: [[41, 31], [59, 31], [41, 52], [59, 52]]}
+    consignes:
+      tous: {long: "Une fissure s'ouvre à l'ouest, reliée au boss : le tiers de l'arène devant elle, au nord, au milieu ou au sud, va être frappé d'une large bande. Quittez-le, puis lisez les marques. Flèches rouges sur tous (Akh Rhai) : écartez-vous, puis sortez du cercle dès qu'il apparaît. Cercles sur un rôle entier (Déluge de Ténèbres, Umbral Prism) : mettez-vous à deux, avec le même partenaire que pour la Marque de brasier. Une seule marque de partage (Onde de Ténèbres, Umbral Rays) : tous ensemble. Le schéma montre les paires, avec la bande au sud, en exemple.", court: "Hors de la bande ; lisez la marque"}
+
+  extreme-cones:
+    titre: "Les cônes, avec la bande en plus"
+    quand: "Entre deux bandes, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-5.md#defi-niveau-90-patch-6-5-extreme"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: cone, x: 50, y: 8, angle: 252, ouverture: 36, rayon: 90}
+        - {forme: bande, x1: 0, y1: 50, x2: 100, y2: 50, largeur: 29.4}
+      objets:
+        - {x: 18, y: 18, etiquette: "1"}
+        - {x: 71, y: 37, etiquette: "2"}
+        - {x: 29, y: 37, etiquette: "3"}
+        - {x: 50, y: 62, etiquette: "4"}
+        - {x: 82, y: 18, etiquette: "5"}
+      surs: [{x: 40, y: 27, r: 4}]
+      fleches: [[36, 24, 24, 18]]
+    consignes:
+      tous: {long: "Cinq cônes partent du boss dans l'ordre où ils se sont affichés, et une nouvelle bande frappe en même temps un tiers de l'arène. Repérez d'abord la fissure, à l'ouest, puis tenez-vous hors de la bande, juste à côté du premier cône, et entrez dans sa place dès qu'il a frappé. Évitez aussi les cercles sous vos pieds. Touché, vous saignez : Guérison (Esuna) retire l'effet. Tout se répète ; vers 11 minutes de combat, un dernier Big bang tue tout le groupe : le boss doit tomber avant.", court: "Hors de la bande, puis dans un cône vide"}
