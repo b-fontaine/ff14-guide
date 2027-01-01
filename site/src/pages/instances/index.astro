@@ -3,6 +3,9 @@
 // neutre) vient du script de la page d'instance, d'après le profil et les coches ; sans script, toutes sont neutres.
 import Base from '../../layouts/Base.astro';
 import { instances, meta, u, type Instance } from '../../lib/site';
+import NomCache from '../../components/NomCache.astro';
+import BoutonNoms from '../../components/BoutonNoms.astro';
+import { chapitreRevelateur, libelleTitre, nombreDeNoms } from '../../lib/noms';
 import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, condition, majuscule, nomAnglais, type Difficulte } from '../../lib/instances';
 
 const FILTRES = [
@@ -58,11 +61,17 @@ const brouillon = instances.some((i) => i.brouillon);
                 <div class="instances-niv">{i.niv}<small>niveau</small></div>
                 <div>
                   <h3>
-                    <a href={u(`instances/${i.slug}/`)}>{majuscule(i.nom.fr)}</a>{' '}
-                    {nomAnglais(i.nom) && <span class="instance-en" lang="en">{nomAnglais(i.nom)}</span>}
+                    {i.titre_revelateur ? (
+                      <a href={u(`instances/${i.slug}/`)}><NomCache slug={i.slug} ch={chapitreRevelateur(i)} neutre={libelleTitre(i)}>{majuscule(i.nom.fr)}{' '}{nomAnglais(i.nom) && <span class="instance-en" lang="en">{nomAnglais(i.nom)}</span>}</NomCache></a>
+                    ) : (
+                      <>
+                        <a href={u(`instances/${i.slug}/`)}>{majuscule(i.nom.fr)}</a>{' '}
+                        {nomAnglais(i.nom) && <span class="instance-en" lang="en">{nomAnglais(i.nom)}</span>}
+                      </>
+                    )}
                     {i.brouillon && <span class="instances-brouillon">brouillon</span>}
                   </h3>
-                  <p>{LIBELLE_TYPE[i.type]} · {joueurs(i)}</p>
+                  <p>{LIBELLE_TYPE[i.type]} · {joueurs(i)}{i.titre_revelateur && <> · <BoutonNoms slug={i.slug} ch={chapitreRevelateur(i)} nombre={nombreDeNoms(i)} /></>}</p>
                 </div>
                 <ul class="instances-diffs" role="list" aria-label="Difficultés">
                   {i.difficultes.map((d) => (

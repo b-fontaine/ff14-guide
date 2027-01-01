@@ -7,7 +7,8 @@ import ProfilForm from '../components/ProfilForm.astro';
 // Alias défini dans astro.config.mjs : composant vide quand le compte n'est pas activé.
 import CompteEntete from '@compte/entete';
 import { COMPTE_ACTIF } from '../lib/compte';
-import { NOM_SITE, meta, u, dateFr, instances } from '../lib/site';
+import { NOM_SITE, MARQUES, meta, u, dateFr, instances } from '../lib/site';
+import ScriptNoms from '../components/ScriptNoms.astro';
 
 interface Props {
   titre: string;
@@ -323,5 +324,6 @@ const titreComplet = page === 'accueil' ? `${NOM_SITE} — guide de Final Fantas
       appliquerFaits();
       if (document.querySelector('[data-fait], [data-fait-cible], [data-fait-id]')) void coches.synchroniser();
     </script>
+    {MARQUES.length > 0 && <ScriptNoms />}
   </body>
 </html>
