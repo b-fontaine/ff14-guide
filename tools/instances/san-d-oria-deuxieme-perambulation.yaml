@@ -1,0 +1,645 @@
+# San d'Oria - La deuxième perambulation : raid en alliance de Dawntrail, 24 joueurs en trois équipes de 8,
+# niveau 100, niveau d'objet 725. Deuxième raid de la série Échos de Vana'diel. Une seule version : clé `normal`.
+# Sources : sources/game/instances-san-d-oria-deuxieme-perambulation.md (sandoria-noms, -mission, -deblocage, -patchs,
+# -salles, -passages, -kirin, -ultima-omega, -kamlanaut, -dernier-boss, -limites).
+# Noms des boss : les objectifs du jeu ne nomment que des lieux ; les noms viennent de la page officielle de la mission.
+# SPOILER : le dernier boss est marqué `revelateur`. Ne pas citer son nom dans les textes ni dans un identifiant.
+# Salles : déduites des objectifs et des cartes ([?]). Troisième boss : carte de la seconde partie du combat,
+# donc pas de schéma pour la première, qui se joue sur un disque plus grand.
+# Pas de `trajet` (une carte par lieu) ni de consigne par équipe (aucune source ne répartit A, B et C).
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,22 % par mètre ; côté 9 = 1,085 %).
+# Tailles lues dans la feuille Action ; côtés, sens et cases sont des exemples.
+brouillon: true
+slug: san-d-oria-deuxieme-perambulation
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1058
+    deblocage:
+      - texte: "Raid facultatif. Il faut avoir fini l'épopée de base de Dawntrail (quête « Le sentier de l'aurore », Dawntrail), puis suivre dans l'ordre les quêtes de la série Échos de Vana'diel, avec son premier raid, jusqu'à « Jeuno »."
+        fiab: O
+        source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-deblocage"
+      - {quete: 70862}
+      - texte: "Niveau 100 et niveau d'objet moyen de 725 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe."
+        fiab: O
+        source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-mission"
+    boss:
+      - id: ronfaure
+        passage: true
+        nom: {fr: "le Ronfaure", en: "Ronfaure"}
+        salle: {x: 50.1, y: 50.8, cote: 13, carte: "z6r2/02"}
+        phases: [essentiel-raid, ronfaure]
+      - id: kirin
+        nom: {fr: "Faithbound Kirin", en: "Faithbound Kirin"}
+        salle: {x: 50.0, y: 41.9, cote: 8, carte: "z6r2/03"}
+        parties:
+          - titre: "Première partie : les bras, puis un gardien"
+            phases: [kirin-lignes, kirin-enigme, kirin-byakko, kirin-genbu, kirin-suzaku, kirin-seiryu]
+          - titre: "Ensuite : les frappes qui s'enchaînent"
+            phases: [kirin-tournoiement, kirin-frappe, kirin-combos, kirin-prise]
+      - id: pont-d-aeronef
+        passage: true
+        nom: {fr: "le pont d'aéronef", en: "Armada Airship"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z6r2/05"}
+        phases: [detectors]
+      - id: ultima-omega
+        nom: {fr: "Ultima, the Feared et Omega, the One", en: "Ultima, the Feared and Omega, the One"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z6r2/06"}
+        parties:
+          - titre: "Premier pont"
+            phases: [uo-deux, uo-salves, uo-rayon, uo-missiles, uo-ecran, uo-tir, uo-saut]
+          - titre: "Second pont"
+            phases: [uo-choc, uo-rayon, uo-tir, uo-ecran, uo-bombes, uo-missiles, uo-milieu]
+      - id: qufim
+        passage: true
+        nom: {fr: "Qufim", en: "Qufim"}
+        salle: {x: 50.3, y: 50.1, cote: 15, carte: "z6r2/08"}
+        phases: [qufim]
+      - id: kamlanaut
+        nom: {fr: "Kam'lanaut", en: "Kam'lanaut"}
+        salle: {x: 50.0, y: 50.0, cote: 9, carte: "z6r2/13"}
+        parties:
+          - titre: "Première partie : le grand disque"
+            phases: [kam-magilame, kam-coup, kam-epees, kam-roue, kam-union]
+          - titre: "Seconde partie : les trois avancées"
+            phases: [kam-cristaux, kam-doubles, kam-bouclier, kam-coup-avancee, kam-trois, kam-six, kam-derniere-avancee]
+      - id: dernier
+        nom: {fr: "Eald'narche", en: "Eald'narche"}
+        revelateur: true
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z6r2/11"}
+        parties:
+          - titre: "Première partie"
+            phases: [fin-cartes, fin-cascade, fin-vortex, fin-coin, fin-courant, fin-javelot, fin-dalles]
+          - titre: "Seconde partie : une case en moins"
+            phases: [fin-echange, fin-captif, fin-triade-centre, fin-triade-sol, fin-double-courant, fin-cartes, fin-coin, fin-javelot]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune. Vous êtes donc le tank de la vôtre : plusieurs attaques visent les trois tanks à la fois. Quatre combats de boss, avec des groupes d'ennemis avant les trois premiers.", court: "Un tank par équipe, trois en tout"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Quatre combats de boss, avec des groupes d'ennemis avant les trois premiers.", court: "Votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Quatre combats de boss, avec des groupes d'ennemis avant les trois premiers.", court: "Restez avec le groupe"}
+
+  # --- Ronfaure
+  ronfaure:
+    titre: "Les premiers ennemis"
+    quand: "Jusqu'au Pic de Horlais"
+    fiab: R
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-passages"
+    consignes:
+      tank: {long: "Rassemblez les ennemis. Danse de combat (Battle Dance) blesse tout le monde. Jaggedy-Eared Jack tourne un large éventail, Nuage de poussière (Dust Cloud), vers un joueur au hasard : sortez-en.", court: "Rassemblez ; sortez de l'éventail"}
+      soin: {long: "Danse de combat (Battle Dance) blesse tout le monde, parfois trois fois de suite. Jaggedy-Eared Jack tourne un large éventail, Nuage de poussière (Dust Cloud), vers un joueur au hasard : sortez-en.", court: "Soin de groupe ; hors de l'éventail"}
+      dps: {long: "Des ennemis en nombre : servez-vous de vos attaques de zone. Jaggedy-Eared Jack tourne un large éventail, Nuage de poussière (Dust Cloud), vers un joueur au hasard : sortez-en.", court: "Attaques de zone ; hors de l'éventail"}
+
+  # --- Kirin
+  kirin-lignes:
+    titre: "Il frappe, puis ses bras l'imitent"
+    quand: "Dès le début, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 18, y1: 15, x2: 18, y2: 85, largeur: 39}
+        - {forme: bande, x1: 82, y1: 15, x2: 82, y2: 85, largeur: 39}
+      surs:
+        - {x: 50, y: 30, r: 6}
+        - {x: 50, y: 70, r: 6}
+      fleches: [[30, 30, 42, 30], [70, 30, 58, 30]]
+    consignes:
+      tous: {long: "OmniPierre IV (Stonega IV) blesse tout le raid. Puis Création manuelle (Wrought Arms) fait apparaître deux grands bras, à l'ouest et à l'est. Avec Double frappe (Synchronized Strike), Kirin trace deux lignes côte à côte sous lui : écartez-vous. Aussitôt après, les bras frappent tout le côté ouest et tout le côté est : revenez au milieu. La seconde fois, les lignes de Kirin vont d'est en ouest, mais celles des bras ne changent pas : attendez au nord ou au sud de lui, dans la colonne du milieu. (Schéma : le second temps, quand les bras frappent.)", court: "Hors des lignes, puis au milieu"}
+
+  kirin-enigme:
+    titre: "La queue ou la gueule en feu"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    consignes:
+      tous: {long: "Énigme écarlate (Crimson Riddle) frappe la moitié de l'arène, sans rien dessiner au sol. Kirin se tourne et donne le signe lui-même. Sa queue rougeoie : il frappe derrière lui, passez devant. Du feu s'amasse dans sa gueule : il frappe devant lui, passez derrière. Les deux peuvent se suivre : restez près de lui pour n'avoir qu'un pas à faire.", court: "Queue : devant lui. Gueule : derrière"}
+
+  kirin-byakko:
+    titre: "Si Byakko arrive : la charge"
+    quand: "Gardien tiré au sort"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 15, x2: 50, y2: 85, largeur: 15}
+        - {forme: cercle, x: 50, y: 82, r: 24.4}
+      surs:
+        - {x: 33, y: 32, r: 6}
+        - {x: 67, y: 32, r: 6}
+      objets:
+        - {x: 50, y: 13, etiquette: "départ"}
+      fleches: [[50, 22, 50, 62]]
+    consignes:
+      tous: {long: "Avènement cardinal (Summon Shijin) appelle un gardien parmi quatre ; vous n'en verrez que deux au plus par combat, d'après le wiki. Byakko : huit panneaux entourent l'arène, et son bord devient dangereux. Il saute sur un panneau, traverse l'arène en ligne droite, puis frappe un grand cercle à l'arrivée. Mettez-vous à côté de la ligne, du côté d'où il part. Il recommence trois fois ; en même temps, Kirin pose des cercles sous des joueurs : bougez.", court: "Côté départ, à côté de la ligne"}
+
+  kirin-genbu:
+    titre: "Si Genbu arrive : les geysers"
+    quand: "Gardien tiré au sort"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    consignes:
+      tous: {long: "Choc sismique (Shattering Stomp) blesse tout le monde et ouvre deux fissures bleues. Des geysers jaillissent le long de l'une, puis de l'autre, chacun avec un cercle autour. Attendez loin de la première, puis passez là où elle vient de jaillir. Ensuite Genbu retombe : sortez du cercle dessiné au sol, puis revenez-y tout de suite, car tout le reste de l'arène est frappé.", court: "Loin des geysers ; dehors, puis dedans"}
+
+  kirin-suzaku:
+    titre: "Si Suzaku arrive : les boules de feu"
+    quand: "Gardien tiré au sort"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    consignes:
+      tous: {long: "L'arène devient un carré bordé de feu. Suzaku traverse le milieu en une large ligne, pendant que des boules de feu éclatent en grands cercles. La première fois, deux boules d'un seul côté : allez du côté sans boule, hors de la ligne du milieu. La seconde fois, cinq boules : il ne reste qu'un coin libre, du côté où il y en a le moins. Plusieurs joueurs portent alors un cercle : dès que les boules ont éclaté, écartez-vous les uns des autres.", court: "Le côté sans boule, puis écartez-vous"}
+
+  kirin-seiryu:
+    titre: "Si Seiryu arrive : la ligne qui tourne"
+    quand: "Gardien tiré au sort"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    consignes:
+      tous: {long: "Seiryu se pose au bord et tire une large ligne qui va balayer l'arène : des flèches montrent le sens. Mettez-vous du côté que la ligne quitte. La seconde fois, Double incantation (Double Cast) pose des cercles sous des joueurs et en accroche à d'autres : bougez, puis écartez-vous si vous en portez un. Énigme écarlate (Crimson Riddle) peut s'y ajouter : regardez la queue et la gueule de Kirin.", court: "À l'opposé du sens des flèches"}
+
+  kirin-tournoiement:
+    titre: "Loin de lui, puis collé à lui"
+    quand: "Après le gardien, les bras reviennent"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 17, r_ext: 36.5}
+      surs:
+        - {x: 50, y: 61, r: 5}
+      fleches: [[73, 50, 62, 50], [27, 50, 38, 50]]
+    consignes:
+      tous: {long: "Poing tournant (Wringer) : un cercle autour de Kirin, écartez-vous. Ses deux bras répondent par un anneau qui couvre tout le reste : rentrez aussitôt dans la zone qu'il vient de frapper.", court: "Dehors, puis dedans tout de suite"}
+
+  kirin-frappe:
+    titre: "Le bras relié : partir à l'opposé"
+    quand: "Après le gardien"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 17, y: 50, r: 36}
+      surs:
+        - {x: 74, y: 50, r: 7}
+      objets:
+        - {x: 17, y: 50, etiquette: "bras"}
+    consignes:
+      tous: {long: "Frappe droite ou gauche (Striking Right / Left) : Kirin frappe un cercle de ce côté de lui et se relie à un seul de ses bras. Ce bras frappe ensuite un cercle énorme, qui dépasse le milieu de l'arène. Regardez où va le lien et partez à l'opposé, sans passer dans le premier cercle. (Schéma : le bras de l'ouest, par exemple.)", court: "À l'opposé du bras relié"}
+
+  kirin-combos:
+    titre: "Deux dessins rouges, trois temps"
+    quand: "Ensuite, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    consignes:
+      tous: {long: "Kirin montre en rouge ses deux prochaines frappes, sans les lancer. Retenez-les dans l'ordre. Temps 1 : la première. Temps 2 : la seconde, avec la réponse des bras à la première. Temps 3 : la réponse des bras à la seconde. Les réponses sont toujours les mêmes. Cercle sous lui : anneau, il faut être près de lui. Lignes : côtés ouest et est, il faut être au milieu. Cercle de côté : très grand cercle autour du bras relié, il faut être loin de ce bras. Exemple, cercle puis lignes : loin de lui ; puis près de lui, à côté des lignes ; puis au milieu.", court: "Retenez les 2 frappes, puis leurs échos"}
+
+  kirin-prise:
+    titre: "Les quatre tours et les deux bras"
+    quand: "Une fois, au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kirin"
+    consignes:
+      tank: {long: "Grosse tempête de sable (Mighty Grip) réduit l'arène à un petit rectangle. Quatre tours apparaissent : Alxaal, qui se bat à vos côtés, en prend une, et les trois tanks prennent chacun une des trois autres, avec une action défensive. D'après un guide, une tour vide tue tout le raid. Détruisez ensuite les deux bras avant la fin de Kirin transfiguré (Kirin Captivator), trente secondes d'incantation, sinon tout le monde meurt.", court: "Une tour par tank, puis les deux bras"}
+      soin: {long: "Grosse tempête de sable (Mighty Grip) réduit l'arène à un petit rectangle. N'entrez pas dans les quatre tours : elles sont pour les tanks et pour Alxaal, qui se bat à vos côtés. Préparez un gros soin sur votre tank. Le raid doit ensuite détruire les deux bras avant la fin de Kirin transfiguré (Kirin Captivator) ; pendant ce temps, tout le monde prend des dégâts réguliers, d'après le wiki.", court: "Pas dans les tours ; soignez le tank"}
+      dps: {long: "Grosse tempête de sable (Mighty Grip) réduit l'arène à un petit rectangle. N'entrez pas dans les quatre tours : elles sont pour les tanks et pour Alxaal, qui se bat à vos côtés. Détruisez les deux bras (Chiseled Arm) avant la fin de Kirin transfiguré (Kirin Captivator), trente secondes d'incantation : sinon, tout le raid meurt.", court: "Pas dans les tours ; tuez les deux bras"}
+
+  # --- Pont d'aéronef II
+  detectors:
+    titre: "Les lignes et les éventails"
+    quand: "Avant le deuxième boss"
+    fiab: R
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-passages"
+    consignes:
+      tank: {long: "Les petits Detector tirent de longues lignes vers des joueurs au hasard, les grands un large éventail, Électroswing (Electroswipe). Regardez lesquels se dessinent en premier et passez là où ils viennent de frapper. D'après un guide, Interjection (Interject) peut couper l'éventail.", court: "Là où ça vient de frapper"}
+      soin: {long: "Les petits Detector tirent de longues lignes vers des joueurs au hasard, les grands un large éventail, Électroswing (Electroswipe). Regardez lesquels se dessinent en premier et passez là où ils viennent de frapper.", court: "Là où ça vient de frapper"}
+      dps: {long: "Les petits Detector tirent de longues lignes vers des joueurs au hasard, les grands un large éventail, Électroswing (Electroswipe). Regardez lesquels se dessinent en premier et passez là où ils viennent de frapper. D'après un guide, l'éventail peut être interrompu : Écorche-tête (Head Graze) pour les tireurs.", court: "Là où ça vient de frapper"}
+
+  # --- Ultima et Omega
+  uo-deux:
+    titre: "Deux boss en même temps"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    consignes:
+      tank: {long: "Ultima reste hors du pont, sur un côté (l'est, d'après le wiki) ; Omega se bat au milieu. Il faut un tank sur chacun : d'après un guide, aucun des deux ne doit rester libre. Peu importe lequel baisse, leurs points de vie s'égalisent. Fuite d'ions (Ion Efflux) blesse tout le raid, puis Antimatière (Antimatter) vise les tanks : action défensive.", court: "Un tank sur chacun ; défense"}
+      soin: {long: "Ultima reste hors du pont, sur un côté (l'est, d'après le wiki) ; Omega se bat au milieu. Leurs points de vie s'égalisent. Fuite d'ions (Ion Efflux) blesse tout le raid, puis Antimatière (Antimatter) frappe fort les tanks juste après : remontez-les vite. D'après le wiki, tomber du pont à l'est ou à l'ouest tue.", court: "Soin de groupe, puis les tanks"}
+      dps: {long: "Ultima reste hors du pont, sur un côté (l'est, d'après le wiki) ; Omega se bat au milieu. Frappez celui que vous voulez : leurs points de vie s'égalisent. D'après le wiki, tomber du pont à l'est ou à l'ouest tue.", court: "Frappez l'un ou l'autre"}
+
+  uo-salves:
+    titre: "Les orbes, puis devant et derrière"
+    quand: "Dès le début, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    consignes:
+      tous: {long: "Orbe d'énergie (Energy Orb) : trois cercles apparaissent au bord du pont, côte à côte. Ils vont tirer tout droit : quittez cette bande. En même temps, Omega annonce en bleu deux moitiés du pont. Salve avant arrière (Fore-to-aft Fire) frappe devant lui, puis derrière ; Salve arrière avant (Aft-to-fore Fire) fait l'inverse. Commencez du côté frappé en second, tout près de lui, puis traversez.", court: "Hors des orbes ; 2e moitié, puis 1re"}
+
+  uo-rayon:
+    titre: "Attiré vers Ultima"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    schema:
+      boss: {x: 84, y: 50}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 35.3, x2: 74.4, y2: 35.3, largeur: 29.3}
+      surs:
+        - {x: 32, y: 65, r: 6}
+      fleches: [[40, 65, 66, 65]]
+    consignes:
+      tous: {long: "Rayon tracteur (Tractor Beam) : de grandes flèches couvrent le pont et vous tirent vers Ultima. Courez au bord opposé, là d'où partent les flèches, sans tomber. Un aéronef arrive au-dessus d'une moitié du pont et l'écrase : choisissez l'autre moitié. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent l'attraction. Juste après, plusieurs joueurs portent un cercle : écartez-vous. (Schéma : aéronef au nord, par exemple.)", court: "Bord opposé, moitié sans aéronef"}
+
+  uo-missiles:
+    titre: "Trois dessins rouges à retenir"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    consignes:
+      tous: {long: "Missiles sol-sol (Surface Missile) : des rectangles rouges s'allument trois fois de suite, puis frappent dans le même ordre. Repérez où c'est libre à chaque fois et suivez ce chemin. Des orbes se chargent au bord pendant ce temps : finissez hors de leurs bandes. Plusieurs joueurs portent ensuite un cercle : écartez-vous.", court: "3 dessins à suivre, puis écartez-vous"}
+
+  uo-ecran:
+    titre: "Le rayon qui rebondit"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    consignes:
+      tous: {long: "Écran Mana (Mana Screen) pose un panneau en biais sur le pont. Le rayon des orbes le traverse et rebondit dessus à angle droit : il frappe donc sa bande, puis une seconde. Suivez-le des yeux depuis les orbes et tenez-vous hors des deux. Sur le second pont, il y a trois panneaux : le rayon rebondit de l'un à l'autre, et l'un des trois ne sert à rien ; juste après, plusieurs joueurs portent un cercle : écartez-vous.", court: "Hors du rayon et de son rebond"}
+
+  uo-tir:
+    titre: "Le cercle décalé"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    consignes:
+      tous: {long: "Tir préventif (Trajectory Projection) : si vous êtes marqué, un cercle rouge se montre un peu à côté de vous. Écartez-vous des autres ; d'après un guide, allez plutôt vers un bord, sans tomber. Un compte à rebours de 5 secondes démarre : à zéro, courez à l'opposé du côté où le cercle se montre. Si vous n'êtes pas marqué, laissez de la place aux autres.", court: "À zéro, courez à l'opposé du cercle"}
+
+  uo-saut:
+    titre: "Sauter sur l'autre aéronef"
+    quand: "Une fois, au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    schema:
+      dangers:
+        - {forme: bande, x1: 68.3, y1: 20.7, x2: 68.3, y2: 79.3, largeur: 12.2}
+      objets:
+        - {x: 84, y: 50, etiquette: "Ultima"}
+      surs:
+        - {x: 29, y: 50, r: 4}
+      fleches: [[61, 50, 37, 50]]
+    consignes:
+      tous: {long: "Champ tracteur (Tractor Field) : Ultima attire tout le monde et vous étourdit un instant. Il faut traverser tout le pont jusqu'à la ligne verte, à l'autre bout : elle vous fait sauter sur l'aéronef d'en dessous. Derrière vous, le feu gagne le pont et tue ceux qui restent. Ne courez pas dans les cercles : attendez que les premiers éclatent, avancez entre les suivants, et laissez éclater la dernière rangée avant la ligne verte. Sprint aide.", court: "Entre les cercles, jusqu'à la ligne"}
+
+  uo-choc:
+    titre: "Le choc au centre"
+    quand: "En arrivant sur le second pont"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    consignes:
+      tank: {long: "Casse-citadelle (Citadel Buster) blesse très fort tout le raid : action défensive. Aussitôt après, Omega retombe au centre, et ses dégâts sont d'autant plus forts qu'on est près : allez vers un bord, sans tomber.", court: "Défense, puis loin du centre"}
+      soin: {long: "Casse-citadelle (Citadel Buster) blesse très fort tout le raid : protégez-le avant, soignez aussitôt après. Omega retombe ensuite au centre, et ses dégâts sont d'autant plus forts qu'on est près : allez vers un bord, sans tomber.", court: "Gros soin vite, puis loin du centre"}
+      dps: {long: "Casse-citadelle (Citadel Buster) blesse très fort tout le raid. Aussitôt après, Omega retombe au centre, et ses dégâts sont d'autant plus forts qu'on est près : allez vers un bord, sans tomber.", court: "Loin du centre, sans tomber"}
+
+  uo-bombes:
+    titre: "Quatre bombes, une par coin"
+    quand: "Second pont"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    schema:
+      dangers:
+        - {forme: cercle, x: 32, y: 28, r: 14}
+      surs:
+        - {x: 67, y: 72, r: 6}
+      objets:
+        - {x: 32, y: 28, etiquette: "1"}
+        - {x: 68, y: 28, etiquette: "2"}
+        - {x: 68, y: 72, etiquette: "3"}
+        - {x: 32, y: 72, etiquette: "4"}
+      fleches: [[60, 76, 40, 76]]
+    consignes:
+      tous: {long: "Bombe chimique (Chemical Bomb) : quatre bombes tombent l'une après l'autre, près de chaque coin, en tournant dans un sens. Plus on est près, plus ça fait mal. Partez du coin opposé à la première et tournez avec elles, toujours à l'opposé de celle qui tombe. (Schéma : la première au nord-ouest, par exemple.)", court: "Toujours à l'opposé de la bombe"}
+
+  uo-milieu:
+    titre: "La bande du milieu"
+    quand: "Second pont"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-ultima-omega"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 30.5, x2: 74.4, y2: 30.5, largeur: 19.5}
+        - {forme: bande, x1: 25.6, y1: 69.5, x2: 74.4, y2: 69.5, largeur: 19.5}
+      surs:
+        - {x: 40, y: 55, r: 4}
+      fleches: [[40, 54, 40, 44]]
+    consignes:
+      tous: {long: "Les orbes se chargent au nord et au sud : seule la bande du milieu reste libre. Omega, au centre, y ajoute ses deux moitiés annoncées en bleu. Restez tout près de lui, du côté frappé en second, puis traversez sans quitter la bande. (Schéma : moitié nord d'abord, par exemple.)", court: "Bande du milieu, puis traversez"}
+
+  # --- Qufim
+  qufim:
+    titre: "L'attraction, puis le géant"
+    quand: "Avant le troisième boss"
+    fiab: R
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-passages"
+    consignes:
+      tank: {long: "Rassemblez les ennemis. Le Kraken attire tout le monde avec Succion (Sucker), puis frappe un cercle autour de lui : éloignez-vous aussitôt. Ensuite, Alkyoneus et deux géants : sortez du large éventail et des cercles. D'après un guide, Destro-frappes (Mighty Strikes) d'Alkyoneus peut être interrompu : Interjection (Interject).", court: "Loin du Kraken ; coupez Destro-frappes"}
+      soin: {long: "Le Kraken attire tout le monde avec Succion (Sucker), puis frappe un cercle autour de lui : éloignez-vous aussitôt. Ensuite, Alkyoneus et deux géants : Rugissement de choc (Impact Roar) blesse tout le raid ; sortez du large éventail et des cercles.", court: "Loin du Kraken ; soin après le cri"}
+      dps: {long: "Le Kraken attire tout le monde avec Succion (Sucker), puis frappe un cercle autour de lui : éloignez-vous aussitôt. Ensuite, Alkyoneus et deux géants : sortez du large éventail et des cercles. D'après un guide, Destro-frappes (Mighty Strikes) d'Alkyoneus peut être interrompu : Écorche-tête (Head Graze) pour les tireurs.", court: "Loin du Kraken, puis hors des zones"}
+
+  # --- Kam'lanaut
+  kam-magilame:
+    titre: "Retenir les deux couleurs"
+    quand: "Dès le début, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tous: {long: "Lame spirituelle (Enspirited Swordplay) blesse tout le raid. Champ de bataille (Proving Ground) laisse sous le boss une flaque qui fait saigner : n'y marchez pas. Magilame (Elemental Blade) : deux anneaux de couleur descendent autour de lui. Retenez-les : rouge, le feu ; bleu, l'eau ; vert, le vent ; brun, la terre ; blanc, la glace ; violet, la foudre. Puis six éventails ou six lignes croisées se dessinent, un par élément, et les deux couleurs annoncées s'élargissent beaucoup. Placez-vous entre deux couleurs qui n'ont pas été annoncées.", court: "Loin des 2 couleurs annoncées"}
+
+  kam-coup:
+    titre: "La ligne sur les tanks"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tank: {long: "Coup puissant (Princely Blow) : une ligne frappe chacun des trois tanks et le projette en arrière. Écartez-vous les uns des autres, tournez la ligne loin du groupe et servez-vous d'une action défensive. Portée de bras (Arm's Length) annule la projection ; d'après un guide, mieux vaut peut-être la garder pour plus tard.", court: "Ligne loin du groupe, défense"}
+      soin: {long: "Coup puissant (Princely Blow) : une ligne frappe chacun des trois tanks et le projette en arrière. Ne restez ni devant ni derrière un tank, et préparez un soin.", court: "Hors de la ligne ; soignez le tank"}
+      dps: {long: "Coup puissant (Princely Blow) : une ligne frappe chacun des trois tanks et le projette en arrière. Ne restez ni devant ni derrière un tank.", court: "Ni devant ni derrière un tank"}
+
+  kam-epees:
+    titre: "Derrière une épée"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tous: {long: "Lame de lumière (Light Blade) coupe l'arène d'une ligne qui passe par le boss : écartez-vous. Des épées apparaissent sur cette ligne, et chacune va tirer tout droit, là où sa pointe regarde. Mettez-vous derrière l'une d'elles, du côté où aucune pointe ne vise.", court: "Derrière une épée, jamais devant"}
+
+  kam-roue:
+    titre: "Le cercle, puis la moitié devant lui"
+    quand: "Après les épées"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tous: {long: "Grande roue (Great Wheel) : un cercle autour du boss, éloignez-vous. Pendant ce temps il se tourne, puis frappe toute la moitié de l'arène devant lui, sans incantation. Passez dans son dos. Le cercle au sol sous la cible montre où il regarde.", court: "Dehors, puis dans son dos"}
+
+  kam-union:
+    titre: "L'arène change, puis de gros dégâts"
+    quand: "Une fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tank: {long: "Invocation du cristal (Esoteric Scrivening) vous immobilise et transforme l'arène : plus petite, avec trois avancées. Désormais, on peut tomber, et tomber tue. Puis Union transcendante (Transcendent Union) : une suite de coups sur tout le raid, et un dernier bien plus fort. Servez-vous des protections de groupe.", court: "Protections pour le dernier coup"}
+      soin: {long: "Invocation du cristal (Esoteric Scrivening) vous immobilise et transforme l'arène : plus petite, avec trois avancées. Désormais, on peut tomber, et tomber tue. Puis Union transcendante (Transcendent Union) : une suite de coups sur tout le raid, et un dernier bien plus fort. Gardez vos gros soins et vos boucliers pour ce moment.", court: "Gros soins, surtout au dernier coup"}
+      dps: {long: "Invocation du cristal (Esoteric Scrivening) vous immobilise et transforme l'arène : plus petite, avec trois avancées. Désormais, on peut tomber, et tomber tue. Puis Union transcendante (Transcendent Union) : une suite de coups sur tout le raid, et un dernier bien plus fort. Si votre job réduit les dégâts du groupe, c'est le moment.", court: "Réduisez les dégâts si vous pouvez"}
+
+  kam-cristaux:
+    titre: "Les anneaux réveillent les cristaux"
+    quand: "Après le changement d'arène"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tous: {long: "Les trois avancées deviennent dangereuses : restez sur le rond central. Trois cristaux apparaissent, chacun d'un élément. Des anneaux de couleur partent du boss, l'un après l'autre : eux ne blessent pas. Mais quand un anneau touche le cristal de sa couleur, ce cristal éclate très largement. Éloignez-vous-en, puis regardez la couleur suivante. Au troisième, plusieurs joueurs portent un cercle : écartez-vous.", court: "Loin du cristal couleur de l'anneau"}
+
+  kam-doubles:
+    titre: "Les doubles : entre deux axes"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 7, x2: 50, y2: 71.7, largeur: 14.1}
+        - {forme: bande, x1: 87.2, y1: 71.5, x2: 31.2, y2: 39.2, largeur: 14.1}
+        - {forme: bande, x1: 12.8, y1: 71.5, x2: 68.8, y2: 39.2, largeur: 14.1}
+      surs:
+        - {x: 59.3, y: 33.9, r: 2}
+        - {x: 68.5, y: 50, r: 2}
+        - {x: 59.3, y: 66.1, r: 2}
+        - {x: 40.7, y: 66.1, r: 2}
+        - {x: 31.5, y: 50, r: 2}
+        - {x: 40.7, y: 33.9, r: 2}
+    consignes:
+      tous: {long: "Facette nitescente (Illumed Facet) : des doubles du boss apparaissent, et chacun tire une large ligne dans l'axe d'une avancée, devant et derrière lui. Allez au bord du rond central, entre deux axes : choisissez un double, et décalez-vous franchement sur son côté. Restez près du bord sans tomber : au centre, toutes les lignes se croisent.", court: "Au bord, entre deux lignes"}
+
+  kam-bouclier:
+    titre: "Projeté vers une avancée"
+    quand: "Juste après les doubles"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    schema:
+      boss: {x: 50, y: 50}
+      surs:
+        - {x: 50, y: 40, r: 4}
+        - {x: 58.7, y: 55, r: 4}
+        - {x: 41.3, y: 55, r: 4}
+      fleches: [[50, 33, 50, 15], [64.7, 58.5, 80.3, 67.5], [35.3, 58.5, 19.7, 67.5]]
+    consignes:
+      tous: {long: "Coup du bouclier (Shield Bash) projette tout le monde depuis le centre. Attendez la fin des lignes des doubles, puis placez-vous entre le boss et une des trois avancées : vous finirez dessus. Ailleurs, vous tombez et vous mourez. D'après le wiki, le bout des avancées reste dangereux. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la projection. Ensuite, Bannissement IV (Empyreal Banish IV) marque un joueur : rejoignez-le pour partager les dégâts.", court: "Dos à une avancée, puis ensemble"}
+
+  kam-coup-avancee:
+    titre: "Un tank par avancée"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 7, largeur: 10.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 87.2, y2: 71.5, largeur: 10.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 12.8, y2: 71.5, largeur: 10.9}
+      surs:
+        - {x: 50, y: 66, r: 4}
+      roles: {tank: [[50, 36], [62.1, 57], [37.9, 57]]}
+    consignes:
+      tank: {long: "Coup puissant (Princely Blow) revient, et la projection peut vous faire tomber. Prenez chacun une avancée différente : mettez-vous entre le boss et elle, avec une action défensive. Portée de bras (Arm's Length) annule la projection, mais écartez-vous quand même les uns des autres.", court: "Chacun son avancée, avec défense"}
+      soin: {long: "Coup puissant (Princely Blow) revient : chaque tank se met devant une avancée différente pour ne pas tomber. Laissez-leur ces trois axes, tenez-vous entre deux, et préparez un soin.", court: "Laissez les 3 avancées aux tanks"}
+      dps: {long: "Coup puissant (Princely Blow) revient : chaque tank se met devant une avancée différente pour ne pas tomber. Laissez-leur ces trois axes et tenez-vous entre deux.", court: "Laissez les 3 avancées aux tanks"}
+
+  kam-trois:
+    titre: "Trois couleurs, puis deux attaques à la fois"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tous: {long: "Magilame (Elemental Blade) annonce maintenant trois couleurs : il reste très peu de place libre, parfois une seule part. Cherchez deux éléments voisins qui n'ont pas été annoncés. Les autres attaques reviennent par deux. Lame de lumière (Light Blade) : derrière une épée, et écartés, car plusieurs joueurs portent un cercle. Grande roue (Great Wheel) : groupés sur le joueur marqué, mais dans le dos du boss.", court: "Écartés aux épées, groupés à la roue"}
+
+  kam-six:
+    titre: "Six cristaux, deux anneaux à la fois"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    consignes:
+      tous: {long: "Les avancées redeviennent dangereuses et six cristaux apparaissent. Deux anneaux partent ensemble : deux cristaux éclatent donc en même temps. Repérez ces deux couleurs et allez là où aucun des deux cristaux n'arrive. Recommencez à chaque vague. D'après un guide, la ligne aux épées revient avant la dernière vague, avec des cercles sur des joueurs : écartez-vous, sans cesser de regarder les couleurs.", court: "Loin des 2 cristaux, à chaque vague"}
+
+  kam-derniere-avancee:
+    titre: "Une seule avancée libre"
+    quand: "Fin du cycle"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-kamlanaut"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 7, x2: 50, y2: 71.7, largeur: 14.1}
+        - {forme: bande, x1: 87.2, y1: 71.5, x2: 31.2, y2: 39.2, largeur: 14.1}
+      surs:
+        - {x: 37, y: 57.5, r: 3.5}
+      fleches: [[33, 60, 18, 68.5]]
+    consignes:
+      tous: {long: "Cette fois, deux doubles seulement, pendant que le boss prépare Coup du bouclier (Shield Bash). Leurs deux lignes couvrent deux avancées et se croisent sous lui. Mettez-vous devant la troisième avancée, hors des deux lignes : la projection vous y pousse sans danger. (Schéma : avancée du sud-ouest libre, par exemple.)", court: "Devant l'avancée sans double"}
+
+  # --- dernier boss (nom masqué)
+  fin-cartes:
+    titre: "Lire la forme des cartes"
+    quand: "Dès le début, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tous: {long: "Fronde de Cronos (Cronos Sling) : les cartes du boss tournent autour de lui. En forme d'œuf, un peu bombées : il frappe un cercle autour de lui, éloignez-vous. En cylindre bien droit : il frappe tout sauf ce cercle, collez-vous à lui. Ensuite, les cartes se rangent toutes d'un côté : cette moitié de l'arène est frappée, passez de l'autre. Fiez-vous au boss, pas au sol : s'il est tourné, la moitié l'est aussi. On peut tomber de l'arène.", court: "Œuf : loin. Cylindre : près. Puis côté"}
+
+  fin-cascade:
+    titre: "Un cercle sur chaque tank"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tank: {long: "Cascade Uranos (Uranos Cascade) : un gros coup sur chacun des trois tanks, avec un cercle autour. Écartez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Seul, loin des autres, avec défense"}
+      soin: {long: "Cascade Uranos (Uranos Cascade) : un gros coup sur chacun des trois tanks, avec un cercle autour. Éloignez-vous d'eux et préparez un soin.", court: "Loin des tanks, puis soin"}
+      dps: {long: "Cascade Uranos (Uranos Cascade) : un gros coup sur chacun des trois tanks, avec un cercle autour. Éloignez-vous d'eux.", court: "Loin des tanks"}
+
+  fin-vortex:
+    titre: "Cinq vagues de dégâts"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tank: {long: "Vortex (Empyreal Vortex) : cinq coups de suite sur tout le raid, pendant que des cercles rouges se posent au sol et que d'autres suivent des joueurs. Écartez-vous, hors des cercles.", court: "Écartés, hors des cercles"}
+      soin: {long: "Vortex (Empyreal Vortex) : cinq coups de suite sur tout le raid, pendant que des cercles rouges se posent au sol et que d'autres suivent des joueurs. Soignez en continu : d'après un guide, un joueur marqué d'un cercle meurt s'il n'est pas soigné.", court: "Soignez en continu, surtout les marqués"}
+      dps: {long: "Vortex (Empyreal Vortex) : cinq coups de suite sur tout le raid, pendant que des cercles rouges se posent au sol et que d'autres suivent des joueurs. Écartez-vous, hors des cercles.", court: "Écartés, hors des cercles"}
+
+  fin-coin:
+    titre: "Il se téléporte dans un coin"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    schema:
+      boss: {x: 69, y: 31}
+      dangers:
+        - {forme: cone, x: 69, y: 31, angle: 225, ouverture: 180, rayon: 60}
+      surs:
+        - {x: 75.5, y: 24.5, r: 3}
+      fleches: [[52, 48, 62, 38]]
+    consignes:
+      tank: {long: "Rapatriement (Warp) : un symbole apparaît sous le boss et le même dans un coin. Il va s'y téléporter, tourné vers le centre, puis lancer OmniSommeil (Sleepga) devant lui, sur presque toute l'arène. Courez dans ce coin et passez derrière lui.", court: "Dans le coin marqué, derrière lui"}
+      soin: {long: "Rapatriement (Warp) : un symbole apparaît sous le boss et le même dans un coin. Il va s'y téléporter, tourné vers le centre, puis lancer OmniSommeil (Sleepga) devant lui, sur presque toute l'arène. Courez dans ce coin et passez derrière lui. Guérison (Esuna) réveille les endormis.", court: "Derrière lui ; Guérison aux endormis"}
+      dps: {long: "Rapatriement (Warp) : un symbole apparaît sous le boss et le même dans un coin. Il va s'y téléporter, tourné vers le centre, puis lancer OmniSommeil (Sleepga) devant lui, sur presque toute l'arène. Courez dans ce coin et passez derrière lui.", court: "Dans le coin marqué, derrière lui"}
+
+  fin-courant:
+    titre: "Les lignes en moulin"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 47.6, y1: 50, x2: 47.6, y2: 20.7, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 47.6, x2: 79.3, y2: 47.6, largeur: 4.9}
+        - {forme: bande, x1: 52.4, y1: 50, x2: 52.4, y2: 79.3, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 52.4, x2: 20.7, y2: 52.4, largeur: 4.9}
+      surs:
+        - {x: 54, y: 33, r: 3}
+      fleches: [[44, 27, 36, 27], [73, 44, 73, 36], [56, 73, 64, 73], [27, 56, 27, 64]]
+    consignes:
+      tous: {long: "Courant Gaea (Gaea Stream) : quatre lignes partent du centre, une vers chaque bord, et avancent pas à pas en tournant comme les ailes d'un moulin. Mettez-vous juste derrière l'une d'elles, du côté opposé à ses flèches. Ne vous collez pas à la ligne voisine, qui avance vers vous. Dès que la vôtre avance, entrez là où elle vient de frapper : la ligne suivante ne passera pas dessus. (Schéma : le sens est celui que donne un guide.)", court: "Derrière une ligne, puis à sa place"}
+
+  fin-javelot:
+    titre: "Le cercle qui éclate deux fois"
+    quand: "Souvent après le moulin"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tous: {long: "Javelot Oméga (Omega Javelin) : plusieurs joueurs portent un cercle. Écartez-vous, sans barrer le centre ni coincer quelqu'un dans un coin. Le cercle laisse des cristaux au sol et éclate une seconde fois au même endroit : partez aussitôt.", court: "Écartez-vous, puis quittez la place"}
+
+  fin-dalles:
+    titre: "La dalle brillante et ses voisines"
+    quand: "Première partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    schema:
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 30.5, x2: 59.8, y2: 30.5, largeur: 19.5}
+        - {forme: bande, x1: 30.5, y1: 20.7, x2: 30.5, y2: 59.8, largeur: 19.5}
+        - {forme: bande, x1: 20.7, y1: 69.5, x2: 79.3, y2: 69.5, largeur: 19.5}
+        - {forme: bande, x1: 50, y1: 40.2, x2: 50, y2: 79.3, largeur: 19.5}
+      objets:
+        - {x: 30.5, y: 30.5, etiquette: "1"}
+        - {x: 50, y: 69.5, etiquette: "2"}
+      surs:
+        - {x: 69.5, y: 30.5, r: 6}
+        - {x: 69.5, y: 50, r: 6}
+    consignes:
+      tous: {long: "Duplication (Duplicate) : l'arène est une grille de trois cases sur trois. Une dalle brille, puis frappe sa case et les quatre cases qui la touchent par un côté, en croix. Les cases en diagonale sont sûres. Ensuite, deux dalles brillent ensemble : il ne reste que deux cases libres. (Schéma : un exemple avec deux dalles.)", court: "En diagonale des dalles brillantes"}
+
+  fin-echange:
+    titre: "Une dalle change de place avec le trou"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    schema:
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 30.5, x2: 79.3, y2: 30.5, largeur: 19.5}
+        - {forme: bande, x1: 50, y1: 20.7, x2: 50, y2: 59.8, largeur: 19.5}
+        - {forme: bande, x1: 40.2, y1: 69.5, x2: 79.3, y2: 69.5, largeur: 19.5}
+        - {forme: bande, x1: 69.5, y1: 40.2, x2: 69.5, y2: 79.3, largeur: 19.5}
+      objets:
+        - {x: 50, y: 30.5, etiquette: "1"}
+        - {x: 69.5, y: 69.5, etiquette: "2"}
+        - {x: 30.5, y: 50, etiquette: "trou"}
+      surs:
+        - {x: 30.5, y: 69.5, r: 6}
+      fleches: [[34, 45, 44, 35]]
+    consignes:
+      tous: {long: "Une case de la grille a disparu : c'est un trou mortel, au nord au début. Deux dalles brillent, puis Visions du Paradis (Visions of Paradise) relie l'une d'elles au trou par des flèches : elles échangent leur place. Imaginez la dalle à sa nouvelle place, puis cherchez la seule case libre. L'ancienne case de la dalle devient le trou : n'y restez surtout pas. (Schéma : la dalle 1 part de l'ouest et arrive au nord.)", court: "Dalle dans le trou, puis case libre"}
+
+  fin-captif:
+    titre: "Rejoindre le joueur captif"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tank: {long: "Explosion stellaire (Stellar Burst) : le boss attrape un joueur au hasard et l'enferme dans un cristal. Rejoignez-le tous pour partager les dégâts.", court: "Tous sur le joueur captif"}
+      soin: {long: "Explosion stellaire (Stellar Burst) : le boss attrape un joueur au hasard et l'enferme dans un cristal. Rejoignez-le tous pour partager les dégâts, puis soignez le groupe.", court: "Tous sur le captif, puis soin"}
+      dps: {long: "Explosion stellaire (Stellar Burst) : le boss attrape un joueur au hasard et l'enferme dans un cristal. Rejoignez-le tous pour partager les dégâts.", court: "Tous sur le joueur captif"}
+
+  fin-triade-centre:
+    titre: "Triade ancienne : l'eau ou le vent"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tous: {long: "Triade ancienne (Ancient Triad) lance trois magies à la fois. Regardez d'abord le centre. Eau : un choc d'autant plus fort qu'on est près du centre, allez au bord ; puis un cercle au centre et des anneaux de plus en plus loin : avancez là où ça vient de frapper. Vent : vous êtes attiré vers un cercle au centre, partez vers un coin ; puis des tornades se promènent, évitez-les.", court: "Loin du centre, puis regardez"}
+
+  fin-triade-sol:
+    titre: "Triade ancienne : boules et cases"
+    quand: "En même temps"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tous: {long: "Trois cases en ligne, le long d'un bord, sont frappées, puis restent dangereuses : sables qui vous engloutissent, ou glace, sur laquelle on glisse d'après le wiki. N'y allez pas. Des cercles se posent aussi au sol et laissent des boules. De feu : chacune va tirer une ligne là où ses flammes pointent, écartez-vous de cet axe. De foudre : chacune poursuit le joueur auquel elle est reliée ; si c'est vous, ne vous laissez pas rattraper.", court: "Hors des 3 cases ; gare aux boules"}
+
+  fin-double-courant:
+    titre: "Deux moulins de suite"
+    quand: "Seconde partie, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-san-d-oria-deuxieme-perambulation.md#sandoria-dernier-boss"
+    consignes:
+      tous: {long: "Courant Gaea (Gaea Stream) revient, et un second moulin part avant la fin du premier. Faites comme avant : derrière une ligne, puis à sa place. Revenez aussitôt à votre point de départ et recommencez. Si trois cases viennent d'être gelées, choisissez une ligne du côté opposé : d'après un guide, elles restent dangereuses pendant les moulins. Regardez ensuite ce que le boss prépare : d'après deux guides, c'est Fronde de Cronos (Cronos Sling) ou Cascade Uranos (Uranos Cascade). Toutes les attaques de la première partie peuvent revenir, plus vite d'après le wiki.", court: "Comme avant, deux fois de suite"}
