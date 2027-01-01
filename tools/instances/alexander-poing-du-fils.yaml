@@ -1,0 +1,439 @@
+# Alexander - Le Poing du Fils (Alexander - The Fist of the Son) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-alexander-poing-du-fils.md (poing-du-fils-versions, -noms, -carte, -deblocage, -normal, -sadique).
+# Carte d2a5/00 (2048 × 2048, SizeFactor 200), la même pour les deux missions : 2048 pixels = 1024 unités de jeu.
+# Salle de Ratfinx : le carré du nord, x 48.0 à 52.0, y 29.5 à 33.4 de l'image ; déduite des objectifs et des repères [?].
+# Avec le recadrage (x 50, y 31.4, côté 8), l'arène occupe x et y 25 à 75 ; une unité de jeu vaut 1,25 % du recadrage.
+# Tailles tirées des données : mégagobbombe rayon 35 (44 %), bombe à pointes en croix large de 10 (12.5 %), Gobacide rayon 8
+# (10 %), Gobcharge large de 8 (10 %), Gobdirect large de 4 (5 %). Le cercle central et les flaques ont une taille indicative.
+# Fausts : le Goblaboratoire, d'après les coordonnées de l'hummelfaust (CGW, 11.2, 10.1).
+# Trajet : lu sur la carte, du sud au nord [?] ; omis en sadique, dont le départ et les raccourcis ont changé au patch 3.25.
+brouillon: true
+slug: alexander-poing-du-fils
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+
+difficultes:
+  normal:
+    mission: 136
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Le trésor de Roundrox » (Enigma), la dernière quête de l'aile précédente, le Père : il faut donc avoir terminé ses quatre combats."
+        fiab: O
+        source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-deblocage"
+      - texte: "Il faut pouvoir voler dans l'Arrière-pays dravanien : un personnage de la quête ne s'atteint qu'en volant."
+        fiab: R
+        source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-deblocage"
+      - {quete: 67785}
+    trajet:
+      points: [[50.0, 57.3], [50.0, 54.7], [49.0, 54.7], [49.0, 52.8], [50.0, 52.8], [50.0, 50.4], [50.4, 50.1], [50.4, 48.1], [50.0, 45.5], [50.0, 41.8], [50.0, 31.4]]
+      consignes:
+        tous: "Traversez la première zone ; dans la salle qui suit, les jets de vapeur vous font sauter jusqu'en haut. Passez la porte : les deux fausts vous attendent. Une fois l'hummelfaust vaincu, montez sur le tapis roulant : il mène à la salle de Ratfinx."
+      fiab: R
+      source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    boss:
+      - id: hummelfaust
+        nom: {fr: "Les fausts et l'hummelfaust", en: "Faust, Hummelfaust"}
+        point: 8
+        salle: {x: 50, y: 45.5, cote: 8}
+        phases: [n-fausts, n-hummelfaust]
+      - id: ratfinx
+        nom: {fr: "Ratfinx le Génie", en: "Ratfinx Twinkledinks"}
+        point: 10
+        salle: {x: 50, y: 31.4, cote: 8}
+        phases: [n-coin, n-flaques, n-geant, n-bombes, n-acide, n-oiseaux, n-choc, n-renforts]
+
+  sadique:
+    mission: 147
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Une question de temps » (A Gob in the Machine), la dernière quête de l'aile du Fils : il faut donc avoir terminé ses quatre combats en normal."
+        fiab: O
+        source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-deblocage"
+      - {quete: 67790}
+    boss:
+      - id: hummelfaust
+        nom: {fr: "Les fausts et l'hummelfaust", en: "Faust, Hummelfaust"}
+        salle: {x: 50, y: 45.5, cote: 8}
+        phases: [s-fausts, s-hummelfaust]
+      - id: ratfinx
+        nom: {fr: "Ratfinx le Génie", en: "Ratfinx Twinkledinks"}
+        salle: {x: 50, y: 31.4, cote: 8}
+        parties:
+          - titre: "Ce qui revient tout au long du combat"
+            phases: [s-flaques, s-cercle, s-geant, s-suite, s-charge, s-crochet, s-acide]
+          - titre: "Première partie : jusqu'à 60 % de vie, ou 3 minutes"
+            phases: [s-cobras, s-bombes, s-diagonale]
+          - titre: "Deuxième partie : les renforts s'ajoutent"
+            phases: [s-gobchimere, s-feinte, s-chocs, s-trois, s-double, s-vague, s-minotaure, s-chaouabti]
+
+phases:
+  # --- normal
+  n-fausts:
+    titre: "Les deux fausts"
+    quand: "Au début"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    consignes:
+      tank: {long: "Deux fausts vous attendent ensemble. Dès qu'ils sont vaincus, l'hummelfaust arrive. Prenez-les tous les deux sans attendre : à deux tanks ou à un seul, les guides font des deux façons.", court: "Prenez les deux fausts"}
+      soin: {long: "Deux fausts vous attendent ensemble. Dès qu'ils sont vaincus, l'hummelfaust arrive. Gardez les tanks en vie pendant que le groupe frappe.", court: "Gardez les tanks en vie"}
+      dps: {long: "Deux fausts vous attendent ensemble. Dès qu'ils sont vaincus, l'hummelfaust arrive. Frappez vite : c'est un combat de dégâts.", court: "Frappez vite"}
+
+  n-hummelfaust:
+    titre: "La chute de l'hummelfaust"
+    quand: "Après les deux fausts"
+    fiab: R
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    consignes:
+      tank: {long: "Un cercle qui pulse apparaît au sol : l'hummelfaust va tomber là. Plus vous êtes près, plus vous prenez de dégâts : éloignez-vous. Ensuite, un seul tank le prend ; l'autre aide à frapper. Finissez-en vite.", court: "Loin du cercle, puis un tank le prend"}
+      soin: {long: "Un cercle qui pulse apparaît au sol : l'hummelfaust va tomber là. Plus vous êtes près, plus vous prenez de dégâts : éloignez-vous. Ensuite, surveillez le tank : il reçoit des affaiblissements qui s'accumulent.", court: "Loin du cercle, puis soignez le tank"}
+      dps: {long: "Un cercle qui pulse apparaît au sol : l'hummelfaust va tomber là. Plus vous êtes près, plus vous prenez de dégâts : éloignez-vous. Ensuite, frappez-le le plus vite possible.", court: "Loin du cercle, puis frappez vite"}
+
+  n-coin:
+    titre: "Ratfinx dans un coin"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    schema:
+      boss: {x: 35, y: 35}
+      objets: [{x: 69, y: 69, etiquette: "bombes"}]
+      roles: {tank: [[28, 28]], soin: [[47, 31]], dps: [[32, 47], [44, 43]]}
+    consignes:
+      tank: {long: "Tank principal (celui qui tient le boss) : gardez Ratfinx dans le coin nord-ouest. Il ne se laisse déplacer qu'après sa première transformation en géant. Le coin opposé, au sud-est, reste vide : c'est là que partiront les bombes.", court: "Boss au nord-ouest"}
+      soin: {long: "Ratfinx est tenu dans le coin nord-ouest. Restez près de lui, et laissez vide le coin opposé, au sud-est : c'est là que partiront les bombes.", court: "Près du boss, au nord-ouest"}
+      dps: {long: "Ratfinx est tenu dans le coin nord-ouest. Frappez-le là, et laissez vide le coin opposé, au sud-est : c'est là que partiront les bombes.", court: "Près du boss, au nord-ouest"}
+
+  n-flaques:
+    titre: "Les flaques qui transforment"
+    quand: "Avant les bombes et les coups au sol"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    schema:
+      boss: {x: 35, y: 35}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 6}
+      objets: [{x: 69, y: 50, etiquette: "rouge"}, {x: 31, y: 50, etiquette: "violette"}]
+    consignes:
+      tank: {long: "Au centre, un cercle violet entoure une tour. Y entrer un instant fait couler deux flaques : la rouge à l'est, la violette à l'ouest. Ne restez pas dans le cercle : il blesse, et une jauge trop pleine met tout le groupe en danger. La rouge change en gorille, pour repousser les bombes ; la violette change en oiseau, pour échapper aux coups au sol. La seconde action de la forme, Apothicaire (Apothecary), vous rend votre apparence. Laissez quelqu'un d'autre activer le cercle : vous n'avez besoin que de la violette.", court: "Pour vous : la violette seulement"}
+      soin: {long: "Au centre, un cercle violet entoure une tour. Y entrer un instant fait couler deux flaques : la rouge à l'est, la violette à l'ouest. Ne restez pas dans le cercle : il blesse, et une jauge trop pleine met tout le groupe en danger. La rouge change en gorille, pour repousser les bombes ; la violette change en oiseau, pour échapper aux coups au sol. La seconde action de la forme, Apothicaire (Apothecary), vous rend votre apparence. Un soigneur ou un DPS à distance passe dans le cercle, puis ressort aussitôt.", court: "Cercle : entrez, ressortez aussitôt"}
+      dps: {long: "Au centre, un cercle violet entoure une tour. Y entrer un instant fait couler deux flaques : la rouge à l'est, la violette à l'ouest. Ne restez pas dans le cercle : il blesse, et une jauge trop pleine met tout le groupe en danger. La rouge change en gorille, pour repousser les bombes ; la violette change en oiseau, pour échapper aux coups au sol. La seconde action de la forme, Apothicaire (Apothecary), vous rend votre apparence. Un DPS à distance ou un soigneur passe dans le cercle, puis ressort aussitôt.", court: "Rouge : gorille. Violette : oiseau"}
+
+  n-geant:
+    titre: "Le tank étourdi"
+    quand: "Quand Ratfinx est géant"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    consignes:
+      tank: {long: "Ratfinx devient géant et frappe le tank avec Gobcoup du gauche (Gobjab). Chaque coup ajoute un cumul de Traumatisme (Headache) ; au quatrième, le tank est étourdi par Commotion cérébrale (Concussion), et un énorme coup de poing suit. L'autre tank utilise Provocation (Provoke) au quatrième cumul et prend le coup à sa place. Ensuite, échangez de nouveau ou gardez le boss, au choix. Si l'échange est impossible, utilisez vos défenses avant le quatrième cumul.", court: "4 cumuls : l'autre tank provoque"}
+      soin: {long: "Ratfinx devient géant et frappe le tank avec Gobcoup du gauche (Gobjab). Chaque coup ajoute un cumul de Traumatisme (Headache) ; au quatrième, le tank est étourdi par Commotion cérébrale (Concussion), et un énorme coup de poing suit. L'autre tank reprend le boss à ce moment-là : soignez aussitôt celui qui reçoit le coup.", court: "4 cumuls : gros coup sur un tank"}
+      dps: {long: "Ratfinx devient géant et frappe le tank avec Gobcoup du gauche (Gobjab). Chaque coup ajoute un cumul de Traumatisme (Headache) ; au quatrième, le tank est étourdi par Commotion cérébrale (Concussion), et un énorme coup de poing suit. L'autre tank reprend le boss à ce moment-là. Rien à faire pour vous : continuez à frapper.", court: "Les tanks échangent : continuez"}
+
+  n-bombes:
+    titre: "Les bombes et le gorille"
+    quand: "Quand Ratfinx est petit"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    schema:
+      boss: {x: 35, y: 35}
+      dangers:
+        - {forme: cercle, x: 70, y: 70, r: 44}
+      surs: [{x: 33, y: 33, r: 8}]
+      fleches: [[60, 60, 67, 67]]
+      objets: [{x: 69, y: 69, etiquette: "bombes"}]
+      roles: {tank: [[28, 28]], soin: [[28, 41]], dps: [[42, 28], [57, 57]]}
+    consignes:
+      tank: {long: "Lâcher de bombe (Bomb's Away) : des bombes tombent, une la première fois, puis deux, puis trois. Leur explosion couvre presque toute la salle. Quelqu'un active le cercle du centre ; un joueur entre dans la flaque rouge, devient gorille et envoie les bombes au sud-est avec Torgnole (Browbeat). Gardez le boss au nord-ouest et restez contre lui, à l'abri.", court: "Boss au nord-ouest, restez dessus"}
+      soin: {long: "Lâcher de bombe (Bomb's Away) : des bombes tombent, une la première fois, puis deux, puis trois. Leur explosion couvre presque toute la salle. Quelqu'un active le cercle du centre ; un joueur entre dans la flaque rouge, devient gorille et envoie les bombes au sud-est avec Torgnole (Browbeat). Un gorille suffit au début, deux quand il y a trois bombes : un soigneur peut s'en charger. Les autres restent contre le boss, au nord-ouest.", court: "Contre le boss, sauf le gorille"}
+      dps: {long: "Lâcher de bombe (Bomb's Away) : des bombes tombent, une la première fois, puis deux, puis trois. Leur explosion couvre presque toute la salle. Quelqu'un active le cercle du centre ; un joueur entre dans la flaque rouge, devient gorille et envoie les bombes au sud-est avec Torgnole (Browbeat). Un gorille suffit au début, deux quand il y a trois bombes : c'est souvent à un DPS de le faire. Une fois les bombes parties, revenez au nord-ouest et reprenez votre forme.", court: "Gorille : bombes au sud-est"}
+
+  n-acide:
+    titre: "La marque rouge"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    schema:
+      boss: {x: 35, y: 35}
+      dangers:
+        - {forme: cercle, x: 36, y: 64, r: 10}
+      fleches: [[41, 42, 37, 57]]
+    consignes:
+      tous: {long: "Gobacide gluant (Glupgloop) : une marque rouge apparaît au-dessus d'un joueur ; quelques secondes plus tard, une grande flaque se forme sous lui et reste au sol. Le tank qui tient le boss n'est pas visé. Si c'est vous, allez la poser au bord, loin du groupe, par exemple vers le coin sud-ouest. Évitez le centre, les flaques rouge et violette, et les deux coins utilisés (nord-ouest et sud-est). Ensuite, personne ne marche dedans.", court: "Marqué : au bord, loin du groupe"}
+
+  n-oiseaux:
+    titre: "Tout le monde en oiseau"
+    quand: "Dès la deuxième transformation en géant"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    schema:
+      boss: {x: 38, y: 34}
+      surs: [{x: 31, y: 50, r: 8}]
+      objets: [{x: 31, y: 50, etiquette: "violette"}]
+      fleches: [[44, 42, 37, 47]]
+    consignes:
+      tank: {long: "Contraction musculaire (Boost) : Ratfinx géant se prépare, puis frappe le sol plusieurs fois et touche toute la salle. Sans la forme d'oiseau, on y survit rarement. Quelqu'un active le cercle du centre, puis tout le monde entre dans la flaque violette, à l'ouest. Les tanks aussi : lâchez le boss et allez-y. Après le dernier coup, reprenez votre forme avec Apothicaire (Apothecary) et récupérez le boss.", court: "Vous aussi : flaque violette, à l'ouest"}
+      soin: {long: "Contraction musculaire (Boost) : Ratfinx géant se prépare, puis frappe le sol plusieurs fois et touche toute la salle. Sans la forme d'oiseau, on y survit rarement. Quelqu'un active le cercle du centre, puis tout le monde entre dans la flaque violette, à l'ouest. Après le dernier coup, reprenez votre forme avec Apothicaire (Apothecary) et soignez.", court: "Flaque violette, à l'ouest"}
+      dps: {long: "Contraction musculaire (Boost) : Ratfinx géant se prépare, puis frappe le sol plusieurs fois et touche toute la salle. Sans la forme d'oiseau, on y survit rarement. Quelqu'un active le cercle du centre, puis tout le monde entre dans la flaque violette, à l'ouest. Après le dernier coup, reprenez votre forme avec Apothicaire (Apothecary) et recommencez à frapper.", court: "Flaque violette, à l'ouest"}
+
+  n-choc:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    consignes:
+      tank: {long: "Thérapie de choc (Shock Therapy) : des dégâts sur tout le groupe ; les soigneurs remontent la vie de chacun.", court: "Dégâts sur tous"}
+      soin: {long: "Thérapie de choc (Shock Therapy) : des dégâts sur tout le groupe. Soignez tout le monde.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Thérapie de choc (Shock Therapy) : des dégâts sur tout le groupe ; les soigneurs remontent la vie de chacun.", court: "Dégâts sur tous"}
+
+  n-renforts:
+    titre: "Les renforts"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-normal"
+    consignes:
+      tank: {long: "Des renforts arrivent : des cobras au regard vide (glassy-eyed cobras), faibles, et une gobchimère (gobbledygroper), qui souffle devant elle. Le tank secondaire (celui qui ne tient pas le boss) les prend et tourne la gobchimère dos au groupe. Ne perdez pas de vue les cumuls de Traumatisme (Headache) de l'autre tank.", court: "2e tank : prenez-les, dos au groupe"}
+      soin: {long: "Des renforts arrivent : des cobras au regard vide (glassy-eyed cobras), faibles, et une gobchimère (gobbledygroper), qui souffle devant elle. Le tank secondaire (celui qui ne tient pas le boss) les prend. Ne vous tenez pas devant la gobchimère.", court: "2e tank dessus ; jamais devant"}
+      dps: {long: "Des renforts arrivent : des cobras au regard vide (glassy-eyed cobras), faibles, et une gobchimère (gobbledygroper), qui souffle devant elle. Le tank secondaire (celui qui ne tient pas le boss) les prend. Tuez-les vite, la gobchimère d'abord, sans vous tenir devant elle, puis revenez au boss.", court: "Tuez-les vite, jamais devant"}
+
+  # --- sadique
+  s-fausts:
+    titre: "Les deux fausts"
+    quand: "Les 50 premières secondes"
+    fiab: R
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Le sadique est difficile et demande un groupe préparé. Le combat s'ouvre sur deux fausts. Leur Kaltstrahl frappe devant eux. Au bout d'environ 50 secondes, ou dès que les deux fausts sont morts, l'hummelfaust tombe sur un joueur au hasard. Un faust encore en vie explose alors, blesse tout le groupe et rend l'hummelfaust plus fort. Tournez les fausts dos au groupe.", court: "Fausts dos au groupe"}
+      soin: {long: "Le sadique est difficile et demande un groupe préparé. Le combat s'ouvre sur deux fausts. Leur Kaltstrahl frappe devant eux. Au bout d'environ 50 secondes, ou dès que les deux fausts sont morts, l'hummelfaust tombe sur un joueur au hasard. Un faust encore en vie explose alors, blesse tout le groupe et rend l'hummelfaust plus fort. Gardez les tanks en vie, et ne vous tenez pas devant les fausts.", court: "Jamais devant ; soignez les tanks"}
+      dps: {long: "Le sadique est difficile et demande un groupe préparé. Le combat s'ouvre sur deux fausts. Leur Kaltstrahl frappe devant eux. Au bout d'environ 50 secondes, ou dès que les deux fausts sont morts, l'hummelfaust tombe sur un joueur au hasard. Un faust encore en vie explose alors, blesse tout le groupe et rend l'hummelfaust plus fort. Tuez les fausts avant, sans vous tenir devant eux, mais gardez vos attaques à longue recharge (plus d'une minute) pour l'hummelfaust.", court: "Tuez-les ; gardez vos gros coups"}
+
+  s-hummelfaust:
+    titre: "L'hummelfaust en 90 secondes"
+    quand: "Après environ 50 secondes"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Un cercle au sol annonce la chute de l'hummelfaust : éloignez-vous le plus possible. Vous avez ensuite environ 90 secondes pour le vaincre. Panzerschreck frappe tout le groupe ; le quatrième tue tout le monde. Tournez-le dos au groupe : son Kaltstrahl frappe devant lui, en série, et vous rend de plus en plus vulnérable. Échangez de tank après chaque série.", court: "Dos au groupe ; échangez par série"}
+      soin: {long: "Un cercle au sol annonce la chute de l'hummelfaust : éloignez-vous le plus possible. Vous avez ensuite environ 90 secondes pour le vaincre. Panzerschreck frappe tout le groupe ; le quatrième tue tout le monde. Préparez vos soins de groupe pour chaque Panzerschreck.", court: "Soins de groupe : Panzerschreck"}
+      dps: {long: "Un cercle au sol annonce la chute de l'hummelfaust : éloignez-vous le plus possible. Vous avez ensuite environ 90 secondes pour le vaincre. Panzerschreck frappe tout le groupe ; le quatrième tue tout le monde. Utilisez maintenant tout ce que vous avez gardé.", court: "90 secondes : tout maintenant"}
+
+  s-flaques:
+    titre: "Les quatre flaques"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 6}
+      objets: [{x: 50, y: 30, etiquette: "verte"}, {x: 69, y: 50, etiquette: "rouge"}, {x: 50, y: 69, etiquette: "bleue"}, {x: 31, y: 50, etiquette: "violette"}]
+    consignes:
+      tous: {long: "Quatre flaques peuvent couler au bord de la salle. Verte, au nord : retire Anticoagulant (Anti-coagulant) et soigne un peu. Rouge, à l'est : gorille, pour frapper les bombes. Bleue, au sud : invisible 10 secondes, pour casser un lien. Violette, à l'ouest : oiseau, pour échapper aux coups au sol. Apothicaire (Apothecary) met fin aux formes de gorille et d'oiseau. Le boss ne doit entrer dans aucune flaque : elle agit aussi sur lui.", court: "N verte, E rouge, S bleue, O violette"}
+
+  s-cercle:
+    titre: "Le cercle central et la Dépendance"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tous: {long: "Entrer dans le cercle du centre fait couler les flaques, mais remplit une jauge, affichée avec les objectifs : si elle est pleine, tout le groupe meurt. Désignez une seule personne pour l'activer. Chaque flaque vous donne aussi Dépendance (Goblixer Overgulp) : quand cet effet expire, ou s'il s'accumule trop, il fait de très gros dégâts. S'il touche à sa fin, reprenez n'importe quelle flaque pour le renouveler ; le bon moment est la grande vague de renforts, en deuxième partie.", court: "Un seul joueur active le cercle"}
+
+  s-geant:
+    titre: "Quatre coups, puis l'échange"
+    quand: "À chaque forme géante"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Glouglou (Guzzle) : Ratfinx devient géant, frappe plus fort et subit moins de dégâts. Il lance quatre Gobcoups du gauche (Gobjab) sur le tank ; au quatrième, Commotion cérébrale (Concussion) l'étourdit, et le moindre coup suivant le tue. L'autre tank utilise Provocation (Provoke) dès que Commotion cérébrale apparaît.", court: "Au 4e coup : l'autre tank provoque"}
+      soin: {long: "Glouglou (Guzzle) : Ratfinx devient géant, frappe plus fort et subit moins de dégâts. Il lance quatre Gobcoups du gauche (Gobjab) sur le tank ; au quatrième, Commotion cérébrale (Concussion) l'étourdit, et le moindre coup suivant le tue. L'autre tank provoque aussitôt. Soutenez-le : une grosse attaque suit.", court: "Au 4e coup : soignez l'autre tank"}
+      dps: {long: "Glouglou (Guzzle) : Ratfinx devient géant, frappe plus fort et subit moins de dégâts. Il lance quatre Gobcoups du gauche (Gobjab) sur le tank ; au quatrième, Commotion cérébrale (Concussion) l'étourdit, et le moindre coup suivant le tue. L'autre tank provoque aussitôt. Préparez-vous à vous regrouper : l'attaque suivante est parfois à partager.", court: "Au 4e coup : prêt à se regrouper"}
+
+  s-suite:
+    titre: "La ligne ou le partage"
+    quand: "Juste après l'échange de tank"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      boss: {x: 40, y: 40}
+      dangers:
+        - {forme: bande, x1: 40, y1: 40, x2: 74, y2: 40, largeur: 5}
+      roles: {tank: [[56, 40], [40, 29]], soin: [[33, 54], [44, 55]], dps: [[29, 45], [37, 63]]}
+    consignes:
+      tank: {long: "Après l'échange de tank vient l'une de ces deux attaques. Gobdirect du droit (Gobstraight), sans marque : une ligne sur le tank, qui repousse fort. Gobuppercut (Gobcut), avec une marque de regroupement : il faut le partager à quatre joueurs au moins, sinon il tue. Sans marque : tournez la ligne loin du groupe et du tank étourdi, défenses actives, dos au mur pour ne pas être projeté. Avec la marque : rejoignez le groupe, à l'écart du tank étourdi ; une invulnérabilité ne vous sauverait pas.", court: "Marque : au groupe. Sinon : à l'écart"}
+      soin: {long: "Après l'échange de tank vient l'une de ces deux attaques. Gobdirect du droit (Gobstraight), sans marque : une ligne sur le tank, qui repousse fort. Gobuppercut (Gobcut), avec une marque de regroupement : il faut le partager à quatre joueurs au moins, sinon il tue. Sans marque : ne restez pas près du tank visé. Avec la marque : serrez-vous sur lui, à l'écart du tank étourdi, et soignez.", court: "Marque : regroupés. Sinon : à l'écart"}
+      dps: {long: "Après l'échange de tank vient l'une de ces deux attaques. Gobdirect du droit (Gobstraight), sans marque : une ligne sur le tank, qui repousse fort. Gobuppercut (Gobcut), avec une marque de regroupement : il faut le partager à quatre joueurs au moins, sinon il tue. Sans marque : ne restez pas près du tank visé. Avec la marque : serrez-vous sur lui, à l'écart du tank étourdi.", court: "Marque : regroupés. Sinon : à l'écart"}
+
+  s-charge:
+    titre: "La charge"
+    quand: "Quand Ratfinx est géant"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      boss: {x: 34, y: 34}
+      dangers:
+        - {forme: bande, x1: 34, y1: 34, x2: 72, y2: 72, largeur: 10}
+      fleches: [[44, 44, 63, 63]]
+      objets: [{x: 70, y: 70, etiquette: "marqué"}]
+      roles: {tank: [[45, 30], [31, 46]], soin: [[52, 32], [58, 36]], dps: [[36, 54], [43, 60]]}
+    consignes:
+      tank: {long: "Gobcharge (Gobdash) : un joueur reçoit Marquage (Prey), puis Ratfinx fonce sur lui. Plus ce joueur est loin, moins il a mal. S'il prend le moindre dégât, il frappe moins fort et devient plus fragile pendant 30 secondes. La première charge n'a pas lieu si Ratfinx est déjà sous 90 % de vie. Ne vous tenez pas entre Ratfinx et le joueur marqué.", court: "Hors du trajet de la charge"}
+      soin: {long: "Gobcharge (Gobdash) : un joueur reçoit Marquage (Prey), puis Ratfinx fonce sur lui. Plus ce joueur est loin, moins il a mal. S'il prend le moindre dégât, il frappe moins fort et devient plus fragile pendant 30 secondes. La première charge n'a pas lieu si Ratfinx est déjà sous 90 % de vie. Posez un bouclier sur le joueur marqué, pour qu'il ne perde pas de vie. Ne vous tenez pas entre Ratfinx et lui.", court: "Bouclier sur le marqué"}
+      dps: {long: "Gobcharge (Gobdash) : un joueur reçoit Marquage (Prey), puis Ratfinx fonce sur lui. Plus ce joueur est loin, moins il a mal. S'il prend le moindre dégât, il frappe moins fort et devient plus fragile pendant 30 secondes. La première charge n'a pas lieu si Ratfinx est déjà sous 90 % de vie. Marqué : courez vers un autre coin, à une demi-salle au moins. Sinon, ne vous tenez pas entre Ratfinx et le joueur marqué.", court: "Marqué : loin. Autres : hors du trajet"}
+
+  s-crochet:
+    titre: "Passer derrière lui"
+    quand: "Juste après une charge, sauf la première"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      boss: {x: 60, y: 60}
+      dangers:
+        - {forme: cone, x: 60, y: 60, angle: 315, ouverture: 180, rayon: 48}
+      surs: [{x: 67, y: 67, r: 6}]
+      fleches: [[46, 60, 62, 70], [60, 46, 70, 62]]
+    consignes:
+      tous: {long: "Gobcrochet (Gobhook) : dès la fin de la charge, Ratfinx frappe tout ce qui se trouve devant lui, sur une moitié de la salle, et tue. Courez vers lui et passez derrière.", court: "Courez derrière Ratfinx"}
+
+  s-acide:
+    titre: "La marque rouge"
+    quand: "Quand Ratfinx est petit"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tous: {long: "Gobacide gluant (Glupgloop) : une marque rouge apparaît au-dessus d'un joueur ; 6 à 7 secondes plus tard, une grande flaque se forme sous lui et blesse longtemps ceux qui y restent. Le tank qui tient le boss n'est pas visé. Si c'est vous, éloignez-vous du groupe. Évitez le centre, la flaque verte au nord, qui servira juste après, et surtout les coins : le groupe s'abritera bientôt dans l'un d'eux. Choisissez l'endroit avec le groupe avant le combat.", court: "Marqué : loin du groupe, pas de coin"}
+
+  s-cobras:
+    titre: "Les deux cobras"
+    quand: "Après la première forme géante"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Deux cobras au regard vide (glassy-eyed cobras) arrivent. Écailles d'acier (Steel Scales) les rend plus dangereux : étourdissez-les pour l'interrompre. Leur venin pose Anticoagulant (Anti-coagulant), qui tue à huit cumuls. Prenez-les dès qu'ils arrivent et étourdissez-les. Une fois empoisonné, passez dans la flaque verte, au nord.", court: "Prenez-les, étourdissez-les"}
+      soin: {long: "Deux cobras au regard vide (glassy-eyed cobras) arrivent. Écailles d'acier (Steel Scales) les rend plus dangereux : étourdissez-les pour l'interrompre. Leur venin pose Anticoagulant (Anti-coagulant), qui tue à huit cumuls. Les joueurs empoisonnés passent dans la flaque verte, au nord ; vous aussi si vous l'êtes. Deux Thérapies de choc (Shock Therapy) suivent : des dégâts sur tout le groupe, à soigner.", court: "Empoisonné : flaque verte, au nord"}
+      dps: {long: "Deux cobras au regard vide (glassy-eyed cobras) arrivent. Écailles d'acier (Steel Scales) les rend plus dangereux : étourdissez-les pour l'interrompre. Leur venin pose Anticoagulant (Anti-coagulant), qui tue à huit cumuls. Tuez-les au plus vite. Une fois empoisonné, passez dans la flaque verte, au nord. Le gorille en profite pour prendre la rouge.", court: "Tuez-les ; poison : flaque verte"}
+
+  s-bombes:
+    titre: "Les premières bombes"
+    quand: "Première partie, après les cobras"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 68.75, y: 68.75, r: 44}
+        - {forme: bande, x1: 68.75, y1: 25, x2: 68.75, y2: 75, largeur: 12.5}
+        - {forme: bande, x1: 25, y1: 68.75, x2: 75, y2: 68.75, largeur: 12.5}
+      surs: [{x: 31.5, y: 31.5, r: 6}]
+      fleches: [[49, 53, 63, 66], [55, 48, 67, 62]]
+      objets: [{x: 68.75, y: 68.75, etiquette: "pointes"}]
+    consignes:
+      tank: {long: "Lâcher de bombe (Bomb's Away) : une bombe à pointes tombe dans un coin et ne bouge plus ; elle explose en croix. Deux mégagobbombes (smartbombs) tombent vers le centre et explosent presque partout. Le gorille (flaque rouge) pousse celles-ci dans le coin de la bombe à pointes ; tout le groupe attend dans le coin opposé. Repérez la bombe à pointes et amenez le boss du côté sûr.", court: "Coin opposé à la bombe à pointes"}
+      soin: {long: "Lâcher de bombe (Bomb's Away) : une bombe à pointes tombe dans un coin et ne bouge plus ; elle explose en croix. Deux mégagobbombes (smartbombs) tombent vers le centre et explosent presque partout. Le gorille (flaque rouge) pousse celles-ci dans le coin de la bombe à pointes ; tout le groupe attend dans le coin opposé.", court: "Coin opposé à la bombe à pointes"}
+      dps: {long: "Lâcher de bombe (Bomb's Away) : une bombe à pointes tombe dans un coin et ne bouge plus ; elle explose en croix. Deux mégagobbombes (smartbombs) tombent vers le centre et explosent presque partout. Le gorille (flaque rouge) pousse celles-ci dans le coin de la bombe à pointes ; tout le groupe attend dans le coin opposé. Gorille : chaque mégagobbombe ne se pousse qu'une fois, placez-vous bien avant de frapper.", court: "Gorille : un seul coup par bombe"}
+
+  s-diagonale:
+    titre: "Oiseaux et bombes en diagonale"
+    quand: "Fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 31.25, y1: 25, x2: 31.25, y2: 75, largeur: 12.5}
+        - {forme: bande, x1: 25, y1: 31.25, x2: 75, y2: 31.25, largeur: 12.5}
+      surs: [{x: 43.75, y: 43.75, r: 5.5}]
+      fleches: [[41, 41, 34, 34]]
+      objets: [{x: 31.25, y: 31.25, etiquette: "1"}, {x: 68.75, y: 68.75, etiquette: "2"}, {x: 56.25, y: 56.25, etiquette: "3"}, {x: 43.75, y: 43.75, etiquette: "4"}]
+    consignes:
+      tous: {long: "Ratfinx redevient géant et lance Contraction musculaire (Boost) : tout le monde prend la flaque violette, à l'ouest. Pendant qu'il frappe le sol, quatre bombes à pointes tombent en diagonale : la première dans un coin, la deuxième dans le coin opposé, les deux dernières en revenant vers la première. Elles explosent dans l'ordre. Attendez là où tombe la quatrième, puis allez dans le premier coin dès que sa bombe a explosé.", court: "Sur la 4e bombe, puis dans le 1er coin"}
+
+  s-gobchimere:
+    titre: "La gobchimère"
+    quand: "Début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      fleches: [[43, 52, 49, 65]]
+      objets: [{x: 50, y: 70, etiquette: "bleue"}]
+    consignes:
+      tank: {long: "Une gobchimère (gobbledygroper) arrive, liée à un joueur qu'elle poursuit. Ce joueur passe dans la flaque bleue, au sud : le lien disparaît. Tank secondaire (celui qui ne tient pas le boss) : prenez-la alors et tournez-la dos au groupe, car son souffle frappe très fort devant elle.", court: "2e tank : dos au groupe, lien cassé"}
+      soin: {long: "Une gobchimère (gobbledygroper) arrive, liée à un joueur qu'elle poursuit. Ce joueur passe dans la flaque bleue, au sud : le lien disparaît. Si c'est vous, allez-y sans attendre. Le tank secondaire (celui qui ne tient pas le boss) la prend ensuite : ne restez pas devant elle.", court: "Lié : flaque bleue, au sud"}
+      dps: {long: "Une gobchimère (gobbledygroper) arrive, liée à un joueur qu'elle poursuit. Ce joueur passe dans la flaque bleue, au sud : le lien disparaît. Si c'est vous, allez-y sans attendre. Le tank secondaire (celui qui ne tient pas le boss) la prend ensuite : tuez-la, sans rester devant elle.", court: "Lié : flaque bleue ; puis tuez-la"}
+
+  s-feinte:
+    titre: "Les bombes trompeuses"
+    quand: "Deuxième partie, après la gobchimère"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 31.25, y1: 25, x2: 31.25, y2: 75, largeur: 12.5}
+        - {forme: bande, x1: 25, y1: 31.25, x2: 75, y2: 31.25, largeur: 12.5}
+      surs: [{x: 43.75, y: 43.75, r: 5.5}]
+      fleches: [[41, 41, 34, 34], [55, 55, 65, 65]]
+      objets: [{x: 31.25, y: 31.25, etiquette: "1"}, {x: 68.75, y: 68.75, etiquette: "2"}]
+    consignes:
+      tank: {long: "Une première bombe à pointes tombe dans un coin : c'est le bon côté, malgré les apparences. Restez juste à côté, hors de sa croix, puis entrez dans ce coin dès qu'elle a explosé. Une deuxième tombe dans le coin opposé, avec les mégagobbombes (smartbombs) : le gorille les pousse là-bas. Amenez le boss vers le premier coin.", court: "Allez dans le coin de la 1re bombe"}
+      soin: {long: "Une première bombe à pointes tombe dans un coin : c'est le bon côté, malgré les apparences. Restez juste à côté, hors de sa croix, puis entrez dans ce coin dès qu'elle a explosé. Une deuxième tombe dans le coin opposé, avec les mégagobbombes (smartbombs) : le gorille les pousse là-bas.", court: "Allez dans le coin de la 1re bombe"}
+      dps: {long: "Une première bombe à pointes tombe dans un coin : c'est le bon côté, malgré les apparences. Restez juste à côté, hors de sa croix, puis entrez dans ce coin dès qu'elle a explosé. Une deuxième tombe dans le coin opposé, avec les mégagobbombes (smartbombs) : le gorille les pousse là-bas. Gorille : prenez la flaque rouge dès la première bombe.", court: "Gorille : poussez vers la 2e bombe"}
+
+  s-chocs:
+    titre: "Cinq chocs d'affilée"
+    quand: "Deux fois en deuxième partie"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Thérapie de choc (Shock Therapy), cinq fois de suite : des dégâts sur tout le groupe. Ratfinx est petit : c'est le moment de le frapper.", court: "Cinq fois des dégâts sur tous"}
+      soin: {long: "Thérapie de choc (Shock Therapy), cinq fois de suite : des dégâts sur tout le groupe. Répartissez vos soins de groupe sur toute la série.", court: "Cinq soins de groupe d'affilée"}
+      dps: {long: "Thérapie de choc (Shock Therapy), cinq fois de suite : des dégâts sur tout le groupe. Ratfinx est petit et n'est plus protégé : c'est le meilleur moment pour vos grosses attaques.", court: "Boss petit : vos grosses attaques"}
+
+  s-trois:
+    titre: "Oiseaux et trois bombes"
+    quand: "Après la première série de chocs"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 31.25, y1: 25, x2: 31.25, y2: 75, largeur: 12.5}
+        - {forme: bande, x1: 25, y1: 43.75, x2: 75, y2: 43.75, largeur: 12.5}
+        - {forme: bande, x1: 43.75, y1: 25, x2: 43.75, y2: 75, largeur: 12.5}
+        - {forme: bande, x1: 25, y1: 68.75, x2: 75, y2: 68.75, largeur: 12.5}
+        - {forme: bande, x1: 68.75, y1: 25, x2: 68.75, y2: 75, largeur: 12.5}
+        - {forme: bande, x1: 25, y1: 56.25, x2: 75, y2: 56.25, largeur: 12.5}
+      surs: [{x: 56.25, y: 31.25, r: 5.5}]
+      objets: [{x: 31.25, y: 43.75, etiquette: "bombe"}, {x: 43.75, y: 68.75, etiquette: "bombe"}, {x: 68.75, y: 56.25, etiquette: "bombe"}]
+    consignes:
+      tous: {long: "Contraction musculaire (Boost) : flaque violette, à l'ouest, puis revenez vers le centre. Trois bombes à pointes tombent. Imaginez la salle en quatre cases sur quatre : chaque croix couvre une rangée et une colonne, et une seule case reste sûre, souvent au bord. Trouvez-la avant l'explosion, ou suivez un joueur désigné. Le schéma montre un exemple : la case change à chaque fois.", court: "Oiseau, puis l'unique case sûre"}
+
+  s-double:
+    titre: "La double charge"
+    quand: "Après les trois bombes"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Deux joueurs reçoivent Marquage (Prey) l'un après l'autre, et Gobuppercut (Gobcut) est à partager en même temps. Le premier marqué part dans un autre coin ; le groupe se serre pour partager le coup. Ratfinx fonce ensuite sur le premier, puis sur le second, et enchaîne avec Gobcrochet (Gobhook) : passez derrière lui. Tenez Ratfinx dans un coin avec le groupe, puis libérez le trajet des deux charges.", court: "Partagez, puis hors des deux trajets"}
+      soin: {long: "Deux joueurs reçoivent Marquage (Prey) l'un après l'autre, et Gobuppercut (Gobcut) est à partager en même temps. Le premier marqué part dans un autre coin ; le groupe se serre pour partager le coup. Ratfinx fonce ensuite sur le premier, puis sur le second, et enchaîne avec Gobcrochet (Gobhook) : passez derrière lui. Posez un bouclier sur les deux joueurs marqués. Si vous êtes le second, écartez-vous du groupe sans aller vers le premier.", court: "Un bouclier sur chaque marqué"}
+      dps: {long: "Deux joueurs reçoivent Marquage (Prey) l'un après l'autre, et Gobuppercut (Gobcut) est à partager en même temps. Le premier marqué part dans un autre coin ; le groupe se serre pour partager le coup. Ratfinx fonce ensuite sur le premier, puis sur le second, et enchaîne avec Gobcrochet (Gobhook) : passez derrière lui. Si vous êtes le second, écartez-vous du groupe sans aller vers le premier, ni trop loin : tout le monde doit ensuite passer derrière Ratfinx. Décidez avant le combat s'il partage d'abord le Gobuppercut.", court: "1er : autre coin. 2e : à l'écart"}
+
+  s-vague:
+    titre: "La grande vague"
+    quand: "Après la double charge et ses suites"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Deux gobœils (gobbledygawkers), six cochons de Yorn (Yorn pigs) et un minotaure (glassy-eyed minotaur) arrivent. Ne regardez pas un gobœil quand il lance Vue pétrifiante (Oogle) : vous seriez changé en pierre. Tank secondaire (celui qui ne tient pas Ratfinx) : prenez le minotaure, puis emmenez-le loin de l'endroit où il est apparu, car d'autres cochons vont y arriver. Tank principal : prenez les cochons, pour que le minotaure ne les mange pas ; chaque repas le rend plus fort.", court: "2e tank : minotaure. 1er : cochons"}
+      soin: {long: "Deux gobœils (gobbledygawkers), six cochons de Yorn (Yorn pigs) et un minotaure (glassy-eyed minotaur) arrivent. Ne regardez pas un gobœil quand il lance Vue pétrifiante (Oogle) : vous seriez changé en pierre. Restez près du tank principal : les cochons viennent vers vous, et il doit les récupérer. Détournez-vous des gobœils.", court: "Près du tank ; dos aux gobœils"}
+      dps: {long: "Deux gobœils (gobbledygawkers), six cochons de Yorn (Yorn pigs) et un minotaure (glassy-eyed minotaur) arrivent. Ne regardez pas un gobœil quand il lance Vue pétrifiante (Oogle) : vous seriez changé en pierre. Tuez d'abord les gobœils, puis les cochons. N'attaquez pas le minotaure : il a beaucoup trop de vie.", court: "Gobœils d'abord, pas le minotaure"}
+
+  s-minotaure:
+    titre: "Le cobra pour le minotaure"
+    quand: "Peu après la grande vague"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Trois autres cochons de Yorn (Yorn pigs) et un cobra au regard vide (glassy-eyed cobra) arrivent. Le minotaure mange le cobra, s'empoisonne et meurt : laissez le cobra en vie pour lui. Les cochons apparaissent là où le minotaure était apparu ; le cobra, en face. Tank secondaire : tenez le minotaure loin des cochons et amenez-le jusqu'au cobra. Tank principal : tenez les cochons loin de lui.", court: "2e tank : minotaure jusqu'au cobra"}
+      soin: {long: "Trois autres cochons de Yorn (Yorn pigs) et un cobra au regard vide (glassy-eyed cobra) arrivent. Le minotaure mange le cobra, s'empoisonne et meurt : laissez le cobra en vie pour lui. Gardez le tank secondaire (celui qui ne tient pas le boss) en vie jusque-là. Les cochons viennent vers vous : restez près du tank principal.", court: "Tenez le 2e tank en vie"}
+      dps: {long: "Trois autres cochons de Yorn (Yorn pigs) et un cobra au regard vide (glassy-eyed cobra) arrivent. Le minotaure mange le cobra, s'empoisonne et meurt : laissez le cobra en vie pour lui. Tuez les cochons loin du minotaure, puis revenez au boss.", court: "Pas le cobra ; tuez les cochons"}
+
+  s-chaouabti:
+    titre: "Le chaouabti et la fin"
+    quand: "Après la seconde série de chocs"
+    fiab: V
+    source: "sources/game/instances-alexander-poing-du-fils.md#poing-du-fils-sadique"
+    consignes:
+      tank: {long: "Un chaouabti au regard vide (glassy-eyed shabti) arrive pendant que Ratfinx redevient géant. Tous ses coups sont critiques et touchent devant lui. Tank secondaire (celui qui ne tient pas le boss) : prenez-le, tournez-le dos au groupe et utilisez vos grosses défenses. Il doit mourir avant le quatrième coup sur le tank principal, car vous devrez alors provoquer Ratfinx.", court: "2e tank : dos au groupe, défenses"}
+      soin: {long: "Un chaouabti au regard vide (glassy-eyed shabti) arrive pendant que Ratfinx redevient géant. Tous ses coups sont critiques et touchent devant lui. Les deux tanks prennent de gros dégâts en même temps : surveillez-les tous les deux.", court: "Gros dégâts sur les deux tanks"}
+      dps: {long: "Un chaouabti au regard vide (glassy-eyed shabti) arrive pendant que Ratfinx redevient géant. Tous ses coups sont critiques et touchent devant lui. Tuez-le avant le quatrième coup sur le tank principal, puis donnez tout sur Ratfinx. Une seconde gobchimère peut encore arriver : la limite de temps suit d'une cinquantaine de secondes, finissez plutôt le boss.", court: "Tuez-le vite, puis tout sur le boss"}

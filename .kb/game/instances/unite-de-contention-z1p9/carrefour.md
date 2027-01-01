@@ -30,7 +30,7 @@ Ce qui distingue ce combat :
 - Trois vagues d'ennemis ; la malice honnie (*execrated wit*) meurt en premier `[V]`.
 - À la fin, chacun porte une marque de feu ou de glace et va dans une zone de sa couleur `[V]`. En extrême, les joueurs sont en plus liés deux par deux et chaque dessin de zones annonce l'attaque suivante `[V]`.
 
-Le guide du combat (déblocage, phases, consignes par rôle, schémas) est une fiche du site, rédigée dans `tools/instances/unite-de-contention-z1p9.yaml` et destinée à la page `/instances/unite-de-contention-z1p9/` ; elle reste en brouillon tant qu'elle n'a pas été relue. Les faits et leurs sources sont dans `sources/game/instances-unite-de-contention-z1p9.md`. En extrême, l'ordre des ennemis après la malice varie d'un guide à l'autre `[?]`.
+Le guide du combat (déblocage, phases, consignes par rôle, schémas) est une fiche du site, rédigée dans `tools/instances/unite-de-contention-z1p9.yaml` et destinée à la page `/instances/unite-de-contention-z1p9/`. Les faits et leurs sources sont dans `sources/game/instances-unite-de-contention-z1p9.md`. En extrême, l'ordre des ennemis après la malice varie d'un guide à l'autre `[?]`.
 
 Voir aussi :
 
