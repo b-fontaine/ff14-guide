@@ -32,7 +32,7 @@ L'adversaire, Quickthinx le Cerveau (*Quickthinx Allthoughts*), enferme des joue
 
 Les combats n'ont pas été refaits ; le sadique a été adouci aux patchs 3.4 et 3.41 `[O]`.
 
-Le guide du raid (déblocage, salle sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/alexander-bras-du-fils.yaml` et publiée sur la page `/instances/alexander-bras-du-fils/` une fois relue. Les faits et leurs sources sont dans `sources/game/instances-alexander-bras-du-fils.md`.
+Le guide du raid (déblocage, salle sur la carte, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/alexander-bras-du-fils.yaml` et publiée sur la page `/instances/alexander-bras-du-fils/`. Les faits et leurs sources sont dans `sources/game/instances-alexander-bras-du-fils.md`.
 
 Voir aussi :
 
