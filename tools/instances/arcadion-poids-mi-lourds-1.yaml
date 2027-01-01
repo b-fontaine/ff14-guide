@@ -1,0 +1,464 @@
+# Poids mi-lourds CCA - match 1 (AAC Light-heavyweight M1) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-mi-lourds-1.md (match1-noms, match1-notes, match1-normal, match1-sadique).
+# Carte x6r1/00 (« Ring des Griffes félines »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le carré clair va de 46.1 à 53.9 : 40 unités du jeu, soit 4 × 4 cases de 10 unités. Autour, c'est le vide.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage ; bords des cases à 10.9, 30.5, 50, 69.5 et 89.1,
+# centres à 20.7, 40.2, 59.8 et 79.3. Les rayons et largeurs viennent de la feuille Action.
+# Les places des joueurs et du boss sont indicatives.
+brouillon: true
+slug: arcadion-poids-mi-lourds-1
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 985
+    deblocage:
+      - texte: "Finissez d'abord l'épopée de Dawntrail telle qu'elle est sortie au patch 7.0 : sa dernière quête, au niveau 100, porte le nom de l'extension, « Le sentier de l'aurore » (Dawntrail). Les chapitres ajoutés ensuite ne sont pas demandés. L'Arcadion est facultatif."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-noms"
+      - {quete: 70496}
+      - texte: "Suivez cette quête jusqu'au bout : elle vous fait entrer dans les locaux de l'Arcadion. Si vous en sortez, l'employé de l'Arcadion, devant l'entrée, vous y ramène."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-noms"
+      - {quete: 70497}
+      - texte: "C'est cette deuxième quête qui vous envoie au match. Inscrivez-vous par l'outil de mission (Duty Finder), seul ou en groupe : il complète l'équipe de huit. Il faut un niveau d'objet moyen de 685."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-noms"
+    boss:
+      - id: black-cat
+        nom: {fr: "Black Cat", en: "Black Cat"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les coups de griffes"
+            phases: [n-griffure, n-un-deux, n-croisee, n-tatane, n-partage]
+          - titre: "Le ring se casse"
+            phases: [n-carnage, n-elevation, n-onde]
+          - titre: "Les bonds"
+            phases: [n-predation, n-rafale, n-bond-demi, n-bond-croise]
+          - titre: "Le boss se dédouble"
+            phases: [n-double-elevation, n-double-predation, n-bonds-rafale, n-suite]
+
+  sadique:
+    mission: 986
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids mi-lourds en normal, jusqu'à la quête « L'Enchanteresse électrique » (The Neoteric Witch), puis parlez à Gabbro, à Solution Neuf (Solution Nine), avec un job de combat de niveau 100."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-notes"
+      - texte: "Aucun raid sadique précédent n'est demandé."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-noms"
+      - texte: "L'inscription passe par l'outil de mission (Duty Finder) depuis le patch 7.2. Le mieux reste de venir avec un groupe de huit déjà formé. Il faut un niveau d'objet moyen de 700, sauf pour un groupe complet."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-notes"
+    boss:
+      - id: black-cat
+        nom: {fr: "Black Cat", en: "Black Cat"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Le début"
+            phases: [s-regles, s-quadruple, s-tatane, s-ombres, s-fauchage, s-bond-quadruple]
+          - titre: "Le ring se casse"
+            phases: [s-carnage, s-elevation, s-onde]
+          - titre: "Les deux ombres"
+            phases: [s-memoire, s-dechiquetage, s-charcutage]
+          - titre: "La fin"
+            phases: [s-carnage2, s-chataclysme, s-predation, s-limite]
+
+phases:
+  # --- normal
+  n-griffure:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Première attaque, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Griffure sanglante (Bloody Scratch) touche tout le groupe, sans esquive possible. Réduisez les dégâts si vous le pouvez. Le ring n'a pas de barrière : qui en sort tombe et meurt. Gardez le boss au centre.", court: "Dégâts sur tous ; boss au centre"}
+      soin: {long: "Griffure sanglante (Bloody Scratch) touche tout le groupe, sans esquive possible. Remontez la vie de chacun. Le ring n'a pas de barrière : qui en sort tombe et meurt.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Griffure sanglante (Bloody Scratch) touche tout le groupe, sans esquive possible ; les soigneurs s'en occupent. Le ring n'a pas de barrière : qui en sort tombe et meurt.", court: "Dégâts sur tous ; loin du bord"}
+
+  n-un-deux:
+    titre: "Une moitié du ring, puis l'autre"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 30.45, y1: 10.9, x2: 30.45, y2: 89.1, largeur: 39.1}
+      surs: [{x: 58, y: 62, r: 6}]
+      fleches: [[58, 62, 42, 62]]
+    consignes:
+      tous: {long: "Griffade un-deux (One-two Paw) : les griffes d'une patte s'allument, puis celles de l'autre. Le boss frappe la moitié du ring du côté allumé en premier, puis l'autre moitié. Mettez-vous du côté allumé en second, tout près de la ligne du milieu, et traversez dès que le premier coup est parti. Schéma : exemple où l'ouest est frappé d'abord.", court: "Côté allumé en 2e, puis traversez"}
+
+  n-croisee:
+    titre: "Une croix, puis l'autre"
+    quand: "Après les deux moitiés"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 39}
+      surs: [{x: 64, y: 64, r: 6}, {x: 36, y: 64, r: 6}, {x: 64, y: 36, r: 6}, {x: 36, y: 36, r: 6}]
+      fleches: [[64, 64, 50, 70]]
+    consignes:
+      tous: {long: "Griffade croisée (Black Cat Crossing) : quatre lignes lumineuses partent du boss, droites (+) ou en diagonale (×), puis quatre autres dans les directions restantes. Chaque ligne annonce en réalité un cône. Mettez-vous sur une ligne apparue en second ; quand le premier coup est parti, faites un pas de côté, là où il vient de frapper. Schéma : exemple où la croix droite frappe d'abord.", court: "Sur une 2e ligne, puis un pas de côté"}
+
+  n-tatane:
+    titre: "Le gros coup sur le tank"
+    quand: "Après les croix, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Coup de tatane (Biscuit Maker) frappe très fort le tank que le boss attaque, et lui seul. Utilisez une réduction de dégâts.", court: "Réduction de dégâts"}
+      soin: {long: "Coup de tatane (Biscuit Maker) frappe très fort le tank que le boss attaque, et lui seul. Protégez-le par un bouclier si vous en avez un, puis remontez sa vie.", court: "Soignez le tank visé"}
+      dps: {long: "Coup de tatane (Biscuit Maker) ne touche que le tank que le boss attaque. Rien à esquiver : continuez de frapper.", court: "Rien à esquiver"}
+
+  n-partage:
+    titre: "Le coup à partager"
+    quand: "Après le gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 66, r: 9.8}]
+      roles: {tank: [[46, 61], [54, 61]], soin: [[43, 67], [57, 67]], dps: [[47.5, 67], [52.5, 67], [47, 72.5], [53, 72.5]]}
+    consignes:
+      tank: {long: "Lacération lourde (Clawful) marque un joueur au hasard. Rejoignez-le tous, serrés, pour partager les dégâts.", court: "Tous ensemble sur le joueur marqué"}
+      soin: {long: "Lacération lourde (Clawful) marque un joueur au hasard. Rejoignez-le tous, serrés, pour partager les dégâts, puis soignez le groupe.", court: "Tous sur le joueur marqué, puis soin"}
+      dps: {long: "Lacération lourde (Clawful) marque un joueur au hasard. Rejoignez-le tous, serrés, pour partager les dégâts. Si c'est vous, restez près du groupe.", court: "Tous ensemble sur le joueur marqué"}
+
+  n-carnage:
+    titre: "Les cases qui cassent"
+    quand: "Après le coup à partager"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      objets: [{x: 40.2, y: 40.2, etiquette: "1"}, {x: 59.8, y: 40.2, etiquette: "2"}, {x: 40.2, y: 59.8, etiquette: "3"}, {x: 59.8, y: 59.8, etiquette: "4"}]
+    consignes:
+      tous: {long: "Carnage dératiseur (Mouser) est l'attaque qui compte : le ring est fait de seize cases, et des cases rouges s'allument deux par deux, neuf fois. Le boss les frappe ensuite dans le même ordre. Une case frappée une fois se fissure ; frappée deux fois, elle casse, et celui qui s'y trouve tombe et meurt. Ne suivez pas tout le ring : regardez seulement les quatre cases du milieu (1 à 4 sur le schéma) et repérez-en une qui s'allume une seule fois, ou jamais. Si elle doit être frappée une fois, allez-y juste après ce coup. Se faire toucher est bien moins grave que tomber. Si vous êtes perdu, chaque quart du ring garde au moins une case. Deux cases reviennent ensuite.", court: "Case du milieu allumée 0 ou 1 fois"}
+
+  n-elevation:
+    titre: "Projeté d'une case"
+    quand: "Juste après, quatre fois de suite"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 79.3, y1: 50, x2: 79.3, y2: 69.5, largeur: 19.5}
+        - {forme: bande, x1: 59.8, y1: 69.5, x2: 59.8, y2: 89.1, largeur: 19.5}
+      surs: [{x: 79.3, y: 79.3, r: 8}]
+      fleches: [[62, 62, 75.8, 75.8]]
+      roles: {dps: [[62, 62]]}
+    consignes:
+      tous: {long: "Élévation éviscérante (Elevate and Eviscerate) : un lien relie le boss à un joueur, qui va être projeté une case plus loin, à l'opposé du boss. Quatre joueurs y passent l'un après l'autre, soit les quatre DPS, soit les tanks et les soigneurs. Si c'est vous, une flèche montre où vous allez retomber : déplacez-vous jusqu'à ce que la case d'arrivée soit verte. Rouge, elle est déjà fissurée et casserait sous vous. Votre chute fissure la case : les suivants doivent en choisir une autre. Si ce n'est pas vous, restez sur une case solide et laissez libre la case d'arrivée. Schéma : exemple, avec en rouge deux cases fissurées.", court: "Visé : arrivez sur une case verte"}
+
+  n-onde:
+    titre: "La poussée du centre"
+    quand: "Après les quatre projections"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 20.7, y1: 69.5, x2: 20.7, y2: 89.1, largeur: 19.5}
+        - {forme: bande, x1: 59.8, y1: 69.5, x2: 59.8, y2: 89.1, largeur: 19.5}
+      surs: [{x: 54, y: 46, r: 4}]
+      fleches: [[54, 46, 78.9, 21.1]]
+    consignes:
+      tous: {long: "Onde de choc (Shockwave) : le boss se place au centre et repousse tout le monde, presque de la moitié du ring. Mettez-vous tout près de lui, du côté d'un coin où les cases sont encore là : vous serez poussé tout droit vers ce coin. Portée de bras (Arm's Length, tanks et DPS physiques) ou Stoïcisme (Surecast, soigneurs et mages) annulent la poussée. Tout le ring est réparé ensuite. Schéma : exemple avec deux cases cassées au sud.", court: "Collé au boss, vers un coin entier"}
+
+  n-predation:
+    titre: "Les pas du chat"
+    quand: "Une fois le ring réparé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Prédation preste (Predaceous Pounce) : des traces de pattes et de grands cercles apparaissent l'un après l'autre, six bonds en tout. Le boss refait ensuite ce trajet très vite, en frappant chaque ligne et chaque cercle dans le même ordre. Retenez surtout où est le premier cercle : attendez à côté, puis entrez-y dès qu'il a explosé, du côté opposé aux traces qui en repartent, car le boss n'y revient pas. Il y a aussi quelques endroits jamais touchés, près des bords. Une erreur vous blesse pendant plusieurs secondes.", court: "Entrez dans le 1er cercle après coup"}
+
+  n-rafale:
+    titre: "Un cercle sur chacun"
+    quand: "Juste après les bonds"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 34, r: 9.8}
+        - {forme: cercle, x: 50, y: 66, r: 9.8}
+        - {forme: cercle, x: 30, y: 50, r: 9.8}
+        - {forme: cercle, x: 70, y: 50, r: 9.8}
+        - {forme: cercle, x: 30, y: 26, r: 9.8}
+        - {forme: cercle, x: 70, y: 26, r: 9.8}
+        - {forme: cercle, x: 30, y: 74, r: 9.8}
+        - {forme: cercle, x: 70, y: 74, r: 9.8}
+      roles: {tank: [[50, 34], [30, 50]], soin: [[30, 26], [70, 26]], dps: [[50, 66], [70, 50], [30, 74], [70, 74]]}
+    consignes:
+      tank: {long: "Rafale féline (Grimalkin Gale) pose un cercle sur chaque joueur. Écartez-vous tous les uns des autres : là où deux cercles se recouvrent, les dégâts s'ajoutent.", court: "Écartez-vous les uns des autres"}
+      soin: {long: "Rafale féline (Grimalkin Gale) pose un cercle sur chaque joueur. Écartez-vous tous les uns des autres : là où deux cercles se recouvrent, les dégâts s'ajoutent. Soignez ensuite le groupe.", court: "Écartez-vous, puis soignez"}
+      dps: {long: "Rafale féline (Grimalkin Gale) pose un cercle sur chaque joueur. Écartez-vous tous les uns des autres : là où deux cercles se recouvrent, les dégâts s'ajoutent.", court: "Écartez-vous les uns des autres"}
+
+  n-bond-demi:
+    titre: "Il bondit, puis frappe deux moitiés"
+    quand: "Après un nouveau coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 69.5, y: 50}
+      dangers:
+        - {forme: bande, x1: 79.3, y1: 10.9, x2: 79.3, y2: 89.1, largeur: 19.5}
+      surs: [{x: 62, y: 62, r: 6}]
+      fleches: [[62, 62, 77, 62]]
+    consignes:
+      tous: {long: "Griffade un-deux bondissante (Leaping One-two Paw) : un lien relie le boss à un point du sol. Il y glisse sans se tourner, puis frappe une moitié et l'autre, comme au début, mais à partir de ce point. Allez près du point d'arrivée, du côté des griffes allumées en second, puis traversez. Schéma : exemple où le boss est arrivé à l'est et frappe d'abord de ce côté.", court: "Mêmes moitiés, depuis son arrivée"}
+
+  n-bond-croise:
+    titre: "Il bondit, puis frappe en croix"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Griffade croisée bondissante (Leaping Black Cat Crossing) : même principe, avec les deux croix. Repérez le point où mène le lien et imaginez-y les lignes : mettez-vous tout près, dans la direction allumée en second, puis faites un pas de côté après le premier coup.", court: "Mêmes croix, depuis son arrivée"}
+
+  n-double-elevation:
+    titre: "Le double projette, le boss vise"
+    quand: "Après un nouveau Carnage dératiseur"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 88, y2: 63, largeur: 9.8}
+      objets: [{x: 50, y: 14, etiquette: "double"}]
+      surs: [{x: 36, y: 57, r: 5}]
+      fleches: [[42, 38, 36, 56.6]]
+      roles: {tank: [[61, 53.8], [66, 55.5]], soin: [[71, 57.2], [76, 58.9]], dps: [[42, 38], [63, 57], [68, 58.5], [73, 60.5]]}
+    consignes:
+      tous: {long: "Le ring se casse une deuxième fois : même méthode. Puis Double félin (Copycat) fait apparaître un double du boss, au nord. C'est lui, cette fois, qui lance Élévation éviscérante (Elevate and Eviscerate), quatre fois, sur les rôles épargnés la première fois. En même temps, le boss lance Ombragement (Overshadow), un rayon en ligne sur un autre joueur. Si vous êtes projeté, ne pensez qu'à votre case d'arrivée, à l'opposé du double, qui change de place après chaque coup ; le rayon ne vous touche pas. Sinon, mettez-vous tous en ligne avec le joueur visé pour partager le rayon. Onde de choc (Shockwave) suit, puis le ring est réparé. Schéma : exemple.", court: "Visé : case verte. Sinon : en ligne"}
+
+  n-double-predation:
+    titre: "Le double bondit, le boss attend"
+    quand: "Une fois le ring réparé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Le double revient et lance Prédation preste (Predaceous Pounce) : mêmes traces, mêmes cercles, même esquive. Mais vers la fin de ses bonds, le boss, resté au centre, prépare Griffade un-deux (One-two Paw). Dès que vous le pouvez, revenez près du centre et regardez quelles griffes s'allument en premier : mettez-vous de l'autre côté, puis traversez.", court: "Esquivez, puis revenez au centre"}
+
+  n-bonds-rafale:
+    titre: "Les bonds avec un cercle sur chacun"
+    quand: "Après un nouveau coup à partager"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Le boss refait ses deux bonds, avec les deux moitiés puis avec les deux croix. Cette fois, chaque joueur reçoit en plus le cercle de Rafale féline (Grimalkin Gale). Esquivez le premier coup comme d'habitude, passez du côté sûr, puis écartez-vous les uns des autres dans la zone libre. Ne vous serrez pas tous au même endroit.", court: "Esquivez, puis écartez-vous"}
+
+  n-suite:
+    titre: "Le combat recommence"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Le boss n'a plus rien de nouveau. Il reprend les mêmes attaques jusqu'à sa défaite, y compris Carnage dératiseur (Mouser) et son double. Si le ring se casse encore, revenez à la même règle : les quatre cases du milieu, et une qui ne s'allume qu'une fois ou jamais.", court: "Mêmes attaques, jusqu'à la victoire"}
+
+  # --- sadique
+  s-regles:
+    titre: "Se préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Convenez de deux équipes de quatre (un tank, un soigneur, deux DPS), de paires fixes (un DPS avec un tank ou un soigneur) et d'une place pour chacun autour du boss. Beaucoup d'attaques séparent le groupe en deux moitiés : les quatre DPS d'un côté, les tanks et les soigneurs de l'autre ; c'est ce que « rôle » veut dire dans la suite. Tomber du ring tue ; une erreur d'esquive réduit vos dégâts ou vous blesse pendant plusieurs secondes. Griffure sanglante (Bloody Scratch) revient entre les grands passages et fait beaucoup plus mal qu'en normal. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.3, est actif dès le début et rend le combat plus abordable qu'à sa sortie.", court: "2 équipes de 4, des paires, des places"}
+
+  s-quadruple:
+    titre: "Quatre cônes, deux fois, puis les mêmes"
+    quand: "Première attaque"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 45, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 45, rayon: 39}
+      roles: {tank: [[50, 32], [50, 68]], soin: [[32, 50], [68, 50]], dps: [[43, 43], [57, 43], [43, 57], [57, 57]]}
+    consignes:
+      tous: {long: "Quadruple griffade (Quadruple Crossing) envoie un cône sur chacun des quatre joueurs les plus proches du boss, puis recommence. Être touché deux fois tue : les deux rôles se relaient. Quatre joueurs entrent dans le cercle du boss, en diagonale, pendant que les quatre autres restent dehors, entre les cônes, au nord, au sud, à l'est et à l'ouest ; puis les groupes échangent, en visant les mêmes diagonales. Ensuite, les huit cônes reviennent aux mêmes endroits : tout le monde attend alors au nord, au sud, à l'est ou à l'ouest. Qui commence se décide avant le combat. Schéma : exemple où les DPS commencent.", court: "4 dedans, 4 dehors, puis échangez"}
+
+  s-tatane:
+    titre: "Deux gros coups sur le tank"
+    quand: "Après les cônes, puis après chaque ring cassé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Coup de tatane (Biscuit Maker) frappe deux fois, et le premier coup rend le second mortel. Le boss doit changer de cible pendant l'incantation : l'autre tank utilise Provocation (Provoke) pour prendre le second coup. Sinon, le tank visé encaisse les deux avec son invulnérabilité.", court: "Changez de tank entre les deux coups"}
+      soin: {long: "Coup de tatane (Biscuit Maker) frappe deux fois, et le premier coup rend le second mortel. Les tanks se relaient entre les deux, ou l'un d'eux se rend invulnérable. Soignez les deux.", court: "Soignez les deux tanks"}
+      dps: {long: "Coup de tatane (Biscuit Maker) ne concerne que les tanks, qui se relaient entre ses deux coups. Rien à esquiver.", court: "Rien à esquiver"}
+
+  s-ombres:
+    titre: "Deux ombres, deux moitiés chacune"
+    quand: "Après le premier coup sur les tanks"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      dangers:
+        - {forme: cone, x: 69.5, y: 50, angle: 0, ouverture: 180, rayon: 60}
+        - {forme: cone, x: 30.5, y: 69.5, angle: 135, ouverture: 180, rayon: 60}
+      surs: [{x: 22.4, y: 61.4, r: 8}]
+      objets: [{x: 69.5, y: 50, etiquette: "ombre"}, {x: 30.5, y: 69.5, etiquette: "ombre"}]
+      fleches: [[22.4, 61.4, 77.6, 38.6]]
+    consignes:
+      tous: {long: "Après Neuf-Vies (Nine Lives), le boss garde en mémoire sa prochaine attaque. Il lance Griffade un-deux (One-two Paw) : esquivez-la et retenez quel côté a été frappé en premier, sa gauche ou sa droite. Ombre d'âme (Soulshade) crée alors deux ombres, qui refont la même attaque dans le même ordre, chacune selon la direction où elle regarde. Il reste une petite part sûre, puis la part d'en face : placez-vous dans la première, puis traversez le centre tout droit. Schéma : exemple d'une des dispositions.", court: "Petite part sûre, puis celle d'en face"}
+
+  s-fauchage:
+    titre: "Par quatre ou par deux"
+    quand: "Juste après les ombres"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Lisez le nom de l'attaque. Double fauchage (Double Swipe) vise les deux soigneurs : partagez les dégâts par équipe de quatre. Quadruple fauchage (Quadruple Swipe) vise quatre joueurs du même rôle : partagez par paire. Aucun marqueur ne s'affiche. Retenez lequel c'était : une ombre le refera un peu plus tard.", court: "Par 4 si Double, par 2 si Quadruple"}
+
+  s-bond-quadruple:
+    titre: "Le bond, les cônes et le partage"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Quadruple griffade bondissante (Leaping Quadruple Crossing) : le boss glisse sur le côté, jusqu'au point relié, puis lance ses cônes de là. Le rôle qui commence se place d'avance autour de ce point. Le relais est le même qu'au début. Attention, l'ombre refait le fauchage que vous avez retenu presque en même temps que le tout dernier cône : pendant que vous évitez les derniers cônes, soyez déjà avec votre équipe de quatre ou votre paire, au nord, au sud, à l'est ou à l'ouest du boss.", court: "Derniers cônes : déjà par 4 ou par 2"}
+
+  s-carnage:
+    titre: "Le ring se casse"
+    quand: "Après les dégâts sur tout le groupe"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      surs: [{x: 40.2, y: 59.8, r: 6}, {x: 59.8, y: 59.8, r: 6}]
+      fleches: [[42, 59.8, 57, 59.8]]
+    consignes:
+      tous: {long: "Carnage dératiseur (Mouser) frappe plus de cases qu'en normal, mais toujours selon l'un de deux motifs. Déplacez-vous en groupe sur les quatre cases du milieu : commencez sur celle du sud-ouest, puis passez sur celle du sud-est dès qu'elle a été frappée une fois. Si elle ne doit plus être touchée, restez-y. Sinon, suivez le groupe sur celle du sud-ouest ou du nord-est, juste après son premier coup. Il reste ensuite huit cases, en deux rangées de quatre (ou deux colonnes) : quatre intactes et quatre fissurées, en alternance.", court: "Case sud-ouest, puis case sud-est"}
+
+  s-elevation:
+    titre: "Les coups du double"
+    quand: "Juste après, quatre fois de suite"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 20.7, x2: 89.1, y2: 20.7, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 79.3, x2: 89.1, y2: 79.3, largeur: 19.5}
+        - {forme: bande, x1: 59.8, y1: 30.5, x2: 59.8, y2: 69.5, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 40.2, x2: 50, y2: 40.2, largeur: 19.5}
+        - {forme: bande, x1: 69.5, y1: 40.2, x2: 89.1, y2: 40.2, largeur: 19.5}
+      surs: [{x: 41, y: 59, r: 6}]
+      fleches: [[53, 47, 66.8, 33.2]]
+      roles: {dps: [[53, 47]]}
+    consignes:
+      tous: {long: "Élévation éviscérante (Elevate and Eviscerate) : une patte marque un joueur, et un double du boss surgit dans son dos. Soit il le frappe sur place, soit il le projette d'une case, droit devant lui. Si vous êtes marqué : mettez-vous dans un angle d'une case intacte et regardez l'angle opposé de la même case. Vous y retomberez dans les deux cas. Chacun la sienne : elle est fissurée ensuite. DPS au contact et tanks prennent les cases intactes du milieu, les autres celles des bouts. La frappe balaie aussi toute la ligne et toute la colonne de cette case : les autres se mettent sur une case en diagonale. Quatre joueurs du même rôle y passent. Schéma : exemple, avec les rangées cassées au nord et au sud.", court: "Marqué : dans un angle, face à l'autre"}
+
+  s-onde:
+    titre: "La poussée vers deux coins"
+    quand: "Après deux nouveaux coups sur les tanks"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 79.3, y: 20.7, r: 9}, {x: 20.7, y: 79.3, r: 9}]
+      fleches: [[53, 47, 82, 18], [47, 53, 18, 82]]
+    consignes:
+      tous: {long: "Onde de choc (Shockwave) repousse plus loin qu'en normal, et ni Portée de bras (Arm's Length) ni Stoïcisme (Surecast) ne l'annulent. Deux coins opposés du ring se reconstruisent plus vite que le reste : chaque équipe de quatre se place contre le boss, du côté de son coin, pour y être poussée. Un cercle (Rafale féline, Grimalkin Gale) explose quelques secondes après sur chacun, et deux cercles qui se recouvrent tuent : les joueurs au contact reviennent vers le boss, les autres s'écartent dans leur coin. Schéma : exemple avec les coins nord-est et sud-ouest.", court: "Un coin par équipe, puis écartez-vous"}
+
+  s-memoire:
+    titre: "Retenir deux attaques"
+    quand: "Une fois le ring réparé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Le boss lance deux attaques et confie chacune à une ombre endormie, l'une au nord, l'autre au sud. Esquivez-les comme avant, et retenez-les. D'abord Griffade un-deux bondissante (Leaping One-two Paw) : retenez le sens du bond, la moitié frappée en premier et la place de l'ombre. Puis Quadruple griffade bondissante (Leaping Quadruple Crossing) : retenez le sens du bond. Gauche et droite se comptent depuis le regard du boss, puis de l'ombre. Écrivez-le dans la discussion du groupe. Les ombres se réveillent ensuite l'une après l'autre, dans un ordre au hasard.", court: "Notez sens du bond et 1er côté frappé"}
+
+  s-dechiquetage:
+    titre: "L'ombre qui frappe deux moitiés"
+    quand: "Quand cette ombre se réveille"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 69.5, y: 30.5}
+      dangers:
+        - {forme: bande, x1: 79.3, y1: 10.9, x2: 79.3, y2: 89.1, largeur: 19.5}
+      roles: {tank: [[66, 24], [66, 37]], soin: [[64, 12], [64, 49]], dps: [[63, 20], [66, 16.5], [63, 41], [66, 44.5]]}
+      fleches: [[65, 54, 76, 54]]
+    consignes:
+      tank: {long: "Amenez le boss là où l'ombre va bondir. Il lance Déchiquetage diluvien (Tempestuous Tear), un rayon en ligne sur chaque soigneur : une équipe se met devant le boss, l'autre derrière, et chacune partage le sien. L'ombre frappe une première moitié au même instant : tenez-vous donc juste du côté sûr, puis passez de l'autre côté. Schéma : exemple où l'est est frappé d'abord.", court: "Boss sur l'arrivée, 2 lignes de 4"}
+      soin: {long: "Le boss lance Déchiquetage diluvien (Tempestuous Tear), un rayon en ligne sur chaque soigneur : vous êtes visés. Une équipe se met devant le boss, l'autre derrière, et chacune partage le sien. L'ombre frappe une première moitié au même instant : tenez-vous donc juste du côté sûr, puis passez de l'autre côté. Schéma : exemple où l'est est frappé d'abord.", court: "2 lignes de 4, du côté sûr"}
+      dps: {long: "Le boss lance Déchiquetage diluvien (Tempestuous Tear), un rayon en ligne sur chaque soigneur : une équipe se met devant le boss, l'autre derrière, et chacune partage le sien. L'ombre frappe une première moitié au même instant : tenez-vous donc juste du côté sûr, puis passez de l'autre côté. Schéma : exemple où l'est est frappé d'abord.", court: "2 lignes de 4, du côté sûr"}
+
+  s-charcutage:
+    titre: "L'ombre qui lance les cônes"
+    quand: "Quand l'autre ombre se réveille"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 69.5, y: 30.5}
+      dangers:
+        - {forme: cone, x: 69.5, y: 30.5, angle: 45, ouverture: 45, rayon: 80}
+        - {forme: cone, x: 69.5, y: 30.5, angle: 135, ouverture: 45, rayon: 80}
+        - {forme: cone, x: 69.5, y: 30.5, angle: 225, ouverture: 45, rayon: 80}
+        - {forme: cone, x: 69.5, y: 30.5, angle: 315, ouverture: 45, rayon: 80}
+      roles: {tank: [[69.5, 13], [69.5, 48]], soin: [[52, 30.5], [86.5, 30.5]], dps: [[63, 24], [76, 24], [63, 37], [76, 37]]}
+    consignes:
+      tank: {long: "Amenez le boss là où l'ombre va bondir. Charcutage félin (Nailchipper) marque quatre joueurs du même rôle d'un cercle, pendant que l'ombre vise les quatre plus proches avec ses cônes. Les non-marqués prennent les premiers cônes, tout près, en diagonale ; les marqués restent plus loin, au nord, au sud, à l'est et à l'ouest. Puis on échange, pendant que l'autre rôle reçoit ses marques : elles explosent avec le tout dernier cône. Écartez-vous avant, en restant au nord, au sud, à l'est ou à l'ouest. Schéma : exemple où tanks et soigneurs sont marqués d'abord.", court: "Marqué : loin. Sinon : 1ers cônes"}
+      soin: {long: "Charcutage félin (Nailchipper) marque quatre joueurs du même rôle d'un cercle, pendant que l'ombre vise les quatre plus proches avec ses cônes. Les non-marqués prennent les premiers cônes, tout près, en diagonale ; les marqués restent plus loin, au nord, au sud, à l'est et à l'ouest. Puis on échange, pendant que l'autre rôle reçoit ses marques : elles explosent avec le tout dernier cône. Écartez-vous avant, en restant au nord, au sud, à l'est ou à l'ouest. Le groupe a besoin de beaucoup de soins. Schéma : exemple où tanks et soigneurs sont marqués d'abord.", court: "Marqué : loin. Sinon : 1ers cônes"}
+      dps: {long: "Charcutage félin (Nailchipper) marque quatre joueurs du même rôle d'un cercle, pendant que l'ombre vise les quatre plus proches avec ses cônes. Les non-marqués prennent les premiers cônes, tout près, en diagonale ; les marqués restent plus loin, au nord, au sud, à l'est et à l'ouest. Puis on échange, pendant que l'autre rôle reçoit ses marques : elles explosent avec le tout dernier cône. Écartez-vous avant, en restant au nord, au sud, à l'est ou à l'ouest. Schéma : exemple où tanks et soigneurs sont marqués d'abord.", court: "Marqué : loin. Sinon : 1ers cônes"}
+
+  s-carnage2:
+    titre: "Le ring cassé, avec le boss en plus"
+    quand: "Après les deux ombres"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 10.9, y1: 20.7, x2: 89.1, y2: 20.7, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 79.3, x2: 89.1, y2: 79.3, largeur: 19.5}
+        - {forme: bande, x1: 59.8, y1: 30.5, x2: 59.8, y2: 69.5, largeur: 19.5}
+        - {forme: bande, x1: 10.9, y1: 40.2, x2: 50, y2: 40.2, largeur: 19.5}
+        - {forme: bande, x1: 69.5, y1: 40.2, x2: 89.1, y2: 40.2, largeur: 19.5}
+      roles: {dps: [[53, 47], [47.9, 58.5], [46.8, 62.8], [45.8, 67]], tank: [[38, 52.5], [33, 53.6]], soin: [[38.5, 58.4], [34.5, 61.3]]}
+    consignes:
+      tous: {long: "Le ring se casse selon les mêmes motifs, puis le double vise les quatre joueurs épargnés la première fois. À chaque coup, le boss ajoute une attaque, deux fois chacune, dans un ordre au hasard. Ombragement (Overshadow) : les sept autres se serrent en ligne pour partager le rayon. Griffade brisante (Splintering Nails) : un cône vise un tank, un soigneur et un DPS ; formez cette fois trois groupes bien séparés, tanks, soigneurs et DPS, dans l'ordre convenu (souvent, en regardant le boss : tanks à gauche, soigneurs au milieu, DPS à droite). Ensuite, mêmes coups sur les tanks et même poussée vers deux coins. Schéma : exemple de Griffade brisante.", court: "Rayon : serrés. Cônes : 3 groupes"}
+
+  s-chataclysme:
+    titre: "Les liens et les deux groupes"
+    quand: "Après la deuxième poussée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      fleches: [[43, 43, 30, 30], [57, 43, 70, 30]]
+      roles: {tank: [[43, 43], [57, 43]], soin: [[54, 57], [34, 66]], dps: [[49, 57], [51.5, 62], [31, 70], [36, 71]]}
+    consignes:
+      tank: {long: "Chataclysme (Raining Cats) frappe quatre fois. Deux liens donnent un cône à celui qui les porte : un second cône tue, donc on se passe les liens. En même temps, le joueur le plus proche et le plus éloigné du boss reçoivent chacun un coup à partager à trois. Un groupe se tient donc collé au boss, l'autre loin, et les deux porteurs de liens de l'autre côté, sur le bord du cercle du boss, ni les plus proches ni les plus éloignés. Selon la méthode du groupe, chacun prend un lien une fois, ou les tanks en gardent plusieurs grâce à leur invulnérabilité. Schéma : exemple, tanks porteurs des liens.", court: "Liens d'un côté, chacun son tour"}
+      soin: {long: "Chataclysme (Raining Cats) frappe quatre fois. Deux liens donnent un cône à celui qui les porte : un second cône tue, donc on se passe les liens. En même temps, le joueur le plus proche et le plus éloigné du boss reçoivent chacun un coup à partager à trois. Un groupe se tient donc collé au boss, l'autre loin, et les deux porteurs de liens de l'autre côté, sur le bord du cercle du boss, ni les plus proches ni les plus éloignés. Selon la méthode du groupe, chacun prend un lien une fois, ou les tanks en gardent plusieurs. Soignez entre chaque coup. Schéma : exemple, tanks porteurs des liens.", court: "3 près, 3 loin ; liens à l'opposé"}
+      dps: {long: "Chataclysme (Raining Cats) frappe quatre fois. Deux liens donnent un cône à celui qui les porte : un second cône tue, donc on se passe les liens. En même temps, le joueur le plus proche et le plus éloigné du boss reçoivent chacun un coup à partager à trois. Un groupe se tient donc collé au boss, l'autre loin, et les deux porteurs de liens de l'autre côté, sur le bord du cercle du boss, ni les plus proches ni les plus éloignés. Selon la méthode du groupe, chacun prend un lien une fois, ou les tanks en gardent plusieurs. Après avoir porté un lien, rejoignez votre groupe en contournant le boss. Schéma : exemple, tanks porteurs des liens.", court: "3 près, 3 loin ; liens à l'opposé"}
+
+  s-predation:
+    titre: "Les pas du chat et les deux moitiés"
+    quand: "Après les liens"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Un double lance Prédation preste (Predaceous Pounce), comme en normal : mêmes traces de pattes, mêmes grands cercles. Mais ses derniers bonds tombent presque avec le premier coup de Griffade un-deux (One-two Paw), que le boss lance au centre. Finissez votre esquive du côté que le boss épargne d'abord, puis traversez.", court: "Finissez du côté sûr, puis traversez"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Vers 10 minutes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Le boss retourne au centre et lance un dernier Carnage dératiseur (Mouser), qui casse cette fois toutes les cases, un peu après la dixième minute. Il doit être vaincu avant : allez sur une case encore debout et frappez jusqu'au bout.", court: "Battez-le avant que tout casse"}
