@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour"]
 ---
 
 Liste des donjons d'Endwalker (niveaux 81 à 90), au patch 7.58. Niveaux 81 à 89 : « gain de niveaux » ; niveau 90 : « donjons avancés ». Les noms marqués `SPOILER` révèlent des éléments d'intrigue.
@@ -46,5 +46,6 @@ Guides de combat sur le site :
 - [[game.instances.ile-de-haam.carrefour]] (L'île de Haam)
 - [[game.instances.lapis-manalis.carrefour]] (Lapis Manalis)
 - [[game.instances.donjon-niveau-90-patch-6-2.carrefour]] (le donjon de niveau 90 du patch 6.2)
+- [[game.instances.donjon-niveau-90-patch-6-0.carrefour]] (le donjon de niveau 90 du patch 6.0)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].
