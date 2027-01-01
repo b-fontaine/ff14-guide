@@ -1,0 +1,679 @@
+# Le Convoi maléfique (Hell on Rails) : défi de Dawntrail (7.4), normal (épopée) et extrême.
+# Sources : sources/game/instances-convoi-malefique.md. Combat non refait à l'écran.
+# Pas de spoiler : l'adversaire porte le nom que la description française de la mission lui donne, sans plus.
+# Un seul adversaire, mais un lieu par étape : chaque wagon a sa carte (x6fg/01 à 05 en normal, 06 à 11 en extrême),
+# la salle ronde aussi (x6fg/12). Chaque wagon est donc une entrée de la liste « boss », pour avoir le bon fond ;
+# la salle ronde, où le train n'est pas à combattre, est un passage. Son nom vient du message français du jeu ; pas de
+# nom anglais officiel, donc nom.en répète nom.fr (la page ne l'affiche pas).
+# Échelle : SizeFactor 400. Wagons (côté 8) : 1 unité du jeu = 2,44 % du recadrage ; le wagon occupe x 25,6 à 74,4 et
+# y 13,4 à 86,6 ; une case de 5 unités = 12,2. Salle ronde (côté 12) : 1 unité = 1,63 % ; rayon de la salle : 24.
+# Caisses, barrières, plateformes et téléporteurs sont placés d'après les cartes et les relevés cités dans les sources.
+# Les joueurs, et le côté d'où viennent les tirs, sont placés en exemple.
+brouillon: true
+slug: convoi-malefique
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1076
+    deblocage:
+      - {quete: 70969}
+      - texte: "Le défi se fait pendant cette quête d'épopée : il faut le réussir pour continuer l'histoire. Il se joue à 8, sans Renforts."
+        fiab: V
+        source: "sources/game/instances-convoi-malefique.md#convoi-noms"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo). Gardez le son allumé : plusieurs attaques s'annoncent par un bruit."
+        fiab: O
+        source: "sources/game/instances-convoi-malefique.md#convoi-patchs"
+    boss:
+      - id: wagon-1
+        nom: {fr: "Glasya-Labolas, 1er wagon", en: "Doomtrain, car 1"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/01"}
+        phases: [n-tanks, n-halos, n-aspirateur, n-illimite]
+      - id: wagon-2
+        nom: {fr: "Glasya-Labolas, 2e wagon", en: "Doomtrain, car 2"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/02"}
+        phases: [n-tourelles, n-suite, n-illimite]
+      - id: wagon-3
+        nom: {fr: "Glasya-Labolas, 3e wagon", en: "Doomtrain, car 3"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/03"}
+        phases: [n-hauteur, n-halo-haut, n-illimite]
+      - id: dimension
+        passage: true
+        nom: {fr: "la dimension parallèle", en: "la dimension parallèle"}
+        salle: {x: 50, y: 50, cote: 12, carte: "x6fg/12"}
+        phases: [n-sphere, n-cones, n-hurlement]
+      - id: wagon-4
+        nom: {fr: "Glasya-Labolas, 4e wagon", en: "Doomtrain, car 4"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/04"}
+        phases: [n-arcanique, n-deraillement]
+      - id: wagon-5
+        nom: {fr: "Glasya-Labolas, dernier wagon", en: "Doomtrain, car 5"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/05"}
+        phases: [n-arcanique-double, n-tourelles-hauteur, n-fin]
+
+  extreme:
+    mission: 1077
+    deblocage:
+      - texte: "Il faut avoir fini la quête d'épopée du défi normal, « Solidarité entre voisins » (Where We Call Home). Pas de quête à prendre ensuite : parlez au ménestrel errant (Wandering Minstrel), à Tuliyollal, et l'extrême s'ouvre."
+        fiab: V
+        source: "sources/game/instances-convoi-malefique.md#convoi-noms"
+      - texte: "C'est un combat difficile, à préparer avec un groupe organisé : beaucoup d'attaques n'affichent aucune barre d'incantation. Convenez avant d'entrer de la place de chacun, de deux groupes de quatre et de paires. Le son est indispensable."
+        fiab: V
+        source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-convoi-malefique.md#convoi-patchs"
+    boss:
+      - id: wagon-1
+        nom: {fr: "Glasya-Labolas, 1er wagon", en: "Doomtrain, car 1"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/06"}
+        phases: [x-orbes, x-halos, x-aspirateur, n-illimite]
+      - id: wagon-2
+        nom: {fr: "Glasya-Labolas, 2e wagon", en: "Doomtrain, car 2"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/07"}
+        phases: [x-tourelles, x-suite, n-illimite]
+      - id: dimension
+        passage: true
+        nom: {fr: "la dimension parallèle", en: "la dimension parallèle"}
+        salle: {x: 50, y: 50, cote: 12, carte: "x6fg/12"}
+        phases: [x-sphere, x-deux, x-trois]
+      - id: wagon-3
+        nom: {fr: "Glasya-Labolas, 3e wagon", en: "Doomtrain, car 3"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/08"}
+        phases: [x-onde, x-deraillement]
+      - id: wagon-4
+        nom: {fr: "Glasya-Labolas, 4e wagon", en: "Doomtrain, car 4"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/09"}
+        phases: [x-rail, x-niveaux, x-arcanique, x-deraillement]
+      - id: wagon-5
+        nom: {fr: "Glasya-Labolas, 5e wagon", en: "Doomtrain, car 5"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/10"}
+        phases: [x-caisses, x-dedale]
+      - id: wagon-6
+        nom: {fr: "Glasya-Labolas, dernier wagon", en: "Doomtrain, car 6"}
+        salle: {x: 50, y: 50, cote: 8, carte: "x6fg/11"}
+        phases: [x-melange, x-melange-2, x-fin]
+
+phases:
+  # --- normal
+  n-tanks:
+    titre: "Un cercle sur chaque tank"
+    quand: "Dès le début, puis sur presque tous les wagons"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: cercle, x: 32, y: 26, r: 12.2}
+        - {forme: cercle, x: 68, y: 26, r: 12.2}
+      roles: {tank: [[32, 26], [68, 26]], soin: [[44, 62], [56, 62]], dps: [[44, 48], [56, 48], [44, 74], [56, 74]]}
+    consignes:
+      tank: {long: "Le train reste toujours à l'avant du wagon. Explosion électrique (Lightning Burst) vous vise tous les deux, l'autre tank et vous, d'un cercle qui frappe fort : écartez-vous l'un de l'autre et du groupe, et lancez une protection. Sur tous les wagons, restez loin des bords gauche et droit : on tombe par là.", court: "Un tank de chaque côté ; protection"}
+      soin: {long: "Explosion électrique (Lightning Burst) frappe fort les deux tanks à la fois, chacun dans un cercle : restez loin d'eux, puis soignez-les. Sur tous les wagons, restez loin des bords gauche et droit du wagon : on tombe par là.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Le train reste toujours à l'avant du wagon. Il n'a ni dos ni flanc : pas de placement à chercher. Explosion électrique (Lightning Burst) frappe fort les deux tanks, chacun dans un cercle : ne restez pas près d'eux. Sur tous les wagons, restez loin des bords gauche et droit : on tombe par là.", court: "Loin des tanks et des bords"}
+
+  n-halos:
+    titre: "Quatre halos : mettez-vous devant un halo haut"
+    quand: "Express éclair, sur presque tous les wagons"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 13.4, x2: 31.7, y2: 86.6, largeur: 12.2}
+        - {forme: bande, x1: 56.1, y1: 13.4, x2: 56.1, y2: 86.6, largeur: 12.2}
+      objets:
+        - {x: 31.7, y: 14, etiquette: "bas"}
+        - {x: 43.9, y: 14, etiquette: "haut"}
+        - {x: 56.1, y: 14, etiquette: "bas"}
+        - {x: 68.3, y: 14, etiquette: "haut"}
+      fleches: [[43.9, 58, 43.9, 78], [68.3, 58, 68.3, 78]]
+      roles: {tank: [[43.9, 27], [68.3, 27]], soin: [[43.9, 51], [68.3, 51]], dps: [[43.9, 35], [43.9, 43], [68.3, 35], [68.3, 43]]}
+    consignes:
+      tank: {long: "Express éclair (Lightning Express) : quatre halos apparaissent à l'avant, un par colonne du wagon, les uns près du sol, les autres en hauteur. Mettez-vous devant un halo haut, près du train : son rayon passe au-dessus de vous. Le train percute alors le wagon et vous pousse tout droit vers le fond : restez dans votre colonne jusqu'au tir. Portée de bras (Arm's Length) annule la poussée. Le schéma place les halos en exemple.", court: "Devant un halo haut, près du train"}
+      soin: {long: "Express éclair (Lightning Express) : quatre halos apparaissent à l'avant, un par colonne du wagon, les uns près du sol, les autres en hauteur. Mettez-vous devant un halo haut, près du train : son rayon passe au-dessus de vous. Le train percute alors le wagon, blesse tout le groupe et vous pousse tout droit vers le fond : restez dans votre colonne jusqu'au tir, puis soignez. Stoïcisme (Surecast) annule la poussée.", court: "Devant un halo haut ; soin de groupe"}
+      dps: {long: "Express éclair (Lightning Express) : quatre halos apparaissent à l'avant, un par colonne du wagon, les uns près du sol, les autres en hauteur. Mettez-vous devant un halo haut, près du train : son rayon passe au-dessus de vous. Le train percute alors le wagon et vous pousse tout droit vers le fond : restez dans votre colonne jusqu'au tir. Portée de bras (Arm's Length), ou Stoïcisme (Surecast) pour un mage, annule la poussée.", court: "Devant un halo haut, près du train"}
+
+  n-aspirateur:
+    titre: "Il vous aspire : allez au fond"
+    quand: "Aspirateur de brume, après les halos"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+      surs:
+        - {x: 50, y: 80, r: 6}
+      fleches: [[34, 70, 34, 52], [66, 70, 66, 52]]
+      roles: {tank: [[40, 70], [60, 70]], soin: [[31, 81], [69, 81]], dps: [[40.5, 81], [50, 81], [59.5, 81], [50, 70]]}
+    consignes:
+      tous: {long: "Aspirateur de brume (Windpipe) attire tout le monde vers le train, puis Émission de brume (Blastpipe) frappe tout l'avant du wagon, sur les deux premières rangées. Courez au fond avant la fin de l'incantation : vous serez tiré moins près. Si vous arrivez quand même dans la zone, reculez aussitôt. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) empêche d'être aspiré.", court: "Au fond du wagon ; évitez l'avant"}
+
+  n-illimite:
+    titre: "Il vous envoie sur le wagon suivant"
+    quand: "Express illimité, à la fin du wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    consignes:
+      tank: {long: "Express illimité (Unlimited Express) blesse tout le groupe et vous envoie sur le wagon suivant : rien à faire pour l'atteindre. Lancez une action qui réduit les dégâts du groupe, si vous en avez une, puis reprenez le combat.", court: "Réduisez les dégâts du groupe"}
+      soin: {long: "Express illimité (Unlimited Express) blesse tout le groupe et vous envoie sur le wagon suivant : rien à faire pour l'atteindre. Remontez la vie de tous avant la fin de l'incantation, puis soignez à l'arrivée.", court: "Vie haute avant, soin de groupe après"}
+      dps: {long: "Express illimité (Unlimited Express) blesse tout le groupe et vous envoie sur le wagon suivant : rien à faire pour l'atteindre, et rien à esquiver. Reprenez l'attaque à l'arrivée.", court: "Rien à esquiver : wagon suivant"}
+
+  n-tourelles:
+    titre: "Des tourelles sur les côtés : derrière une caisse"
+    quand: "À l'arrivée sur le 2e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 86, y1: 19.5, x2: 25.6, y2: 19.5, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 31.7, x2: 25.6, y2: 31.7, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 43.9, x2: 62.2, y2: 43.9, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 56.1, x2: 25.6, y2: 56.1, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 68.3, x2: 50, y2: 68.3, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 80.5, x2: 25.6, y2: 80.5, largeur: 11.6}
+      surs:
+        - {x: 39, y: 43.9, r: 6}
+        - {x: 31.7, y: 68.3, r: 6}
+      objets:
+        - {x: 56.1, y: 43.9, etiquette: "caisse"}
+        - {x: 43.9, y: 68.3, etiquette: "caisse"}
+        - {x: 92, y: 43.9, etiquette: "tirs"}
+      roles: {tank: [[46, 43.9]], soin: [[31.7, 68.3]], dps: [[36.5, 43.9]]}
+    consignes:
+      tous: {long: "Tourelles croisées (Turret Crossing) aligne des tourelles des deux côtés du wagon. Regardez de quel côté elles s'allument : ce côté-là va tirer des rayons tout droit, en travers du wagon (Rayon électrique, Electray). Mettez une des deux caisses entre ces tourelles et vous. Le schéma montre un tir venu de la droite ; s'il vient de la gauche, passez de l'autre côté des caisses.", court: "Une caisse entre vous et les tirs"}
+
+  n-suite:
+    titre: "Tourelles, halos, aspirateur : l'un après l'autre"
+    quand: "Jusqu'à la fin du 2e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+      surs:
+        - {x: 56.1, y: 56, r: 6}
+        - {x: 43.9, y: 80, r: 6}
+      objets:
+        - {x: 56.1, y: 43.9, etiquette: "caisse"}
+        - {x: 43.9, y: 68.3, etiquette: "caisse"}
+      fleches: [[68, 72, 68, 54], [32, 72, 32, 54]]
+      roles: {tank: [[56.1, 58]], soin: [[43.9, 82]], dps: [[56.1, 67.5]]}
+    consignes:
+      tank: {long: "Les attaques s'enchaînent dans cet ordre : un tir de tourelles, Express éclair (Lightning Express), un tir de l'autre côté, Aspirateur de brume (Windpipe), un dernier tir, puis Explosion électrique (Lightning Burst) sur les deux tanks. Traitez-les une par une. Les caisses aident : elles arrêtent les tirs, mais aussi la poussée, et, placé juste derrière l'une d'elles, vous ne serez pas aspiré (c'est ce que montre le schéma). Après chaque déplacement, cherchez aussitôt quel côté s'allume.", court: "Une par une ; derrière une caisse"}
+      soin: {long: "Les attaques s'enchaînent dans cet ordre : un tir de tourelles, Express éclair (Lightning Express), un tir de l'autre côté, Aspirateur de brume (Windpipe), un dernier tir, puis Explosion électrique (Lightning Burst) sur les tanks. Placez-vous d'abord, soignez ensuite. Juste derrière une caisse, vous ne serez pas aspiré (c'est ce que montre le schéma). Après chaque déplacement, cherchez aussitôt quel côté s'allume.", court: "Une par une ; derrière une caisse"}
+      dps: {long: "Les attaques s'enchaînent dans cet ordre : un tir de tourelles, Express éclair (Lightning Express), un tir de l'autre côté, Aspirateur de brume (Windpipe), un dernier tir. Traitez-les une par une. Les caisses aident : elles arrêtent les tirs, mais aussi la poussée, et, placé juste derrière l'une d'elles, vous ne serez pas aspiré (c'est ce que montre le schéma). Après chaque déplacement, cherchez aussitôt quel côté s'allume.", court: "Une par une ; derrière une caisse"}
+
+  n-hauteur:
+    titre: "En haut ou en bas ?"
+    quand: "Charge annihilante, à l'arrivée sur le 3e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 50, y1: 37.8, x2: 50, y2: 86.6, largeur: 24.4}
+      surs:
+        - {x: 31.7, y: 48, r: 5.5}
+        - {x: 31.7, y: 74, r: 5.5}
+        - {x: 68.3, y: 48, r: 5.5}
+        - {x: 68.3, y: 74, r: 5.5}
+      objets:
+        - {x: 41.5, y: 62, etiquette: "↑"}
+        - {x: 58.5, y: 62, etiquette: "↑"}
+      fleches: [[39, 62, 33, 62], [61, 62, 67, 62]]
+      roles: {tank: [[31.7, 43], [68.3, 43]], soin: [[31.7, 80], [68.3, 80]], dps: [[31.7, 52.5], [68.3, 52.5], [31.7, 71], [68.3, 71]]}
+    consignes:
+      tous: {long: "Deux plateformes surélevées bordent le wagon ; un téléporteur mène à chacune. Charge annihilante (Head-on Emission) frappe soit le sol, soit les plateformes, et un message à l'écran le dit. « L'éther de foudre s'accumule dans la gueule de Glasya-Labolas » : le sol va être touché, montez par un téléporteur (c'est le schéma). « Le phare de Glasya-Labolas émet une lumière menaçante » : les plateformes vont être touchées, sautez en bas. L'attaque vient deux fois de suite : relisez le message à chaque fois.", court: "Gueule : montez. Phare : descendez."}
+
+  n-halo-haut:
+    titre: "Halos partout en bas : montez du bon côté"
+    quand: "Express éclair, sur le 3e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 50, y1: 37.8, x2: 50, y2: 86.6, largeur: 24.4}
+        - {forme: bande, x1: 31.7, y1: 37.8, x2: 31.7, y2: 86.6, largeur: 12.2}
+      surs:
+        - {x: 68.3, y: 48, r: 5.5}
+      objets:
+        - {x: 31.7, y: 14, etiquette: "bas et haut"}
+        - {x: 68.3, y: 14, etiquette: "bas"}
+        - {x: 58.5, y: 62, etiquette: "↑"}
+      fleches: [[61, 62, 67, 62]]
+      roles: {tank: [[68.3, 42.5]], soin: [[68.3, 61.5]], dps: [[68.3, 52]]}
+    consignes:
+      tous: {long: "Express éclair (Lightning Express) revient avec cinq halos : quatre près du sol, un par colonne, et un cinquième en hauteur, devant l'une des deux plateformes. Le sol entier est dangereux : montez sur la plateforme qui n'a pas de halo haut devant elle. Le train vous pousse toujours vers le fond : mettez-vous à l'avant de la plateforme. Le schéma place le halo haut à gauche, en exemple. Explosion électrique (Lightning Burst) vise ensuite les deux tanks.", court: "Montez, côté sans halo haut"}
+
+  n-sphere:
+    titre: "Une sphère à détruire avant que la jauge soit pleine"
+    quand: "Train fou, à l'arrivée sur le 4e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    consignes:
+      tank: {long: "Train fou (Runaway Train) vous emporte tous dans une salle ronde, dont le bord n'est pas mortel. Une sphère éthérée (aether), immobile, est au centre : frappez-la sans arrêt. Une jauge monte, Puissance magique de Glasya-Labolas (Doom-engine Power) : si elle atteint 100 avant la fin de la sphère, tout le groupe est K.-O.", court: "Frappez la sphère sans arrêt"}
+      soin: {long: "Train fou (Runaway Train) vous emporte tous dans une salle ronde, dont le bord n'est pas mortel. Une sphère éthérée (aether) est au centre. Une jauge monte, Puissance magique de Glasya-Labolas (Doom-engine Power) : si elle atteint 100 avant la fin de la sphère, tout le groupe est K.-O. Dès que personne n'a besoin de soins, frappez-la aussi.", court: "Soignez, et frappez la sphère"}
+      dps: {long: "Train fou (Runaway Train) vous emporte tous dans une salle ronde, dont le bord n'est pas mortel. Une sphère éthérée (aether), immobile, est au centre : mettez-y toutes vos grosses attaques. Une jauge monte, Puissance magique de Glasya-Labolas (Doom-engine Power) : si elle atteint 100 avant la fin de la sphère, tout le groupe est K.-O.", court: "Tout sur la sphère, vite"}
+
+  n-cones:
+    titre: "Quatre cônes au centre, un train tout autour"
+    quand: "En boucle, tant que la sphère tient"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 45, rayon: 24}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 45, rayon: 24}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 45, rayon: 24}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 45, rayon: 24}
+        - {forme: cone, x: 50, y: 9.3, angle: 162, ouverture: 35, rayon: 82}
+      objets:
+        - {x: 50, y: 50, etiquette: "sphère"}
+        - {x: 50, y: 9.3, etiquette: "train"}
+      roles: {tank: [[56, 28], [41.5, 50]], soin: [[32, 45]], dps: [[32, 54.5]]}
+    consignes:
+      tank: {long: "Déferlante éthérée (Aether Surge) : quatre cônes partent de la sphère ; placez-vous entre deux. Ces cônes partent en premier. Un petit train tourne aussi autour de la salle et s'arrête : il vise un seul tank, l'un de vous puis l'autre, d'un grand cône très fort (Rayon éthéré, Aetherial Ray). Visé, allez près de l'endroit où il s'arrête, d'un côté, pour que le cône parte loin du groupe, et lancez une protection.", court: "Visé : cône loin du groupe, protection"}
+      soin: {long: "Déferlante éthérée (Aether Surge) : quatre cônes partent de la sphère ; placez-vous entre deux. Ces cônes partent en premier. Un petit train tourne aussi autour de la salle, s'arrête et frappe ensuite un tank d'un grand cône : restez loin du tank visé et pas entre le train et lui, puis soignez-le. Le schéma place le train au nord, en exemple.", court: "Entre deux cônes ; soignez le tank visé"}
+      dps: {long: "Déferlante éthérée (Aether Surge) : quatre cônes partent de la sphère ; placez-vous entre deux et continuez de frapper. Ces cônes partent en premier. Un petit train tourne aussi autour de la salle, s'arrête et frappe ensuite un tank d'un grand cône : restez à l'écart du tank visé. Le schéma place le train au nord, en exemple.", court: "Entre deux cônes, loin du tank visé"}
+
+  n-hurlement:
+    titre: "Le hurlement : gros dégâts pour tous"
+    quand: "Dès que la sphère est détruite"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    consignes:
+      tank: {long: "Le message « Le hurlement de Glasya-Labolas résonne de plus en plus fort ! » annonce le retour du train : il vous percute et blesse durement tout le groupe, d'autant moins, d'après un guide, que la sphère a été détruite vite. Lancez vos actions qui réduisent les dégâts du groupe. Vous revenez ensuite sur le 4e wagon.", court: "Réduisez les dégâts du groupe"}
+      soin: {long: "Le message « Le hurlement de Glasya-Labolas résonne de plus en plus fort ! » annonce le retour du train : il vous percute et blesse durement tout le groupe, d'autant moins, d'après un guide, que la sphère a été détruite vite. Mettez tout le monde au maximum de sa vie et posez vos boucliers. Vous revenez ensuite sur le 4e wagon.", court: "Vie au maximum et boucliers"}
+      dps: {long: "Le message « Le hurlement de Glasya-Labolas résonne de plus en plus fort ! » annonce le retour du train : il vous percute et blesse durement tout le groupe, d'autant moins, d'après un guide, que la sphère a été détruite vite. Rien à esquiver. Vous revenez ensuite sur le 4e wagon.", court: "Rien à esquiver, tenez bon"}
+
+  n-arcanique:
+    titre: "Le grand cercle : allez à l'opposé"
+    quand: "De retour sur le 4e wagon, quand le train a des bras"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: cercle, x: 50, y: 25.6, r: 39}
+      surs:
+        - {x: 50, y: 79, r: 7}
+      fleches: [[50, 25.6, 60.5, 47], [61.7, 50, 51.2, 71], [50, 74.4, 39.5, 53], [38.3, 50, 48.8, 28.6]]
+      roles: {tank: [[40.5, 71], [59.5, 71]], soin: [[31, 81], [69, 81]], dps: [[40.5, 81], [50, 81], [59.5, 81], [50, 71]]}
+    consignes:
+      tank: {long: "Deux grands bras bleus apparaissent, et Onde de choc (Shockwave) blesse tout le groupe sans prévenir. Puis Déploiement arcanique (Arcane Revelation) pose un grand cercle à l'avant : il explose quand les mains du train se touchent, donc courez au fond. Le cercle part ensuite le long d'un losange tracé au sol (les flèches), dans un sens ou dans l'autre : quand un gros bruit de charge retentit, il s'arrête et va exploser. Allez à l'opposé : au fond, devant, ou dans un coin du côté opposé s'il est sur un côté.", court: "Mains qui se touchent : à l'opposé"}
+      soin: {long: "Deux grands bras bleus apparaissent, et Onde de choc (Shockwave) blesse tout le groupe sans prévenir : soin de groupe. Puis Déploiement arcanique (Arcane Revelation) pose un grand cercle à l'avant : il explose quand les mains du train se touchent, donc courez au fond. Le cercle part ensuite le long d'un losange tracé au sol (les flèches), dans un sens ou dans l'autre : quand un gros bruit de charge retentit, il s'arrête et va exploser. Allez à l'opposé : au fond, devant, ou dans un coin du côté opposé s'il est sur un côté.", court: "Bras : soin de groupe ; puis à l'opposé"}
+      dps: {long: "Deux grands bras bleus apparaissent, et Onde de choc (Shockwave) blesse tout le groupe sans prévenir. Puis Déploiement arcanique (Arcane Revelation) pose un grand cercle à l'avant : il explose quand les mains du train se touchent, donc courez au fond. Le cercle part ensuite le long d'un losange tracé au sol (les flèches), dans un sens ou dans l'autre : quand un gros bruit de charge retentit, il s'arrête et va exploser. Allez à l'opposé : au fond, devant, ou dans un coin du côté opposé s'il est sur un côté.", court: "Mains qui se touchent : à l'opposé"}
+
+  n-deraillement:
+    titre: "Tous ensemble à l'avant, puis fuyez par le fond"
+    quand: "Déraillement violent, à la fin du 4e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      surs:
+        - {x: 50, y: 27, r: 12.2}
+      objets:
+        - {x: 50, y: 80, etiquette: "sortie"}
+      fleches: [[50, 42, 50, 73]]
+      roles: {tank: [[45, 18], [55, 18]], soin: [[45, 36], [55, 36]], dps: [[41, 27], [50, 27], [59, 27]]}
+    consignes:
+      tank: {long: "Déraillement violent (Derailment Siege) marque un cercle à l'avant : entrez-y tous ensemble pour partager les dégâts, et restez-y pendant les trois coups. Ensuite, Déraillement (Derail) détruit le wagon avec ceux qui y restent : courez au téléporteur, tout au fond, pour passer sur le suivant.", court: "Trois coups groupés, puis au fond"}
+      soin: {long: "Déraillement violent (Derailment Siege) marque un cercle à l'avant : entrez-y tous ensemble pour partager les dégâts, et soignez le groupe pendant les trois coups. Ensuite, Déraillement (Derail) détruit le wagon avec ceux qui y restent : courez au téléporteur, tout au fond, pour passer sur le suivant.", court: "Groupés, soins, puis au fond"}
+      dps: {long: "Déraillement violent (Derailment Siege) marque un cercle à l'avant : entrez-y tous ensemble pour partager les dégâts, et restez-y pendant les trois coups. Ensuite, Déraillement (Derail) détruit le wagon avec ceux qui y restent : courez au téléporteur, tout au fond, pour passer sur le suivant.", court: "Trois coups groupés, puis au fond"}
+
+  n-arcanique-double:
+    titre: "Le grand cercle, deux fois"
+    quand: "À l'arrivée sur le dernier wagon"
+    fiab: R
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: cercle, x: 61.7, y: 50, r: 39}
+      surs:
+        - {x: 31, y: 19, r: 4.8}
+      fleches: [[56, 38, 51, 28]]
+      roles: {tank: [[39, 15]], soin: [[29.5, 24]], dps: [[29.5, 15]]}
+    consignes:
+      tous: {long: "Même attaque que sur le 4e wagon (Déploiement arcanique, Arcane Revelation) : le grand cercle suit le losange, s'arrête, et explose quand les mains du train se touchent. Il y a deux explosions, à deux endroits différents : dès la première passée, suivez de nouveau le cercle des yeux. Le schéma montre l'arrêt sur la droite : un coin du côté gauche est sûr. Deux plateformes, à droite et au fond à gauche, coupent le passage.", court: "À l'opposé, deux fois de suite"}
+
+  n-tourelles-hauteur:
+    titre: "Tourelles et plateformes : un seul niveau est sûr"
+    quand: "Après le grand cercle"
+    fiab: R
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 25.6, y1: 50, x2: 62.2, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 37.8, y1: 74.4, x2: 74.4, y2: 74.4, largeur: 24.4}
+      surs:
+        - {x: 68.3, y: 44, r: 5.5}
+        - {x: 31.7, y: 80, r: 5.5}
+      objets:
+        - {x: 41.5, y: 74.4, etiquette: "↑"}
+        - {x: 58.5, y: 50, etiquette: "↑"}
+      fleches: [[39, 74.4, 33, 74.4], [61, 50, 67, 50]]
+      roles: {tank: [[68.3, 43]], soin: [[31.7, 82]], dps: [[68.3, 57], [31.7, 68]]}
+    consignes:
+      tous: {long: "Tourelles croisées (Turret Crossing) revient avec des tourelles basses, qui balaient le sol, et des tourelles hautes, qui balaient les plateformes : soyez à l'autre niveau que celles qui s'allument. Le train y ajoute Charge annihilante (Head-on Emission) : gueule chargée, le sol est touché ; phare allumé, les plateformes. Il ne reste alors qu'un niveau sûr. Le schéma montre le cas où il faut monter. D'après un guide, la plateforme de droite sert aussi contre les halos d'Express éclair (Lightning Express).", court: "Tirs et gueule en bas : montez"}
+
+  n-fin:
+    titre: "Tout recommence, jusqu'à sa défaite"
+    quand: "En boucle, sur le dernier wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-normal"
+    schema:
+      boss: {x: 50, y: 7}
+      surs:
+        - {x: 50, y: 27, r: 12.2}
+      roles: {tank: [[45, 18], [55, 18]], soin: [[45, 36], [55, 36]], dps: [[41, 27], [50, 27], [59, 27]]}
+    consignes:
+      tank: {long: "Raclée de bras (Battering Arms) marque un cercle à l'avant : entrez-y tous et restez-y pendant les trois coups. Cette fois le wagon n'est pas détruit, il n'y a pas à fuir. Ensuite, les attaques déjà vues reviennent en boucle : gardez une protection pour les cercles sur les tanks.", court: "Groupés à l'avant ; puis on recommence"}
+      soin: {long: "Raclée de bras (Battering Arms) marque un cercle à l'avant : entrez-y tous et soignez pendant les trois coups. Cette fois le wagon n'est pas détruit, il n'y a pas à fuir. Ensuite, les attaques déjà vues reviennent en boucle jusqu'à la défaite du train.", court: "Groupés et soins ; puis on recommence"}
+      dps: {long: "Raclée de bras (Battering Arms) marque un cercle à l'avant : entrez-y tous et restez-y pendant les trois coups. Cette fois le wagon n'est pas détruit, il n'y a pas à fuir. Ensuite, les attaques déjà vues reviennent en boucle : frappez jusqu'à la défaite du train.", court: "Groupés à l'avant ; puis on recommence"}
+
+  # --- extrême
+  x-orbes:
+    titre: "Comptez les orbes : quatre ou huit"
+    quand: "Surcharge turbo, avant beaucoup d'attaques"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cercle, x: 32, y: 19, r: 11.8}
+        - {forme: cercle, x: 68, y: 19, r: 11.8}
+        - {forme: cercle, x: 32, y: 43, r: 11.8}
+        - {forme: cercle, x: 68, y: 43, r: 11.8}
+        - {forme: cercle, x: 44, y: 62, r: 11.8}
+        - {forme: cercle, x: 69, y: 67, r: 11.8}
+        - {forme: cercle, x: 31, y: 82, r: 11.8}
+        - {forme: cercle, x: 57, y: 83, r: 11.8}
+      roles: {tank: [[32, 19], [68, 19]], soin: [[44, 62], [69, 67]], dps: [[32, 43], [68, 43], [31, 82], [57, 83]]}
+    consignes:
+      tous: {long: "Surcharge turbo (Dead Man's Overdraught) fait flotter des orbes autour du train. Rien ne se passe tout de suite : retenez leur nombre et annoncez-le. Quatre orbes : chacun rejoint son partenaire pour partager un cercle à deux. Huit orbes : chacun prend son cercle seul, loin des autres (c'est le schéma). L'attaque part juste après le prochain Express turbo (Dead Man's Express) ou Aspirateur turbo (Dead Man's Windpipe), même si d'autres attaques passent avant. La deuxième fois du wagon, c'est l'autre nombre.", court: "4 orbes : par deux. 8 orbes : seul."}
+
+  x-halos:
+    titre: "Les halos et la poussée, puis les orbes"
+    quand: "Express turbo, dès le 1er wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 56.1, y1: 13.4, x2: 56.1, y2: 86.6, largeur: 12.2}
+        - {forme: bande, x1: 68.3, y1: 13.4, x2: 68.3, y2: 86.6, largeur: 12.2}
+      objets:
+        - {x: 31.7, y: 14, etiquette: "haut"}
+        - {x: 43.9, y: 14, etiquette: "haut"}
+        - {x: 56.1, y: 14, etiquette: "bas"}
+        - {x: 68.3, y: 14, etiquette: "bas"}
+      fleches: [[31.7, 60, 31.7, 78], [43.9, 60, 43.9, 78]]
+      roles: {tank: [[31.7, 27], [43.9, 27]], soin: [[31.7, 53], [43.9, 53]], dps: [[31.7, 36], [43.9, 36], [31.7, 44], [43.9, 44]]}
+    consignes:
+      tous: {long: "Express turbo (Dead Man's Express) : comme Express éclair (Lightning Express) en normal, placez-vous dans la colonne d'un halo haut, et laissez-vous pousser vers le fond. Les tanks et les DPS de mêlée peuvent annuler la poussée avec Portée de bras (Arm's Length) et rester au contact. Aussitôt après le tir des halos bas, les orbes retenus partent : par deux, ou chacun seul. Le schéma place les halos en exemple.", court: "Halo haut, puis par deux ou seul"}
+
+  x-aspirateur:
+    titre: "L'aspiration : cachez-vous derrière une barrière"
+    quand: "Aspirateur turbo, dès le 1er wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+      surs:
+        - {x: 56.1, y: 56, r: 6}
+        - {x: 43.9, y: 80, r: 6}
+      objets:
+        - {x: 56.1, y: 43.9, etiquette: "barrière"}
+        - {x: 43.9, y: 68.3, etiquette: "barrière"}
+      fleches: [[68, 72, 68, 54], [32, 72, 32, 54]]
+      roles: {tank: [[56.1, 58]], soin: [[43.9, 82]], dps: [[56.1, 67.5]]}
+    consignes:
+      tous: {long: "Aspirateur turbo (Dead Man's Windpipe) vous tire vers l'avant, puis les deux premières rangées sont frappées. Deux cases du wagon portent une barrière électrique : tenez-vous juste derrière, elle vous retient. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) marche aussi. Les orbes retenus partent aussitôt après : gagnez votre place, par deux ou seul.", court: "Derrière une barrière, puis les orbes"}
+
+  x-tourelles:
+    titre: "Les tourelles : seules les caisses protègent"
+    quand: "À l'arrivée sur le 2e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 86, y1: 19.5, x2: 25.6, y2: 19.5, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 31.7, x2: 25.6, y2: 31.7, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 43.9, x2: 74.4, y2: 43.9, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 56.1, x2: 25.6, y2: 56.1, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 68.3, x2: 37.8, y2: 68.3, largeur: 11.6}
+        - {forme: bande, x1: 86, y1: 80.5, x2: 25.6, y2: 80.5, largeur: 11.6}
+      surs:
+        - {x: 56.1, y: 43.9, r: 6}
+      objets:
+        - {x: 68.3, y: 43.9, etiquette: "caisse"}
+        - {x: 31.7, y: 68.3, etiquette: "caisse"}
+        - {x: 43.9, y: 43.9, etiquette: "barrière"}
+        - {x: 56.1, y: 68.3, etiquette: "barrière"}
+        - {x: 92, y: 43.9, etiquette: "tirs"}
+      roles: {tank: [[52, 43.9]], soin: [[60, 43.9]], dps: [[31.7, 43.9]]}
+    consignes:
+      tous: {long: "Tourelles croisées (Turret Crossing) : le côté qui s'allume va tirer. Il y a une grosse caisse contre chaque bord, à deux hauteurs différentes : regroupez-vous derrière celle qui est du côté des tirs. Les cases à barrière électrique, elles, n'arrêtent pas ces rayons. Le schéma montre un tir venu de la droite ; s'il vient de la gauche, allez derrière la caisse de gauche.", court: "Derrière la caisse du côté allumé"}
+
+  x-suite:
+    titre: "Trois tirs, deux orbes, un enchaînement"
+    quand: "Tout le 2e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    consignes:
+      tank: {long: "L'ordre est fixe. Les orbes sont comptés, puis : tir de tourelles, Express turbo ou Aspirateur turbo, orbes. Ensuite, le train prépare l'autre nombre d'orbes : tir de l'autre côté, puis Explosion électrique (Lightning Burst) sur vous deux. Restez groupés derrière la caisse jusqu'au tir, et écartez-vous seulement après. Enfin, dernier tir, celle des deux attaques qui n'est pas encore passée, puis les orbes. Attention aux deux premières rangées.", court: "Tir, puis écartez vos cercles"}
+      soin: {long: "L'ordre est fixe. Les orbes sont comptés, puis : tir de tourelles, Express turbo ou Aspirateur turbo, orbes. Ensuite, l'autre nombre d'orbes : tir de l'autre côté, puis Explosion électrique (Lightning Burst) sur les deux tanks, à soigner. Enfin, dernier tir, celle des deux attaques qui n'est pas encore passée, orbes. Express illimité (Unlimited Express) termine : boucliers et soins de groupe.", court: "Tirs, attaque, orbes ; soignez les tanks"}
+      dps: {long: "L'ordre est fixe. Les orbes sont comptés, puis : tir de tourelles, Express turbo ou Aspirateur turbo, orbes. Ensuite, l'autre nombre d'orbes : tir de l'autre côté, puis Explosion électrique (Lightning Burst) sur les deux tanks, dont vous vous écartez. Enfin, dernier tir, celle des deux attaques qui n'est pas encore passée, puis les orbes. À chaque fois : d'abord la caisse, ensuite l'attaque, enfin les orbes.", court: "Caisse, puis attaque, puis orbes"}
+
+  x-sphere:
+    titre: "La sphère : une épreuve de vitesse"
+    quand: "Peu après l'arrivée sur le 3e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    consignes:
+      tank: {long: "Le 3e wagon commence par Explosion électrique (Lightning Burst) sur vous deux, puis Train fou (Runaway Train) emporte le groupe dans la salle ronde. Détruisez la sphère éthérée (aether) avant que la jauge atteigne 100. C'est ici que vous prenez le plus : trois ou quatre fois, les deux tanks à la fois. Répartissez vos protections sur toute la durée.", court: "Protections réparties : 3 ou 4 fois"}
+      soin: {long: "Le 3e wagon commence par Explosion électrique (Lightning Burst) sur les tanks, puis Train fou (Runaway Train) emporte le groupe dans la salle ronde. La sphère éthérée (aether) doit être détruite avant que la jauge atteigne 100. Les deux tanks sont frappés fort trois ou quatre fois. À la fin, Train fou blesse durement tout le groupe : boucliers et vie au maximum.", court: "Tanks d'abord ; boucliers à la fin"}
+      dps: {long: "Train fou (Runaway Train) emporte le groupe dans la salle ronde. Détruisez la sphère éthérée (aether) avant que la jauge atteigne 100, sinon le groupe est perdu. D'après un guide, vous pouvez lancer tout de suite vos actions qui augmentent les dégâts : elles ne se perdent pas pendant le trajet. Un groupe rapide n'y subit que trois séries d'attaques.", court: "Tout sur la sphère, sans attendre"}
+
+  x-deux:
+    titre: "Deux bouffées : groupés avec un soigneur"
+    quand: "Dans la salle ronde, quand le train siffle"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 9.3, angle: 214.8, ouverture: 45, rayon: 82}
+        - {forme: cone, x: 50, y: 9.3, angle: 145.2, ouverture: 45, rayon: 82}
+      surs:
+        - {x: 50, y: 34, r: 6}
+        - {x: 50, y: 65, r: 6}
+      objets:
+        - {x: 50, y: 50, etiquette: "sphère"}
+        - {x: 50, y: 9.3, etiquette: "train"}
+      roles: {tank: [[32.5, 34.5], [67.5, 34.5]], soin: [[50, 31], [50, 71]], dps: [[50, 39.5], [45, 62.5], [55, 62.5]]}
+    consignes:
+      tank: {long: "Deux trains tournent autour de la salle. Celui du bas s'arrête, puis vous frappe tous les deux d'un large cône (Rayon éthéré, Aetherial Ray). Placez-vous de part et d'autre de ce train, l'un à gauche, l'autre à droite, près de lui : le groupe garde le couloir entre vos deux cônes. Protection à chaque série. L'attaque du train du haut ne vous vise pas.", court: "Un de chaque côté du train du bas"}
+      soin: {long: "Deux trains tournent autour de la salle. Celui du haut siffle, puis lâche des bouffées de fumée : comptez-les, à l'oreille ou des yeux. Deux bouffées : une attaque à partager part sur chaque soigneur. Mettez-vous l'un devant la sphère, l'autre derrière, dans l'axe du train du bas : deux DPS vous rejoignent. Restez entre les cônes des tanks.", court: "Deux : attendez vos deux DPS"}
+      dps: {long: "Deux trains tournent autour de la salle. Celui du haut siffle, puis lâche des bouffées de fumée : comptez-les, à l'oreille ou des yeux. Deux bouffées : rejoignez votre soigneur, par groupe de trois, pour partager l'attaque. Un groupe devant la sphère, l'autre derrière, dans l'axe du train du bas. Restez entre les cônes des tanks.", court: "Deux : à trois, avec votre soigneur"}
+
+  x-trois:
+    titre: "Trois bouffées : tout le monde s'écarte"
+    quand: "Dans la salle ronde, quand le train siffle"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 9.3, angle: 214.8, ouverture: 45, rayon: 82}
+        - {forme: cone, x: 50, y: 9.3, angle: 145.2, ouverture: 45, rayon: 82}
+      objets:
+        - {x: 50, y: 50, etiquette: "sphère"}
+        - {x: 50, y: 9.3, etiquette: "train"}
+      roles: {tank: [[32.5, 34.5], [67.5, 34.5]], soin: [[50, 32], [50, 63]], dps: [[42.5, 52], [57.5, 52], [40, 72], [60, 72]]}
+    consignes:
+      tank: {long: "Rien ne change pour vous : placez-vous de part et d'autre du train du bas, l'un à gauche, l'autre à droite, près de lui, et lancez une protection. Le reste du groupe s'étale entre vos deux cônes : plus vous êtes écartés, plus il a de place.", court: "Pareil : un de chaque côté du train"}
+      soin: {long: "Trois bouffées du train du haut : des cercles tombent sur trois joueurs au hasard, tanks exceptés. Écartez-vous tous, sans entrer dans les cônes des tanks. Beaucoup de groupes donnent des places fixes : un soigneur devant la sphère, un derrière, la mêlée sur les côtés, les DPS à distance au fond.", court: "Trois : écartez-vous, entre les cônes"}
+      dps: {long: "Trois bouffées du train du haut : des cercles tombent sur trois joueurs au hasard, tanks exceptés. Écartez-vous tous, sans entrer dans les cônes des tanks. Beaucoup de groupes donnent des places fixes : la mêlée de chaque côté de la sphère, au contact, et les DPS à distance au fond, à l'opposé du train du bas.", court: "Trois : écartez-vous, entre les cônes"}
+
+  x-onde:
+    titre: "Les bras apparaissent : dégâts sans prévenir"
+    quand: "De retour sur le 3e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    consignes:
+      tank: {long: "Des bras poussent au train : Onde de choc (Shockwave) blesse aussitôt tout le groupe, sans barre d'incantation. Aidez à réduire les dégâts du groupe, puis écartez-vous l'un de l'autre : Explosion électrique (Lightning Burst) suit sur vous deux.", court: "Bras : réduisez ; puis écartez-vous"}
+      soin: {long: "Des bras poussent au train : Onde de choc (Shockwave) blesse aussitôt tout le groupe, sans barre d'incantation. Soin de groupe tout de suite, puis soignez les deux tanks, visés par Explosion électrique (Lightning Burst).", court: "Bras : soin de groupe, puis les tanks"}
+      dps: {long: "Des bras poussent au train : Onde de choc (Shockwave) blesse aussitôt tout le groupe, sans barre d'incantation. Rien à esquiver. Éloignez-vous ensuite des tanks, visés par Explosion électrique (Lightning Burst).", court: "Rien à esquiver ; loin des tanks"}
+
+  x-deraillement:
+    titre: "Un coup de plus à chaque wagon, puis fuyez"
+    quand: "À la fin des 3e, 4e et 5e wagons"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 7}
+      surs:
+        - {x: 50, y: 27, r: 12.2}
+      objets:
+        - {x: 50, y: 80, etiquette: "sortie"}
+      fleches: [[50, 42, 50, 73]]
+      roles: {tank: [[45, 18], [55, 18]], soin: [[45, 36], [55, 36]], dps: [[41, 27], [50, 27], [59, 27]]}
+    consignes:
+      tank: {long: "Déraillement violent (Derailment Siege) : tous dans le cercle, à l'avant. Trois coups au 3e wagon, quatre au 4e, cinq au 5e, le dernier plus fort. Un tank peut le prendre seul, sous une action qui le rend invulnérable : les guides conseillent d'en garder une pour le 4e wagon et une pour le 5e, une par tank. Ensuite, courez au téléporteur du fond : Déraillement (Derail) part deux fois plus vite qu'en normal.", court: "3, 4, 5 coups ; puis vite au fond"}
+      soin: {long: "Déraillement violent (Derailment Siege) : tous dans le cercle, à l'avant. Trois coups au 3e wagon, quatre au 4e, cinq au 5e, le dernier plus fort : gardez des soins de groupe pour toute la série, sauf si un tank invulnérable la prend seul. Ensuite, courez au téléporteur du fond : Déraillement (Derail) part deux fois plus vite qu'en normal.", court: "Soins sur toute la série, puis au fond"}
+      dps: {long: "Déraillement violent (Derailment Siege) : tous dans le cercle, à l'avant, sauf si votre groupe laisse un tank invulnérable le prendre seul. Trois coups au 3e wagon, quatre au 4e, cinq au 5e. Ensuite, courez au téléporteur du fond : Déraillement (Derail) part deux fois plus vite qu'en normal.", court: "Groupés, puis vite au fond"}
+
+  x-rail:
+    titre: "Il claque des doigts : bougez après le bruit"
+    quand: "Troisième rail, dès le 4e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: cercle, x: 50, y: 40, r: 11}
+      fleches: [[50, 40, 50, 24], [44, 42, 32, 46]]
+      roles: {tank: [[50, 34]], soin: [[45, 43]], dps: [[55, 43]]}
+    consignes:
+      tous: {long: "Troisième rail (Third Rail) n'a pas de barre d'incantation. Serrez-vous tous au même endroit et ne bougez plus. Quand le train claque des doigts, un cercle invisible se pose sous chaque joueur : partez aussitôt, tous ensemble, vers un endroit où personne n'était. L'explosion suit quelques secondes après. L'attaque revient avant la fin du 4e wagon, et sur les deux suivants. Au second claquement du 4e wagon, Explosion électrique (Lightning Burst) vise aussitôt après les deux tanks : qu'ils s'écartent.", court: "Groupés ; claquement : partez"}
+
+  x-niveaux:
+    titre: "Bleu, orange : deux niveaux coup sur coup"
+    quand: "Avant et après le grand cercle"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 25.6, y1: 43.9, x2: 62.2, y2: 43.9, largeur: 12.2}
+        - {forme: bande, x1: 37.8, y1: 56.1, x2: 62.2, y2: 56.1, largeur: 12.2}
+        - {forme: bande, x1: 37.8, y1: 74.4, x2: 74.4, y2: 74.4, largeur: 24.4}
+      surs:
+        - {x: 68.3, y: 51, r: 5.5}
+        - {x: 31.7, y: 65, r: 5.5}
+      objets:
+        - {x: 58.5, y: 43.9, etiquette: "↑"}
+        - {x: 41.5, y: 74.4, etiquette: "↑"}
+        - {x: 50, y: 56.1, etiquette: "barrière"}
+      fleches: [[61, 43.9, 67, 43.9], [39, 74.4, 33, 74.4]]
+      roles: {tank: [[68.3, 52]], soin: [[31.7, 55]], dps: [[68.3, 59], [31.7, 65]]}
+    consignes:
+      tous: {long: "Deux plateformes, à droite et au fond à gauche. Le train frappe un niveau, puis l'autre juste après, sans vous laisser le temps de réfléchir : regardez quelle lumière s'allume en premier. Gueule bleue (Souffle électrique, Thunderous Breath) : le sol est touché d'abord, soyez en haut, puis descendez. Phare orange (Regard glacial, Headlight) : les plateformes d'abord, attendez en bas, à côté d'un téléporteur, puis montez. Une barrière coupe le milieu du wagon. Le schéma montre le moment où le sol est touché.", court: "Bleu : haut puis bas. Orange : inverse."}
+
+  x-arcanique:
+    titre: "Le grand cercle, en deux groupes de quatre"
+    quand: "Trois explosions, sur le 4e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 7}
+      dangers:
+        - {forme: cercle, x: 50, y: 25.6, r: 39}
+      surs:
+        - {x: 71.5, y: 60, r: 4}
+        - {x: 31.7, y: 72, r: 5.5}
+      fleches: [[50, 25.6, 60.5, 47], [61.7, 50, 51.2, 71], [50, 74.4, 39.5, 53], [38.3, 50, 48.8, 28.6]]
+      roles: {tank: [[71.5, 60]], soin: [[31.7, 69]], dps: [[31.7, 78.5]]}
+    consignes:
+      tank: {long: "Même grand cercle qu'en normal (Déploiement arcanique, Arcane Revelation), avec une charge en plus : à chaque explosion, un tank et un soigneur explosent aussi, à partager à quatre. Montez avec les DPS de mêlée sur la plateforme de droite ; les soigneurs et les DPS à distance montent à gauche. Le cercle tourne dans un sens ou dans l'autre. Quand les mains crépitent, le cercle fait son dernier déplacement : allez ensemble au coin sûr le plus proche, puis revenez. Le schéma montre le cercle arrêté à l'avant : chaque groupe est à l'abri au fond de sa plateforme. Certains groupes préfèrent tout encaisser à l'avant : mettez-vous d'accord.", court: "À droite, avec la mêlée ; restez à 4"}
+      soin: {long: "Même grand cercle qu'en normal (Déploiement arcanique, Arcane Revelation), avec une charge en plus : à chaque explosion, un tank et un soigneur explosent aussi, à partager à quatre. Montez avec les DPS à distance sur la plateforme de gauche ; les tanks et la mêlée montent à droite. Le cercle tourne dans un sens ou dans l'autre. Quand les mains crépitent, le cercle fait son dernier déplacement : allez ensemble au coin sûr le plus proche, puis revenez. Le schéma montre le cercle arrêté à l'avant : chaque groupe est à l'abri au fond de sa plateforme. Soignez les deux groupes entre les explosions.", court: "À gauche, avec la distance ; restez à 4"}
+      dps: {long: "Même grand cercle qu'en normal (Déploiement arcanique, Arcane Revelation), avec une charge en plus : à chaque explosion, un tank et un soigneur explosent aussi, à partager à quatre. Mêlée : montez avec les tanks sur la plateforme de droite. À distance : montez avec les soigneurs sur celle de gauche. Le cercle tourne dans un sens ou dans l'autre. Quand les mains crépitent, le cercle fait son dernier déplacement : allez avec votre groupe au coin sûr le plus proche, puis revenez. Le schéma montre le cercle arrêté à l'avant : chaque groupe est à l'abri au fond de sa plateforme.", court: "Mêlée à droite, distance à gauche"}
+
+  x-caisses:
+    titre: "Il soulève les caisses : de grands cercles"
+    quand: "Psychokinésie, trois fois sur le 5e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: cercle, x: 30, y: 24, r: 19.5}
+        - {forme: cercle, x: 70, y: 24, r: 19.5}
+      roles: {tank: [[30, 24], [40.5, 52]], soin: [[50, 52], [45, 62]], dps: [[70, 24], [59.5, 52], [55, 62], [50, 72]]}
+    consignes:
+      tank: {long: "Le wagon est plein de caisses. Psychokinésie (Psychokinesis) en enlève, et de grands cercles, Chute (Plummet), visent des joueurs : deux, puis trois, puis cinq. Visé, gagnez un bord, loin des autres ; les autres se mettent là où une caisse vient de disparaître, et personne ne doit être dans deux cercles à la fois. Après la deuxième, Explosion électrique (Lightning Burst) vous vise tous les deux : écartez-vous. Après la première et la troisième, le train claque des doigts : attendez le bruit, puis bougez. Le schéma place la première, en exemple.", court: "Visé : au bord ; attendez le claquement"}
+      soin: {long: "Le wagon est plein de caisses. Psychokinésie (Psychokinesis) en enlève, et de grands cercles, Chute (Plummet), visent des joueurs : deux, puis trois, puis cinq. Visé, gagnez un bord, loin des autres ; les autres se mettent là où une caisse vient de disparaître, et personne ne doit être dans deux cercles à la fois. Soignez après chaque série, et les tanks après la deuxième. Après la première et la troisième, le train claque des doigts : attendez le bruit, puis bougez.", court: "Jamais dans deux cercles ; soignez"}
+      dps: {long: "Le wagon est plein de caisses. Psychokinésie (Psychokinesis) en enlève, et de grands cercles, Chute (Plummet), visent des joueurs : deux, puis trois, puis cinq. Visé, gagnez un bord, loin des autres ; les autres se mettent là où une caisse vient de disparaître, et personne ne doit être dans deux cercles à la fois. Après la première et la troisième, le train claque des doigts : ne bougez qu'après le bruit. Le schéma place la première, en exemple.", court: "Visé : au bord ; attendez le claquement"}
+
+  x-dedale:
+    titre: "Repérez la sortie avant de fuir"
+    quand: "À la fin du 5e wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    consignes:
+      tous: {long: "Déraillement violent (Derailment Siege) frappe cinq fois, à l'avant, puis il faut fuir par le téléporteur du fond comme sur les wagons précédents. Mais les caisses qui restent forment un petit labyrinthe, différent à chaque fois : un seul chemin mène au fond. Repérez-le pendant les cinq coups, avant de courir.", court: "Cinq coups ; repérez le chemin du fond"}
+
+  x-melange:
+    titre: "Tout à la fois : retenez les orbes"
+    quand: "Première moitié du dernier wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    schema:
+      boss: {x: 50, y: 5}
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 25.6, x2: 74.4, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 56.1, y1: 37.8, x2: 56.1, y2: 86.6, largeur: 36.6}
+      surs:
+        - {x: 31.7, y: 65, r: 5.5}
+      objets:
+        - {x: 41.5, y: 50, etiquette: "↑"}
+      fleches: [[39, 50, 33, 50]]
+      roles: {tank: [[31.7, 43]], soin: [[31.7, 78]], dps: [[31.7, 59], [31.7, 68.5]]}
+    consignes:
+      tous: {long: "Une longue plateforme à gauche, des caisses à droite, et une case à barrière électrique au milieu à droite, qui retient encore contre la poussée et l'aspiration. Dans l'ordre : comptez les orbes et retenez-les longtemps ; tir de tourelles ; deux niveaux coup sur coup (gueule bleue, phare orange) ; nouveau tir. D'un côté du wagon, les tourelles tirent au sol ; de l'autre, sur la plateforme. Puis Psychokinésie (Psychokinesis) enlève les caisses et vise quatre joueurs : écartez-vous, attendez le claquement de doigts, bougez. Dernier tir, avec Express turbo ou Aspirateur turbo, puis les orbes, enfin les deux tanks. Le schéma montre un tir au sol.", court: "Orbes en tête ; haut ou bas ; écartez"}
+
+  x-melange-2:
+    titre: "Orbes, grand cercle, et on enchaîne"
+    quand: "Seconde moitié du dernier wagon"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    consignes:
+      tank: {long: "Dans l'ordre : l'autre nombre d'orbes, à retenir ; Déploiement arcanique (Arcane Revelation), deux explosions, avec les mêmes groupes de quatre ; claquement de doigts ; Express turbo ou Aspirateur turbo, puis les orbes ; deux niveaux coup sur coup ; Explosion électrique (Lightning Burst) sur vous deux ; dernier claquement de doigts.", court: "Orbes, cercle à 4, puis vos cercles"}
+      soin: {long: "Dans l'ordre : l'autre nombre d'orbes, à retenir ; Déploiement arcanique (Arcane Revelation), deux explosions, avec les mêmes groupes de quatre ; claquement de doigts ; Express turbo ou Aspirateur turbo, puis les orbes ; deux niveaux coup sur coup ; Explosion électrique (Lightning Burst) sur les tanks ; dernier claquement de doigts. Gardez des soins de groupe pour la fin.", court: "Orbes, cercle à 4 ; gardez des soins"}
+      dps: {long: "Dans l'ordre : l'autre nombre d'orbes, à retenir ; Déploiement arcanique (Arcane Revelation), deux explosions, avec les mêmes groupes de quatre ; claquement de doigts ; Express turbo ou Aspirateur turbo, puis les orbes ; deux niveaux coup sur coup ; les tanks sont visés, écartez-vous d'eux ; dernier claquement de doigts.", court: "Orbes, cercle à 4, puis on enchaîne"}
+
+  x-fin:
+    titre: "Six coups, et plus de sortie"
+    quand: "À la toute fin"
+    fiab: V
+    source: "sources/game/instances-convoi-malefique.md#convoi-extreme"
+    consignes:
+      tank: {long: "Déraillement violent (Derailment Siege) frappe six fois, à l'avant : prenez-le tous ensemble, ou seul si vous avez encore une action qui rend invulnérable. Puis Déraillement (Derail) recommence, bien plus lentement, mais sans téléporteur : si le train n'est pas vaincu avant la fin de l'incantation, tout le groupe est perdu.", court: "Six coups, puis vainquez-le à temps"}
+      soin: {long: "Déraillement violent (Derailment Siege) frappe six fois, à l'avant : tous vos soins de groupe y passent. Puis Déraillement (Derail) recommence, bien plus lentement, mais sans téléporteur : si le train n'est pas vaincu avant la fin de l'incantation, tout le groupe est perdu. Frappez-le vous aussi.", court: "Tous vos soins, puis frappez"}
+      dps: {long: "Déraillement violent (Derailment Siege) frappe six fois, à l'avant : restez tous dans le cercle. Puis Déraillement (Derail) recommence, bien plus lentement, mais sans téléporteur : si le train n'est pas vaincu avant la fin de l'incantation, tout le groupe est perdu. Utilisez tout ce qui vous reste.", court: "Six coups, puis tout donner"}

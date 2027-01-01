@@ -27,6 +27,8 @@ export type Boss = {
   nom: { fr: string; en: string };
   /** Rencontre sans boss (salle d'ennemis, passage à mécanique) : `nom` est alors celui du lieu. */
   passage: boolean;
+  /** Le nom dévoile l'histoire : masqué jusqu'à ce que le joueur l'affiche ou ait passé le chapitre (lib/noms.ts). */
+  revelateur: boolean;
   /** Indice dans `trajet.points`, ou null. */
   point: number | null;
   /** `fichier` : recadrage sous public/cartes/ (« salles/… »), null sans carte ; `salle` null si aucune source ne situe le boss. */
@@ -58,6 +60,8 @@ export type Instance = {
   slug: string;
   type: 'donjon' | 'defi' | 'raid';
   nom: { fr: string; en: string };
+  /** Le nom de la mission dévoile l'histoire : même règle que `revelateur` d'un boss. */
+  titre_revelateur: boolean;
   ext: number;
   extension: string;
   niv: number;
@@ -167,14 +171,14 @@ export function libelleOnglet(o: { rang: number; partie: number; parties: number
 }
 
 /** Textes qui nomment une rencontre : un boss a « sa salle », un passage est un lieu. */
-export function textesSalle(b: { nom: { fr: string }; passage: boolean }): { alt: string; legende: string } {
+export function textesSalle(b: { nom: { fr: string }; passage: boolean; revelateur?: boolean }): { alt: string; legende: string } {
   return b.passage
     ? {
-        alt: `Le passage « ${b.nom.fr} » sur la carte du jeu`,
+        alt: b.revelateur ? 'Ce passage sur la carte du jeu' : `Le passage « ${b.nom.fr} » sur la carte du jeu`,
         legende: 'Ce passage sur la carte du jeu, nord en haut. Il sert de fond aux schémas de ce passage.',
       }
     : {
-        alt: `La salle de ${majuscule(b.nom.fr)} sur la carte du jeu`,
+        alt: `La salle de ${b.revelateur ? 'ce boss' : majuscule(b.nom.fr)} sur la carte du jeu`,
         legende: 'Sa salle sur la carte du jeu, nord en haut. Elle sert de fond aux schémas de ce boss.',
       };
 }
