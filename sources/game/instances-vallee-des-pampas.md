@@ -17,7 +17,7 @@ Les carnets d'expédition, la description de la mission et le journal de la quê
 | CGW — Tender Valley | https://ffxiv.consolegameswiki.com/wiki/Tender_Valley (texte brut, `action=raw`) | 2027-01-01 | 7.0 et suites | Objectifs, attaques des trois boss, avant-dernière salle, coffres |
 | CGW — It Belongs in a Museum, Barreltender, Anthracite, page du dernier boss | même site | 2027-01-01 | 7.0 | Quête et condition |
 | Gamer Escape — Dawntrail Guide: Tender Valley | https://gamerescape.com/2024/07/18/ffxiv-dawntrail-guide-tender-valley/ | 2027-01-01 | 7.0 (18 juillet 2024) | Le guide le plus détaillé : ennemis du chemin, ordre des attaques |
-| Icy Veins — Tender Valley Dungeon Guide | https://www.icy-veins.com/ffxiv/tender-valley-full-dungeon-guide | 2027-01-01 | 7.0, mis à jour le 3 juillet 2024 | Attaques, ennemis du chemin |
+| Icy Veins — Tender Valley Dungeon Guide | https://www.icy-veins.com/ffxiv/tender-valley-full-dungeon-guide | 2027-01-01 | 7.0 ; dernière ligne du journal le 3 juillet 2024, page datée du 13 novembre 2024 | Attaques, ennemis du chemin |
 | Game8 (japonais) — サボテンダーバレーの攻略 | https://game8.jp/ff14/622224 | 2027-01-01 | mis à jour le 12 mars 2026 | Principales attaques des trois boss |
 | Game8 (anglais) — Tender Valley Dungeon Guide | https://game8.co/games/Final-Fantasy-XIV/archives/464080 | 2027-01-01 | 7.05 (8 août 2024) | Reprend CGW presque mot pour mot : ne compte pas comme recoupement |
 | BossMod Reborn — `D07TenderValley` (4 fichiers) | https://github.com/FFXIV-CombatReborn/BossmodReborn/tree/main/BossMod/Modules/Dawntrail/Dungeon/D07TenderValley | 2027-01-01 | branche `main` | Code d'un outil tiers, lu pour ses seules mesures : centres et tailles des salles, distances de poussée, place des trous et des statues |
@@ -71,6 +71,8 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Burning Coals | Charbons actifs | Action 36554, 36555 (cercle de rayon 6, 6 s) |
 | Chimney Smack | Charbons ardents | Action 38467, 38468 (une cible, 5 s) |
 | Ancient Wrath | Onde de rage | Action 38538 (6 s) ; 39823, 39824, 39825 (rectangle de largeur 8, longueurs 12, 22 et 35) |
+| Yok Huy altar | autel yok huy de la vallée | BNpcName 12800 |
+| Tectonic Shift | Déplacement tectonique | Action 39221 (cercle de rayon 8, 3 s) |
 | Boulder Toss | Jet de pierre | Action 38540 (une cible, 1 s) |
 | Sun Toss | Émission lumineuse | Action 38539 (cercle de rayon 6, 3 s) |
 | Dubious Tulidisaster | Catastrophe turalienne | Action 36748 (rayon 40, 5 s) |
@@ -119,10 +121,12 @@ La Vallée des Pampas, mission 834 : niveau 100, niveau d'objet moyen 670 ou plu
 Parcours :
 
 - Un seul chemin, sans embranchement, du sud au nord, sur deux cartes `[O]` (cartes, repères, ordre des objectifs). Les coffres de CGW tombent sur ce chemin : (10.4, 8.7) et (10.8, 5.1) sur la première carte, (11.4, 12.2) et (10.9, 8.1) sur la seconde `[R]`. Point de départ au bout du sud : supposé `[?]`. Sur la première carte, le dessin du chemin s'interrompt à deux endroits entre les deux premiers boss ; aucune source ne dit comment on les franchit `[?]`.
+- Des cases qui transportent quand on marche dessus existent déjà dans le donjon, avant celles du dernier boss `[R]` (Gamer Escape : « like you saw earlier in the dungeon »). Qu'elles correspondent aux coupures du dessin est probable, non prouvé `[?]`.
 - Avant le premier boss : 100 000 aiguilles du pampa champion, cercle autour de lui `[V]` (Gamer Escape, Icy Veins ; données : rayon 8, 3 s). Icy Veins précise que l'attaque peut s'interrompre par un étourdissement `[R]`, avec une réserve : non repris.
 - Entre le premier et le deuxième boss : rien à signaler `[R]` (Icy Veins).
 - Après le deuxième boss : les réceptacles yok huy frappent sans arrêt un large cône devant eux, peu visible `[R]` (Gamer Escape).
-- Salle des statues, juste avant le dernier boss : l'observateur yok huy. Onde de rage (*Ancient Wrath*) se relie aux statues des côtés, qui tirent en ligne ; les pierres arrêtent le tir `[V]` (CGW, Icy Veins, Gamer Escape ; données). Une statue par rangée, deux rangées avec une pierre, se tenir du côté opposé `[R]` (Gamer Escape). Gamer Escape dit ensuite que cette attaque blesse toute la salle : écart, non repris. Jet de pierre : coup sur le tank ; Émission lumineuse : cercle au sol sur un joueur au hasard `[V]` (Icy Veins, Gamer Escape).
+- L'autel yok huy de la vallée : Déplacement tectonique (*Tectonic Shift*), cercle autour de lui `[R]` (Gamer Escape ; données : Action 39221, rayon 8).
+- Salle des statues, juste avant le dernier boss : l'observateur yok huy. Onde de rage (*Ancient Wrath*) se relie aux statues des côtés, qui tirent en ligne ; les pierres arrêtent le tir `[V]` (CGW, Icy Veins, Gamer Escape ; données). Une statue par rangée, deux rangées avec une pierre, se tenir du côté opposé `[R]` (Gamer Escape). Nombre de rangées : six d'après la longueur de la salle et BossMod `[?]`. Gamer Escape dit ensuite que cette attaque blesse toute la salle : écart, non repris. Jet de pierre : coup sur le tank ; Émission lumineuse : cercle au sol sur un joueur au hasard `[V]` (Icy Veins, Gamer Escape).
 - Icy Veins conseille d'enchaîner les groupes jusqu'au mur : non repris, le public du site joue tranquillement.
 
 Salles : centres et tailles mesurés dans le code de BossMod, convertis sur la carte, et conformes au dessin et aux repères `[V]`.
@@ -146,10 +150,10 @@ Maousse-pampa :
 
 Anthracite :
 
-- Anthrabombo (*Anthrabomb*), flèches noires : trois bombes, grands cercles dessinés tard `[V]` (les quatre).
+- Anthrabombo (*Anthrabomb*), flèches noires : grands cercles au point d'arrivée `[V]` (les quatre) ; trois bombes, cercles dessinés tard `[V]` (CGW, Gamer Escape).
 - Flèche jaune : bombe dans un trou, tirs en ligne depuis les ouvertures de même forme `[V]` (les quatre). Trois couloirs par forme, alternés `[R]` (Gamer Escape ; concorde avec six couloirs de 6 unités dans une salle de 36). Être touché repousse `[R]` (Gamer Escape). Désaccord `[?]` sur le mur : ronds à gauche et carrés à droite (Gamer Escape), l'inverse (Icy Veins) ; la fiche ne dit que « de même forme ».
 - Ensuite, deux bombes noires et une jaune `[V]` (CGW, Gamer Escape, Game8).
-- Carnaval anthracite (*Carniflagration*) : trois séries à la suite, les flèches de la suivante avant la fin de la précédente, puis un cercle sur chaque joueur `[V]` (les quatre).
+- Carnaval anthracite (*Carniflagration*) : trois séries à la suite, puis un cercle sur chaque joueur `[V]` (les quatre) ; les flèches de la suivante apparaissent avant la fin de la précédente `[V]` (CGW, Game8).
 - Combustion carbonique (*Carbonaceous Combustion*) : dégâts sur tous ; Charbons actifs (*Burning Coals*) : regroupement ; Charbons ardents (*Chimney Smack*) : gros coup sur le tank `[V]` (CGW, Gamer Escape, Icy Veins).
 
 Dernier boss `SPOILER` :
@@ -158,7 +162,7 @@ Dernier boss `SPOILER` :
 - Taillade turalienne (*Screes of Fury*) : gros coup sur le tank `[V]`, en petit cercle `[R]` (CGW ; données : rayon 3).
 - Bouncy Council, première fois : lignes selon les flèches bleues, dessinées tard `[V]` (CGW, Gamer Escape, Icy Veins, Game8). Devant et derrière `[R]` (Icy Veins). Nombre de copies : quatre (CGW), cinq (Gamer Escape) `[?]` ; la fiche ne le dit pas.
 - Deuxième fois : flèches qui tournent, cercles ; aller dans le coin sans copie `[V]` (CGW, Gamer Escape). Une copie au centre et trois dans des coins `[R]` (Gamer Escape).
-- Labyrinthe turalien (*Greatest Labyrinth*) : ramené au centre, malédiction mortelle, atteindre le rond bleu dans un coin en remontant les flèches depuis lui `[V]` (les quatre). Durée : 15 s (CGW), 18 s (Gamer Escape) `[?]` ; la fiche écrit « une quinzaine ». Croix violettes : poison `[R]` (CGW) ou dégâts `[R]` (Gamer Escape). Retour possible dès la malédiction levée `[V]` (CGW, Gamer Escape).
+- Labyrinthe turalien (*Greatest Labyrinth*) : malédiction mortelle, atteindre le rond bleu en remontant les flèches depuis lui `[V]` (les quatre) ; on est ramené au centre, le rond est dans un coin `[V]` (CGW, Gamer Escape). Un seul chemin y mène `[R]` (Icy Veins). Case d'entrée, d'après les quatre tracés de BossMod (unités depuis le centre, est puis sud) `[R]` : rond (10, −10), entrée (−2, 6) ; rond (−10, −10), entrée (6, 2) ; rond (10, 10), entrée (2, −6) ; rond (−10, 10), entrée (−6, −2). Ce n'est donc jamais la case la plus proche du rond. Durée : 15 s (CGW), 18 s (Gamer Escape) `[?]` ; la fiche écrit « une quinzaine ». Croix violettes : poison `[R]` (CGW) ou dégâts `[R]` (Gamer Escape). Retour possible dès la malédiction levée `[V]` (CGW, Gamer Escape).
 - Copies mélangées : deux cercles toujours voisins, les autres en ligne `[V]` (CGW, Gamer Escape). Une copie au centre : dès la première fois (Gamer Escape), plus tard (CGW) ; la fiche écrit « parfois ».
 - Moist Summoning et Impact turalien (*Mighty Blorp*) : trois regroupements à la suite, chacun laisse une flaque `[V]` (les quatre), de plus en plus petite `[R]` (CGW ; données : 6, 5, 4). Les ranger le long d'un mur ou dans un coin `[R]` (Gamer Escape).
 - Inondation turalienne (*Greatest Flood*) : poussée depuis un coin, éviter les flaques ; annulable `[V]` (les quatre). Distance : 15 unités `[R]` (BossMod).
@@ -169,4 +173,5 @@ Consignes par rôle : les guides distinguent peu les rôles. « Soignez », « p
 Limites :
 
 - Les schémas sont indicatifs `[?]` : la taille des zones et des salles suit les données et les mesures, mais la place des cônes, des cactus, des bombes, des copies, du rond bleu et des flaques, les couloirs touchés et le côté qui tire sont des exemples.
+- Cactus avec les cônes : BossMod conseille de rester près du centre « to switch safespots » après seize cônes, ce qui suggère deux vagues de cônes ; aucun guide ne le dit `[?]`, non repris.
 - L'ordre complet des attaques ne vient que de CGW et de Gamer Escape, à peu près d'accord ; la fiche n'en donne que les grandes lignes.

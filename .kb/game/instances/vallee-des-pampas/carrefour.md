@@ -23,8 +23,8 @@ La Vallée des Pampas (*Tender Valley*) est un donjon facultatif de Dawntrail, s
 - Présent dans la mission aléatoire « donjons supérieurs », qui demande un niveau d'objet moyen de 720 depuis la 7.5 `[O]`. Cette liste change à chaque mise à jour majeure.
 - Équipement obtenu : accessoires de niveau d'objet 690 `[O]`.
 - Boss : le maousse-pampa (*Barreltender*), Anthracite, puis un dernier boss dont le nom est une surprise (il est dans le fichier de sources) `[O]`.
-- Contre le maousse-pampa : ses zones s'élargissent juste avant de frapper, donc on vise le milieu des plus larges espaces ; quand il repousse, on se laisse porter vers un cactus sans épines `[V]`.
-- Contre Anthracite : une bombe noire explose en cercle ; une bombe jaune entre dans un trou rond ou carré, et le feu sort des murs par les ouvertures de même forme `[V]`.
+- Contre le maousse-pampa : ses zones s'élargissent juste avant de frapper, donc on vise le milieu des plus larges espaces ; quand il repousse, on se laisse porter vers un cactus sans épines, en restant hors de son petit cercle `[V]`.
+- Contre Anthracite : une bombe noire explose en cercle ; une bombe jaune entre dans un trou rond ou carré, et le feu sort des murs par les ouvertures de même forme : on se place dans un couloir de l'autre forme `[V]`.
 - Contre le dernier boss : dans le labyrinthe, on part du rond bleu et on remonte les flèches jusqu'au centre pour trouver le chemin `[V]`.
 - Juste avant lui, une salle à statues : on s'abrite derrière une pierre, du côté opposé à la statue qui tire `[V]`.
 - Sur le guide, le point de départ et la place des dangers dans les schémas sont indicatifs `[?]`.
