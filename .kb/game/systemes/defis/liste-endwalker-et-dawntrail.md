@@ -13,7 +13,7 @@ sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
   - sources/game/instances-temple-dore-d-araya.md#araya-acces
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour", "game.instances.defi-niveau-100-patch-7-5.carrefour", "game.instances.convoi-malefique.carrefour", "game.instances.defi-niveau-100-patch-7-3.carrefour", "game.instances.chasse-a-l-arkveld-gardien.carrefour", "game.instances.defi-niveau-100-patch-7-2.carrefour", "game.instances.worqor-lar-dor.carrefour", "game.instances.defi-niveau-99.carrefour", "game.instances.defi-niveau-100-patch-7-0.carrefour", "game.instances.defi-niveau-90-patch-6-5.carrefour", "game.instances.defi-niveau-90-patch-6-4.carrefour", "game.instances.temple-dore-d-araya.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour", "game.instances.defi-niveau-100-patch-7-5.carrefour", "game.instances.convoi-malefique.carrefour", "game.instances.defi-niveau-100-patch-7-3.carrefour", "game.instances.chasse-a-l-arkveld-gardien.carrefour", "game.instances.defi-niveau-100-patch-7-2.carrefour", "game.instances.worqor-lar-dor.carrefour", "game.instances.defi-niveau-99.carrefour", "game.instances.defi-niveau-100-patch-7-0.carrefour", "game.instances.defi-niveau-90-patch-6-5.carrefour", "game.instances.defi-niveau-90-patch-6-4.carrefour", "game.instances.temple-dore-d-araya.carrefour", "game.instances.defi-niveau-90-patch-6-3.carrefour"]
 ---
 
 Liste des défis d'Endwalker (niveaux 83 à 90) et de Dawntrail (niveaux 93 à 100), patch 7.58. Les noms marqués `SPOILER` révèlent des éléments d'intrigue : ne pas les lire avant d'avoir fini l'épopée correspondante.
@@ -81,6 +81,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
   - [[game.instances.defi-niveau-90-patch-6-5.carrefour]] (La Fracture abyssale, normal et extrême, `SPOILER` par son nom)
   - [[game.instances.defi-niveau-90-patch-6-4.carrefour]] (La Chaire de l'Exilée, normal et extrême, `SPOILER` par son nom)
   - [[game.instances.temple-dore-d-araya.carrefour]] (Le temple doré d'Araya, défi facultatif du patch 6.55)
+  - [[game.instances.defi-niveau-90-patch-6-3.carrefour]] (Le Mont du Supplice, normal et extrême, `SPOILER` par son nom)
 - Evercold (8.0) ajoutera de nouveaux défis ; cette note sera à revoir `[R]`.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.dawntrail.carrefour]], [[game.systemes.defis.carrefour]], [[game.instances.convoi-malefique.carrefour]] (Le Convoi maléfique, guide du combat), [[game.instances.chasse-a-l-arkveld-gardien.carrefour]] (Chasse à l'Arkveld Gardien, guide du combat), [[game.instances.worqor-lar-dor.carrefour]] (Worqor Lar Dor, guide du combat).
