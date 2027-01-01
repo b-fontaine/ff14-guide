@@ -1,0 +1,341 @@
+# Risette-sur-lune : donjon facultatif de niveau 90 (IL 540, synchronisé à 600), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-risette-sur-lune.md (risette-noms, risette-normal).
+# Guides rédigés séparément : Console Games Wiki, Gamer Escape, Gamer Guides, TheGamer, Icy Veins, FF14予習室, GAMEONLIFE, Game8.
+# Pas de Renforts ni d'Adjuration : la mission n'est pas dans la feuille DawnContent.
+# Spoilers : titre et boss en clair (rien de l'histoire) ; la quête, son PNJ et l'endroit où elle mène sont remplacés par une phrase neutre.
+# Trois cartes (u5d2/01 à 03, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La première est en morceaux
+# reliés par des portes, un trait continu y serait trompeur : c'est la deuxième, la plus longue d'un seul tenant, qui est tracée.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu ≈ 1,22 %). La taille des zones et des salles
+# suit les données, les mesures et les cartes ; les couleurs, les côtés et la place des joueurs sont des exemples.
+brouillon: true
+slug: risette-sur-lune
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 794
+    carte: "u5d2/02"
+    deblocage:
+      - {texte: "Terminez d'abord l'épopée d'Endwalker (l'histoire principale) telle qu'elle est sortie, avant les suites ajoutées par les mises à jour. Il faut aussi un job de combat au niveau 90.", fiab: V, source: "sources/game/instances-risette-sur-lune.md#risette-normal"}
+      - {texte: "Allez ensuite à Vieille Sharlayan, à quelques pas à l'est de la grande éthérite : une quête annexe de niveau 90, à icône bleue, vous y attend. Suivez-la, elle vous conduit jusqu'au donjon. Ni la quête ni son personnage ne sont nommés ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-risette-sur-lune.md#risette-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 540 pour s'inscrire. Au-delà de 600, l'équipement est ramené à 600.", fiab: O, source: "sources/game/instances-risette-sur-lune.md#risette-normal"}
+      - {texte: "Ce donjon se fait normalement avec d'autres joueurs : il n'est proposé ni en Renforts (Duty Support) ni en Adjuration (Trust). L'option « Sans restriction » (Unrestricted Party) de l'outil de mission permet d'y entrer sans groupe complet.", fiab: O, source: "sources/game/instances-risette-sur-lune.md#risette-normal"}
+    trajet:
+      points:
+        - [49.1, 67.9]   # 0 arrivée sur la deuxième carte
+        - [49.1, 62.6]
+        - [44.0, 62.6]
+        - [42.9, 61.5]
+        - [42.9, 58.5]
+        - [44.4, 56.5]
+        - [44.4, 51.5]
+        - [50.5, 51.5]
+        - [52.2, 50.5]
+        - [52.2, 48.4]
+        - [55.4, 48.2]
+        - [55.4, 43.0]
+        - [55.37, 39.06]  # 12 place de l'Hospitalité : deuxième boss
+      consignes:
+        tous: "Le donjon a trois parties, un seul chemin et un boss au bout de chacune. Ce plan montre la deuxième. La première est un décor en morceaux : on passe de l'un à l'autre en entrant dans les portes noires. Partout, les ennemis dessinent leurs attaques au sol : quittez la zone dès qu'elle s'allume. Dans la troisième partie, Outils d'incinération (Fire Fighter) frappe en anneau autour de certains robots : restez tout contre eux, puis éloignez-vous des ennemis qui explosent (Burst). Contre les boss, d'après un guide, chaque erreur vous fait subir plus de dégâts pendant deux minutes, et cela se cumule."
+        tank: "Prenez un groupe d'ennemis à la fois si c'est votre première visite. Dans la troisième partie, aucun mur ne vous arrête : ne ramenez jamais les quatre groupes ensemble, deux suffisent largement."
+        soin: "Les ennemis ordinaires n'ont pas de gros coup, mais ils frappent sans arrêt. Plus le tank en réunit, plus il faut le soigner, surtout dans la troisième partie."
+      fiab: R
+      source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    boss:
+      - id: visage
+        nom: {fr: "Visage imperturbable", en: "Face"}
+        # Salle carrée de 30 unités : 31,7 à 68,3 % du recadrage.
+        salle: {x: 43.46, y: 43.95, cote: 8, carte: "u5d2/01"}
+        phases: [visage-rangees, visage-poussee, visage-retourne, visage-tout, visage-coups]
+      - id: ouvrier
+        nom: {fr: "Ouvrier modeleur", en: "Frameworker"}
+        # Salle ronde, rayon 24,4 % du recadrage.
+        salle: {x: 55.37, y: 39.06, cote: 8}
+        point: 12
+        phases: [ouvrier-saut, ouvrier-copies, ouvrier-cones, ouvrier-melange, ouvrier-coups]
+      - id: beatotron
+        nom: {fr: "Béatotron", en: "The Big Cheese"}
+        # Salle de 29 x 20 unités : 32,3 à 67,7 % en largeur, 37,8 à 62,2 % en hauteur. On arrive par l'est, le boss est à l'ouest.
+        salle: {x: 43.46, y: 37.11, cote: 8, carte: "u5d2/03"}
+        phases: [beatotron-bombes, beatotron-mines, beatotron-rayon, beatotron-groupe, beatotron-melange, beatotron-coups]
+
+phases:
+  visage-rangees:
+    titre: "Une rangée bleue, puis une rangée rouge"
+    quand: "Dès le début, puis tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Quatre rangées de 6 unités (7,3 %), trois lignes minces de 2 unités (2,4 %), d'après les données.
+      # Exemple : visages de l'ouest, joueurs qui portent l'effet bleu : les rangées bleues sont dangereuses pour eux.
+      boss: {x: 50, y: 28}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 35.35, x2: 68.3, y2: 35.35, largeur: 7.3}
+        - {forme: bande, x1: 31.7, y1: 54.9, x2: 68.3, y2: 54.9, largeur: 7.3}
+        - {forme: bande, x1: 31.7, y1: 40.2, x2: 68.3, y2: 40.2, largeur: 2.4}
+        - {forme: bande, x1: 31.7, y1: 50, x2: 68.3, y2: 50, largeur: 2.4}
+        - {forme: bande, x1: 31.7, y1: 59.8, x2: 68.3, y2: 59.8, largeur: 2.4}
+      objets: [{x: 27, y: 35.35, etiquette: "bleu"}, {x: 14, y: 45.1, etiquette: "rouge"}, {x: 27, y: 54.9, etiquette: "bleu"}, {x: 14, y: 64.65, etiquette: "rouge"}]
+      roles: {tank: [[42, 45.1]], soin: [[58, 64.65]], dps: [[58, 45.1], [42, 64.65]]}
+    consignes:
+      tous: {long: "Extériorisation (Lines of Fire) relie le boss aux quatre visages d'un côté de la salle, à l'est ou à l'ouest. Chacun frappe toute la rangée devant lui. On ne peut pas l'éviter, mais ce premier coup est léger et laisse un effet : Chouchou (Smiley Face) pour un visage bleu, Souffre-douleur (Frowny Face) pour un rouge. Aussitôt après, c'est au tour de l'autre côté : tournez la caméra et placez-vous devant un visage de l'autre couleur. Alternez ainsi jusqu'à la fin du combat, en vérifiant l'effet que vous portez. Deux fois la même couleur : gros dégâts, et vous êtes jeté à terre. Trois fois : K.O. Ne restez jamais sur les lignes minces entre les rangées, elles peuvent vous mettre K.O. Sur le schéma, les joueurs portent l'effet bleu : ils vont donc au rouge.", court: "Bleu, puis rouge, puis bleu…"}
+
+  visage-poussee:
+    titre: "Poussés d'une rangée : écartez-vous"
+    quand: "Après les rangées des deux côtés"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Poussée de 8 unités (9,8 %), soit l'écart entre deux rangées ; cercles de rayon 5 (6,1 %). Ici du nord vers le sud : exemple.
+      boss: {x: 50, y: 28}
+      dangers:
+        - {forme: cercle, x: 39, y: 37, r: 6.1}
+        - {forme: cercle, x: 61, y: 37, r: 6.1}
+        - {forme: cercle, x: 39, y: 53, r: 6.1}
+        - {forme: cercle, x: 61, y: 53, r: 6.1}
+      fleches: [[39, 38, 39, 46.8], [61, 38, 61, 46.8], [39, 54, 39, 62.8], [61, 54, 61, 62.8]]
+      roles: {tank: [[39, 37]], soin: [[39, 53]], dps: [[61, 37], [61, 53]]}
+    consignes:
+      tous: {long: "Bourrade amicale (Off My Lawn) pousse tout le monde du nord vers le sud ou du sud vers le nord, dans le sens des flèches au sol. Vous reculez d'une rangée, pas plus. En même temps, Flammes crépitantes (Temper, Temper) pose un cercle sur chaque joueur : écartez-vous les uns des autres avant la poussée. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, annule la poussée.", court: "Écartés, puis poussés d'une rangée"}
+
+  visage-retourne:
+    titre: "Les visages se retournent et changent de couleur"
+    quand: "À partir de la deuxième Extériorisation"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Mêmes rangées que le premier schéma, couleurs inversées. Joueurs qui portent l'effet bleu : exemple.
+      boss: {x: 50, y: 28}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 45.1, x2: 68.3, y2: 45.1, largeur: 7.3}
+        - {forme: bande, x1: 31.7, y1: 64.65, x2: 68.3, y2: 64.65, largeur: 7.3}
+        - {forme: bande, x1: 31.7, y1: 40.2, x2: 68.3, y2: 40.2, largeur: 2.4}
+        - {forme: bande, x1: 31.7, y1: 50, x2: 68.3, y2: 50, largeur: 2.4}
+        - {forme: bande, x1: 31.7, y1: 59.8, x2: 68.3, y2: 59.8, largeur: 2.4}
+      objets: [{x: 14, y: 35.35, etiquette: "rouge"}, {x: 27, y: 45.1, etiquette: "bleu"}, {x: 14, y: 54.9, etiquette: "rouge"}, {x: 27, y: 64.65, etiquette: "bleu"}]
+      fleches: [[50, 45.1, 50, 36.5], [50, 64.65, 50, 56]]
+      roles: {tank: [[42, 35.35]], soin: [[58, 54.9]], dps: [[58, 35.35], [42, 54.9]]}
+    consignes:
+      tous: {long: "Saute d'humeur (Upside Down) retourne tous les visages : les bleus deviennent rouges, et les rouges deviennent bleus. Ne vous fiez donc pas à ce que vous aviez repéré. Attendez qu'ils aient fini de tourner, regardez leur nouvelle couleur, puis choisissez la rangée de la couleur que vous ne portez pas. Sur le schéma, les joueurs portent l'effet bleu : ils vont donc au rouge.", court: "Regardez la nouvelle couleur"}
+
+  visage-tout:
+    titre: "Rangées et poussée ensemble : une rangée avant"
+    quand: "Après le retournement, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Poussée du nord vers le sud, joueurs qui portent l'effet bleu : ils doivent finir dans une rangée rouge. Exemple.
+      boss: {x: 50, y: 28}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 40.2, x2: 68.3, y2: 40.2, largeur: 2.4}
+        - {forme: bande, x1: 31.7, y1: 50, x2: 68.3, y2: 50, largeur: 2.4}
+        - {forme: bande, x1: 31.7, y1: 59.8, x2: 68.3, y2: 59.8, largeur: 2.4}
+      surs: [{x: 40, y: 45.1, r: 3.4}, {x: 60, y: 45.1, r: 3.4}, {x: 40, y: 64.65, r: 3.4}, {x: 60, y: 64.65, r: 3.4}]
+      objets: [{x: 27, y: 35.35, etiquette: "bleu"}, {x: 14, y: 45.1, etiquette: "rouge"}, {x: 27, y: 54.9, etiquette: "bleu"}, {x: 14, y: 64.65, etiquette: "rouge"}]
+      fleches: [[40, 36, 40, 44], [60, 36, 60, 44], [40, 56, 40, 63.5], [60, 56, 60, 63.5]]
+      roles: {tank: [[40, 35.35]], soin: [[40, 54.9]], dps: [[60, 35.35], [60, 54.9]]}
+    consignes:
+      tous: {long: "C'est le moment le plus difficile du combat. Les rangées, la poussée et parfois les cercles arrivent ensemble, et la poussée passe d'abord. Trouvez la rangée où vous devez finir, celle de la couleur que vous ne portez pas. Regardez le sens des flèches, puis attendez une rangée avant elle : la poussée vous y amène. Gardez un écart avec les autres, à cause des cercles. Annuler la poussée marche aussi : restez alors directement dans la bonne rangée. Sur le schéma, les joueurs portent l'effet bleu et sont poussés vers le rouge.", court: "Attendez une rangée avant la bonne"}
+
+  visage-coups:
+    titre: "Le gros coup sur le tank, et les dégâts sur tous"
+    quand: "Entre les autres attaques"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      boss: {x: 50, y: 28}
+      roles: {tank: [[50, 42]], soin: [[50, 60]], dps: [[39, 50], [61, 50]]}
+    consignes:
+      tank: {long: "Giga Feu crépitant (Heart on Fire IV) est un gros coup sur vous : utilisez une action de protection. Brasier crépitant (Temper's Flare) frappe tout le groupe et ne s'évite pas. D'après un guide, le boss ne bouge pas : vous n'avez pas à le placer.", court: "Giga Feu crépitant : protégez-vous"}
+      soin: {long: "Giga Feu crépitant (Heart on Fire IV) est un gros coup sur le tank. Brasier crépitant (Temper's Flare) et chaque série de rangées touchent tout le groupe : gardez vos soins de groupe prêts pendant tout le combat. Votre survie compte beaucoup ici : occupez-vous d'abord de bien vous placer, puis soignez.", court: "Placez-vous bien, puis soignez tous"}
+      dps: {long: "Giga Feu crépitant (Heart on Fire IV) ne vise que le tank. Brasier crépitant (Temper's Flare) frappe tout le groupe et ne s'évite pas : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  ouvrier-saut:
+    titre: "Une flèche : il va sauter par là"
+    quand: "Après les premiers dégâts sur tous"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Cercle de rayon 15 (18,3 %), d'après les données. Direction et longueur du saut : exemple.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cercle, x: 50, y: 36, r: 18.3}]
+      surs: [{x: 50, y: 66, r: 7}]
+      fleches: [[50, 46, 50, 38]]
+      roles: {tank: [[50, 61.5]], soin: [[50, 70.5]], dps: [[40, 65], [60, 65]]}
+    consignes:
+      tank: {long: "Assaut plongeant avant (Leap Forward) : le boss se tourne, souvent depuis le centre de la salle, et des flèches montrent où il va sauter. Il retombe dans un très grand cercle. Partez à l'opposé, derrière lui, jusqu'au bord. Un guide conseille de le ramener ensuite à son point de départ, entre les deux robots : les attaques suivantes seront plus faciles à lire.", court: "Derrière lui, à l'opposé des flèches"}
+      soin: {long: "Assaut plongeant avant (Leap Forward) : le boss se tourne, souvent depuis le centre de la salle, et des flèches montrent où il va sauter. Il retombe dans un très grand cercle. Partez à l'opposé, derrière lui, jusqu'au bord, dès que vous voyez les flèches.", court: "Derrière lui, à l'opposé des flèches"}
+      dps: {long: "Assaut plongeant avant (Leap Forward) : le boss se tourne, souvent depuis le centre de la salle, et des flèches montrent où il va sauter. Il retombe dans un très grand cercle. Partez à l'opposé, derrière lui, jusqu'au bord, dès que vous voyez les flèches.", court: "Derrière lui, à l'opposé des flèches"}
+
+  ouvrier-copies:
+    titre: "Deux copies du boss sautent aussi"
+    quand: "Juste après le premier saut, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Places, directions et longueur des sauts : exemple.
+      dangers:
+        - {forme: cercle, x: 36, y: 36, r: 18.3}
+        - {forme: cercle, x: 64, y: 64, r: 18.3}
+      objets: [{x: 36, y: 52, etiquette: "copie"}, {x: 64, y: 48, etiquette: "copie"}]
+      surs: [{x: 64, y: 37, r: 5.5}, {x: 36, y: 63, r: 5.5}]
+      fleches: [[36, 47, 36, 40], [64, 53, 64, 60]]
+      # Joueurs non dessinés : ils cacheraient la zone sûre.
+    consignes:
+      tous: {long: "Manufacture d'ouvrier (Print Workers) relie le boss à deux robots. Chaque robot fabrique devant lui une copie du boss, qui saute dans le sens de ses flèches et retombe dans le même grand cercle. D'après un guide, les deux copies visent en général le centre de la salle la première fois. Ensuite, les robots se déplacent et chaque copie peut viser un endroit différent. Regardez où sont les robots et où ils sont tournés, puis allez là où aucune flèche ne pointe, derrière les copies.", court: "Loin des flèches des deux copies"}
+
+  ouvrier-cones:
+    titre: "Quatre cônes, puis quatre autres entre eux"
+    quand: "Après les copies"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Cônes de 45°, d'après les données. Première série dessinée ; la seconde frappe les espaces libres.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 24.4}
+      fleches: [[62, 38, 55, 32.5], [38, 62, 45, 67.5], [62, 62, 67.5, 55], [38, 38, 32.5, 45]]
+      roles: {tank: [[61, 39]], soin: [[39, 61]], dps: [[39, 39], [61, 61]]}
+    consignes:
+      tous: {long: "Assaut omnidirectionnel en deux temps (Omnidimensional Onslaught) part du boss : quatre cônes en croix, puis quatre autres juste entre les premiers. Placez-vous entre deux cônes de la première série, tout près du bord d'un cône. Dès qu'elle a frappé, faites un pas de côté : la place qui vient d'exploser est devenue sûre.", court: "Entre deux cônes, puis un pas de côté"}
+
+  ouvrier-melange:
+    titre: "Les copies avec les cônes, ou avec son saut"
+    quand: "En deuxième partie de combat"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Exemple : les deux copies retombent au nord, première série de cônes au sol.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 37, y: 36, r: 18.3}
+        - {forme: cercle, x: 63, y: 36, r: 18.3}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 24.4}
+      fleches: [[40, 65, 46, 68], [60, 65, 54, 68]]
+      # Les DPS se répartissent entre les deux places.
+      roles: {tank: [[61, 60.5]], soin: [[39, 60.5]]}
+    consignes:
+      tous: {long: "Deux mélanges reviennent jusqu'à la fin. Les copies, puis le boss : il rejoint le centre et saute à son tour, juste après elles. Évitez d'abord les copies, puis regardez tout de suite ses flèches à lui. Les copies et les cônes : choisissez d'abord la partie de la salle où aucune copie ne retombe, puis évitez les cônes à cet endroit, d'abord entre deux, puis un pas de côté.", court: "Les copies d'abord, puis le boss"}
+
+  ouvrier-coups:
+    titre: "Le gros coup sur le tank, et les dégâts sur tous"
+    quand: "Au début, puis entre les autres attaques"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 38]], soin: [[50, 65]], dps: [[39, 57], [61, 57]]}
+    consignes:
+      tank: {long: "Assaut tailladant omnidirectionnel (Circular Saw) ouvre le combat : il frappe tout le groupe et ne s'évite pas. Assaut tailladant avant (Steel Beam) est un gros coup sur vous : utilisez une action de protection.", court: "Assaut tailladant avant : protégez-vous"}
+      soin: {long: "Assaut tailladant omnidirectionnel (Circular Saw) ouvre le combat et frappe tout le groupe : soignez tout le monde. Assaut tailladant avant (Steel Beam) est un gros coup sur le tank : préparez un soin.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Assaut tailladant omnidirectionnel (Circular Saw) ouvre le combat : il frappe tout le groupe et ne s'évite pas. Assaut tailladant avant (Steel Beam) ne vise que le tank. Continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  beatotron-bombes:
+    titre: "Deux bombes : comptez les flèches"
+    quand: "Dès le début, puis tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Boss à l'ouest. Explosions de rayon 16 (19,5 %), d'après les données ; place exacte des bombes : supposée.
+      # Exemple : une flèche au nord (à droite du joueur), trois flèches au sud (à sa gauche).
+      boss: {x: 25, y: 50}
+      dangers:
+        - {forme: cercle, x: 40, y: 35, r: 19.5}
+        - {forme: cercle, x: 60, y: 65, r: 19.5}
+      objets: [{x: 40, y: 33, etiquette: "1 flèche"}, {x: 60, y: 67, etiquette: "3 flèches"}]
+      surs: [{x: 36.5, y: 58.5, r: 3.7}, {x: 63.5, y: 41.5, r: 3.7}]
+      # Joueurs non dessinés : ils cacheraient la zone sûre.
+    consignes:
+      tous: {long: "Le boss est placé à un bout de la salle : c'est le côté gauche du schéma. Distributeur de charges explosives (Explosives Distribution) pose une bombe sur chacun des deux tapis roulants, à gauche et à droite quand vous lui faites face. Comptez les flèches sur chaque tapis. Une seule flèche : la bombe s'arrête près du boss, allez au fond de la salle de ce côté-là. Trois flèches : elle part au fond, restez près du boss de ce côté-là. Il y a donc un coin sûr de chaque côté. N'attendez pas de voir la zone au sol : elle apparaît trop tard.", court: "3 flèches : près du boss. 1 : au fond"}
+
+  beatotron-mines:
+    titre: "Deux mines au sol : n'approchez pas"
+    quand: "Après le premier gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Explosions de rayon 8 (9,8 %), d'après les données. Mines au nord : exemple.
+      boss: {x: 25, y: 50}
+      dangers:
+        - {forme: cercle, x: 39, y: 43.9, r: 9.8}
+        - {forme: cercle, x: 61, y: 43.9, r: 9.8}
+      objets: [{x: 39, y: 43.9, etiquette: "mine"}, {x: 61, y: 43.9, etiquette: "mine"}]
+      surs: [{x: 50, y: 58, r: 4}]
+      roles: {tank: [[36, 58.5]], soin: [[64, 58.5]], dps: [[43, 58.5], [57, 58.5]]}
+    consignes:
+      tous: {long: "Explosifs de forage (Dispense Explosives) pose deux mines d'un même côté de la salle, une près du boss et une au fond. Si quelqu'un s'approche, la mine explose, le blesse et le repousse. L'explosion est plus large que le cercle qu'on voit au sol : gardez de la marge. Attention au nom suivant : Pose de mines de forage (Explosive Power) n'en pose pas, elle fait exploser celles qui sont là. Le plus simple est de passer du côté sans mines. Les bombes des tapis roulants arrivent avant qu'elles aient disparu : dans ce côté libre, allez au coin que laissent les flèches.", court: "Côté sans mines, puis les flèches"}
+
+  beatotron-rayon:
+    titre: "Atomiseur : le côté qui porte son nom"
+    quand: "Avec les bombes suivantes, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Atomiseur gauche, boss à l'ouest tourné vers l'est : rayon large de 10 unités (12,2 %) sur la moitié nord. Places des bombes : supposées.
+      boss: {x: 25, y: 50}
+      dangers:
+        - {forme: bande, x1: 32.3, y1: 43.9, x2: 67.7, y2: 43.9, largeur: 12.2}
+        - {forme: cercle, x: 40, y: 35, r: 19.5}
+        - {forme: cercle, x: 60, y: 65, r: 19.5}
+      objets: [{x: 40, y: 33, etiquette: "1 flèche"}, {x: 60, y: 67, etiquette: "3 flèches"}]
+      surs: [{x: 36.5, y: 58.5, r: 3.5}]
+      # Joueurs non dessinés : ils cacheraient la zone sûre.
+    consignes:
+      tous: {long: "Atomiseur gauche (Left Disassembler) et Atomiseur droit (Right Disassembler) tirent un rayon sur toute une moitié de la salle. Ils parlent du bras du boss, qui vous fait face : son bras gauche frappe donc à votre droite. Le plus simple : tournez-vous vers lui et allez du côté que dit le nom. Gauche, allez à gauche ; droit, allez à droite. Les bombes tombent en même temps : une fois du bon côté, lisez les flèches de ce côté pour choisir entre le fond et le boss.", court: "« Gauche » : à gauche, face au boss"}
+
+  beatotron-groupe:
+    titre: "Se regrouper, puis s'écarter"
+    quand: "Après les bombes et le rayon"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Arc électrique. Joueur marqué, ici le soigneur, côté des mines et place : exemple.
+      boss: {x: 25, y: 50}
+      dangers:
+        - {forme: cercle, x: 39, y: 43.9, r: 9.8}
+        - {forme: cercle, x: 61, y: 43.9, r: 9.8}
+      objets: [{x: 39, y: 43.9, etiquette: "mine"}, {x: 61, y: 43.9, etiquette: "mine"}]
+      fleches: [[34, 58, 39.5, 58], [66, 58, 60.5, 58]]
+      roles: {tank: [[45.5, 58]], soin: [[50, 58]], dps: [[54.5, 58], [50, 53]]}
+    consignes:
+      tous: {long: "Arc électrique (Electric Arc) pose une marque de regroupement sur un joueur : collez-vous à lui pour partager les dégâts. Plus tard, Missile de nivellement (Leveling Missile) fait l'inverse : un cercle sur chacun, écartez-vous tous. Des mines peuvent être au sol pour les deux attaques : regroupez-vous du côté libre, et écartez-vous sans marcher dessus. L'un de vous peut se placer entre les deux mines.", court: "Marque : groupés. Cercles : écartés"}
+
+  beatotron-melange:
+    titre: "Mines, bombes et rayon en même temps"
+    quand: "Vers la fin du combat"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      # Exemple : Atomiseur gauche, mines du côté frappé, trois flèches du côté sûr. Places des bombes : supposées.
+      boss: {x: 25, y: 50}
+      dangers:
+        - {forme: bande, x1: 32.3, y1: 43.9, x2: 67.7, y2: 43.9, largeur: 12.2}
+        - {forme: cercle, x: 40, y: 35, r: 19.5}
+        - {forme: cercle, x: 60, y: 65, r: 19.5}
+        - {forme: cercle, x: 39, y: 43.9, r: 9.8}
+        - {forme: cercle, x: 61, y: 43.9, r: 9.8}
+      objets: [{x: 39, y: 43.9, etiquette: "mine"}, {x: 61, y: 43.9, etiquette: "mine"}, {x: 40, y: 33, etiquette: "1 flèche"}, {x: 60, y: 67, etiquette: "3 flèches"}]
+      surs: [{x: 36, y: 58.5, r: 3.5}]
+      # Joueurs non dessinés : ils cacheraient la zone sûre.
+    consignes:
+      tous: {long: "Le plus dur du combat, mais ce sont les mêmes règles. Décidez dans cet ordre. D'abord le rayon : allez du côté que dit le nom. Ensuite les flèches de ce côté : près du boss ou au fond. Enfin, les mines. Si elles sont de l'autre côté, vous êtes au bon endroit. Si elles sont du vôtre, comptez les flèches de ce côté. Une seule : tenez-vous juste devant la mine du fond, sans la toucher. Trois : il ne reste presque pas de place. Attendez au fond de l'autre côté que les bombes explosent, puis revenez vite par le milieu de la salle, avant le rayon. Les mines sont encore là : ne les touchez pas.", court: "Le rayon, les flèches, puis les mines"}
+
+  beatotron-coups:
+    titre: "Le gros coup sur le tank, et les dégâts sur tous"
+    quand: "Entre les autres attaques"
+    fiab: V
+    source: "sources/game/instances-risette-sur-lune.md#risette-normal"
+    schema:
+      boss: {x: 25, y: 50}
+      roles: {tank: [[38, 50]], soin: [[60, 50]], dps: [[48, 44], [48, 56]]}
+    consignes:
+      tank: {long: "Missiles foreurs (Piercing Missile) est un gros coup sur vous : utilisez une action de protection. D'après un guide, il fait plus mal si vous venez de rater une esquive. Décharge forcée (Violent Discharge) frappe tout le groupe et ne s'évite pas. D'après un guide, le boss ne bouge pas : vous n'avez pas à le placer.", court: "Missiles foreurs : protégez-vous"}
+      soin: {long: "Missiles foreurs (Piercing Missile) est un gros coup sur le tank. Décharge forcée (Violent Discharge) frappe tout le groupe. D'après un guide, elle fait plus mal à ceux qui ont raté une esquive : soignez-les d'abord. Une mine laisse aussi une paralysie ; d'après un guide, Guérison (Esuna) la retire.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Missiles foreurs (Piercing Missile) ne vise que le tank. Décharge forcée (Violent Discharge) frappe tout le groupe et ne s'évite pas : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
