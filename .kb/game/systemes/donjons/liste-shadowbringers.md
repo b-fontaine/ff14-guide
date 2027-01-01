@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.shadowbringers.carrefour", "game.systemes.donjons.carrefour", "game.instances.grande-prairie-de-paglth-an.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.shadowbringers.carrefour", "game.systemes.donjons.carrefour", "game.instances.grande-prairie-de-paglth-an.carrefour", "game.instances.atelier-abandonne-de-matoya.carrefour"]
 ---
 
 Liste des donjons de Shadowbringers (niveaux 71 à 80), au patch 7.58. Niveaux 71 à 79 : « gain de niveaux » ; niveau 80 : « donjons avancés ».
@@ -43,5 +43,6 @@ Repères :
 Guides de combat sur le site :
 
 - [[game.instances.grande-prairie-de-paglth-an.carrefour]] (La grande prairie de Paglth'an)
+- [[game.instances.atelier-abandonne-de-matoya.carrefour]] (L'Atelier abandonné de Matoya)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.donjons.carrefour]].

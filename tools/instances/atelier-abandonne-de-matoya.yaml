@@ -1,0 +1,365 @@
+# L'Atelier abandonné de Matoya : donjon d'épopée de niveau 80 (IL 470), Shadowbringers (patch 5.4), une seule version.
+# Sources : sources/game/instances-atelier-abandonne-de-matoya.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Guides rédigés séparément : Console Games Wiki, Thonky, PC Invasion, Digital Trends, MmoGah, Game8 et Game Ranbu (japonais) ;
+# formes d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# SPOILER : titre affiché (un nom de lieu, que les notes officielles donnent en clair) ; dernier boss masqué par prudence.
+# Le déblocage est un texte, sans numéro de quête : le titre de la quête, son PNJ et son lieu dévoilent l'histoire.
+# Trois noms d'attaque du dernier boss sont un indice sur lui : ils ne sont pas repris (voir les sources).
+# Cinq cartes (d4d1/01 à /05, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. Celle de la première
+# partie (/02) est retenue ; les deux autres boss ont leur carte dans `salle`.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données ; places et orientations :
+# des exemples, sauf mention.
+brouillon: true
+slug: atelier-abandonne-de-matoya
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 746
+    renforts: true
+    carte: "d4d1/02"
+    deblocage:
+      - {texte: "Suivez l'épopée de Shadowbringers (l'histoire principale) : le donjon s'ouvre au niveau 80, pendant les quêtes ajoutées par la mise à jour 5.4. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 470 pour s'inscrire. Au-delà de 530, l'équipement est ramené à 530.", fiab: O, source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"}
+    trajet:
+      points:
+        - [54.0, 63.8]   # 0 bout du sud-est : départ supposé
+        - [51.5, 62.3]
+        - [50.3, 61.0]
+        - [50.3, 59.0]
+        - [48.3, 57.8]
+        - [46.8, 56.5]
+        - [46.8, 54.0]
+        - [46.8, 48.0]   # 7 après le gouffre
+        - [48.5, 46.8]
+        - [50.0, 45.5]
+        - [50.0, 43.5]
+        - [50.0, 36.4]   # 11 salle du premier boss
+      consignes:
+        tous: "Le donjon a trois parties, chacune sur sa carte. On part à chaque fois de la salle d'entrée, par un portail : la terre, puis l'eau, puis le feu. Ce plan montre la première ; son point de départ est supposé. Un crapaud vous guide et vous fait franchir le gouffre. Dans la partie de l'eau, il fait descendre des plateformes ; dans celle du feu, attendez qu'il ouvre le passage quand la lave vous barre la route. Après chaque partie, on revient à la salle d'entrée. Le dernier combat a lieu dans la grande salle, au nord de l'entrée."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite."
+        soin: "Suivez le tank et soignez-le pendant les groupes d'ennemis."
+        dps: "Attaquez le même groupe que le tank."
+      fiab: R
+      source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Tadboue", en: "Mudman"}
+        # Salle ronde, centre 50.0, 36.3, rayon 19,5 unités (23,8 %). Quatre trous en diagonale, à 32 unités du centre (BossMod).
+        salle: {x: 50.0, y: 36.3, cote: 8, carte: "d4d1/02"}
+        point: 11
+        phases: [un-tank, un-boules, un-vagues, un-groupe, un-bouches, un-partage]
+      - id: deuxieme
+        nom: {fr: "Nixe", en: "Nixie"}
+        # Salle carrée de 39 unités (de 26,2 à 73,8), centre 50.0, 50.0 ; nuage au nord (BossMod).
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "d4d1/04"}
+        phases: [deux-lignes, deux-tuyaux, deux-nuage, deux-tuyaux-cercles, deux-lignes-cercles, deux-jets]
+      - id: dernier
+        nom: {fr: "Mère porxie", en: "Mother Porxie"}
+        revelateur: true
+        # Salle carrée de 39 unités (de 26,2 à 73,8), centre 50.0, 42.7, au nord de l'entrée.
+        salle: {x: 50.0, y: 42.7, cote: 8, carte: "d4d1/01"}
+        phases: [fin-groupe, fin-souffle, fin-maillet, fin-barbecue, fin-tank, fin-cache, fin-cercles]
+
+phases:
+  un-tank:
+    titre: "Un gros coup sur le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tank: {long: "Pilier de boue (Hard Rock) est un gros coup sur vous seul : lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Pilier de boue (Hard Rock) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Pilier de boue (Hard Rock) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  un-boules:
+    titre: "Envoyez la boule de boue dans un trou"
+    quand: "Après les quatre flaques de boue"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Trous aux quatre diagonales d'après BossMod, hors de la salle ; places des boules : un exemple.
+      objets:
+        - {x: 22.4, y: 22.4, etiquette: "trou"}
+        - {x: 77.6, y: 22.4, etiquette: "trou"}
+        - {x: 22.4, y: 77.6, etiquette: "trou"}
+        - {x: 77.6, y: 77.6, etiquette: "trou"}
+        - {x: 42, y: 42, etiquette: "boule"}
+        - {x: 58, y: 42, etiquette: "boule"}
+        - {x: 42, y: 58, etiquette: "boule"}
+        - {x: 58, y: 58, etiquette: "boule"}
+      fleches: [[31, 31, 25, 25], [69, 31, 75, 25], [31, 69, 25, 75], [69, 69, 75, 75]]
+      roles: {tank: [[34, 34]], soin: [[66, 34]], dps: [[34, 66], [66, 66]]}
+    consignes:
+      tous: {long: "Roulage de boue (Petrified Peat) pose quatre cercles au sol : sortez-en, la boue qui y reste blesse. Une boule y tombe. Avec Lancer de boue (Peat Pelt), un lien relie chaque joueur à une boule, et des trous s'ouvrent aux quatre coins, hors de la salle. La boule va rouler tout droit vers vous, puis continuer. Mettez-vous donc entre elle et un trou, bien en face : elle vous touche une fois, puis tombe dedans. Si vous la manquez, elle revient, plus grosse et plus dangereuse. Veillez à ce que personne d'autre ne soit sur la ligne.", court: "Vous entre la boule et un trou"}
+
+  un-vagues:
+    titre: "Trois vagues : restez dans son dos"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Arc de 270° en trois vagues, jusqu'à 6, 12 et 18 unités du bord du boss (données) ; place et direction du boss : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 22.6}
+      surs: [{x: 50, y: 62, r: 5}]
+    consignes:
+      tous: {long: "Fracas de roche (Brittle Breccia) frappe devant le boss et sur ses côtés, en trois vagues qui s'éloignent de lui l'une après l'autre. Seul son dos est épargné : passez derrière lui. Si vous n'avez pas le temps, attendez juste à côté de la première vague et entrez dans la zone qu'elle vient de frapper.", court: "Dans son dos"}
+
+  un-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tank: {long: "Grondement terrestre (Stone Age) blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe, rien à éviter"}
+      soin: {long: "Grondement terrestre (Stone Age) blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Soignez tout le groupe"}
+      dps: {long: "Grondement terrestre (Stone Age) blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe, rien à éviter"}
+
+  un-bouches:
+    titre: "Les boules reviennent, deux trous sont bouchés"
+    quand: "Quand les boules de boue reviennent"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Trous d'après BossMod ; trous bouchés et places des boules : un exemple.
+      objets:
+        - {x: 22.4, y: 22.4, etiquette: "libre"}
+        - {x: 77.6, y: 22.4, etiquette: "bouché"}
+        - {x: 22.4, y: 77.6, etiquette: "bouché"}
+        - {x: 77.6, y: 77.6, etiquette: "libre"}
+        - {x: 52, y: 34.3, etiquette: "boule"}
+        - {x: 34.3, y: 52, etiquette: "boule"}
+        - {x: 65.7, y: 48, etiquette: "boule"}
+        - {x: 48, y: 65.7, etiquette: "boule"}
+      fleches: [[36, 27.9, 27, 24.3], [27.9, 36, 24.3, 27], [64, 72.1, 73, 75.7], [72.1, 64, 75.7, 73]]
+      roles: {tank: [[40, 29.5]], soin: [[29.5, 40]], dps: [[60, 70.5], [70.5, 60]]}
+    consignes:
+      tous: {long: "Les boules reviennent, mais de petites créatures de boue occupent deux des quatre trous. N'y envoyez pas votre boule : elles vous la renvoient bien plus fort. Visez un trou libre, à deux joueurs par trou, un peu écartés l'un de l'autre pour que chacun ne prenne que sa boule.", court: "Trou libre, à deux mais écartés"}
+
+  un-partage:
+    titre: "Ensemble sur le joueur marqué"
+    quand: "Quand un marqueur de partage vise un joueur"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tank: {long: "Chute de pierre (Falling Rock) vise un joueur au hasard : mettez-vous tous sur lui pour partager les dégâts.", court: "Tous ensemble sur le marqué"}
+      soin: {long: "Chute de pierre (Falling Rock) vise un joueur au hasard : mettez-vous tous sur lui pour partager les dégâts, puis soignez le groupe.", court: "Tous ensemble, puis soignez"}
+      dps: {long: "Chute de pierre (Falling Rock) vise un joueur au hasard : mettez-vous tous sur lui pour partager les dégâts.", court: "Tous ensemble sur le marqué"}
+
+  deux-lignes:
+    titre: "Quatre lignes de glace vers le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Quatre glaçons aux points cardinaux (PC Invasion) ; lignes de 3 unités (3,7 %) d'après les données. Place du tank : un exemple.
+      objets:
+        - {x: 50, y: 27.5, etiquette: "glace"}
+        - {x: 72.5, y: 50, etiquette: "glace"}
+        - {x: 50, y: 72.5, etiquette: "glace"}
+        - {x: 27.5, y: 50, etiquette: "glace"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 3.7}
+        - {forme: bande, x1: 26.2, y1: 50, x2: 73.8, y2: 50, largeur: 3.7}
+      roles: {tank: [[50, 50]], soin: [[39, 61]], dps: [[39, 39], [61, 61]]}
+    consignes:
+      tank: {long: "Fracas nerveux (Crash-smash) fait apparaître quatre blocs de glace autour de la salle, tous reliés à vous. Chacun tire une ligne vers vous : lancez une action qui réduit les dégâts. Personne ne peut prendre ces coups à votre place ; restez à l'écart des autres.", court: "Gros coup : loin des autres"}
+      soin: {long: "Fracas nerveux (Crash-smash) fait apparaître quatre blocs de glace autour de la salle, reliés au tank. Chacun tire une ligne vers lui : ne restez sur aucun des quatre liens, et soignez le tank.", court: "Hors des liens ; soignez le tank"}
+      dps: {long: "Fracas nerveux (Crash-smash) fait apparaître quatre blocs de glace autour de la salle, reliés au tank. Chacun tire une ligne vers lui : ne restez sur aucun des quatre liens.", court: "Hors des quatre liens"}
+
+  deux-tuyaux:
+    titre: "Trois tuyaux sur quatre crachent de l'eau"
+    quand: "Dès le début, puis pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Quatre couloirs de 10 unités (12,2 %), d'est en ouest (données, BossMod) ; mur et tuyaux allumés : un exemple.
+      objets:
+        - {x: 18.5, y: 31.7, etiquette: "allumé"}
+        - {x: 18.5, y: 43.9, etiquette: "allumé"}
+        - {x: 18.5, y: 56.1, etiquette: "éteint"}
+        - {x: 18.5, y: 68.3, etiquette: "allumé"}
+      dangers:
+        - {forme: bande, x1: 26.2, y1: 31.7, x2: 73.8, y2: 31.7, largeur: 12.2}
+        - {forme: bande, x1: 26.2, y1: 43.9, x2: 73.8, y2: 43.9, largeur: 12.2}
+        - {forme: bande, x1: 26.2, y1: 68.3, x2: 73.8, y2: 68.3, largeur: 12.2}
+      roles: {tank: [[33, 56.1]], soin: [[44, 56.1]], dps: [[55, 56.1], [66, 56.1]]}
+    consignes:
+      tous: {long: "Éclaboussure (Shower Power) allume en bleu trois des quatre tuyaux d'un mur, sur un côté de la salle. Chacun crache ensuite de l'eau tout droit, d'un mur à l'autre. Mettez-vous en face du tuyau resté éteint.", court: "En face du tuyau éteint"}
+
+  deux-nuage:
+    titre: "Montez sur le nuage avec un jet d'eau"
+    quand: "Quand le boss se réfugie sur un nuage"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Nuage au nord (BossMod) ; jets de 6 unités (7,3 %) d'après les données ; leurs places : un exemple.
+      objets:
+        - {x: 50, y: 19.5, etiquette: "nuage"}
+      surs: [{x: 50, y: 36, r: 7.3}]
+      dangers:
+        - {forme: cercle, x: 35, y: 50, r: 7.3}
+        - {forme: cercle, x: 65, y: 52, r: 7.3}
+        - {forme: cercle, x: 50, y: 65, r: 7.3}
+      fleches: [[50, 34, 50, 24]]
+    consignes:
+      tank: {long: "Giboulée (Pitter-patter) : le boss monte sur un nuage, au nord, avec de petites créatures d'eau qui commencent une longue incantation. Des jets d'eau se préparent au sol : cette fois, il faut se faire toucher. Mettez-vous sur le plus proche du nuage : il vous y lance. Là-haut, battez vite toutes les petites créatures, puis restez sur le nuage : une explosion mortelle frappe la salle en dessous. Vous redescendez ensuite sans rien faire. Avec les Renforts, montez le premier : vos alliés vous suivent.", court: "Jet près du nuage, battez les monstres"}
+      soin: {long: "Giboulée (Pitter-patter) : le boss monte sur un nuage, au nord, avec de petites créatures d'eau qui commencent une longue incantation. Des jets d'eau se préparent au sol : cette fois, il faut se faire toucher. Mettez-vous sur le plus proche du nuage : il vous y lance. Là-haut, aidez à battre les petites créatures, puis restez sur le nuage : une explosion mortelle frappe la salle en dessous. Vous redescendez ensuite sans rien faire. Avec les Renforts, montez le premier : vos alliés vous suivent.", court: "Jet près du nuage, et restez en haut"}
+      dps: {long: "Giboulée (Pitter-patter) : le boss monte sur un nuage, au nord, avec de petites créatures d'eau qui commencent une longue incantation. Des jets d'eau se préparent au sol : cette fois, il faut se faire toucher. Mettez-vous sur le plus proche du nuage : il vous y lance. Là-haut, battez vite toutes les petites créatures, avec vos attaques de zone si vous en avez, puis restez sur le nuage : une explosion mortelle frappe la salle en dessous. Vous redescendez ensuite sans rien faire. Avec les Renforts, montez le premier : vos alliés vous suivent.", court: "Jet près du nuage, battez les monstres"}
+
+  deux-tuyaux-cercles:
+    titre: "Les tuyaux, avec un cercle sur chacun"
+    quand: "Après le nuage"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Quatre couloirs de 10 unités (12,2 %), d'est en ouest (données, BossMod) ; mur et tuyaux allumés : un exemple.
+      objets:
+        - {x: 18.5, y: 31.7, etiquette: "allumé"}
+        - {x: 18.5, y: 43.9, etiquette: "allumé"}
+        - {x: 18.5, y: 56.1, etiquette: "éteint"}
+        - {x: 18.5, y: 68.3, etiquette: "allumé"}
+      dangers:
+        - {forme: bande, x1: 26.2, y1: 31.7, x2: 73.8, y2: 31.7, largeur: 12.2}
+        - {forme: bande, x1: 26.2, y1: 43.9, x2: 73.8, y2: 43.9, largeur: 12.2}
+        - {forme: bande, x1: 26.2, y1: 68.3, x2: 73.8, y2: 68.3, largeur: 12.2}
+      roles: {tank: [[31, 56.1]], soin: [[43.5, 56.1]], dps: [[56, 56.1], [68.5, 56.1]]}
+    consignes:
+      tous: {long: "Éclaboussure (Shower Power) revient, et chaque joueur reçoit en plus un cercle qui le suit : Arrosage (Sputter). Allez tous en face du tuyau éteint, mais étalez-vous le long de ce couloir pour que vos cercles ne se touchent pas.", court: "Tuyau éteint, étalés en ligne"}
+
+  deux-lignes-cercles:
+    titre: "Les lignes de glace, avec des cercles"
+    quand: "Après le nuage"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Quatre glaçons aux points cardinaux (PC Invasion) ; lignes de 3 unités (3,7 %) d'après les données. Place du tank : un exemple.
+      objets:
+        - {x: 50, y: 27.5, etiquette: "glace"}
+        - {x: 72.5, y: 50, etiquette: "glace"}
+        - {x: 50, y: 72.5, etiquette: "glace"}
+        - {x: 27.5, y: 50, etiquette: "glace"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 3.7}
+        - {forme: bande, x1: 26.2, y1: 50, x2: 73.8, y2: 50, largeur: 3.7}
+        - {forme: cercle, x: 35, y: 65, r: 7.3}
+        - {forme: cercle, x: 35, y: 35, r: 7.3}
+        - {forme: cercle, x: 65, y: 65, r: 7.3}
+      roles: {tank: [[50, 50]], soin: [[35, 65]], dps: [[35, 35], [65, 65]]}
+    consignes:
+      tank: {long: "Fracas nerveux (Crash-smash) revient : quatre lignes de glace vers vous. Les autres joueurs portent en même temps un cercle, Arrosage (Sputter) : lancez une action qui réduit les dégâts et restez loin d'eux.", court: "Gros coup : loin des autres"}
+      soin: {long: "Fracas nerveux (Crash-smash) revient avec un cercle sur chaque joueur, sauf le tank : Arrosage (Sputter). Prenez chacun un coin, hors des quatre liens de glace et loin des autres. Soignez ensuite.", court: "Un coin chacun, hors des liens"}
+      dps: {long: "Fracas nerveux (Crash-smash) revient avec un cercle sur chaque joueur, sauf le tank : Arrosage (Sputter). Prenez chacun un coin, hors des quatre liens de glace et loin des autres.", court: "Un coin chacun, hors des liens"}
+
+  deux-jets:
+    titre: "Des jets d'eau à éviter, sans nuage"
+    quand: "Après le nuage"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tous: {long: "Bulles bouillonnantes (Splish-splash) prépare des jets d'eau au sol, comme pour monter sur le nuage. Tant que le boss n'est pas sur un nuage, évitez-les. Ils vous lancent en l'air, et vous retombez parfois dans une autre attaque. Laissez-leur de la place : le jet est bien plus large que sa marque au sol.", court: "Loin des jets d'eau"}
+
+  fin-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tank: {long: "Attendrisseur blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe, rien à éviter"}
+      soin: {long: "Attendrisseur blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Soignez tout le groupe"}
+      dps: {long: "Attendrisseur blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe, rien à éviter"}
+
+  fin-souffle:
+    titre: "Son souffle vous pousse vers le cercle sûr"
+    quand: "Quand le boss part sur un côté de la salle"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Poussée de 15 unités (18,3 %) et cercle sûr de 5 unités (6,1 %) au centre (données, BossMod) ; côté du boss : un exemple.
+      boss: {x: 26.2, y: 50}
+      surs: [{x: 50, y: 50, r: 6.1}]
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 6.1, r_ext: 23.8}
+      fleches: [[35, 50, 46, 50]]
+      roles: {tank: [[31.7, 47]], soin: [[31.7, 53]], dps: [[34, 45], [34, 55]]}
+    consignes:
+      tous: {long: "Le boss va au bord de la salle et prépare un souffle qui pousse tout le monde droit devant lui. Juste après, toute la salle est frappée, sauf un petit cercle au centre. N'attendez pas dans ce cercle : mettez-vous tout près du boss, en face du cercle. Le souffle vous y dépose. Ne comptez pas sur Portée de bras (Arm's Length) ou Stoïcisme (Surecast) pour tenir en place : les guides se contredisent.", court: "Contre le boss, face au cercle"}
+
+  fin-maillet:
+    titre: "Le boss retombe sur un côté : allez à l'opposé"
+    quand: "Quand un grand marqueur vise un bord de la salle"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tank: {long: "Maillet à viande (Meat Mallet) : le boss saute et retombe à l'endroit marqué. Plus vous êtes loin, moins vous avez mal. Courez au bord opposé, et restez-y : l'attaque suivante se prépare là.", court: "Au bord opposé, et restez-y"}
+      soin: {long: "Maillet à viande (Meat Mallet) : le boss saute et retombe à l'endroit marqué. Plus vous êtes loin, moins vous avez mal. Courez au bord opposé, soignez le groupe, et restez-y : l'attaque suivante se prépare là.", court: "Au bord opposé ; soignez"}
+      dps: {long: "Maillet à viande (Meat Mallet) : le boss saute et retombe à l'endroit marqué. Plus vous êtes loin, moins vous avez mal. Courez au bord opposé, et restez-y : l'attaque suivante se prépare là.", court: "Au bord opposé, et restez-y"}
+
+  fin-barbecue:
+    titre: "Il vous aspire : courez à l'opposé"
+    quand: "Juste après son saut"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Zone mortelle sur 10 unités (12,2 %) à l'ouest (données, BossMod). Un cercle de 5 unités (6,1 %) : un exemple.
+      boss: {x: 26.2, y: 50}
+      dangers:
+        - {forme: bande, x1: 32.3, y1: 26.2, x2: 32.3, y2: 73.8, largeur: 12.2}
+        - {forme: cercle, x: 60, y: 62, r: 6.1}
+      fleches: [[43, 35, 52, 35], [43, 47, 52, 47]]
+      roles: {tank: [[59, 35]], soin: [[69, 46]], dps: [[69, 33], [59, 47]]}
+    consignes:
+      tank: {long: "Grillade au barbecue (Barbeque) : une zone brûlante apparaît devant le boss, et il vous aspire vers elle, de plus en plus fort. Y entrer est mortel. Tournez-lui le dos et courez sans arrêt vers le bord opposé. Des lignes et des cercles se dessinent en même temps : évitez-les en vous décalant sur le côté, sans cesser de fuir. Ne vous arrêtez pas pour frapper.", court: "Courez à l'opposé, sans arrêt"}
+      soin: {long: "Grillade au barbecue (Barbeque) : une zone brûlante apparaît devant le boss, et il vous aspire vers elle, de plus en plus fort. Y entrer est mortel. Tournez-lui le dos et courez sans arrêt vers le bord opposé. Des lignes et des cercles se dessinent en même temps : évitez-les en vous décalant sur le côté, sans cesser de fuir. Ne vous arrêtez pas pour soigner : vous le ferez après.", court: "Courez ; vous soignerez après"}
+      dps: {long: "Grillade au barbecue (Barbeque) : une zone brûlante apparaît devant le boss, et il vous aspire vers elle, de plus en plus fort. Y entrer est mortel. Tournez-lui le dos et courez sans arrêt vers le bord opposé. Des lignes et des cercles se dessinent en même temps : évitez-les en vous décalant sur le côté, sans cesser de fuir. Ne vous arrêtez pas pour frapper.", court: "Courez à l'opposé, sans arrêt"}
+
+  fin-tank:
+    titre: "Un gros coup sur le tank"
+    quand: "Juste avant que le boss disparaisse"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    consignes:
+      tank: {long: "Hachoir à viande (Minced Meat) est un gros coup sur vous seul : lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Hachoir à viande (Minced Meat) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Hachoir à viande (Minced Meat) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  fin-cache:
+    titre: "Le boss se cache : repérez-le depuis les airs"
+    quand: "Quand le boss s'envole, vers le milieu du combat"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Ligne de 6 unités (7,3 %) d'après les données ; places et directions : un exemple.
+      objets:
+        - {x: 50, y: 50, etiquette: "vent"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 73.8, y2: 50, largeur: 7.3}
+      roles: {tank: [[50, 38]], soin: [[40, 62]], dps: [[38, 48], [56, 62]]}
+    consignes:
+      tank: {long: "Le boss s'envole et se cache, pendant qu'une jauge se remplit. Battez le plus vite possible l'élémentaire du vent resté dans la salle, avant que la jauge soit pleine, en évitant les lignes qu'il souffle. En mourant, il vous lance en l'air : regardez alors où se trouve le boss. Les flèches au sol partent de lui. Une fois retombé, allez du côté du boss, près du bord sans vous y coller, bien en face du centre. Comme la première fois, son souffle vous dépose dans le cercle sûr du milieu.", court: "Battez l'élémentaire, puis côté du boss"}
+      soin: {long: "Le boss s'envole et se cache, pendant qu'une jauge se remplit. Battez le plus vite possible l'élémentaire du vent resté dans la salle, avant que la jauge soit pleine, en évitant les lignes qu'il souffle. En mourant, il vous lance en l'air : regardez alors où se trouve le boss. Les flèches au sol partent de lui. Une fois retombé, allez du côté du boss, près du bord sans vous y coller, bien en face du centre. Comme la première fois, son souffle vous dépose dans le cercle sûr du milieu.", court: "Repérez le boss, puis allez-y"}
+      dps: {long: "Le boss s'envole et se cache, pendant qu'une jauge se remplit. Battez le plus vite possible l'élémentaire du vent resté dans la salle, avant que la jauge soit pleine, en évitant les lignes qu'il souffle. En mourant, il vous lance en l'air : regardez alors où se trouve le boss. Les flèches au sol partent de lui. Une fois retombé, allez du côté du boss, près du bord sans vous y coller, bien en face du centre. Comme la première fois, son souffle vous dépose dans le cercle sûr du milieu.", court: "Battez l'élémentaire, puis côté du boss"}
+
+  fin-cercles:
+    titre: "Un cercle sur chacun : écartez-vous"
+    quand: "Quand tous les joueurs sont marqués"
+    fiab: V
+    source: "sources/game/instances-atelier-abandonne-de-matoya.md#matoya-normal"
+    schema:
+      # Cercles de 5 unités (6,1 %) d'après les données ; places : un exemple.
+      dangers:
+        - {forme: cercle, x: 50, y: 35, r: 6.1}
+        - {forme: cercle, x: 65, y: 50, r: 6.1}
+        - {forme: cercle, x: 50, y: 65, r: 6.1}
+        - {forme: cercle, x: 35, y: 50, r: 6.1}
+      roles: {tank: [[50, 35]], soin: [[50, 65]], dps: [[65, 50], [35, 50]]}
+    consignes:
+      tank: {long: "Flammes nues (Open Flame) pose un cercle sur chaque joueur. Écartez-vous les uns des autres pour que les cercles ne se touchent pas.", court: "Écartez-vous les uns des autres"}
+      soin: {long: "Flammes nues (Open Flame) pose un cercle sur chaque joueur. Écartez-vous les uns des autres pour que les cercles ne se touchent pas, puis soignez le groupe.", court: "Écartez-vous, puis soignez"}
+      dps: {long: "Flammes nues (Open Flame) pose un cercle sur chaque joueur. Écartez-vous les uns des autres pour que les cercles ne se touchent pas.", court: "Écartez-vous les uns des autres"}
