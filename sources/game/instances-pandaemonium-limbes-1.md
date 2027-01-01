@@ -122,6 +122,6 @@ Mêmes abréviations ; TB = The Balance (même auteur qu'IV : les deux comptent 
 - Chaîne de malédiction quadruple : 3, 8, 13, 18 secondes, violet près, rouge loin, place selon la durée, dans le sens horaire (IV, G8, YU ; CGW pour le principe) ; ne pas bouger (IV, AM, G8) `[V]`. Le premier coin change selon les groupes (nord-ouest ou nord-est : YU) : la fiche dit de le décider.
 - Secondes neuf cases : boule et anneau, entre la deuxième et la troisième explosion (CGW, IV, AM, G8, BM) `[V]`.
 - Dernière partie : deux mélanges dans un ordre variable ; Chaîne à retardement et échange des tanks ; Chaîne de malédiction et deux Chaînes explosives, la seconde en même temps que les cercles (CGW, TB, AM, G8, BM) `[V]`.
-- Fin : trois Chaînes de rétribution, trois Chaînes torrentielles, Descente aux limbes (TB, AM, BM) `[V]`, vers 10 minutes (AM, CGW ; IV et TB donnent 10 min 20 s, et TB aussi 10 min 02 s).
+- Fin : trois Chaînes de rétribution, trois Chaînes torrentielles, Descente aux limbes (TB, AM, BM) `[V]`, vers 10 minutes (AM, CGW ; IV et TB donnent chacun 10 min 20 s et 10 min 02 s).
 
 Schémas : les places des joueurs sont indicatives `[?]` ; les rayons des cercles viennent des données.
