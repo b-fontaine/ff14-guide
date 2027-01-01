@@ -1,0 +1,404 @@
+# Le Parc-aux-Errants : donjon facultatif de niveau 100 (IL 670, synchronisé à 730), Dawntrail (patch 7.0), une seule version.
+# Sources : sources/game/instances-parc-aux-errants.md (errants-noms, errants-normal).
+# Guides rédigés séparément : Console Games Wiki, Gamer Escape, Icy Veins, TheGamer, Hardcore Gamer, Eorzea Times et Nawiel (français),
+# nowff14, Game8 et GAMEONLIFE (japonais). Eorzean Tavern reprend le wiki : il ne compte pas. Les formes d'attaques viennent des
+# données du jeu ; le code de BossMod Reborn n'a servi qu'à des mesures (salles, bord dangereux, place des tasses et des dalles).
+# Pas de Renforts ni d'Adjuration : la mission n'est pas dans la feuille DawnContent.
+# Spoilers : titre, quête et boss en clair, aucun ne dévoile l'histoire. La description de la mission, le journal de la quête et la
+# zone d'entrée la racontent : ils ne sont pas repris.
+# Deux cartes (x6d5/01 et 02, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte ; c'est la première,
+# celle que le jeu donne à la mission. La suite est décrite en mots.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu ≈ 1,22 %). La taille des zones et des
+# salles suit les données et les mesures ; leur place et leur orientation sont des exemples, sauf mention.
+brouillon: true
+slug: parc-aux-errants
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 981
+    deblocage:
+      - {texte: "Terminez d'abord l'épopée de Dawntrail (l'histoire principale) telle qu'elle est sortie, avant les suites ajoutées par les mises à jour. Il faut aussi un job de combat au niveau 100.", fiab: V, source: "sources/game/instances-parc-aux-errants.md#errants-normal"}
+      - {quete: 70550}
+      - {texte: "Il faut un niveau d'objet moyen de 670 pour s'inscrire. Au-delà de 730, l'équipement est ramené à 730.", fiab: O, source: "sources/game/instances-parc-aux-errants.md#errants-normal"}
+      - {texte: "Ce donjon se fait avec d'autres joueurs : il n'est proposé ni en Renforts (Duty Support) ni en Adjuration (Trust).", fiab: O, source: "sources/game/instances-parc-aux-errants.md#errants-normal"}
+    trajet:
+      points:
+        - [50.0, 83.3]   # 0 Porche de la Joie : départ
+        - [50.0, 77.0]
+        - [50.0, 70.4]
+        - [47.3, 69.7]
+        - [45.1, 67.5]
+        - [44.2, 64.6]
+        - [45.1, 61.6]
+        - [47.3, 59.5]
+        - [50.0, 58.7]
+        - [50.0, 54.5]
+        - [50.0, 50.0]   # 10 Cercle de l'Amitié : premier boss
+        - [50.0, 45.1]
+        - [45.8, 45.3]
+        - [42.5, 46.2]
+        - [41.0, 41.4]
+        - [40.9, 39.3]
+        - [38.7, 35.7]
+        - [38.2, 33.6]
+        - [38.6, 31.8]
+        - [40.6, 30.2]
+        - [46.6, 28.2]
+        - [49.4, 26.1]
+        - [51.7, 23.9]
+        - [51.7, 18.75]  # 23 place de la Festivité : deuxième boss
+        - [51.7, 14.8]
+      consignes:
+        tous: "Un seul chemin, du sud au nord. Ce plan va jusqu'au deuxième boss ; une deuxième carte prend la suite, dans un manoir, jusqu'au dernier boss. Avant le premier boss, le plus gros souvenir errant (Stray Memory) frappe un immense cône vers un joueur au hasard, Pensées noires (Grim Remembrance) : sortez-en, sur son côté ou derrière lui. Après ce boss, des fantômes posent des cercles au sol depuis le bord du chemin : continuez d'avancer. Un peu avant le deuxième boss, la grande roue s'effondre sur le chemin : quittez vite le grand cercle dessiné au sol. Juste avant le dernier boss, deux grandes poupées errantes (Stray Doll) frappent tout le groupe en boucle avec Férule (Slapstick). Sortez aussi de leur cône, Yeux terrifiants (Terrifying Glance), ou tournez-leur le dos."
+        tank: "Prenez un groupe d'ennemis à la fois si c'est votre première visite. Gardez une action de protection pour les deux grandes poupées, juste avant le dernier boss."
+        soin: "Gardez vos soins de groupe pour les deux grandes poupées, juste avant le dernier boss : tout le monde perd de la vie sans arrêt."
+        dps: "Face aux deux grandes poupées, juste avant le dernier boss, attaquez la même à deux pour en éliminer une vite."
+      fiab: R
+      source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    boss:
+      - id: boubouille
+        nom: {fr: "Sa Cabochesté Boubouille Ier", en: "His Royal Headness Leonogg I"}
+        # Cercle de l'Amitié : salle ronde, centre 50, 50, rayon 1,9 %. Dans le recadrage : 23,8 %, dont 17,1 % sans le bord dangereux.
+        salle: {x: 50.0, y: 50.0, cote: 8}
+        point: 10
+        phases: [boub-brume, boub-tetes, boub-poupees, boub-plan, boub-terrain, boub-cri]
+      - id: diablothe
+        nom: {fr: "diablothé", en: "Jack-in-the-Pot"}
+        # Place de la Festivité : salle ronde, centre 51.66, 18.75, rayon 1,9 %. Dans le recadrage : 23,8 %.
+        salle: {x: 51.66, y: 18.75, cote: 8}
+        point: 23
+        phases: [dia-premiere, dia-deux, dia-melange, dia-theieres, dia-coups]
+      - id: traumerei
+        nom: {fr: "Träumerei", en: "Träumerei"}
+        # Chambre des Sans-repos : salle carrée, centre 54.69, 41.9 sur la deuxième carte, demi-côté 23,8 % dans le recadrage.
+        salle: {x: 54.69, y: 41.9, cote: 8, carte: "x6d5/02"}
+        phases: [tra-souvenirs, tra-lien, tra-forme, tra-brume, tra-parade, tra-moitie, tra-ligne, tra-fin]
+
+phases:
+  boub-brume:
+    titre: "Dégâts sur tous, et le bord devient dangereux"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Anneau de 14 à 19,5 unités d'après BossMod.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 17.1, r_ext: 23.8}
+      roles: {tank: [[50, 41]], soin: [[50, 61]], dps: [[42, 55], [58, 55]]}
+    consignes:
+      tank: {long: "Brume malfaisante (Malicious Mist) frappe tout le groupe : on ne peut pas l'éviter. La première fois, elle couvre aussi le bord de la salle d'une zone dangereuse, qui reste : n'y marchez plus. Ce boss n'a pas de gros coup réservé au tank.", court: "Inévitable ; restez loin du bord"}
+      soin: {long: "Brume malfaisante (Malicious Mist) frappe tout le groupe et ne s'évite pas : soignez tout le monde. La première fois, elle couvre aussi le bord de la salle d'une zone dangereuse, qui reste : n'y marchez plus.", court: "Soignez le groupe ; loin du bord"}
+      dps: {long: "Brume malfaisante (Malicious Mist) frappe tout le groupe : on ne peut pas l'éviter. La première fois, elle couvre aussi le bord de la salle d'une zone dangereuse, qui reste : n'y marchez plus.", court: "Inévitable ; restez loin du bord"}
+
+  boub-tetes:
+    titre: "Des têtes tombent du plafond"
+    quand: "Juste après, puis plus tard en deux vagues"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Cercles de rayon 2 (données). Moment dessiné : la première fois, chaque joueur vient de quitter sa place.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 41, r: 2.4}
+        - {forme: cercle, x: 50, y: 61, r: 2.4}
+        - {forme: cercle, x: 41, y: 54, r: 2.4}
+        - {forme: cercle, x: 59, y: 54, r: 2.4}
+      fleches: [[50, 41, 54.5, 41], [50, 61, 45.5, 61], [41, 54, 41, 49.5], [59, 54, 59, 49.5]]
+      roles: {tank: [[56, 41]], soin: [[44, 61]], dps: [[41, 48], [59, 48]]}
+    consignes:
+      tous: {long: "Chute cauchemardesque (Falling Nightmare) fait apparaître une grosse tête au-dessus de chaque joueur. Elle tombe à cet endroit quelques secondes plus tard : faites quelques pas dès que vous la voyez, car le petit cercle au sol se dessine trop tard. Si elle vous touche, elle reste sur vous dix secondes : vous marchez lentement et vous ne pouvez plus rien faire. Plus tard, les têtes tombent à divers endroits, en deux vagues : regardez en l'air.", court: "Tête en l'air : quelques pas de côté"}
+
+  boub-poupees:
+    titre: "Les petits bonshommes traversent la salle"
+    quand: "Esprit d'équipe, puis tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Départ du bord, en ligne droite vers un joueur, sans dévier. Nombre, place et joueur visé (ici en bas) : exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 34, y1: 42, x2: 52, y2: 65, largeur: 2.6}
+        - {forme: bande, x1: 40, y1: 34, x2: 51.5, y2: 66, largeur: 2.6}
+        - {forme: bande, x1: 54, y1: 32, x2: 49, y2: 67, largeur: 2.6}
+        - {forme: bande, x1: 62, y1: 37, x2: 48, y2: 66, largeur: 2.6}
+      fleches: [[34, 42, 41, 51], [40, 34, 43.5, 44], [54, 32, 52.5, 42], [62, 37, 57.5, 46.3], [50, 62, 56, 60]]
+      surs: [{x: 61, y: 56, r: 3}, {x: 39, y: 57.5, r: 2.5}]
+    consignes:
+      tous: {long: "Avec Esprit d'équipe (Team Spirit), des petits bonshommes à grosse tête se placent autour de la salle. Avec Ordre d'attaque (Spirited Charge), chacun vise un joueur, puis marche tout droit jusqu'en face. Ensuite il fait demi-tour, vise de nouveau et retraverse. Une fois parti, il ne dévie plus : sortez de sa ligne, avec une bonne marge. S'il vous attrape, vous êtes cloué sur place, puis coiffé d'une tête pendant dix secondes, sans pouvoir agir. Cette attaque accompagne les trois suivantes : surveillez toujours les bonshommes d'abord.", court: "Sortez de leur ligne, avec de la marge"}
+
+  boub-plan:
+    titre: "Des cercles avancent en croix"
+    quand: "Pendant que les bonshommes traversent"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Cercles de rayon 4 (données) partant du centre ; première série en X d'après un guide. Bonshommes non dessinés.
+      # Flèches : où aller quand la première série est passée, la seconde partant alors en +.
+      dangers:
+        - {forme: bande, x1: 37, y1: 37, x2: 63, y2: 63, largeur: 9.8}
+        - {forme: bande, x1: 63, y1: 37, x2: 37, y2: 63, largeur: 9.8}
+      surs: [{x: 50, y: 37, r: 3}, {x: 63, y: 50, r: 3}, {x: 50, y: 63, r: 3}, {x: 37, y: 50, r: 3}]
+      fleches: [[50, 37, 57.5, 41], [63, 50, 59, 57.5], [50, 63, 42.5, 59], [37, 50, 41, 42.5]]
+      roles: {tank: [[50, 37]], soin: [[50, 63]], dps: [[37, 50], [63, 50]]}
+    consignes:
+      tous: {long: "Avec Plan machiavélique (Evil Scheme), quatre cercles partent du centre, chacun dans le sens de sa flèche, jusqu'au bord. Une seconde série part juste après, entre les quatre premières directions. Attendez entre deux flèches, assez loin du centre. Quand les premiers cercles sont passés, glissez à l'endroit qu'ils viennent de quitter. Les bonshommes traversent toujours la salle : évitez-les en priorité.", court: "Entre deux flèches, puis changez"}
+
+  boub-terrain:
+    titre: "Deux joueurs poursuivis par des cercles"
+    quand: "La deuxième fois que les bonshommes arrivent"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Cercles de rayon 4 (données). Joueurs poursuivis : exemple, le soigneur et un DPS. Bonshommes non dessinés.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 52.5, y: 36.5, r: 4.9}
+        - {forme: cercle, x: 58.5, y: 39, r: 4.9}
+        - {forme: cercle, x: 47.5, y: 63.5, r: 4.9}
+        - {forme: cercle, x: 41.5, y: 61, r: 4.9}
+      fleches: [[63.5, 46.5, 63.2, 55], [36.5, 53.5, 36.8, 45]]
+      roles: {tank: [[47, 45]], soin: [[36.5, 54]], dps: [[63.5, 46], [53, 56]]}
+    consignes:
+      tous: {long: "Terrain cauchemardesque (Looming Nightmare) vise deux joueurs : des cercles explosent l'un après l'autre derrière eux, cinq fois environ. Si c'est vous, ne vous arrêtez pas : faites le tour de la salle, sans toucher le bord dangereux et loin des autres. Les bonshommes traversent encore : regardez où vous allez. Si ce n'est pas vous, laissez-leur la place.", court: "Visé : courez en rond, loin des autres"}
+
+  boub-cri:
+    titre: "Des cônes remplissent toute la salle"
+    quand: "La troisième fois que les bonshommes arrivent"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Cônes de 60° (données), par deux, opposés. Moment dessiné : juste avant la première paire. Orientation et sens : exemple.
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 17.1}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 60, rayon: 17.1}
+        - {forme: cone, x: 50, y: 50, angle: 60, ouverture: 60, rayon: 17.1}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 60, rayon: 17.1}
+      objets: [{x: 50, y: 37, etiquette: "1"}, {x: 50, y: 63, etiquette: "1"}, {x: 61.3, y: 43.5, etiquette: "2"}, {x: 38.7, y: 56.5, etiquette: "2"}]
+      surs: [{x: 59.5, y: 55.5, r: 3}, {x: 40.5, y: 44.5, r: 3}]
+      fleches: [[58, 57, 53, 61], [42, 43, 47, 39]]
+    consignes:
+      tous: {long: "Avec Cri (Scream), deux cônes opposés se dessinent depuis le boss, puis deux à côté, puis les deux derniers : ils finissent par couvrir toute la salle et explosent dans cet ordre. Attendez dans un cône de la troisième paire. Dès que la première a explosé, entrez dans la place qu'elle libère. Les bonshommes font plus d'allers-retours cette fois, et deux joueurs sont encore poursuivis par des cercles juste après.", court: "Dernier cône, puis dans le premier"}
+
+  dia-premiere:
+    titre: "Une tasse hantée parmi quatre"
+    quand: "Au début du combat"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Moment dessiné : les tasses sont arrêtées. Rayon 19 (données) ; départ à l'ouest et arrivée d'après BossMod et un schéma du wiki.
+      dangers:
+        - {forme: cercle, x: 60.4, y: 54.3, r: 23.2}
+      objets: [{x: 60.4, y: 54.3, etiquette: "hantée"}, {x: 29.3, y: 50, etiquette: "départ"}]
+      surs: [{x: 32, y: 48, r: 4}]
+      roles: {tank: [[34.5, 42.5]], soin: [[31, 55]], dps: [[30, 44.5], [35.5, 50]]}
+    consignes:
+      tous: {long: "Avec Tasses d'ectoplasme (Troubling Teacups), quatre tasses arrivent au bord. Avec Tasses tournantes (Tea Awhirl), un fantôme se relie à l'une d'elles et s'y cache, puis toutes tournent. Suivez cette tasse des yeux. Les tasses ne blessent pas en passant ; mais une fois arrêtée, la tasse hantée explose dans un énorme cercle : éloignez-vous-en. Cette première fois, un repère suffit : restez là où la tasse hantée était au départ, elle finit presque en face.", court: "Restez où elle était au départ"}
+
+  dia-deux:
+    titre: "Deux tasses hantées parmi huit"
+    quand: "La deuxième fois"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Cas dessiné : deux tasses opposées, arrivée d'après BossMod et un schéma du wiki. Rayon 19 (données).
+      dangers:
+        - {forme: cercle, x: 39.6, y: 66.5, r: 23.2}
+        - {forme: cercle, x: 60.4, y: 33.5, r: 23.2}
+      objets: [{x: 39.6, y: 66.5, etiquette: "hantée"}, {x: 60.4, y: 33.5, etiquette: "hantée"}]
+      surs: [{x: 67.5, y: 61, r: 3}, {x: 32.5, y: 39, r: 3}]
+      roles: {tank: [[67.5, 59.5]], soin: [[67.5, 62.5]], dps: [[32.5, 37.5], [32.5, 40.5]]}
+    consignes:
+      tous: {long: "Huit tasses cette fois, et deux fantômes. N'en suivez qu'une des yeux : elles gardent le même écart. Si les deux tasses hantées étaient face à face, elles le restent : placez-vous contre le bord, à mi-chemin entre les deux. Si elles étaient voisines, elles finissent voisines : allez du côté opposé. Perdu ? Restez tout au bord pour ne prendre, si possible, qu'un seul cercle.", court: "Suivez une tasse, puis loin des deux"}
+
+  dia-melange:
+    titre: "Une tasse au bord, une tasse près du centre"
+    quand: "À partir de la troisième fois"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Un des cas possibles, d'après un schéma du wiki : départs à l'ouest (bord) et au sud (près du centre). Rayon 19 (données).
+      dangers:
+        - {forme: cercle, x: 32.9, y: 40.2, r: 23.2}
+        - {forme: cercle, x: 46.3, y: 57.3, r: 23.2}
+      objets: [{x: 32.9, y: 40.2, etiquette: "hantée"}, {x: 46.3, y: 57.3, etiquette: "hantée"}]
+      surs: [{x: 64, y: 34.5, r: 2.5}]
+    consignes:
+      tous: {long: "Encore huit tasses et deux fantômes, mais l'une des tasses hantées peut être au bord et l'autre près du centre. Il y a plus de cas, et les repères des guides ne s'accordent pas : fiez-vous à vos yeux. Regardez où s'arrêtent les deux, puis courez vers le bord, loin de l'une et de l'autre. Perdu ? Suivez un joueur qui semble sûr de lui, ou restez tout au bord pour ne prendre qu'un seul cercle.", court: "Au bord, loin des deux tasses"}
+
+  dia-theieres:
+    titre: "Trois vagues de thé empoisonné"
+    quand: "Théières meurtrières, entre les tours de tasses"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Moment dessiné : la première vague déborde. Place des tasses d'après un schéma japonais, rayon 8 d'après BossMod ;
+      # les tasses de chaque vague changent : exemple.
+      dangers:
+        - {forme: cercle, x: 30.4, y: 50, r: 9.8}
+        - {forme: cercle, x: 42.9, y: 57.5, r: 9.8}
+        - {forme: cercle, x: 57.6, y: 43, r: 9.8}
+        - {forme: cercle, x: 64.6, y: 35.9, r: 9.8}
+        - {forme: cercle, x: 65.1, y: 64.6, r: 9.8}
+      objets: [{x: 50, y: 70, etiquette: "3"}, {x: 70, y: 50, etiquette: "3"}, {x: 36.2, y: 64.3, etiquette: "3"}, {x: 42.9, y: 42.9, etiquette: "3"}, {x: 50, y: 30, etiquette: "2"}, {x: 35.5, y: 36, etiquette: "2"}, {x: 50, y: 50, etiquette: "2"}, {x: 57.6, y: 57.3, etiquette: "2"}]
+      surs: [{x: 50, y: 70, r: 3.6}, {x: 70, y: 50, r: 3.6}]
+      fleches: [[53.5, 69.7, 63.5, 66.8], [69.7, 53.5, 66.5, 64.5]]
+    consignes:
+      tank: {long: "Théières meurtrières (Toiling Teapots) pose treize tasses. Des théières les remplissent en trois vagues, et le thé déborde en flaques qui grandissent et font saigner. Évitez d'abord les cinq premières flaques. Quand les théières de la deuxième vague apparaissent, allez près d'une tasse toujours vide : elle sera remplie en dernier. Quand les premières flaques disparaissent, allez à leur place. Pendant ce temps, Dernière goutte (Last Drop) est un gros coup sur vous : utilisez une action de protection.", court: "Tasse vide, puis 1re flaque ; protégé"}
+      soin: {long: "Théières meurtrières (Toiling Teapots) pose treize tasses. Des théières les remplissent en trois vagues, et le thé déborde en flaques qui grandissent et font saigner. Évitez d'abord les cinq premières flaques. Quand les théières de la deuxième vague apparaissent, allez près d'une tasse toujours vide : elle sera remplie en dernier. Quand les premières flaques disparaissent, allez à leur place. Pendant ce temps, Dernière goutte (Last Drop) est un gros coup sur le tank : préparez un soin.", court: "Tasse vide, puis 1re flaque partie"}
+      dps: {long: "Théières meurtrières (Toiling Teapots) pose treize tasses. Des théières les remplissent en trois vagues, et le thé déborde en flaques qui grandissent et font saigner. Évitez d'abord les cinq premières flaques. Quand les théières de la deuxième vague apparaissent, allez près d'une tasse toujours vide : elle sera remplie en dernier. Quand les premières flaques disparaissent, allez à leur place.", court: "Tasse vide, puis 1re flaque partie"}
+
+  dia-coups:
+    titre: "Dégâts sur tous, et le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 39]], soin: [[50, 64]], dps: [[40, 57], [60, 57]]}
+    consignes:
+      tank: {long: "Dernière goutte (Last Drop) est un gros coup sur vous seul : utilisez une action de protection pendant l'incantation. Plan machiavélique (Sordid Steam) frappe tout le groupe : on ne peut pas l'éviter. C'est le même nom français que les cercles en croix du premier boss, mais pas la même attaque.", court: "Dernière goutte : protégez-vous"}
+      soin: {long: "Dernière goutte (Last Drop) est un gros coup sur le tank : préparez un soin pour lui. Plan machiavélique (Sordid Steam) frappe tout le groupe et ne s'évite pas : soignez tout le monde. C'est le même nom français que les cercles en croix du premier boss, mais pas la même attaque.", court: "Soignez le tank, puis le groupe"}
+      dps: {long: "Dernière goutte (Last Drop) ne vise que le tank : continuez d'attaquer. Plan machiavélique (Sordid Steam) frappe tout le groupe : on ne peut pas l'éviter. C'est le même nom français que les cercles en croix du premier boss, mais pas la même attaque.", court: "Inévitable : continuez d'attaquer"}
+
+  tra-souvenirs:
+    titre: "Le milieu, ou les deux côtés"
+    quand: "Au début, puis tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Moment dessiné : un seul cercle, le rayon passe au milieu. Largeur 16 (données).
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 19.5}
+      surs: [{x: 34, y: 45, r: 5}, {x: 66, y: 45, r: 5}]
+      roles: {tank: [[36, 32]], soin: [[66, 47]], dps: [[34, 45], [65, 34]]}
+    consignes:
+      tous: {long: "Souvenirs amers (Bitter Regret) est un large rayon qui traverse la salle depuis le boss. Regardez les cercles bleus devant lui. Un seul grand cercle : le rayon passe au milieu, allez sur un côté. Deux cercles : il frappe les deux côtés, restez au milieu. Des lignes au sol marquent la limite. La première fois, c'est le milieu ; la deuxième, les côtés ; ensuite, cela varie.", court: "1 cercle : côté ; 2 cercles : milieu"}
+
+  tra-lien:
+    titre: "Un fantôme vous suit : traversez les caisses"
+    quand: "Après les deux premiers rayons"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Caisses de 4 unités de large (données) ; dalles d'après BossMod. Un seul joueur et son fantôme sont dessinés.
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 26.2, y1: 50, x2: 73.8, y2: 50, largeur: 4.9}
+      objets:
+        - {x: 69.5, y: 31, etiquette: "fantôme"}
+        - {x: 62.8, y: 37.2, etiquette: "dalle"}
+        - {x: 37.2, y: 37.2, etiquette: "dalle"}
+        - {x: 37.2, y: 62.8, etiquette: "dalle"}
+        - {x: 62.8, y: 62.8, etiquette: "dalle"}
+      fleches: [[60.5, 39.5, 44, 57]]
+      roles: {dps: [[42.5, 58.5]]}
+    consignes:
+      tous: {long: "Esprit frappeur (Poltergeist) fait tomber des caisses en croix : ne restez pas dessous. Elles coupent la salle en quatre. Avec Parade mémoriale (Memorial March), un fantôme se relie à chaque joueur : il faut s'en éloigner jusqu'à ce que le lien rose devienne violet, sinon le coup fait très mal. Marchez sur une dalle lumineuse pour devenir un fantôme vous aussi : vous passez alors à travers les caisses. Filez dans un autre quart de la salle. Ne repassez pas sur une dalle en route : elle vous rendrait votre corps.", court: "Dalle, puis loin à travers les caisses"}
+
+  tra-forme:
+    titre: "Vivant ou fantôme : lisez l'annonce"
+    quand: "Plusieurs fois, souvent après les liens"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Les quatre dalles, de rayon 3 d'après BossMod. Pas en zone sûre : y marcher avec la bonne forme est mortel.
+      boss: {x: 50, y: 24}
+      objets:
+        - {x: 62.8, y: 37.2, etiquette: "dalle"}
+        - {x: 37.2, y: 37.2, etiquette: "dalle"}
+        - {x: 37.2, y: 62.8, etiquette: "dalle"}
+        - {x: 62.8, y: 62.8, etiquette: "dalle"}
+    consignes:
+      tous: {long: "Deux attaques vous mettent K.O. d'un coup si vous n'avez pas la bonne forme. Purgation de spectre (Ghostduster) tue les fantômes : soyez vivant. Un grand cercle entoure alors chaque joueur, mais il ne vous fait rien si vous êtes vivant. Hachoir à chair (Fleshbuster) tue les vivants : soyez fantôme. Un message au centre de l'écran annonce une attaque anti-ectoplasme (vivant) ou de la chair à découper (fantôme). Chaque passage sur une dalle change votre forme : si vous avez déjà la bonne, n'y touchez pas.", court: "Purgation : vivant ; Hachoir : fantôme"}
+
+  tra-brume:
+    titre: "Dégâts sur tous, qui font saigner"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      boss: {x: 50, y: 24}
+      roles: {tank: [[50, 33]], soin: [[50, 52]], dps: [[44, 38], [56, 38]]}
+    consignes:
+      tank: {long: "Brume malfaisante (Malicious Mist) frappe tout le groupe, puis fait perdre de la vie pendant une dizaine de secondes. On ne peut pas l'éviter : utilisez une action qui protège le groupe si vous en avez une.", court: "Inévitable : protégez le groupe"}
+      soin: {long: "Brume malfaisante (Malicious Mist) frappe tout le groupe, puis fait perdre de la vie pendant une dizaine de secondes. On ne peut pas l'éviter : soignez tout le monde, et continuez tant que le saignement dure.", court: "Soignez le groupe, plusieurs fois"}
+      dps: {long: "Brume malfaisante (Malicious Mist) frappe tout le groupe, puis fait perdre de la vie pendant une dizaine de secondes. On ne peut pas l'éviter : continuez d'attaquer.", court: "Inévitable : continuez d'attaquer"}
+
+  tra-parade:
+    titre: "Deux rangées de fantômes tirent tout droit"
+    quand: "Parade mémoriale, la deuxième fois"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Couloirs de 4 unités (données), un sur deux. Moment dessiné : la première rangée va tirer. Quels couloirs d'abord : exemple.
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 28.6, y1: 26.2, x2: 28.6, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 38.4, y1: 26.2, x2: 38.4, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 48.2, y1: 26.2, x2: 48.2, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 58, y1: 26.2, x2: 58, y2: 73.8, largeur: 4.9}
+        - {forme: bande, x1: 67.8, y1: 26.2, x2: 67.8, y2: 73.8, largeur: 4.9}
+      surs: [{x: 43.3, y: 45, r: 2.3}, {x: 62.9, y: 45, r: 2.3}]
+      fleches: [[43.3, 51, 38.4, 51], [62.9, 51, 58, 51]]
+    consignes:
+      tous: {long: "Cinq fantômes se posent devant le boss, puis cinq autres entre eux. Ils tirent chacun tout droit, dans l'ordre où ils sont arrivés. Attendez face à un fantôme de la deuxième rangée. Dès que la première a tiré, faites un pas de côté dans le couloir libéré. Souvenirs amers (Bitter Regret) suit aussitôt : restez près de la limite entre le milieu et un côté, et regardez les cercles bleus.", court: "Face au 2e rang, puis un pas de côté"}
+
+  tra-moitie:
+    titre: "Le lien, et une moitié de salle à éviter"
+    quand: "Quand les caisses retombent"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Moitié dangereuse : exemple, la gauche. Un seul joueur et son fantôme sont dessinés.
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 38.1, y1: 26.2, x2: 38.1, y2: 73.8, largeur: 23.8}
+        - {forme: bande, x1: 50, y1: 50, x2: 73.8, y2: 50, largeur: 4.9}
+      objets:
+        - {x: 69.5, y: 31, etiquette: "fantôme"}
+        - {x: 62.8, y: 37.2, etiquette: "dalle"}
+      surs: [{x: 59, y: 63, r: 5}]
+      fleches: [[61.5, 41, 59.5, 57]]
+      roles: {dps: [[59, 63]]}
+    consignes:
+      tous: {long: "Les caisses reviennent, et un fantôme se relie encore à vous. En plus, une rangée de fantômes se pose devant une moitié de la salle, à gauche ou à droite, et va la balayer. Devenez fantôme sur une dalle si vous ne l'êtes pas déjà. Puis étirez le lien en finissant dans la moitié sans fantômes : si vous y êtes déjà, restez de ce côté et changez seulement de distance avec le boss. Purgation de spectre ou Hachoir à chair suit : lisez l'annonce.", court: "Lien étiré, dans la moitié libre"}
+
+  tra-ligne:
+    titre: "Un rayon à partager"
+    quand: "Juste après, entre les caisses"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Largeur 8 (données), du boss vers un joueur ; ici le soigneur. Caisses non dessinées.
+      boss: {x: 50, y: 24}
+      surs: [{x: 60, y: 60, r: 4.9}]
+      fleches: [[52, 29, 59, 54], [37, 62, 57, 60.2], [66, 42, 61.5, 55]]
+      roles: {tank: [[35, 62]], soin: [[60, 60]], dps: [[67, 39], [61, 63]]}
+    consignes:
+      tous: {long: "Lourde réminiscence (Ghostcrusher) est un rayon en ligne droite, du boss vers un joueur. Venez tous sur cette ligne pour partager les dégâts. Les caisses sont encore là et le groupe est souvent dispersé : passez en fantôme sur une dalle pour les traverser. Cette attaque ne tue pas les fantômes.", court: "Tous sur la ligne, même fantôme"}
+
+  tra-fin:
+    titre: "Le lien et le rayon ensemble"
+    quand: "Ensuite, avec les mêmes caisses"
+    fiab: V
+    source: "sources/game/instances-parc-aux-errants.md#errants-normal"
+    schema:
+      # Cas dessiné : un seul cercle, le rayon passe au milieu. Un seul joueur et son fantôme sont dessinés.
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 19.5}
+        - {forme: bande, x1: 26.2, y1: 50, x2: 73.8, y2: 50, largeur: 4.9}
+      objets:
+        - {x: 69.5, y: 31, etiquette: "fantôme"}
+        - {x: 62.8, y: 37.2, etiquette: "dalle"}
+      surs: [{x: 33, y: 43, r: 3.6}]
+      fleches: [[60, 38, 38, 42.3]]
+      roles: {dps: [[33, 43]]}
+    consignes:
+      tous: {long: "Un fantôme se relie de nouveau à vous, et le boss prépare Souvenirs amers (Bitter Regret) en même temps. Regardez les cercles bleus avant de choisir où aller. Un seul cercle : étirez le lien jusqu'à l'autre côté de la salle. Deux cercles : approchez-vous ou éloignez-vous du boss, et finissez au milieu. Les caisses disparaissent ensuite.", court: "Lien étiré, hors du rayon"}
