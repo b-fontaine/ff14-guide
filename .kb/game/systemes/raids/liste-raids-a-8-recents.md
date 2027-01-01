@@ -49,16 +49,11 @@ Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger
 
 Guides sur le site :
 
-- Poids lourds : [[game.instances.arcadion-poids-lourds-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-3.carrefour]] (match 3), [[game.instances.arcadion-poids-lourds-4.carrefour]] (match 4) ;
-- Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-legers-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-legers-3.carrefour]] (match 3), [[game.instances.arcadion-poids-lourds-legers-4.carrefour]] (match 4) ;
-- Poids mi-lourds : [[game.instances.arcadion-poids-mi-lourds-1.carrefour]] (match 1), [[game.instances.arcadion-poids-mi-lourds-2.carrefour]] (match 2), [[game.instances.arcadion-poids-mi-lourds-3.carrefour]] (match 3), [[game.instances.arcadion-poids-mi-lourds-4.carrefour]] (match 4).
-- Paradis du Pandæmonium : [[game.instances.pandaemonium-paradis-1.carrefour]] (premier combat), [[game.instances.pandaemonium-paradis-2.carrefour]] (deuxième combat).
-- Paradis du Pandæmonium : [[game.instances.pandaemonium-paradis-1.carrefour]] (premier combat), [[game.instances.pandaemonium-paradis-3.carrefour]] (troisième combat).
-- Paradis du Pandæmonium : [[game.instances.pandaemonium-paradis-1.carrefour]] (premier combat), [[game.instances.pandaemonium-paradis-4.carrefour]] (quatrième et dernier combat).
-- Paradis du Pandæmonium : [[game.instances.pandaemonium-paradis-1.carrefour]] (premier combat).
-- Purgatoire du Pandæmonium : [[game.instances.pandaemonium-purgatoire-1.carrefour]] (premier combat).
-- Purgatoire du Pandæmonium : [[game.instances.pandaemonium-purgatoire-3.carrefour]] (troisième combat).
-- Purgatoire du Pandæmonium : [[game.instances.pandaemonium-purgatoire-2.carrefour]] (deuxième combat).
+- Poids lourds : [[game.instances.arcadion-poids-lourds-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-3.carrefour]] (match 3), [[game.instances.arcadion-poids-lourds-4.carrefour]] (match 4)
+- Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-legers-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-legers-3.carrefour]] (match 3), [[game.instances.arcadion-poids-lourds-legers-4.carrefour]] (match 4)
+- Poids mi-lourds : [[game.instances.arcadion-poids-mi-lourds-1.carrefour]] (match 1), [[game.instances.arcadion-poids-mi-lourds-2.carrefour]] (match 2), [[game.instances.arcadion-poids-mi-lourds-3.carrefour]] (match 3), [[game.instances.arcadion-poids-mi-lourds-4.carrefour]] (match 4)
+- Paradis du Pandæmonium : [[game.instances.pandaemonium-paradis-1.carrefour]] (premier combat), [[game.instances.pandaemonium-paradis-2.carrefour]] (deuxième combat), [[game.instances.pandaemonium-paradis-3.carrefour]] (troisième combat), [[game.instances.pandaemonium-paradis-4.carrefour]] (quatrième et dernier combat)
+- Purgatoire du Pandæmonium : [[game.instances.pandaemonium-purgatoire-1.carrefour]] (premier combat), [[game.instances.pandaemonium-purgatoire-2.carrefour]] (deuxième combat), [[game.instances.pandaemonium-purgatoire-3.carrefour]] (troisième combat)
 
 Remarques :
 - Les noms de combats (« Cloaque », « Fournaise »…) ne sont pas listés : ils révèlent des éléments d'intrigue.
