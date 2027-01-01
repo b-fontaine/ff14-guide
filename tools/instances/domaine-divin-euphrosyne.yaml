@@ -1,0 +1,578 @@
+# Domaine divin - Euphrosyne (Euphrosyne) : raid en alliance d'Endwalker (patch 6.3), 24 joueurs en trois équipes de 8 (A, B, C),
+# niveau 90, niveau d'objet 595. Deuxième raid de la série Le Mythe éorzéen. Une seule version : clé `normal`.
+# Sources : sources/game/instances-domaine-divin-euphrosyne.md (euphrosyne-noms, -mission, -deblocage, -patchs, -salles, -nophica,
+# -racines, -duo, -glacier, -halone, -menphina, -limites).
+# Noms des boss : les objectifs ne nomment que des lieux ; les noms viennent de la page officielle de la mission.
+# Le renfort qui rejoint Menphina en cours de combat n'est pas nommé : la fiche dit « son chien ».
+# Quatre cartes, z5r2/01 à /04. Pas de `trajet` : elles ne se suivent pas et le chemin est tout droit.
+# Salles : le lieu que nomme l'objectif (repères de carte) ; la place exacte du combat est déduite ([?]).
+# Équipes : deux guides donnent la même répartition pour les trois tours et les trois lances de Halone (hal-tours, hal-lances).
+# Pour Althyk et Nymeia, les guides se contredisent sur l'équipe qui prend chaque dieu : pas de consigne par équipe.
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,2 % par mètre). Tailles lues dans la feuille Action ;
+# côtés, sens et places sont des exemples : le jeu les tire au sort.
+brouillon: true
+slug: domaine-divin-euphrosyne
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 911
+    deblocage:
+      - texte: "Raid facultatif, le deuxième de la série Le Mythe éorzéen. La série commence à Vieille Sharlayan par la quête « Le monde chimérique » (A Mission in Mor Dhona), une fois finies l'épopée de base d'Endwalker et la première partie de sa suite (patch 6.1). Suivez-la dans l'ordre, avec son premier raid, Domaine divin - Aglaé (Aglaia), jusqu'à « Explorateur Deryk » (The Face of an Explorer)."
+        fiab: O
+        source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-deblocage"
+      - {quete: 70202}
+      - texte: "Niveau 90 et niveau d'objet moyen de 595 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe. Un équipement au-dessus de 660 est ramené à 660."
+        fiab: O
+        source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-mission"
+    boss:
+      - id: nophica
+        nom: {fr: "Nophica", en: "Nophica"}
+        salle: {x: 50.0, y: 73.6, cote: 8, carte: "z5r2/01"}
+        parties:
+          - titre: "Les fleurs et l'herbe"
+            phases: [essentiel-raid, nop-sol, nop-grille, nop-marche, nop-couleurs]
+          - titre: "Les mêmes, combinées"
+            phases: [nop-cercles, nop-semences, nop-marques]
+      - id: racines
+        passage: true
+        nom: {fr: "les racines de l'Arbre-Monde", en: "The Roots"}
+        salle: {x: 54.8, y: 43.2, cote: 22, carte: "z5r2/01"}
+        phases: [rac-groupe, rac-ktenos, rac-behemoth]
+      - id: althyk-nymeia
+        nom: {fr: "Althyk et Nymeia", en: "Althyk & Nymeia"}
+        salle: {x: 54.9, y: 23.6, cote: 8, carte: "z5r2/01"}
+        parties:
+          - titre: "Apprendre les attaques"
+            phases: [duo-separer, duo-cartes, duo-temps, duo-bandes, duo-vague, duo-flaques, duo-petra]
+          - titre: "Les mêmes, accélérées"
+            phases: [duo-flaques-temps, duo-vague-cartes]
+      - id: glacier
+        passage: true
+        nom: {fr: "le glacier ciselé", en: "Hanging Tributary"}
+        salle: {x: 40.2, y: 54.9, cote: 10, carte: "z5r2/02"}
+        phases: [gla-colosses]
+      - id: halone
+        nom: {fr: "Halone", en: "Halone"}
+        salle: {x: 50.0, y: 35.3, cote: 8, carte: "z5r2/02"}
+        parties:
+          - titre: "Première partie"
+            phases: [hal-quatre, hal-tours, hal-coups, hal-transperce, hal-lochos, hal-anneaux]
+          - titre: "Les lances de glace"
+            phases: [hal-lances, hal-egide]
+          - titre: "Dernière partie"
+            phases: [hal-huitieme, hal-khalaza, hal-cinq]
+      - id: menphina
+        nom: {fr: "Menphina", en: "Menphina"}
+        salle: {x: 50.0, y: 49.9, cote: 8, carte: "z5r2/04"}
+        parties:
+          - titre: "Menphina seule"
+            phases: [men-lune, men-givre, men-tanks, men-sauts, men-quatre, men-piliers]
+          - titre: "Menphina et son chien"
+            phases: [men-quart, men-separes, men-ecarter, men-verglas, men-final]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune. Vous êtes donc le tank de la vôtre : plusieurs attaques visent les trois tanks à la fois. Quatre combats de boss, et deux passages avec des groupes d'ennemis. Regardez votre lettre, A, B ou C : elle sert contre le troisième boss.", court: "Un tank par équipe ; notez sa lettre"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Quatre combats de boss, et deux passages avec des groupes d'ennemis. Regardez votre lettre, A, B ou C : elle sert contre le troisième boss.", court: "Votre équipe d'abord ; notez sa lettre"}
+      dps: {long: "Trois équipes de 8. Quatre combats de boss, et deux passages avec des groupes d'ennemis. Regardez votre lettre, A, B ou C : elle sert contre le troisième boss.", court: "Suivez le groupe ; notez votre lettre"}
+
+  # --- Nophica
+  nop-sol:
+    titre: "Fleurs : loin. Herbe : dessous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+      surs:
+        - {x: 50, y: 72, r: 5}
+        - {x: 28, y: 50, r: 5}
+        - {x: 72, y: 50, r: 5}
+    consignes:
+      tous: {long: "Abondance maternelle (Matron's Plenty) change le sol, et des ronces qui blessent poussent tout autour. Regardez le sol, car Bénédiction de la nature (The Giving Land) prévient à peine. Fleurs roses : elle frappe autour d'elle, éloignez-vous. Herbe verte : elle frappe partout sauf sous elle, collez-vous à elle. Les deux se suivent souvent, avec le sol qui change entre les deux. Fête des récoltes (Matron's Harvest) blesse tout le raid et remet le sol d'origine. (Schéma : les fleurs.)", court: "Rose : loin. Vert : sous le boss"}
+
+  nop-grille:
+    titre: "Le quadrillage, en deux temps"
+    quand: "Après les premières fleurs"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    consignes:
+      tous: {long: "Fauche rafale (Reaper's Gale) : des lignes croisées couvrent le sol et laissent de petits carrés libres. Mettez-vous dans un de ces carrés. Une seconde grille s'affiche, décalée : dès que la première a frappé, glissez en diagonale vers un carré laissé libre par la seconde.", court: "Carré libre, puis un pas en biais"}
+
+  nop-marche:
+    titre: "Forcé de marcher : bien se tourner"
+    quand: "Après le quadrillage, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    consignes:
+      tous: {long: "Fascination florale (Floral Haze) pose sur vous un effet avec une flèche : avancer, reculer, aller à gauche ou à droite. Quand son décompte finit, votre personnage marche tout seul de ce côté, d'après la direction où il regarde. La première fois, c'est au moment de la seconde Bénédiction de la nature : évitez la première normalement, puis tournez-vous pour que la marche vous mène à l'abri (loin du boss sur les fleurs, vers lui sur l'herbe). Ne partez pas du bord : les ronces sont juste derrière.", court: "Flèche tournée vers l'abri"}
+
+  nop-couleurs:
+    titre: "Bleu ou jaune : suivre l'ordre"
+    quand: "Après la marche forcée, puis plus tard avec six"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    consignes:
+      tous: {long: "Souffle de la Mère (Matron's Breath) pose au sol un grand rond bleu et un grand rond jaune, puis des colonnes de lumière des mêmes couleurs, numérotées par des points. Chacune éclate à son tour, quand son cercle a fini de rétrécir. Soyez dans le rond de la même couleur à ce moment, puis regardez la suivante. Trois colonnes la première fois, six ensuite : la même couleur peut alors sortir deux fois de suite.", court: "Rond de la couleur qui va éclater"}
+
+  nop-cercles:
+    titre: "Le quadrillage, avec des cercles"
+    quand: "Au retour de la marche forcée"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    consignes:
+      tank: {long: "Nouvelle marche forcée, mais le décompte n'est plus le même pour tous : environ 18 ou 35 secondes. Lisez le vôtre. Éveil de la terre divine (Landwaker) pose ensuite de gros cercles, lents à éclater : ils frappent avec la seconde grille de Fauche rafale. Évitez la première grille, puis allez dans un carré libre hors des cercles. Bénédiction de la nature suit aussitôt : ceux qui ont le décompte court marchent à ce moment.", court: "1re grille, puis carré hors des ronds"}
+      soin: {long: "Nouvelle marche forcée, mais le décompte n'est plus le même pour tous : environ 18 ou 35 secondes. Lisez le vôtre. Éveil de la terre divine (Landwaker) blesse tout le raid et pose de gros cercles, lents à éclater : ils frappent avec la seconde grille de Fauche rafale. Évitez la première grille, puis allez dans un carré libre hors des cercles. Bénédiction de la nature suit aussitôt : ceux qui ont le décompte court marchent à ce moment.", court: "1re grille, puis carré hors des ronds"}
+      dps: {long: "Nouvelle marche forcée, mais le décompte n'est plus le même pour tous : environ 18 ou 35 secondes. Lisez le vôtre. Éveil de la terre divine (Landwaker) pose ensuite de gros cercles, lents à éclater : ils frappent avec la seconde grille de Fauche rafale. Évitez la première grille, puis allez dans un carré libre hors des cercles. Bénédiction de la nature suit aussitôt : ceux qui ont le décompte court marchent à ce moment.", court: "1re grille, puis carré hors des ronds"}
+
+  nop-semences:
+    titre: "Les explosions qui avancent"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14, x2: 50, y2: 86, largeur: 12}
+        - {forme: bande, x1: 14, y1: 50, x2: 86, y2: 50, largeur: 12}
+      surs:
+        - {x: 64, y: 36, r: 4}
+        - {x: 36, y: 64, r: 4}
+      fleches: [[62, 34, 51, 32]]
+    consignes:
+      tous: {long: "Cercles des semences (Sowing Circle) : quatre files d'explosions partent du boss vers les bords, puis quatre autres entre les premières. Placez-vous entre deux flèches de la première série, assez près du boss. Dès que la file voisine vous a dépassé, entrez là où elle est passée. Bénédiction de la nature suit, et ceux qui ont le décompte long marchent à ce moment : regardez encore le sol. (Schéma : la première série, en exemple.)", court: "Entre deux files, puis sur l'ancienne"}
+
+  nop-marques:
+    titre: "Un partage, et trois coups aux tanks"
+    quand: "Après les six colonnes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-nophica"
+    consignes:
+      tank: {long: "Sillon sidérant (Furrow) : un joueur est marqué, tout le raid le rejoint pour partager le coup. Puis Terre des cieux (Heavens' Earth) vise les trois tanks, avec un cercle autour de chacun : écartez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Ensemble, puis seul avec une défense"}
+      soin: {long: "Sillon sidérant (Furrow) : un joueur est marqué, tout le raid le rejoint pour partager le coup. Puis Terre des cieux (Heavens' Earth) frappe les trois tanks : éloignez-vous d'eux et soignez le vôtre. Profusion de pétales (Abundance) blesse ensuite tout le raid.", court: "Ensemble, puis loin des tanks"}
+      dps: {long: "Sillon sidérant (Furrow) : un joueur est marqué, tout le raid le rejoint pour partager le coup. Puis Terre des cieux (Heavens' Earth) frappe les trois tanks, avec un cercle autour de chacun : éloignez-vous d'eux.", court: "Ensemble, puis loin des tanks"}
+
+  # --- Racines de l'Arbre-Monde
+  rac-groupe:
+    titre: "Crapauds et arbres"
+    quand: "Première plateforme"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-racines"
+    consignes:
+      tank: {long: "Trois crapauds géants et six arbres-garous : rassemblez-les. Ils n'ont que des attaques dessinées au sol, des cercles, des cônes et des lignes : sortez-en.", court: "Groupez-les, hors des zones"}
+      soin: {long: "Trois crapauds géants et six arbres-garous. Ils n'ont que des attaques dessinées au sol, des cercles, des cônes et des lignes : sortez-en et soignez les tanks.", court: "Hors des zones, soignez les tanks"}
+      dps: {long: "Trois crapauds géants et six arbres-garous : servez-vous de vos attaques de zone. Ils n'ont que des attaques dessinées au sol, des cercles, des cônes et des lignes : sortez-en.", court: "Attaques de zone, hors des cercles"}
+
+  rac-ktenos:
+    titre: "Trois kténos"
+    quand: "Seconde plateforme"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-racines"
+    consignes:
+      tank: {long: "Trois kténos : Perforation balayante (Sweeping Gouge) frappe fort le tank visé, gardez une action défensive. Quand ils sont vaincus, quittez le milieu : un grand cercle annonce le béhémoth.", court: "Défense, puis quittez le milieu"}
+      soin: {long: "Trois kténos : Foudre rugissante (Roaring Rumble) blesse tout le raid, et Perforation balayante (Sweeping Gouge) frappe fort un tank. Sortez des cercles au sol. Quand ils sont vaincus, quittez le milieu : un grand cercle annonce le béhémoth.", court: "Soin de zone, puis quittez le milieu"}
+      dps: {long: "Trois kténos : sortez des cercles posés sous des joueurs. Quand ils sont vaincus, quittez le milieu : un grand cercle annonce le béhémoth.", court: "Hors des cercles et du milieu"}
+
+  rac-behemoth:
+    titre: "Le béhémoth"
+    quand: "Après les kténos"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-racines"
+    consignes:
+      tank: {long: "Charybde localisé (Localized Maelstrom) est un gros coup à partager entre tanks : les trois se serrent l'un contre l'autre. Comète écliptique (Ecliptic Comet) fait moins mal loin du béhémoth : allez au bord. Écrabouillement (Trounce) suit, en cône devant lui : passez sur son côté.", court: "Trois tanks serrés ; puis au bord"}
+      soin: {long: "Charybde localisé (Localized Maelstrom) est partagé entre les trois tanks : ne vous mettez pas avec eux. Comète écliptique (Ecliptic Comet) blesse tout le monde, mais moins fort loin du béhémoth : allez au bord. Écrabouillement (Trounce) suit, en cône devant lui : passez sur son côté et soignez.", court: "Au bord, puis sur son côté"}
+      dps: {long: "Charybde localisé (Localized Maelstrom) est partagé entre les trois tanks : ne vous mettez pas avec eux. Comète écliptique (Ecliptic Comet) fait moins mal loin du béhémoth : allez au bord. Écrabouillement (Trounce) suit, en cône vers un joueur : passez sur le côté du béhémoth.", court: "Au bord, puis sur son côté"}
+
+  # --- Althyk et Nymeia
+  duo-separer:
+    titre: "Deux dieux à tenir séparés"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tank: {long: "Deux tanks prennent chacun un dieu et les tiennent loin l'un de l'autre : trop proches, un lien les unit et ils frappent plus fort. L'équipe qui prend chacun varie d'un groupe à l'autre : regardez qui part, ou dites-le dans la discussion. Le troisième tank reste libre, près d'Althyk. On peut tomber de l'arène.", court: "Un dieu par tank, loin l'un de l'autre"}
+      soin: {long: "Deux tanks tiennent les deux dieux loin l'un de l'autre : trop proches, un lien les unit et ils frappent plus fort. Restez à portée de votre tank. On peut tomber de l'arène. Il faut en venir à bout en huit minutes environ, sinon une attaque finale emporte tout le raid.", court: "À portée du tank, loin du vide"}
+      dps: {long: "Attaquez l'un ou l'autre : quand leurs points de vie s'écartent trop, ils les partagent. Ne courez pas après un équilibre parfait. On peut tomber de l'arène. Il faut en venir à bout en huit minutes environ, sinon une attaque finale emporte tout le raid.", court: "Frappez l'un ou l'autre, loin du vide"}
+
+  duo-cartes:
+    titre: "La carte au-dessus de votre tête"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tous: {long: "Rouet du destin (Spinner's Wheel) : Nymeia pose une carte sur chacun. Obéissez quand son décompte finit, et tenez-vous prêt deux ou trois secondes avant. Cœur rose, à l'endroit : tournez le dos à Nymeia. Cœur vert, à l'envers : regardez-la. Soleil rouge, à l'endroit : ne bougez plus et n'attaquez plus, jusqu'à ce que la carte disparaisse. Soleil bleu, à l'envers : bougez sans arrêt. Une erreur vous immobilise ou vous brûle. Les cartes à l'envers viennent après les premières. Dans un même combat, on ne voit que les cœurs ou que les soleils.", court: "Rose : dos. Vert : face. Rouge : stop"}
+
+  duo-temps:
+    titre: "Le décompte s'accélère"
+    quand: "À partir de la deuxième carte"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tous: {long: "Manipulation temporelle (Time and Tide) : Althyk accélère le décompte de votre carte, qui finit d'un coup alors qu'il restait encore environ huit secondes. Un message compte trois, deux, un : obéissez à la carte dès ce moment. En attendant, Grande hache de mythril (Mythril Greataxe) part d'Althyk en large cône vers un joueur, et elle tue presque à coup sûr : sortez du cône d'abord, occupez-vous de la carte ensuite.", court: "Hors du cône, puis carte en avance"}
+
+  duo-bandes:
+    titre: "Les bandes sombres : dehors, puis dedans"
+    quand: "Après les deux premières cartes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tank: {long: "Axiome (Axioma) laisse au sol des bandes violettes, jusqu'à la fin du combat : elles ralentissent et font subir plus de dégâts magiques. Sortez-en. Hydroptôse (Hydroptosis) pose un cercle sur une douzaine de joueurs : écartez-vous, hors des bandes. Seule exception : pour Manipulation gravitationnelle (Inexorable Pull), entrez dans une bande. Elle vous alourdit, et vous n'êtes pas projeté en l'air.", court: "Écartés dehors, puis dans la bande"}
+      soin: {long: "Axiome (Axioma) blesse tout le raid et laisse des bandes violettes, jusqu'à la fin du combat : elles ralentissent et font subir plus de dégâts magiques. Sortez-en. Hydroptôse (Hydroptosis) pose un cercle sur une douzaine de joueurs : écartez-vous, hors des bandes, et soignez. Seule exception : pour Manipulation gravitationnelle (Inexorable Pull), entrez dans une bande. Elle vous alourdit, et vous n'êtes pas projeté en l'air.", court: "Écartés dehors, puis dans la bande"}
+      dps: {long: "Axiome (Axioma) laisse au sol des bandes violettes, jusqu'à la fin du combat : elles ralentissent et font subir plus de dégâts magiques. Sortez-en. Hydroptôse (Hydroptosis) pose un cercle sur une douzaine de joueurs : écartez-vous, hors des bandes. Seule exception : pour Manipulation gravitationnelle (Inexorable Pull), entrez dans une bande. Elle vous alourdit, et vous n'êtes pas projeté en l'air.", court: "Écartés dehors, puis dans la bande"}
+
+  duo-vague:
+    titre: "La vague qui part du milieu"
+    quand: "Après les bandes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 20, x2: 50, y2: 80, largeur: 12}
+      surs:
+        - {x: 61, y: 50, r: 4}
+        - {x: 39, y: 50, r: 4}
+      fleches: [[60, 38, 52, 38]]
+    consignes:
+      tous: {long: "Hydrorythme (Hydrorythmos) : une ligne d'eau traverse le milieu de l'arène, puis avance de part et d'autre jusqu'aux bords. Attendez juste à côté de la ligne et entrez-y dès qu'elle a frappé. L'eau blesse et pousse vers le vide. Évitez les bandes violettes : elles vous ralentiraient au mauvais moment. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "À côté de la ligne, puis dedans"}
+
+  duo-flaques:
+    titre: "Trois flaques qui repoussent"
+    quand: "Après la vague"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tous: {long: "Hydrostase (Hydrostasis) pose trois flaques, avec un, deux ou trois losanges au-dessus : c'est l'ordre dans lequel elles éclatent. Chacune vous repousse loin d'elle. Mettez-vous près de la première, du côté qui vous envoie vers la deuxième ; puis près de la deuxième, pour être envoyé vers la troisième. Pour la dernière, ayez l'arène dans le dos, pas le vide. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), au bon moment, annulent deux poussées sur trois.", court: "De la 1re vers la 2e, puis la 3e"}
+
+  duo-petra:
+    titre: "Un gros coup pour deux tanks"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tank: {long: "Pétra (Petrai) : Althyk frappe très fort son tank, et le coup se partage. Le tank libre, celui qui ne tient aucun des deux dieux, le rejoint. Celui de Nymeia reste à sa place. Gardez tous deux une action défensive.", court: "Le tank libre rejoint celui d'Althyk"}
+      soin: {long: "Pétra (Petrai) : Althyk frappe très fort son tank, qui partage le coup avec le tank libre. Ne vous mettez pas avec eux et soignez-les tout de suite après.", court: "Loin des deux tanks, puis soignez"}
+      dps: {long: "Pétra (Petrai) : Althyk frappe très fort son tank, qui partage le coup avec le tank libre. Écartez-vous d'eux.", court: "Écartez-vous des deux tanks"}
+
+  duo-flaques-temps:
+    titre: "Les flaques changent d'ordre"
+    quand: "Seconde série de flaques"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tous: {long: "Hydrostase (Hydrostasis) revient, et Althyk relie une flaque à lui avec Manipulation temporelle (Time and Tide). Cette flaque éclate maintenant en premier, même si elle portait trois losanges. Les deux autres suivent, dans leur ordre de départ. Attendez de voir le lien avant de vous placer.", court: "La flaque reliée éclate en premier"}
+
+  duo-vague-cartes:
+    titre: "La vague et la carte ensemble"
+    quand: "Après le retour des bandes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-duo"
+    consignes:
+      tous: {long: "Nymeia pose une carte sur chacun, puis annonce Hydrorythme (Hydrorythmos) ; Althyk accélère le temps. Attendez à côté de la ligne d'eau, entrez-y dès qu'elle a frappé, puis obéissez à votre carte aussitôt. Lisez-la avant la vague, vous n'en aurez plus le temps après. Ensuite, les mêmes attaques reviennent jusqu'à la fin.", court: "Lisez la carte, vague, puis la carte"}
+
+  # --- Glacier ciselé
+  gla-colosses:
+    titre: "Colosses et dhruvas"
+    quand: "Avant le troisième boss"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-glacier"
+    consignes:
+      tank: {long: "Trois colosses et six dhruvas : rassemblez-les. Les colosses préparent Cisaille interne (Inner Bladestorm), autour d'eux, ou Glaciation externe (Frozen Perimeter), en anneau : Interjection (Interject) coupe l'une ou l'autre. Tranchage rapide (Rapid Sever) est un gros coup sur le tank.", court: "Groupez-les, coupez les colosses"}
+      soin: {long: "Trois colosses et six dhruvas. Les dhruvas tirent en ligne droite. Les colosses frappent autour d'eux avec Cisaille interne (Inner Bladestorm), ou en anneau avec Glaciation externe (Frozen Perimeter) : pour l'anneau, collez-vous au colosse. Tranchage rapide (Rapid Sever) est un gros coup sur un tank : soignez-le.", court: "Hors des zones, soignez les tanks"}
+      dps: {long: "Trois colosses et six dhruvas : attaques de zone. Les colosses frappent autour d'eux avec Cisaille interne (Inner Bladestorm), ou en anneau avec Glaciation externe (Frozen Perimeter). Les DPS à distance physiques coupent l'une ou l'autre avec Écorche-tête (Head Graze).", court: "Attaques de zone, hors des zones"}
+
+  # --- Halone
+  hal-quatre:
+    titre: "Quatre coups montrés d'avance"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 13.4, x2: 31.7, y2: 86.6, largeur: 36.6}
+        - {forme: cercle, x: 50, y: 50, r: 12.2}
+      surs:
+        - {x: 70, y: 50, r: 5}
+      fleches: [[65, 50, 44, 50]]
+    consignes:
+      tous: {long: "Tetrapagos : de la glace montre quatre zones, l'une après l'autre : sous le boss, tout autour, sa gauche, sa droite. L'ordre change à chaque fois. Rien ne frappe encore : regardez. Puis les quatre coups tombent très vite, dans le même ordre. Retenez surtout le premier et le troisième. Placez-vous à l'abri des deux premiers, puis, dès qu'ils sont passés, allez à l'opposé : de dehors à dessous, et d'un côté à l'autre. Restez près du bord du cercle, pour n'avoir que quelques pas à faire. (Schéma : gauche, dessous, puis droite, autour.)", court: "Évitez 1 et 2, puis passez à l'opposé"}
+
+  hal-tours:
+    titre: "Trois tours, une par équipe"
+    quand: "Après les quatre coups"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      boss: {x: 50, y: 50}
+      equipes: {A: [[31, 39]], B: [[50, 72]], C: [[69, 39]]}
+    consignes:
+      tank: {long: "Lance du destin (Doom Spear) : trois cercles à tour apparaissent, et Halone saute sur chacun. Toute votre équipe entre dans le sien pour partager le coup. Un cercle vide blesse gravement tout le raid.", court: "Toute l'équipe dans son cercle"}
+      soin: {long: "Lance du destin (Doom Spear) : trois cercles à tour apparaissent, et Halone saute sur chacun. Toute votre équipe entre dans le sien pour partager le coup : soignez-la aussitôt après. Un cercle vide blesse gravement tout le raid.", court: "Dans son cercle, puis soignez"}
+      dps: {long: "Lance du destin (Doom Spear) : trois cercles à tour apparaissent, et Halone saute sur chacun. Toute votre équipe entre dans le sien pour partager le coup. Un cercle vide blesse gravement tout le raid.", court: "Toute l'équipe dans son cercle"}
+    equipes:
+      A: {long: "Prenez la tour du nord-ouest.", court: "tour nord-ouest"}
+      B: {long: "Prenez la tour du sud.", court: "tour sud"}
+      C: {long: "Prenez la tour du nord-est.", court: "tour nord-est"}
+
+  hal-coups:
+    titre: "Trois coups sur tous, un par tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    consignes:
+      tank: {long: "Trinité de lances (Spears Three) vise les trois tanks, avec un cercle autour de chacun : éloignez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Seul, avec une défense"}
+      soin: {long: "Déluge de lances (Rain of Spears) blesse tout le raid trois fois de suite : soignez entre les coups. Trinité de lances (Spears Three) frappe les trois tanks : éloignez-vous d'eux et soignez le vôtre.", court: "Trois coups à soigner, puis le tank"}
+      dps: {long: "Déluge de lances (Rain of Spears) blesse tout le raid trois fois de suite. Trinité de lances (Spears Three) frappe les trois tanks, avec un cercle autour de chacun : éloignez-vous d'eux.", court: "Loin des trois tanks"}
+
+  hal-transperce:
+    titre: "Les cercles rouges se rassemblent"
+    quand: "Après les coups sur les tanks"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 33, etiquette: "rouge"}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 36.6}
+      surs:
+        - {x: 50, y: 62, r: 5}
+      fleches: [[60, 46, 56, 58]]
+    consignes:
+      tous: {long: "Transpercement millénaire (Thousandfold Thrust) : des cercles rouges entourent Halone, puis glissent et se rassemblent d'un seul côté. Elle frappe toute cette moitié de l'arène, plusieurs fois de suite. Attendez près d'elle, puis passez du côté que les cercles ont quitté, et restez-y jusqu'au dernier coup.", court: "À l'opposé des cercles rouges"}
+
+  hal-lochos:
+    titre: "Un seul quart libre"
+    quand: "Après les cercles rouges"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 13.4, x2: 31.7, y2: 86.6, largeur: 36.6}
+        - {forme: bande, x1: 13.4, y1: 31.7, x2: 86.6, y2: 31.7, largeur: 36.6}
+      surs:
+        - {x: 65, y: 65, r: 6}
+    consignes:
+      tous: {long: "Lochos : des liens jaunes partent de Halone vers deux rangées de lances, au bord. Chaque rangée va traverser toute une moitié de l'arène, tout droit. Les deux se croisent et laissent un quart libre : allez-y. (Schéma : exemple.)", court: "Le quart sans lances"}
+
+  hal-anneaux:
+    titre: "L'anneau de glace : suivre vers le bord"
+    quand: "Après les lances"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 29.3, r_ext: 36.6}
+      surs:
+        - {x: 50, y: 75, r: 3}
+        - {x: 25, y: 50, r: 3}
+        - {x: 75, y: 50, r: 3}
+      fleches: [[50, 73, 50, 84]]
+    consignes:
+      tous: {long: "Volonté de Halone (Will of the Fury) : un anneau de glace frappe le bord, puis d'autres, de plus en plus près du centre. Attendez juste à l'intérieur du premier anneau ; dès qu'il a frappé, passez au bord et restez-y. En même temps, Courroux de la Conquérante (Wrath of Halone) part du centre : plus vous êtes loin, moins il fait mal. Un anneau qui vous touche vous gèle sur place, souvent trop près du centre pour survivre.", court: "Contre l'anneau, puis au bord"}
+
+  hal-lances:
+    titre: "Une lance de glace par équipe"
+    quand: "Quand Halone s'écarte"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      objets:
+        - {x: 50, y: 50, etiquette: "lance"}
+      equipes: {A: [[31, 39]], B: [[50, 72]], C: [[69, 39]]}
+    consignes:
+      tank: {long: "Halone s'écarte et ne peut plus être attaquée. Trois lances de glace se plantent, une par équipe : entrez vite dans la zone libre autour de la vôtre, car tout le reste gèle et des murs de glace vous enferment. Détruisez-la en sortant du cercle qui l'entoure. Une lance au centre tire en lignes qui tournent : les flèches donnent le sens, allez du côté de votre zone que les lignes ne balaieront pas. Votre lance détruite, le mur tombe : attaquez celle du centre. Tout doit tomber avant que la jauge atteigne 100.", court: "Votre lance, puis celle du centre"}
+      soin: {long: "Trois lances de glace se plantent, une par équipe : entrez vite dans la zone libre autour de la vôtre, car tout le reste gèle et des murs de glace vous enferment. Les soins ne passent pas ces murs : restez avec votre équipe. Des cercles visent plusieurs joueurs : écartez-vous. Une lance au centre tire en lignes qui tournent : les flèches donnent le sens, allez du côté qu'elles ne balaieront pas. Ensuite, le groupe attaque la lance du centre, avant que la jauge atteigne 100.", court: "Avec votre équipe, écartés"}
+      dps: {long: "Trois lances de glace se plantent, une par équipe : entrez vite dans la zone libre autour de la vôtre, car tout le reste gèle et des murs de glace vous enferment. Frappez-la, hors du cercle qui l'entoure, et écartez-vous si un cercle vous vise. Une lance au centre tire en lignes qui tournent : les flèches donnent le sens, allez du côté qu'elles ne balaieront pas. Votre lance détruite, le mur tombe : attaquez celle du centre. Tout doit tomber avant que la jauge atteigne 100.", court: "Votre lance, puis celle du centre"}
+    equipes:
+      A: {long: "Prenez la lance du nord-ouest.", court: "lance nord-ouest"}
+      B: {long: "Prenez la lance du sud.", court: "lance sud"}
+      C: {long: "Prenez la lance du nord-est.", court: "lance nord-est"}
+
+  hal-egide:
+    titre: "L'égide : tout le raid encaisse"
+    quand: "Quand toutes les lances sont détruites"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    consignes:
+      tank: {long: "Égide de la Conquérante (Fury's Aegis) blesse tout le raid plusieurs fois, puis une dernière fois plus fort. Plus la jauge était pleine, plus les coups font mal. Posez une protection de groupe.", court: "Protection de groupe"}
+      soin: {long: "Égide de la Conquérante (Fury's Aegis) blesse tout le raid plusieurs fois, puis une dernière fois plus fort. Plus la jauge était pleine, plus les coups font mal. Rassemblez votre équipe et remontez tout le monde avant le dernier coup.", court: "Tous soignés avant le dernier coup"}
+      dps: {long: "Égide de la Conquérante (Fury's Aegis) blesse tout le raid plusieurs fois, puis une dernière fois plus fort. Restez près des soigneurs. Plus la jauge était pleine, plus les coups font mal.", court: "Près des soigneurs"}
+
+  hal-huitieme:
+    titre: "Un seul huitième libre"
+    quand: "Au retour de Halone au centre"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 13.4, x2: 31.7, y2: 86.6, largeur: 36.6}
+        - {forme: bande, x1: 13.4, y1: 31.7, x2: 86.6, y2: 31.7, largeur: 36.6}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 180, rayon: 36.6}
+      surs:
+        - {x: 58.5, y: 73, r: 4}
+    consignes:
+      tous: {long: "Lochos et Transpercement millénaire (Thousandfold Thrust) arrivent ensemble. Dans l'ordre : trouvez d'abord le quart sans lances et allez-y, près de Halone. Regardez ensuite où les cercles rouges se rassemblent, et passez dans la moitié de ce quart qui en est le plus loin. (Schéma : exemple.)", court: "Le quart libre, puis loin du rouge"}
+
+  hal-khalaza:
+    titre: "Ensemble au milieu, marqués dehors"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    consignes:
+      tous: {long: "Khalaza (Chalaza) pose un cercle sur plusieurs joueurs et une marque de partage sur un autre, sans prévenir. Un cercle sur vous : partez seul vers le bord. Sinon : rejoignez le joueur qui porte la marque, près du boss. L'anneau de glace revient ensuite.", court: "Marqué : au bord. Sinon : ensemble"}
+
+  hal-cinq:
+    titre: "Quatre coups, puis un cinquième"
+    quand: "Vers la fin"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-halone"
+    consignes:
+      tous: {long: "Transpercement tetrapagos (Tetrapagos Thrust) : les quatre zones de Tetrapagos sont montrées comme d'habitude, et des cercles rouges se rassemblent en plus pendant les coups. Évitez les quatre coups, puis passez aussitôt à l'opposé des cercles rouges. Gardez Sprint pour ce moment. Ensuite, les mêmes attaques reviennent, dans un ordre un peu différent.", court: "Les quatre, puis loin du rouge"}
+
+  # --- Menphina
+  men-lune:
+    titre: "La grande lune : hors du milieu"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 7, etiquette: "lune"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13.4, x2: 50, y2: 86.6, largeur: 30.5}
+      surs:
+        - {x: 75, y: 50, r: 5}
+        - {x: 25, y: 50, r: 5}
+    consignes:
+      tank: {long: "Après la première Lune bleue (Blue Moon), le bord de l'arène blesse. Brillance de l'amour (Love's Light) fait apparaître une grande lune au bord, puis Nuit de pleine lune (Full Bright) la remplit peu à peu. Pleine, elle frappe une large bande tout droit, à travers le milieu de l'arène : mettez-vous sur un côté.", court: "Jamais en face de la grande lune"}
+      soin: {long: "Lune bleue (Blue Moon) blesse tout le raid ; après la première, le bord de l'arène blesse aussi. Brillance de l'amour (Love's Light) fait apparaître une grande lune au bord, puis Nuit de pleine lune (Full Bright) la remplit peu à peu. Pleine, elle frappe une large bande tout droit, à travers le milieu de l'arène : mettez-vous sur un côté.", court: "Jamais en face de la grande lune"}
+      dps: {long: "Après la première Lune bleue (Blue Moon), le bord de l'arène blesse. Brillance de l'amour (Love's Light) fait apparaître une grande lune au bord, puis Nuit de pleine lune (Full Bright) la remplit peu à peu. Pleine, elle frappe une large bande tout droit, à travers le milieu de l'arène : mettez-vous sur un côté.", court: "Jamais en face de la grande lune"}
+
+  men-givre:
+    titre: "Le givre : une moitié de l'arène"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 36.6}
+      surs:
+        - {x: 50, y: 62, r: 5}
+    consignes:
+      tous: {long: "Gibbosités givrées (Midnight Frost) : du givre se dessine au pied de Menphina, devant elle ou derrière elle. Toute cette moitié de l'arène est frappée à la fin de l'incantation, pas seulement la partie blanche. Passez de l'autre côté. Le dessin lui-même ne blesse pas : vous pouvez marcher dessus.", court: "Du côté sans givre"}
+
+  men-tanks:
+    titre: "Une ligne sur chaque tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tank: {long: "Scintillement glaçant (Lunar Kiss) : chacun des trois tanks reçoit un gros coup en ligne droite, qui part du boss et touche tous ceux qui s'y trouvent. Partez dans trois directions différentes, loin du groupe, avec une action défensive.", court: "Seul dans votre ligne, défense"}
+      soin: {long: "Scintillement glaçant (Lunar Kiss) : chacun des trois tanks reçoit un gros coup en ligne droite, qui part du boss. Restez hors de ces trois lignes, puis soignez votre tank.", court: "Hors des lignes, soignez le tank"}
+      dps: {long: "Scintillement glaçant (Lunar Kiss) : chacun des trois tanks reçoit un gros coup en ligne droite, qui part du boss. Restez hors de ces trois lignes, ni devant ni derrière un tank.", court: "Hors des lignes des tanks"}
+
+  men-sauts:
+    titre: "Trois sauts, puis sous le boss"
+    quand: "Après les petits cercles"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tous: {long: "Reflet glacé (Silver Mirror) pose trois séries de cercles sous des joueurs : bougez. Puis Coucher de lune (Moonset) pose trois grands cercles, et Menphina saute de l'un à l'autre. Repérez le troisième : c'est là qu'elle finit. Halo hivernal (Winter Halo) suit, et frappe partout sauf sous elle. Attendez près du troisième cercle et courez dessous dès qu'elle y a sauté.", court: "Près du 3e saut, puis dessous"}
+
+  men-quatre:
+    titre: "Quatre lunes : les demies d'abord"
+    quand: "Après les sauts, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tous: {long: "Brillance de l'amour (Love's Light) pose cette fois quatre lunes sur l'arène, chacune dans un très grand cercle. Deux sont à moitié pleines, deux sont toutes noires. Nuit de pleine lune (Full Bright) les remplit : les demi-lunes éclatent d'abord, les noires ensuite. Attendez dans le cercle d'une lune noire, hors des deux autres, puis passez là où une demi-lune vient d'éclater. Plus tard, le givre s'ajoute : une seule des deux places convient alors.", court: "Lune noire, puis demi-lune éclatée"}
+
+  men-piliers:
+    titre: "Détruire les quatre piliers"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tank: {long: "Mystères séléniens (Selenain Mysteria) : Menphina ne peut plus être attaquée, et quatre piliers de glace apparaissent. Détruisez-les tous avant que la jauge atteigne 100, sinon tout le raid meurt. Des élémentaires, qu'on ne peut pas attaquer, tirent des cônes sur des joueurs : sortez-en.", court: "Les quatre piliers, hors des cônes"}
+      soin: {long: "Mystères séléniens (Selenain Mysteria) : quatre piliers de glace apparaissent, à détruire avant que la jauge atteigne 100. Des élémentaires tirent des cônes, et des cercles suivent des joueurs : écartez-vous. À la fin, Lever des lunes jumelles (Rise of the Twin Moons) blesse tout le raid : remontez tout le monde avant.", court: "Écartés, puis gros soin de zone"}
+      dps: {long: "Mystères séléniens (Selenain Mysteria) : Menphina ne peut plus être attaquée, et quatre piliers de glace apparaissent. Détruisez-les tous avant que la jauge atteigne 100, sinon tout le raid meurt. Des élémentaires, qu'on ne peut pas attaquer, tirent des cônes : sortez-en. Un cercle sur vous : écartez-vous des autres.", court: "Les quatre piliers, vite, écartés"}
+
+  men-quart:
+    titre: "Givre et griffe : un quart libre"
+    quand: "Dès que son chien la rejoint"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 34, y: 54, etiquette: "griffe"}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 36.6}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 36.6}
+      surs:
+        - {x: 62, y: 62, r: 5}
+    consignes:
+      tous: {long: "Menphina se bat maintenant sur le dos d'un grand chien, qu'on ne peut pas attaquer. Gibbosités givrées (Midnight Frost) frappe toujours devant ou derrière. En même temps, le chien lève une griffe qui brille, à sa gauche ou à sa droite, et frappe toute cette moitié. Il reste un quart de l'arène. Faites les choses une par une : d'abord loin de la griffe, puis du côté sans givre.", court: "Loin de la griffe, puis du givre"}
+
+  men-separes:
+    titre: "Le chien saute au bord"
+    quand: "Après le premier quart libre"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tous: {long: "Commando complice (Playful Orbit) : le chien quitte Menphina et va au bord de l'arène. Les deux frappent comme avant, mais chacun depuis sa place : lui, la moitié du côté de sa griffe levée ; elle, la moitié où est le givre. Trouvez le chien d'abord, passez du côté opposé à sa griffe, puis regardez le givre au pied de Menphina.", court: "Le chien d'abord, puis le givre"}
+
+  men-ecarter:
+    titre: "S'écarter, puis fuir deux points"
+    quand: "Ensuite"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tank: {long: "Sillon sélénite (Keen Moonbeam) pose un cercle sur plusieurs joueurs : écartez-vous, puis évitez aussitôt le givre et la griffe. Frisson cratérisant (Cratering Chill) fait tomber deux impacts, à deux bouts opposés de l'arène : plus vous en êtes loin, moins ils font mal. Allez vers un bord, à mi-chemin des deux, sans toucher le contour.", court: "Écartés, puis loin des deux points"}
+      soin: {long: "Sillon sélénite (Keen Moonbeam) pose un cercle sur plusieurs joueurs : écartez-vous, puis évitez aussitôt le givre et la griffe. Frisson cratérisant (Cratering Chill) fait tomber deux impacts, à deux bouts opposés de l'arène : plus vous en êtes loin, moins ils font mal. Allez vers un bord, à mi-chemin des deux, sans toucher le contour, et soignez le raid.", court: "Écartés, puis loin des deux points"}
+      dps: {long: "Sillon sélénite (Keen Moonbeam) pose un cercle sur plusieurs joueurs : écartez-vous, puis évitez aussitôt le givre et la griffe. Frisson cratérisant (Cratering Chill) fait tomber deux impacts, à deux bouts opposés de l'arène : plus vous en êtes loin, moins ils font mal. Allez vers un bord, à mi-chemin des deux, sans toucher le contour.", court: "Écartés, puis loin des deux points"}
+
+  men-verglas:
+    titre: "Glisser jusque sous Menphina"
+    quand: "Juste après les deux impacts"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 11, etiquette: "chien"}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.2, r_ext: 36.6}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 36.6}
+      surs:
+        - {x: 55.5, y: 50, r: 4}
+      fleches: [[76, 50, 60, 50]]
+    consignes:
+      tous: {long: "Solstice d'hiver (Winter Solstice) gèle le sol : chaque pas vous fait glisser, sur une courte distance. Le chien part au bord et lève une griffe ; Menphina lance Halo hivernal (Winter Halo), qui frappe partout sauf sous elle. Glissez jusqu'à elle, du côté opposé à la griffe. Si vous ne pouvez pas tout éviter, soyez au moins sous Menphina. (Schéma : exemple.)", court: "Sous elle, côté opposé à la griffe"}
+
+  men-final:
+    titre: "Tout revient, mélangé"
+    quand: "Jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-euphrosyne.md#euphrosyne-menphina"
+    consignes:
+      tank: {long: "Rayon crépusculaire (Moonset Rays) : un joueur est marqué, tous le rejoignent pour partager le coup. Puis la grande lune revient avec le chien au bord : évitez d'abord la large bande de la lune, puis la griffe et le givre, qui frappent après. Ne cherchez pas la place parfaite tout de suite. Scintillement glaçant (Lunar Kiss) vise encore les tanks.", court: "Lune d'abord, puis griffe et givre"}
+      soin: {long: "Rayon crépusculaire (Moonset Rays) : un joueur est marqué, tous le rejoignent pour partager le coup. Puis la grande lune revient avec le chien au bord : évitez d'abord la large bande de la lune, puis la griffe et le givre, qui frappent après. Ne cherchez pas la place parfaite tout de suite. Lune bleue (Blue Moon) blesse encore tout le raid.", court: "Lune d'abord, puis griffe et givre"}
+      dps: {long: "Rayon crépusculaire (Moonset Rays) : un joueur est marqué, tous le rejoignent pour partager le coup. Puis la grande lune revient avec le chien au bord : évitez d'abord la large bande de la lune, puis la griffe et le givre, qui frappent après. Ne cherchez pas la place parfaite tout de suite.", court: "Lune d'abord, puis griffe et givre"}
