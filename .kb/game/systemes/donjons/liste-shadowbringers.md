@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.shadowbringers.carrefour", "game.systemes.donjons.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.shadowbringers.carrefour", "game.systemes.donjons.carrefour", "game.instances.grande-prairie-de-paglth-an.carrefour"]
 ---
 
 Liste des donjons de Shadowbringers (niveaux 71 à 80), au patch 7.58. Niveaux 71 à 79 : « gain de niveaux » ; niveau 80 : « donjons avancés ».
@@ -39,5 +39,9 @@ Repères :
 - Cinq donjons de montée de niveau dans l'épopée (Holminster, Dohn Mheg, Enchevêtrement des Qitari, Puits de Malikah, Mont Gulg).
 - Amaurote, Cosmos coruscant, Anamnesis Anydre, La Traversée de Norvrandt, L'Atelier abandonné de Matoya et La grande prairie de Paglth'an sont des donjons d'épopée de niveau 80 ; La Macle de Syrcus et Akadaemia Anydre sont optionnels `[O]`.
 - Les IL de synchro (440 à 500) font que les anciens donjons restent de bons exercices au niveau maximum `[R]`.
+
+Guides de combat sur le site :
+
+- [[game.instances.grande-prairie-de-paglth-an.carrefour]] (La grande prairie de Paglth'an)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.donjons.carrefour]].

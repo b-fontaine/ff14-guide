@@ -1,0 +1,349 @@
+# La grande prairie de Paglth'an : donjon d'épopée de niveau 80 (IL 490), Shadowbringers (patch 5.5), une seule version.
+# Sources : sources/game/instances-grande-prairie-de-paglth-an.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Guides rédigés séparément : Console Games Wiki, Thonky, PC Invasion, Game8 et Game Ranbu (japonais) ; formes d'attaques
+# des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# SPOILER : titre affiché (un nom de lieu, que les notes officielles donnent en clair) ; deuxième et dernier boss masqués.
+# Le déblocage est un texte, sans numéro de quête : la page afficherait un PNJ et un lieu qui dévoilent l'histoire.
+# Les noms d'attaque qui trahissent ces deux boss ne sont pas repris : la fiche décrit l'attaque. Les ennemis du chemin et
+# l'allié qui aide le groupe ne sont pas nommés non plus.
+# Deux cartes (w4d1/01 et /02, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La première est
+# retenue : deux boss sur trois. Le dernier boss a sa carte dans `salle`.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données ; places et orientations :
+# des exemples, sauf mention.
+brouillon: true
+slug: grande-prairie-de-paglth-an
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 777
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Shadowbringers (l'histoire principale) : le donjon s'ouvre au niveau 80, pendant les quêtes ajoutées par la mise à jour 5.5. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 490 pour s'inscrire. Au-delà de 530, l'équipement est ramené à 530.", fiab: O, source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"}
+    trajet:
+      points:
+        - [7.0, 65.5]    # 0 bout de l'ouest : départ supposé
+        - [10.5, 66.5]
+        - [14.5, 66.3]
+        - [17.3, 65.2]
+        - [18.0, 61.5]
+        - [18.8, 60.2]
+        - [21.5, 58.0]
+        - [24.5, 58.0]
+        - [27.5, 57.2]
+        - [30.5, 55.5]
+        - [31.0, 53.5]
+        - [32.5, 52.7]
+        - [36.5, 53.4]
+        - [39.8, 53.4]   # 13 salle du premier boss
+        - [43.5, 53.4]
+        - [47.5, 53.2]
+        - [50.5, 54.3]
+        - [51.8, 57.5]
+        - [54.0, 59.5]
+        - [56.0, 57.3]
+        - [60.5, 57.1]
+        - [64.5, 57.0]
+        - [65.8, 53.5]
+        - [68.5, 50.5]
+        - [72.5, 48.8]
+        - [73.4, 46.5]
+        - [73.4, 43.5]   # 26 salle du deuxième boss
+        - [74.4, 41.5]
+        - [74.6, 38.6]
+        - [77.5, 37.9]
+        - [81.0, 38.0]
+        - [82.3, 37.5]   # 31 bout de la première carte
+      consignes:
+        tous: "Un seul chemin, d'ouest en est ; son point de départ est supposé. Ce plan montre les deux premières parties. Au bout, interagissez avec la monture qui vous attend : elle vous emporte vers la dernière partie, qui a sa propre carte. Dans la première partie, un tas de gravats barre la route : détruisez-le pour passer. Après le premier boss, des zones bleues se dessinent parfois au sol : elles viennent d'un allié et frappent les ennemis."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Après le premier boss, amenez les ennemis dans les zones bleues : l'allié qui les dessine les frappera."
+        soin: "Suivez le tank et soignez-le pendant les groupes d'ennemis. Les zones bleues, après le premier boss, viennent d'un allié : elles visent les ennemis."
+        dps: "Attaquez le même groupe que le tank. Dans la première partie, frappez aussi le tas de gravats qui barre la route."
+      fiab: R
+      source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Amhuluk", en: "Amhuluk"}
+        # Salle ronde, centre 39.8, 53.4, rayon 19,5 unités (23,8 %). Huit paratonnerres à 20 unités du centre (BossMod).
+        salle: {x: 39.8, y: 53.4, cote: 8}
+        point: 13
+        phases: [un-tank, un-foudre, un-salve, un-orbes, un-cones, un-ensemble]
+      - id: deuxieme
+        nom: {fr: "Forteresse magitek", en: "Magitek Fortress"}
+        revelateur: true
+        # Centre du recadrage décalé au nord pour montrer la plateforme. Salle carrée de 29 unités : de 32,3 à 67,7 et de 44,3 à 79,7.
+        # Plateforme du cœur, 14 unités : de 41,5 à 58,5 et de 11,3 à 28,4.
+        salle: {x: 73.4, y: 42.5, cote: 8}
+        point: 26
+        phases: [deux-canons, deux-cercles, deux-monter, deux-missiles, deux-poussee, deux-fin]
+      - id: dernier
+        nom: {fr: "Luna-Bahamut", en: "Lunar Bahamut"}
+        revelateur: true
+        # Salle ronde, centre 83.8, 48.8 de l'image w4d1/02, rayon 19,5 unités (23,8 %).
+        salle: {x: 83.8, y: 48.8, cote: 8, carte: "w4d1/02"}
+        phases: [fin-pals, fin-cone, fin-partage, fin-cercles, fin-plongeon, fin-croix, fin-retrecir, fin-coups]
+
+phases:
+  un-tank:
+    titre: "Un gros coup sur le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tank: {long: "Griffure critique (Critical Rip) est un gros coup sur vous seul : lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Griffure critique (Critical Rip) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Griffure critique (Critical Rip) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  un-foudre:
+    titre: "La foudre : donnez-la à un paratonnerre libre"
+    quand: "Quand un grand cercle bleu vous suit"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Huit paratonnerres d'après BossMod ; cercles de 10 unités (12,2 %) d'après les données. Ceux qui sont chargés : un exemple.
+      objets:
+        - {x: 59.4, y: 27.4, etiquette: "libre"}
+        - {x: 72.6, y: 59.4, etiquette: "libre"}
+        - {x: 40.6, y: 72.6, etiquette: "libre"}
+        - {x: 27.4, y: 40.6, etiquette: "libre"}
+      dangers:
+        - {forme: cercle, x: 72.6, y: 40.6, r: 12.2}
+        - {forme: cercle, x: 59.4, y: 72.6, r: 12.2}
+        - {forme: cercle, x: 27.4, y: 59.4, r: 12.2}
+        - {forme: cercle, x: 40.6, y: 27.4, r: 12.2}
+      fleches: [[52, 45, 57, 33], [55, 52, 67, 57], [48, 55, 43, 67], [45, 48, 33, 43]]
+    consignes:
+      tous: {long: "Éclair de foudre (Lightning Bolt) pose un grand cercle sur chaque joueur et sur certains des paratonnerres qui entourent la salle. Courez vers un paratonnerre sans cercle, chacun le sien : en vous approchant, vous lui passez la foudre. Gardez vos distances avec les autres joueurs. Éloignez-vous ensuite du paratonnerre, vers le milieu de la salle. Si vous gardez la foudre, vous êtes blessé et les prochains dégâts de foudre vous feront bien plus mal.", court: "Chacun un paratonnerre libre, et partez"}
+
+  un-salve:
+    titre: "La salve : tout le groupe est touché"
+    quand: "Juste après chaque foudre"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tank: {long: "Salve électrique (Electric Burst) blesse tout le groupe et ne s'évite pas. Elle fait bien plus mal à qui a gardé la foudre.", court: "Coup de groupe, rien à éviter"}
+      soin: {long: "Salve électrique (Electric Burst) blesse tout le groupe et ne s'évite pas : soignez tout le monde. Elle fait bien plus mal à qui a gardé la foudre : remontez d'abord la vie de ce joueur.", court: "Soignez tout le groupe"}
+      dps: {long: "Salve électrique (Electric Burst) blesse tout le groupe et ne s'évite pas. Elle fait bien plus mal à qui a gardé la foudre.", court: "Coup de groupe, rien à éviter"}
+
+  un-orbes:
+    titre: "Des orbes au bord de la salle"
+    quand: "Après la première salve"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tous: {long: "Drain fulminant (Thundercall) fait apparaître des orbes de foudre au bord de la salle : plusieurs petites et une grosse. Chacune frappe un cercle autour d'elle, encore et encore ; celui de la grosse est deux fois plus large. Restez à distance des orbes, surtout de la grosse.", court: "Loin des orbes, surtout de la grosse"}
+
+  un-cones:
+    titre: "Devant, puis derrière : restez sur le flanc"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Cônes de 120° et de 60° d'après les données, coupés au bord de la salle ; place et direction du boss : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 23.8}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 60, rayon: 23.8}
+      roles: {tank: [[35, 54]], soin: [[35, 62]], dps: [[65, 54], [65, 62]]}
+    consignes:
+      tank: {long: "Fulguration large (Wide Blaster) frappe un large cône devant le boss. Aussitôt après, Fléau à pointes (Spike Flail) frappe un cône plus étroit derrière lui, presque sans prévenir. Mettez-vous sur un de ses côtés, et n'allez pas dans son dos.", court: "Sur le côté, ni devant ni derrière"}
+      soin: {long: "Fulguration large (Wide Blaster) frappe un large cône devant le boss. Aussitôt après, Fléau à pointes (Spike Flail) frappe un cône plus étroit derrière lui, presque sans prévenir. Mettez-vous sur un de ses côtés, et n'allez pas dans son dos.", court: "Sur le côté, ni devant ni derrière"}
+      dps: {long: "Fulguration large (Wide Blaster) frappe un large cône devant le boss. Aussitôt après, Fléau à pointes (Spike Flail) frappe un cône plus étroit derrière lui, presque sans prévenir. Mettez-vous sur un de ses côtés, et n'allez pas dans son dos, même si vous y frappez d'habitude.", court: "Sur le côté, ni devant ni derrière"}
+
+  un-ensemble:
+    titre: "La foudre pendant que les orbes frappent"
+    quand: "Quand la foudre revient avec les orbes"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tous: {long: "La foudre revient alors que les orbes frappent encore. Cherchez un paratonnerre sans cercle situé entre deux petites orbes, loin de la grosse. Allez-y juste assez près pour lui passer la foudre, puis repartez. S'il faut choisir, mieux vaut être touché une fois par une orbe que garder la foudre.", court: "Passez la foudre entre petites orbes"}
+
+  deux-canons:
+    titre: "Deux canons sur trois tirent : le troisième est sûr"
+    quand: "Dès le début, puis pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Trois couloirs de 10 unités (12,2 %), d'après les données et BossMod ; canons allumés : un exemple.
+      objets:
+        - {x: 37.8, y: 36.5, etiquette: "allumé"}
+        - {x: 62.2, y: 36.5, etiquette: "éteint"}
+      dangers:
+        - {forme: bande, x1: 37.8, y1: 44.3, x2: 37.8, y2: 79.7, largeur: 12.2}
+        - {forme: bande, x1: 50, y1: 44.3, x2: 50, y2: 79.7, largeur: 12.2}
+      roles: {tank: [[62.2, 50]], dps: [[62.2, 58.5], [62.2, 67]], soin: [[62.2, 75.5]]}
+    consignes:
+      tank: {long: "Le boss lui-même ne peut pas encore être frappé : battez d'abord les ennemis qui arrivent. Pendant ce temps, regardez les trois canons du mur nord. Deux s'allument en bleu, puis chacun tire droit devant lui, sur toute la longueur de la salle. Attirez les ennemis devant le canon resté éteint, et changez de place quand les canons changent.", court: "Ennemis devant le canon éteint"}
+      soin: {long: "Le boss lui-même ne peut pas encore être frappé : battez d'abord les ennemis qui arrivent. Pendant ce temps, regardez les trois canons du mur nord. Deux s'allument en bleu, puis chacun tire droit devant lui, sur toute la longueur de la salle. Mettez-vous devant le canon resté éteint. Le tank attire beaucoup d'ennemis à la fois : gardez un œil sur sa vie.", court: "Devant le canon éteint ; soignez"}
+      dps: {long: "Le boss lui-même ne peut pas encore être frappé : battez d'abord les ennemis qui arrivent. Pendant ce temps, regardez les trois canons du mur nord. Deux s'allument en bleu, puis chacun tire droit devant lui, sur toute la longueur de la salle. Mettez-vous devant le canon resté éteint. Frappez les ennemis que le tank a rassemblés, avec vos attaques de zone.", court: "Canon éteint, puis attaques de zone"}
+
+  deux-cercles:
+    titre: "Des cercles et des lignes sur un joueur"
+    quand: "Pendant que vous battez les ennemis"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tous: {long: "Un grand cercle se pose sous un joueur au hasard : sortez-en, sans passer devant un canon allumé. Dans la seconde vague, deux sortes d'ennemis s'y ajoutent : Projectile d'éther (Aethershot), un cercle plus petit sous un joueur, et Échappement (Exhaust), une ligne vers un joueur. Écartez-vous de chaque zone dès qu'elle se dessine.", court: "Sortez des zones, restez à l'abri"}
+
+  deux-monter:
+    titre: "Sautez sur la plateforme et frappez le cœur"
+    quand: "Quand tous les ennemis de la vague sont battus"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Cercle lumineux (un peu décalé vers le sud, pour qu'il soit dans la salle) et plateforme d'après BossMod.
+      objets:
+        - {x: 50, y: 20, etiquette: "cœur"}
+      surs: [{x: 50, y: 47.5, r: 3}]
+      fleches: [[50, 64, 50, 53], [50, 43, 50, 30]]
+    consignes:
+      tank: {long: "Les canons s'éteignent et un cercle lumineux apparaît au pied du mur nord, au milieu. Marchez dessus : il vous lance sur la plateforme, où se trouve le cœur du boss. Montez et frappez-le de toutes vos forces. Il répond par Réaction défensive (Defensive Reaction), qui blesse tout le groupe et ne s'évite pas. À la moitié de sa vie, il vous rejette en bas, et une seconde vague arrive.", court: "Cercle lumineux, puis frappez fort"}
+      soin: {long: "Les canons s'éteignent et un cercle lumineux apparaît au pied du mur nord, au milieu. Marchez dessus : il vous lance sur la plateforme, où se trouve le cœur du boss. Il répond par Réaction défensive (Defensive Reaction), qui blesse beaucoup tout le groupe, à répétition, et ne s'évite pas : montez avec les autres et soignez. À la moitié de sa vie, il vous rejette en bas, et une seconde vague arrive.", court: "Montez avec eux et soignez-les"}
+      dps: {long: "Les canons s'éteignent et un cercle lumineux apparaît au pied du mur nord, au milieu. Marchez dessus : il vous lance sur la plateforme, où se trouve le cœur du boss. Gardez vos plus fortes attaques pour ce moment, sauf la transcendance (Limit Break, l'attaque commune du groupe) : un guide conseille de la garder pour la seconde montée. Il répond par Réaction défensive (Defensive Reaction), qui blesse tout le groupe et ne s'évite pas. À la moitié de sa vie, il vous rejette en bas, et une seconde vague arrive.", court: "Cercle lumineux, puis frappez fort"}
+
+  deux-missiles:
+    titre: "Les missiles lents : changez de ligne après eux"
+    quand: "Dans la seconde vague"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Cinq groupes de trois missiles (CGW) ; leur place et leur sens : un exemple.
+      objets:
+        - {x: 29, y: 49, etiquette: "3"}
+        - {x: 71, y: 55.5, etiquette: "3"}
+        - {x: 29, y: 62, etiquette: "3"}
+        - {x: 71, y: 68.5, etiquette: "3"}
+        - {x: 29, y: 75, etiquette: "3"}
+      fleches: [[32, 49, 42, 49], [68, 55.5, 58, 55.5], [32, 62, 42, 62], [68, 68.5, 58, 68.5], [32, 75, 42, 75]]
+    consignes:
+      tous: {long: "Des missiles apparaissent à l'est et à l'ouest, par groupes de trois, et traversent lentement la salle, en ligne droite. Ne les touchez pas : ils explosent. Placez-vous sur une ligne où ils sont encore loin, puis passez sur la ligne d'à côté une fois les siens partis. Gardez aussi un œil sur les canons, qui continuent à tirer.", court: "Évitez les missiles et les canons"}
+
+  deux-poussee:
+    titre: "Repoussés depuis le centre, avec deux canons"
+    quand: "Pendant les vagues, surtout la seconde"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Poussée de 10 unités (12,2 %) d'après BossMod ; canon central éteint d'après CGW.
+      dangers:
+        - {forme: bande, x1: 37.8, y1: 44.3, x2: 37.8, y2: 79.7, largeur: 12.2}
+        - {forme: bande, x1: 62.2, y1: 44.3, x2: 62.2, y2: 79.7, largeur: 12.2}
+      objets:
+        - {x: 50, y: 62, etiquette: "centre"}
+      fleches: [[50, 58, 50, 46.5], [50, 70.5, 50, 79]]
+    consignes:
+      tous: {long: "Projectile à impact terrestre (Ground-to-ground Ballistic) vous repousse depuis le centre de la salle. D'après un guide, c'est toujours le canon du milieu qui est alors éteint : mettez-vous dans son couloir, juste au nord ou au sud du centre, ni à l'est ni à l'ouest. Vous serez poussé le long de ce couloir, sans passer devant un canon allumé. Si c'est un autre canon qui est éteint, placez-vous pour être poussé vers son couloir. Portée de bras (Arm's Length, tanks et DPS physiques) ou Stoïcisme (Surecast, soigneurs et mages) empêche d'être repoussé.", court: "Juste au nord ou au sud du centre"}
+
+  deux-fin:
+    titre: "Remontez et finissez le cœur"
+    quand: "Quand la seconde vague est battue"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tank: {long: "Le cercle lumineux revient au pied du mur nord : remontez et détruisez le cœur. Le combat s'arrête avec lui ; s'il survit, il faut battre une vague de plus. Réaction défensive (Defensive Reaction) blesse encore tout le groupe.", court: "Remontez et finissez-le"}
+      soin: {long: "Le cercle lumineux revient au pied du mur nord : remontez et détruisez le cœur. Le combat s'arrête avec lui ; s'il survit, il faut battre une vague de plus. Réaction défensive (Defensive Reaction) blesse encore tout le groupe : soignez sans attendre.", court: "Remontez et soignez"}
+      dps: {long: "Le cercle lumineux revient au pied du mur nord : remontez et détruisez le cœur. Le combat s'arrête avec lui ; s'il survit, il faut battre une vague de plus. Si la transcendance (Limit Break, l'attaque commune du groupe) est prête, c'est le moment de la lancer.", court: "Remontez et frappez de toutes vos forces"}
+
+  fin-pals:
+    titre: "Les pals explosent dans leur ordre d'arrivée"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tank: {long: "Le boss pousse un cri (Twisted Scream) et blesse tout le groupe. Puis de petits cercles se dessinent au sol, groupe après groupe, et un pal violet (un grand pieu) sort de chacun. Les pals explosent ensuite en grands cercles, dans le même ordre. Mettez-vous près des derniers apparus. Dès que les premiers ont explosé, passez à leur place.", court: "Près des derniers, puis où ça a explosé"}
+      soin: {long: "Le boss pousse un cri (Twisted Scream) et blesse tout le groupe. Puis de petits cercles se dessinent au sol, groupe après groupe, et un pal violet (un grand pieu) sort de chacun. Les pals explosent ensuite en grands cercles, dans le même ordre. Mettez-vous près des derniers apparus. Dès que les premiers ont explosé, passez à leur place. Soignez une fois à l'abri.", court: "Près des derniers, puis où ça a explosé"}
+      dps: {long: "Le boss pousse un cri (Twisted Scream) et blesse tout le groupe. Puis de petits cercles se dessinent au sol, groupe après groupe, et un pal violet (un grand pieu) sort de chacun. Les pals explosent ensuite en grands cercles, dans le même ordre. Mettez-vous près des derniers apparus. Dès que les premiers ont explosé, passez à leur place.", court: "Près des derniers, puis où ça a explosé"}
+
+  fin-cone:
+    titre: "Un cône vers un joueur au hasard"
+    quand: "Après les pals"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Cône de 90° d'après les données, coupé au bord de la salle ; place et direction du boss : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 23.8}
+      roles: {tank: [[34, 46]], soin: [[42, 35]], dps: [[66, 46], [58, 35]]}
+    consignes:
+      tous: {long: "Le boss se tourne vers un joueur au hasard et frappe un large cône devant lui. Passez sur son côté ou dans son dos avant la fin de l'incantation.", court: "Sur son côté ou dans son dos"}
+
+  fin-partage:
+    titre: "Ensemble, pour quatre coups de suite"
+    quand: "Quand un marqueur de partage vise un joueur"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tank: {long: "Un joueur au hasard est marqué : mettez-vous tous sur lui pour partager les dégâts. L'attaque frappe quatre fois de suite : ne vous séparez pas avant le quatrième coup.", court: "Tous ensemble jusqu'au 4e coup"}
+      soin: {long: "Un joueur au hasard est marqué : mettez-vous tous sur lui pour partager les dégâts. L'attaque frappe quatre fois de suite : ne vous séparez pas avant le quatrième coup, et soignez le groupe pendant ce temps.", court: "Ensemble jusqu'au 4e coup ; soignez"}
+      dps: {long: "Un joueur au hasard est marqué : mettez-vous tous sur lui pour partager les dégâts. L'attaque frappe quatre fois de suite : ne vous séparez pas avant le quatrième coup.", court: "Tous ensemble jusqu'au 4e coup"}
+
+  fin-cercles:
+    titre: "Un marqueur sur chacun : écartez-vous, puis bougez"
+    quand: "Quand tous les joueurs sont marqués"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Cercles de 5 unités (6,1 %) d'après les données ; places : un exemple.
+      dangers:
+        - {forme: cercle, x: 50, y: 32, r: 6.1}
+        - {forme: cercle, x: 68, y: 50, r: 6.1}
+        - {forme: cercle, x: 50, y: 68, r: 6.1}
+        - {forme: cercle, x: 32, y: 50, r: 6.1}
+      roles: {tank: [[50, 32]], soin: [[50, 68]], dps: [[68, 50], [32, 50]]}
+    consignes:
+      tous: {long: "Chaque joueur reçoit un marqueur orange. Écartez-vous les uns des autres, vers le bord de la salle : chacun est frappé par un cercle. Aussitôt, un second cercle se dessine là où vous étiez et explose à son tour : quittez votre place. N'entrez pas dans ces cercles, même s'ils ressemblent à des zones où il faudrait aller.", court: "Écartez-vous, puis quittez la place"}
+
+  fin-plongeon:
+    titre: "Les pals, puis le boss traverse la salle"
+    quand: "Quand le boss part au bord de la salle"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Bande de 12 unités (14,6 %) d'après les données ; bord de départ et côté des derniers pals : un exemple.
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 14.6}
+      objets:
+        - {x: 33, y: 42, etiquette: "1ers"}
+        - {x: 67, y: 42, etiquette: "derniers"}
+      fleches: [[64, 56, 53, 56]]
+    consignes:
+      tous: {long: "Le boss crie de nouveau, et des pals sortent sur les côtés de la salle. Lui s'en va au bord et se prépare à la traverser d'un trait, par le milieu : ceux qu'il touche sont blessés et projetés. Allez sur le côté, près des pals apparus en dernier. Dès qu'il est passé, revenez au milieu avant qu'ils n'explosent.", court: "Côté des derniers pals, puis le milieu"}
+
+  fin-croix:
+    titre: "Une croix vous suit : posez-la au bord"
+    quand: "Quand une croix se dessine sur un joueur"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    schema:
+      # Branches de 15 unités (18,3 %), largeur 6 (7,3 %), d'après les données et BossMod ; coupées au bord de la salle. Place : un exemple.
+      dangers:
+        - {forme: bande, x1: 29, y1: 38.8, x2: 29, y2: 61.2, largeur: 7.3}
+        - {forme: bande, x1: 26.2, y1: 50, x2: 47.3, y2: 50, largeur: 7.3}
+      fleches: [[30, 51, 43, 63]]
+    consignes:
+      tous: {long: "Le boss dessine une croix sur un joueur au hasard, puis sur plusieurs à la fois plus tard dans le combat. Si c'est vous, allez vers le bord, loin des autres. Dès la fin de l'incantation, la croix reste sur place et frappe sans arrêt pendant quelques secondes : sortez-en aussitôt. Les autres s'en écartent.", court: "Croix au bord, puis sortez-en"}
+
+  fin-retrecir:
+    titre: "Des cercles partout qui rétrécissent"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tous: {long: "De grands cercles violets couvrent toute la salle, puis rétrécissent peu à peu et laissent voir la place sûre. Attendez qu'ils rétrécissent, puis regardez le centre. Si aucun cercle n'est posé au milieu, allez au centre. S'il y en a un, allez au bord, entre deux cercles.", court: "Centre vide : au centre ; sinon, au bord"}
+
+  fin-coups:
+    titre: "Un gros coup de groupe, puis un sur le tank"
+    quand: "Vers la fin du combat"
+    fiab: V
+    source: "sources/game/instances-grande-prairie-de-paglth-an.md#paglthan-normal"
+    consignes:
+      tank: {long: "Une très forte explosion touche toute la salle et ne s'évite pas. Plus tard, si le combat dure, Compression (Flatten) est un gros coup sur vous seul : lancez une action qui réduit les dégâts pendant l'incantation.", court: "Coup de groupe ; puis protégez-vous"}
+      soin: {long: "Une très forte explosion touche toute la salle et ne s'évite pas : que tout le monde ait sa vie au plus haut avant, puis soignez. Plus tard, si le combat dure, Compression (Flatten) est un gros coup sur le tank : gardez-lui un soin.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Une très forte explosion touche toute la salle et ne s'évite pas. Plus tard, si le combat dure, Compression (Flatten) est un gros coup sur le tank seul. Continuez à frapper.", court: "Rien à éviter : continuez à frapper"}
