@@ -135,7 +135,7 @@ Premier boss :
 - Hydro-anneau : tout sauf le rond central ; le bord reste dangereux, jusqu'à la fin des Bulles soufflées `[V]` (CGW, nowff14, Gamer Escape).
 - Bulles soufflées : files de bulles lentes depuis le boss `[V]` (tous), visant chacune un joueur `[V]` (Gamer Escape, Game8 japonais, nowff14). Ne pas rester sous le boss : on peut en prendre plusieurs d'un coup `[V]` (Gamer Escape, aide-mémoire japonais).
 - Bulle explosive et Courant grondant : grille de bulles avec un trou par rangée ; le courant les décale d'une place, puis elles explosent `[V]` (CGW, Gamer Escape, nowff14, Game8 japonais). Le courant vient de l'est ou de l'ouest `[V]` (nowff14, TheGamer, BossMod) ; CGW, Game8 anglais et cesque ne citent que l'est. Les joueurs ne sont pas poussés `[R]` (Game8 japonais). La grille de quatre sur quatre du schéma est celle de nowff14 ; Gamer Escape compte quatre sur cinq.
-- Souffle embrouillant : chaque joueur lance aussi deux files de bulles `[V]` (CGW, Gamer Escape, Game8). Direction `[?]` : vers deux autres joueurs (Gamer Escape, Game8, nowff14) ou devant soi (CGW, cesque). La fiche suit la première lecture, majoritaire.
+- Souffle embrouillant : chaque joueur lance aussi deux files de bulles `[V]` (CGW, Gamer Escape, Game8). Direction `[?]` : vers deux autres joueurs (Gamer Escape, Game8, nowff14) ou devant soi (CGW ; cesque conseille seulement de ne pas faire face aux autres). La fiche suit la première lecture, majoritaire.
 - Ordre : Immersion, Fouettage, Onde, Anneau, Bulles, Grille, Anneau, Fouettage, Souffle, Immersion, puis reprise à la grille `[R]` (Gamer Escape).
 
 Deuxième boss :
