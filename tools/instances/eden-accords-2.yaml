@@ -1,0 +1,558 @@
+# Deuxième combat des Accords d'Éden, deuxième palier du raid à 8 de Shadowbringers (patch 5.2) : normal et sadique.
+# Sources : sources/game/instances-eden-accords-2.md (accords2-noms, -notes, -normal, -sadique).
+# SPOILERS : le titre est masqué (`titre_revelateur`). Le boss s'appelle « Le boss » : le combat a plusieurs adversaires, dont les noms
+# servent à d'autres guides du site, et les marquer les masquerait partout. La fiche dit « adversaire de vent », « de feu », « dernier
+# adversaire » et n'explique pas d'où vient celui-ci. Quêtes et PNJ tus, attaques non citées : liste dans accords2-noms.
+# « Tempête déchaînée » est en français le nom de trois attaques différentes : toujours donner le nom anglais avec.
+# Carte n4g6/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400, un disque clair centré de 40 unités de diamètre.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage : le disque va de 11 à 89.
+# Les tailles viennent de la feuille Action ; les places des joueurs, sphères, boules et griffes sont indicatives.
+brouillon: true
+slug: eden-accords-2
+type: raid
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 719
+    deblocage:
+      - texte: "Ce combat fait partie d'une série de raids facultative de Shadowbringers, en trois paliers de quatre combats. Elle commence au Cristarium (The Crystarium), une fois finie l'épopée de Shadowbringers telle qu'à sa sortie (5.0)."
+        fiab: O
+        source: "sources/game/instances-eden-accords-2.md#accords2-noms"
+      - texte: "Il faut avoir fini en normal le premier palier, soit quatre combats, et la quête qui le termine. Le deuxième palier s'ouvre alors avec la quête « Nouvelles inconnues » (Away with the Faerie), auprès de Yalfort, en Amh Araeng."
+        fiab: O
+        source: "sources/game/instances-eden-accords-2.md#accords2-noms"
+      - texte: "Suivez la série de quêtes et gagnez en normal le premier combat de ce palier : la quête qui vient après ouvre celui-ci. Nous ne la nommons pas, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-eden-accords-2.md#accords2-noms"
+      - texte: "L'inscription se fait par l'outil de mission (Duty Finder), seul ou en groupe. Il faut un niveau d'objet moyen de 455 ou plus, sauf pour un groupe de huit déjà formé ; les Renforts (Duty Support) ne sont pas proposés. Depuis le patch 5.3, les récompenses n'ont plus de limite par semaine."
+        fiab: O
+        source: "sources/game/instances-eden-accords-2.md#accords2-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Premier adversaire : le vent"
+            phases: [n-griffes, n-tous, n-bulles, n-poussee, n-liens-vent, n-mur, n-spheres]
+          - titre: "Deuxième adversaire : le feu"
+            phases: [n-chute, n-charge, n-trois-liens, n-uppercut, n-flaques, n-boules]
+          - titre: "Les deux à la fois"
+            phases: [n-duo, n-duo-mur, n-duo-fin]
+          - titre: "Dernier adversaire"
+            phases: [n-feu-sol, n-couloir, n-melange, n-demi-tour, n-boucle]
+
+  sadique:
+    mission: 720
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Lewrey, en Amh Araeng. Aucune quête propre au sadique n'est à faire."
+        fiab: R
+        source: "sources/game/instances-eden-accords-2.md#accords2-noms"
+      - texte: "Depuis le patch 5.31, on entre directement dans le combat de son choix, et il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-eden-accords-2.md#accords2-notes"
+      - texte: "L'inscription passe par l'outil de mission (Duty Finder). Il faut un niveau d'objet moyen de 475 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici."
+        fiab: O
+        source: "sources/game/instances-eden-accords-2.md#accords2-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Premier adversaire : le vent"
+            phases: [s-regles, s-quatre-liens, s-paires, s-griffes, s-poussee, s-mur]
+          - titre: "Deuxième adversaire : le feu"
+            phases: [s-charge, s-quatre-charges, s-boules]
+          - titre: "Les deux à la fois"
+            phases: [s-couleurs, s-tank-seul, s-duo-spheres]
+          - titre: "Dernier adversaire : le début"
+            phases: [s-deux-series, s-paires-griffes, s-boules-charge]
+          - titre: "Dernier adversaire : la longue attaque"
+            phases: [s-chaines, s-tornades, s-anneau]
+          - titre: "Dernier adversaire : la fin"
+            phases: [s-paires-liens, s-carre, s-liens-paires, s-fin]
+
+phases:
+  n-griffes:
+    titre: "Deux griffes de vent"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 90, rayon: 39}
+      surs: [{x: 50, y: 26, r: 6}, {x: 50, y: 74, r: 6}]
+    consignes:
+      tous: {long: "Tempête déchaînée (Ferostorm) fait apparaître deux griffes vertes, de part et d'autre du boss. Chacune souffle un large cône, droit devant elle. Repérez les griffes et allez là où il n'y en a pas. Attention au bord pendant tout le combat : un mur de flammes entoure l'arène, et le toucher tue. Schéma : un exemple, les griffes changent de place.", court: "Loin des griffes et du bord"}
+
+  n-tous:
+    titre: "Dégâts sur tout le groupe"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tank: {long: "Un grand souffle (Superstorm) touche tout le monde et ne s'esquive pas. Plus tard, un rugissement fait la même chose. Réduisez les dégâts si vous le pouvez.", court: "Réduisez les dégâts"}
+      soin: {long: "Un grand souffle (Superstorm) touche tout le monde et ne s'esquive pas. Plus tard, un rugissement fait la même chose. Soignez tout le groupe.", court: "Soignez tout le monde"}
+      dps: {long: "Un grand souffle (Superstorm) touche tout le monde et ne s'esquive pas. Plus tard, un rugissement fait la même chose. Les soigneurs s'en occupent, continuez d'attaquer.", court: "Rien à esquiver, attaquez"}
+
+  n-bulles:
+    titre: "Deux cercles bleus : jamais seul"
+    quand: "Rafale ascendante"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "Rafale ascendante (Air Bump) pose un cercle bleu sur deux joueurs au hasard. Il faut être au moins deux dans chaque cercle : un joueur seul est projeté en l'air et meurt. Marqué : arrêtez-vous et laissez venir quelqu'un, loin de l'autre marqué. Pas marqué : entrez dans un cercle. Dès que le coup est passé, sortez vite : une seconde explosion frappe au même endroit.", court: "À deux par cercle, puis sortez"}
+
+  n-poussee:
+    titre: "Le cercle bleu repousse"
+    quand: "Rafale descendante"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 15.6}
+      surs: [{x: 50, y: 29, r: 4}, {x: 71, y: 50, r: 4}, {x: 50, y: 71, r: 4}, {x: 29, y: 50, r: 4}]
+      fleches: [[50, 24, 50, 14], [76, 50, 86, 50], [50, 76, 50, 86], [24, 50, 14, 50]]
+    consignes:
+      tous: {long: "Un grand cercle bleu s'affiche au centre, puis Rafale descendante (Downburst) repousse tout le monde vers le mur de flammes. Placez-vous tout près du cercle, sans entrer dedans : vous aurez de la place derrière vous. Une compétence annule la poussée : Portée de bras (Arm's Length) pour les tanks et les DPS physiques, Stoïcisme (Surecast) pour les soigneurs et les DPS magiques.", court: "Au ras du cercle bleu, pas dedans"}
+
+  n-liens-vent:
+    titre: "Deux joueurs reliés au boss"
+    quand: "Après la poussée"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 21.5}
+        - {forme: cone, x: 50, y: 50, angle: 120, ouverture: 90, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 90, rayon: 39}
+      surs: [{x: 50, y: 20, r: 6}]
+      objets: [{x: 80, y: 67, etiquette: "relié"}, {x: 20, y: 67, etiquette: "relié"}]
+    consignes:
+      tous: {long: "Tempête déchaînée (Storm of Fury) frappe un grand cercle sous le boss. En même temps, un lien part vers deux joueurs, et un cône suit chaque lien. Tout le monde s'éloigne du boss. Relié : écartez-vous de l'autre relié et du groupe. Pas relié : restez loin des deux liens. Schéma : un exemple.", court: "Loin du boss ; reliés à l'écart"}
+
+  n-mur:
+    titre: "Une bande mortelle coupe l'arène"
+    quand: "Lacération du vide"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11, y1: 50, x2: 89, y2: 50, largeur: 15.6}
+      surs: [{x: 50, y: 25, r: 8}, {x: 50, y: 75, r: 8}]
+    consignes:
+      tous: {long: "Le boss va au centre. Lacération du vide (Vacuum Slice) coupe l'arène en deux. Le sol reste violet un bon moment : marcher dessus tue. Choisissez un côté et n'en bougez plus. Aucun côté n'est meilleur que l'autre.", court: "Un côté, et ne traversez plus"}
+
+  n-spheres:
+    titre: "Les sphères glissent avec vous"
+    quand: "Juste après la bande violette"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 11, y1: 50, x2: 89, y2: 50, largeur: 15.6}
+      fleches: [[50, 16, 50, 34], [30, 22, 30, 36], [70, 22, 70, 36], [50, 84, 50, 66], [30, 78, 30, 64], [70, 78, 70, 64]]
+    consignes:
+      tous: {long: "Front occlus (Occluded Front) fait apparaître des sphères de vent de chaque côté. Une poussée venue du bord envoie ensuite joueurs et sphères vers la bande violette, puis chaque sphère explose en cercle. Mettez-vous près du bord, dans l'espace libre entre deux sphères. Laissez-vous pousser, puis repartez aussitôt vers le bord, loin des sphères. Schéma : les flèches montrent la poussée.", court: "Au bord, entre deux sphères"}
+
+  n-chute:
+    titre: "Le deuxième adversaire arrive"
+    quand: "Changement d'adversaire"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "Le premier adversaire s'en va. Un repère au sol montre où le second va tomber. Plus vous en êtes près, plus vous souffrez : éloignez-vous le plus possible, sans toucher le mur de flammes.", court: "Loin du repère au sol"}
+
+  n-charge:
+    titre: "La charge sur le tank"
+    quand: "Frappe enflammée"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tank: {long: "Frappe enflammée (Hands of Flame) relie le boss au tank qu'il attaque, puis il le charge. Tournez le lien à l'écart du groupe et réduisez les dégâts. Vous recevez Titubation (Lightheaded) : vous pouvez encore agir, mais un second coup du même genre vous immobiliserait dix secondes. Ne prenez donc pas de lien à l'attaque suivante.", court: "Lien hors du groupe, réduction"}
+      soin: {long: "Frappe enflammée (Hands of Flame) relie le boss au tank qu'il attaque, puis il le charge. Ne restez pas entre le boss et le tank. Soignez le tank.", court: "Hors du lien ; soignez le tank"}
+      dps: {long: "Frappe enflammée (Hands of Flame) relie le boss au tank qu'il attaque, puis il le charge. Ne restez pas entre le boss et le tank.", court: "Pas entre le boss et le tank"}
+
+  n-trois-liens:
+    titre: "Trois liens à partager"
+    quand: "Frappe purgatrice"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tank: {long: "Frappe purgatrice (Hands of Hell) accroche trois liens à un seul joueur. S'il les garde tous, il meurt. Deux autres joueurs doivent passer sur un lien pour le prendre : un lien par personne. Les trois s'écartent ensuite, car le boss fonce sur chacun. Le tank qui vient d'être chargé n'en prend pas. Ne restez pas sur le trajet d'un lien.", court: "Laissez les liens aux autres"}
+      soin: {long: "Frappe purgatrice (Hands of Hell) accroche trois liens à un seul joueur. S'il les garde tous, il meurt. Deux autres joueurs doivent passer sur un lien pour le prendre : un lien par personne. Les trois s'écartent ensuite, car le boss fonce sur chacun. Prenez un lien s'il en reste un de trop, puis soignez les joueurs touchés.", court: "Un lien par personne, puis soignez"}
+      dps: {long: "Frappe purgatrice (Hands of Hell) accroche trois liens à un seul joueur. S'il les garde tous, il meurt. Deux autres joueurs doivent passer sur un lien pour le prendre : un lien par personne. Les trois s'écartent ensuite, car le boss fonce sur chacun. Allez chercher un lien sans attendre, puis éloignez-vous des autres.", court: "Prenez un lien, puis à l'écart"}
+
+  n-uppercut:
+    titre: "Le gros coup sur le tank"
+    quand: "Uppercut enflammé"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tank: {long: "Uppercut enflammé (Instant Incineration) marque le tank en rouge et lui porte un coup très lourd. Utilisez une forte réduction de dégâts, à l'écart du groupe.", court: "Forte réduction, à l'écart"}
+      soin: {long: "Uppercut enflammé (Instant Incineration) marque le tank en rouge et lui porte un coup très lourd. Protégez le tank, puis soignez-le aussitôt.", court: "Protégez et soignez le tank"}
+      dps: {long: "Uppercut enflammé (Instant Incineration) marque le tank en rouge et lui porte un coup très lourd. Laissez de la place au tank marqué.", court: "Loin du tank marqué"}
+
+  n-flaques:
+    titre: "Des cercles de feu sous vos pieds"
+    quand: "Plusieurs fois, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "Des cercles de feu se dessinent sous plusieurs joueurs. Ils explosent après un court instant : sortez-en. L'attaque revient jusqu'à la fin du combat, souvent en même temps qu'une autre.", court: "Sortez des cercles de feu"}
+
+  n-boules:
+    titre: "Courez aux pieds du boss"
+    quand: "Ignescences, puis Jet d'ignescence"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      boss: {x: 16, y: 50}
+      dangers:
+        - {forme: cercle, x: 30, y: 30, r: 19.5}
+        - {forme: cercle, x: 50, y: 30, r: 19.5}
+        - {forme: cercle, x: 70, y: 30, r: 19.5}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: cercle, x: 70, y: 50, r: 19.5}
+        - {forme: cercle, x: 30, y: 70, r: 19.5}
+        - {forme: cercle, x: 50, y: 70, r: 19.5}
+        - {forme: cercle, x: 70, y: 70, r: 19.5}
+      surs: [{x: 16, y: 50, r: 3}]
+    consignes:
+      tous: {long: "Ignescences (Strike Spark) pose des boules de feu tout autour de l'arène. Le boss saute au bord, à côté de l'une d'elles, et l'envoie vers le centre. Toutes explosent ensuite. Le seul endroit sûr est celui que le boss vient de dégager : courez à ses pieds dès qu'il s'est posé, sans toucher le mur de flammes. Schéma : un exemple, le boss à l'ouest.", court: "Aux pieds du boss, au bord"}
+
+  n-duo:
+    titre: "Un adversaire pour chaque tank"
+    quand: "Retour des deux adversaires"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tank: {long: "Les deux adversaires reviennent ensemble et mélangent leurs attaques. Vous les connaissez toutes : faites-les une par une, sans vous presser. Chaque tank attire un adversaire : mettez-vous d'accord avec l'autre.", court: "Un adversaire par tank"}
+      soin: {long: "Les deux adversaires reviennent ensemble et mélangent leurs attaques. Vous les connaissez toutes : faites-les une par une, sans vous presser. Les deux tanks prennent des coups en même temps : surveillez les deux.", court: "Surveillez les deux tanks"}
+      dps: {long: "Les deux adversaires reviennent ensemble et mélangent leurs attaques. Vous les connaissez toutes : faites-les une par une, sans vous presser. Continuez d'attaquer, mais la survie passe d'abord : faites les mécaniques avant tout.", court: "Les mécaniques avant les dégâts"}
+
+  n-duo-mur:
+    titre: "La bande, les sphères et le coup de pied"
+    quand: "Presque aussitôt"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "La bande violette coupe l'arène : choisissez un côté. Des cercles de feu apparaissent, puis les sphères de vent. Placez-vous au bord entre deux sphères, comme avant. Mais l'adversaire de feu vient au bord et pousse une sphère de côté, ce qui peut boucher votre place. Regardez où il se pose. De votre côté : allez près de lui, à l'endroit qu'il vient de libérer. De l'autre côté : gardez votre place entre deux sphères. Ne traversez jamais la bande, elle tue. Puis vient la poussée vers le centre, et on repart vers le bord.", court: "Boss de feu ici : près. Sinon : entre"}
+
+  n-duo-fin:
+    titre: "Les cercles, les liens et les griffes"
+    quand: "Fin de ce passage"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "Trois attaques connues se suivent vite. Deux cercles bleus : au moins deux joueurs dans chacun, puis sortez. Trois liens sur un joueur : un lien par personne, et on s'écarte. Deux griffes : allez là où il n'y en a pas. Ce passage finit par une attaque énorme sur tout le groupe : soignez et protégez.", court: "À deux, un lien chacun, puis griffes"}
+
+  n-feu-sol:
+    titre: "Le sol en feu, puis les griffes"
+    quand: "Début du dernier adversaire"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "De grands cercles de feu couvrent presque toute l'arène. Il reste quelques places libres près du bord : courez dans la plus proche. Dès l'explosion, regardez le boss : deux griffes vertes soufflent leurs cônes, comme au début du combat.", court: "Place libre au bord, puis griffes"}
+
+  n-couloir:
+    titre: "Devant ou derrière le boss"
+    quand: "Frappe enflammée"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 26.6, y1: 11, x2: 26.6, y2: 89, largeur: 31.2}
+        - {forme: bande, x1: 73.4, y1: 11, x2: 73.4, y2: 89, largeur: 31.2}
+      surs: [{x: 50, y: 30, r: 5}, {x: 50, y: 70, r: 5}]
+    consignes:
+      tank: {long: "Le boss charge encore son tank. Cette fois, tout ce qui est à sa gauche et à sa droite explose aussitôt après. Il ne reste qu'un couloir étroit, devant et derrière lui. Réduisez les dégâts et restez dans le couloir, sur la ligne de la charge.", court: "Réduction, dans le couloir"}
+      soin: {long: "Le boss charge encore son tank. Cette fois, tout ce qui est à sa gauche et à sa droite explose aussitôt après. Il ne reste qu'un couloir étroit, devant et derrière lui. Mettez-vous derrière le boss, dans le couloir, et soignez le tank.", court: "Derrière le boss"}
+      dps: {long: "Le boss charge encore son tank. Cette fois, tout ce qui est à sa gauche et à sa droite explose aussitôt après. Il ne reste qu'un couloir étroit, devant et derrière lui. Mettez-vous derrière le boss, dans le couloir.", court: "Derrière le boss"}
+
+  n-melange:
+    titre: "Cercles et liens, puis retour au centre"
+    quand: "Peu après"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "Les deux cercles bleus et les trois liens arrivent ensemble. Ni l'un ni l'autre ne se prend seul : deux joueurs par cercle, un lien par personne. Des cercles de feu s'y ajoutent sous vos pieds. Dès le coup passé, sortez des cercles ; les joueurs reliés s'écartent du boss. Juste après la charge, presque toute l'arène explose : le seul abri est l'endroit où se tenait le boss avant de charger. Courez-y tous.", court: "À deux, un lien, puis place du boss"}
+
+  n-demi-tour:
+    titre: "La longue attaque : finissez derrière"
+    quand: "Ekpurosis"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 270, rayon: 39}
+      surs: [{x: 50, y: 27, r: 7}]
+    consignes:
+      tous: {long: "Une poussée part d'abord du centre : mettez-vous au ras du cercle bleu. Le boss prépare ensuite Ekpurosis (Conflag Strike) pendant une trentaine de secondes. Pendant ce temps, le sol prend feu deux fois et des cercles apparaissent sous vos pieds : passez d'une place libre à l'autre. À la fin, un cône immense ne laisse qu'une part sûre, derrière le boss. Allez-y dès la dernière série de cercles. Schéma : le coup final, le boss regarde vers le bas.", court: "Places libres, puis derrière le boss"}
+
+  n-boucle:
+    titre: "Les mêmes attaques, jusqu'à la victoire"
+    quand: "Pour finir"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-normal"
+    consignes:
+      tous: {long: "Il n'y a plus rien de nouveau. Les griffes viennent avec les cercles bleus. Les deux liens de vent viennent avec des cercles de feu : écartez-vous et bougez. Les trois liens de feu reviennent, avec l'explosion qui ne laisse que la place du boss. Le gros coup sur le tank, le sol en feu et les dégâts sur tous s'y ajoutent. Cette série recommence jusqu'à la fin.", court: "Mêmes attaques, une par une"}
+
+  s-regles:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe de huit préparé. Le mur de flammes tue toujours. Décidez d'avance de quatre paires, chacune avec un tank ou un soigneur et un DPS, et d'une diagonale du boss pour chaque paire. Formez aussi deux groupes de quatre : un tank, un soigneur et deux DPS. Ces places servent jusqu'à la fin. Comme en normal, une attaque blesse parfois tout le groupe sans qu'on puisse l'esquiver, dès le début : gardez des soins et des réductions pour elle.", court: "Votre paire, votre diagonale"}
+
+  s-quatre-liens:
+    titre: "Quatre liens à ne pas couper"
+    quand: "Front occlus, puis les liens"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 21.5}
+        - {forme: bande, x1: 11, y1: 33.4, x2: 89, y2: 33.4, largeur: 3.9}
+        - {forme: bande, x1: 11, y1: 66.6, x2: 89, y2: 66.6, largeur: 3.9}
+      roles: {dps: [[26, 37], [74, 37], [26, 63], [74, 63]]}
+    consignes:
+      tank: {long: "Deux sphères tracent chacune une ligne fine en travers de l'arène. Un lien relie ensuite le boss à chaque DPS, et un cône suit chaque lien. Un grand cercle frappe aussi sous le boss. Une ligne qui touche un lien le coupe : le cône part alors sur un joueur au hasard. Mettez-vous avec un seul DPS, pour ne prendre qu'un cône.", court: "Avec un seul DPS"}
+      soin: {long: "Deux sphères tracent chacune une ligne fine en travers de l'arène. Un lien relie ensuite le boss à chaque DPS, et un cône suit chaque lien. Un grand cercle frappe aussi sous le boss. Une ligne qui touche un lien le coupe : le cône part alors sur un joueur au hasard. Mettez-vous avec un seul DPS, pour ne prendre qu'un cône. Soignez tout de suite après.", court: "Avec un seul DPS, puis soignez"}
+      dps: {long: "Deux sphères tracent chacune une ligne fine en travers de l'arène. Un lien relie ensuite le boss à chaque DPS, et un cône suit chaque lien. Un grand cercle frappe aussi sous le boss. Une ligne qui touche un lien le coupe : le cône part alors sur un joueur au hasard. Chacun sur sa diagonale, hors du cercle, sans franchir les lignes.", court: "Votre diagonale, entre les lignes"}
+
+  s-paires:
+    titre: "Quatre cercles, quatre paires"
+    quand: "Rafale ascendante"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Rafale ascendante (Air Bump) marque les deux tanks et les deux soigneurs. Seul dans son cercle, on meurt. Deux cercles ne doivent pas se toucher. Dès le coup passé, sortez : le second cercle tue. Allez à votre diagonale et attendez votre DPS.", court: "Diagonale, à deux, puis sortez"}
+      soin: {long: "Rafale ascendante (Air Bump) marque les deux tanks et les deux soigneurs. Seul dans son cercle, on meurt. Deux cercles ne doivent pas se toucher. Dès le coup passé, sortez : le second cercle tue. Allez à votre diagonale et attendez votre DPS.", court: "Diagonale, à deux, puis sortez"}
+      dps: {long: "Rafale ascendante (Air Bump) marque les deux tanks et les deux soigneurs. Seul dans son cercle, on meurt. Deux cercles ne doivent pas se toucher. Dès le coup passé, sortez : le second cercle tue. Rejoignez votre tank ou votre soigneur.", court: "Rejoignez votre paire, puis sortez"}
+
+  s-griffes:
+    titre: "Les griffes ne pardonnent pas"
+    quand: "Après les cercles"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tous: {long: "Tempête déchaînée (Ferostorm) fonctionne comme en normal : deux griffes vertes, deux cônes opposés. Le coup peut tuer. Si vous ne voyez pas les griffes, l'une d'elles est peut-être juste devant vous, de face et presque invisible : bougez un peu de côté pour vérifier.", court: "Cherchez les griffes, évitez-les"}
+
+  s-poussee:
+    titre: "Les paires et la poussée"
+    quand: "Rafale descendante"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tous: {long: "Le cercle bleu du centre et les quatre cercles des paires arrivent ensemble. Formez vos paires sur vos diagonales, au ras du cercle bleu : dedans, on meurt. Annulez la poussée avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Sans elles, rentrez vite dans votre cercle après la poussée. Sortez-en dès le coup passé : comme toujours, le second cercle tue.", court: "En paires, annulez la poussée"}
+
+  s-mur:
+    titre: "Trois ou quatre sphères"
+    quand: "Après la bande violette"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 11, y1: 50, x2: 89, y2: 50, largeur: 15.6}
+      surs: [{x: 34.5, y: 20, r: 3}, {x: 65.5, y: 20, r: 3}, {x: 22.5, y: 71, r: 2.5}, {x: 77.5, y: 71, r: 2.5}]
+      objets: [{x: 50, y: 18, etiquette: "1"}, {x: 22.5, y: 31, etiquette: "2"}, {x: 77.5, y: 31, etiquette: "3"}, {x: 22.5, y: 62, etiquette: "1"}, {x: 77.5, y: 62, etiquette: "2"}, {x: 37.5, y: 78, etiquette: "3"}, {x: 62.5, y: 78, etiquette: "4"}]
+    consignes:
+      tous: {long: "La bande violette, mortelle, coupe l'arène du nord au sud ou d'est en ouest : un groupe de quatre de chaque côté. Les sphères sont trois d'un côté, quatre de l'autre. Trois : mettez-vous au bord, entre deux sphères. Quatre : au bord, derrière la sphère la plus à gauche ou la plus à droite ; la bande l'avalera. Les quatre DPS sont de nouveau reliés au boss : dans chaque groupe, un DPS à chaque place, et les autres avec l'un d'eux, loin du grand cercle sous le boss. Après la poussée, repartez vers le bord. Les griffes suivent aussitôt.", court: "Trois : entre. Quatre : derrière"}
+
+  s-charge:
+    titre: "Trois coups, deux tanks"
+    quand: "Deux fois"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Le second adversaire tombe du ciel : éloignez-vous du point d'arrivée. Frappe enflammée (Hands of Flame) charge le premier tank, lui donne Titubation (Lightheaded) et laisse un grand cercle de feu sous lui. Uppercut enflammé (Instant Incineration) tuerait un tank en Titubation. Frappe de météore (Meteor Strike) tombe enfin là où se trouvait le tank visé. Premier tank : tournez la charge hors du groupe, puis sortez vite du cercle de feu. Second tank : utilisez Provocation (Provoke) après la charge, prenez l'uppercut avec une forte réduction, puis décalez-vous pour éviter le dernier coup.", court: "Échange après la charge, puis bougez"}
+      soin: {long: "Le second adversaire tombe du ciel : éloignez-vous du point d'arrivée. Frappe enflammée (Hands of Flame) charge le premier tank, lui donne Titubation (Lightheaded) et laisse un grand cercle de feu sous lui. Uppercut enflammé (Instant Incineration) tuerait un tank en Titubation. Frappe de météore (Meteor Strike) tombe enfin là où se trouvait le tank visé. Ne restez pas entre le boss et le tank. Protégez le second tank pour l'uppercut.", court: "Protégez le second tank"}
+      dps: {long: "Le second adversaire tombe du ciel : éloignez-vous du point d'arrivée. Frappe enflammée (Hands of Flame) charge le premier tank, lui donne Titubation (Lightheaded) et laisse un grand cercle de feu sous lui. Uppercut enflammé (Instant Incineration) tuerait un tank en Titubation. Frappe de météore (Meteor Strike) tombe enfin là où se trouvait le tank visé. Restez hors de la ligne de charge et loin du tank visé.", court: "Loin de la charge et du tank"}
+
+  s-quatre-charges:
+    titre: "Quatre liens, quatre joueurs"
+    quand: "Frappe purgatrice, deux fois"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Frappe purgatrice (Hands of Hell) accroche quatre liens à un joueur : un soigneur la première fois, un DPS la seconde. Trois de ces liens se prennent en passant dessus, une seule fois chacun. Les deux soigneurs et les deux DPS à distance en prennent un chacun et s'écartent. Un grand cercle de feu reste sous chacun : quittez-le. Ne prenez pas de lien et restez hors de leur trajet : la charge sur le tank suit la seconde série.", court: "Aucun lien, hors du trajet"}
+      soin: {long: "Frappe purgatrice (Hands of Hell) accroche quatre liens à un joueur : un soigneur la première fois, un DPS la seconde. Trois de ces liens se prennent en passant dessus, une seule fois chacun. Les deux soigneurs et les deux DPS à distance en prennent un chacun et s'écartent. Un grand cercle de feu reste sous chacun : quittez-le. Un lien chacun, loin du boss et des autres.", court: "Un lien, à l'écart"}
+      dps: {long: "Frappe purgatrice (Hands of Hell) accroche quatre liens à un joueur : un soigneur la première fois, un DPS la seconde. Trois de ces liens se prennent en passant dessus, une seule fois chacun. Les deux soigneurs et les deux DPS à distance en prennent un chacun et s'écartent. Un grand cercle de feu reste sous chacun : quittez-le. À distance : un lien chacun, à l'écart. Au corps à corps : hors du trajet, sauf si c'est vous le joueur marqué. Vous gardez alors un lien, et un DPS à distance n'en prend pas. Écartez-vous comme les autres.", court: "À distance ou marqué : un lien"}
+
+  s-boules:
+    titre: "Remontez la chaîne des coups de pied"
+    quand: "Ignescences"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 30, y: 30, r: 19.5}
+        - {forme: cercle, x: 50, y: 30, r: 19.5}
+        - {forme: cercle, x: 70, y: 30, r: 19.5}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: cercle, x: 70, y: 50, r: 19.5}
+        - {forme: cercle, x: 30, y: 70, r: 19.5}
+        - {forme: cercle, x: 50, y: 70, r: 19.5}
+        - {forme: cercle, x: 70, y: 70, r: 19.5}
+      surs: [{x: 16, y: 50, r: 4}]
+      fleches: [[30, 50, 30, 33], [30, 30, 46, 30], [50, 30, 50, 46]]
+    consignes:
+      tous: {long: "Huit boules de feu entourent le centre. Des doubles du boss se placent à côté de certaines et les envoient vers un autre endroit. Une seule place reste libre, jamais le centre. Trouvez le double qui vise le centre, puis celui qui remplace la boule qu'il envoie, et ainsi de suite : la première boule partie laisse la place sûre. Un double qui tourne le dos aux boules ne compte pas. Attendez groupés au centre : un cercle de feu apparaît sous chacun. Courez alors à la place sûre. Schéma : un exemple, la place sûre est à l'ouest.", court: "Groupés, cercles, puis place libre"}
+
+  s-couleurs:
+    titre: "Votre couleur, votre adversaire"
+    quand: "Retour des deux adversaires"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tous: {long: "Les deux adversaires reviennent avec une attaque qui touche tout le groupe : soignez. Chacun marque les quatre joueurs les plus proches de lui. Marque rouge : vous ne pouvez blesser que l'adversaire de feu. Marque verte : seulement celui de vent. Envoyez d'avance un groupe de quatre près de chacun, les DPS à distance plutôt côté feu, car il bouge beaucoup.", court: "Un groupe par adversaire"}
+
+  s-tank-seul:
+    titre: "Le tank du feu reste seul"
+    quand: "Pendant que les couleurs durent"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Les tanks ne peuvent pas échanger : chacun a sa couleur. L'adversaire de feu enchaîne pourtant la charge, l'uppercut et le dernier coup. Au même moment, la bande violette coupe l'arène. Attendez tous du même côté, par exemple au nord-est. Tank du feu : deux solutions. Une invulnérabilité sur l'uppercut. Ou faites couper votre lien par une ligne de vent : la charge partira sur un autre. Jouez près du bord, sans toucher le mur, puis décalez-vous pour éviter le dernier coup. Tank du vent : restez avec le groupe.", court: "Feu : invulnérable ou lien coupé"}
+      soin: {long: "Les tanks ne peuvent pas échanger : chacun a sa couleur. L'adversaire de feu enchaîne pourtant la charge, l'uppercut et le dernier coup. Au même moment, la bande violette coupe l'arène. Attendez tous du même côté, par exemple au nord-est. Si le tank n'a pas d'invulnérabilité, protégez-le et soignez-le beaucoup.", court: "Gros soins sur le tank du feu"}
+      dps: {long: "Les tanks ne peuvent pas échanger : chacun a sa couleur. L'adversaire de feu enchaîne pourtant la charge, l'uppercut et le dernier coup. Au même moment, la bande violette coupe l'arène. Attendez tous du même côté, par exemple au nord-est. Restez groupés du bon côté, loin du tank du feu et de son lien.", court: "Même côté que le groupe"}
+
+  s-duo-spheres:
+    titre: "Le double bouche une place"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tous: {long: "Les sphères reviennent, trois d'un côté et quatre de l'autre. Un double du boss se pose au bord de chaque côté et pousse une sphère dans la direction où il regarde : la place sûre de ce côté disparaît. Prenez l'autre. Mais un cercle de feu apparaît d'abord sous chacun. Attendez donc groupés près de la bande violette, sans la toucher, et courez au bord dès que les cercles s'affichent. Après la poussée, repartez vers le bord, puis évitez les griffes.", court: "Groupés, cercles, puis l'autre place"}
+
+  s-deux-series:
+    titre: "Deux séries de quatre liens"
+    quand: "Début du dernier adversaire"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 50, r: 6}]
+      roles: {tank: [[22, 38], [78, 38]], soin: [[38, 23], [62, 23]], dps: [[22, 62], [78, 62], [38, 77], [62, 77]]}
+    consignes:
+      tank: {long: "Une attaque énorme touche d'abord tout le groupe. Puis Frappe purgatrice vient deux fois de suite. Première série : les tanks et les soigneurs prennent les quatre liens. Seconde série : les DPS, car les autres sont encore en Titubation (Lightheaded). Ceux qui ont un lien s'éloignent d'au moins dix mètres du boss. Ceux qui n'en ont pas restent du côté opposé, hors des trajets. Après chaque charge, tout explose sauf l'endroit d'où le boss est parti : revenez-y vite. Première série : un lien, d'un côté de l'arène, puis retour.", court: "Un lien en premier, puis retour"}
+      soin: {long: "Une attaque énorme touche d'abord tout le groupe. Puis Frappe purgatrice vient deux fois de suite. Première série : les tanks et les soigneurs prennent les quatre liens. Seconde série : les DPS, car les autres sont encore en Titubation (Lightheaded). Ceux qui ont un lien s'éloignent d'au moins dix mètres du boss. Ceux qui n'en ont pas restent du côté opposé, hors des trajets. Après chaque charge, tout explose sauf l'endroit d'où le boss est parti : revenez-y vite. Première série : un lien, d'un côté de l'arène, puis retour et soins.", court: "Un lien en premier, puis retour"}
+      dps: {long: "Une attaque énorme touche d'abord tout le groupe. Puis Frappe purgatrice vient deux fois de suite. Première série : les tanks et les soigneurs prennent les quatre liens. Seconde série : les DPS, car les autres sont encore en Titubation (Lightheaded). Ceux qui ont un lien s'éloignent d'au moins dix mètres du boss. Ceux qui n'en ont pas restent du côté opposé, hors des trajets. Après chaque charge, tout explose sauf l'endroit d'où le boss est parti : revenez-y vite. Seconde série : un lien, de l'autre côté de l'arène, puis retour.", court: "Un lien en second, puis retour"}
+
+  s-paires-griffes:
+    titre: "Les paires, puis les griffes"
+    quand: "Ensuite"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tous: {long: "Formez vos quatre paires sur vos diagonales. Sortez des cercles et regardez aussitôt les griffes : les deux cônes partent trois secondes après. C'est une cause fréquente d'échec : une griffe juste en face de vous se voit très mal. Dans le doute, bougez un peu de côté.", court: "Paires, puis griffes tout de suite"}
+
+  s-boules-charge:
+    titre: "Les boules, puis la charge"
+    quand: "Après les griffes"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Trouvez la place libre entre les boules de feu, comme avant. Le boss charge son tank au moment où elles explosent, et seul un couloir devant et derrière lui reste sûr. Un cercle de feu reste sous le tank : traversez le boss pour en sortir. Tank visé : un peu plus près du centre que les autres, pour être seul touché. L'autre tank utilise Provocation (Provoke) pour l'uppercut, puis se décale.", court: "Devant le groupe, puis échange"}
+      soin: {long: "Trouvez la place libre entre les boules de feu, comme avant. Le boss charge son tank au moment où elles explosent, et seul un couloir devant et derrière lui reste sûr. Un cercle de feu reste sous le tank : traversez le boss pour en sortir. Collez-vous au bord, sans toucher le mur, derrière le tank. Puis traversez le boss et soignez.", court: "Au bord, puis traversez le boss"}
+      dps: {long: "Trouvez la place libre entre les boules de feu, comme avant. Le boss charge son tank au moment où elles explosent, et seul un couloir devant et derrière lui reste sûr. Un cercle de feu reste sous le tank : traversez le boss pour en sortir. Collez-vous au bord, sans toucher le mur, derrière le tank. Puis traversez le boss.", court: "Au bord, puis traversez le boss"}
+
+  s-chaines:
+    titre: "Une chaîne vous lie à un partenaire"
+    quand: "Ekpurosis : premier temps"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 31, y: 50, r: 5}, {x: 69.5, y: 50, r: 5}]
+      roles: {dps: [[29, 48], [33, 48], [29, 52], [33, 52]], tank: [[67.5, 48], [71.5, 48]], soin: [[67.5, 52], [71.5, 52]]}
+    consignes:
+      tank: {long: "Personne ne doit être mort à ce moment : relevez tout le monde avant. Une poussée part du centre : restez hors du cercle bleu, qui tue, et annulez-la. Presque tout le sol brûle ensuite, sauf une petite place à l'ouest et une à l'est. Une chaîne relie chaque tank à un soigneur, et les DPS deux par deux. À plus de dix mètres l'un de l'autre, les deux meurent. Exemple : tanks et soigneurs à l'est. Repérez votre soigneur.", court: "À l'est, avec votre soigneur"}
+      soin: {long: "Personne ne doit être mort à ce moment : relevez tout le monde avant. Une poussée part du centre : restez hors du cercle bleu, qui tue, et annulez-la. Presque tout le sol brûle ensuite, sauf une petite place à l'ouest et une à l'est. Une chaîne relie chaque tank à un soigneur, et les DPS deux par deux. À plus de dix mètres l'un de l'autre, les deux meurent. Exemple : tanks et soigneurs à l'est. Repérez votre tank.", court: "À l'est, avec votre tank"}
+      dps: {long: "Personne ne doit être mort à ce moment : relevez tout le monde avant. Une poussée part du centre : restez hors du cercle bleu, qui tue, et annulez-la. Presque tout le sol brûle ensuite, sauf une petite place à l'ouest et une à l'est. Une chaîne relie chaque tank à un soigneur, et les DPS deux par deux. À plus de dix mètres l'un de l'autre, les deux meurent. Exemple : les quatre DPS à l'ouest. Repérez votre partenaire.", court: "À l'ouest, avec l'autre DPS"}
+
+  s-tornades:
+    titre: "Deux tornades et trois lignes"
+    quand: "Ekpurosis : deuxième temps"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 50, y: 14, etiquette: "tornade"}, {x: 50, y: 86, etiquette: "tornade"}, {x: 30, y: 24, etiquette: "sphère"}, {x: 69.5, y: 76, etiquette: "sphère"}]
+      roles: {tank: [[59, 15], [41, 85]], soin: [[56, 24], [44, 76]], dps: [[42, 47], [42, 53], [45, 44], [45, 56]]}
+    consignes:
+      tank: {long: "Une tornade de feu se lève au nord, une autre au sud. Chacune souffle cinq cônes très lourds sur le joueur le plus proche. En même temps, des sphères tirent trois fois une ligne vers les DPS. Une ligne qui touche une chaîne tue les deux joueurs. Un tank par tornade, tout contre elle, du côté opposé à la sphère. Tournez les cônes vers l'extérieur, et gardez vos réductions pour ce moment.", court: "Une tornade chacun, cônes dehors"}
+      soin: {long: "Une tornade de feu se lève au nord, une autre au sud. Chacune souffle cinq cônes très lourds sur le joueur le plus proche. En même temps, des sphères tirent trois fois une ligne vers les DPS. Une ligne qui touche une chaîne tue les deux joueurs. Suivez votre tank sans être le plus près de la tornade, hors des cônes. Ne soignez presque que lui.", court: "Près du tank, hors des cônes"}
+      dps: {long: "Une tornade de feu se lève au nord, une autre au sud. Chacune souffle cinq cônes très lourds sur le joueur le plus proche. En même temps, des sphères tirent trois fois une ligne vers les DPS. Une ligne qui touche une chaîne tue les deux joueurs. Restez contre le boss. À chaque ligne, décalez-vous tous dans le même sens, choisi d'avance, avec votre partenaire.", court: "Autour du boss, même sens"}
+
+  s-anneau:
+    titre: "Serrés sous le boss, puis derrière"
+    quand: "Ekpurosis : fin"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 9.8, r_ext: 39}
+      surs: [{x: 50, y: 50, r: 8.5}]
+    consignes:
+      tous: {long: "Les chaînes disparaissent. Océan de feu (Spread of Fire) brûle toute l'arène, sauf un petit disque sous le boss. Un joueur de chaque paire enchaînée reçoit en plus un cercle : restez avec ce partenaire, pas avec votre paire habituelle. Quatre paires tiennent dans le disque, une par côté, sans se mêler. Dès le coup passé, courez derrière le boss sans attendre : Ekpurosis (Conflag Strike) ne laisse que cette part. Schéma : le disque sûr.", court: "Avec votre chaîne, puis derrière"}
+
+  s-paires-liens:
+    titre: "Les paires, puis les quatre liens"
+    quand: "Après Ekpurosis"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Formez vos paires sur les diagonales. Aussitôt après, les quatre DPS sont reliés au boss, avec deux lignes de vent et un grand cercle sous lui, comme au tout début. Un rugissement touche ensuite tout le groupe. Sortez du cercle et restez avec un seul DPS.", court: "Paire, puis avec un seul DPS"}
+      soin: {long: "Formez vos paires sur les diagonales. Aussitôt après, les quatre DPS sont reliés au boss, avec deux lignes de vent et un grand cercle sous lui, comme au tout début. Un rugissement touche ensuite tout le groupe. Posez vos soins de groupe pendant les paires : chacun sera trop loin ensuite.", court: "Soignez avant de vous écarter"}
+      dps: {long: "Formez vos paires sur les diagonales. Aussitôt après, les quatre DPS sont reliés au boss, avec deux lignes de vent et un grand cercle sous lui, comme au tout début. Un rugissement touche ensuite tout le groupe. Éloignez-vous sur votre diagonale, sans franchir les lignes.", court: "Paire, puis votre diagonale"}
+
+  s-carre:
+    titre: "Dans le carré de vent"
+    quand: "Ensuite"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 27.4, y1: 11, x2: 27.4, y2: 89, largeur: 3.9}
+        - {forme: bande, x1: 72.6, y1: 11, x2: 72.6, y2: 89, largeur: 3.9}
+        - {forme: bande, x1: 11, y1: 27.4, x2: 89, y2: 27.4, largeur: 3.9}
+        - {forme: bande, x1: 11, y1: 72.6, x2: 89, y2: 72.6, largeur: 3.9}
+      roles: {tank: [[32.5, 32.5], [67.5, 32.5]], soin: [[32.5, 67.5], [67.5, 67.5]]}
+    consignes:
+      tank: {long: "Quatre lignes de vent dessinent un carré autour du centre. Quatre liens partent d'un soigneur ou d'un tank. Les tanks et les soigneurs les prennent, et chacun va dans un coin du carré, sans toucher les lignes. Après la charge, tout explose sauf le centre. Un lien, dans votre coin, puis au centre. Recentrez vite le boss.", court: "Un lien, un coin, puis le centre"}
+      soin: {long: "Quatre lignes de vent dessinent un carré autour du centre. Quatre liens partent d'un soigneur ou d'un tank. Les tanks et les soigneurs les prennent, et chacun va dans un coin du carré, sans toucher les lignes. Après la charge, tout explose sauf le centre. Un lien, dans votre coin, puis au centre.", court: "Un lien, un coin, puis le centre"}
+      dps: {long: "Quatre lignes de vent dessinent un carré autour du centre. Quatre liens partent d'un soigneur ou d'un tank. Les tanks et les soigneurs les prennent, et chacun va dans un coin du carré, sans toucher les lignes. Après la charge, tout explose sauf le centre. Ne touchez aucun lien : il vous en faudra un juste après. Restez derrière le boss, puis au centre.", court: "Aucun lien, puis le centre"}
+
+  s-liens-paires:
+    titre: "Les liens des DPS, avec les paires"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Quatre liens partent d'un DPS, et les quatre DPS les prennent. En même temps, les tanks et les soigneurs reçoivent les cercles à deux. Formez vos paires sur les diagonales, loin du boss. Après les cercles, séparez-vous chacun d'un côté, puis revenez au centre dès que la charge est passée. Derrière ou à côté de votre DPS, jamais entre lui et le boss : vous êtes encore en Titubation (Lightheaded), un second coup vous immobiliserait.", court: "Derrière votre DPS, puis centre"}
+      soin: {long: "Quatre liens partent d'un DPS, et les quatre DPS les prennent. En même temps, les tanks et les soigneurs reçoivent les cercles à deux. Formez vos paires sur les diagonales, loin du boss. Après les cercles, séparez-vous chacun d'un côté, puis revenez au centre dès que la charge est passée. Derrière ou à côté de votre DPS, jamais entre lui et le boss : vous êtes encore en Titubation (Lightheaded), un second coup vous immobiliserait.", court: "Derrière votre DPS, puis centre"}
+      dps: {long: "Quatre liens partent d'un DPS, et les quatre DPS les prennent. En même temps, les tanks et les soigneurs reçoivent les cercles à deux. Formez vos paires sur les diagonales, loin du boss. Après les cercles, séparez-vous chacun d'un côté, puis revenez au centre dès que la charge est passée. Un lien chacun, à votre diagonale, devant votre partenaire.", court: "Un lien, votre paire, puis centre"}
+
+  s-fin:
+    titre: "Les derniers coups"
+    quand: "Pour finir"
+    fiab: V
+    source: "sources/game/instances-eden-accords-2.md#accords2-sadique"
+    consignes:
+      tank: {long: "Le boss enchaîne une dernière fois la charge, l'uppercut et le dernier coup, puis les griffes deux fois et une poussée. Il part ensuite et prépare une attaque qui tue tout le monde, un peu après dix minutes de combat. Il faut l'avoir vaincu avant. Échangez après la charge, comme toujours.", court: "Échange, puis griffes"}
+      soin: {long: "Le boss enchaîne une dernière fois la charge, l'uppercut et le dernier coup, puis les griffes deux fois et une poussée. Il part ensuite et prépare une attaque qui tue tout le monde, un peu après dix minutes de combat. Il faut l'avoir vaincu avant. Protégez les tanks, puis aidez à attaquer.", court: "Protégez les tanks, puis attaquez"}
+      dps: {long: "Le boss enchaîne une dernière fois la charge, l'uppercut et le dernier coup, puis les griffes deux fois et une poussée. Il part ensuite et prépare une attaque qui tue tout le monde, un peu après dix minutes de combat. Il faut l'avoir vaincu avant. Évitez les griffes et attaquez sans relâche.", court: "Évitez les griffes, attaquez"}
