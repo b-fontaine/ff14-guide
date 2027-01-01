@@ -46,13 +46,13 @@ Noms officiels lus dans XIVAPI v2 `[O]`.
 | Byregot's Strike / Builder's Build | Foreuse de Byregot / Besogne de Byregot | Action 29029, 29031 (cercle de 8), 29032 (cônes), 29433 |
 | Levinforge / Byregot's Spire / Peal of the Hammer | Fulguration funeste / Tour de Byregot / Marteau divin | Action 29042 (50 × 10), 29040 (50 × 30), 29039 |
 | Reproduce / Cloud to Ground | Reproduction / Attaque fulminante | Action 29035, 29037 (rayon 7) |
-| Destructive Static / Destructive Strike | Taillade destructrice (même nom) | Action 28896 (demi-cercle, 8 s), 28889 (rayon 13, 5 s) |
+| Destructive Static / Destructive Strike | Taillade destructrice (même nom) | Action 28896 (demi-cercle, 8 s), 28889 (cône, portée 13, 5 s) |
 | Destructive Charge / Boltloop | Charges destructrices / Anneaux électriques | Action 28891 (rayon 25), 28893 à 28895 (cercle de 10, anneaux 10-20 et 20-30) |
 | Lightning Bolt / Bolts from the Blue | Éclair de foudre / Éclairs célestes | Action 28898 (rayon 6), 28899 |
 | Lightning Reign / Destructive Bolt | Règne foudroyant / Foudre destructrice | Action 28837, 28852 (rayon 3) |
 | Advent of the Eighth / Hand of the Destroyer | Anneaux astraux / Main du Destructeur | Action 28839, 28847 et 28848 (90 × 40) |
 | Broken World / Lightning Storm | Comète de Rhalgr / Pluie d'éclairs | Action 28854, 29149 (morceaux, rayon 20), 28858 (rayon 5) |
-| Rhalgr's Beacon / Hell of Lightning | Comète d'annihilation / Enfer électrique | Action 29460 (rayon 10), 28856 (poussée de 50), 28845, 28851 (rayon 8) |
+| Rhalgr's Beacon / Hell of Lightning | Comète d'annihilation / Enfer électrique | Action 29460 (rayon 10), 28856 (rayon 50 ; distance de poussée non lue), 28845, 28851 (rayon 8) |
 | Bronze Work | Bâton grondant | Action 28843 ; cônes 28857 |
 | Double Immolation / Slash and Burn / Roaring Blaze | Immolation double / Griffes torrides / Brasier rugissant | Action 29143, 29136 (rayon 14), 29138 (anneau, creux de 6 d'après le dessin), 29134 (demi-cercle) |
 | Trial by Fire / Spinning Slash | Épreuve du feu écarlate / Griffes tourbillonnantes | Action 29376, 29377 |
@@ -93,6 +93,7 @@ Noms officiels lus dans XIVAPI v2 `[O]`.
 - On entre à Omphalos par Mor Dhona : CGW (page The Omphalos), Kamigame `[V]`.
 - Les notes 6.1 masquent le nom de la quête d'accès (« ??? ») et donnent pour condition d'avoir fini « Le monde chimérique » `[O]`.
 - PCGamesN demande toute l'épopée du patch 6.1 : les données du jeu s'arrêtent à la quête 70066, suivies.
+- Suite de la série, même champ `[O]` : 70202 « Retour à Omphalos » (deuxième raid) ← 70075 « Explorateur Deryk » ← 70074 « Le paradoxe du panthéon » ← 70073 « Divins démêlés ».
 - Journal « Le Mythe éorzéen ».
 
 ## aglae-patchs
@@ -118,6 +119,7 @@ Recoupé par CGW, TheGamer et Imasara au moins `[V]`, sauf mention contraire.
 - Le cercle bleu tue : CGW, Playguide, Browsegames ; TheGamer dit que seuls ceux qui y sont sont touchés : écarté. Poussée annulable : Imasara, Nyacchi. Viser un coin : Imasara, Kamigame.
 - Croix d'éclairs partant du cercle bleu, sens inchangé : CGW, Imasara, Playguide, Nyacchi, Kamigame.
 - Bord électrisé au début : CGW, Imasara. Playguide : Byregot vise le joueur le plus éloigné `[R]`, non repris.
+- Aire de l'Artisan touche les voisins du tank : Kamigame, feuille Action (cône, portée 10).
 - Arène de trois dalles sur cinq : Browsegames `[R]`, cohérent avec la feuille Action (Tour : 30 × 50 ; Fulguration : large de 10). Côtés est et ouest détruits : Imasara, Playguide. Les joueurs ne bougent pas avec les dalles : toutes les sources.
 - Dalle du milieu sûre face à un marteau : déduit, une rangée de trois poussée d'une case couvre encore le milieu.
 - Tour : attendre sur la dalle la plus loin du marteau : TheGamer, Playguide, Browsegames.
@@ -130,16 +132,17 @@ CGW, TheGamer, Imasara, Playguide et Browsegames `[V]`.
 - Charges : deux quarts d'arène (TheGamer, Playguide) ; message en jeu (CGW, TheGamer). Quarts opposés : déduit du tracé symétrique `[?]`, seulement dans le schéma.
 - Trois cercles successifs sous des joueurs après les charges (Imasara, CGW). Seconde série avec la moitié : CGW, Imasara.
 - Anneaux : cercle, anneau, grand anneau (TheGamer, Imasara, Browsegames, feuille Action). Deux foyers opposés (CGW).
-- Gros coup en zone autour du tank visé : CGW, feuille Action.
+- Gros coup en cône devant l'émissaire : CGW, feuille Action (portée 13).
+- Retour au centre pour le dernier anneau : Browsegames `[R]`, cohérent avec les tailles des anneaux. Distance entre les deux foyers : non lue.
 
 ## aglae-rhalgr
 
 Recoupé par CGW, TheGamer et Imasara au moins `[V]`, sauf mention contraire.
 
-- Anneau frappé, même couleur : toutes les sources. PCGamesN conseille aussi la couleur opposée.
-- Comète brisée : abri sous la marque (toutes les sources). Seconde fois, avec deux anneaux : le CGW dit que la comète est toujours brisée ; TheGamer, Imasara, Kamigame, Playguide et Browsegames décrivent les deux cas : suivis.
+- Anneau frappé, même couleur : tous les guides. PCGamesN conseille aussi la couleur opposée.
+- Comète brisée : abri sous la marque (CGW, TheGamer, Imasara, Kamigame, Playguide, Browsegames, Nyacchi). Seconde fois, avec deux anneaux : le CGW dit que la comète est toujours brisée ; TheGamer, Imasara, Kamigame, Playguide et Browsegames décrivent les deux cas : suivis.
 - Cercles sur des joueurs après coup : trois (Imasara), huit (Browsegames) ; la fiche ne donne pas de nombre.
-- Poussée : doigts repliés (Imasara, Ranbu) ; flèches vertes (toutes). Boules violettes : tous les doigts sauf un (TheGamer), certains (CGW) : la fiche dit « certains ».
+- Poussée : doigts repliés (Imasara, Ranbu) ; flèches vertes (CGW, TheGamer, Imasara, Nyacchi, Ranbu). Boules violettes : tous les doigts sauf un (TheGamer), certains (CGW) : la fiche dit « certains ».
 - Cercles pendant les cônes : Imasara, TheGamer, Browsegames.
 
 ## aglae-lions
@@ -147,25 +150,26 @@ Recoupé par CGW, TheGamer et Imasara au moins `[V]`, sauf mention contraire.
 CGW, TheGamer, Imasara, Browsegames `[V]`.
 
 - Ordre par les points ; lion en cercle, lionne en anneau (CGW, Browsegames). Lion d'abord : CGW, Nyacchi.
-- Un tank par lion : bon sens, appuyé par Browsegames `[R]`.
+- Attaques du survivant : CGW, recoupé par la feuille Action (29376 cercle, 29377 anneau).
+- Un tank par lion : Browsegames `[R]`, non repris.
 
 ## aglae-azeyma
 
 Recoupé par CGW, TheGamer et Imasara au moins `[V]`, sauf mention contraire.
 
-- Mirages et boules : se mettre aux pieds d'un mirage (TheGamer, Kamigame, Nyacchi, PCGamesN) ; prudence plus tard, directions moins simples (Imasara).
+- Mirages et boules : se mettre aux pieds d'un mirage (TheGamer, Kamigame, Nyacchi), ou derrière lui (PCGamesN) ; prudence plus tard, directions moins simples (Imasara).
 - Éventails : quatre ou cinq quarts de tour (Imasara, TheGamer) ; toujours quatre d'après Browsegames : écarté. Rester au centre : TheGamer, Imasara, Kamigame, Playguide. TheGamer dit que le second passage prend l'autre nombre `[R]`, non repris.
-- Retourné rayonnant : sûr derrière (toutes). Message sur des flammes à ses pieds : CGW.
+- Retourné rayonnant : sûr derrière (TheGamer, Imasara, Kamigame, Playguide, Browsegames, Nyacchi). Message sur des flammes à ses pieds : CGW.
 - Croix : deux mirages, leur quart est sûr (Imasara, TheGamer, Nyacchi, Ranbu) ; trois, un seul quart (CGW, Imasara, TheGamer).
 - Triangle : du milieu d'un côté vers la pointe d'en face (Imasara, TheGamer, Playguide, Browsegames, Nyacchi). Deux poussées sur trois annulables : CGW `[R]`.
 - Aurore : se placer à la troisième série, puis à la première : Kamigame, Nyacchi ; TheGamer et Imasara reviennent aussi là où les premières ont éclaté.
-- Crépuscule : à l'opposé (toutes).
+- Crépuscule : à l'opposé (CGW, TheGamer, Imasara, Kamigame, Playguide).
 
 ## aglae-naldthal
 
 Recoupé par CGW, TheGamer et Imasara au moins `[V]`, sauf mention contraire.
 
-- Nald orange, Thal bleu ; fond de l'arène (toutes) ; ailes (Imasara, Nyacchi). Changement en cours d'annonce (toutes), environ 3 secondes avant (Playguide) `[R]`. Ranbu inverse les couleurs d'une attaque : écarté.
+- Nald orange, Thal bleu ; fond de l'arène (CGW, TheGamer, Imasara, Kamigame, Playguide, Browsegames) ; ailes (Imasara, Nyacchi). Changement en cours d'annonce (CGW, TheGamer, Imasara, Kamigame, Playguide, Browsegames), environ 3 secondes avant (Playguide) `[R]`. Ranbu inverse les couleurs d'une attaque : écarté.
 - Calcination : aller du côté de la couleur inactive (Imasara, Playguide, PCGamesN).
 - Enfer de feu : se fier à la lueur (TheGamer, Imasara, Nyacchi, Playguide).
 - Jugement céleste : cônes à part, partage ensemble (TheGamer, Imasara, Kamigame).
