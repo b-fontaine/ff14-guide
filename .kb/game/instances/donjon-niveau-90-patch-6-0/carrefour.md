@@ -22,7 +22,7 @@ L'Issue aux Impasses (*The Dead Ends*, `SPOILER` par son nom) est un donjon de l
 - Faisable sans autres joueurs, avec les Renforts `[O]` ou l'Adjuration `[V]`. Dans ce cas, après un K.O. contre un boss, l'essai suivant donne un effet qui évite un K.O. (jusqu'à cinq) `[O]`.
 - Il est dans la mission aléatoire « donjons avancés » `[O]`.
 - Boss, dans l'ordre : Grébuloff en stade terminal (*Caustic Grebuloff*) `SPOILER`, Pacificateur (*Peacekeeper*) `SPOILER`, Ra-la `SPOILER` `[O]`.
-- Premier boss : des nuages avancent avec le vent ; placez-vous du côté d'où il vient `[V]`.
+- Premier boss : des nuages avancent avec le vent ; placez-vous dans un trou entre eux `[V]`, plutôt du côté d'où il vient `[R]`.
 - Deuxième boss : ni sous lui, ni au bord, et tournez avec ses grands cercles `[V]`.
 - Dernier boss : mettez-vous derrière un papillon, du côté de l'aile qui ne brille pas `[V]`. Glas (*Doom*) disparaît quand les points de vie sont au maximum `[O]`.
 - Équipement obtenu : accessoires de niveau d'objet 560 `[O]`.
