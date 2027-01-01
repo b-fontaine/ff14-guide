@@ -1,0 +1,414 @@
+# Poids lourds-légers CCA - match 3 (AAC Cruiserweight M3) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-legers-3.md (match3-noms, match3-notes, match3-normal, match3-sadique).
+# Spoilers : le nom du boss dévoile l'histoire, il est masqué (`revelateur`). La quête du match n'est pas nommée, les
+# plantes non plus (leur nom français contient celui du boss), et deux attaques non plus : leur nom est celui d'un ancien adversaire.
+# Trois arènes, trois cartes du même territoire : x6r7/01, /02 et /03. Limite du format : une seule `salle` par boss. C'est la
+# première arène, le carré clair de x6r7/01 (x et y de 46.1 à 53.9 : 40 unités du jeu de côté). Seules les phases qui s'y
+# jouent ont un schéma.
+# Avec le recadrage (x 50, y 50, côté 9), 1 unité = 2,17 % du recadrage ; les bords du carré sont à 6.6 et 93.4.
+# La taille des zones vient de la feuille Action et du relevé bossmod. Les places des joueurs sont indicatives.
+brouillon: true
+slug: arcadion-poids-lourds-legers-3
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1023
+    deblocage:
+      - texte: "Il faut avoir fini en normal le premier palier de l'Arcadion (un palier est un groupe de quatre combats), celui des poids mi-lourds. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-noms"
+      - {quete: 70825}
+      - texte: "Battez ensuite les matchs 1 et 2 de ce palier, puis reparlez à Yaana, dans les Locaux de la Société de l'Arcadion : sa quête suivante ouvre le match 3. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-noms"
+    boss:
+      - id: boss
+        nom: {fr: "Brute Bombinator", en: "Brute Abombinator"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "La plateforme"
+            phases: [n-impact, n-massue, n-epee, n-spores, n-epineux, n-plantes, n-petrification, n-cameras]
+          - titre: "La deuxième arène, entre les murs"
+            phases: [n-projection, n-murs, n-regard, n-etincelle, n-nuage, n-explongeon]
+          - titre: "La dernière arène"
+            phases: [n-jumelles, n-lariat, n-plongeon, n-petrification-2, n-variante]
+
+  sadique:
+    mission: 1024
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds-légers en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-noms"
+      - texte: "Depuis le patch 7.38, on entre directement dans le match de son choix : les matchs 1 et 2 en sadique ne sont plus un passage obligé. Il n'y a plus de limite de butin par semaine."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-notes"
+      - texte: "Depuis le patch 7.4, l'inscription passe par l'outil de mission (Duty Finder), et non plus par l'outil de raid. Pour ce combat, mieux vaut venir avec un groupe de huit déjà formé."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Brute Bombinator", en: "Brute Abombinator"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "La plateforme"
+            phases: [s-groupe, s-balayage, s-graines, s-ensevelissement, s-plantes, s-epineux]
+          - titre: "La deuxième arène, entre les murs"
+            phases: [s-murs, s-lien, s-trois-liens, s-dissemination]
+          - titre: "La dernière arène"
+            phases: [s-jumelles, s-tour, s-quatre-liens, s-abri, s-graines-2, s-melange, s-limite]
+
+phases:
+  n-impact:
+    titre: "Les dégâts en plusieurs coups"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Impact brutal (Brutal Impact) touche tout le groupe, trois fois de suite au début, puis six et huit fois plus tard dans le combat. Impossible à esquiver : réduisez les dégâts. Restez loin du vide : on peut tomber de la plateforme, et la chute tue.", court: "Dégâts sur tous ; loin du vide"}
+      soin: {long: "Impact brutal (Brutal Impact) touche tout le groupe, trois fois de suite au début, puis six et huit fois plus tard dans le combat. Impossible à esquiver : soignez pendant toute la série. Restez loin du vide : on peut tomber de la plateforme, et la chute tue.", court: "Dégâts sur tous : soignez chaque coup"}
+      dps: {long: "Impact brutal (Brutal Impact) touche tout le groupe, trois fois de suite au début, puis six et huit fois plus tard dans le combat. Impossible à esquiver ; les soigneurs s'en occupent. Restez loin du vide : on peut tomber de la plateforme, et la chute tue.", court: "Dégâts sur tous ; loin du vide"}
+
+  n-massue:
+    titre: "La massue : éloignez-vous"
+    quand: "Après Massue de pierre"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 26}
+      roles: {tank: [[46, 16], [54, 16]], soin: [[42, 84], [58, 84]], dps: [[20, 62], [30, 78], [70, 78], [80, 62]]}
+    consignes:
+      tank: {long: "Le boss fait apparaître une arme et ne s'en sert que plus tard : regardez sa main. Massue de pierre (Stoneringer: The Bludgeoning) : au Swing brutal (Brutish Swing) suivant, il frappe un grand cercle autour de lui. Éloignez-vous. Aussitôt après, un coup lourd vise un tank et se partage à deux : restez collés l'un à l'autre, loin du groupe, avec une réduction de dégâts.", court: "Loin du boss, les 2 tanks ensemble"}
+      soin: {long: "Le boss fait apparaître une arme et ne s'en sert que plus tard : regardez sa main. Massue de pierre (Stoneringer: The Bludgeoning) : au Swing brutal (Brutish Swing) suivant, il frappe un grand cercle autour de lui. Éloignez-vous. Aussitôt après, les deux tanks partagent un coup lourd : n'allez pas dans leur cercle, puis remontez leur vie.", court: "Loin du boss et des tanks"}
+      dps: {long: "Le boss fait apparaître une arme et ne s'en sert que plus tard : regardez sa main. Massue de pierre (Stoneringer: The Bludgeoning) : au Swing brutal (Brutish Swing) suivant, il frappe un grand cercle autour de lui. Éloignez-vous. Aussitôt après, les deux tanks partagent un coup lourd : n'allez pas dans leur cercle.", court: "Loin du boss et des tanks"}
+
+  n-epee:
+    titre: "L'épée : collez-vous au boss"
+    quand: "Après Épée de pierre"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 70}
+      roles: {tank: [[45, 37], [55, 37]], soin: [[45.9, 64.4], [54.1, 64.4]], dps: [[35.2, 52.6], [38.9, 60], [61.1, 60], [64.8, 52.6]]}
+    consignes:
+      tank: {long: "Épée de pierre (Stoneringer: The Stabbing) : au Swing brutal (Brutish Swing) suivant, tout est frappé sauf un petit disque autour du boss. Collez-vous à lui. Le coup lourd à partager entre tanks suit aussitôt : tenez-vous à deux devant le boss, le groupe derrière lui.", court: "Collés au boss, tanks devant à deux"}
+      soin: {long: "Épée de pierre (Stoneringer: The Stabbing) : au Swing brutal (Brutish Swing) suivant, tout est frappé sauf un petit disque autour du boss. Collez-vous à lui, du côté opposé aux tanks : ils partagent aussitôt un coup lourd, à soigner ensuite.", court: "Collés au boss, loin des tanks"}
+      dps: {long: "Épée de pierre (Stoneringer: The Stabbing) : au Swing brutal (Brutish Swing) suivant, tout est frappé sauf un petit disque autour du boss. Collez-vous à lui, du côté opposé aux tanks, qui partagent aussitôt un coup lourd.", court: "Collés au boss, loin des tanks"}
+
+  n-spores:
+    titre: "Les cercles qui poussent"
+    quand: "Sac de spores"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Sac de spores (Spore Sac) : quatre cercles explosent sur la plateforme. Deux tiges partent ensuite de chacun, et un cercle explose au bout de chaque tige. Il reste deux places sûres au milieu et deux dans des coins : allez au milieu, tous au même endroit, car un coup à partager suit. Ne vous réfugiez pas dans un des quatre premiers cercles : d'après deux guides, ils explosent encore.", court: "Tous dans la même place sûre, au milieu"}
+
+  n-epineux:
+    titre: "À partager, puis huit cônes"
+    quand: "Juste après les cercles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 70}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 30, rayon: 70}
+      surs: [{x: 62.6, y: 19.5, r: 4}]
+      fleches: [[52, 45, 61, 24]]
+    consignes:
+      tous: {long: "Impact épineux (Pulp Smash) marque un joueur : mettez-vous tous sur lui pour partager le coup. Le boss lui saute dessus. Écartez-vous aussitôt : un cercle rouge couvre le point d'impact et huit cônes fins en partent. Glissez-vous entre deux cônes, hors du cercle. Schéma : exemple, l'étoile peut être tournée autrement.", court: "Partagez, puis entre deux cônes"}
+
+  n-plantes:
+    titre: "Quatre plantes à faire taire"
+    quand: "Après les cônes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Quatre plantes sortent des cercles du début. Rassemblez-les pour que le groupe les frappe ensemble. Trois préparent une grande croix, Bourrasque croisée (Crossing Crosswinds) ; une seule prépare un anneau bien plus gênant, Bourrasque circulaire (Winding Wildwinds). Coupez celle-là d'abord, avec Interjection (Interject). Ne vous éloignez pas des plantes vaincues : leurs corps vont servir.", court: "Regroupez ; interrompez l'anneau"}
+      soin: {long: "Quatre plantes sortent des cercles du début. Trois préparent une grande croix, Bourrasque croisée (Crossing Crosswinds) ; une seule prépare un anneau bien plus gênant, Bourrasque circulaire (Winding Wildwinds). Frappez-les si vos soins le permettent, et évitez ce qui n'a pas été interrompu. S'il reste une seule plante : anneau, collez-vous à elle ; croix, mettez-vous en diagonale. S'il en reste plusieurs, il n'y a parfois aucun abri : elles doivent tomber. Ne vous éloignez pas des plantes vaincues : leurs corps vont servir.", court: "Évitez croix et anneau"}
+      dps: {long: "Quatre plantes sortent des cercles du début : éliminez-les vite, avec vos attaques de zone. Trois préparent une grande croix, Bourrasque croisée (Crossing Crosswinds) ; une seule prépare un anneau bien plus gênant, Bourrasque circulaire (Winding Wildwinds). Visez celle-là d'abord ; barde, machiniste et danseur peuvent l'interrompre avec Écorche-tête (Head Graze). S'il reste une seule plante : anneau, collez-vous à elle ; croix, mettez-vous en diagonale. S'il en reste plusieurs, il n'y a parfois aucun abri : elles doivent tomber. Leurs corps vont servir : ne vous en éloignez pas.", court: "Tout sur les plantes, l'anneau d'abord"}
+
+  n-petrification:
+    titre: "Cachez-vous derrière une plante"
+    quand: "Vague de pétrification"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Vague de pétrification (Quarry Swamp) part du boss et change en pierre tous ceux qu'il peut voir. Se retourner ne suffit pas : mettez une plante, debout ou vaincue, entre le boss et vous. Un joueur pétrifié tombe au moindre dégât.", court: "Une plante entre le boss et vous"}
+
+  n-cameras:
+    titre: "Trois chutes, l'une après l'autre"
+    quand: "Après la pétrification, puis l'arme"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Trois objets tombent près des bords, l'un après l'autre, en triangle : plus on est près, plus on a mal. Attendez près du troisième repère, loin du premier. Dès que le premier est tombé, filez vers sa place, en vous éloignant du deuxième. Le boss a déjà préparé une nouvelle arme : lisez-la pour le Swing brutal (Brutish Swing) qui suit, encore avec le coup lourd partagé entre les tanks.", court: "Du 3e repère vers le 1er ; lisez l'arme"}
+
+  n-projection:
+    titre: "Projetés vers le nord"
+    quand: "Fin de la première arène, après l'arme"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 11, r: 5}]
+      fleches: [[50, 20, 50, 7]]
+    consignes:
+      tous: {long: "Après une longue incantation, le boss projette tout le groupe hors de la plateforme, et blesse. Une seule direction vous sauve : le nord, où se trouve la deuxième arène. Placez-vous au milieu du bord nord avant la fin de l'incantation. Partout ailleurs, c'est la chute.", court: "Au milieu du bord nord"}
+
+  n-murs:
+    titre: "Le boss saute de mur en mur"
+    quand: "Dans la deuxième arène"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "L'arène est un long rectangle, avec trois murs autour où le boss s'accroche : un au nord, un au nord-est, un au sud-ouest. L'arme se lit comme avant, mais la zone part du mur où il se tient : massue, loin de ce mur ; épée, tout près. Au Swing brutal (Brutish Swing), cherchez une liane tendue vers un autre mur : il y saute avant de frapper, donc c'est ce mur-là qui compte. Ne foncez pas sur lui avec une compétence de charge près du bord, vous tomberiez. Plus de coup lourd sur les tanks ici.", court: "Suivez la liane ; lisez l'arme"}
+
+  n-regard:
+    titre: "Une ligne, et un cercle sur chacun"
+    quand: "Juste après un saut de mur"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Regard brutal (Glower Power) frappe une large ligne droite devant le boss, d'un bout à l'autre de l'arène, pendant qu'un cercle se pose sur chaque joueur. Quittez l'axe du boss et écartez-vous les uns des autres, de chaque côté de la ligne.", court: "Hors de l'axe, écartez-vous"}
+
+  n-etincelle:
+    titre: "L'explosion sur un tank"
+    quand: "Après le premier Regard brutal"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Étincelle brutale (Abominable Blink) marque un des deux tanks : plus on est près de lui, plus on a mal. Marqué : partez dans un coin, loin de tout le monde, avec une réduction de dégâts. Pas marqué : restez avec le groupe. Règne des épines (Revenge of the Vines) touche ensuite tout le monde.", court: "Marqué : dans un coin, seul"}
+      soin: {long: "Étincelle brutale (Abominable Blink) marque un tank : plus on est près de lui, plus on a mal. Éloignez-vous de lui et soignez-le. Règne des épines (Revenge of the Vines) touche ensuite tout le groupe : soignez.", court: "Loin du tank marqué, puis soignez"}
+      dps: {long: "Étincelle brutale (Abominable Blink) marque un tank : plus on est près de lui, plus on a mal. Éloignez-vous de lui. Règne des épines (Revenge of the Vines) touche ensuite tout le groupe.", court: "Loin du tank marqué"}
+
+  n-nuage:
+    titre: "Trois vagues de cercles, puis l'épée"
+    quand: "Après Règne des épines"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Le boss prépare l'épée, puis Nuage de spores (Sporesplosion) couvre le sol de cercles en trois vagues : attendez dans un cercle de la dernière et passez là où la première vient d'exploser. En même temps, une liane désigne le mur suivant : esquivez en vous rapprochant de lui, car l'épée ne laisse de place que tout près. Regard brutal (Glower Power) suit aussitôt : écartez-vous.", court: "Esquivez vers le mur à la liane"}
+
+  n-explongeon:
+    titre: "Le sol cède"
+    quand: "Fin de la deuxième arène"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Explongeon (Powerslam) blesse lourdement tout le groupe et casse le sol : tout le monde tombe dans la dernière arène, c'est prévu. Réduisez les dégâts.", court: "Gros dégâts sur tous : réduisez"}
+      soin: {long: "Explongeon (Powerslam) blesse lourdement tout le groupe et casse le sol : tout le monde tombe dans la dernière arène, c'est prévu. Ayez tout le monde en pleine forme avant, et soignez dès l'arrivée.", court: "Gros dégâts sur tous : soignez"}
+      dps: {long: "Explongeon (Powerslam) blesse lourdement tout le groupe et casse le sol : tout le monde tombe dans la dernière arène, c'est prévu. Au corps à corps, Restreinte (Feint) réduit ces dégâts.", court: "Gros dégâts sur tous"}
+
+  n-jumelles:
+    titre: "Deux armes : celle qui brille"
+    quand: "Dans la troisième arène"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Arène carrée, sans vide, mais le tour est en feu : restez à l'intérieur. Armes de pierre jumelles (Stoneringer 2: Stoneringers) : le boss tient la massue et l'épée. Sac de spores (Spore Sac) revient, avec ses quatre plantes à éliminer entre deux esquives ; une liane désigne un des quatre murs. Au Swing brutal (Brutish Swing), il saute sur ce mur et utilise l'arme qui brille : massue, loin du mur ; épée, tout près. Règne des épines (Revenge of the Vines) touche aussitôt tout le groupe, sans incantation.", court: "L'arme qui brille, le mur à la liane"}
+
+  n-lariat:
+    titre: "La charge d'un côté"
+    quand: "Aussitôt après le saut"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tous: {long: "Lariat épineux (Lashing Lariat) : un bras du boss brille, et il traverse l'arène en balayant tout ce côté, bien au-delà du milieu. Filez de l'autre côté, dans le dernier tiers de l'arène, sans toucher le feu du bord. Il arrive sur le mur d'en face et tend une liane vers un nouveau mur : Swing brutal (Brutish Swing), cette fois avec l'arme qui lui reste. Si la première était l'épée, c'est la massue, et inversement.", court: "Loin du bras qui brille, puis 2e arme"}
+
+  n-plongeon:
+    titre: "La tour du milieu"
+    quand: "Après la deuxième arme"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Plongeon brutal (Slaminator) : une grande tour apparaît au centre, un cercle où il faut se tenir. Entrez-y tous ensemble pour partager le coup, avec une réduction de dégâts.", court: "Tous dans la tour, réduisez"}
+      soin: {long: "Plongeon brutal (Slaminator) : une grande tour apparaît au centre, un cercle où il faut se tenir. Entrez-y tous ensemble pour partager le coup, puis soignez.", court: "Tous dans la tour, puis soignez"}
+      dps: {long: "Plongeon brutal (Slaminator) : une grande tour apparaît au centre, un cercle où il faut se tenir. Entrez-y tous ensemble pour partager le coup.", court: "Tous dans la tour"}
+
+  n-petrification-2:
+    titre: "Encore la pétrification"
+    quand: "Après la tour"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Les plantes sont revenues avec Sac de spores (Spore Sac) : attirez-les et gardez-les groupées. Vague de pétrification (Quarry Swamp) suit la tour : mettez une plante ou son corps entre le boss et vous. Un Impact brutal (Brutal Impact) de six coups tombe juste après, mortel pour qui est resté en pierre.", court: "Derrière une plante, puis 6 coups"}
+      soin: {long: "Les plantes sont revenues avec Sac de spores (Spore Sac). Vague de pétrification (Quarry Swamp) suit la tour : mettez une plante ou son corps entre le boss et vous. Un Impact brutal (Brutal Impact) de six coups tombe juste après, mortel pour qui est resté en pierre : soignez toute la série.", court: "Derrière une plante, puis soignez"}
+      dps: {long: "Les plantes sont revenues avec Sac de spores (Spore Sac) : éliminez-les entre deux esquives. Vague de pétrification (Quarry Swamp) suit la tour : mettez une plante ou son corps entre le boss et vous. Un Impact brutal (Brutal Impact) de six coups tombe juste après, mortel pour qui est resté en pierre.", court: "Derrière une plante, puis 6 coups"}
+
+  n-variante:
+    titre: "La même suite, avec la ligne en plus"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-normal"
+    consignes:
+      tank: {long: "Une seule arme d'abord, comme au début : zone, puis coup lourd à partager entre tanks. Impact épineux (Pulp Smash) : partagez, puis entre deux cônes. Les deux armes reviennent, sans plantes : saut de mur, Regard brutal (Glower Power) où il faut s'écarter, Lariat épineux (Lashing Lariat), deuxième arme avec Règne des épines (Revenge of the Vines), tour au centre. Puis tout recommence, avec un Impact brutal (Brutal Impact) de huit coups.", court: "Arme, écart, bras, 2e arme, tour"}
+      soin: {long: "Une seule arme d'abord, avec le coup lourd des tanks. Impact épineux (Pulp Smash) : partagez, puis entre deux cônes. Les deux armes reviennent, sans plantes : saut de mur, Regard brutal (Glower Power) où il faut s'écarter, Lariat épineux (Lashing Lariat), deuxième arme, tour au centre. Règne des épines (Revenge of the Vines) tombe sans incantation avec la deuxième arme : soignez avant la tour. Puis tout recommence, avec un Impact brutal (Brutal Impact) de huit coups.", court: "Soignez après la 2e arme, avant la tour"}
+      dps: {long: "Une seule arme d'abord, avec le coup lourd des tanks. Impact épineux (Pulp Smash) : partagez, puis entre deux cônes. Les deux armes reviennent, sans plantes : saut de mur, Regard brutal (Glower Power) où il faut s'écarter, Lariat épineux (Lashing Lariat), deuxième arme avec Règne des épines (Revenge of the Vines), tour au centre. Puis tout recommence, avec un Impact brutal (Brutal Impact) de huit coups.", court: "Arme, écart, bras, 2e arme, tour"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Répartissez-vous d'avance en deux équipes de quatre (un tank, un soigneur, deux DPS), et donnez à chacun une place autour du boss, comme les heures d'une horloge. L'ordre des arènes et la lecture des armes sont ceux du normal. Impact brutal (Brutal Impact) commence à six coups et monte à huit. Une esquive ratée affaiblit vos dégâts pendant 30 secondes.", court: "2 équipes de 4, une place chacun"}
+
+  s-balayage:
+    titre: "Arme, puis tanks près ou loin"
+    quand: "Quatre fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Arme de pierre (Stoneringer) : massue, éloignez-vous ; épée, collez-vous. Lisez aussi l'incantation : juste après la zone, un coup lourd frappe, sans repère au sol. Balayage proche (Smash Here) vise le joueur le plus près du boss : les deux tanks s'approchent, le groupe s'éloigne. Balayage éloigné (Smash There) vise le plus loin : les deux tanks s'écartent, le groupe s'approche. Restez côte à côte pour partager. Dans la première arène, un seul tank peut aussi le prendre avec son invulnérabilité ; gardez-la ensuite pour les tours de la fin.", court: "Proche : tanks près. Éloigné : au loin"}
+      soin: {long: "Arme de pierre (Stoneringer) : massue, éloignez-vous ; épée, collez-vous. Lisez aussi l'incantation : juste après la zone, un coup lourd frappe, sans repère au sol. Balayage proche (Smash Here) vise le joueur le plus près du boss : éloignez-vous, les tanks s'approchent. Balayage éloigné (Smash There) vise le plus loin : approchez-vous, les tanks s'écartent.", court: "Proche : éloignez-vous. Éloigné : près"}
+      dps: {long: "Arme de pierre (Stoneringer) : massue, éloignez-vous ; épée, collez-vous. Lisez aussi l'incantation : juste après la zone, un coup lourd frappe, sans repère au sol. Balayage proche (Smash Here) vise le joueur le plus près du boss : éloignez-vous, les tanks s'approchent. Balayage éloigné (Smash There) vise le plus loin : approchez-vous, les tanks s'écartent.", court: "Proche : éloignez-vous. Éloigné : près"}
+
+  s-graines:
+    titre: "Graines à poser, cercles qui suivent"
+    quand: "Après Sac de spores"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Éparpillement des graines (Sinister Seeds) sépare le groupe : tanks et corps à corps près du boss, soigneurs et distance au loin. Une moitié, au hasard, porte un repère : chacun pose sa graine à sa place fixe, et des lignes en partent dans huit directions. L'autre moitié est suivie par quatre cercles : suivez le trajet convenu en les déposant à la file, loin des graines. Ne revenez pas dessus.", court: "Repère : place fixe. Sinon : avancez"}
+
+  s-ensevelissement:
+    titre: "Deux groupes de quatre"
+    quand: "Dès que les graines sont posées"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Ensevelissement (Impact) tombe sur les deux soigneurs, sans repère : un groupe de quatre sur chacun, à l'écart des lignes. L'endroit dépend des graines et de la méthode du groupe. Dès le coup partagé, éloignez-vous des cercles déposés plus tôt : ils explosent en bien plus grand. Allez alors chercher les quatre plantes.", court: "4 par soigneur, puis fuyez les cercles"}
+      soin: {long: "Ensevelissement (Impact) tombe sur vous et sur l'autre soigneur, sans repère : un groupe de quatre sur chacun, à l'écart des lignes. L'endroit dépend des graines et de la méthode du groupe. Gardez vos distances avec l'autre groupe : un coup rend plus vulnérable au suivant. Dès le coup partagé, éloignez-vous des cercles déposés plus tôt : ils explosent en bien plus grand.", court: "4 par soigneur, puis fuyez les cercles"}
+      dps: {long: "Ensevelissement (Impact) tombe sur les deux soigneurs, sans repère : un groupe de quatre sur chacun, à l'écart des lignes. L'endroit dépend des graines et de la méthode du groupe. Dès le coup partagé, éloignez-vous des cercles déposés plus tôt : ils explosent en bien plus grand.", court: "4 par soigneur, puis fuyez les cercles"}
+
+  s-plantes:
+    titre: "Deux anneaux à interrompre"
+    quand: "Juste après les graines"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Quatre plantes : deux préparent l'anneau Bourrasque circulaire (Winding Wildwinds), deux la croix Bourrasque croisée (Crossing Crosswinds). Chaque tank interrompt un anneau avec Interjection (Interject), sans viser le même. Regroupez-les pour que le groupe les élimine avant Grande tempête de vent (Hurricane Force), qui met fin au combat. Cachez-vous ensuite derrière elles pour Vague de pétrification (Quarry Swamp).", court: "Un anneau interrompu par tank"}
+      soin: {long: "Quatre plantes : deux préparent l'anneau Bourrasque circulaire (Winding Wildwinds), deux la croix Bourrasque croisée (Crossing Crosswinds). Les tanks coupent les anneaux ; évitez les croix. Elles doivent tomber avant Grande tempête de vent (Hurricane Force), qui met fin au combat. Cachez-vous ensuite derrière elles pour Vague de pétrification (Quarry Swamp), puis soignez les trois chutes.", court: "Évitez les croix, puis cachez-vous"}
+      dps: {long: "Quatre plantes : deux préparent l'anneau Bourrasque circulaire (Winding Wildwinds), deux la croix Bourrasque croisée (Crossing Crosswinds). Les tanks coupent les anneaux ; à distance physique, Écorche-tête (Head Graze) rattrape un oubli. Éliminez-les avant Grande tempête de vent (Hurricane Force), qui met fin au combat. Cachez-vous ensuite derrière elles pour Vague de pétrification (Quarry Swamp).", court: "Plantes vaincues avant la tempête"}
+
+  s-epineux:
+    titre: "À partager, puis chacun son cône"
+    quand: "Après les trois chutes et le balayage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Les trois chutes se passent comme en normal, avec une arme et un balayage à la fin. Impact épineux (Pulp Smash) vise ensuite un soigneur : partagez à huit, puis partez aussitôt chacun à votre place d'horloge, hors du petit cercle. Un cône part vers chaque joueur : deux cônes ne doivent pas se recouvrir. Prenez tous le même repère, le nord de la carte ou le regard du boss. Le boss projette ensuite tout le groupe : placez-vous au milieu du bord nord.", court: "Partagez, puis chacun sa direction"}
+
+  s-murs:
+    titre: "Mur, ligne, épines"
+    quand: "Trois fois dans la deuxième arène"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "La même suite revient trois fois. Le boss prépare une arme, saute sur le mur à la liane et frappe : près pour l'épée, loin pour la massue. Aussitôt, Regard brutal (Glower Power) : chacun à sa place, de part et d'autre de la ligne, car rien ne dessine les cercles portés par les joueurs. Puis Règne des épines (Revenge of the Vines) blesse lourdement tout le groupe. L'arme est parfois préparée longtemps à l'avance : retenez-la ou regardez sa main.", court: "Arme, écart, puis gros dégâts"}
+
+  s-lien:
+    titre: "Attaché par une ronce"
+    quand: "Mise à mort épineuse"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Mise à mort épineuse (Thorny Deathmatch) attache au boss le tank qu'il vise : plus le lien est long, plus il blesse, jusqu'à tuer. Étincelle brutale (Abominable Blink) marque ensuite un des deux tanks. Si c'est le tank attaché, l'autre utilise Provocation (Provoke) pour prendre le lien. Le tank marqué va dans le coin ; l'autre reste près du boss.", court: "Lien court ; marqué, dans le coin"}
+      soin: {long: "Mise à mort épineuse (Thorny Deathmatch) attache un tank au boss : le lien le blesse en continu. Étincelle brutale (Abominable Blink) marque ensuite un tank, qui part dans un coin. Restez au milieu du bord, à portée de mêlée du boss, et soignez les deux.", court: "Loin du tank marqué ; soignez les 2"}
+      dps: {long: "Mise à mort épineuse (Thorny Deathmatch) attache un tank au boss. Étincelle brutale (Abominable Blink) marque ensuite un tank, qui part dans un coin. Restez au milieu du bord, à portée de mêlée du boss.", court: "Loin du tank marqué"}
+
+  s-trois-liens:
+    titre: "Trois joueurs attachés"
+    quand: "Après le nuage de spores"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Nuage de spores (Sporesplosion) se passe comme en normal, puis vient la suite mur, ligne, épines décrite plus haut. Puis Mise à mort épineuse gigantesque (Demolition Deathmatch) : le tank visé est attaché au boss, et deux autres joueurs à des murs. Étincelle brutale (Abominable Blink) suit : le tank marqué va dans le coin, avec une réduction de dégâts. S'il est aussi attaché, l'autre prend le lien avec Provocation (Provoke).", court: "Étincelle dans le coin, lien court"}
+      soin: {long: "Nuage de spores (Sporesplosion) se passe comme en normal, puis vient la suite mur, ligne, épines décrite plus haut. Puis Mise à mort épineuse gigantesque (Demolition Deathmatch) : un tank est attaché au boss, et deux autres joueurs, convenus d'avance, à des murs. Le lien s'échange tant qu'il n'est pas devenu une ronce, plus après. Attaché : restez du côté de votre mur. Étincelle brutale (Abominable Blink) suit : éloignez-vous du tank marqué, sans trop tendre votre lien.", court: "Attaché : restez près de votre mur"}
+      dps: {long: "Nuage de spores (Sporesplosion) se passe comme en normal, puis vient la suite mur, ligne, épines décrite plus haut. Puis Mise à mort épineuse gigantesque (Demolition Deathmatch) : un tank est attaché au boss, et deux autres joueurs, souvent à distance, à des murs. Le lien s'échange tant qu'il n'est pas devenu une ronce, plus après. Attaché : restez du côté de votre mur. Étincelle brutale (Abominable Blink) suit : éloignez-vous du tank marqué, sans trop tendre votre lien.", court: "Attaché : restez près de votre mur"}
+
+  s-dissemination:
+    titre: "Les graines, deux par deux"
+    quand: "Pendant les trois liens"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Dissémination de graines (Strange Seeds) : quatre fois de suite, deux joueurs sont marqués, un DPS et un tank ou soigneur. Chacun pose sa graine à une place apprise d'avance ; huit lignes en partent, et les autres les évitent. Attaché : restez près de votre mur. Plusieurs méthodes existent : suivez celle de votre groupe. Pour finir, Grosse graine (Killer Seeds) marque soit les quatre DPS, soit les tanks et les soigneurs : partagez par paires, un marqué et un non marqué, puis évitez les lignes. Une dernière suite mur, ligne, épines, et Explongeon (Powerslam) casse le sol.", court: "Graine à sa place, puis par paires"}
+
+  s-jumelles:
+    titre: "Deux armes, et la charge entre les deux"
+    quand: "Au début de la troisième arène"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Le bord tue. Comme en normal, mais plus vite. D'abord l'arme qui brille, sur le mur à la liane, et Règne des épines (Revenge of the Vines). Puis Lariat épineux (Lashing Lariat) : l'arme utilisée a disparu, filez du côté du bras qui tient encore l'autre. Enfin la seconde arme, sur un mur voisin.", court: "Lariat : côté du bras encore armé"}
+
+  s-tour:
+    titre: "La ligne, puis la tour"
+    quand: "Aussitôt après la seconde arme"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Regard brutal (Glower Power) part tout de suite : hors de l'axe, chacun à sa place. Plongeon brutal (Slaminator) pose ensuite une tour au centre : en général, un tank la prend seul, avec son invulnérabilité. L'autre garde la sienne pour la seconde tour du combat.", court: "Écart, puis un tank seul dans la tour"}
+      soin: {long: "Regard brutal (Glower Power) part tout de suite : hors de l'axe, chacun à sa place. Plongeon brutal (Slaminator) pose ensuite une tour au centre : en général, un tank la prend seul, avec son invulnérabilité. Sinon, entrez-y avec le groupe.", court: "Écart ; la tour est pour un tank"}
+      dps: {long: "Regard brutal (Glower Power) part tout de suite : hors de l'axe, chacun à sa place. Au corps à corps, rejoignez tôt la vôtre. Plongeon brutal (Slaminator) pose ensuite une tour au centre : en général, un tank la prend seul, avec son invulnérabilité. Sinon, entrez-y avec le groupe.", court: "Écart ; la tour est pour un tank"}
+
+  s-quatre-liens:
+    titre: "Quatre liens et quatre paires"
+    quand: "Après la première tour et un balayage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Mise à mort épineuse emprisonnée (Debris Deathmatch) : un lien part de chaque mur vers les soigneurs et les DPS à distance ; ne les prenez pas. Évitez Sac de spores (Spore Sac), puis partagez Grosse graine (Killer Seeds) par paires, une par côté de l'arène, et évitez les lignes.", court: "Pas de lien ; par paires sur les côtés"}
+      soin: {long: "Mise à mort épineuse emprisonnée (Debris Deathmatch) : un lien part de chaque mur ; les deux soigneurs et les deux DPS à distance en prennent un chacun. Longez le bord pour garder le lien court : trop tendu, il tue. Évitez Sac de spores (Spore Sac), puis partagez Grosse graine (Killer Seeds) par paires, une par côté de l'arène. Évitez ensuite les lignes, sans trop tendre les liens.", court: "Un lien chacun ; longez votre mur"}
+      dps: {long: "Mise à mort épineuse emprisonnée (Debris Deathmatch) : un lien part de chaque mur ; les deux DPS à distance et les deux soigneurs en prennent un chacun, pas le corps à corps. Attaché : longez le bord, car un lien trop tendu tue. Évitez Sac de spores (Spore Sac), puis partagez Grosse graine (Killer Seeds) par paires, une par côté de l'arène. Évitez ensuite les lignes, sans trop tendre les liens.", court: "Liens : à distance. Puis par paires"}
+
+  s-abri:
+    titre: "Les plantes comme abri"
+    quand: "Pendant les quatre liens"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Prenez les quatre plantes, deux chacun, et placez-les pour que le groupe puisse s'y cacher. Inutile de les achever : Vague de pétrification (Quarry Swamp) les change en pierre, et un coup suffit ensuite. Cachez-vous derrière elles, vous aussi.", court: "2 plantes chacun, ne les tuez pas"}
+      soin: {long: "Les tanks placent les quatre plantes. Cachez-vous derrière l'une d'elles pour Vague de pétrification (Quarry Swamp), sans trop vous éloigner de votre mur : le lien tient toujours.", court: "Derrière une plante, lien court"}
+      dps: {long: "Les tanks placent les quatre plantes : ne les attaquez pas. Cachez-vous derrière l'une d'elles pour Vague de pétrification (Quarry Swamp), qui les change en pierre ; un coup suffit ensuite à les achever. Attaché : restez près de votre mur.", court: "Derrière une plante, puis achevez-la"}
+
+  s-graines-2:
+    titre: "Les graines, toujours attachés"
+    quand: "Après la pétrification"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Éparpillement des graines (Sinister Seeds) revient, et les liens tiennent encore. Tanks et corps à corps se regroupent au nord-ouest. S'ils reçoivent les graines, ils les posent un peu à l'intérieur des coins ; si ce sont les soigneurs et la distance, tout au bord, au milieu de chaque côté. Les autres déposent leurs cercles en tournant. Les liens tombent alors : rejoignez tous le centre (graines en mêlée) ou le sud-ouest (graines au loin), loin des cercles déposés, qui explosent en plus grand. Impact épineux (Pulp Smash) et Impact brutal (Brutal Impact) suivent.", court: "Mêlée : centre. Distance : sud-ouest"}
+
+  s-melange:
+    titre: "Graines et deux armes à la fois"
+    quand: "Dernière grande attaque"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Les deux armes reviennent, avec Dissémination de graines (Strange Seeds). Quatre joueurs, les DPS ou les tanks et soigneurs, posent une graine vers les coins, un peu à l'intérieur. Évitez les lignes et l'arme qui brille, puis Lariat épineux (Lashing Lariat). Les quatre autres posent la leur, et la seconde arme frappe. La tour du centre termine : l'autre tank la prend, avec son invulnérabilité.", court: "4 graines, arme, bras, 4 graines, arme"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Vers la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Un dernier balayage sur les tanks, un Impact brutal (Brutal Impact) de huit coups, puis une dernière longue incantation : si elle se termine, tout le groupe tombe. Le boss doit être vaincu avant, après un peu plus de onze minutes d'après un guide. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.5, actif dès le début du combat, rend cette limite plus facile à tenir.", court: "Boss vaincu avant la fin du sort"}

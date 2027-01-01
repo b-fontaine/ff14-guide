@@ -1,0 +1,412 @@
+# Poids lourds-légers CCA - match 2 (AAC Cruiserweight M2) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-legers-2.md (match2-noms, match2-notes, match2-normal, match2-sadique).
+# Carte x6r6/00 (« Ring de l'Inspiration artistique »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le carré clair de la carte va de 45.6 à 54.4 : il comprend le bord dangereux. Le sol praticable fait 40 unités de côté, centré.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage ; le sol praticable va de 10.9 à 89.1.
+# Les rayons viennent de la feuille Action ; le tracé de la rivière et les ponts, d'awgil/ffxiv_bossmod. Les places des joueurs sont indicatives.
+brouillon: true
+slug: arcadion-poids-lourds-legers-2
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1021
+    deblocage:
+      - texte: "Il faut avoir fini les quatre combats du premier palier de l'Arcadion, les poids mi-lourds, en normal. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-noms"
+      - {quete: 70825}
+      - {quete: 70826}
+      - {quete: 70827}
+    boss:
+      - id: sugar-riot
+        nom: {fr: "Sugar Riot", en: "Sugar Riot"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les premiers dessins"
+            phases: [n-averse, n-bombes, n-ailees, n-fleches, n-cible, n-fete, n-revolte]
+          - titre: "Le désert"
+            phases: [n-cactus, n-sables, n-demi-sables]
+          - titre: "Deux dessins à la fois"
+            phases: [n-double]
+          - titre: "La rivière"
+            phases: [n-foudre, n-feu, n-pluie, n-nuage, n-reprise]
+
+  sadique:
+    mission: 1022
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds-légers en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-noms"
+      - texte: "Depuis le patch 7.38, on peut entrer directement dans ce match sans avoir battu le premier en sadique."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-notes"
+      - texte: "Depuis le patch 7.4, l'inscription passe par l'outil de mission (Duty Finder), et non plus par l'outil de raid. Mieux vaut tout de même venir avec un groupe de huit déjà formé."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-notes"
+    boss:
+      - id: sugar-riot
+        nom: {fr: "Sugar Riot", en: "Sugar Riot"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Le début"
+            phases: [s-regles, s-revolte, s-envol, s-collante]
+          - titre: "Le désert"
+            phases: [s-chaleur, s-sables, s-bombes]
+          - titre: "Les quatre vagues d'ennemis"
+            phases: [s-ennemis, s-jabberwocky, s-vagues]
+          - titre: "La rivière"
+            phases: [s-elements, s-orage, s-fete]
+          - titre: "La lave et la fin"
+            phases: [s-lave, s-tours, s-limite]
+
+phases:
+  # --- normal
+  n-averse:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis à chaque changement de décor"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tank: {long: "Averse de mousse (Mousse Mural) touche tout le groupe, sans esquive possible, et remet le ring à neuf s'il avait changé. Réduisez les dégâts si vous le pouvez. Pendant tout le combat, ne touchez pas le bord du ring : il est dangereux.", court: "Dégâts sur tous ; loin du bord"}
+      soin: {long: "Averse de mousse (Mousse Mural) touche tout le groupe, sans esquive possible, et remet le ring à neuf s'il avait changé. Remontez la vie de chacun. Pendant tout le combat, ne touchez pas le bord du ring : il est dangereux.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Averse de mousse (Mousse Mural) touche tout le groupe, sans esquive possible, et remet le ring à neuf s'il avait changé ; les soigneurs s'en occupent. Pendant tout le combat, ne touchez pas le bord du ring : il est dangereux.", court: "Dégâts sur tous ; loin du bord"}
+
+  n-bombes:
+    titre: "Le dessin d'une bombe"
+    quand: "Graffiti simple, le premier"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tous: {long: "Graffiti simple (Single Style) : le boss peint un objet en l'air, et des liens le relient à des marques au sol. Regardez toujours quel objet est dessiné : c'est lui qui dit quoi faire. Une bombe ordinaire : chaque marque reliée devient une bombe et explose sur place, dans un très grand cercle. La zone ne s'affiche qu'au dernier moment : éloignez-vous des marques dès que vous voyez les liens.", court: "Bombe : loin des marques reliées"}
+
+  n-ailees:
+    titre: "Le dessin d'une bombe à ailes"
+    quand: "Graffiti simple, le deuxième"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tous: {long: "Une bombe avec des ailes : les bombes ailées (Heaven Bomb) n'explosent pas où elles sont. Elles sautent droit devant elles, de près de la moitié du ring, et explosent à l'arrivée. C'est donc l'inverse des bombes ordinaires : placez-vous sur une marque ou juste derrière elle, jamais devant.", court: "Bombe ailée : sur la marque ou derrière"}
+
+  n-fleches:
+    titre: "Le dessin d'une flèche"
+    quand: "Graffiti simple, le troisième"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tous: {long: "Une flèche : les marques apparaissent le long de deux côtés du ring, et chacune envoie une flèche tout droit jusqu'en face. Il reste des couloirs libres. Trouvez-en un pour chaque côté et tenez-vous à l'endroit où les deux se croisent.", court: "Flèches : au croisement des trous"}
+
+  n-cible:
+    titre: "Une cible, puis des flèches"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 90, rayon: 55}
+      surs: [{x: 50, y: 22, r: 8}, {x: 50, y: 78, r: 8}]
+      objets: [{x: 50, y: 50, etiquette: "cible"}]
+    consignes:
+      tous: {long: "Une cible : elle se pose au milieu du ring. Le boss dessine ensuite des flèches sur deux côtés opposés, et toutes visent cette cible : elles couvrent deux grands triangles. Quittez le centre et allez vers un côté d'où aucune flèche ne part. Schéma : exemple où les flèches viennent de l'est et de l'ouest.", court: "Cible : du côté sans flèche"}
+
+  n-fete:
+    titre: "Cinq coups à partager"
+    quand: "Après les dessins"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tank: {long: "Fête du flan (Pudding Party) frappe cinq fois de suite un joueur marqué. Mettez-vous tous sur lui jusqu'au dernier coup, avec une réduction de dégâts. Plus tard dans le combat, il y a six coups.", court: "Tous sur le marqué, 5 ou 6 coups"}
+      soin: {long: "Fête du flan (Pudding Party) frappe cinq fois de suite un joueur marqué, qui peut être vous. Mettez-vous tous ensemble jusqu'au dernier coup et soignez pendant toute la série. Plus tard dans le combat, il y a six coups.", court: "Groupez-vous, soignez 5 ou 6 coups"}
+      dps: {long: "Fête du flan (Pudding Party) frappe cinq fois de suite un joueur marqué. Mettez-vous tous sur lui jusqu'au dernier coup. Plus tard dans le combat, il y a six coups.", court: "Tous sur le marqué, 5 ou 6 coups"}
+
+  n-revolte:
+    titre: "Le gros coup sur les deux tanks"
+    quand: "Avant le désert, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 30, y: 38, r: 7.8}
+        - {forme: cercle, x: 70, y: 38, r: 7.8}
+      roles: {tank: [[30, 38], [70, 38]], soin: [[43, 68], [57, 68]], dps: [[38, 75], [46, 75], [54, 75], [62, 75]]}
+    consignes:
+      tank: {long: "Révolte chromatique (Color Riot) frappe fort les deux tanks, chacun dans un cercle. Écartez-vous l'un de l'autre et du groupe, et utilisez une réduction de dégâts. En normal, d'après un guide, la couleur du coup, rouge ou bleue, ne change rien.", court: "Tanks écartés, réduction de dégâts"}
+      soin: {long: "Révolte chromatique (Color Riot) frappe fort les deux tanks, chacun dans un cercle. Restez loin d'eux et remontez leur vie.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Révolte chromatique (Color Riot) frappe fort les deux tanks, chacun dans un cercle. Restez loin d'eux.", court: "Restez loin des deux tanks"}
+
+  n-cactus:
+    titre: "Le soleil et les cactus"
+    quand: "Au début du désert"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tank: {long: "Nature morte (Sugarscape) : le boss peint un désert au nord, et le ring se couvre de sable. Chaque Retouche (Layer) ajoute ensuite un danger. Le soleil fait perdre un peu de vie à tous, jusqu'à la fin du désert. Les cactus poussent par vagues et explosent en grand cercle une fois à leur taille maximale : quittez les plus gros, allez vers ceux qui viennent de sortir, et recommencez.", court: "Fuyez les gros cactus"}
+      soin: {long: "Nature morte (Sugarscape) : le boss peint un désert au nord, et le ring se couvre de sable. Chaque Retouche (Layer) ajoute ensuite un danger. Le soleil pose Coup de chaud (Sweltering) : chacun perd un peu de vie jusqu'à la fin du désert, soignez régulièrement. Les cactus poussent par vagues et explosent en grand cercle une fois à leur taille maximale : quittez les plus gros, allez vers ceux qui viennent de sortir, et recommencez.", court: "Soignez ; fuyez les gros cactus"}
+      dps: {long: "Nature morte (Sugarscape) : le boss peint un désert au nord, et le ring se couvre de sable. Chaque Retouche (Layer) ajoute ensuite un danger. Le soleil fait perdre un peu de vie à tous, jusqu'à la fin du désert. Les cactus poussent par vagues et explosent en grand cercle une fois à leur taille maximale : quittez les plus gros, allez vers ceux qui viennent de sortir, et recommencez.", court: "Fuyez les gros cactus"}
+
+  n-sables:
+    titre: "Les sables mouvants, au milieu"
+    quand: "À la Retouche suivante"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 44.9}
+      surs: [{x: 85, y: 15, r: 4}, {x: 15, y: 15, r: 4}, {x: 15, y: 85, r: 4}, {x: 85, y: 85, r: 4}]
+    consignes:
+      tous: {long: "Des sables mouvants couvrent presque tout le ring : seuls les quatre coins restent sûrs. Allez tout de suite dans le plus proche, sans toucher le bord. Rester quelques secondes dans le sable tue.", court: "Vite, dans un coin du ring"}
+
+  n-demi-sables:
+    titre: "La moitié du ring, avec des cactus"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 89.1, r: 44.9}
+      surs: [{x: 50, y: 25, r: 10}]
+    consignes:
+      tank: {long: "Les sables mouvants se déplacent et couvrent cette fois une moitié du ring, pendant que des cactus poussent de nouveau. Restez sur la moitié libre et esquivez-les là. Quand tout a disparu, Mini averse de mousse (Mousse Touch-up) pose un cercle sur chaque joueur : écartez-vous les uns des autres. Schéma : exemple où le sud est pris.", court: "Moitié libre, puis écartez-vous"}
+      soin: {long: "Les sables mouvants se déplacent et couvrent cette fois une moitié du ring, pendant que des cactus poussent de nouveau. Restez sur la moitié libre et esquivez-les là. Quand tout a disparu, Mini averse de mousse (Mousse Touch-up) pose un cercle sur chaque joueur : écartez-vous les uns des autres, puis soignez, car une Averse de mousse (Mousse Mural) suit. Schéma : exemple où le sud est pris.", court: "Moitié libre, écart, puis soins"}
+      dps: {long: "Les sables mouvants se déplacent et couvrent cette fois une moitié du ring, pendant que des cactus poussent de nouveau. Restez sur la moitié libre et esquivez-les là. Quand tout a disparu, Mini averse de mousse (Mousse Touch-up) pose un cercle sur chaque joueur : écartez-vous les uns des autres. Schéma : exemple où le sud est pris.", court: "Moitié libre, puis écartez-vous"}
+
+  n-double:
+    titre: "Deux objets dessinés ensemble"
+    quand: "Après le désert, puis après la rivière"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tous: {long: "Double graffiti (Double Style) : le boss dessine deux objets, avec des liens de deux couleurs. Les règles ne changent pas. Bombes et bombes ailées : mettez-vous sur une marque de bombe ailée, loin de la bombe ordinaire. Flèches et bombes ailées : près des marques ailées, dans un couloir sans flèche. Flèches et bombes : loin des bombes, dans un couloir sans flèche. Flèches et cible : du côté sans flèche. Il y a deux Doubles graffitis de suite, puis une Fête du flan (Pudding Party) à six coups.", court: "Près des ailées, loin des bombes"}
+
+  n-foudre:
+    titre: "La foudre : hors de l'eau"
+    quand: "Au début de la rivière"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 57.5, y2: 10.9, largeur: 9.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 10.9, y2: 70, largeur: 9.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 89.1, y2: 74, largeur: 9.6}
+      roles: {tank: [[72, 24], [38, 80]], soin: [[22, 46], [83, 42]], dps: [[20, 20], [40, 26], [66, 46], [62, 82]]}
+    consignes:
+      tous: {long: "Une seconde Nature morte (Sugarscape) partage le ring en trois îles, séparées par une rivière et reliées par trois ponts. Foudre sucrée (Taste of Thunder) pose un cercle sur chaque joueur. Écartez-vous, tous au sec, sur l'herbe ou les ponts : l'eau rend très sensible à la foudre, et le coup y tue. Cette attaque et Feu sirupeux (Taste of Fire) se suivent : lisez le nom à chaque fois.", court: "Foudre : écartés, hors de l'eau"}
+
+  n-feu:
+    titre: "Le feu : dans l'eau, en deux groupes"
+    quand: "Juste avant ou juste après la foudre"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      surs: [{x: 21, y: 62.8, r: 4}, {x: 78, y: 70, r: 4}]
+      objets: [{x: 21, y: 48, etiquette: "4, dans l'eau"}, {x: 78, y: 50, etiquette: "4, dans l'eau"}]
+    consignes:
+      tank: {long: "Feu sirupeux (Taste of Fire) marque les deux soigneurs : chacun doit partager ses dégâts avec un groupe. Mettez-vous à quatre et quatre, les pieds dans la rivière : l'eau protège du feu, et le coup tue au sec. Ne prenez pas les deux coups.", court: "Feu : 4 par soigneur, dans l'eau"}
+      soin: {long: "Feu sirupeux (Taste of Fire) vous marque tous les deux : chacun partage ses dégâts avec un groupe de quatre. Entrez dans la rivière, loin de l'autre soigneur, et restez-y : l'eau protège du feu, et le coup tue au sec.", court: "Feu : dans l'eau, loin de l'autre"}
+      dps: {long: "Feu sirupeux (Taste of Fire) marque les deux soigneurs : chacun doit partager ses dégâts avec un groupe. Mettez-vous à quatre et quatre, les pieds dans la rivière : l'eau protège du feu, et le coup tue au sec. Ne prenez pas les deux coups.", court: "Feu : 4 par soigneur, dans l'eau"}
+
+  n-pluie:
+    titre: "La rivière en crue et les éclairs"
+    quand: "À la Retouche suivante"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tous: {long: "Une Retouche (Layer) ajoute la pluie : à partir de là, n'entrez plus du tout dans l'eau, qui blesse de façon continue. De petits cercles d'éclairs tombent par vagues, aussi sous vos pieds : continuez à bouger pour en sortir, en passant d'une île à l'autre par les ponts.", court: "Plus dans l'eau ; évitez les cercles"}
+
+  n-nuage:
+    titre: "Le nuage qui va d'île en île"
+    quand: "Pendant les éclairs, trois fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 79.3, r: 41}
+      surs: [{x: 52.3, y: 31, r: 5}]
+      objets: [{x: 50, y: 79.3, etiquette: "nuage"}]
+    consignes:
+      tous: {long: "Un cumulonimbus (Tempest Piece) se place au-dessus d'une île et lâche Décharge céleste (Highlightning), un cercle immense qui tue. Partez dès que vous le voyez, du côté opposé : le pont entre les deux autres îles est un bon repère. Il passe ensuite à une autre île et recommence, trois fois en tout : suivez-le des yeux et restez toujours en face de lui. D'après un guide, il peut revenir sur ses pas. Schéma : exemple où le nuage est au sud.", court: "Toujours à l'opposé du nuage"}
+
+  n-reprise:
+    titre: "Le combat recommence"
+    quand: "Jusqu'à la défaite du boss"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-normal"
+    consignes:
+      tous: {long: "Après le nuage, le boss reprend des attaques déjà vues, en commençant par deux Doubles graffitis (Double Style). Il n'y a rien de nouveau à apprendre : seuls les objets dessinés peuvent changer.", court: "Mêmes attaques, autres dessins"}
+
+  # --- sadique
+  s-regles:
+    titre: "À préparer avant d'entrer"
+    quand: "Avant le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Convenez de trois choses : deux équipes de quatre (un tank, un soigneur, deux DPS), des paires (chaque tank avec un DPS au corps à corps, chaque soigneur avec un DPS à distance) et une place fixe pour chacun, en cercle autour du boss. Toucher le bord du ring tue. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.5, est actif dès le début.", court: "2 équipes, des paires, des places"}
+
+  s-revolte:
+    titre: "Deux pistolets, deux couleurs"
+    quand: "Après l'Averse de mousse, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Révolte chromatique (Color Riot) : le pistolet levé vise le joueur le plus proche du boss, le pistolet baissé le plus éloigné. Un tank se colle au boss, l'autre part loin. Le coup laisse une marque, Couleurs chaudes (Warm Tint) ou Couleurs froides (Cool Tint), qui dure tout le combat : prenez chaque fois la couleur opposée à votre marque, quitte à échanger vos places.", court: "Levé = proche ; changez de couleur"}
+      soin: {long: "Révolte chromatique (Color Riot) : le boss vise le joueur le plus proche de lui et le plus éloigné. Ce doivent être les deux tanks : restez entre les deux, ni collé au boss ni au fond, puis remontez leur vie.", court: "Ni le plus proche, ni le plus loin"}
+      dps: {long: "Révolte chromatique (Color Riot) : le boss vise le joueur le plus proche de lui et le plus éloigné. Ce doivent être les deux tanks : restez entre les deux. Au corps à corps, frappez à la distance maximale de vos attaques.", court: "Ni le plus proche, ni le plus loin"}
+
+  s-envol:
+    titre: "L'envol vers le coin sûr"
+    quand: "Au début, puis juste avant la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 10.9, r: 58.6}
+        - {forme: cone, x: 89.1, y: 50, angle: 270, ouverture: 100, rayon: 97.7}
+      surs: [{x: 78, y: 78, r: 6}]
+      objets: [{x: 50, y: 12, etiquette: "succube"}, {x: 88, y: 50, etiquette: "morbol"}]
+      fleches: [[30.5, 30.5, 77.5, 77.5]]
+    consignes:
+      tous: {long: "Emblème ailé (Wingmark) : à la fin du compte à rebours, chacun est projeté droit devant lui, presque jusqu'à l'autre bout du ring. Impact chromatique (Color Clash) : comptez les tirs en l'air ; deux, on se regroupera par équipe de quatre ; quatre, par paire. Double graffiti (Double Style) ne laisse qu'un coin sûr. Il est loin des bombes ordinaires et de la succube sucrée (Candied Succubus), du côté d'où partent les bombes ailées, et près du morbol mielleux (Mouthwatering Morbol) mais hors de son cône. Placez-vous à l'opposé, à mi-chemin entre le centre et l'autre coin, et tournez-vous vers le coin sûr : partir du milieu vous jetterait dans le bord, qui tue. À l'arrivée, regroupez-vous comme prévu. Schéma : un exemple.", court: "À mi-chemin du coin opposé, face au sûr"}
+
+  s-collante:
+    titre: "Deux joueurs collés au sol"
+    quand: "Après l'envol, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Mousse collante (Sticky Mousse) immobilise deux joueurs, jamais un tank. Chacun tient d'abord sa place autour du boss, à l'écart des autres. Dès que les deux sont touchés, rejoignez celui de votre équipe : son explosion se partage à quatre. Si les deux sont de la même équipe, allez vers le plus proche, sans prendre les deux coups.", court: "Écartés, puis 4 par joueur collé"}
+      soin: {long: "Mousse collante (Sticky Mousse) immobilise deux joueurs, et vous pouvez en être. Chacun tient d'abord sa place autour du boss, à l'écart des autres. Dès que les deux sont touchés, rejoignez celui de votre équipe : son explosion se partage à quatre. Si les deux sont de la même équipe, allez vers le plus proche, sans prendre les deux coups. Soignez tout de suite après.", court: "Écartés, puis 4 par joueur collé"}
+      dps: {long: "Mousse collante (Sticky Mousse) immobilise deux joueurs, et vous pouvez en être. Chacun tient d'abord sa place autour du boss, à l'écart des autres. Dès que les deux sont touchés, rejoignez celui de votre équipe : son explosion se partage à quatre. Si les deux sont de la même équipe, allez vers le plus proche, sans prendre les deux coups.", court: "Écartés, puis 4 par joueur collé"}
+
+  s-chaleur:
+    titre: "Les cactus et les marques de chaleur"
+    quand: "Au début du désert"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Un tank, un DPS et les deux soigneurs reçoivent Accumulation thermique (Heating Up), une très grande explosion à retardement. Un autre joueur, en général un DPS, reçoit Surcharge thermique (Burning Up), une explosion à partager. Esquivez d'abord toutes les vagues de cactus. Ensuite, si vous portez Accumulation thermique, partez loin du groupe, à l'opposé du DPS marqué ; sinon, restez au milieu avec les autres.", court: "Marqué : loin. Sinon : au milieu"}
+      soin: {long: "Les deux soigneurs reçoivent Accumulation thermique (Heating Up), une très grande explosion à retardement : la vôtre ne partira qu'à l'étape suivante. Un tank et un DPS la portent aussi, et leur explosion arrive juste après les cactus : ils s'éloignent, et tous les autres, vous compris, se regroupent au milieu pour partager celle de Surcharge thermique (Burning Up). Le soleil blesse sans arrêt : gardez tout le monde en bonne santé.", court: "Au milieu ; votre tour viendra après"}
+      dps: {long: "Un tank, un DPS et les deux soigneurs reçoivent Accumulation thermique (Heating Up), une très grande explosion à retardement. Un autre joueur reçoit Surcharge thermique (Burning Up), une explosion à partager. Esquivez d'abord toutes les vagues de cactus. Ensuite, si vous portez Accumulation thermique, partez loin du groupe, à l'opposé du tank marqué ; sinon, restez au milieu avec les autres, même si vous portez Surcharge thermique.", court: "Marqué : loin. Sinon : au milieu"}
+
+  s-sables:
+    titre: "Trois coins sûrs pour huit joueurs"
+    quand: "À la seconde Retouche du désert"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 44.9}
+        - {forme: cercle, x: 80, y: 20, r: 19.5}
+      surs: [{x: 15, y: 85, r: 5}]
+      objets: [{x: 20, y: 68, etiquette: "les 6 autres"}, {x: 80, y: 20, etiquette: "cactus"}]
+      roles: {soin: [[15, 15], [85, 85]]}
+    consignes:
+      tank: {long: "Les sables mouvants ne laissent que les coins, et un cactus en condamne un. Les soigneurs, qui vont exploser, prennent chacun un des deux coins voisins du cactus. Vous, les DPS et l'autre tank allez ensemble dans le dernier. Ne traînez pas dans le sable, et n'y utilisez aucune action de déplacement : les deux tuent. Un cactus peut encore couvrir la moitié du coin : décalez-vous. Le sens (qui va où) se décide avant le combat. Schéma : exemple avec le cactus au nord-est.", court: "Avec les DPS, loin des soigneurs"}
+      soin: {long: "Les sables mouvants ne laissent que les coins, et un cactus en condamne un. Votre Accumulation thermique (Heating Up) explose maintenant : prenez chacun, seul, un des deux coins voisins du cactus. Les six autres vont ensemble dans le dernier. Ne traînez pas dans le sable, et n'y utilisez aucune action de déplacement : les deux tuent. Un cactus peut encore couvrir la moitié du coin : décalez-vous. Qui va à gauche et qui va à droite se décide avant le combat. Schéma : exemple avec le cactus au nord-est.", court: "Seul dans un coin, loin du groupe"}
+      dps: {long: "Les sables mouvants ne laissent que les coins, et un cactus en condamne un. Les soigneurs, qui vont exploser, prennent chacun un des deux coins voisins du cactus. Vous et les tanks allez ensemble dans le dernier. Ne traînez pas dans le sable, et n'y utilisez aucune action de déplacement : les deux tuent. Un cactus peut encore couvrir la moitié du coin : décalez-vous. Le sens (qui va où) se décide avant le combat. Schéma : exemple avec le cactus au nord-est.", court: "Avec les tanks, loin des soigneurs"}
+
+  s-bombes:
+    titre: "Toutes les bombes dans le sable"
+    quand: "À la fin du désert"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Le sable couvre une moitié du ring. Double graffiti (Double Style) relie les quatre DPS à un type de bombe, et les tanks et soigneurs à l'autre. Écartez-vous tous : Pudding pétulent (Pudding Graf) explose sur chacun et dépose sa bombe sous ses pieds. Bombe ordinaire : tenez-vous dans le sable, puis sortez-en aussitôt, sans action de déplacement. Bombe ailée : restez au sec, tourné vers le sable, car la bombe s'envole dans la direction de votre regard. Toutes doivent finir dans le sable.", court: "Bombe : dedans. Ailée : face au sable"}
+
+  s-ennemis:
+    titre: "Qui sont les cinq ennemis"
+    quand: "Après le désert, en quatre vagues"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Peinture vivante (Live Painting) fait apparaître des ennemis en quatre vagues. Un tank prend les belhamels (Yan), qui frappent très fort : gardez toujours une réduction de dégâts active. L'autre prend les mus (Mu) et les amène, avec le boss, près de la cible du groupe, pour que tout soit touché à la fois. Ne laissez jamais un mu s'approcher d'un belhamel : celui-ci devient bien plus dangereux.", court: "Un tank par type, loin l'un de l'autre"}
+      soin: {long: "Peinture vivante (Live Painting) fait apparaître des ennemis en quatre vagues. Le tank qui tient les belhamels (Yan) reçoit énormément de dégâts : c'est lui votre priorité. Gemmes la pluie ! (Ready Ore Not) touche tout le groupe ; chaque mu (Mu) encore debout lance ensuite Gemmes bien ça ! (Ore-rigato), qui frappe tout le monde et laisse des dégâts continus.", court: "Surveillez le tank des belhamels"}
+      dps: {long: "Peinture vivante (Live Painting) fait apparaître des ennemis en quatre vagues. Le chat mendiant (Gimme Cat) vide la jauge de transcendance, saute sur un joueur, et finit par frapper tout le groupe si on le laisse vivre. La manta (Feather Ray) se lie au premier qui la frappe et pose des flaques sous lui : laissez un joueur à distance la prendre, il dépose les flaques le long des bords, sans toucher le bord lui-même, qui tue. Les mus (Mu) doivent mourir avant Gemmes bien ça ! (Ore-rigato), qui suit Gemmes la pluie ! (Ready Ore Not).", court: "Manta : à un joueur à distance"}
+
+  s-jabberwocky:
+    titre: "L'ennemi qui marche vers un soigneur"
+    quand: "Troisième et quatrième vagues"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Le jabberwocky (Jabberwock) choisit un soigneur, l'immobilise et marche vers lui : s'il l'atteint, il le tue. C'est la cible à abattre avant toutes les autres. Il peut être étourdi : commencez par Coup bas (Low Blow), puis laissez les DPS au corps à corps enchaîner, chacun son tour.", court: "Premier à l'étourdir : vous"}
+      soin: {long: "Le jabberwocky (Jabberwock) choisit un soigneur, l'immobilise et marche vers lui : s'il l'atteint, il le tue. Si vous êtes marqué, allez tout de suite dans le coin le plus éloigné de lui, avant d'être immobilisé. Vous serez libéré à sa mort.", court: "Marqué : au coin le plus loin"}
+      dps: {long: "Le jabberwocky (Jabberwock) choisit un soigneur, l'immobilise et marche vers lui : s'il l'atteint, il le tue. Laissez tout le reste et abattez-le. Il peut être étourdi : au corps à corps, utilisez Fauchage de jambe (Leg Sweep) après le tank, chacun votre tour.", court: "Tout sur lui, avant le reste"}
+
+  s-vagues:
+    titre: "L'ordre des vagues"
+    quand: "Environ trois minutes, sans pause"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Vague 1 : un belhamel, un chat, deux mus. Abattez le belhamel et le chat. Vague 2 : deux mantas, deux mus. Abattez une manta puis l'autre, en touchant aussi les mus. Vague 3 : un jabberwocky, un belhamel, un chat. Le jabberwocky d'abord, puis les mus et le chat. Vague 4 : tous à la fois. Le jabberwocky, les mantas et le chat, les mus, et les belhamels en dernier, en évitant les flèches d'un Graffiti simple (Single Style). Le dernier ennemi vaincu remplit la jauge de transcendance. S'il en reste trop longtemps, le groupe est éliminé.", court: "D'abord celui qui vise un soigneur"}
+
+  s-elements:
+    titre: "Des flèches, avec le feu ou la foudre"
+    quand: "Au début de la rivière"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Double graffiti (Double Style) mêle des flèches et un élément, que rien n'affiche sur les joueurs : lisez le dessin du boss. Foudre : chacun seul, au sec, dans un espace sans flèche. Feu : les deux équipes de quatre, chacune avec son soigneur, les pieds dans l'eau, dans un espace sans flèche. Comme en normal, se tromper entre l'eau et la terre tue.", court: "Foudre : au sec. Feu : dans l'eau"}
+
+  s-orage:
+    titre: "Le nuage et les joueurs marqués"
+    quand: "Quand la rivière déborde, quatre fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 79.3, r: 41}
+      surs: [{x: 52.3, y: 31, r: 5}]
+      objets: [{x: 50, y: 79.3, etiquette: "nuage"}, {x: 22, y: 28, etiquette: "DPS"}, {x: 80, y: 28, etiquette: "T ou S"}]
+    consignes:
+      tous: {long: "L'eau est interdite. Regroupez-vous sur le pont opposé au nuage. Après chaque coup, il passe à une autre île : changez aussitôt de pont pour rester en face de lui, car son cercle tue. Un flash à l'écran : bougez aussitôt, la foudre va tomber là où vous étiez. Puis deux joueurs sont marqués, un DPS et un tank ou soigneur : la foudre frappera toute leur île, seuls les ponts sont épargnés. Marqué, regardez le nuage, une fois déplacé, depuis le pont : DPS sur l'île de droite, tank ou soigneur sur l'île de gauche, loin du pont. Les autres restent groupés sur le pont opposé. Quatre tours : chacun est marqué une fois. Schéma : exemple où le nuage est au sud.", court: "Suivez le nuage ; en face, DPS à droite"}
+
+  s-fete:
+    titre: "Cinq coups à partager"
+    quand: "Après le nuage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Fête du flan (Pudding Party) : mettez-vous tous ensemble, sur le dernier pont, pour les cinq coups, avec une réduction de dégâts. Allez ensuite aussitôt sur l'île du sud avec le boss : les ponts vont disparaître.", court: "Groupez-vous, puis l'île du sud"}
+      soin: {long: "Fête du flan (Pudding Party) : mettez-vous tous ensemble, sur le dernier pont, et soignez les cinq coups. Allez ensuite aussitôt sur votre île, au nord-ouest ou au nord-est : les ponts vont disparaître.", court: "Soignez, puis votre île du nord"}
+      dps: {long: "Fête du flan (Pudding Party) : mettez-vous tous ensemble, sur le dernier pont, pour les cinq coups. Allez ensuite aussitôt sur votre île, car les ponts vont disparaître : au sud si vous jouez au corps à corps, au nord-ouest ou au nord-est si vous jouez à distance.", court: "Groupez-vous, puis chacun son île"}
+
+  s-lave:
+    titre: "La lave, les flaques et les tours"
+    quand: "À la dernière Retouche"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    schema:
+      boss: {x: 50, y: 66}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 57.5, y2: 10.9, largeur: 9.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 10.9, y2: 70, largeur: 9.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 89.1, y2: 74, largeur: 9.6}
+      roles: {tank: [[38, 72], [62, 72]], soin: [[30, 34], [72, 34]], dps: [[44, 82], [56, 82], [26, 18], [76, 18]]}
+    consignes:
+      tank: {long: "La rivière devient de la lave, qui tue, et les ponts disparaissent. Les deux tanks et les DPS au corps à corps sont au sud, avec quatre tours, des cercles au sol où un joueur doit se tenir. Défilé de mousse (Moussacre) lance un cône sur les quatre joueurs les plus proches : écartez-vous sans viser le nord. Attendez à côté de votre tour : un flash à l'écran annonce la foudre. Quittez l'endroit, puis entrez dans la tour.", court: "Au sud ; flash, puis dans la tour"}
+      soin: {long: "La rivière devient de la lave, qui tue, et les ponts disparaissent. Sur chaque île du nord, un soigneur et un DPS à distance, avec deux tours, des cercles au sol où un joueur doit se tenir. Mousse éclaboussante (Mousse Drip) vise les deux joueurs les plus éloignés du boss, le DPS de chaque île : restez plus près du boss que lui, puis, une fois les marques posées, rejoignez-le et partagez ses quatre coups, en déposant les flaques hors des tours. Attendez à côté de votre tour : un flash à l'écran annonce la foudre. Quittez l'endroit, puis entrez dans la tour.", court: "Flaques, flash, puis dans la tour"}
+      dps: {long: "La rivière devient de la lave, qui tue, et les ponts disparaissent. À distance, avec un soigneur sur une île du nord : soyez le plus loin du boss, Mousse éclaboussante (Mousse Drip) vous vise quatre fois ; déposez les flaques tout au nord, hors des deux tours. Au corps à corps, au sud, avec quatre tours : Défilé de mousse (Moussacre) lance un cône sur les quatre plus proches, écartez-vous sans viser le nord. Ensuite, pour tous : attendez à côté de votre tour, un flash annonce la foudre ; quittez l'endroit, puis entrez dans la tour.", court: "Flash d'abord, puis 1 par tour"}
+
+  s-tours:
+    titre: "L'envol vers les nouvelles tours"
+    quand: "Juste après les premières tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tank: {long: "Emblème ailé (Wingmark) revient, plus court, avec huit nouvelles tours. Quatre tours sur une île du nord : elle est pour vous et les DPS au corps à corps. Reculez d'abord au bout de l'île du sud, du côté opposé, puis tournez-vous vers elle ; les autres groupes changent d'île dans le même sens. Huit tours au sud : allez à une extrémité de l'île et visez l'autre, bien droit, pour y retomber. Visez toujours la partie la plus large, et ne touchez jamais le bord du ring : il tue. Après l'envol, attendez le flash et la foudre à côté de la tour, puis entrez.", court: "Reculez, visez les 4 tours ; flash"}
+      soin: {long: "Emblème ailé (Wingmark) revient, plus court, avec huit nouvelles tours. Quatre tours sur une île du nord : chaque groupe change d'île, tous dans le même sens, pour laisser ces quatre tours aux tanks et au corps à corps. Huit tours au sud : visez l'île du sud. Dans les deux cas, reculez d'abord au bout de votre île, du côté opposé à celle que vous visez, car l'envol est long, puis visez la partie la plus large. Ne touchez jamais le bord du ring : il tue. Après l'envol, attendez le flash et la foudre à côté de la tour, puis entrez. Une Averse de mousse (Mousse Mural) suit : soignez.", court: "Reculez, changez d'île ; flash, tour"}
+      dps: {long: "Emblème ailé (Wingmark) revient, plus court, avec huit nouvelles tours. Quatre tours sur une île du nord : elle est pour les tanks et le corps à corps, et les deux autres groupes tournent dans le même sens. Huit tours au sud : à distance, visez l'île du sud ; au corps à corps, allez à une extrémité de l'île et visez l'autre, bien droit. Pour changer d'île, reculez d'abord au bout de la vôtre, du côté opposé, car l'envol est long, puis visez la partie la plus large. Ne touchez jamais le bord du ring : il tue. Après l'envol, attendez le flash et la foudre à côté de la tour, puis entrez.", court: "Mêlée : 4 tours. Distance : autre île"}
+
+  s-limite:
+    titre: "La dernière ligne droite"
+    quand: "Jusqu'à un peu plus de 11 minutes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-2.md#match2-sadique"
+    consignes:
+      tous: {long: "Le ring redevient normal et le boss reprend le début du combat : Mousse collante (Sticky Mousse), Révolte chromatique (Color Riot), puis l'envol vers le coin sûr. Vient ensuite Anarchie artistique (Artistic Anarchy), qui met tout le groupe à terre : le boss doit être vaincu avant la fin de cette attaque, un peu après la onzième minute.", court: "Boss vaincu avant 11 min 20"}
