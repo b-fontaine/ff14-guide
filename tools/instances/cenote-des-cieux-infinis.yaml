@@ -1,0 +1,397 @@
+# Le cénote des Cieux infinis : donjon d'épopée de niveau 95 (IL 640), Dawntrail (patch 7.0), une seule version.
+# Sources : sources/game/instances-cenote-des-cieux-infinis.md (cenote-noms, cenote-actions, cenote-normal).
+# Guides rédigés séparément : Console Games Wiki, Thonky, Gamer Escape, TheGamer, Icy Veins, Game8 (anglais et japonais)
+# et nowff14 (japonais). Le code de BossMod Reborn n'a servi qu'à des mesures.
+# Pas de spoiler : le titre est en clair (nom de lieu, écrit en clair par les notes officielles 7.58) ; le deuxième boss
+# est masqué par prudence, et une de ses attaques est décrite sans être nommée. Le déblocage est un texte, sans numéro de
+# quête : la page afficherait son nom, son PNJ et son lieu. Les noms de partie, de salle et de certains ennemis sont omis.
+# Deux cartes (y6d3/01 et 02, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La première est
+# retenue : le départ, et la carte que le jeu donne à la mission. La suite est décrite en mots.
+# Salles : repères de la carte, confirmés par les centres de BossMod. Schémas indicatifs, en % du recadrage (cote 8 : une
+# unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places relevées sur les schémas de nowff14, sauf mention.
+# Des joueurs ne sont pas dessinés quand la place manque.
+slug: cenote-des-cieux-infinis
+type: donjon
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 829
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 95. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 640 pour s'inscrire. Dans le donjon, le niveau est ramené à 96 et l'équipement à 669.", fiab: O, source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"}
+    trajet:
+      points:
+        - [66.5, 59.3]   # 0 départ, à l'est
+        - [59.9, 59.3]
+        - [56.2, 59.3]
+        - [54.9, 62.1]
+        - [52.3, 64.2]
+        - [48.7, 64.2]
+        - [46.1, 62.9]
+        - [44.6, 59.5]
+        - [43.2, 56.4]
+        - [40.1, 55.4]
+        - [39.7, 53.0]
+        - [39.7, 48.4]   # 11 salle du premier boss
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin. Ce plan montre la première, jusqu'au premier boss ; les deux suivantes sont sur une autre carte. Chaque partie compte quelques groupes d'ennemis, puis un boss. En route, sortez des zones dessinées au sol. Dans la première partie, le spector des Cieux infinis (Skydeep Specter) frappe un très grand cercle autour de lui. Dans la deuxième, le rocher vivant (Skydeep Living Rock) frappe un large cône devant lui. Juste avant le deuxième boss, deux vagues d'ennemis arrivent coup sur coup. Dans la troisième, certains ennemis frappent un grand cercle autour d'eux : reculez quand ils incantent."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Dans chaque partie, des ennemis frappent en cône vers vous, comme le fer de lance des Cieux infinis (Skydeep Arrowhead) dans la première, puis le rocher vivant (Skydeep Living Rock) : tournez-les à l'écart du groupe. Gardez une action qui réduit les dégâts pour les deux vagues avant le deuxième boss."
+        soin: "L'horreur des Cieux infinis (Skydeep Horror), dans la première partie, et d'autres ennemis juste avant le deuxième boss, visent un joueur au hasard avec un grand cercle : gardez un œil sur vos pieds. Gardez des soins pour les deux vagues avant le deuxième boss."
+        dps: "L'horreur des Cieux infinis (Skydeep Horror), dans la première partie, et d'autres ennemis juste avant le deuxième boss, visent un joueur au hasard avec un grand cercle. Ne restez pas devant les ennemis : plusieurs frappent en cône."
+      fiab: R
+      source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    boss:
+      - id: raie
+        nom: {fr: "raie manta", en: "Feather Ray"}
+        # Salle carrée, centre 39.7, 48.4, de 31 à 69 dans le recadrage ; cercle sûr de rayon 14.6 quand le bord est dangereux.
+        salle: {x: 39.7, y: 48.4, cote: 8}
+        point: 11
+        phases: [un-groupe, un-cones, un-bulles, un-grille, un-souffle]
+      - id: deuxieme
+        nom: {fr: "artilleur lourd", en: "Firearms"}
+        revelateur: true
+        # Salle carrée, centre 41.7, 48.9 ; 40 unités une fois le bord dangereux, de 25.6 à 74.4 dans le recadrage.
+        salle: {x: 41.7, y: 48.9, cote: 8, carte: "y6d3/02"}
+        phases: [deux-groupe, deux-miroir, deux-marques, deux-tank, deux-miroirs, deux-trois-marques]
+      - id: dernier
+        nom: {fr: "Cabosseur", en: "Maulskull"}
+        # Plateforme carrée sans barrière, centre 59.8, 22.1, de 25.6 à 74.4 dans le recadrage.
+        salle: {x: 59.8, y: 22.1, cote: 8, carte: "y6d3/02"}
+        parties:
+          - {titre: "Ses attaques une par une", phases: [fin-poings, fin-recul, fin-fleche, fin-deux-fleches, fin-tour]}
+          - {titre: "Il les mélange", phases: [fin-combine, fin-tank, fin-partage, fin-ecart, fin-groupe]}
+
+phases:
+  # --- premier boss
+  un-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    consignes:
+      tank: {long: "Immersion (même nom en anglais) blesse tout le groupe et ne s'évite pas. Continuez à frapper. Contre les trois boss, une erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule, d'après un guide.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Immersion (même nom en anglais) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après. Contre les trois boss, une erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule, d'après un guide.", court: "Coup de groupe : soignez"}
+      dps: {long: "Immersion (même nom en anglais) blesse tout le groupe et ne s'évite pas. Continuez à frapper. Contre les trois boss, une erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule, d'après un guide.", court: "Coup de groupe, inévitable"}
+
+  un-cones:
+    titre: "Vous répétez son cône"
+    quand: "Après Fouettage embrouillant"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cônes de 30° d'après les données, raccourcis au bord de la salle. Moment dessiné : les cônes des joueurs ; places indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 41, angle: 0, ouverture: 30, rayon: 12}
+        - {forme: cone, x: 41, y: 50, angle: 270, ouverture: 30, rayon: 12}
+        - {forme: cone, x: 59, y: 50, angle: 90, ouverture: 30, rayon: 12}
+        - {forme: cone, x: 50, y: 59, angle: 180, ouverture: 30, rayon: 12}
+      roles: {tank: [[50, 41]], soin: [[41, 50]], dps: [[59, 50], [50, 59]]}
+    consignes:
+      tous: {long: "Fouettage embrouillant (Troublesome Tail) donne à chacun l'effet Embrouilles (Nuisance) : vous allez répéter l'attaque suivante du boss. D'après un guide, ce coup blesse aussi tout le groupe. L'attaque suivante est Onde embrouillante (Worrisome Wave), un cône vers un joueur au hasard : sortez-en. Un compte à rebours s'affiche ensuite au-dessus de chaque tête. À zéro, un cône fin part droit devant vous, sans zone dessinée au sol. Écartez-vous, et tournez votre personnage vers le mur, dos aux autres. Avec les Renforts, ne restez pas devant les autres personnages : d'après un guide, certains ne regardent pas vers le mur.", court: "À zéro, regardez le mur, pas un allié"}
+
+  un-bulles:
+    titre: "L'anneau, puis les files de bulles"
+    quand: "Après les cônes"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Anneau dangereux au-delà de 12 unités d'après les données ; nombre et direction des files de bulles : indicatifs.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 14.6, r_ext: 26.5}
+      fleches: [[50, 46, 50, 38], [54, 50, 62, 50], [50, 54, 50, 62], [46, 50, 38, 50]]
+      roles: {tank: [[56, 41.5]], soin: [[41.5, 44]], dps: [[58.5, 56], [44, 58.5]]}
+    consignes:
+      tous: {long: "Hydro-anneau (Hydro Ring) frappe toute la salle, sauf un rond au milieu. Entrez dans le rond et restez-y : le bord demeure dangereux jusqu'à la fin des bulles. Puis, avec Bulles soufflées (Blowing Bubbles), des files de bulles lentes partent du boss vers les joueurs. Ne restez pas sous le boss, où l'on peut en prendre plusieurs d'un coup. Évitez chaque file d'un pas de côté.", court: "Dans le rond, un pas de côté par file"}
+
+  un-grille:
+    titre: "Le trou se décale avec les bulles"
+    quand: "Après les files de bulles"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cercles de 6 unités d'après les données ; grille relevée chez nowff14, après un courant qui va vers l'est (les flèches).
+      # Moment dessiné : les bulles une fois décalées. Le boss, au milieu, n'est pas dessiné : il cacherait une place sûre.
+      dangers:
+        - {forme: cercle, x: 35.3, y: 35.3, r: 7.3}
+        - {forme: cercle, x: 45.1, y: 35.3, r: 7.3}
+        - {forme: cercle, x: 54.9, y: 35.3, r: 7.3}
+        - {forme: cercle, x: 35.3, y: 45.1, r: 7.3}
+        - {forme: cercle, x: 54.9, y: 45.1, r: 7.3}
+        - {forme: cercle, x: 64.7, y: 45.1, r: 7.3}
+        - {forme: cercle, x: 45.1, y: 54.9, r: 7.3}
+        - {forme: cercle, x: 54.9, y: 54.9, r: 7.3}
+        - {forme: cercle, x: 64.7, y: 54.9, r: 7.3}
+        - {forme: cercle, x: 35.3, y: 64.7, r: 7.3}
+        - {forme: cercle, x: 45.1, y: 64.7, r: 7.3}
+        - {forme: cercle, x: 64.7, y: 64.7, r: 7.3}
+      surs: [{x: 64.7, y: 35.3, r: 2.4}, {x: 45.1, y: 45.1, r: 2.4}, {x: 35.3, y: 54.9, r: 2.4}, {x: 54.9, y: 64.7, r: 2.4}]
+      fleches: [[22, 40, 29, 40], [22, 50, 29, 50], [22, 60, 29, 60]]
+    consignes:
+      tous: {long: "Bulle explosive (Bubble Bomb) remplit la salle de grosses bulles immobiles, en rangées, avec un trou dans chaque rangée. Puis Courant grondant (Rolling Current) fait monter de l'eau d'un côté, à l'est ou à l'ouest. Elle pousse toutes les bulles d'une place, et les bulles explosent. Le trou se déplace avec elles : mettez-vous à côté du trou, sous la bulle voisine, du côté où va l'eau. Choisissez un trou qui n'est pas contre le mur vers lequel va l'eau. Vous n'êtes pas poussé vous-même.", court: "Une place plus loin que le trou"}
+
+  un-souffle:
+    titre: "Tout le monde lance des bulles"
+    quand: "Après un nouvel anneau"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Anneau dangereux au-delà de 12 unités d'après les données ; places et files : indicatives.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 14.6, r_ext: 26.5}
+      fleches: [[48, 41, 43, 46], [52, 41, 57, 46], [42, 53, 46, 58], [58, 53, 54, 58]]
+      roles: {tank: [[50, 39.5]], soin: [[40, 50]], dps: [[60, 50], [50, 60.5]]}
+    consignes:
+      tous: {long: "Le bord redevient dangereux, et vous recevez de nouveau Embrouilles (Nuisance). Cette fois, avec Souffle embrouillant (Trouble Bubbles), le boss lance ses bulles et chaque joueur en lance aussi deux files. D'après la plupart des guides, elles visent d'autres joueurs, où que vous regardiez ; un guide dit qu'elles partent devant vous, et un autre conseille de ne regarder personne. Espacez-vous dans le rond, loin du centre, et glissez entre les bulles : elles sont lentes. Ensuite, d'après un guide, le combat reprend aux grosses bulles en rangées.", court: "Espacez-vous, glissez entre les bulles"}
+
+  # --- deuxième boss
+  deux-groupe:
+    titre: "Le coup de groupe et le bord"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    consignes:
+      tank: {long: "Arc neutralisant (Dynamic Dominance) blesse tout le groupe. La première fois, le bord de la salle devient dangereux, et il le reste : n'y marchez plus.", court: "Coup de groupe, puis évitez le bord"}
+      soin: {long: "Arc neutralisant (Dynamic Dominance) blesse tout le groupe. La première fois, le bord de la salle devient dangereux, et il le reste : n'y marchez plus. Soignez tout le monde aussitôt après.", court: "Soignez, puis évitez le bord"}
+      dps: {long: "Arc neutralisant (Dynamic Dominance) blesse tout le groupe. La première fois, le bord de la salle devient dangereux, et il le reste : n'y marchez plus.", court: "Coup de groupe, puis évitez le bord"}
+
+  deux-miroir:
+    titre: "Un miroir : suivez le rebond"
+    quand: "Quand un miroir apparaît"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Lignes de 8 unités et cercle de 35 unités d'après les données ; places relevées chez nowff14. Les deux moments sont dessinés ensemble.
+      boss: {x: 33.6, y: 24}
+      objets:
+        - {x: 77, y: 43.9, etiquette: "miroir"}
+        - {x: 24, y: 67.5, etiquette: "boule"}
+      dangers:
+        - {forme: bande, x1: 33.6, y1: 24, x2: 77, y2: 43.9, largeur: 9.8}
+        - {forme: bande, x1: 77, y1: 43.9, x2: 24, y2: 67.5, largeur: 9.8}
+        - {forme: cercle, x: 24, y: 67.5, r: 42.7}
+      surs: [{x: 66, y: 29.5, r: 4}]
+    consignes:
+      tous: {long: "Déploiement des miroirs (Mirror Maneuver) pose un miroir et une boule jaune au bord de la salle. Le boss saute au bord, puis tire un rayon vers le miroir : Décharge neutralisante (Thunderlight Burst). Le rayon rebondit et touche la boule, qui explose dans un cercle énorme, dessiné seulement au dernier moment. Sortez des lignes, et allez le plus loin possible de la boule.", court: "Hors des lignes, loin de la boule"}
+
+  deux-marques:
+    titre: "Deux cases marquées"
+    quand: "Après le premier miroir"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cases de 10 unités d'après les données ; place des marques : indicative.
+      objets: [{x: 31.7, y: 56.1, etiquette: "croix"}, {x: 56.1, y: 31.7, etiquette: "croix"}]
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 25.6, x2: 31.7, y2: 74.4, largeur: 12.2}
+        - {forme: bande, x1: 25.6, y1: 56.1, x2: 74.4, y2: 56.1, largeur: 12.2}
+        - {forme: bande, x1: 56.1, y1: 25.6, x2: 56.1, y2: 74.4, largeur: 12.2}
+        - {forme: bande, x1: 25.6, y1: 31.7, x2: 74.4, y2: 31.7, largeur: 12.2}
+      surs: [{x: 43.9, y: 43.9, r: 4.5}, {x: 43.9, y: 68.3, r: 4.5}, {x: 68.3, y: 43.9, r: 4.5}, {x: 68.3, y: 68.3, r: 4.5}]
+    consignes:
+      tous: {long: "Le sol est un damier de quatre cases sur quatre. Deux cases portent une marque orange en forme de croix. Peu après, le feu s'étend en croix depuis chaque marque : toute sa rangée et toute sa colonne explosent. Cherchez une case qui n'a de marque ni sur sa rangée, ni sur sa colonne.", court: "Ni rangée ni colonne d'une marque"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    consignes:
+      tank: {long: "Torgnole (Pummel) est un gros coup sur le tank. Lancez une action qui réduit les dégâts pendant son incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Torgnole (Pummel) est un gros coup sur le tank. Gardez ses PV hauts, et soignez-le juste après.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Torgnole (Pummel) est un gros coup sur le tank. Rien à faire pour vous : continuez à frapper.", court: "Continuez à frapper"}
+
+  deux-miroirs:
+    titre: "Deux miroirs, trois boules"
+    quand: "À partir du deuxième tir"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Lignes de 8 unités et cercle de 35 unités d'après les données ; places relevées chez nowff14, qui dessine une quatrième boule,
+      # omise ici : trois guides en comptent trois. Les deux moments sont dessinés ensemble.
+      boss: {x: 49.5, y: 24}
+      objets:
+        - {x: 77, y: 50, etiquette: "miroir 1"}
+        - {x: 50, y: 77, etiquette: "miroir 2"}
+        - {x: 24, y: 50, etiquette: "touchée"}
+        - {x: 24, y: 29, etiquette: "boule"}
+        - {x: 70.6, y: 22, etiquette: "boule"}
+      dangers:
+        - {forme: bande, x1: 49.5, y1: 24, x2: 77, y2: 50, largeur: 9.8}
+        - {forme: bande, x1: 77, y1: 50, x2: 50, y2: 77, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 77, x2: 24, y2: 50, largeur: 9.8}
+        - {forme: cercle, x: 24, y: 50, r: 42.7}
+      surs: [{x: 71.5, y: 32.5, r: 2.9}, {x: 71.5, y: 67.5, r: 2.9}]
+    consignes:
+      tous: {long: "Il y a maintenant deux miroirs et trois boules. Le rayon rebondit deux fois, et seule la boule qu'il touche à la fin explose. Repère simple, relevé par deux guides : cette boule est en face du premier miroir, celui que le boss vise. Allez donc vers ce premier miroir, sans rester dans les lignes. D'après un guide, au corps à corps, vous pouvez frapper jusqu'à ce que les lignes aient tiré, puis partir aussitôt.", court: "Hors des lignes, vers le 1er miroir"}
+
+  deux-trois-marques:
+    titre: "Trois cases marquées, puis un cercle"
+    quand: "Ensuite, à chaque fois"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cases de 10 unités d'après les données ; place des marques : indicative. Moment dessiné : les cases.
+      objets: [{x: 31.7, y: 43.9, etiquette: "croix"}, {x: 43.9, y: 68.3, etiquette: "croix"}, {x: 68.3, y: 31.7, etiquette: "croix"}]
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 25.6, x2: 31.7, y2: 74.4, largeur: 12.2}
+        - {forme: bande, x1: 25.6, y1: 43.9, x2: 74.4, y2: 43.9, largeur: 12.2}
+        - {forme: bande, x1: 43.9, y1: 25.6, x2: 43.9, y2: 74.4, largeur: 12.2}
+        - {forme: bande, x1: 25.6, y1: 68.3, x2: 74.4, y2: 68.3, largeur: 12.2}
+        - {forme: bande, x1: 68.3, y1: 25.6, x2: 68.3, y2: 74.4, largeur: 12.2}
+        - {forme: bande, x1: 25.6, y1: 31.7, x2: 74.4, y2: 31.7, largeur: 12.2}
+      roles: {tank: [[51.2, 51.2]], soin: [[61, 51.2]], dps: [[51.2, 61], [61, 61]]}
+    consignes:
+      tous: {long: "Avec trois marques, il ne reste qu'une case sûre : celle qui n'a de marque ni sur sa rangée, ni sur sa colonne. Regardez d'abord les quatre cases du milieu : d'après un guide, c'est sans doute l'une d'elles. Chacun porte aussi un cercle, Rafale neutralisante (Thunderlight Flurry), qui éclate après les cases. Restez dans la case sûre pendant que le feu passe, puis écartez-vous. D'après un guide, il suffit que chacun aille bien dans un coin de la case.", court: "La case sûre, puis écartez-vous"}
+
+  # --- dernier boss
+  fin-poings:
+    titre: "Un poing, puis l'autre"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Moitiés de 20 unités sur 40 d'après les données ; le premier coup est dessiné à l'est, à titre d'exemple.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 74.4, largeur: 24.4}
+      fleches: [[48, 57, 56, 57]]
+      roles: {tank: [[46, 38]], soin: [[46, 62]], dps: [[46, 46], [46, 54]]}
+    consignes:
+      tous: {long: "Attention, la plateforme n'a pas de barrière : on peut tomber. Avec Fracasse-roche (Stonecarver), un poing du boss brille, puis l'autre. Chaque poing écrase ensuite sa moitié de la plateforme, dans le même ordre. Mettez-vous du côté du poing qui a brillé en second, près du milieu. Dès que le premier coup est tombé, passez de l'autre côté.", court: "Côté du 2e poing, puis traversez"}
+
+  fin-recul:
+    titre: "Le cercle bleu vous repousse"
+    quand: "Après les poings"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cercle de 10 unités d'après les données ; recul de 18 unités (BossMod) ; place relevée chez nowff14.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: cercle, x: 50, y: 36.6, r: 12.2}
+      fleches: [[45.5, 48.6, 37.8, 69.2], [54.5, 48.6, 62.2, 69.2]]
+      roles: {tank: [[45.5, 48.6]], soin: [[54.5, 48.6]]}
+    consignes:
+      tous: {long: "Martelage crânien (Skullcrush) pose un cercle bleu au nord. Quand il frappe, il repousse tout le monde très loin. N'entrez pas dedans, mais collez-vous à son bord, au sud, un peu en biais : vous serez poussé vers un coin du sud, où il y a plus de place pour atterrir. Pas trop sur le côté, sinon vous tombez à l'est ou à l'ouest. Chacun porte aussi un cercle, Chaleur destructrice (Destructive Heat) : une fois retombés, écartez-vous. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent le recul.", court: "Collé au cercle, en biais ; écartez-vous"}
+
+  fin-fleche:
+    titre: "Des cercles, puis une flèche"
+    quand: "Quand il pose un grand cube"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Ligne de 20 unités de large d'après les données. Moment dessiné : la ligne, après les cercles.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 24.4}
+      surs: [{x: 31.5, y: 50, r: 5}, {x: 68.5, y: 50, r: 5}]
+      fleches: [[50, 27, 50, 40]]
+      roles: {tank: [[68.5, 47]], soin: [[31.5, 53]], dps: [[31.5, 47], [68.5, 53]]}
+    consignes:
+      tous: {long: "Martelage colérique (Maulwork) : le boss frappe un grand cube violet, et trois séries de cercles tombent sur la plateforme. Ne vous arrêtez pas, passez d'un trou à l'autre. Pendant la troisième série, regardez les flèches vertes devant le boss. Une seule flèche, au milieu : une large ligne va frapper tout le milieu. Allez sur un côté, à gauche ou à droite.", court: "Une flèche : allez sur un côté"}
+
+  fin-deux-fleches:
+    titre: "Des cercles, puis deux flèches"
+    quand: "La variante du grand cube"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Deux lignes de 22 unités de large, inclinées de 17°, d'après les données et BossMod. Moment dessiné : les lignes, après les cercles.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: bande, x1: 39.7, y1: 21.9, x2: 23.6, y2: 74.4, largeur: 26.9}
+        - {forme: bande, x1: 60.3, y1: 21.9, x2: 76.4, y2: 74.4, largeur: 26.9}
+      surs: [{x: 50, y: 67, r: 7}]
+      fleches: [[38, 27, 34, 40], [62, 27, 66, 40]]
+      roles: {tank: [[50, 62]], soin: [[46.5, 69]], dps: [[53.5, 69]]}
+    consignes:
+      tous: {long: "Même début : trois séries de cercles à éviter. Mais si deux flèches vertes apparaissent, deux larges lignes partent en biais et couvrent les côtés. Il reste un triangle sûr au milieu, qui s'élargit vers le sud. Allez-y, loin du boss.", court: "Deux flèches : au milieu, au sud"}
+
+  fin-tour:
+    titre: "Tous dans le rond de lumière"
+    quand: "Après les flèches"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Rond de 6 unités d'après les données ; place au nord d'après un guide, position exacte indicative.
+      boss: {x: 50, y: 21}
+      surs: [{x: 50, y: 38, r: 7.3}]
+      roles: {tank: [[50, 34.5]], soin: [[46.5, 38.5]], dps: [[53.5, 38.5], [50, 42]]}
+    consignes:
+      tank: {long: "Hurlement terrestre (Deep Thunder) fait apparaître un rond de lumière, une tour à partager : tout le groupe doit y entrer pour se répartir les dégâts. Les coups s'enchaînent, trois la première fois, et cinq ensuite d'après un guide. Restez dedans jusqu'au dernier.", court: "Tous dedans, jusqu'au dernier coup"}
+      soin: {long: "Hurlement terrestre (Deep Thunder) fait apparaître un rond de lumière, une tour à partager : tout le groupe doit y entrer pour se répartir les dégâts. Les coups s'enchaînent, trois la première fois, et cinq ensuite d'après un guide. Restez dedans jusqu'au dernier. Soignez le groupe entre les coups.", court: "Tous dedans, et soignez le groupe"}
+      dps: {long: "Hurlement terrestre (Deep Thunder) fait apparaître un rond de lumière, une tour à partager : tout le groupe doit y entrer pour se répartir les dégâts. Les coups s'enchaînent, trois la première fois, et cinq ensuite d'après un guide. Restez dedans jusqu'au dernier.", court: "Tous dedans, jusqu'au dernier coup"}
+
+  fin-combine:
+    titre: "Le recul, puis les deux poings"
+    quand: "Après le premier rond de lumière"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cercle de 10 unités et moitiés de 20 unités d'après les données ; recul de 18 unités (BossMod) ; premier coup dessiné à l'est, comme chez nowff14.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: cercle, x: 50, y: 36.6, r: 12.2}
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 74.4, largeur: 24.4}
+      fleches: [[45.5, 48.6, 37.8, 69.2], [40, 69.2, 56, 69.2]]
+      roles: {tank: [[45.5, 48.6]]}
+    consignes:
+      tous: {long: "Martelage continu (Ringing Blows) réunit le cercle bleu et les deux poings. Retenez d'abord quel poing brille en premier : sa moitié sera frappée en premier. Collez-vous au cercle bleu, un peu en biais, pour être poussé dans l'autre moitié, sans trop vous éloigner du milieu. Après l'atterrissage, attendez le premier coup, puis courez vite de l'autre côté.", court: "Poussé côté 2e poing, puis traversez"}
+
+  fin-tank:
+    titre: "Le gros coup en cercle sur le tank"
+    quand: "Après le recul et les poings"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    consignes:
+      tank: {long: "Sublimation de chaleur (Wrought Fire) est un gros coup sur le tank, et un cercle autour de lui blesse ses voisins. Éloignez-vous des autres, sans vous approcher du vide, et lancez une action qui réduit les dégâts.", court: "Gros coup : loin des autres"}
+      soin: {long: "Sublimation de chaleur (Wrought Fire) est un gros coup sur le tank, et un cercle autour de lui blesse ses voisins. Éloignez-vous du tank, puis soignez-le.", court: "Loin du tank, puis soignez-le"}
+      dps: {long: "Sublimation de chaleur (Wrought Fire) est un gros coup sur le tank, et un cercle autour de lui blesse ses voisins. Éloignez-vous de lui.", court: "Loin du tank"}
+
+  fin-partage:
+    titre: "Poussés ensemble depuis un coin"
+    quand: "Après le gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cercle de 10 unités d'après les données ; recul de 20 unités (BossMod) ; place relevée chez nowff14, ici le sud-ouest.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: cercle, x: 37, y: 62.9, r: 12.2}
+      fleches: [[47, 52.9, 64.3, 35.6]]
+      roles: {tank: [[46.2, 53.7]], soin: [[48.3, 55.5]], dps: [[48.8, 51.2]]}
+    consignes:
+      tous: {long: "Impact colossal (Colossal Impact) pose un cercle bleu près d'un coin du sud, donc derrière vous : cherchez-le. Il repousse un peu plus loin que les autres. Collez-vous à son bord, du côté du milieu, pour être poussé vers le coin opposé. Si un seul joueur porte une marque, Accumulation de chaleur (Building Heat), les dégâts se partagent : serrez-vous tous au même endroit. La poussée vous écarte un peu : resserrez-vous dès l'arrivée. Un guide déconseille d'annuler ce recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast) : vous risquez d'être trop loin pour partager.", court: "Groupés au bord du cercle, et après"}
+
+  fin-ecart:
+    titre: "Poussés depuis un coin, puis écartés"
+    quand: "Juste après, ou à la place"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    schema:
+      # Cercle de 10 unités d'après les données ; recul de 20 unités (BossMod) ; ici le sud-est. Places indicatives.
+      boss: {x: 50, y: 21}
+      dangers:
+        - {forme: cercle, x: 63, y: 62.9, r: 12.2}
+      fleches: [[51.2, 56.7, 29.6, 45.3], [53.8, 53.7, 36.5, 36.4], [56.9, 50.9, 45.8, 29.1]]
+      roles: {tank: [[53.8, 53.7]], soin: [[56.9, 50.9]], dps: [[51.2, 56.7]]}
+    consignes:
+      tous: {long: "Le même cercle bleu revient près d'un coin du sud, mais cette fois chacun porte un cercle, Chaleur destructrice (Destructive Heat). Laissez-vous pousser vers le coin opposé, puis écartez-vous les uns des autres. D'après deux guides, le partage vient d'abord et les cercles ensuite ; d'après un autre, l'ordre change. Regardez les marques : une seule, groupés ; une sur chacun, écartés.", court: "Un cercle sur chacun : écartez-vous"}
+
+  fin-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "Après les poussées depuis le coin"
+    fiab: V
+    source: "sources/game/instances-cenote-des-cieux-infinis.md#cenote-normal"
+    consignes:
+      tank: {long: "Rayonnement calorifique (Ashlayer) blesse tout le groupe et ne s'évite pas. D'après un guide, le boss reprend ensuite au grand cube, puis, les fois suivantes, au rond de lumière.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Rayonnement calorifique (Ashlayer) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après. D'après un guide, le boss reprend ensuite au grand cube, puis, les fois suivantes, au rond de lumière.", court: "Coup de groupe : soignez"}
+      dps: {long: "Rayonnement calorifique (Ashlayer) blesse tout le groupe et ne s'évite pas. D'après un guide, le boss reprend ensuite au grand cube, puis, les fois suivantes, au rond de lumière.", court: "Coup de groupe, inévitable"}

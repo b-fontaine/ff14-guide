@@ -1,0 +1,353 @@
+# Worqor Zormor : donjon d'épopée de niveau 93 (IL 635), Dawntrail (patch 7.0), une seule version.
+# À ne pas confondre avec le défi Worqor Lar Dor (fiche worqor-lar-dor).
+# Sources : sources/game/instances-worqor-zormor.md (worqor-noms, worqor-normal).
+# Cinq guides lus, rédigés séparément (Console Games Wiki, Thonky, Icy Veins, Game8, Prima Games), et les formes d'attaques
+# des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# Pas de spoiler : le titre est un nom de montagne, en clair ; les deux premiers boss sont des créatures, en clair ; le dernier
+# est masqué. Le déblocage est un texte, sans `quete: 70427` : la page afficherait le nom de la quête, le PNJ et le lieu.
+# Le nom français de la grosse attaque du dernier boss, et ceux des lieux de la fin, donnent un indice : omis.
+# Trois cartes (y6d2/01 à 03, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La première est
+# retenue, celle que le jeu donne à la mission ; la suite est décrite en mots. Départ déduit de l'ordre des repères : « ? ».
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu vaut environ 1,22 %). La taille des
+# zones suit les données du jeu ; leur place et leur orientation sont des exemples. Un seul DPS est dessiné quand la place
+# manque.
+slug: worqor-zormor
+type: donjon
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 824
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 93. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-worqor-zormor.md#worqor-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 635 pour s'inscrire. Au-delà du niveau 94, votre personnage est ramené au niveau 94, et son équipement à un niveau d'objet de 663.", fiab: O, source: "sources/game/instances-worqor-zormor.md#worqor-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: V, source: "sources/game/instances-worqor-zormor.md#worqor-normal"}
+    trajet:
+      points:
+        - [71.3, 67.3]   # 0 bout de l'est : départ supposé
+        - [69.0, 66.6]
+        - [66.5, 65.8]
+        - [64.3, 66.6]
+        - [62.3, 68.2]
+        - [59.0, 68.6]
+        - [55.5, 69.2]
+        - [52.5, 68.9]
+        - [49.3, 68.8]
+        - [46.5, 68.3]
+        - [43.5, 69.2]
+        - [41.3, 67.8]
+        - [40.0, 65.8]
+        - [39.5, 63.8]
+        - [39.5, 61.6]   # 14 salle du premier boss
+      consignes:
+        tous: "Vous montez une montagne, en trois parties et par un seul chemin. Ce plan montre la première, jusqu'au premier boss ; le point de départ est supposé. Chaque partie compte quelques groupes d'ennemis, puis un boss. Dans la deuxième partie, si le chemin est coupé, cherchez un cristal d'où sort un jet de vent et placez-vous dessus : il vous porte plus loin. Sortez des cônes et des cercles dessinés au sol."
+        tank: "Prenez un groupe d'ennemis à la fois si c'est votre première visite : ils frappent assez fort. Un guide déconseille d'en enchaîner plusieurs si vous n'êtes pas à l'aise, et un autre conseille la prudence dans la deuxième partie. Dans la deuxième partie, le chemin est étroit : tournez le paresseux de Worqor (Worqor Sloth) dos au groupe, il frappe un cône devant lui."
+        soin: "D'après un guide, les groupes d'ennemis font mal dès la première partie ; un autre a perdu son tank dans la deuxième : gardez les PV du tank hauts. N'y restez pas devant le paresseux de Worqor (Worqor Sloth), qui frappe un cône devant lui."
+        dps: "À partir de trois ennemis, utilisez vos attaques de zone. Laissez le tank passer devant. Dans la deuxième partie, ne restez pas devant le paresseux de Worqor (Worqor Sloth), qui frappe un cône devant lui."
+      fiab: R
+      source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    boss:
+      - id: ryoqor-terteh
+        nom: {fr: "Ryoqor Terteh", en: "Ryoqor Terteh"}
+        # Salle ronde, centre 39.5, 61.6 de l'image y6d2/01. Bord dangereux à partir de 20 unités (24,4 % du recadrage).
+        salle: {x: 39.5, y: 61.6, cote: 8}
+        point: 14
+        phases: [un-groupe, un-carres, un-ronds, un-boules, un-tous]
+      - id: kahderyor
+        nom: {fr: "Kahderyor", en: "Kahderyor"}
+        # Salle ronde, centre 44.8, 44.4 de l'image y6d2/03, rayon 19,5 unités (23,8 %).
+        salle: {x: 44.8, y: 44.4, cote: 8, carte: "y6d2/03"}
+        phases: [deux-groupe, deux-tour, deux-terre, deux-vent, deux-terre-lignes, deux-vent-lignes, deux-piege, deux-regard]
+      - id: dernier
+        nom: {fr: "Gurfurlur", en: "Gurfurlur"}
+        revelateur: true
+        # Salle carrée, centre 44.7, 31.0 de l'image y6d2/03. Bord dangereux au-delà d'un carré de 40 unités (48,8 %),
+        # soit 4 dalles sur 4 de 10 unités (12,2 %).
+        salle: {x: 44.7, y: 31.0, cote: 8, carte: "y6d2/03"}
+        phases: [fin-groupe, fin-feu, fin-eau, fin-ligne, fin-spheres, fin-charge, fin-vent, fin-eau-feu]
+
+phases:
+  # --- premier boss
+  un-groupe:
+    titre: "Le coup sur tout le groupe, et le bord gelé"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 27.5}
+      roles: {tank: [[50, 39]], soin: [[50, 64]], dps: [[42, 57], [58, 57]]}
+    consignes:
+      tank: {long: "Voix des frimas (Frosting Fracas) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux : restez à l'intérieur du cercle. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Voix des frimas (Frosting Fracas) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux : restez à l'intérieur du cercle. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Voix des frimas (Frosting Fracas) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux : restez à l'intérieur du cercle. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  un-carres:
+    titre: "Les petits sbires : un quart de salle chacun"
+    quand: "À la première Réunion au sommet"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 37.8, y1: 50, x2: 37.8, y2: 74.4, largeur: 24.4}
+      fleches: [[61.5, 52, 61.5, 40]]
+      roles: {tank: [[56, 57]], soin: [[65, 66]], dps: [[55.5, 68], [68, 56]]}
+    consignes:
+      tous: {long: "Réunion au sommet (Fluffle Up) appelle quatre petits sbires. Chacun va frapper le quart de salle vers lequel pointe sa flèche orange. Puis Glacement (Cold Feat) gèle deux d'entre eux, reliés au boss : ceux-là frappent en second. Mettez-vous dans un quart visé par un sbire gelé. Dès que les deux autres ont frappé, passez dans un quart qui vient d'être touché. Sur le schéma, les deux quarts marqués frappent en premier.", court: "Quart du sbire gelé, puis le voisin"}
+
+  un-ronds:
+    titre: "Les gros sbires : un grand cercle chacun"
+    quand: "À la deuxième Réunion au sommet"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 62.2, y: 37.8, r: 18.3}
+        - {forme: cercle, x: 37.8, y: 62.2, r: 18.3}
+      objets: [{x: 62.2, y: 62.2, etiquette: "gelé"}, {x: 37.8, y: 37.8, etiquette: "gelé"}]
+      fleches: [[64.5, 57, 64, 38]]
+      roles: {tank: [[57, 71]], soin: [[67, 67]], dps: [[57.5, 58], [71, 57.5]]}
+    consignes:
+      tous: {long: "Cette fois, les quatre sbires sont gros, et chacun va frapper un grand cercle autour de lui, Cercle glacé (Frozen Swirl). Même règle : ceux que le boss gèle avec Glacement (Cold Feat) frappent en second. Attendez à côté d'un sbire gelé. Dès que les deux autres ont frappé, allez vous placer là où ils étaient.", court: "Près du gelé, puis près des autres"}
+
+  un-boules:
+    titre: "Les boules de neige, et un cercle sur chacun"
+    quand: "Après les gros sbires"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 50, x2: 74.4, y2: 50, largeur: 7.3}
+        - {forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 7.3}
+        - {forme: bande, x1: 32.8, y1: 32.8, x2: 67.2, y2: 67.2, largeur: 7.3}
+        - {forme: bande, x1: 67.2, y1: 32.8, x2: 32.8, y2: 67.2, largeur: 7.3}
+      roles: {tank: [[58, 30.6]], soin: [[69.4, 58]], dps: [[42, 69.4], [30.6, 42]]}
+    consignes:
+      tous: {long: "Boules de neige à gogo (Snowscoop) pose des boules tout autour de la salle. Elles la traversent en ligne droite, en deux vagues : mettez-vous entre les lignes de la première, puis glissez là où elle vient de passer. En même temps, Chute de givre (Sparkling Sprinkling) pose un cercle sur chaque joueur : choisissez chacun un espace différent. Près du bord, les lignes sont plus écartées, d'après la vidéo d'un guide. Un guide conseille de vous écarter dès que les boules apparaissent.", court: "Entre les lignes, loin des autres"}
+
+  un-tous:
+    titre: "Petits et gros sbires ensemble"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 37.8, y1: 50, x2: 37.8, y2: 74.4, largeur: 24.4}
+        - {forme: cercle, x: 37.8, y: 37.8, r: 18.3}
+        - {forme: cercle, x: 62.2, y: 37.8, r: 18.3}
+      objets: [{x: 62.2, y: 62.2, etiquette: "gelé"}]
+      fleches: [[65, 57.5, 65, 38]]
+      roles: {tank: [[54.5, 60]], soin: [[66, 67.5]], dps: [[55, 70], [71, 59]]}
+    consignes:
+      tous: {long: "Les huit sbires arrivent ensemble, et Glacement (Cold Feat) en gèle quatre. Repérez d'abord les gros sbires gelés, puis, parmi leurs quarts de salle, celui que vise un petit sbire gelé : attendez là, hors des cercles qui débordent des autres quarts. Dès que les sbires non gelés ont frappé, passez dans la zone redevenue libre, parce que les gelés frappent à leur tour. Le schéma montre le moment de l'attente ; la place des sbires n'est qu'un exemple.", court: "Gros gelé et petit gelé, puis bougez"}
+
+  # --- deuxième boss
+  deux-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    consignes:
+      tank: {long: "Relâche de vent (Wind Unbound) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Relâche de vent (Wind Unbound) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Relâche de vent (Wind Unbound) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  deux-tour:
+    titre: "La tour : tous dedans"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 62.2, y: 50, r: 7.3}]
+      roles: {tank: [[58.7, 46.7]], soin: [[65.7, 46.7]], dps: [[58.7, 53.3], [65.7, 53.3]]}
+    consignes:
+      tous: {long: "Écrasement minéral (Crystalline Crush) : un cercle se dessine au sol, avec un repère de regroupement. Entrez tous dedans : les dégâts se partagent. Il laisse ensuite un rond de cristaux, dont dépend l'attaque suivante : lisez bien son nom.", court: "Tous dans le cercle"}
+
+  deux-terre:
+    titre: "Géo-tir : loin des cristaux, écartés"
+    quand: "Après la tour"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 62.2, y: 50, r: 18.3}
+      objets: [{x: 62.2, y: 50, etiquette: "cristaux"}]
+      roles: {tank: [[39, 33]], soin: [[29.8, 45]], dps: [[31, 60], [43, 71]]}
+    consignes:
+      tous: {long: "Géo-tir (Earthen Shot) : un très grand cercle jaune explose autour du rond de cristaux, et chaque joueur porte un cercle qui le suit. Éloignez-vous des cristaux, puis écartez-vous les uns des autres.", court: "Loin des cristaux, écartez-vous"}
+
+  deux-vent:
+    titre: "Aéro-tir : tous sur les cristaux"
+    quand: "Après la tour"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 62.2, y: 50, r_int: 9.8, r_ext: 36}
+      surs: [{x: 62.2, y: 50, r: 9.8}]
+      roles: {tank: [[60.2, 48]], soin: [[64.4, 48]], dps: [[60.2, 52.2], [64.4, 52.2]]}
+    consignes:
+      tous: {long: "Aéro-tir (Wind Shot) : tout est frappé autour du rond de cristaux, sauf le rond lui-même. Chaque joueur porte aussi un anneau, dont seul le milieu est sûr : serrez-vous tous au même endroit, sur les cristaux, pour que personne ne touche les autres.", court: "Tous serrés sur les cristaux"}
+
+  deux-terre-lignes:
+    titre: "Géo-tir sur les lignes de cristaux"
+    quand: "Après Pluie minérale (Crystalline Storm)"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 48.5, y1: 26.2, x2: 69.8, y2: 63.2, largeur: 17.1}
+        - {forme: bande, x1: 31.9, y1: 65.4, x2: 72.3, y2: 58.3, largeur: 17.1}
+        - {forme: bande, x1: 26.2, y1: 51.5, x2: 63.2, y2: 30.2, largeur: 17.1}
+      roles: {tank: [[47.3, 51.8]], soin: [[54.5, 71]], dps: [[37.3, 33.6], [69.2, 42.1]]}
+    consignes:
+      tous: {long: "Pluie minérale (Crystalline Storm) trace trois lignes fines : sortez-en. Elles laissent des lignes de cristaux. Avec Géo-tir (Earthen Shot), une large bande explose le long de chaque ligne, et chaque joueur porte un cercle. Il reste quatre espaces sûrs, trois au bord et un au milieu : prenez-en un chacun. Un guide demande aux joueurs à distance de prendre ceux du bord.", court: "Hors des lignes, un espace chacun"}
+
+  deux-vent-lignes:
+    titre: "Aéro-tir sur les lignes de cristaux"
+    quand: "Après Pluie minérale (Crystalline Storm)"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      surs: [{x: 53.9, y: 35.6, r: 1.7}]
+      fleches: [[48.5, 26.2, 69.8, 63.2], [31.9, 65.4, 72.3, 58.3], [26.2, 51.5, 63.2, 30.2]]
+      roles: {tank: [[53.9, 35.6]]}
+    consignes:
+      tous: {long: "Avec Aéro-tir (Wind Shot), c'est l'inverse : toute la salle est frappée, sauf les fines lignes de cristaux. Mettez les pieds sur une ligne. Chacun porte encore un anneau : serrez-vous tous au même point, ou tenez-vous très loin les uns des autres. Le plus simple est de se serrer. Sur le schéma, les flèches montrent les lignes de cristaux, seuls endroits sûrs, et non un déplacement ; tout le groupe est au point du tank.", court: "Sur une ligne, tous serrés"}
+
+  deux-piege:
+    titre: "Le piège de cristal : cassez-le vite"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      roles: {tank: [[50, 33]], soin: [[34, 52]], dps: [[66, 52], [50, 68]]}
+    consignes:
+      tous: {long: "Piège cristallin (Seed Crystals) pose un cercle sur chaque joueur : écartez-vous. Vous êtes ensuite pris dans une roche cristallisée (Crystalline Debris) et ne pouvez plus bouger. Ciblez la vôtre et cassez-la, puis aidez les autres. Si vous tardez, vos actions ralentissent, puis vous êtes mis K.O.", court: "Écartez-vous, puis cassez la vôtre"}
+
+  deux-regard:
+    titre: "Placez-vous, puis tournez-lui le dos"
+    quand: "Après Iris perçants (Sharpened Sights)"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 18.3}
+      roles: {tank: [[50, 29]], soin: [[29, 50]], dps: [[71, 50], [50, 71]]}
+    consignes:
+      tous: {long: "Iris perçants (Sharpened Sights) : aux deux attaques suivantes, un anneau d'yeux se referme sur le boss. Regardez ailleurs avant qu'il l'atteigne. Il faut aussi bien se placer : loin du boss pour Cercle pierreux (Stalagmite Circle), collé à lui pour Anneau cyclonique (Cyclonic Ring). Placez-vous d'abord, puis tournez le dos au boss ; un guide conseille de ne plus frapper tant que l'anneau n'est pas refermé. Le schéma montre Cercle pierreux.", court: "Placez-vous, puis dos au boss"}
+
+  # --- dernier boss
+  fin-groupe:
+    titre: "Le coup sur tout le groupe, et le bord dangereux"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    consignes:
+      tank: {long: "Déblayage (Heaving Haymaker) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux : restez à l'intérieur du carré. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Déblayage (Heaving Haymaker) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux : restez à l'intérieur du carré. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Déblayage (Heaving Haymaker) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux : restez à l'intérieur du carré. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  fin-feu:
+    titre: "La pierre rouge : le feu avance"
+    quand: "Quand le boss fait tomber une pierre rouge"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 37.8, y1: 37.8, x2: 37.8, y2: 62.2, largeur: 24.4}
+      objets: [{x: 37.8, y: 50, etiquette: "feu"}]
+      fleches: [[54, 58, 45, 58]]
+      roles: {tank: [[55, 40]], soin: [[43, 66]], dps: [[55, 61.5], [33, 66]]}
+    consignes:
+      tous: {long: "Dallage (Stonework) fait tomber une pierre gravée. Rouge : Grande éruption (Allfire) frappe les dalles autour d'elle, puis s'étend de proche en proche à toute la salle. Attendez juste à côté des premières dalles marquées. Dès qu'elles ont explosé, entrez dedans. Ensuite, Obus volcanique (Volcanic Drop) pose un cercle sur chaque joueur : écartez-vous.", court: "Juste à côté, entrez, écartez-vous"}
+
+  fin-eau:
+    titre: "La pierre bleue : une vague vous pousse"
+    quand: "Quand le boss fait tomber une pierre bleue"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      fleches: [[30, 30.5, 60, 30.5], [30, 69.5, 60, 69.5]]
+      roles: {tank: [[29.5, 46]], soin: [[29.5, 54]], dps: [[29.5, 38], [29.5, 62]]}
+    consignes:
+      tous: {long: "Grande inondation (Great Flood) : des flèches partent d'un côté de la salle, et une vague pousse tout le monde dans ce sens, avec des dégâts. Allez près du côté d'où partent les flèches, sans toucher le bord, pour ne pas finir dans le bord d'en face. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "Du côté où partent les flèches"}
+
+  fin-ligne:
+    titre: "La ligne à partager, trois coups"
+    quand: "Après les premières pierres"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 74.4, largeur: 9.8}
+      roles: {tank: [[50, 58.5]], soin: [[50, 72]], dps: [[50, 65.3]]}
+    consignes:
+      tank: {long: "Triple horion (Sledgehammer) : une ligne part du boss vers un joueur et frappe trois fois. Mettez-vous tous dedans : les dégâts se partagent. Restez-y jusqu'au troisième coup.", court: "Tous dans la ligne, trois coups"}
+      soin: {long: "Triple horion (Sledgehammer) : une ligne part du boss vers un joueur et frappe trois fois. Mettez-vous tous dedans : les dégâts se partagent. Si elle vous vise, ne fuyez pas le groupe. Soignez pendant les trois coups.", court: "Tous dans la ligne, puis soignez"}
+      dps: {long: "Triple horion (Sledgehammer) : une ligne part du boss vers un joueur et frappe trois fois. Mettez-vous tous dedans : les dégâts se partagent. Restez-y jusqu'au troisième coup.", court: "Tous dans la ligne, trois coups"}
+
+  fin-spheres:
+    titre: "Attrapez les sphères avant lui"
+    quand: "Après la ligne à partager"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 50, y: 28, etiquette: "sphère"}, {x: 72, y: 50, etiquette: "sphère"}, {x: 50, y: 72, etiquette: "sphère"}, {x: 28, y: 50, etiquette: "sphère"}]
+      fleches: [[50, 31, 50, 41], [69, 50, 59, 50], [50, 69, 50, 59], [31, 50, 41, 50]]
+      roles: {tank: [[56, 37]], soin: [[62, 60]], dps: [[42, 63], [37, 42]]}
+    consignes:
+      tous: {long: "Appuis solides (Arcane Stomp) : des sphères apparaissent au bord de la salle et flottent vers le boss. Chacune qui l'atteint renforce sa prochaine attaque. Courez à leur rencontre et touchez-les : elles renforcent alors vos propres dégâts. Répartissez-vous les côtés et prenez-en le plus possible ; en manquer une ou deux ne vous condamne pas.", court: "Touchez les sphères avant lui"}
+
+  fin-charge:
+    titre: "Le gros coup sur tout le groupe"
+    quand: "Juste après les sphères"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    consignes:
+      tank: {long: "Enduring Glory blesse tout le groupe, d'autant plus fort que le boss a pris de sphères. Lancez une action qui réduit les dégâts. S'il en a pris beaucoup, ce coup peut mettre tout le groupe K.O. : d'après un guide, votre Transcendance (Limit Break) de tank permet alors d'y survivre.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Enduring Glory blesse tout le groupe, d'autant plus fort que le boss a pris de sphères. Remontez les PV de tous et posez vos boucliers pendant l'incantation, puis soignez aussitôt.", court: "Gros coup : boucliers, puis soins"}
+      dps: {long: "Enduring Glory blesse tout le groupe, d'autant plus fort que le boss a pris de sphères. Il ne s'évite pas : si vous avez une action qui réduit les dégâts, lancez-la.", court: "Gros coup : réduisez les dégâts"}
+
+  fin-vent:
+    titre: "La pierre verte : deux poussées, des tornades"
+    quand: "Après le gros coup de groupe"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      objets: [{x: 50, y: 50, etiquette: "vent"}]
+      fleches: [[50, 43, 50, 30], [57, 50, 70, 50], [50, 57, 50, 70], [43, 50, 30, 50]]
+      roles: {tank: [[45.5, 45.5]], soin: [[54.5, 45.5]], dps: [[45.5, 54.5], [54.5, 54.5]]}
+    consignes:
+      tous: {long: "Grosse tempête (Windswrath) pousse tout le monde depuis la pierre verte, au centre de la salle. Tenez-vous tout près d'elle pour ne pas être jeté dans le bord. Quatre tornades traversent ensuite la salle : passez derrière l'une d'elles. Puis revenez près du centre pour la seconde poussée, et choisissez un côté où aucune tornade ne vous attend. Si vous avez Portée de bras (Arm's Length) ou Stoïcisme (Surecast), gardez-les pour cette seconde poussée.", court: "Près de la pierre, évitez les vents"}
+
+  fin-eau-feu:
+    titre: "Feu et eau : laissez la vague vous porter"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-worqor-zormor.md#worqor-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 37.8, y: 50, r: 11}]
+      objets: [{x: 37.8, y: 50, etiquette: "feu"}, {x: 62.2, y: 50, etiquette: "eau"}]
+      fleches: [[65, 41, 39, 41], [65, 59, 39, 59]]
+      roles: {tank: [[70, 46.8]], soin: [[70, 53.6]], dps: [[70, 40], [70, 60.4]]}
+    consignes:
+      tous: {long: "Une pierre rouge et une pierre bleue tombent ensemble. Repérez les premières dalles de feu, près de la pierre rouge, et le côté d'où partent les flèches. Placez-vous de ce côté, en face de ces dalles : la vague vous y jette quand elles viennent d'exploser. N'annulez pas la poussée. Ensuite, chacun porte encore un cercle : écartez-vous.", court: "Face au feu, la vague vous y jette"}
