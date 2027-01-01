@@ -1,0 +1,424 @@
+# Lapis Manalis : donjon d'épopée de niveau 90 (IL 590, plafonné à 630), Endwalker (patch 6.3), une seule version.
+# Sources : sources/game/instances-lapis-manalis.md (manalis-noms, manalis-normal).
+# Sept guides rédigés séparément (Gamer Escape, Console Games Wiki, Thonky, Icy Veins, Game8, TheGamer, MP1st) et les formes
+# d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# Pas de spoiler : le titre reste en clair (les notes officielles 6.3 le donnent alors qu'elles masquent la quête et le défi
+# du même patch), comme les deux premiers boss (une bête et une poupée d'entraînement, sans rôle dans l'histoire). Le dernier
+# boss est masqué : ne citer son nom dans aucun texte d'ici. Le déblocage est un texte, sans numéro de quête.
+# Quatre cartes (m5d5/01 à 04, SizeFactor 200), une par partie. Limite du format : un seul trajet, sur une seule carte. La
+# quatrième est retenue (`carte`) : le chemin le plus long, sans embranchement, avec le dernier boss.
+# Salles : les objectifs du jeu les nomment et les cartes portent ces noms ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places et
+# orientations : des exemples, sauf mention.
+brouillon: true
+slug: lapis-manalis
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 896
+    renforts: true
+    carte: "m5d5/04"
+    deblocage:
+      - {texte: "Suivez l'épopée (l'histoire principale) après la fin d'Endwalker : le donjon s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.3. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-lapis-manalis.md#manalis-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 590 pour s'inscrire. Au-dessus du niveau 90, vous y êtes ramené, et votre équipement est plafonné au niveau d'objet 630.", fiab: O, source: "sources/game/instances-lapis-manalis.md#manalis-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-lapis-manalis.md#manalis-normal"}
+    trajet:
+      points:
+        - [40.1, 63.7]   # 0 départ de cette carte
+        - [41.7, 61.9]
+        - [41.8, 59.5]
+        - [42.3, 57.5]
+        - [42.5, 55.6]
+        - [43.7, 55.0]
+        - [45.5, 54.9]
+        - [46.3, 53.6]
+        - [46.8, 51.8]
+        - [47.1, 49.9]
+        - [47.6, 47.9]
+        - [48.7, 45.5]
+        - [50.7, 44.9]
+        - [52.2, 45.8]
+        - [52.7, 47.6]
+        - [54.3, 48.7]
+        - [55.9, 47.1]
+        - [56.8, 45.8]
+        - [56.8, 43.5]
+        - [56.8, 38.3]   # 19 salle du dernier boss
+      consignes:
+        tous: "Le donjon a quatre parties, chacune avec sa carte ; ce plan montre la quatrième, avec le dernier boss. Avant elle, vous vous battez sur le toit d'un véhicule en marche, vous montez un chemin de montagne jusqu'au premier boss, puis vous traversez un village jusqu'au deuxième. Les ennemis ordinaires sont peu dangereux d'après un guide : sortez des cônes et des cercles qu'ils dessinent au sol."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite."
+        soin: "Sur le véhicule, le grand griffon blesse tout le groupe avec Vents d'hiver (Winds of Winter) : soignez tout le monde. D'après un guide, les cônes et les cercles des ennemis visent un joueur au hasard, pas toujours le tank."
+        dps: "D'après un guide, les cônes et les cercles des ennemis ordinaires visent un joueur au hasard : soyez prêt à bouger."
+      fiab: R
+      source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    boss:
+      - id: albion
+        nom: {fr: "Albion", en: "Albion"}
+        # Trône de la Bête des neiges : salle carrée de 39 unités, centre 50, 50 de l'image m5d5/02 (de 26,2 à 73,8 dans le recadrage).
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "m5d5/02"}
+        phases: [alb-betes, alb-tank, alb-claque, alb-glace, alb-jet, alb-cri, alb-double]
+      - id: galatea
+        nom: {fr: "Galatea Magna", en: "Galatea Magna"}
+        # Forum Messorem : salle ronde de 19,5 unités de rayon (23,8 %), centre 50, 36.9 de l'image m5d5/03.
+        salle: {x: 50.0, y: 36.9, cote: 8, carte: "m5d5/03"}
+        phases: [gal-dehors, gal-dedans, gal-faux, gal-deux, gal-cercles, gal-quatre, gal-tank]
+      - id: dernier
+        nom: {fr: "Cagnazzo", en: "Cagnazzo"}
+        revelateur: true
+        # Épines céruléennes : salle carrée, centre 56.8, 38.3 de l'image m5d5/04. Une fois le bord inondé, 40 unités de côté :
+        # de 25,6 à 74,4 dans le recadrage ; l'eau va de là jusqu'à 14 et 86.
+        salle: {x: 56.8, y: 38.3, cote: 8}
+        point: 19
+        phases: [fin-deluge, fin-bulles, fin-charges, fin-partage, fin-pals, fin-failles, fin-cones, fin-tank]
+
+phases:
+  # --- Albion
+  alb-betes:
+    titre: "Les bêtes traversent la salle"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Quatre couloirs possibles de 10 unités (12,2 %), d'après les mesures ; le choix des deux est un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 26.2, y1: 31.7, x2: 73.8, y2: 31.7, largeur: 12.2}
+        - {forme: bande, x1: 26.2, y1: 56.1, x2: 73.8, y2: 56.1, largeur: 12.2}
+      objets: [{x: 30, y: 31.7, etiquette: "neige"}, {x: 30, y: 56.1, etiquette: "neige"}]
+      roles: {tank: [[50, 42]], soin: [[40, 67]], dps: [[50, 67], [60, 67]]}
+    consignes:
+      tank: {long: "Appel bestial (Call of the Mountain) : un troupeau traverse toute la salle en ligne droite, d'un bord à l'autre. Un nuage de neige, sur le bord gauche ou droit, montre d'où il part : ne restez pas dans son couloir. Un deuxième troupeau suit dans un autre couloir, pendant que le premier passe encore. Être touché blesse et fait perdre des PV pendant un moment.", court: "Pas en face des nuages de neige"}
+      soin: {long: "Appel bestial (Call of the Mountain) : un troupeau traverse toute la salle en ligne droite, d'un bord à l'autre. Un nuage de neige, sur le bord gauche ou droit, montre d'où il part : ne restez pas dans son couloir. Un deuxième troupeau suit dans un autre couloir, pendant que le premier passe encore. Être touché blesse et fait perdre des PV pendant un moment ; d'après un guide, Guérison (Esuna) retire cet effet.", court: "Pas en face des nuages de neige"}
+      dps: {long: "Appel bestial (Call of the Mountain) : un troupeau traverse toute la salle en ligne droite, d'un bord à l'autre. Un nuage de neige, sur le bord gauche ou droit, montre d'où il part : ne restez pas dans son couloir. Un deuxième troupeau suit dans un autre couloir, pendant que le premier passe encore. Être touché blesse et fait perdre des PV pendant un moment.", court: "Pas en face des nuages de neige"}
+
+  alb-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "De temps en temps"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    consignes:
+      tank: {long: "Étreinte d'Albion (Albion's Embrace) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Étreinte d'Albion (Albion's Embrace) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Étreinte d'Albion (Albion's Embrace) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  alb-claque:
+    titre: "La claque sur une moitié de la salle"
+    quand: "Après le passage des bêtes, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Cas dessiné : Claque droite, le boss regardant vers le haut.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 61.9, y1: 26.2, x2: 61.9, y2: 73.8, largeur: 23.8}
+      surs: [{x: 38, y: 50, r: 9}]
+      roles: {tank: [[42, 41]], soin: [[36, 60]], dps: [[41.5, 51], [33, 50]]}
+    consignes:
+      tous: {long: "Le boss frappe toute la moitié de la salle qui est à sa droite avec Claque droite (Right Slam), à sa gauche avec Claque gauche (Left Slam). C'est sa droite ou sa gauche à lui : s'il vous fait face, c'est l'inverse de la vôtre. Passez de l'autre côté. La zone ne se dessine qu'un instant avant le coup : fiez-vous au nom de l'attaque. Le schéma montre Claque droite, le boss regardant vers le haut.", court: "Lisez droite ou gauche, côté opposé"}
+
+  alb-glace:
+    titre: "Les blocs de glace : fuyez celui qu'il vise"
+    quand: "Après la claque, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Cercle de 17 unités (20,7 %) d'après les données ; place des blocs : indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 38, y: 38, r: 20.7}
+      objets: [{x: 38, y: 38, etiquette: "visé"}, {x: 66, y: 42, etiquette: "glace"}, {x: 46, y: 66, etiquette: "glace"}]
+      roles: {tank: [[61, 53]], soin: [[64, 69]], dps: [[56, 62], [69, 59]]}
+    consignes:
+      tous: {long: "Toucher de la glace (Knock on Ice) dessine trois cercles rouges : sortez-en, trois blocs de glace y apparaissent. Avec Briseur de glace (Icebreaker), un lien relie ensuite le boss à un des blocs. Il saute dessus et le fait exploser dans un très grand cercle, qui ne se dessine qu'à la fin. Éloignez-vous de ce bloc dès que vous voyez le lien.", court: "Loin du bloc relié au boss"}
+
+  alb-jet:
+    titre: "Un cercle sur chacun, d'autres au sol"
+    quand: "Juste après l'explosion du bloc"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Cercles de 6 unités (7,3 %) d'après les données ; places indicatives.
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 7.3}
+        - {forme: cercle, x: 35, y: 50, r: 7.3}
+        - {forme: cercle, x: 65, y: 50, r: 7.3}
+      fleches: [[45, 40, 38, 36], [55, 40, 62, 36], [45, 60, 38, 64], [55, 60, 62, 64]]
+      roles: {tank: [[35, 34]], soin: [[65, 66]], dps: [[65, 34], [35, 66]]}
+    consignes:
+      tous: {long: "Jeté de glace (Icy Throes) : chaque joueur porte un cercle qui le suit, et d'autres cercles apparaissent au sol. Écartez-vous les uns des autres, hors des cercles au sol. Dès que votre cercle a frappé, bougez : d'après deux guides, un autre reste au sol à cet endroit. Ne vous éloignez pas trop des blocs de glace : vous en aurez besoin juste après.", court: "Écartez-vous, puis bougez"}
+
+  alb-cri:
+    titre: "Cachez-vous derrière un bloc de glace"
+    quand: "Juste après les cercles"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Place du boss et du bloc : indicative. L'abri est étroit (bloc de 2 unités de rayon) : pas de jetons, ils n'y tiendraient pas.
+      boss: {x: 38, y: 38}
+      objets: [{x: 53, y: 53, etiquette: "glace"}]
+      surs: [{x: 58.5, y: 58.5, r: 3}]
+    consignes:
+      tous: {long: "Rugissement d'Albion (Roar of Albion) touche toute la salle. Une seule protection : mettez un des blocs de glace restants entre le boss et vous, et restez collé derrière jusqu'à la fin de l'incantation.", court: "La glace entre le boss et vous"}
+
+  alb-double:
+    titre: "Les bêtes et la claque en même temps"
+    quand: "Au deuxième passage des bêtes"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Exemple : deux couloirs et Claque droite, le boss regardant vers le haut.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 26.2, y1: 31.7, x2: 73.8, y2: 31.7, largeur: 12.2}
+        - {forme: bande, x1: 26.2, y1: 56.1, x2: 73.8, y2: 56.1, largeur: 12.2}
+        - {forme: bande, x1: 61.9, y1: 26.2, x2: 61.9, y2: 73.8, largeur: 23.8}
+      roles: {tank: [[44, 43.5]], soin: [[32, 67.5]], dps: [[36, 43.5], [42, 67.5]]}
+    consignes:
+      tous: {long: "Les deux mécaniques se combinent : d'abord les couloirs, puis le côté. Repérez les deux nuages de neige et mettez-vous dans un couloir libre, près du milieu de la salle. Il ne reste alors qu'un pas à faire vers la gauche ou la droite quand le boss annonce sa claque.", court: "Couloir libre, puis le bon côté"}
+
+  # --- Galatea Magna
+  gal-dehors:
+    titre: "Dehors, puis dedans"
+    quand: "Régulièrement : Explosion et cercle"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12.2}
+      fleches: [[50, 33, 50, 41], [50, 67, 50, 59]]
+      roles: {tank: [[50, 32]], soin: [[50, 69]], dps: [[32, 50], [68, 50]]}
+    consignes:
+      tous: {long: "Explosion et cercle (Waxing Cycle) frappe deux fois de suite. D'abord un grand cercle autour du boss : sortez-en, mais restez au bord. Dès qu'il a explosé, entrez : tout le reste de la salle est frappé. Être touché fait perdre des PV pendant un moment.", court: "Hors du cercle, puis contre le boss"}
+
+  gal-dedans:
+    titre: "Dedans, puis dehors"
+    quand: "Régulièrement : Cercle et explosion"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.2, r_ext: 23.8}
+      fleches: [[50, 41, 50, 33], [50, 59, 50, 67]]
+      roles: {tank: [[50, 42]], soin: [[50, 58]], dps: [[42, 50], [58, 50]]}
+    consignes:
+      tous: {long: "Cercle et explosion (Waning Cycle) est l'inverse : d'abord tout sauf un cercle autour du boss, puis ce cercle. Collez-vous au boss, près du bord de la zone sûre, et sortez dès que l'anneau a frappé.", court: "Contre le boss, puis dehors"}
+
+  gal-faux:
+    titre: "Le saut vers un bord"
+    quand: "Après les cercles"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Cercle de 18 unités (22 %) d'après les données ; exemple : le boss regarde vers le haut.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 30, r: 22}
+      fleches: [[50, 46, 50, 35]]
+      surs: [{x: 50, y: 64, r: 8}]
+      roles: {tank: [[45, 59]], soin: [[50, 69]], dps: [[41, 66], [58, 62]]}
+    consignes:
+      tous: {long: "Faux animique (Soul Scythe) : le boss se tourne vers un bord de la salle, puis y saute et frappe presque toute cette moitié. Le cercle se dessine tard : regardez où il se tourne et passez aussitôt derrière lui.", court: "Passez derrière le boss"}
+
+  gal-deux:
+    titre: "Deux portails : restez au centre"
+    quand: "À la première Nébuleuse animique"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Croix de 10 unités de large (12,2 %) d'après les données ; distance des portails au centre : indicative.
+      objets: [{x: 33, y: 50, etiquette: "1"}, {x: 67, y: 50, etiquette: "2"}]
+      dangers:
+        - {forme: bande, x1: 27, y1: 44, x2: 56, y2: 73, largeur: 12.2}
+        - {forme: bande, x1: 27, y1: 56, x2: 56, y2: 27, largeur: 12.2}
+        - {forme: bande, x1: 73, y1: 44, x2: 44, y2: 73, largeur: 12.2}
+        - {forme: bande, x1: 73, y1: 56, x2: 44, y2: 27, largeur: 12.2}
+      surs: [{x: 50, y: 50, r: 6}]
+    consignes:
+      tank: {long: "Nébuleuse animique (Soul Nebula) blesse tout le groupe et ouvre deux portails face à face, à gauche et à droite. Avec Mouvement et croix (Scarecrow Chase), le boss va de l'un à l'autre et frappe chaque fois en diagonale, en forme de X. Le centre de la salle n'est jamais touché : tenez-vous-y. Être touché donne Glas (Doom) : un compte à rebours qui vous tue si le soigneur ne le retire pas.", court: "Restez au centre de la salle"}
+      soin: {long: "Nébuleuse animique (Soul Nebula) blesse tout le groupe, soignez ; elle ouvre aussi deux portails face à face, à gauche et à droite. Avec Mouvement et croix (Scarecrow Chase), le boss va de l'un à l'autre et frappe chaque fois en diagonale, en forme de X. Le centre de la salle n'est jamais touché : tenez-vous-y. Un joueur touché reçoit Glas (Doom), qui le tue à la fin du compte à rebours : retirez-le aussitôt avec Guérison (Esuna).", court: "Au centre ; Esuna contre Glas"}
+      dps: {long: "Nébuleuse animique (Soul Nebula) blesse tout le groupe et ouvre deux portails face à face, à gauche et à droite. Avec Mouvement et croix (Scarecrow Chase), le boss va de l'un à l'autre et frappe chaque fois en diagonale, en forme de X. Le centre de la salle n'est jamais touché : tenez-vous-y. Être touché donne Glas (Doom) : un compte à rebours qui vous tue si personne ne le retire.", court: "Restez au centre de la salle"}
+
+  gal-cercles:
+    titre: "Un cercle chacun, puis regardez dehors"
+    quand: "Après les portails"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Quatre cercles de 5 unités (6,1 %), à 10 unités du centre (12,2 %), d'après les données et BossMod.
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 37.8, r: 6.1}, {x: 62.2, y: 50, r: 6.1}, {x: 50, y: 62.2, r: 6.1}, {x: 37.8, y: 50, r: 6.1}]
+      fleches: [[50, 33, 50, 27], [67, 50, 73, 50], [50, 67, 50, 73], [33, 50, 27, 50]]
+      roles: {tank: [[50, 37.8]], soin: [[50, 62.2]], dps: [[37.8, 50], [62.2, 50]]}
+    consignes:
+      tous: {long: "Ténébrisme (Tenebrism) pose l'un après l'autre quatre cercles de météore autour du boss. Il faut au moins un joueur dans chacun, sinon tout le groupe est blessé : prenez-en un chacun et restez-y. Chaque joueur reçoit aussi un effet qui, à la fin, change en pierre ceux qui le regardent. Quand un œil apparaît au-dessus des têtes, tournez le dos à tout le monde : regardez vers le bord de la salle, comme les flèches.", court: "Un cercle chacun, puis dos au groupe"}
+
+  gal-quatre:
+    titre: "Quatre portails : guettez celui du centre"
+    quand: "À la deuxième Nébuleuse animique, puis chaque fois"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Moment dessiné : le tour du portail du centre. Son numéro et le bord sans portail changent ; ceux-ci sont un exemple.
+      objets: [{x: 50, y: 50, etiquette: "2"}, {x: 33, y: 50, etiquette: "1"}, {x: 67, y: 50, etiquette: "3"}, {x: 50, y: 33, etiquette: "4"}]
+      dangers:
+        - {forme: bande, x1: 33.2, y1: 33.2, x2: 66.8, y2: 66.8, largeur: 12.2}
+        - {forme: bande, x1: 33.2, y1: 66.8, x2: 66.8, y2: 33.2, largeur: 12.2}
+      surs: [{x: 50, y: 65, r: 4.5}]
+      fleches: [[50, 55, 50, 62]]
+    consignes:
+      tank: {long: "Cette fois, quatre portails : trois sur les bords et un au centre. Les points au-dessus de chacun, de un à quatre, donnent l'ordre. Attendez près du centre. Quand vient le tour du portail du centre, faites quelques pas tout droit vers un bord, jamais en diagonale. Dès qu'il a frappé, revenez au centre jusqu'à la fin.", court: "Au centre, sauf au tour du sien"}
+      soin: {long: "Cette fois, quatre portails : trois sur les bords et un au centre. Les points au-dessus de chacun, de un à quatre, donnent l'ordre. Attendez près du centre. Quand vient le tour du portail du centre, faites quelques pas tout droit vers un bord, jamais en diagonale. Dès qu'il a frappé, revenez au centre jusqu'à la fin. Retirez Glas (Doom) aux joueurs touchés avec Guérison (Esuna).", court: "Au centre, sauf au tour du sien"}
+      dps: {long: "Cette fois, quatre portails : trois sur les bords et un au centre. Les points au-dessus de chacun, de un à quatre, donnent l'ordre. Attendez près du centre. Quand vient le tour du portail du centre, faites quelques pas tout droit vers un bord, jamais en diagonale. Dès qu'il a frappé, revenez au centre jusqu'à la fin.", court: "Au centre, sauf au tour du sien"}
+
+  gal-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après les cercles de météore, d'après un guide"
+    fiab: R
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    consignes:
+      tank: {long: "D'après un guide, Sombre récolte (Dark Harvest) est un gros coup, sur vous seul. Gardez une action qui réduit les dégâts pour ce moment.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "D'après un guide, Sombre récolte (Dark Harvest) est un gros coup sur le tank seul. Soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "D'après un guide, Sombre récolte (Dark Harvest) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  # --- Dernier boss
+  fin-deluge:
+    titre: "Coup de groupe, et l'eau entoure la salle"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Bord inondé : de 20 à 29,5 unités du centre, d'après BossMod.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 14, y1: 19.8, x2: 86, y2: 19.8, largeur: 11.6}
+        - {forme: bande, x1: 14, y1: 80.2, x2: 86, y2: 80.2, largeur: 11.6}
+        - {forme: bande, x1: 19.8, y1: 25.6, x2: 19.8, y2: 74.4, largeur: 11.6}
+        - {forme: bande, x1: 80.2, y1: 25.6, x2: 80.2, y2: 74.4, largeur: 11.6}
+      roles: {tank: [[50, 39]], soin: [[50, 63]], dps: [[39, 54], [61, 54]]}
+    consignes:
+      tank: {long: "Déluge stygien (Stygian Deluge) blesse tout le groupe et ne s'évite pas. La première fois, l'eau recouvre aussi le bord de la salle pour tout le combat : n'y marchez pas, elle fait perdre des PV pendant un moment.", court: "Coup de groupe ; évitez l'eau"}
+      soin: {long: "Déluge stygien (Stygian Deluge) blesse tout le groupe et ne s'évite pas : soignez. La première fois, l'eau recouvre aussi le bord de la salle pour tout le combat : n'y marchez pas, elle fait perdre des PV pendant un moment.", court: "Soignez ; évitez l'eau"}
+      dps: {long: "Déluge stygien (Stygian Deluge) blesse tout le groupe et ne s'évite pas. La première fois, l'eau recouvre aussi le bord de la salle pour tout le combat : n'y marchez pas, elle fait perdre des PV pendant un moment.", court: "Coup de groupe ; évitez l'eau"}
+
+  fin-bulles:
+    titre: "Les bulles, puis le saut qui vous repousse"
+    quand: "Au début du combat, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Moment dessiné : la dernière paire de bulles et le saut. Cercles de 15 et 8 unités (18,3 et 9,8 %), poussée de 10 unités
+      # (12,2 %) d'après les données et BossMod ; place des bulles : indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cercle, x: 32, y: 37, r: 18.3}
+        - {forme: cercle, x: 32, y: 63, r: 18.3}
+      objets: [{x: 32, y: 37, etiquette: "3e"}, {x: 32, y: 63, etiquette: "3e"}]
+      fleches: [[63.5, 47, 72, 44.5], [63.5, 53, 72, 55.5]]
+      roles: {tank: [[55, 39.5]], soin: [[55, 60.5]], dps: [[60.8, 45.5], [60.8, 54.5]]}
+    consignes:
+      tous: {long: "Antédiluvienne (Antediluvian) fait gonfler six bulles, deux par deux. Elles tombent dans l'ordre où elles sont apparues, chacune dans un grand cercle : retenez où sont les deux dernières. Après la deuxième paire, Charge physique (Body Slam) repousse tout le monde depuis le centre. Mettez-vous juste au bord du cercle violet, sans y entrer (il tue, d'après un guide), du côté opposé aux deux dernières bulles. Plus loin du centre, vous finiriez dans l'eau. Portée de bras (Arm's Length) et Stoïcisme (Surecast) ne vous retiennent pas.", court: "Au ras du cercle, côté sans bulle"}
+
+  fin-charges:
+    titre: "Les charges : trouvez le coin libre"
+    quand: "Après les bulles, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Charges de 8 unités de large (9,8 %), cercles de 4 unités (4,9 %) d'après les données ; leur tracé est un exemple.
+      boss: {x: 50, y: 29}
+      dangers:
+        - {forme: bande, x1: 50, y1: 25.6, x2: 50, y2: 74.4, largeur: 9.8}
+        - {forme: bande, x1: 31, y1: 25.6, x2: 31, y2: 74.4, largeur: 9.8}
+        - {forme: bande, x1: 25.6, y1: 54, x2: 74.4, y2: 54, largeur: 9.8}
+        - {forme: cercle, x: 41, y: 41, r: 4.9}
+        - {forme: cercle, x: 64, y: 66, r: 4.9}
+      surs: [{x: 65, y: 35, r: 9}]
+      roles: {tank: [[61, 31]], soin: [[61, 39.5]], dps: [[69.5, 31], [69.5, 39.5]]}
+    consignes:
+      tous: {long: "Hydrotambourinage (Hydraulic Ram) : le boss va sur un bord et annonce une série de charges en ligne droite et de petits cercles. Ces dessins disparaissent, puis tout frappe dans le même ordre. D'après trois guides, un endroit échappe aux charges près du bord où se tient le boss, à sa gauche ou à sa droite. Dès qu'une charge couvre un de ces deux coins, allez dans l'autre. Si un petit cercle s'y dessine, décalez-vous.", court: "Dans le coin sans charge, près de lui"}
+
+  fin-partage:
+    titre: "Le coup à partager"
+    quand: "Après les charges"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      surs: [{x: 50, y: 61, r: 7.3}]
+      fleches: [[36, 61, 41, 61], [64, 61, 59, 61]]
+      roles: {tank: [[46, 57.5]], soin: [[54, 64.5]], dps: [[54, 56.5], [45.5, 65.5]]}
+    consignes:
+      tank: {long: "Pilonnage hydrique (Hydrofall) marque un joueur au hasard : rejoignez-le tous pour partager le coup.", court: "Tous ensemble sur la marque"}
+      soin: {long: "Pilonnage hydrique (Hydrofall) marque un joueur au hasard : rejoignez-le tous pour partager le coup, puis soignez le groupe.", court: "Tous ensemble, puis soignez"}
+      dps: {long: "Pilonnage hydrique (Hydrofall) marque un joueur au hasard : rejoignez-le tous pour partager le coup.", court: "Tous ensemble sur la marque"}
+
+  fin-pals:
+    titre: "Détruisez les quatre pals"
+    quand: "Une fois dans le combat, quand le boss devient intouchable"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Moment dessiné : les cercles de 6 unités (7,3 %) sur trois joueurs. Place des pals : indicative.
+      objets: [{x: 40, y: 40, etiquette: "pal"}, {x: 60, y: 40, etiquette: "pal"}, {x: 40, y: 60, etiquette: "pal"}, {x: 60, y: 60, etiquette: "pal"}]
+      dangers:
+        - {forme: cercle, x: 34, y: 50, r: 7.3}
+        - {forme: cercle, x: 50, y: 34, r: 7.3}
+        - {forme: cercle, x: 66, y: 50, r: 7.3}
+      roles: {tank: [[50, 34]], soin: [[50, 64]], dps: [[34, 50], [66, 50]]}
+    consignes:
+      tank: {long: "Maléfice submersif (Cursed Tide) : quatre pals de submersion apparaissent et une jauge monte. À 100, tout le groupe meurt : détruisez les quatre pals avant. Pendant ce temps, trois joueurs portent un cercle : écartez-vous. Puis le quatrième porte une marque à partager : rejoignez-le tous. Évitez aussi les cercles au sol. À la fin, le boss blesse tout le groupe : gardez une protection.", court: "Tuez les pals ; écart, puis groupe"}
+      soin: {long: "Maléfice submersif (Cursed Tide) : quatre pals de submersion apparaissent et une jauge monte. À 100, tout le groupe meurt : aidez à détruire les quatre pals. Pendant ce temps, trois joueurs portent un cercle : écartez-vous. Puis le quatrième porte une marque à partager : rejoignez-le tous. Évitez aussi les cercles au sol. À la fin, le boss blesse tout le groupe : remontez les PV de tous avant, puis soignez.", court: "Écart, puis groupe ; PV hauts à la fin"}
+      dps: {long: "Maléfice submersif (Cursed Tide) : quatre pals de submersion apparaissent et une jauge monte. À 100, tout le groupe meurt : détruisez les quatre pals au plus vite. Pendant ce temps, trois joueurs portent un cercle : écartez-vous. Puis le quatrième porte une marque à partager : rejoignez-le tous. Évitez aussi les cercles au sol. À la fin, le boss blesse tout le groupe.", court: "Tuez les pals ; écart, puis groupe"}
+
+  fin-failles:
+    titre: "Les failles reliées à chacun"
+    quand: "Après les pals, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    consignes:
+      tank: {long: "Couperet du néant (Voidcleaver) blesse tout le groupe, puis ouvre quatre failles, chacune reliée à un joueur. Trois fois de suite, chaque faille tire un cône étroit vers son joueur, puis le cône frappe : tirez votre lien loin des autres, vers l'extérieur, et sortez du cône dès qu'il se dessine.", court: "Votre lien loin des autres"}
+      soin: {long: "Couperet du néant (Voidcleaver) blesse tout le groupe, soignez, puis ouvre quatre failles, chacune reliée à un joueur. Trois fois de suite, chaque faille tire un cône étroit vers son joueur, puis le cône frappe : tirez votre lien loin des autres, vers l'extérieur, et sortez du cône dès qu'il se dessine.", court: "Soignez ; votre lien loin des autres"}
+      dps: {long: "Couperet du néant (Voidcleaver) blesse tout le groupe, puis ouvre quatre failles, chacune reliée à un joueur. Trois fois de suite, chaque faille tire un cône étroit vers son joueur, puis le cône frappe : tirez votre lien loin des autres, vers l'extérieur, et sortez du cône dès qu'il se dessine.", court: "Votre lien loin des autres"}
+
+  fin-cones:
+    titre: "Huit cônes autour du boss"
+    quand: "Avec le deuxième tir des failles"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Huit cônes de 30 degrés (données), à intervalles réguliers (guides) ; leur orientation est un exemple. Cônes des failles non dessinés.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 30, rayon: 34.5}
+      roles: {tank: [[58, 30.6]], soin: [[42, 69.4]], dps: [[69.4, 58], [30.6, 42]]}
+    consignes:
+      tous: {long: "Pendant que les failles vous visent, Couperet vital (Lifescleaver) fait partir huit cônes du boss. Mettez-vous entre deux cônes, loin de lui : les passages sûrs s'élargissent en s'éloignant. Gardez votre lien tourné vers l'extérieur, et un seul joueur par passage. Le cône de votre faille se dessine sur vous au même moment : sortez-en aussi, sans entrer dans ceux du boss.", court: "Entre deux cônes, et hors du vôtre"}
+
+  fin-tank:
+    titre: "Le gros coup en ligne sur le tank"
+    quand: "Après les failles, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-lapis-manalis.md#manalis-normal"
+    schema:
+      # Bande de 8 unités de large (9,8 %) d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 25.6, largeur: 9.8}
+      roles: {tank: [[50, 38]], soin: [[50, 66]], dps: [[40, 58], [60, 58]]}
+    consignes:
+      tank: {long: "Torrent du néant (Void Torrent) : un gros coup sur vous, le long d'une ligne qui part du boss. Éloignez-vous des autres et lancez une action qui réduit les dégâts.", court: "Loin du groupe ; réduisez les dégâts"}
+      soin: {long: "Torrent du néant (Void Torrent) : un gros coup sur le tank, le long d'une ligne qui part du boss. Ne soyez ni devant ni derrière le tank, puis soignez-le aussitôt.", court: "Hors de la ligne ; soignez le tank"}
+      dps: {long: "Torrent du néant (Void Torrent) vise le tank, le long d'une ligne qui part du boss. Ne soyez ni devant ni derrière lui.", court: "Hors de la ligne du tank"}
