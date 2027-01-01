@@ -129,6 +129,6 @@ Mission 833. Icy Veins, WTFDIG (Hector) et MmoGah (Mrhappy) écrivent séparéme
 - Points d'origine du demi-cercle et du cône, places des pylônes, des tanks, des paires, des flaques, des dalles vertes et des cinq sphères : relevés à l'œil sur les schémas de Hector et ramenés à l'échelle `[?]`. Le motif des cinq sphères a été vérifié par le calcul : l'abri est hors de toutes les lignes, avec une marge d'une unité seulement.
 - En normal, la place des quatre plumes, des deux sphères, des cercles du fond et de la rangée libre est un exemple `[?]` ; les cercles du fond reprennent le schéma de l'extrême.
 - L'avalanche couvre une moitié de l'arène, coupée selon une diagonale du nord-ouest au sud-est, côté nord-est ou sud-ouest (BossMod, schéma de Hector) `[R]`.
-- Cônes des pylônes : ouverture de 20° `[O]`, orientation relevée sur le schéma de Hector, qui coupe l'arène en dix bandes d'environ 18° `[?]`. La fiche dessine des cônes de 18°.
+- Cônes des pylônes : ouverture de 20° `[R]` (BossMod), orientation relevée sur le schéma de Hector, qui coupe l'arène en dix bandes d'environ 18° `[?]`. La fiche dessine des cônes de 18°.
 - Poussée de Plongeon calamiteux : 21 unités en normal, 25 en extrême `[R]` (BossMod).
 - Bec ouvert pendant une avalanche : la limite de l'avalanche passe par le coin nord-ouest ; rester en retrait contre le bord est une déduction du calcul `[?]`.
