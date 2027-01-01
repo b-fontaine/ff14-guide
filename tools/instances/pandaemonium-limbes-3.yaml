@@ -1,0 +1,463 @@
+# Troisième combat des Limbes du Pandæmonium, premier palier du raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-limbes-3.md (limbes3-noms, limbes3-notes, limbes3-normal, limbes3-sadique).
+# SPOILERS : le titre de la mission et le nom du boss sont masqués (`titre_revelateur`, `revelateur`). Les quêtes qui ouvrent les combats
+# du palier ne sont pas nommées : leur nom ou leur PNJ dévoile l'histoire. Deux attaques dont le nom français reprend un mot masqué sont
+# données en anglais seulement (Darkened Blaze, Dead Rebirth). Le nom anglais du boss est écrit sans majuscule, comme dans les données du
+# jeu : avec une majuscule, il serait masqué aussi dans le nom d'une monture des collections. La quête d'ouverture (70011) est citée en
+# texte et non en étape `quete` : `titre_revelateur` masquerait son nom sur la page Parcours, où il ne dévoile rien.
+# Carte n5r3/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400, un disque clair centré.
+# Le combat se joue dans un cercle de 20 unités de rayon (ffxiv_bossmod) : l'anneau rouge de chaque schéma est le bord mortel.
+# Avec le recadrage (x 50, y 50, côté 9), 1 unité = 2,17 % du recadrage ; l'arène a un rayon de 43,4.
+# La taille des zones vient de la feuille Action et du relevé bossmod ; la place des joueurs, des images de Game8. Exemples, voir sources.
+slug: pandaemonium-limbes-3
+type: raid
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 806
+    deblocage:
+      - texte: "Le Pandæmonium est une série de raids facultative d'Endwalker, en trois paliers de quatre combats. Elle commence à la Vieille Sharlayan (Old Sharlayan), auprès de Nemjiji, avec la quête « Tous les démons » (The Crystal from Beyond), une fois finie l'épopée d'Endwalker telle qu'à sa sortie (6.0)."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-noms"
+      - texte: "Suivez ensuite les quêtes de la série et finissez en normal les deux premiers combats. La quête proposée juste après le deuxième ouvre celui-ci. Nous ne la nommons pas, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-noms"
+      - texte: "Il faut un niveau d'objet moyen de 565 ou plus. Le combat se joue à 8 et n'a pas de Renforts (Duty Support). On s'y inscrit seul par l'outil de mission (Duty Finder). Depuis le patch 6.1, ses récompenses n'ont plus de limite par semaine."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Protophénix", en: "phoinix"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "La première partie"
+            phases: [n-grosse, n-petites, n-vague, n-flammes, n-aile, n-charge]
+          - titre: "Les oiseaux"
+            phases: [n-oiseaux, n-retour]
+          - titre: "Le boss revient"
+            phases: [n-yeux, n-cercles, n-croix, n-suite]
+
+  sadique:
+    mission: 807
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui accompagne le dernier, puis parlez à Nemjiji, au Labyrinthos."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-noms"
+      - texte: "Depuis le patch 6.18, on entre directement dans le combat de son choix, et il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-notes"
+      - texte: "On s'inscrit par l'outil de mission (Duty Finder) depuis le patch 6.2. Il faut un niveau d'objet moyen de 580 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici. Depuis le patch 6.3, l'Écho augmente de 20 % les PV, les dégâts et les soins de tout le groupe."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Protophénix", en: "phoinix"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "La première partie"
+            phases: [s-groupe, s-liens, s-boules, s-flammes, s-numeros, s-croix, s-charge]
+          - titre: "Les oiseaux"
+            phases: [s-oiseaux, s-plongeons, s-retour]
+          - titre: "Le boss revient"
+            phases: [s-yeux, s-deuxfeux, s-sources]
+          - titre: "Les trois tornades"
+            phases: [s-cones, s-tempete, s-recul]
+          - titre: "La fin du combat"
+            phases: [s-destin, s-soins, s-fin]
+
+phases:
+  n-grosse:
+    titre: "Une grosse boule : au bord"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: cercle, x: 50, y: 50, r: 32.6}
+      surs: [{x: 50, y: 12, r: 4}, {x: 88, y: 50, r: 4}, {x: 50, y: 88, r: 4}, {x: 12, y: 50, r: 4}]
+    consignes:
+      tous: {long: "Synthèse de mana : immolation de feu (Experimental Fireplume) existe en deux versions. Regardez le boss à la fin de l'incantation. Une seule grosse boule de feu : elle retombe au milieu de l'arène et couvre presque tout. Courez vers le bord, mais ne le touchez pas : le cercle de feu qui entoure l'arène tue.", court: "Une boule : au bord, sans le toucher"}
+
+  n-petites:
+    titre: "Des petites boules : au centre, puis dehors"
+    quand: "L'autre version"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: cercle, x: 50, y: 50, r: 21.7}
+        - {forme: cercle, x: 73, y: 27, r: 21.7}
+        - {forme: cercle, x: 27, y: 73, r: 21.7}
+        - {forme: cercle, x: 82.6, y: 50, r: 21.7}
+        - {forme: cercle, x: 17.4, y: 50, r: 21.7}
+        - {forme: cercle, x: 73, y: 73, r: 21.7}
+        - {forme: cercle, x: 27, y: 27, r: 21.7}
+      surs: [{x: 50, y: 13, r: 4}, {x: 50, y: 87, r: 4}]
+      fleches: [[50, 44, 50, 20]]
+    consignes:
+      tous: {long: "Plusieurs petites boules de feu autour du boss : elles retombent deux par deux, face à face, en tournant dans le sens des aiguilles d'une montre, et la dernière tombe au centre. Attendez au centre, sous le boss. Dès que les deux premières ont explosé, courez à la place de l'une d'elles et restez-y jusqu'à l'explosion du centre. Schéma : exemple, les deux premières sont tombées au nord et au sud.", court: "Au centre, puis place de la première"}
+
+  n-vague:
+    titre: "Dégâts sur tous, puis sur les deux tanks"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    consignes:
+      tank: {long: "Flamme calcinante (Scorched Exaltation) blesse tout le groupe. Bourrasque infernale (Heat of Condemnation) frappe fort les deux tanks à la fois, chacun dans un cercle : éloignez-vous l'un de l'autre et du groupe, et utilisez une réduction de dégâts.", court: "Loin de l'autre tank ; réduction"}
+      soin: {long: "Flamme calcinante (Scorched Exaltation) blesse tout le groupe, sans esquive possible : soignez tout le monde. Bourrasque infernale (Heat of Condemnation) frappe fort les deux tanks à la fois, chacun dans un cercle : restez loin d'eux, puis soignez-les.", court: "Soignez tous, puis les deux tanks"}
+      dps: {long: "Flamme calcinante (Scorched Exaltation) blesse tout le groupe, sans esquive possible. Bourrasque infernale (Heat of Condemnation) frappe les deux tanks à la fois, chacun dans un cercle : restez loin d'eux.", court: "Loin des deux tanks"}
+
+  n-flammes:
+    titre: "Quatre flammes à éteindre"
+    quand: "Flamme sombre"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    consignes:
+      tous: {long: "Flamme sombre (Darkened Fire) fait apparaître quatre flammes violettes près du centre. Vos attaques ne leur font rien. Flamme de lumière (Brightened Fire) marque alors quatre joueurs, numérotés de un à quatre par des points au-dessus de leur tête, et les frappe dans cet ordre, chacun dans un cercle. Si vous êtes marqué, tenez-vous sur une flamme, une par joueur : votre cercle la détruit. Si vous ne l'êtes pas, sortez de ces cercles. Chaque flamme qui reste finit par exploser sur tout le groupe (Darkened Blaze).", court: "Marqué : sur une flamme. Sinon : loin"}
+
+  n-aile:
+    titre: "Dextre ou senestre : l'autre côté"
+    quand: "Incinération"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 43.4}
+      surs: [{x: 32, y: 50, r: 9}]
+      fleches: [[50, 43, 50, 26]]
+    consignes:
+      tous: {long: "Le boss brûle toute une moitié de l'arène. Incinération dextre (Right Cinderwing) : son côté droit ; passez à sa gauche. Incinération senestre (Left Cinderwing) : son côté gauche ; passez à sa droite. « Dextre » veut dire droite et « senestre » gauche, toujours vues par le boss : s'il vous fait face, c'est l'inverse pour vous. Schéma : Incinération dextre, le boss regarde dans le sens de la flèche.", court: "Dextre : à sa gauche. Sinon : à droite"}
+
+  n-charge:
+    titre: "Il traverse l'arène : sur les côtés"
+    quand: "Quand le boss disparaît"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    schema:
+      boss: {x: 50, y: 6}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: bande, x1: 50, y1: 7, x2: 50, y2: 93, largeur: 32.6}
+      surs: [{x: 22, y: 50, r: 9}, {x: 78, y: 50, r: 9}]
+      fleches: [[50, 14, 50, 80]]
+    consignes:
+      tous: {long: "Le boss s'envole et réapparaît au bord de l'arène. Cherchez-le, puis mettez-vous sur un côté : Embrasement infernal (Trail of Condemnation) brûle une large bande droit devant lui, d'un bord à l'autre, par le centre. La première fois, des oiseaux arrivent aussitôt après. Schéma : exemple, il peut surgir d'un autre bord.", court: "Sur un côté, hors de la bande centrale"}
+
+  n-oiseaux:
+    titre: "Deux oiseaux, puis deux autres, bien séparés"
+    quand: "Le boss ne peut plus être visé"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      objets: [{x: 50, y: 20, etiquette: 1er duo}, {x: 50, y: 80, etiquette: 1er duo}, {x: 80, y: 50, etiquette: 2e duo}, {x: 20, y: 50, etiquette: 2e duo}]
+    consignes:
+      tank: {long: "Une jauge se remplit : à 100, tout le groupe meurt. Deux oiseaux arrivent. Prenez-en un chacun et emmenez-les à l'opposé l'un de l'autre, par exemple au nord et au sud. Un cercle entoure chacun d'eux et reste au sol quand il meurt : les cercles ne doivent pas se toucher. Deux autres oiseaux arrivent ensuite : emmenez-les dans les places libres, à l'est et à l'ouest.", court: "Un chacun, loin des autres cercles"}
+      soin: {long: "Une jauge se remplit : à 100, tout le groupe meurt. Deux oiseaux arrivent, puis deux autres. Une pluie de feu blesse tout le monde jusqu'à leur mort : posez des soins continus. Évitez le demi-cercle que chaque oiseau dessine devant lui (Turbulence avant, Fore Carve) ou derrière lui (Turbulence arrière, Rear Carve). Avant la mort du dernier, remontez tout le monde.", court: "Soins continus ; tous soignés à la fin"}
+      dps: {long: "Une jauge se remplit : à 100, tout le groupe meurt. Tuez vite les deux oiseaux, là où les tanks les ont emmenés, puis les deux suivants. Évitez le demi-cercle que chaque oiseau dessine devant lui (Turbulence avant, Fore Carve) ou derrière lui (Turbulence arrière, Rear Carve).", court: "Tuez-les vite ; évitez le demi-cercle"}
+
+  n-retour:
+    titre: "Deux grosses vagues de dégâts"
+    quand: "Quand le quatrième oiseau meurt"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    consignes:
+      tank: {long: "Feu réincarné (Flames of Undeath) blesse tout le groupe dès la mort du dernier oiseau, sans incantation. Puis vient une longue incantation (Dead Rebirth) et un second coup, plus fort si des oiseaux sont morts trop près les uns des autres. Regroupez-vous au centre et réduisez les dégâts du groupe. Ensuite, le second tank reçoit lui aussi des coups jusqu'à la fin.", court: "Au centre ; réduisez les dégâts"}
+      soin: {long: "Feu réincarné (Flames of Undeath) blesse tout le groupe dès la mort du dernier oiseau, sans incantation. Puis vient une longue incantation (Dead Rebirth) et un second coup, plus fort si des oiseaux sont morts trop près les uns des autres. Remettez tout le monde au maximum entre les deux. Ensuite, le second tank reçoit lui aussi des coups jusqu'à la fin : surveillez-le.", court: "Soignez à fond entre les deux coups"}
+      dps: {long: "Feu réincarné (Flames of Undeath) blesse tout le groupe dès la mort du dernier oiseau, sans incantation. Puis vient une longue incantation (Dead Rebirth) et un second coup, plus fort si des oiseaux sont morts trop près les uns des autres. Regroupez-vous au centre pour recevoir les soins.", court: "Au centre, pour recevoir les soins"}
+
+  n-yeux:
+    titre: "Quatre yeux, l'un après l'autre"
+    quand: "Nuée ailée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    consignes:
+      tous: {long: "Nuée ailée (Fledgling Flight) pose quatre créatures en forme d'œil autour du centre, l'une après l'autre. Chacune brûle plus d'un quart de l'arène devant elle (Œil sombre, Ashen Eye), dans l'ordre où elles sont apparues. Retenez la première et la dernière. Attendez dans la zone de la quatrième. Dès que la première a frappé, courez bien au milieu de la zone qu'elle vient de brûler, et restez-y.", court: "Zone du 4e œil, puis zone du 1er"}
+
+  n-cercles:
+    titre: "Un cercle sur chacun : écartez-vous"
+    quand: "Juste après les yeux"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    consignes:
+      tank: {long: "Synthèse de mana : immolation de feu sombre (Experimental Charplume) pose un cercle violet sur chaque joueur : écartez-vous tous les uns des autres. Plus tard, une boule de feu suit aussitôt : regardez s'il y en a une grosse ou plusieurs petites, et faites comme au début du combat.", court: "Tous écartés, puis la boule de feu"}
+      soin: {long: "Synthèse de mana : immolation de feu sombre (Experimental Charplume) pose un cercle violet sur chaque joueur : écartez-vous tous les uns des autres, puis soignez tout le monde. Plus tard, une boule de feu suit aussitôt : regardez s'il y en a une grosse ou plusieurs petites, et faites comme au début du combat.", court: "Tous écartés, puis soignez"}
+      dps: {long: "Synthèse de mana : immolation de feu sombre (Experimental Charplume) pose un cercle violet sur chaque joueur : écartez-vous tous les uns des autres. Plus tard, une boule de feu suit aussitôt : regardez s'il y en a une grosse ou plusieurs petites, et faites comme au début du combat.", court: "Tous écartés, puis la boule de feu"}
+
+  n-croix:
+    titre: "Une croix de feu : dans un quart"
+    quand: "Croix enflammée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: bande, x1: 50, y1: 7, x2: 50, y2: 93, largeur: 21.7}
+        - {forme: bande, x1: 7, y1: 50, x2: 93, y2: 50, largeur: 21.7}
+      surs: [{x: 72, y: 28, r: 8}, {x: 72, y: 72, r: 8}, {x: 28, y: 72, r: 8}, {x: 28, y: 28, r: 8}]
+    consignes:
+      tous: {long: "Croix enflammée (Devouring Brand) : quatre lignes de feu partent des bords nord, sud, est et ouest, et avancent vers le centre. Une fois réunies, elles s'élargissent d'un coup. Mettez-vous dans un des quatre quarts, pas trop près des lignes. Jet incandescent (Searing Breeze) suit souvent : un cercle se dessine sous chaque joueur et n'en bouge plus. Restez groupés, puis sortez-en d'un pas. Schéma : la croix une fois élargie.", court: "Dans un quart ; sortez du cercle"}
+
+  n-suite:
+    titre: "Les mêmes attaques, mélangées"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-normal"
+    consignes:
+      tous: {long: "Tout revient, parfois par deux. Quand le boss traverse de nouveau l'arène, des joueurs portent en plus un cercle violet (Souffle infernal, Flare of Condemnation) : écartez-vous sur les deux côtés, hors de la bande. Quand la croix de feu arrive avec les quatre flammes violettes, attendez dans votre quart, au moins un joueur par quart : la croix disparaît juste avant que les joueurs marqués aient à rejoindre les flammes.", court: "Charge : écartés. Croix : un quart"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Décidez d'avance de trois choses. Des paires : un tank ou un soigneur avec un DPS. Deux équipes de quatre : un tank, un soigneur et deux DPS chacune. Et deux autres groupes de quatre pour certaines attaques, souvent tanks et DPS de mêlée d'un côté, soigneurs et DPS à distance de l'autre. Le bord de l'arène tue. Les attaques reprennent celles du normal, en plus exigeantes.", court: "Une paire, une équipe, un groupe"}
+
+  s-liens:
+    titre: "Deux liens, pour les deux tanks"
+    quand: "Souvent dans le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tank: {long: "Flamme calcinante (Scorched Exaltation) blesse fort tout le groupe. Pour Bourrasque infernale (Heat of Condemnation), le boss lance deux liens sur deux joueurs. Prenez-en un chacun en passant entre le boss et le joueur visé, puis partez devant le boss, l'un à gauche, l'autre à droite, loin l'un de l'autre et du groupe. Une réduction de dégâts chacun. Décidez avant qui prend quel côté. Il n'y a pas d'échange de tank dans ce combat.", court: "Un lien chacun, puis écartez-vous"}
+      soin: {long: "Flamme calcinante (Scorched Exaltation) blesse fort tout le groupe : soignez. Pour Bourrasque infernale (Heat of Condemnation), le boss lance deux liens sur deux joueurs. Restez groupés derrière lui, sans bouger, jusqu'à ce que les deux tanks les aient pris. Soignez ensuite les tanks.", court: "Derrière le boss ; soignez les tanks"}
+      dps: {long: "Flamme calcinante (Scorched Exaltation) blesse fort tout le groupe. Pour Bourrasque infernale (Heat of Condemnation), le boss lance deux liens sur deux joueurs. Restez groupés derrière lui, sans bouger, jusqu'à ce que les deux tanks les aient pris.", court: "Derrière le boss, sans bouger"}
+
+  s-boules:
+    titre: "Tous au centre, puis fuyez la boule"
+    quand: "Synthèse de mana"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tous: {long: "Synthèse de mana : immolation de feu (Experimental Fireplume) : regroupez-vous tous au centre pendant l'incantation, car la grosse boule tombe là où se trouve un joueur. Grosse boule : courez au bord. Petites boules : elles tombent deux par deux en tournant dans le sens des aiguilles d'une montre, puis au centre ; courez à la place de la deuxième paire dès qu'elle a explosé. Incinération dextre (Right Cinderwing) ou senestre (Left Cinderwing) suit la première fois : passez du côté opposé à l'aile nommée, et regardez bien où le boss est tourné.", court: "Centre, puis bord ou 2e explosion"}
+
+  s-flammes:
+    titre: "Par paires, sur les quatre carrés"
+    quand: "Flamme sombre"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      roles: {tank: [[35, 35], [61, 35]], soin: [[35, 61], [61, 61]], dps: [[39, 39], [65, 39], [39, 65], [65, 65]]}
+    consignes:
+      tous: {long: "Flamme sombre (Darkened Fire) pose une flamme sous quatre joueurs : soit les quatre DPS, soit les tanks et les soigneurs. Comme on ne sait pas lesquels, mettez-vous par paires sur les quatre carrés dessinés autour du centre, plutôt vers leur bord extérieur. Trop proches, deux flammes se relient, explosent et tuent le groupe ; trop éloignées, la suite devient impossible. Schéma : exemple de paires.", court: "Votre paire sur son carré"}
+
+  s-numeros:
+    titre: "De un à huit, entre deux flammes"
+    quand: "Aussitôt après"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      objets: [{x: 38, y: 38, etiquette: F}, {x: 62, y: 38, etiquette: F}, {x: 38, y: 62, etiquette: F}, {x: 62, y: 62, etiquette: F}, {x: 50, y: 30, etiquette: 1 et 5}, {x: 69, y: 50, etiquette: 2 et 6}, {x: 50, y: 70, etiquette: 3 et 7}, {x: 31, y: 50, etiquette: 4 et 8}]
+    consignes:
+      tous: {long: "Chaque joueur reçoit un numéro de un à huit, puis Flamme de lumière (Brightened Fire) les frappe dans l'ordre, chacun dans un cercle. Une flamme ne peut être attaquée qu'après avoir été touchée quatre fois. Mettez-vous donc entre deux flammes, pour en toucher deux : 1 et 5 au nord, 2 et 6 à l'est, 3 et 7 au sud, 4 et 8 à l'ouest. Détruisez ensuite vite les quatre flammes, avant la fin de leur incantation (Darkened Blaze), qui tuerait sans doute tout le groupe. Les deux liens pour les tanks suivent. Schéma : F, les flammes.", court: "Votre côté, puis tuez les flammes"}
+
+  s-croix:
+    titre: "La croix, une boule, puis une aile"
+    quand: "Croix enflammée, puis à la fin"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: bande, x1: 50, y1: 7, x2: 50, y2: 93, largeur: 21.7}
+        - {forme: bande, x1: 7, y1: 50, x2: 93, y2: 50, largeur: 21.7}
+      surs: [{x: 23, y: 23, r: 4}, {x: 77, y: 23, r: 4}]
+    consignes:
+      tous: {long: "Croix enflammée (Devouring Brand) avance vers le centre pendant que le boss relance Synthèse de mana : immolation de feu (Experimental Fireplume). Tous au centre, puis tous ensemble dans un même quart, au bord : celui du nord-ouest, ou celui du nord-est si c'est là que les petites boules ont déjà explosé. Restez groupés : Jet incandescent (Searing Breeze) dessine un cercle sous chacun, sortez-en sans toucher la croix, qui s'élargit. Incinération dextre (Right Cinderwing) ou senestre (Left Cinderwing) tombe aussitôt : passez du bon côté. Schéma : les deux quarts possibles.", court: "Tous ensemble dans un quart au nord"}
+
+  s-charge:
+    titre: "Quelle tête brille ? Écartés ou par paires"
+    quand: "Quand le boss disparaît"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 4}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: bande, x1: 22.9, y1: 7, x2: 22.9, y2: 93, largeur: 32.6}
+        - {forme: bande, x1: 77.1, y1: 7, x2: 77.1, y2: 93, largeur: 32.6}
+      roles: {tank: [[47, 13], [47, 87]], soin: [[47, 38], [47, 62]], dps: [[54, 13], [54, 38], [54, 62], [54, 87]]}
+    consignes:
+      tous: {long: "Embrasement infernal (Trail of Condemnation) : le boss surgit au bord de l'arène. Regardez ses trois têtes. Celle du milieu brille : il brûle la bande centrale et chacun porte un cercle ; quittez le centre, une moitié du groupe de chaque côté, en ligne et écartés. Les deux têtes des côtés brillent : il brûle tout sauf un couloir au centre, et quatre joueurs portent un cercle à partager ; mettez-vous en ligne dans ce couloir, chaque paire ensemble, loin des autres. Être touché deux fois tue. Schéma : la seconde version, exemple de places.", court: "Milieu : écartés. Côtés : par paires"}
+
+  s-oiseaux:
+    titre: "Quatre oiseaux, un seul mort par côté"
+    quand: "Le boss ne peut plus être visé"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      objets: [{x: 50, y: 14, etiquette: 1er}, {x: 50, y: 86, etiquette: 1er}, {x: 86, y: 50, etiquette: 2e}, {x: 14, y: 50, etiquette: 2e}]
+    consignes:
+      tank: {long: "Quatre oiseaux arrivent, un par côté. Prenez-en deux chacun. Tuez-en d'abord un au nord et un au sud, avec votre équipe, puis emmenez les deux autres à l'est et à l'ouest. Deux oiseaux morts trop près l'un de l'autre renforcent l'ennemi, et le combat est le plus souvent perdu. Leurs coups font mal : réductions de dégâts.", court: "Deux chacun, tués loin l'un de l'autre"}
+      soin: {long: "Quatre oiseaux arrivent, un par côté, et une pluie de feu blesse tout le monde. Chaque équipe tue le sien au nord ou au sud, puis à l'est ou à l'ouest. Restez près du centre pour atteindre tout le monde, et soignez surtout les tanks. Remontez tout le groupe avant la mort du dernier : Feu réincarné (Flames of Undeath) frappe très fort aussitôt.", court: "Près du centre ; tous soignés à la fin"}
+      dps: {long: "Quatre oiseaux arrivent, un par côté. Avec votre équipe, tuez vite celui du nord ou du sud, puis celui de l'est ou de l'ouest. Deux oiseaux ne doivent jamais mourir côte à côte. Revenez ensuite au centre : Feu réincarné (Flames of Undeath) frappe très fort dès la mort du dernier.", court: "Un par côté, puis retour au centre"}
+
+  s-plongeons:
+    titre: "Des liens : chacun à l'opposé du sien"
+    quand: "Les oiseaux reviennent, plus grands"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      objets: [{x: 58, y: 14, etiquette: oiseau}, {x: 44, y: 85, etiquette: '2 liens'}, {x: 34, y: 16, etiquette: '1 lien'}]
+      fleches: [[57, 24, 47, 79], [42, 79, 35, 25]]
+    consignes:
+      tous: {long: "Plongeons en chaîne (Fireglide Sweep) : chaque oiseau est relié à un joueur, lui-même relié à un second joueur. L'oiseau fonce sur le premier, puis sur le second, et fait d'autant moins mal qu'il vient de loin. Vous avez deux liens, dont un vers un oiseau : allez à l'opposé de cet oiseau, décalé dans le sens des aiguilles d'une montre. Vous n'en avez qu'un, vers un joueur : mettez-vous à côté de l'oiseau de ce joueur, donc en face de lui, décalé dans l'autre sens. Certains groupes inversent les deux sens : demandez avant. Un lien violet est assez long. Après le premier plongeon, le premier joueur s'écarte d'un pas, sinon le second le touche aussi. Schéma : un seul des quatre oiseaux.", court: "2 liens : face à l'oiseau. 1 : à côté"}
+
+  s-retour:
+    titre: "Encore deux et deux, puis deux vagues"
+    quand: "Après les plongeons"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tank: {long: "Tuez les quatre grands oiseaux comme les petits : nord et sud, puis est et ouest, jamais côte à côte, et vite. Feu réincarné (Flames of Undeath) frappe de nouveau tout le groupe à la mort du dernier, puis une longue incantation (Dead Rebirth) le blesse encore. Réduisez les dégâts des deux. Désormais, le second tank doit rester deuxième de la liste d'hostilité : il reçoit des coups jusqu'à la fin.", court: "Un par côté ; réductions sur les vagues"}
+      soin: {long: "Les quatre grands oiseaux doivent mourir comme les petits : nord et sud, puis est et ouest. Feu réincarné (Flames of Undeath) frappe de nouveau tout le groupe à la mort du dernier, puis une longue incantation (Dead Rebirth) le blesse encore : soins et boucliers avant chacun. Désormais, le second tank reçoit lui aussi des coups, et ils sont lourds.", court: "Boucliers ; surveillez le second tank"}
+      dps: {long: "Tuez les quatre grands oiseaux comme les petits : nord et sud, puis est et ouest, jamais côte à côte, et vite. Retournez au centre dès que le dernier va mourir : Feu réincarné (Flames of Undeath) frappe de nouveau tout le groupe, puis une longue incantation (Dead Rebirth) le blesse encore.", court: "Un par côté, vite, puis au centre"}
+
+  s-yeux:
+    titre: "Les yeux : la flèche vers l'extérieur"
+    quand: "Nuée ailée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: cone, x: 50, y: 37, angle: 0, ouverture: 90, rayon: 30}
+        - {forme: cone, x: 63, y: 50, angle: 90, ouverture: 90, rayon: 30}
+        - {forme: cone, x: 50, y: 63, angle: 180, ouverture: 90, rayon: 30}
+        - {forme: cone, x: 37, y: 50, angle: 270, ouverture: 90, rayon: 30}
+      surs: [{x: 50, y: 50, r: 8}]
+    consignes:
+      tous: {long: "Nuée ailée (Fledgling Flight) marque quatre joueurs, soit les DPS, soit les tanks et les soigneurs, d'une flèche vers le nord, l'est, le sud ou l'ouest. Un œil apparaîtra sous chacun et brûlera tout devant lui, dans le sens de la flèche (Œil sombre, Ashen Eye). Allez du côté que votre flèche indique, entre le centre et le bord, pour que l'œil regarde dehors. Un seul joueur à flèche par côté, pas trop près du centre : deux yeux trop proches explosent et tuent le groupe. Une fois les yeux posés, tout le monde se regroupe au centre, derrière eux. Être touché tue.", court: "Côté de la flèche, puis au centre"}
+
+  s-deuxfeux:
+    titre: "Une boule rouge, puis une boule sombre"
+    quand: "Feu des profondeurs"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tous: {long: "Synthèse de mana : feu des profondeurs (Experimental Gloryplume) montre deux choses à la suite : attendez d'avoir vu les deux. D'abord le feu rouge, comme d'habitude, tous au centre pour commencer. La première fois, ce sont toujours les petites boules ; la seconde, vers la fin du combat, toujours la grosse. Puis le feu sombre. En esquivant le rouge, séparez-vous en deux groupes : tanks et DPS de mêlée au nord, soigneurs et DPS à distance au sud. Une grosse boule sombre : chaque groupe reste serré pour partager. Des petites : écartez-vous tous.", court: "Une sombre : groupés. Petites : écartés"}
+
+  s-sources:
+    titre: "Huit sources pour les soigneurs"
+    quand: "Flamme de la vie"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      objets: [{x: 50, y: 18, etiquette: '1'}, {x: 73, y: 27, etiquette: '2'}, {x: 82, y: 50, etiquette: '3'}, {x: 73, y: 73, etiquette: '4'}, {x: 50, y: 82, etiquette: '1'}, {x: 27, y: 73, etiquette: '2'}, {x: 18, y: 50, etiquette: '3'}, {x: 27, y: 27, etiquette: '4'}]
+    consignes:
+      tank: {long: "Flamme de la vie (Fountain of Fire) fait apparaître des sources au bord, que les soigneurs occupent. Ailes étincelantes (Sun's Pinion) marque en même temps les deux joueurs les plus proches du boss, trois fois de suite. Vous êtes les premiers : attendez sous le boss, puis posez chacun votre cercle devant la source de votre soigneur, sans la toucher. Un petit oiseau y naît, relié à vous : traversez l'arène jusqu'à ce que le lien devienne violet, et laissez-le foncer. N'entrez jamais dans une source après cela. Deux Flammes calcinantes (Scorched Exaltation) suivent.", court: "1er cercle, puis traversez l'arène"}
+      soin: {long: "Flamme de la vie (Fountain of Fire) fait apparaître huit sources, deux par deux, face à face, dans le sens des aiguilles d'une montre. Un joueur doit être dans chacune quand elle explose, sinon le boss devient plus fort. C'est votre tâche : l'un part de la source du nord ou de l'ouest, l'autre de celle du sud ou de l'est, et chacun suit les quatre siennes. Chaque explosion fait mal, mais multiplie vos soins pour quelques secondes : soignez-vous, soignez le groupe, puis posez vos boucliers avant les deux Flammes calcinantes (Scorched Exaltation) qui suivent. Schéma : exemple, départ nord et sud.", court: "Suivez vos 4 sources, sens horaire"}
+      dps: {long: "Flamme de la vie (Fountain of Fire) fait apparaître des sources au bord, que les soigneurs occupent. Ailes étincelantes (Sun's Pinion) marque en même temps les deux joueurs les plus proches du boss, trois fois de suite. Ordre courant : tanks, DPS de mêlée, puis DPS à distance. Approchez-vous à votre tour seulement. Marqué, posez votre cercle devant la prochaine source du soigneur de votre équipe, sans la toucher. Un petit oiseau y naît, relié à vous : traversez l'arène jusqu'à ce que le lien devienne violet, après le passage des oiseaux précédents. N'entrez jamais dans une source après cela.", court: "Mêlée 2e, distance 3e ; traversez"}
+
+  s-cones:
+    titre: "Six parts de feu : la troisième, puis la première"
+    quand: "Après Volcan des Limbes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 43.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 60, rayon: 43.4}
+        - {forme: cone, x: 50, y: 50, angle: 60, ouverture: 60, rayon: 43.4}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 60, rayon: 43.4}
+      surs: [{x: 27, y: 37, r: 7}, {x: 73, y: 63, r: 7}]
+      fleches: [[32, 32, 44, 24], [68, 68, 56, 76]]
+    consignes:
+      tank: {long: "Volcan des Limbes (Firestorms of Asphodelos) frappe très fort tout le groupe et pose trois tornades. Réduisez les dégâts. Flamme des Limbes (Flames of Asphodelos) brûle ensuite l'arène en parts, deux parts opposées à la fois, en trois temps. Attendez dans une part du troisième temps, puis passez dans celle du premier dès qu'elle a brûlé. Synthèse de mana : immolation de feu ténébreux (Experimental Ashplume) arrive pendant ce temps, avec un groupe au nord et un au sud : une grosse boule sombre, chaque groupe reste serré ; des petites, tous écartés. Les parts de feu reviennent ensuite une fois. Schéma : exemple, avant le premier temps.", court: "3e part, puis 1re ; groupés ou écartés"}
+      soin: {long: "Volcan des Limbes (Firestorms of Asphodelos) frappe très fort tout le groupe et pose trois tornades : boucliers avant, soins après. Flamme des Limbes (Flames of Asphodelos) brûle ensuite l'arène en parts, deux parts opposées à la fois, en trois temps. Attendez dans une part du troisième temps, puis passez dans celle du premier dès qu'elle a brûlé. Synthèse de mana : immolation de feu ténébreux (Experimental Ashplume) arrive pendant ce temps, avec un groupe au nord et un au sud : une grosse boule sombre, chaque groupe reste serré ; des petites, tous écartés. Les parts de feu reviennent ensuite une fois. Schéma : exemple, avant le premier temps.", court: "3e part, puis 1re ; groupés ou écartés"}
+      dps: {long: "Volcan des Limbes (Firestorms of Asphodelos) frappe très fort tout le groupe et pose trois tornades. Flamme des Limbes (Flames of Asphodelos) brûle ensuite l'arène en parts, deux parts opposées à la fois, en trois temps. Attendez dans une part du troisième temps, puis passez dans celle du premier dès qu'elle a brûlé. Synthèse de mana : immolation de feu ténébreux (Experimental Ashplume) arrive pendant ce temps, avec un groupe au nord et un au sud : une grosse boule sombre, chaque groupe reste serré ; des petites, tous écartés. Les parts de feu reviennent ensuite une fois. Schéma : exemple, avant le premier temps.", court: "3e part, puis 1re ; groupés ou écartés"}
+
+  s-tempete:
+    titre: "Chacun prend une attaque, une seule"
+    quand: "Tempête des Limbes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      objets: [{x: 50, y: 15, etiquette: tornade}, {x: 20, y: 67, etiquette: tornade}, {x: 80, y: 67, etiquette: tornade}]
+      roles: {tank: [[36, 37], [64, 37]], soin: [[65, 12], [90, 54]], dps: [[42, 59], [58, 59], [50, 66], [10, 54]]}
+    consignes:
+      tank: {long: "Tempête des Limbes (Storms of Asphodelos) lance trois attaques à la fois, et être touché deux fois tue. Votre part : les deux liens du boss. Prenez-en un chacun, puis écartez-vous l'un de l'autre et des autres joueurs, avec une forte réduction de dégâts. Les places se décident avant le combat. Schéma : un exemple de places.", court: "Un lien chacun, loin de tous"}
+      soin: {long: "Tempête des Limbes (Storms of Asphodelos) lance trois attaques à la fois, et être touché deux fois tue. Votre part, le plus souvent : les tornades. Chacune souffle un cône de feu vers le joueur le plus proche. Trois joueurs, souvent les deux soigneurs et un DPS à distance, se mettent chacun tout près d'une tornade, côté bord ou sur le côté, pour que le cône ne touche personne d'autre. Soignez tout le monde aussitôt après. Schéma : un exemple de places.", court: "Tout près d'une tornade, côté bord"}
+      dps: {long: "Tempête des Limbes (Storms of Asphodelos) lance trois attaques à la fois, et être touché deux fois tue. Trois DPS restent tout près du boss, qui souffle un cône sur les trois joueurs les plus proches. Écartez-vous un peu : chaque cône ne doit toucher que vous, ni un autre DPS, ni un tank. Le quatrième, à distance, se met tout près d'une tornade, côté bord ou sur le côté, comme les deux soigneurs. Schéma : un exemple de places.", court: "3 près du boss, 1 sur une tornade"}
+
+  s-recul:
+    titre: "Un tour de piste, puis le grand recul"
+    quand: "Tourbillon enflammé des Limbes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+      surs: [{x: 30, y: 60, r: 3}, {x: 70, y: 60, r: 3}]
+      objets: [{x: 50, y: 15, etiquette: lien noir}, {x: 20, y: 67, etiquette: tornade}, {x: 80, y: 67, etiquette: tornade}]
+      fleches: [[45, 26, 31, 57], [55, 26, 69, 57]]
+    consignes:
+      tous: {long: "Tourbillon enflammé des Limbes (Darkblaze Twister) relie le boss aux trois tornades ; un des liens est noir. Groupez-vous devant cette tornade. Jet incandescent (Searing Breeze) dessine quatre fois de suite des cercles sous vos pieds : faites ensemble le tour du boss dans le sens des aiguilles d'une montre et revenez devant la tornade noire. Elle repousse alors tout le monde. Un groupe de quatre se place sur le petit carré de gauche, l'autre sur celui de droite, pour atterrir chacun près d'une autre tornade : celles-ci brûlent presque toute l'arène, sauf tout près d'elles. Finissez par la boule sombre annoncée : groupés si elle est grosse, écartés s'il y en a des petites. Schéma : exemple, lien noir au nord.", court: "Lien noir, un tour, un carré par groupe"}
+
+  s-destin:
+    titre: "Comptez vos marques : 1, 2 ou 4 coups"
+    quand: "Destin mortel"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 43.4, r_ext: 50}
+        - {forme: cone, x: 50, y: 37, angle: 180, ouverture: 90, rayon: 52}
+        - {forme: cone, x: 63, y: 50, angle: 270, ouverture: 90, rayon: 52}
+        - {forme: cone, x: 50, y: 63, angle: 0, ouverture: 90, rayon: 52}
+        - {forme: cone, x: 37, y: 50, angle: 90, ouverture: 90, rayon: 52}
+      objets: [{x: 50, y: 50, etiquette: '4'}, {x: 38, y: 62, etiquette: '2'}, {x: 62, y: 38, etiquette: '2'}, {x: 38, y: 38, etiquette: '2'}, {x: 62, y: 62, etiquette: '2'}, {x: 27, y: 50, etiquette: '1'}, {x: 73, y: 50, etiquette: '1'}, {x: 50, y: 27, etiquette: '1'}, {x: 50, y: 73, etiquette: '1'}]
+    consignes:
+      tous: {long: "Destin mortel (Death's Toll) donne à chacun une, deux ou quatre marques. Il faut être touché exactement ce nombre de fois, sinon on meurt. Nuée ailée (Fledgling Flight) revient : cette fois, les joueurs à flèche vont du côté opposé à leur flèche, pour que les yeux regardent le centre, toujours loin les uns des autres. Puis chacun prend sa place. Quatre marques : en plein centre. Deux marques : en diagonale, entre deux yeux, près du boss. Une marque : derrière un œil, du côté du bord. Schéma : les places selon le nombre de marques.", court: "4 : centre. 2 : diagonale. 1 : derrière"}
+
+  s-soins:
+    titre: "Tous au maximum, ou c'est la mort"
+    quand: "Aussitôt après"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tank: {long: "Flamme de souffrance (Life's Agonies) blesse d'autant plus que l'on a perdu de PV, et les yeux viennent de réduire les soins reçus. Groupez-vous au centre et utilisez toutes vos réductions de dégâts de groupe. Si les soins ne suffisent pas, un tank lance la Transcendance (Limit Break) avant la fin de l'incantation.", court: "Toutes vos réductions de groupe"}
+      soin: {long: "Flamme de souffrance (Life's Agonies) blesse d'autant plus que l'on a perdu de PV, et les yeux viennent de réduire les soins reçus. L'incantation est longue : donnez tout pour remettre chacun au maximum. Un Astromancien peut lancer Macrocosme (Macrocosmos) juste avant que les yeux frappent, puis le déclencher : il rend la vie malgré la réduction.", court: "Vos plus gros soins, tout de suite"}
+      dps: {long: "Flamme de souffrance (Life's Agonies) blesse d'autant plus que l'on a perdu de PV, et les yeux viennent de réduire les soins reçus. Groupez-vous au centre pour recevoir les soins, et utilisez vos réductions de dégâts et vos soins personnels.", court: "Au centre ; vos réductions de dégâts"}
+
+  s-fin:
+    titre: "Tout revient, puis la limite de temps"
+    quand: "Fin du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-3.md#limbes3-sadique"
+    consignes:
+      tank: {long: "Dans l'ordre : Synthèse de mana : feu des profondeurs (Experimental Gloryplume), grosse boule rouge, donc courez au bord, au nord ou au sud, puis boule sombre. Le boss traverse l'arène. La croix revient avec sa boule et son aile. Deux Flammes calcinantes (Scorched Exaltation) suivent : réduisez les dégâts. Enfin, Conflagration calcinante (Final Exaltation) tue tout le monde : le boss doit tomber avant, vers onze minutes de combat.", court: "Réductions sur les deux vagues"}
+      soin: {long: "Dans l'ordre : Synthèse de mana : feu des profondeurs (Experimental Gloryplume), grosse boule rouge, donc courez au bord, au nord ou au sud, puis boule sombre. Le boss traverse l'arène. La croix revient avec sa boule et son aile. Deux Flammes calcinantes (Scorched Exaltation) suivent : soignez entre les deux. Enfin, Conflagration calcinante (Final Exaltation) tue tout le monde : le boss doit tomber avant, vers onze minutes de combat.", court: "Soignez entre les deux vagues"}
+      dps: {long: "Dans l'ordre : Synthèse de mana : feu des profondeurs (Experimental Gloryplume), grosse boule rouge, donc courez au bord, au nord ou au sud, puis boule sombre. Le boss traverse l'arène. La croix revient avec sa boule et son aile. Deux Flammes calcinantes (Scorched Exaltation) suivent. Enfin, Conflagration calcinante (Final Exaltation) tue tout le monde : le boss doit tomber avant, vers onze minutes de combat. Gardez vos plus grosses attaques pour le retour du boss, après sa traversée.", court: "Tout donner avant onze minutes"}
