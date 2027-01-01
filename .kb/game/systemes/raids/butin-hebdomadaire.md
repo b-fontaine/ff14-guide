@@ -29,7 +29,7 @@ Le butin des raids récents est plafonné chaque semaine ; les limites sautent q
 
 `[R]` (Console Games Wiki, page Raid).
 
-**Au patch 7.58**, le dernier palier de raid à 8 normal de Dawntrail (Poids lourds CCA) n'a plus de limite par semaine : elle est levée depuis la 7.5, sauf pour la récompense de fin du match 4, libérée en 7.58 `[O]`.
+**Au patch 7.58**, le dernier palier de raid à 8 normal de Dawntrail (Poids lourds CCA) n'a plus de limite par semaine : elle est levée depuis la 7.5, sauf pour la récompense de fin du match 4, libérée en 7.58 `[O]`. En sadique, ce palier n'a plus de limite d'entrée ni de butin depuis la 7.56 `[O]`.
 
 ## À retenir
 - Le « jeton » est une pièce d'échange : on la remet à un PNJ de la ville de l'extension pour une pièce d'équipement.

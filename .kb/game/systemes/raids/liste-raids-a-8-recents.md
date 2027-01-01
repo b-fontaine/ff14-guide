@@ -46,14 +46,10 @@ Quête de départ : « “Tous les démons” » (*The Crystal from Beyond*), Ne
 
 Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), homme au chapeau de cow-boy (*Stylish Stranger*, c'est-à-dire Metem), Solution Neuf (*Solution Nine*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.dawntrail.carrefour]].
 
-Guides sur le site, palier Poids lourds : [[game.instances.arcadion-poids-lourds-1.carrefour]], premier combat ; [[game.instances.arcadion-poids-lourds-2.carrefour]], deuxième combat.
-Guides sur le site : [[game.instances.arcadion-poids-lourds-1.carrefour]], premier combat du palier Poids lourds ; [[game.instances.arcadion-poids-lourds-3.carrefour]], troisième combat.
-Guides sur le site : [[game.instances.arcadion-poids-lourds-1.carrefour]], premier combat du palier Poids lourds ; [[game.instances.arcadion-poids-lourds-4.carrefour]], dernier combat.
-Palier Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]], premier combat.
+Guides sur le site :
 
-Palier Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-2.carrefour]], deuxième combat.
-
-Guide sur le site, palier Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-3.carrefour]], troisième combat.
+- Poids lourds : [[game.instances.arcadion-poids-lourds-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-3.carrefour]] (match 3), [[game.instances.arcadion-poids-lourds-4.carrefour]] (match 4) ;
+- Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]] (match 1), [[game.instances.arcadion-poids-lourds-legers-2.carrefour]] (match 2), [[game.instances.arcadion-poids-lourds-legers-3.carrefour]] (match 3).
 
 Remarques :
 - Les noms de combats (« Cloaque », « Fournaise »…) ne sont pas listés : ils révèlent des éléments d'intrigue.
