@@ -18,7 +18,7 @@ liens: ["game.systemes.defis.carrefour", "game.systemes.defis.liste-endwalker-et
 
 Worqor Lar Dor est le premier défi de l'épopée de Dawntrail, au milieu de la montée en niveau. Cette note ne nomme pas l'adversaire et ne dit rien de l'histoire. Deux versions, qui sont deux missions distinctes dans le jeu `[O]` :
 
-- Worqor Lar Dor : niveau 93 (synchronisé à 94), aucun niveau d'objet demandé, 8 joueurs, avec d'autres joueurs ou avec les Renforts `[O]`. Il se fait pendant la quête d'épopée « Calamité déchaînée » (*The Skyruin*), donnée par Erenville à Urqopacha `[O]`, et fait partie de la mission aléatoire des défis `[O]`.
+- Worqor Lar Dor : niveau 93 (synchronisé à 94), aucun niveau d'objet demandé, 8 joueurs, avec d'autres joueurs ou avec les Renforts `[O]`. Il se fait pendant une quête d'épopée, qui n'est pas nommée ici pour ne rien dévoiler `[O]`, et fait partie de la mission aléatoire des défis `[O]`.
 - Worqor Lar Dor (extrême) (*Worqor Lar Dor (Extreme)*) : niveau 100, IL 690, 8 joueurs `[O]`. Pas de quête à elle : après « Le sentier de l'aurore » (*Dawntrail*), on fait « Un ménestrel au Tural » (*How the West Was Sung*) auprès du ménestrel errant (*the Wandering Minstrel*), à Tuliyollal `[O]`, puis on lui reparle `[V]`. Depuis la 7.1, elle se lance depuis l'outil de mission `[O]`.
 
 Ce qui distingue la version normale :
