@@ -1,0 +1,523 @@
+# Poids lourds-légers CCA - match 4 (AAC Cruiserweight M4) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-legers-4.md (match4-noms, match4-notes, match4-normal, match4-sadique).
+# SPOILERS : le nom du boss et celui des deux dernières quêtes dévoilent l'histoire. Aucun texte de cette fiche ne les cite ;
+# plusieurs noms d'attaque, qui les trahissent, sont décrits sans être nommés (liste dans le fichier de sources, match4-noms).
+# Carte x6r8/01, la même pour les deux missions : 2048 × 2048, SizeFactor 400, un cercle clair centré sur l'image.
+# Ring du normal : rayon 17, puis 12 après les deux têtes. Ring du sadique : rayon 12 d'un bout à l'autre de la première partie.
+# Normal : recadrage de côté 9, 1 unité du jeu = 2,17 %. Sadique : recadrage de côté 8, 1 unité = 2,44 %.
+# La taille des zones vient de la feuille Action et du relevé bossmod. Les places des joueurs sont indicatives.
+# La seconde partie du sadique se joue sur cinq plateformes (carte x6r8/02). Limite du format : une seule `salle` par boss,
+# donc ces phases n'ont pas de schéma.
+brouillon: true
+slug: arcadion-poids-lourds-legers-4
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1025
+    deblocage:
+      - texte: "Il faut avoir fini en normal le premier palier de l'Arcadion (un palier est un groupe de quatre combats), celui des poids mi-lourds. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-noms"
+      - {quete: 70825}
+      - texte: "Gagnez ensuite les matchs 1, 2 et 3 de ce palier, puis suivez la série : une quête sans combat, et la dernière, donnée par Yaana dans les Locaux de la Société de l'Arcadion, qui ouvre ce match. Leurs noms dévoilent l'histoire, nous ne les écrivons pas."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-noms"
+    boss:
+      - id: dernier
+        nom: {fr: "Howling Blade", en: "Howling Blade"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Le grand ring"
+            phases: [n-vide, n-net, n-cercles, n-ruee, n-partage, n-moities, n-mirage, n-crocs]
+          - titre: "Les deux têtes"
+            phases: [n-tetes, n-rafale]
+          - titre: "Le petit ring : plus vite"
+            phases: [n-rapide, n-piliers, n-crocs-2, n-mirage-2, n-cascade, n-moities-2]
+
+  sadique:
+    mission: 1026
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds-légers en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-noms"
+      - texte: "Depuis le patch 7.38, on entre directement dans le match de son choix : les matchs 1 à 3 en sadique ne sont plus un passage obligé. Il n'y a plus de limite de butin par semaine."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-notes"
+      - texte: "Depuis le patch 7.4, l'inscription passe par l'outil de mission (Duty Finder), et non plus par l'outil de raid. Pour ce combat, mieux vaut venir avec un groupe de huit déjà formé."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-notes"
+    boss:
+      - id: dernier
+        nom: {fr: "Howling Blade", en: "Howling Blade"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : le début"
+            phases: [s-regles, s-tempetes, s-tellurique, s-devastatrice, s-tourbillonnante]
+          - titre: "Première partie : le vent et les piliers"
+            phases: [s-erosion, s-erosion-fin, s-cascade, s-piliers]
+          - titre: "Première partie : les deux têtes, puis la fin"
+            phases: [s-tetes, s-fleaux, s-fureur, s-moities, s-limite-1]
+          - titre: "Seconde partie : les cinq plateformes"
+            phases: [s-seisme, s-rayon, s-jumeaux, s-manche, s-sceau, s-relais]
+          - titre: "Seconde partie : la fin"
+            phases: [s-ronde, s-liens, s-octorayon]
+
+phases:
+  # --- normal
+  n-vide:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+    consignes:
+      tank: {long: "Tranchage du vide (Extraplanar Pursuit) touche tout le groupe, sans esquive possible. Son incantation est courte. Elle revient tout au long du combat. Réduisez les dégâts si vous le pouvez. Le bord du ring blesse ceux qui le touchent, et derrière lui c'est le vide : en tomber tue. Esquivez toujours vers l'intérieur.", court: "Dégâts sur tous ; loin du bord"}
+      soin: {long: "Tranchage du vide (Extraplanar Pursuit) touche tout le groupe, sans esquive possible. Son incantation est courte. Elle revient tout au long du combat. Remontez la vie de chacun. Le bord du ring blesse ceux qui le touchent, et derrière lui c'est le vide : en tomber tue. Esquivez toujours vers l'intérieur.", court: "Soignez le groupe ; loin du bord"}
+      dps: {long: "Tranchage du vide (Extraplanar Pursuit) touche tout le groupe, sans esquive possible. Son incantation est courte. Elle revient tout au long du combat. Les soigneurs s'en occupent. Le bord du ring blesse ceux qui le touchent, et derrière lui c'est le vide : en tomber tue. Esquivez toujours vers l'intérieur.", court: "Dégâts sur tous ; loin du bord"}
+
+  n-net:
+    titre: "Le gros coup à partager entre tanks"
+    quand: "Après Tranchage du vide"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 13.1, largeur: 13}
+      roles: {tank: [[50, 37], [50, 27]], soin: [[42, 68], [58, 68]], dps: [[32, 58], [40, 60], [60, 60], [68, 58]]}
+    consignes:
+      tank: {long: "Tranchage net (Great Divide) est un très gros coup en ligne droite, du boss vers le tank qu'il attaque. Mettez-vous tous les deux dans la ligne pour partager les dégâts, et utilisez une réduction. Gardez le groupe hors de cette ligne.", court: "Les deux tanks dans la ligne"}
+      soin: {long: "Tranchage net (Great Divide) est un très gros coup en ligne droite, du boss vers le tank qu'il attaque. Les deux tanks le partagent. Restez hors de la ligne, puis remontez leur vie.", court: "Hors de la ligne, soignez les tanks"}
+      dps: {long: "Tranchage net (Great Divide) est un très gros coup en ligne droite, du boss vers le tank qu'il attaque. Les deux tanks le partagent. Restez hors de la ligne.", court: "Hors de la ligne des tanks"}
+
+  n-cercles:
+    titre: "L'enchaînement, temps 1 : quatre cercles"
+    quand: "Plusieurs fois, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+        - {forme: cercle, x: 50, y: 50, r: 13}
+        - {forme: cercle, x: 21.8, y: 33.7, r: 13}
+        - {forme: cercle, x: 78.2, y: 33.7, r: 13}
+        - {forme: cercle, x: 50, y: 82.6, r: 13}
+      surs: [{x: 50, y: 24, r: 6}, {x: 72.5, y: 63, r: 6}, {x: 27.5, y: 63, r: 6}]
+    consignes:
+      tous: {long: "C'est l'attaque la plus typique du combat : trois coups à la suite, sous le même nom. Le boss se place au centre et trois silhouettes de lui filent vers le bord, dans trois directions. Un cercle frappe au centre et un autre au bout de chaque trajet. Mettez-vous entre deux silhouettes, ni au centre ni devant elles. Regardez aussitôt où le boss a sauté : il arrive sur l'un des trois cercles du bord. Schéma : exemple, les trois directions changent.", court: "Entre deux silhouettes, pas au centre"}
+
+  n-ruee:
+    titre: "L'enchaînement, temps 2 et 3 : ruée et cône"
+    quand: "Juste après les quatre cercles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+        - {forme: bande, x1: 50, y1: 86.9, x2: 50, y2: 13.1, largeur: 21.7}
+        - {forme: cone, x: 50, y: 24, angle: 180, ouverture: 120, rayon: 62}
+      surs: [{x: 33, y: 24, r: 5}, {x: 67, y: 24, r: 5}]
+      fleches: [[33, 62, 33, 32], [67, 62, 67, 32]]
+    consignes:
+      tous: {long: "Depuis le bord où il a sauté, le boss traverse le ring en ligne droite. Ne restez pas devant lui, et courez le long de cette ligne vers le bord d'en face : c'est là qu'il s'arrête. Il se retourne alors et frappe presque tout le ring dans un cône très large, qui vous projette. Le seul abri est tout contre lui, sur son côté. Schéma : exemple où il part du sud et s'arrête au nord.", court: "Courez en face, puis collé à son flanc"}
+
+  n-partage:
+    titre: "Un coup à partager"
+    quand: "Plusieurs fois dans la première moitié"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    consignes:
+      tank: {long: "Frappe sismique (Heavensearth) marque un joueur d'un coup à partager. Rejoignez-le et restez serrés, tous ensemble, jusqu'au choc.", court: "Tous sur le joueur marqué"}
+      soin: {long: "Frappe sismique (Heavensearth) marque un joueur d'un coup à partager. Rejoignez-le et restez serrés, tous ensemble. C'est parfois vous : allez alors vers le groupe. Soignez juste après.", court: "Tous sur le marqué, puis soignez"}
+      dps: {long: "Frappe sismique (Heavensearth) marque un joueur d'un coup à partager. Rejoignez-le et restez serrés, tous ensemble, jusqu'au choc.", court: "Tous sur le joueur marqué"}
+
+  n-moities:
+    titre: "Quatre doubles, quatre moitiés de ring"
+    quand: "Après Frappe sismique"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+        - {forme: bande, x1: 31.5, y1: 13.1, x2: 31.5, y2: 86.9, largeur: 36.9}
+        - {forme: bande, x1: 50, y1: 31.5, x2: 86.9, y2: 31.5, largeur: 36.9}
+      surs: [{x: 60, y: 60, r: 6}]
+      objets: [{x: 50, y: 15, etiquette: "1"}, {x: 85, y: 50, etiquette: "2"}, {x: 50, y: 85, etiquette: "3"}, {x: 15, y: 50, etiquette: "4"}]
+      fleches: [[56, 56, 42, 42]]
+    consignes:
+      tous: {long: "Quatre doubles du boss se posent au bord, un par côté, l'un après l'autre. Chacun lève son épée à gauche ou à droite : il va frapper la moitié du ring de ce côté, et rien ne s'affiche au sol. Ils frappent dans l'ordre où ils sont apparus. Attendez près du centre, dans le quart que les deux premiers épargnent. Dès que le deuxième a frappé, passez dans le quart opposé, en diagonale. Regardez quand même le troisième et le quatrième avant de vous arrêter. Schéma : exemple, avec le numéro de chaque double ; la zone rouge est celle des deux premiers coups.", court: "Quart sûr des 2 premiers, puis en face"}
+
+  n-mirage:
+    titre: "Cinq doubles tournés vers le centre"
+    quand: "Après les quatre moitiés"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+        - {forme: bande, x1: 50, y1: 27, x2: 50, y2: 86.9, largeur: 17.4}
+        - {forme: bande, x1: 71.9, y1: 42.9, x2: 14.9, y2: 61.4, largeur: 17.4}
+        - {forme: bande, x1: 63.5, y1: 68.6, x2: 28.3, y2: 20.1, largeur: 17.4}
+        - {forme: bande, x1: 36.5, y1: 68.6, x2: 71.7, y2: 20.1, largeur: 17.4}
+        - {forme: bande, x1: 28.1, y1: 42.9, x2: 85.1, y2: 61.4, largeur: 17.4}
+      surs: [{x: 50, y: 19, r: 4}, {x: 79.5, y: 40.4, r: 4}, {x: 68.2, y: 75.1, r: 4}, {x: 31.8, y: 75.1, r: 4}, {x: 20.5, y: 40.4, r: 4}]
+    consignes:
+      tous: {long: "Tranchage mirage (Shadowchase) : le boss disparaît et laisse cinq doubles en cercle, l'épée pointée devant eux. Chacun frappe en ligne droite, à travers le centre. Choisissez-en un et passez dans son dos, entre lui et le bord. Schéma : exemple, l'orientation du cercle change.", court: "Derrière un des cinq doubles"}
+
+  n-crocs:
+    titre: "Quatre lignes, deux par deux"
+    quand: "Invocation des crocs radieux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.9, r_ext: 42.6}
+        - {forme: bande, x1: 30.5, y1: 13.1, x2: 30.5, y2: 86.9, largeur: 13}
+        - {forme: bande, x1: 69.5, y1: 13.1, x2: 69.5, y2: 86.9, largeur: 13}
+      surs: [{x: 43.5, y: 50, r: 6}, {x: 56.5, y: 50, r: 6}]
+      fleches: [[41, 62, 31, 62], [59, 62, 69, 62]]
+    consignes:
+      tous: {long: "Invocation des crocs radieux (Bare Fangs) : quatre lames volantes se posent en rang et frappent chacune toute une ligne, les deux premières brillantes d'abord, les deux autres ensuite. Rien ne s'affiche au sol. Attendez sur la ligne d'une lame de la seconde paire, puis passez dans une ligne déjà frappée. Au même moment, Fureur tellurique (Terrestrial Rage) fait tomber trois séries de petits cercles sous des joueurs : continuez à bouger. Un coup à partager suit : regroupez-vous. Schéma : exemple simplifié où les deux lignes extérieures frappent d'abord.", court: "Ligne de la 2e paire, puis de la 1re"}
+
+  n-tetes:
+    titre: "Deux têtes à vaincre avant la fin de la jauge"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    consignes:
+      tank: {long: "Le boss se retire et laisse deux grandes têtes flottantes, une de vent et une de terre. Une jauge monte à l'écran : si elle arrive à 100 avant que les deux soient vaincues, tout le groupe meurt. Prenez-en une chacun et placez-les côte à côte, pour que le groupe frappe les deux à la fois. Chaque tête frappe une bande droite vers un joueur. En même temps, soit un cercle apparaît sur chacun (Bourrasque, Gust) : écartez-vous ; soit un joueur porte un coup à partager : regroupez-vous. Toujours hors des bandes.", court: "Une tête chacun, côte à côte"}
+      soin: {long: "Le boss se retire et laisse deux grandes têtes flottantes, une de vent et une de terre. Une jauge monte à l'écran : si elle arrive à 100 avant que les deux soient vaincues, tout le groupe meurt. Chaque tête frappe une bande droite vers un joueur. En même temps, soit un cercle apparaît sur chacun (Bourrasque, Gust) : écartez-vous ; soit un joueur porte un coup à partager : regroupez-vous. Toujours hors des bandes. Ces coups font mal : soignez et protégez.", court: "Écart ou partage ; soignez beaucoup"}
+      dps: {long: "Le boss se retire et laisse deux grandes têtes flottantes, une de vent et une de terre. Une jauge monte à l'écran : si elle arrive à 100 avant que les deux soient vaincues, tout le groupe meurt. Frappez les deux à la fois si elles sont côte à côte : c'est le moment d'utiliser vos grosses attaques. Chaque tête frappe une bande droite vers un joueur. En même temps, soit un cercle apparaît sur chacun (Bourrasque, Gust) : écartez-vous ; soit un joueur porte un coup à partager : regroupez-vous. Toujours hors des bandes.", court: "Vainquez les deux têtes, vite"}
+
+  n-rafale:
+    titre: "Cinq coups, puis un ring plus petit"
+    quand: "Après les deux têtes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 26, r_ext: 42.6}
+      surs: [{x: 50, y: 50, r: 14}]
+    consignes:
+      tank: {long: "Dès que les deux têtes sont vaincues, cinq coups rapides touchent tout le groupe. Réduisez les dégâts. Le ring devient ensuite plus petit : on ne peut plus se tenir sur son pourtour. Revenez vers le centre. Schéma : la partie perdue.", court: "Réduisez ; revenez au centre"}
+      soin: {long: "Dès que les deux têtes sont vaincues, cinq coups rapides touchent tout le groupe. Protégez avant, et soignez pendant les cinq coups. Le ring devient ensuite plus petit : on ne peut plus se tenir sur son pourtour. Revenez vers le centre. Schéma : la partie perdue.", court: "Protégez et soignez ; au centre"}
+      dps: {long: "Dès que les deux têtes sont vaincues, cinq coups rapides touchent tout le groupe. Réduisez les dégâts si vous le pouvez. Le ring devient ensuite plus petit : on ne peut plus se tenir sur son pourtour. Revenez vers le centre. Schéma : la partie perdue.", court: "5 coups sur tous ; revenez au centre"}
+
+  n-rapide:
+    titre: "L'enchaînement, plus vite"
+    quand: "Toute la seconde moitié"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    consignes:
+      tous: {long: "Le boss accélère. L'enchaînement est le même : quatre cercles, ruée, cône. Deux changements. Sur ce petit ring, le cône peut vous jeter dans le vide : Portée de bras (Arm's Length) ou Stoïcisme (Surecast) l'empêche. Et pendant le cône, deux bandes droites (Fracas terrestre, Weal of Stone) frappent aussi : regardez-les avant de vous coller au flanc du boss, et choisissez le flanc libre. Partez en face dès qu'il a sauté.", court: "Partez tôt ; flanc du boss sans bande"}
+
+  n-piliers:
+    titre: "Trois piliers coupés"
+    quand: "Invocation tellurique, trois fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 26, r_ext: 42.6}
+        - {forme: cercle, x: 50, y: 25, r: 7.6}
+        - {forme: cercle, x: 71.5, y: 62.2, r: 7.6}
+        - {forme: cercle, x: 28.5, y: 62.2, r: 7.6}
+    consignes:
+      tous: {long: "Invocation tellurique (Terrestrial Titans) : trois disques sombres apparaissent près du bord, puis trois piliers en sortent. Ne restez pas sur un disque, il vous projette. Le boss entaille ensuite chaque pilier, avec de légers dégâts sur tous. Chaque pilier tombe en ligne droite, du côté où l'entaille est la plus basse. Mettez-vous entre deux piliers, lisez ces deux entailles, et décalez-vous hors de leur chute. Recommencez deux fois. Schéma : exemple des trois piliers, avant leur chute.", court: "Entre 2 piliers, lisez les entailles"}
+
+  n-crocs-2:
+    titre: "Les lignes, puis l'enchaînement aussitôt"
+    quand: "Après Tranchage du vide et Tranchage net"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    consignes:
+      tous: {long: "Invocation des crocs radieux (Bare Fangs) revient : deux lignes, puis deux autres. L'enchaînement commence sans attendre la fin. Pendant que vous esquivez les lignes, regardez déjà où filent les trois silhouettes, et finissez votre esquive entre deux d'entre elles.", court: "Lignes, puis entre les silhouettes"}
+
+  n-mirage-2:
+    titre: "Derrière les doubles, puis derrière les têtes"
+    quand: "Tranchage mirage, seconde moitié"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    consignes:
+      tous: {long: "Deux dernières lignes de lames partent d'abord, sans prévenir. Puis Tranchage mirage (Shadowchase) : passez derrière un des cinq doubles. Dès qu'ils ont frappé, cinq têtes de vent apparaissent entre leurs places et frappent à leur tour en ligne droite, à travers le centre. Faites quelques pas de côté, le long du bord, pour passer derrière la tête voisine.", court: "Derrière un double, puis une tête"}
+
+  n-cascade:
+    titre: "Cinq coups à partager"
+    quand: "Après Tranchage du vide"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    consignes:
+      tank: {long: "Secousses en cascade (Tracking Tremors) marque un joueur d'un coup à partager qui frappe cinq fois. Serrez-vous tous sur lui, réduisez les dégâts et ne partez pas avant le cinquième coup.", court: "Groupés jusqu'au 5e coup"}
+      soin: {long: "Secousses en cascade (Tracking Tremors) marque un joueur d'un coup à partager qui frappe cinq fois. Serrez-vous tous sur lui. Protégez avant le premier coup et soignez sans arrêt jusqu'au cinquième.", court: "Groupés ; soignez les 5 coups"}
+      dps: {long: "Secousses en cascade (Tracking Tremors) marque un joueur d'un coup à partager qui frappe cinq fois. Serrez-vous tous sur lui et ne partez pas avant le cinquième coup.", court: "Groupés jusqu'au 5e coup"}
+
+  n-moities-2:
+    titre: "Quatre moitiés, puis une grande croix"
+    quand: "Vers la fin du cycle"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 26, r_ext: 42.6}
+        - {forme: bande, x1: 50, y1: 24, x2: 50, y2: 76, largeur: 26}
+        - {forme: bande, x1: 24, y1: 50, x2: 76, y2: 50, largeur: 26}
+      surs: [{x: 33.2, y: 33.2, r: 2}, {x: 66.8, y: 33.2, r: 2}, {x: 33.2, y: 66.8, r: 2}, {x: 66.8, y: 66.8, r: 2}]
+    consignes:
+      tous: {long: "Les quatre doubles reviennent, et frappent bien plus vite. Gardez la même méthode : le quart épargné par les deux premiers, puis le quart opposé, en diagonale. Aussitôt après, des têtes de terre frappent une grande croix, et de petits cercles tombent sous des joueurs : allez entre deux bras de la croix, puis bougez. Le boss enchaîne avec Tranchage du vide, Secousses en cascade et Tranchage net. Tout reprend ensuite depuis l'arrivée sur le petit ring, jusqu'à la victoire. Schéma : la croix.", court: "2 quarts en diagonale, puis un coin"}
+
+  # --- sadique
+  s-regles:
+    titre: "Deux barres de vie, un seul essai"
+    quand: "Avant de commencer"
+    fiab: R
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Ce combat est très difficile : venez avec un groupe préparé, réparti d'avance en deux équipes de quatre (un tank, un soigneur, deux DPS), avec une place fixe pour chacun. Le boss a deux barres de vie, chacune avec sa limite de temps. Une défaite dans la seconde partie ramène au tout début. Le ring est petit dès le départ, et son bord tue. Une esquive ratée divise vos dégâts par deux pendant 30 secondes. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.5, aide dès le départ.", court: "2 équipes de 4, places fixes"}
+
+  s-tempetes:
+    titre: "L'attaque de vent : au centre, par deux"
+    quand: "Magie des tempêtes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 29.3, r_ext: 47.9}
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 29.3}
+        - {forme: bande, x1: 50, y1: 20.7, x2: 50, y2: 79.3, largeur: 14.6}
+        - {forme: bande, x1: 20.7, y1: 50, x2: 79.3, y2: 50, largeur: 14.6}
+      roles: {tank: [[40, 36], [60, 64]], soin: [[64, 40], [36, 60]], dps: [[36, 40], [60, 36], [64, 60], [40, 64]]}
+    consignes:
+      tous: {long: "Magie des tempêtes (Windfang) frappe tout sauf un large cercle autour du boss. Quatre lames volantes frappent en même temps une croix : si elles visent les côtés, les diagonales sont sûres, et l'inverse. Un cône part aussi vers chacun des quatre DPS, ou vers chacun des tanks et soigneurs : il se partage à deux. Mettez-vous près du boss, sur une direction sûre, avec votre partenaire fixe : un DPS avec un tank ou un soigneur. Schéma : exemple, croix sur les côtés.", court: "Près du boss, à deux, hors de la croix"}
+
+  s-tellurique:
+    titre: "L'attaque de terre : au large, chacun seul"
+    quand: "Magie tellurique"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 29.3, r_ext: 47.9}
+        - {forme: cercle, x: 50, y: 50, r: 22}
+        - {forme: bande, x1: 50, y1: 20.7, x2: 50, y2: 79.3, largeur: 14.6}
+        - {forme: bande, x1: 20.7, y1: 50, x2: 79.3, y2: 50, largeur: 14.6}
+      roles: {tank: [[38.4, 27.2], [61.6, 72.8]], soin: [[72.8, 38.4], [27.2, 61.6]], dps: [[61.6, 27.2], [72.8, 61.6], [38.4, 72.8], [27.2, 38.4]]}
+    consignes:
+      tous: {long: "Magie tellurique (Stonefang) frappe un cercle autour du boss, la même croix de lames, et un cône vers chacun des huit joueurs. Éloignez-vous du boss, hors de la croix, et seul dans votre direction. Allez dans le même secteur sûr que votre partenaire de l'attaque de vent, mais écartés l'un de l'autre, chacun à sa place fixée d'avance. Schéma : exemple, croix sur les côtés ; les places sont indicatives.", court: "Loin du boss, seul, hors de la croix"}
+
+  s-devastatrice:
+    titre: "L'enchaînement « dévastatrice » : avec le boss"
+    quand: "Une des deux versions, trois fois en tout"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 29.3, r_ext: 47.9}
+        - {forme: cone, x: 50, y: 30, angle: 180, ouverture: 120, rayon: 50}
+      roles: {tank: [[45.5, 23.5], [54.5, 23.5]], soin: [[37.3, 32], [62.7, 32]], dps: [[32, 33], [33.5, 29.5], [68, 33], [66.5, 29.5]]}
+    consignes:
+      tank: {long: "L'enchaînement existe en deux versions. Lisez la fin de son nom : « dévastatrice » (Eminent Reign) se finit par un cône. Quatre cercles et ruée comme en normal, puis le boss frappe tout devant lui : suivez-le jusqu'au bord d'en face et restez sur ses flancs. Aussitôt après partent quatre cônes : un vers chacun des deux joueurs qu'il attaque en priorité, un vers chaque soigneur. Ces deux premiers doivent être les deux tanks : utilisez Provocation (Provoke) au besoin. Placez-vous dans son dos, un de chaque côté, avec une petite réduction de dégâts.", court: "Tanks dans le dos du boss"}
+      soin: {long: "L'enchaînement existe en deux versions. Lisez la fin de son nom : « dévastatrice » (Eminent Reign) se finit par un cône. Quatre cercles et ruée comme en normal, puis le boss frappe tout devant lui : suivez-le jusqu'au bord d'en face et restez sur ses flancs. Aussitôt après partent quatre cônes : un vers chacun des deux joueurs qu'il attaque en priorité, un vers chaque soigneur. Un soigneur par flanc, avec les deux DPS de son équipe : vous partagez le cône à trois. Protégez et soignez.", court: "Un flanc chacun, avec vos DPS"}
+      dps: {long: "L'enchaînement existe en deux versions. Lisez la fin de son nom : « dévastatrice » (Eminent Reign) se finit par un cône. Quatre cercles et ruée comme en normal, puis le boss frappe tout devant lui : suivez-le jusqu'au bord d'en face et restez sur ses flancs. Aussitôt après partent quatre cônes : un vers chacun des deux joueurs qu'il attaque en priorité, un vers chaque soigneur. Restez sur le flanc de votre équipe, avec votre soigneur : vous partagez son cône.", court: "Sur le flanc, avec votre soigneur"}
+
+  s-tourbillonnante:
+    titre: "L'enchaînement « tourbillonnante » : loin de lui"
+    quand: "Une des deux versions, trois fois en tout"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 29.3, r_ext: 47.9}
+        - {forme: cercle, x: 50, y: 30, r: 34.2}
+      roles: {tank: [[22, 51.1], [78, 51.1]], soin: [[39.4, 72], [60.6, 72]], dps: [[36.5, 69], [43.5, 76], [63.5, 69], [56.5, 76]]}
+    consignes:
+      tank: {long: "Si le nom finit par « tourbillonnante » (Revolutionary Reign), le boss frappe un très grand cercle autour de lui à la fin de sa ruée. Ne le suivez pas : restez du côté où il avait d'abord sauté. Les quatre mêmes cônes partent ensuite. Mettez-vous au bord, un de chaque côté, juste à la limite du grand cercle : vos cônes sont larges et toucheraient le groupe. Il faut être les deux premiers que le boss attaque.", court: "Tanks au bord, limite du cercle"}
+      soin: {long: "Si le nom finit par « tourbillonnante » (Revolutionary Reign), le boss frappe un très grand cercle autour de lui à la fin de sa ruée. Ne le suivez pas : restez du côté où il avait d'abord sauté. Les quatre mêmes cônes partent ensuite. Un soigneur à gauche, un à droite, chacun avec les deux DPS de son équipe, pour partager le cône à trois. Protégez et soignez.", court: "Loin du boss, avec vos DPS"}
+      dps: {long: "Si le nom finit par « tourbillonnante » (Revolutionary Reign), le boss frappe un très grand cercle autour de lui à la fin de sa ruée. Ne le suivez pas : restez du côté où il avait d'abord sauté. Les quatre mêmes cônes partent ensuite. Rejoignez votre équipe, à gauche ou à droite, avec votre soigneur : vous partagez son cône.", court: "Loin du boss, avec votre soigneur"}
+
+  s-erosion:
+    titre: "Des têtes de vent qui tournent"
+    quand: "Érosion millénaire, début"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Érosion millénaire (Millennial Decay) frappe tout le groupe. Une équipe se place à l'ouest du boss, l'autre à l'est. Des têtes de vent se posent hors du ring, la première au nord ou au sud, puis une à une en tournant dans un sens ou dans l'autre. Chacune frappe une bande à travers le centre, dans cet ordre. Quatre joueurs (les DPS, ou les tanks et soigneurs) portent un cercle. Méga Vent (Aero III) pousse alors tout le monde depuis le centre : les marqués vers leur diagonale, les autres vers l'est ou l'ouest. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) l'annule. Tournez ensuite avec les bandes : les quatre autres reçoivent un cercle et le déposent à leur tour, loin de tous.", court: "Marqués en diagonale, puis tournez"}
+
+  s-erosion-fin:
+    titre: "Quatre liens, quatre tours"
+    quand: "Érosion millénaire, fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Quatre têtes de vent se posent sur le ring, sur les côtés ou en diagonale, et se lient aux DPS, ou aux tanks et soigneurs. Chacune soufflera un cône vers le joueur qu'elle tient, d'autant plus fort qu'il est proche. Dans les quatre directions sans tête apparaissent des tours. Méga Vent (Aero III) repousse encore tout le monde depuis le centre. Joueur lié : laissez-vous pousser derrière la tête d'en face, loin de la vôtre. Joueur sans lien : laissez-vous pousser dans votre tour, un seul joueur par tour. Une tour vide blesse tout le groupe.", court: "Lié : tête d'en face. Sinon : tour"}
+
+  s-cascade:
+    titre: "Huit coups, puis un sur les tanks"
+    quand: "Après Érosion millénaire"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Secousses en cascade (Tracking Tremors) frappe huit fois le groupe réuni au centre. Tranchage du vide (Extraplanar Pursuit) suit aussitôt. Gardez une réduction de dégâts pour ce moment. Vient ensuite Tranchage net (Great Divide) : à deux dans la ligne, ou un seul tank avec son invulnérabilité.", court: "Groupés, puis le coup des tanks"}
+      soin: {long: "Secousses en cascade (Tracking Tremors) frappe huit fois le groupe réuni au centre. Tranchage du vide (Extraplanar Pursuit) suit aussitôt. Étalez vos protections sur les huit coups et gardez un gros soin pour la fin. Soignez ensuite les tanks, visés par Tranchage net (Great Divide).", court: "Groupés ; 8 coups à soigner"}
+      dps: {long: "Secousses en cascade (Tracking Tremors) frappe huit fois le groupe réuni au centre. Tranchage du vide (Extraplanar Pursuit) suit aussitôt. Réduisez les dégâts vers le deuxième coup : l'effet couvre alors la suite. Restez hors de la ligne quand Tranchage net (Great Divide) vise les tanks.", court: "Groupés jusqu'au 8e coup"}
+
+  s-piliers:
+    titre: "Deux piliers et un seul coin sûr"
+    quand: "Invocation tellurique"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 29.3, r_ext: 47.9}
+        - {forme: cercle, x: 34.1, y: 50, r: 12.2}
+        - {forme: cercle, x: 65.9, y: 50, r: 12.2}
+        - {forme: bande, x1: 34.1, y1: 50, x2: 64.1, y2: 20, largeur: 24.4}
+        - {forme: bande, x1: 65.9, y1: 50, x2: 35.9, y2: 80, largeur: 24.4}
+        - {forme: bande, x1: 24, y1: 31, x2: 76, y2: 31, largeur: 17}
+        - {forme: bande, x1: 50, y1: 21, x2: 50, y2: 57, largeur: 17}
+        - {forme: bande, x1: 32, y1: 51, x2: 65, y2: 84, largeur: 17}
+        - {forme: bande, x1: 35, y1: 84, x2: 76, y2: 43, largeur: 17}
+      surs: [{x: 69, y: 68, r: 2.5}]
+    consignes:
+      tous: {long: "Invocation tellurique (Terrestrial Titans) dresse deux gros piliers face à face. Le boss les entaille, avec des dégâts sur tous, et ils tombent en ne laissant que deux coins, opposés en diagonale. Des lames volantes se posent aux deux autres côtés : un groupe frappe en croix droite, l'autre en X. La croix droite condamne un des deux coins. Allez dans celui qui reste, à côté des lames en X. L'enchaînement revient ensuite, dans la version que vous n'avez pas eue la première fois. Schéma : exemple.", court: "Coin épargné, du côté des lames en X"}
+
+  s-tetes:
+    titre: "Deux têtes, deux équipes"
+    quand: "Au milieu de la première partie"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Le boss se retire. Une tête de vent et une tête de terre apparaissent à l'est et à l'ouest, autour d'une grande zone mortelle au centre. Regardez votre lien : vous ne pouvez pas blesser la tête à laquelle vous êtes lié. Allez à l'autre : un tank, un soigneur et deux DPS de chaque côté. Prenez la tête que vous pouvez blesser. Trois fois, elle frappe un cône vers vous et une bande que les trois autres prennent ensemble : mettez-vous d'un côté, eux de l'autre, et ne visez jamais l'autre équipe. Faites avancer la tête autour du centre, dans le même sens que l'autre tank, pour fuir la masse d'éther de sa couleur : ce contact tuerait tout le groupe.", court: "Tête sans lien ; à l'écart du groupe"}
+      soin: {long: "Le boss se retire. Une tête de vent et une tête de terre apparaissent à l'est et à l'ouest, autour d'une grande zone mortelle au centre. Regardez votre lien : vous ne pouvez pas blesser la tête à laquelle vous êtes lié. Allez à l'autre : un tank, un soigneur et deux DPS de chaque côté. Trois fois, la tête frappe un cône vers le tank et une bande vers l'un de vous trois : restez groupés à l'opposé du tank pour la prendre ensemble, sans la tourner vers l'autre équipe. Le groupe avance autour du centre avec la tête. Soignez vite : chaque passage blesse tout le monde.", court: "Tête sans lien ; soignez chaque fois"}
+      dps: {long: "Le boss se retire. Une tête de vent et une tête de terre apparaissent à l'est et à l'ouest, autour d'une grande zone mortelle au centre. Regardez votre lien : vous ne pouvez pas blesser la tête à laquelle vous êtes lié. Allez à l'autre : un tank, un soigneur et deux DPS de chaque côté. Trois fois, la tête frappe un cône vers le tank et une bande vers l'un de vous trois : restez groupés à l'opposé du tank pour la prendre ensemble, sans la tourner vers l'autre équipe. Le groupe avance autour du centre avec la tête.", court: "Tête sans lien, loin du tank"}
+
+  s-fleaux:
+    titre: "Toucher la masse de sa couleur, à son tour"
+    quand: "Pendant les deux têtes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Les quatre DPS et les deux soigneurs portent un fléau, du vent ou de la terre, avec un compte à rebours : 20, 36 ou 53 secondes. À zéro, c'est la défaite. Pour s'en défaire, il faut toucher la masse d'éther de la même couleur, qui tourne autour du ring. Vous n'en portez pas. Gardez votre tête loin des masses, et ne la laissez pas mourir avant le troisième passage : les masses restantes explosent alors.", court: "Tête loin des masses, pas morte trop tôt"}
+      soin: {long: "Les quatre DPS et les deux soigneurs portent un fléau, du vent ou de la terre, avec un compte à rebours : 20, 36 ou 53 secondes. À zéro, c'est la défaite. Pour s'en défaire, il faut toucher la masse d'éther de la même couleur, qui tourne autour du ring. Vous ne passez qu'une fois, juste après une série de cônes : c'est votre tour si votre compte est alors sous les 20 secondes. Un joueur du vent et un de la terre passent à chaque fois, jamais ensemble : attendez la fin de l'effet qui augmente les dégâts, environ 4 secondes. L'ordre est fixé d'avance. Votre lien s'inverse alors : rejoignez l'autre tête. Chaque contact blesse tout le groupe : soignez entre les deux.", court: "Masse de même couleur, à 20 s"}
+      dps: {long: "Les quatre DPS et les deux soigneurs portent un fléau, du vent ou de la terre, avec un compte à rebours : 20, 36 ou 53 secondes. À zéro, c'est la défaite. Pour s'en défaire, il faut toucher la masse d'éther de la même couleur, qui tourne autour du ring. Vous ne passez qu'une fois, juste après une série de cônes : c'est votre tour si votre compte est alors sous les 20 secondes. Un joueur du vent et un de la terre passent à chaque fois, jamais ensemble : attendez la fin de l'effet qui augmente les dégâts, environ 4 secondes. L'ordre est fixé d'avance. Votre lien s'inverse alors : rejoignez l'autre tête. Ne tuez pas une tête avant le troisième passage : les masses restantes explosent alors.", court: "Masse de même couleur, à 20 s"}
+
+  s-fureur:
+    titre: "Un groupe partage, l'autre s'écarte"
+    quand: "Fureur tellurique"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Cinq coups sur tout le groupe d'abord, à réduire. Fureur tellurique (Terrestrial Rage) marque ensuite un groupe (les DPS, ou les tanks et soigneurs) de quatre cercles à écarter, et l'autre d'un coup à partager ; les groupes échangent la fois suivante. Premier temps : deux lignes de lames, puis deux autres ; ceux qui partagent restent sous le boss, les autres au large, puis tous passent là où les premières lames ont frappé. Deuxième temps : cinq doubles ; ceux qui partagent vont derrière le double du nord (ou, s'il n'y en a pas juste au nord, le premier dans le sens des aiguilles d'une montre), les autres chacun derrière un autre. Des têtes de vent apparaissent aussitôt : passez derrière la plus proche, d'un pas de côté s'il le faut. L'enchaînement suit, avec deux bandes droites en plus, puis Tranchage net.", court: "Partage ou écart, puis l'inverse"}
+
+  s-moities:
+    titre: "Les quatre moitiés, avec les marques"
+    quand: "Après Tranchage net"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Quatre doubles frappent chacun une moitié du ring, dans l'ordre de leur arrivée. Un groupe partage un coup et l'autre écarte quatre cercles avant le premier double, puis les rôles s'échangent après le dernier. Ne faites donc que deux arrêts : la zone épargnée par les deux premiers, puis celle que le troisième et le quatrième épargnent. Ceux qui partagent restent près du centre, les autres au large. Des bandes en X suivent aussitôt : allez au bord, au nord, au sud, à l'est ou à l'ouest. Le boss prépare déjà l'attaque de vent ou de terre du début, celle qui n'est pas encore sortie.", court: "2 zones sûres, puis un côté du ring"}
+
+  s-limite-1:
+    titre: "La limite de la première partie"
+    quand: "Un peu avant la septième minute"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Secousses en cascade, puis Tranchage du vide, parfois deux fois. Le boss disparaît ensuite et lance Tranchage funeste du vide (Extraplanar Feast) : tout le monde meurt si la vie du boss n'est pas presque à zéro, à environ 6 min 50. Si elle l'est, la seconde partie commence aussitôt. Les actions en attente et la jauge de Transcendance (Limit Break) passent d'une partie à l'autre : ce que vous économisez ici sert ensuite.", court: "Boss presque à 0 vers 6 min 50"}
+
+  s-seisme:
+    titre: "Cinq plateformes, deux équipes"
+    quand: "Seconde partie, dès le début"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Le ring laisse place à cinq plateformes rondes : sud, sud-ouest, nord-ouest, nord-est et sud-est. À gauche et à droite de chacune, un téléporteur mène à la voisine ; il faut 2 secondes avant d'en reprendre un. On ne peut plus sauter. Méga Séisme (Quake III) vise les deux soigneurs, et chaque coup remplit toute une plateforme. Une équipe au sud-ouest, l'autre au sud-est, quatre joueurs avec chaque soigneur. Le boss frappe en permanence les deux joueurs qu'il attaque en priorité : ce doit être les deux tanks.", court: "Équipes au sud-ouest et au sud-est"}
+      soin: {long: "Le ring laisse place à cinq plateformes rondes : sud, sud-ouest, nord-ouest, nord-est et sud-est. À gauche et à droite de chacune, un téléporteur mène à la voisine ; il faut 2 secondes avant d'en reprendre un. On ne peut plus sauter. Méga Séisme (Quake III) vise les deux soigneurs, et chaque coup remplit toute une plateforme. Un au sud-ouest, l'autre au sud-est, chacun avec son équipe de quatre : à moins de quatre, le coup devient beaucoup plus fort. Les tanks reçoivent des coups en permanence : surveillez-les.", court: "Un soigneur par équipe de 4"}
+      dps: {long: "Le ring laisse place à cinq plateformes rondes : sud, sud-ouest, nord-ouest, nord-est et sud-est. À gauche et à droite de chacune, un téléporteur mène à la voisine ; il faut 2 secondes avant d'en reprendre un. On ne peut plus sauter. Méga Séisme (Quake III) vise les deux soigneurs, et chaque coup remplit toute une plateforme. Une équipe au sud-ouest, l'autre au sud-est, quatre joueurs avec chaque soigneur.", court: "Équipes au sud-ouest et au sud-est"}
+
+  s-rayon:
+    titre: "Cinq marques, cinq plateformes"
+    quand: "Rayon mystique"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Rayon mystique (Ultraviolent Ray) marque cinq joueurs. Chaque rayon remplit une plateforme : il en faut un par plateforme. Chaque équipe attend sur sa plateforme, au sud-ouest ou au sud-est, rangée du nord au sud dans un ordre fixe, par exemple : tank, DPS à distance, DPS de mêlée, soigneur. Trois marques dans votre équipe : la plus au nord part au nord, la plus au sud part au sud, celle du milieu reste. Deux marques : la plus au nord part au nord, l'autre reste. En même temps, une lame derrière chaque plateforme (Artillerie éclair, Gleaming Beam) en frappe une moitié : allez sur l'autre.", court: "1 marque par plateforme, moitié sûre"}
+
+  s-jumeaux:
+    titre: "Un tank seul sur sa plateforme"
+    quand: "Frappe des crocs jumeaux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Frappe des crocs jumeaux (Twinbite) frappe très fort les deux joueurs que le boss attaque en priorité. Chaque coup remplit une plateforme entière. Ce doit être vous deux. Partez chacun sur une plateforme vide, celle que le groupe a fixée, avec une grosse réduction de dégâts, puis revenez.", court: "Chacun seul, grosse réduction"}
+      soin: {long: "Frappe des crocs jumeaux (Twinbite) frappe très fort les deux joueurs que le boss attaque en priorité. Chaque coup remplit une plateforme entière. Laissez une plateforme vide à chaque tank et restez avec le reste du groupe. Soignez-les dès leur retour.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Frappe des crocs jumeaux (Twinbite) frappe très fort les deux joueurs que le boss attaque en priorité. Chaque coup remplit une plateforme entière. Laissez une plateforme vide à chaque tank et restez avec le reste du groupe.", court: "Loin des plateformes des tanks"}
+
+  s-manche:
+    titre: "Une moitié de l'arène, et près ou loin"
+    quand: "Frappe du manche"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Frappe du manche (Hero's Blow) : le boss se tourne vers une plateforme et lève son arme. Toute la moitié de l'arène du côté de l'arme est frappée. Les lames qui l'entourent ajoutent un second danger. Crocs tournoyants (Fanged Maw) : un grand cercle autour du boss, restez au bord extérieur de votre plateforme. Crocs tourbillonnants (Fanged Perimeter) : tout sauf les abords du boss, restez au bord intérieur. L'aspect des lames l'annonce. Rayon mystique et Méga Séisme suivent.", court: "Côté sans arme, puis près ou loin"}
+
+  s-sceau:
+    titre: "La plateforme détruite, puis le sceau"
+    quand: "Tranchage éclair"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Tranchage éclair (Mooncleaver) détruit la plateforme d'un joueur : attendez tous au sud, puis partez dès que l'incantation commence. Sceau du vent et de la terre (Elemental Purge) suit. Un de vous au sud-ouest, l'autre au sud-est. Un des deux reçoit une marque de vent : un énorme cercle qu'il prend seul, sur place. Le boss immobilise aussi le joueur qu'il attaque en premier et frappe tout devant lui, plus d'une demi-arène. L'autre tank doit donc prendre le boss avec Provocation (Provoke), s'il ne l'a pas déjà. Un seul tank ne peut pas prendre les deux, sauf invulnérabilité.", court: "Tank sans marque : Provocation"}
+      soin: {long: "Tranchage éclair (Mooncleaver) détruit la plateforme d'un joueur : attendez tous au sud, puis partez dès que l'incantation commence. Sceau du vent et de la terre (Elemental Purge) suit. Attendez sur les plateformes du nord. Un de vous six reçoit une marque de terre, un coup à partager. Allez tous sur la plateforme du nord voisine du tank marqué par le vent : l'autre tank attire le coup de l'autre côté. Protégez, puis soignez.", court: "À 6, à côté du tank marqué"}
+      dps: {long: "Tranchage éclair (Mooncleaver) détruit la plateforme d'un joueur : attendez tous au sud, puis partez dès que l'incantation commence. Sceau du vent et de la terre (Elemental Purge) suit. Attendez sur les plateformes du nord. Un de vous six reçoit une marque de terre, un coup à partager. Allez tous sur la plateforme du nord voisine du tank marqué par le vent : l'autre tank attire le coup de l'autre côté.", court: "À 6, à côté du tank marqué"}
+
+  s-relais:
+    titre: "Le lien qu'on se passe"
+    quand: "Tempête de crocs, sur quatre plateformes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Quatre tours d'abord, une par plateforme, deux joueurs dans chacune. Les téléporteurs ne resservent plus qu'après 7 secondes : chaque trajet compte. Tempête de crocs (Twofold Tempest) pose un lien sur un joueur. Deux joueurs prennent le choc ensemble, au bord extérieur de leur plateforme, où une zone de vent grandit ensuite. En même temps, une bande à partager à deux frappe la plateforme du joueur le plus proche du boss : une autre paire s'en approche exprès. Le lien passe ensuite à la paire de la plateforme voisine, toujours dans le même sens. Quatre fois en tout. Ne prenez jamais deux coups de suite : chacun augmente les dégâts suivants.", court: "Lien au bord ; autre paire près du boss"}
+
+  s-ronde:
+    titre: "Cinq zones qui tournent"
+    quand: "Secousse cosmique"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tous: {long: "Revenez tous au sud, où la plateforme réapparaît. Secousse cosmique pose sur chaque plateforme un danger : une bande au milieu, un anneau, ou une zone qui ne laisse que le bord proche ou le bord éloigné du boss. Une flèche autour du boss montre le sens de rotation. Cinq fois de suite, les dangers avancent d'une plateforme. Ne changez pas de plateforme : regardez la voisine d'où vient le prochain danger. En même temps, une lame frappe chaque fois une moitié de la plateforme. Méga Séisme, Rayon mystique et Frappe des crocs jumeaux reviennent ensuite, comme au début.", court: "Restez au sud, lisez la voisine"}
+
+  s-liens:
+    titre: "Liens verts, liens bleus et cinq tours"
+    quand: "Après Frappe des crocs jumeaux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Chaque joueur est lié à un joueur d'un autre rôle. Lien vert : restez près de votre partenaire. Lien bleu : restez loin. Sinon, grosse explosion. Les téléporteurs redeviennent lents. Un plan courant place d'avance les tanks au nord-ouest, les soigneurs au sud et les DPS au sud-est. Cinq tours apparaissent ensuite : trois joueurs au sud, un au sud-est, un au sud-ouest ; au nord, l'une en demande deux et l'autre un. Vert : rejoignez le nord-est avec votre DPS, puis prenez à deux la tour du nord qui demande deux joueurs. Bleu : partez au sud-ouest, prenez sa tour et n'en bougez plus. Frappe du manche et Rayon mystique suivent aussitôt.", court: "Vert : nord-est. Bleu : sud-ouest"}
+      soin: {long: "Chaque joueur est lié à un joueur d'un autre rôle. Lien vert : restez près de votre partenaire. Lien bleu : restez loin. Sinon, grosse explosion. Les téléporteurs redeviennent lents. Un plan courant place d'avance les tanks au nord-ouest, les soigneurs au sud et les DPS au sud-est. Cinq tours apparaissent ensuite : trois joueurs au sud, un au sud-est, un au sud-ouest ; au nord, l'une en demande deux et l'autre un. Ne bougez pas du sud : la tour à trois est la vôtre, avec un DPS. Soignez les tanks, que le boss frappe fort pendant ce temps. Frappe du manche et Rayon mystique suivent aussitôt.", court: "Restez au sud, tour à trois"}
+      dps: {long: "Chaque joueur est lié à un joueur d'un autre rôle. Lien vert : restez près de votre partenaire. Lien bleu : restez loin. Sinon, grosse explosion. Les téléporteurs redeviennent lents. Un plan courant place d'avance les tanks au nord-ouest, les soigneurs au sud et les DPS au sud-est. Cinq tours apparaissent ensuite : trois joueurs au sud, un au sud-est, un au sud-ouest ; au nord, l'une en demande deux et l'autre un. Vert avec un tank : au nord-est, puis à deux dans la tour à deux. Vert avec un soigneur : au sud. Bleu avec un tank : restez au sud-est. Bleu avec un soigneur : au nord-est, puis seul dans la tour du nord à une place. Frappe du manche et Rayon mystique suivent aussitôt.", court: "Vert : près. Bleu : loin"}
+
+  s-octorayon:
+    titre: "Une plateforme de moins à chaque fois"
+    quand: "Fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-4.md#match4-sadique"
+    consignes:
+      tank: {long: "Réunissez-vous au sud : Octorayon pose une tour sur la plateforme d'un joueur, au hasard. Cette tour frappe huit fois ceux qui s'y tiennent. Le boss détruit ensuite cette plateforme, et recommence sur une autre, de plus en plus fort. Après la cinquième tour, Tranchage éclair final (Starcleaver) détruit la dernière plateforme et tue tout le groupe, à environ 7 min 20 dans cette partie. Ordre courant : tout le groupe la première fois, un tank seul avec son invulnérabilité la deuxième, l'autre tank la troisième, les deux tanks avec toutes leurs réductions la quatrième, tout le groupe la cinquième. D'autres groupes inversent la troisième et la quatrième. Gardez donc vos invulnérabilités pour ce moment.", court: "Tours 2, 3, 4 pour les tanks"}
+      soin: {long: "Réunissez-vous au sud : Octorayon pose une tour sur la plateforme d'un joueur, au hasard. Cette tour frappe huit fois ceux qui s'y tiennent. Le boss détruit ensuite cette plateforme, et recommence sur une autre, de plus en plus fort. Après la cinquième tour, Tranchage éclair final (Starcleaver) détruit la dernière plateforme et tue tout le groupe, à environ 7 min 20 dans cette partie. Ordre courant : tout le groupe la première fois, les tanks les trois suivantes, tout le groupe la cinquième. Quand les tanks prennent la tour, attendez qu'elle apparaisse, puis partez sur la plateforme suivante. Gardez vos meilleures protections pour la cinquième.", court: "Tours 1 et 5 pour tous, protégez"}
+      dps: {long: "Réunissez-vous au sud : Octorayon pose une tour sur la plateforme d'un joueur, au hasard. Cette tour frappe huit fois ceux qui s'y tiennent. Le boss détruit ensuite cette plateforme, et recommence sur une autre, de plus en plus fort. Après la cinquième tour, Tranchage éclair final (Starcleaver) détruit la dernière plateforme et tue tout le groupe, à environ 7 min 20 dans cette partie. Ordre courant : tout le groupe la première fois, les tanks les trois suivantes, tout le groupe la cinquième. Quand les tanks prennent la tour, attendez qu'elle apparaisse, puis partez sur la plateforme suivante. Gardez de quoi frapper fort pour la fin.", court: "Tours 1 et 5 pour tous"}
