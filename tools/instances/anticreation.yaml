@@ -1,0 +1,506 @@
+# L'Anticréation (the Unmaking) : dernier défi de l'épopée de Dawntrail au patch 7.5, et sa version extrême.
+# Sources : sources/game/instances-anticreation.md.
+# SPOILER : la fiche ne nomme ni le boss ni les personnages alliés, et ne dit rien de l'histoire (voir
+# #anticreation-spoiler). nom.en répète nom.fr pour cette raison. Les noms sont dans le fichier de sources.
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent le texte des sources. Arène :
+# disque centré en 50, 50, rayon d'environ 42 du recadrage, soit 20 unités du jeu. Les rayons suivent les données
+# du jeu à cette échelle. Le combat contre les ombres se joue dans une grande salle sans
+# carte : ses phases n'ont pas de schéma.
+brouillon: true
+slug: anticreation
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1115
+    deblocage:
+      - {quete: 71008}
+      - texte: "Le défi s'ouvre pendant cette quête d'épopée, et il faut le réussir pour continuer. Il se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support)."
+        fiab: V
+        source: "sources/game/instances-anticreation.md#anticreation-acces"
+      - texte: "Il fait aussi partie de la mission aléatoire « défis » de niveau 100."
+        fiab: O
+        source: "sources/game/instances-anticreation.md#anticreation-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : ne tombez pas du bord"
+            phases: [normal-faille, normal-torrents, normal-gel, normal-traque, normal-miracle, normal-fusion, normal-vortex]
+          - titre: "Dans le noir : les ombres"
+            phases: [normal-ombres, normal-lumiere, normal-monde]
+          - titre: "Le boss revient avec deux failles"
+            phases: [normal-retour, normal-deux-failles, normal-dimension]
+
+  extreme:
+    mission: 1116
+    deblocage:
+      - {quete: 70540}
+      - texte: "Terminez aussi la quête d'épopée « Sombre présage » (A Grave Presentiment), celle de la version normale, puis reparlez au ménestrel errant (the Wandering Minstrel) à Tuliyollal : il ouvre l'extrême sans autre quête."
+        fiab: V
+        source: "sources/game/instances-anticreation.md#anticreation-acces"
+      - texte: "C'est un combat difficile, d'une dizaine de minutes, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun une place fixe autour du boss, comme les heures d'une horloge, un partenaire, et un groupe de quatre (un tank, un soigneur, deux DPS)."
+        fiab: V
+        source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : une seule faille"
+            phases: [extreme-faille, extreme-fusion, extreme-ondes, extreme-torrents, extreme-orbes, extreme-vortex, extreme-gel]
+          - titre: "Dans le noir : les ombres"
+            phases: [extreme-tours, extreme-mains, extreme-monde]
+          - titre: "Le boss revient avec deux failles"
+            phases: [extreme-deux-failles, extreme-rayons, extreme-miracle, extreme-dimension, extreme-vortex-fusion, extreme-traque, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-faille:
+    titre: "La faille au bord : allez du côté opposé"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 0, r: 50}
+      objets:
+        - {x: 50, y: 5, etiquette: "faille"}
+      fleches: [[50, 38, 50, 16]]
+      roles: {tank: [[38, 60], [62, 60]], soin: [[36, 74], [64, 74]], dps: [[50, 64], [50, 76], [26, 66], [74, 66]]}
+    consignes:
+      tank: {long: "Avec Abcès du néant (Naught Grows), des flèches bleues partent du boss vers une faille noire posée hors de l'arène : un immense cercle va exploser autour de cette faille, et ne s'affiche qu'au dernier moment. Allez du côté opposé. Le schéma place la faille au nord, en exemple. Pluie de météorites (Meteorain) blesse tout le groupe : servez-vous d'une protection de groupe.", court: "Loin de la faille visée"}
+      soin: {long: "Pluie de météorites (Meteorain) blesse tout le groupe : un soin de groupe après chacune. Avec Abcès du néant (Naught Grows), des flèches bleues partent du boss vers une faille noire posée hors de l'arène : un immense cercle va exploser autour d'elle, et ne s'affiche qu'au dernier moment. Allez du côté opposé. Le schéma place la faille au nord, en exemple.", court: "Soin de groupe ; loin de la faille"}
+      dps: {long: "Avec Abcès du néant (Naught Grows), des flèches bleues partent du boss vers une faille noire posée hors de l'arène : un immense cercle va exploser autour d'elle, et ne s'affiche qu'au dernier moment. Allez du côté opposé. Le schéma place la faille au nord, en exemple. Attention : le bord de l'arène n'a pas de mur, une chute vous met K.-O.", court: "Loin de la faille ; pas de chute"}
+
+  normal-torrents:
+    titre: "Les orbes tirent l'un après l'autre : tournez avec eux"
+    quand: "Dans la première partie, puis de nouveau à la fin"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 45, rayon: 42}
+      objets:
+        - {x: 50, y: 28, etiquette: "1"}
+        - {x: 66, y: 34, etiquette: "2"}
+        - {x: 72, y: 50, etiquette: "3"}
+        - {x: 66, y: 66, etiquette: "4"}
+      fleches: [[36, 34, 50, 22]]
+      roles: {tank: [[40, 38], [31, 41]], soin: [[36, 52], [27, 53]], dps: [[40, 62], [31, 64], [22, 43], [24, 65]]}
+    consignes:
+      tous: {long: "Torrents chaotiques (Gaze of the Void) fait apparaître dix orbes autour du boss, l'un après l'autre. Chacun tire un cône vers l'extérieur, dans l'ordre où il est apparu, en commençant par celui qui brille ; rien ne s'affiche au sol. Restez près du centre, à côté du premier cône, puis passez dans la place qu'il vient de frapper et suivez le tour. Ne vous y attardez pas : d'après un guide, les deux premières places sont frappées une seconde fois à la fin. Le schéma montre le début d'un tour dans le sens des aiguilles d'une montre, en exemple.", court: "Près du centre, suivez le tour"}
+
+  normal-gel:
+    titre: "Marques sur les tanks : loin des autres"
+    quand: "Après les orbes"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 25, y: 25, r: 16}
+        - {forme: cercle, x: 75, y: 25, r: 16}
+      fleches: [[42, 42, 32, 32], [58, 42, 68, 32]]
+      roles: {tank: [[25, 25], [75, 25]], soin: [[40, 78], [60, 78]], dps: [[34, 68], [50, 70], [66, 68], [50, 86]]}
+    consignes:
+      tank: {long: "Congélation ancestrale (Deep Freeze) marque les deux tanks d'une explosion d'autant plus forte qu'on est près. Allez chacun près du bord, dans deux coins voisins, loin du groupe et l'un de l'autre, avec une action qui réduit les dégâts. Le schéma prend le nord-ouest et le nord-est en exemple. Ne reculez pas trop : on peut tomber.", court: "Chacun son coin, loin du groupe"}
+      soin: {long: "Congélation ancestrale (Deep Freeze) marque les deux tanks d'une explosion d'autant plus forte qu'on est près. Partez le plus loin possible d'eux, du côté opposé, puis soignez-les et relevez la vie du groupe.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Congélation ancestrale (Deep Freeze) marque les deux tanks d'une explosion d'autant plus forte qu'on est près. Partez le plus loin possible d'eux, du côté opposé de l'arène.", court: "Le plus loin possible des tanks"}
+
+  normal-traque:
+    titre: "Deux orbes poursuivent deux joueurs"
+    quand: "Dans la première partie, puis de nouveau à la fin"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 24, y: 34, r: 12.5}
+        - {forme: cercle, x: 76, y: 66, r: 12.5}
+      objets:
+        - {x: 24, y: 34, etiquette: "orbe"}
+        - {x: 76, y: 66, etiquette: "orbe"}
+      fleches: [[45, 16, 60, 13], [55, 84, 40, 87]]
+      roles: {tank: [[50, 34], [63, 44]], soin: [[36, 52], [50, 66]], dps: [[41, 17], [59, 83], [40, 61], [62, 55]]}
+    consignes:
+      tous: {long: "Poursuite du néant (Naught Hunts) relie deux joueurs à deux petits orbes qui les suivent et font exploser un cercle à chaque pas. Relié, éloignez-vous de l'orbe et des autres, et continuez d'avancer sans vous arrêter, en longeant le bord. Avec Poursuite renouvelée du néant (Naught Hunts Another), les orbes changent de cible : un lien montre les deux joueurs suivants, à leur tour de courir. Les autres restent groupés près du boss, hors du chemin.", court: "Relié : courez sans vous arrêter"}
+
+  normal-miracle:
+    titre: "Regroupez-vous sur le joueur marqué"
+    quand: "Après la poursuite"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 42}
+      surs: [{x: 50, y: 70, r: 14}]
+      roles: {tank: [[42, 62], [58, 62]], soin: [[50, 70], [50, 80]], dps: [[41, 72], [59, 72], [44, 81], [57, 81]]}
+    consignes:
+      tank: {long: "Miracle d'ombre (Shrouded Holy) marque un joueur, un soigneur d'après un guide : tout le monde se serre sur lui pour partager les dégâts. Rejoignez-le.", court: "Serrez-vous sur le joueur marqué"}
+      soin: {long: "Miracle d'ombre (Shrouded Holy) marque un joueur, un soigneur d'après un guide : tout le monde se serre sur lui pour partager les dégâts. Si c'est vous, ne vous éloignez pas du groupe. Soin de groupe juste après.", court: "Marqué : restez avec le groupe"}
+      dps: {long: "Miracle d'ombre (Shrouded Holy) marque un joueur, un soigneur d'après un guide : tout le monde se serre sur lui pour partager les dégâts. Rejoignez-le.", court: "Serrez-vous sur le joueur marqué"}
+
+  normal-fusion:
+    titre: "Sortez du rond, puis écartez-vous"
+    quand: "Après le regroupement"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 41, y: 60, r: 10}
+        - {forme: cercle, x: 59, y: 60, r: 10}
+      fleches: [[42, 66, 34, 76], [58, 66, 66, 76]]
+      roles: {tank: [[50, 18], [74, 26]], soin: [[18, 50], [82, 50]], dps: [[26, 26], [28, 78], [72, 78], [50, 84]]}
+    consignes:
+      tous: {long: "Fusion ancestrale (Meltdown) frappe deux fois. D'abord un rond apparaît là où se tient chaque joueur : sortez-en. Puis chacun reçoit un cercle qui le suit : écartez-vous les uns des autres pour que les cercles ne se touchent pas. Le plus simple est de rester groupés au départ, puis de partir chacun dans sa direction. Le schéma montre deux ronds et des places, en exemple.", court: "Quittez le rond, puis dispersez-vous"}
+
+  normal-vortex:
+    titre: "Bandes courbes, puis une explosion au bout"
+    quand: "À la fin de la première partie, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 14, r: 15}
+        - {forme: cercle, x: 82, y: 32, r: 15}
+        - {forme: cercle, x: 84, y: 64, r: 15}
+        - {forme: cercle, x: 30, y: 82, r: 15}
+        - {forme: cercle, x: 16, y: 54, r: 15}
+        - {forme: cercle, x: 24, y: 24, r: 15}
+      objets:
+        - {x: 50, y: 14, etiquette: "orbe"}
+        - {x: 82, y: 32, etiquette: "orbe"}
+        - {x: 84, y: 64, etiquette: "orbe"}
+        - {x: 30, y: 82, etiquette: "orbe"}
+        - {x: 16, y: 54, etiquette: "orbe"}
+        - {x: 24, y: 24, etiquette: "orbe"}
+      surs: [{x: 60, y: 76, r: 13}]
+    consignes:
+      tous: {long: "Vortex du néant (Vacuum) trace huit bandes courbes, plus ou moins longues, qui partent du boss : placez-vous entre deux bandes. Un orbe noir reste ensuite au bout de chacune et explose en cercle, affiché tard. Choisissez dès le début un endroit où les bouts des bandes sont loin les uns des autres. Le schéma montre les explosions et un endroit libre, en exemple ; dans le jeu, les orbes changent de place.", court: "Entre deux bandes, loin des bouts"}
+
+  normal-ombres:
+    titre: "Fuyez l'impact, puis tuez toutes les ombres"
+    quand: "Quand tout devient noir, après Domaine du néant"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    consignes:
+      tank: {long: "Après Domaine du néant (All for Naught), la salle devient très grande et on ne peut plus tomber. Éloignez-vous du grand impact (Grand impact de vacuité, Looming Emptiness), d'autant plus fort qu'on est près, et des ronds au sol. Une grande ombre insondable (looming shadow) apparaît à l'impact, de petites ombres à la place des ronds. Le tank principal prend la grande et la tourne dos au groupe. Tout doit mourir avant que la jauge du boss atteigne 100, sinon le groupe est vaincu.", court: "Fuyez l'impact ; prenez la grande"}
+      soin: {long: "Après Domaine du néant (All for Naught), la salle devient très grande et on ne peut plus tomber. Éloignez-vous du grand impact (Grand impact de vacuité, Looming Emptiness), d'autant plus fort qu'on est près, et des ronds au sol. Ensuite tout le monde perd un peu de vie sans arrêt (Corrosion par le néant, Unbecoming) : entretenez des soins de groupe. Évitez les rayons des petites ombres et aidez à les tuer : la jauge du boss ne doit pas atteindre 100.", court: "Fuyez l'impact ; soins de groupe"}
+      dps: {long: "Après Domaine du néant (All for Naught), la salle devient très grande et on ne peut plus tomber. Éloignez-vous du grand impact (Grand impact de vacuité, Looming Emptiness), d'autant plus fort qu'on est près, et des ronds au sol. Une ombre apparaît à chaque endroit. Tuez-les toutes le plus vite possible, en évitant les rayons droits qu'elles tirent (Rayon du néant, Nothingness) : si la jauge du boss atteint 100, le groupe est vaincu.", court: "Tuez vite les ombres ; gare aux rayons"}
+
+  normal-lumiere:
+    titre: "Suivez la lumière et frappez-la"
+    quand: "Quand toutes les ombres sont vaincues"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    consignes:
+      tous: {long: "Un rai de lumière apparaît au loin : la lumière perçant les ténèbres (beacon in the dark). Courez-y tout de suite, en évitant les rayons en chemin, et frappez-la jusqu'à ce qu'elle disparaisse. La jauge du boss continue de monter : ne traînez pas.", court: "Courez à la lumière et frappez-la"}
+
+  normal-monde:
+    titre: "Abritez-vous derrière l'allié qui vous protège"
+    quand: "Juste après la lumière, au retour dans l'arène"
+    fiab: R
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    consignes:
+      tous: {long: "Monde sans Lumière (Lightless World) frappe tout le monde six fois de suite, trop fort pour être supporté. Un personnage allié, dirigé par le jeu, déploie une zone de protection derrière lui : courez dedans et n'en sortez pas avant la fin. Un seul guide l'explique, mais il est net : dehors, on ne survit pas.", court: "Dans la zone derrière l'allié"}
+
+  normal-retour:
+    titre: "Les flèches visent maintenant le boss"
+    quand: "Au retour du boss"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 25}
+      objets:
+        - {x: 50, y: 5, etiquette: "faille"}
+      fleches: [[50, 11, 50, 34]]
+      roles: {tank: [[22, 40], [78, 40]], soin: [[36, 81], [64, 81]], dps: [[20, 54], [80, 54], [26, 68], [74, 68]]}
+    consignes:
+      tank: {long: "Regardez où pointent les flèches d'Abcès du néant (Naught Grows) : le cercle explose là où elles arrivent. Quand elles vont de la faille vers le boss, c'est autour de lui : reculez, sans tomber. Almageste (Almagest) blesse tout le groupe : protection de groupe.", court: "Flèches vers lui : reculez"}
+      soin: {long: "Almageste (Almagest) blesse tout le groupe : soin de groupe. Pour Abcès du néant (Naught Grows), regardez où pointent les flèches : le cercle explose là où elles arrivent. Quand elles vont de la faille vers le boss, c'est autour de lui : éloignez-vous, sans tomber.", court: "Soin de groupe ; loin du boss"}
+      dps: {long: "Regardez où pointent les flèches d'Abcès du néant (Naught Grows) : le cercle explose là où elles arrivent. Quand elles vont de la faille vers le boss, c'est autour de lui : arrêtez de le frapper et reculez, sans tomber.", court: "Flèches vers lui : reculez"}
+
+  normal-deux-failles:
+    titre: "Deux failles : fuyez chaque bout de flèche"
+    quand: "Quand une deuxième faille s'ouvre"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 0, r: 50}
+        - {forme: cercle, x: 50, y: 50, r: 25}
+      objets:
+        - {x: 50, y: 5, etiquette: "faille"}
+      surs: [{x: 50, y: 83, r: 7}]
+      roles: {tank: [[22, 66], [78, 66]], soin: [[32, 78], [68, 78]], dps: [[42, 80], [58, 80], [40, 89], [60, 89]]}
+    consignes:
+      tous: {long: "Une deuxième faille s'ouvre à l'opposé de la première. Abcès du néant (Naught Grows) fait alors exploser deux cercles à la fois : soit autour du boss et d'une faille (le schéma), soit autour des deux failles, déplacées au bord par Vitalisation du néant (Naught Wakes). La règle reste la même : le danger est là où les flèches arrivent. Allez au bord, le plus loin possible des deux.", court: "Au bord, loin des deux cercles"}
+
+  normal-dimension:
+    titre: "Tous en file devant le boss"
+    quand: "Après les deux failles"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-normal"
+    schema:
+      boss: {x: 50, y: 34}
+      surs: [{x: 50, y: 66, r: 16}]
+      roles: {tank: [[46, 50], [55, 50]], soin: [[46, 68], [55, 68]], dps: [[46, 59], [55, 59], [46, 77], [55, 77]]}
+    consignes:
+      tank: {long: "Dimension zéro (Dimension Zero) vise un joueur d'une ligne qui frappe trois fois. Mettez-vous tous en file dans la ligne pour partager les dégâts, et restez-y jusqu'au troisième coup. Ensuite les attaques déjà vues reviennent jusqu'à la victoire.", court: "Dans la ligne jusqu'au 3e coup"}
+      soin: {long: "Dimension zéro (Dimension Zero) vise un joueur d'une ligne qui frappe trois fois. Mettez-vous tous dans la ligne pour partager les dégâts, restez-y jusqu'au troisième coup, et soignez le groupe entre les coups. Ensuite les attaques déjà vues reviennent jusqu'à la victoire.", court: "Dans la ligne ; soignez entre les coups"}
+      dps: {long: "Dimension zéro (Dimension Zero) vise un joueur d'une ligne qui frappe trois fois. Mettez-vous tous en file dans la ligne pour partager les dégâts, et restez-y jusqu'au troisième coup. Ensuite les attaques déjà vues reviennent jusqu'à la victoire.", court: "Dans la ligne jusqu'au 3e coup"}
+
+  # --- version extrême
+  extreme-faille:
+    titre: "Près ou loin de la faille, tank devant l'orbe"
+    quand: "Dès le début, puis après les ondes"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 0, r: 50}
+      objets:
+        - {x: 50, y: 5, etiquette: "faille"}
+        - {x: 26, y: 82, etiquette: "orbe"}
+        - {x: 74, y: 82, etiquette: "orbe"}
+      roles: {tank: [[31, 73], [69, 73]], soin: [[42, 57], [58, 57]], dps: [[36, 66], [64, 66], [31, 60], [69, 60]]}
+    consignes:
+      tank: {long: "Abcès du néant (Naught Grows) a maintenant deux formes, autour de la faille visée. Un cercle plein : allez du côté opposé (le schéma). Un anneau : collez-vous à la faille. En même temps, un ou deux petits orbes foncent sur le groupe en ligne droite (Onde régressive, Return to Nothing). Deux orbes : un par groupe de quatre, vous devant, entre l'orbe et les autres. Un seul : les deux tanks devant tout le monde.", court: "Entre l'orbe et votre groupe"}
+      soin: {long: "Pluie de météorites (Meteorain) ouvre le combat : soin de groupe. Abcès du néant (Naught Grows) a maintenant deux formes, autour de la faille visée. Un cercle plein : allez du côté opposé (le schéma). Un anneau : collez-vous à la faille. En même temps, un ou deux petits orbes foncent sur le groupe : restez en file derrière votre tank. Deux orbes : un par groupe de quatre. Un seul : tous derrière les deux tanks.", court: "Bon côté, derrière votre tank"}
+      dps: {long: "Abcès du néant (Naught Grows) a maintenant deux formes, autour de la faille visée. Un cercle plein : allez du côté opposé (le schéma). Un anneau : collez-vous à la faille. En même temps, un ou deux petits orbes foncent sur le groupe : restez en file derrière votre tank. Deux orbes : un par groupe de quatre. Un seul : tous derrière les deux tanks.", court: "Bon côté, derrière votre tank"}
+
+  extreme-fusion:
+    titre: "Ne bougez plus, puis courez à votre place"
+    quand: "Après la première faille"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12}
+      fleches: [[50, 36, 50, 26], [60, 40, 67, 33], [64, 50, 74, 50], [60, 60, 67, 67], [50, 64, 50, 74], [40, 60, 33, 67], [36, 50, 26, 50], [40, 40, 33, 33]]
+      roles: {tank: [[50, 18], [73, 73]], soin: [[18, 50], [82, 50]], dps: [[27, 73], [50, 82], [27, 27], [73, 27]]}
+    consignes:
+      tous: {long: "Avant Fusion ancestrale (Meltdown), serrez-vous tous sous le boss. L'attaque vous enchaîne quelques secondes (Chaînes de flammes, Chains of Condemnation) : le moindre pas brûle, alors ne bougez pas du tout. Des ronds se posent sous vos pieds. Dès que l'effet disparaît, courez chacun à votre place fixe autour du boss : un second cercle éclate sur chaque joueur. Partir trop tôt vous brûle ; trop tard, le rond vous met K.-O.", court: "Immobile, puis courez à votre place"}
+
+  extreme-ondes:
+    titre: "Deux par deux, ou quatre par quatre"
+    quand: "Juste après, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 40, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 40, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 40, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 40, rayon: 42}
+      roles: {tank: [[31, 31], [69, 69]], soin: [[31, 69], [69, 31]], dps: [[24, 24], [24, 76], [76, 24], [76, 76]]}
+    consignes:
+      tous: {long: "Lisez le nom de l'attaque. Onde diffusée (Airy Emptiness) : quatre cônes, à partager à deux ; allez avec votre partenaire dans votre diagonale, comme sur le schéma. Onde concentrée (Dense Emptiness) : deux cônes, à partager à quatre ; un groupe à l'ouest, l'autre à l'est, avec chacun son soigneur. Un cône partagé à moins fait bien plus mal.", court: "Diffusée : par 2 ; concentrée : par 4"}
+
+  extreme-torrents:
+    titre: "Dix orbes : esquivez le tour de cônes"
+    quand: "Après la deuxième faille"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 45, rayon: 42}
+      objets:
+        - {x: 50, y: 28, etiquette: "1"}
+        - {x: 66, y: 34, etiquette: "2"}
+        - {x: 72, y: 50, etiquette: "3"}
+        - {x: 66, y: 66, etiquette: "4"}
+      fleches: [[36, 34, 50, 22]]
+      roles: {tank: [[40, 38], [31, 41]], soin: [[36, 52], [27, 53]], dps: [[40, 62], [31, 64], [22, 43], [24, 65]]}
+    consignes:
+      tous: {long: "Torrents chaotiques (Gaze of the Void) commence comme dans la version normale : les orbes tirent des cônes l'un après l'autre, en partant de celui qui brille. Restez serrés près du centre et suivez le tour. Retenez où étaient les deux premiers orbes : ce côté devient votre nouveau nord pour la suite. Le schéma montre un tour dans le sens des aiguilles d'une montre, en exemple.", court: "Suivez le tour ; retenez le 1er orbe"}
+
+  extreme-orbes:
+    titre: "À chaque rôle son orbe : jaune, puis violet"
+    quand: "Juste après les cônes"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 66, y: 12, etiquette: "jaune"}
+        - {x: 86, y: 34, etiquette: "violet"}
+        - {x: 86, y: 66, etiquette: "violet"}
+        - {x: 66, y: 88, etiquette: "jaune"}
+        - {x: 34, y: 88, etiquette: "jaune"}
+        - {x: 14, y: 66, etiquette: "violet"}
+        - {x: 14, y: 34, etiquette: "jaune"}
+        - {x: 34, y: 12, etiquette: "violet"}
+      roles: {tank: [[56, 27], [66, 27]], soin: [[58, 73], [68, 73]], dps: [[34, 73], [43, 73], [25, 40], [33, 45]]}
+    consignes:
+      tank: {long: "Huit orbes restent au bord, reliés au boss : quatre jaunes, puis quatre violets. Chacun doit être touché par les deux joueurs d'un même rôle. Les deux plus gros, au nouveau nord, sont pour les deux tanks. Prenez le jaune, attendez que Vulnérabilité augmentée (Vulnerability Up) disparaisse, puis prenez le violet. Utilisez une protection à chaque fois. Le schéma place le nouveau nord en haut, en exemple.", court: "Gros orbe jaune, puis gros violet"}
+      soin: {long: "Huit orbes restent au bord, reliés au boss : quatre jaunes, puis quatre violets. Chacun doit être touché par les deux joueurs d'un même rôle. Pour chaque couleur, comptez dans le sens des aiguilles d'une montre depuis le gros orbe des tanks : le premier est pour les deux soigneurs. Prenez le jaune, attendez que Vulnérabilité augmentée (Vulnerability Up) disparaisse, puis le violet. Être touché par deux orbes à la fois tue.", court: "1er après les tanks ; jaune, violet"}
+      dps: {long: "Huit orbes restent au bord, reliés au boss : quatre jaunes, puis quatre violets. Chacun doit être touché par les deux joueurs d'un même rôle. Pour chaque couleur, comptez dans le sens des aiguilles d'une montre depuis le gros orbe des tanks : le deuxième est pour les DPS de mêlée, le troisième pour les DPS à distance. Prenez le jaune, attendez que Vulnérabilité augmentée (Vulnerability Up) disparaisse, puis le violet.", court: "Mêlée 2e, distance 3e ; jaune, violet"}
+
+  extreme-vortex:
+    titre: "Bandes courbes : restez au centre"
+    quand: "Après les orbes, avant une nouvelle onde"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 32, r: 15}
+        - {forme: cercle, x: 82, y: 32, r: 15}
+        - {forme: cercle, x: 84, y: 64, r: 15}
+        - {forme: cercle, x: 64, y: 84, r: 15}
+        - {forme: cercle, x: 32, y: 84, r: 15}
+        - {forme: cercle, x: 16, y: 60, r: 15}
+      objets:
+        - {x: 50, y: 32, etiquette: "courte"}
+      surs: [{x: 50, y: 61, r: 8}]
+    consignes:
+      tous: {long: "Vortex du néant (Vacuum) trace les mêmes bandes courbes que dans la version normale, avec une explosion en cercle au bout de chacune. Repérez la bande la plus courte : son explosion est la seule près du centre. Mettez-vous de l'autre côté du boss, collé à lui, entre deux bandes. Une Onde diffusée ou concentrée suit aussitôt : regagnez votre place à deux ou à quatre.", court: "À l'opposé de la bande courte"}
+
+  extreme-gel:
+    titre: "Tanks à l'écart, puis tout le monde bouge"
+    quand: "À la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 28, y: 28, r: 16}
+        - {forme: cercle, x: 72, y: 28, r: 16}
+      roles: {tank: [[28, 28], [72, 28]], soin: [[40, 80], [60, 80]], dps: [[34, 70], [50, 71], [66, 70], [50, 87]]}
+    consignes:
+      tank: {long: "Congélation ancestrale (Deep Freeze) marque les deux tanks, comme dans la version normale : chacun dans un coin de l'arène, avec une forte protection. En plus, tout le monde reçoit Réfrigération (Freezing Up) à la fin de l'incantation : bougez sans arrêt jusqu'à ce que l'effet disparaisse, sinon vous êtes gelé.", court: "Coin et protection, puis bougez"}
+      soin: {long: "Congélation ancestrale (Deep Freeze) marque les deux tanks : loin d'eux. En plus, tout le monde reçoit Réfrigération (Freezing Up) à la fin de l'incantation : bougez sans arrêt jusqu'à ce que l'effet disparaisse, sinon vous êtes gelé. Soignez ensuite, car Pluie de météorites (Meteorain) suit.", court: "Loin des tanks, puis bougez"}
+      dps: {long: "Congélation ancestrale (Deep Freeze) marque les deux tanks : loin d'eux. En plus, tout le monde reçoit Réfrigération (Freezing Up) à la fin de l'incantation : bougez sans arrêt jusqu'à ce que l'effet disparaisse, sinon vous êtes gelé.", court: "Loin des tanks, puis bougez"}
+
+  extreme-tours:
+    titre: "Quatre tours et quatre cônes"
+    quand: "Quand tout devient noir, deux fois"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    consignes:
+      tous: {long: "Après un choc qui repousse, une grande ombre insondable (looming shadow) apparaît : frappez-la. Avec Maelström du néant (Voidal Turbulence), quatre joueurs sont marqués et quatre tours s'ouvrent autour d'elle. Marqué, un cône part de l'ombre vers vous : placez-vous face à un espace vide entre deux tours. Non marqué, entrez seul dans une tour. Décidez avant le combat qui va au nord et qui va au sud de chaque moitié. L'attaque revient une seconde fois.", court: "Marqué : entre deux tours ; sinon tour"}
+
+  extreme-mains:
+    titre: "Chacun affronte la main qui le défie"
+    quand: "Après chaque série de tours"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    consignes:
+      tank: {long: "Des mains de l'ombre apparaissent. Avec Défié au combat (Gauntlet Taken), vous ne pouvez blesser que celle qui vous a défié : tuez-la. La main protectrice (protective shadow) prépare Toucher aspirant (Drain Touch) : interrompez-le avec Interjection (Interject). Elle tire ensuite une ligne puissante sur vous (Onde de particules haute tension, Weight of Nothing) : gardez une protection pour elle.", court: "Interjection, puis protection"}
+      soin: {long: "Des mains de l'ombre apparaissent. Avec Défié au combat (Gauntlet Taken), vous ne pouvez blesser que celle qui vous a défié : tuez-la. La main guérisseuse (soothing shadow) lance Malédiction pathogène (Curse of the Flesh), qui donne Maladie (Disease) : retirez-la avec Guérison (Esuna). Tout le monde perd aussi un peu de vie sans arrêt : gardez le groupe en vie.", court: "Guérison sur Maladie ; tuez votre main"}
+      dps: {long: "Des mains de l'ombre apparaissent. Avec Défié au combat (Gauntlet Taken), vous ne pouvez blesser que celle qui vous a défié : tuez-la. La main assaillante (aggressive shadow) lance Œil diabolique (Demon Eye) : tournez-lui le dos avant la fin, sinon vous êtes pétrifié. Revenez ensuite sur la grande ombre.", court: "Dos à l'Œil ; tuez votre main"}
+
+  extreme-monde:
+    titre: "La lumière, puis une série de coups"
+    quand: "Quand toutes les ombres sont vaincues"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    consignes:
+      tank: {long: "Toutes les ombres vaincues, frappez la lumière perçant les ténèbres (beacon in the dark) pour sortir : tout cela est en temps limité. Au retour, Monde sans Lumière (Lightless World) frappe tout le groupe plusieurs fois de suite, très fort : protections de groupe. Almageste (Almagest) suit.", court: "La lumière ; protections de groupe"}
+      soin: {long: "Toutes les ombres vaincues, frappez la lumière perçant les ténèbres (beacon in the dark) pour sortir : tout cela est en temps limité. Au retour, Monde sans Lumière (Lightless World) frappe tout le groupe plusieurs fois de suite, très fort : boucliers et soins sur la durée avant le premier coup. Almageste (Almagest) suit : remontez tout le monde entre les deux.", court: "Boucliers et soins avant les coups"}
+      dps: {long: "Toutes les ombres vaincues, frappez la lumière perçant les ténèbres (beacon in the dark) pour sortir : tout cela est en temps limité. Au retour, Monde sans Lumière (Lightless World) frappe tout le groupe plusieurs fois de suite, très fort : lancez vos actions qui réduisent les dégâts du boss ou du groupe.", court: "La lumière, puis vos réductions"}
+
+  extreme-deux-failles:
+    titre: "Cercle et anneau à la fois"
+    quand: "Au retour du boss, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.5, r_ext: 42}
+        - {forme: cercle, x: 50, y: 100, r: 50}
+      objets:
+        - {x: 50, y: 95, etiquette: "faille"}
+      surs: [{x: 50, y: 43, r: 6}]
+    consignes:
+      tank: {long: "Abcès du néant (Naught Grows) frappe maintenant à deux endroits à la fois : le boss et une faille, chacun avec un cercle plein ou un anneau. Lisez le boss : cercle, sortez de son contact ; anneau, collez-vous à lui. Puis la faille : cercle, du côté opposé ; anneau, de son côté. Le schéma montre un anneau sur le boss et un cercle sur la faille du sud. Les orbes reviennent en même temps : toujours entre l'orbe et votre groupe.", court: "Lisez boss et faille ; devant l'orbe"}
+      soin: {long: "Abcès du néant (Naught Grows) frappe maintenant à deux endroits à la fois : le boss et une faille, chacun avec un cercle plein ou un anneau. Lisez le boss : cercle, sortez de son contact ; anneau, collez-vous à lui. Puis la faille : cercle, du côté opposé ; anneau, de son côté. Le schéma montre un anneau sur le boss et un cercle sur la faille du sud. Les orbes reviennent en même temps : restez derrière votre tank.", court: "Lisez boss et faille ; derrière le tank"}
+      dps: {long: "Abcès du néant (Naught Grows) frappe maintenant à deux endroits à la fois : le boss et une faille, chacun avec un cercle plein ou un anneau. Lisez le boss : cercle, sortez de son contact ; anneau, collez-vous à lui. Puis la faille : cercle, du côté opposé ; anneau, de son côté. Le schéma montre un anneau sur le boss et un cercle sur la faille du sud. Les orbes reviennent en même temps : restez derrière votre tank.", court: "Lisez boss et faille ; derrière le tank"}
+
+  extreme-rayons:
+    titre: "Les failles tirent de larges rayons"
+    quand: "Après Vitalisation du néant, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 25, y1: 5, x2: 25, y2: 95, largeur: 33}
+        - {forme: bande, x1: 75, y1: 5, x2: 75, y2: 95, largeur: 33}
+        - {forme: bande, x1: 5, y1: 25, x2: 95, y2: 25, largeur: 33}
+        - {forme: bande, x1: 5, y1: 75, x2: 95, y2: 75, largeur: 33}
+      surs: [{x: 50, y: 50, r: 7}]
+    consignes:
+      tous: {long: "Vitalisation du néant (Naught Wakes) déplace les deux failles, puis chacune traverse l'arène de ses rayons (Onde accumulatrice, Passage of Naught), dans l'axe où elle regarde. Deux petites boules côte à côte tirent deux rayons et laissent le milieu libre ; une seule grosse boule tire par le milieu. Une paire et une grosse boule : allez du côté de la paire. Sur le schéma, deux paires de boules : le centre est sûr. Avec deux grosses boules, tenez-vous au contraire entre les rayons, près du bord. Une seconde salve, différente, suit aussitôt.", court: "Paires : au milieu ; grosses : au bord"}
+
+  extreme-miracle:
+    titre: "Un groupe à l'ouest, un groupe à l'est"
+    quand: "Juste après les rayons"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 27, y: 50, r: 13}, {x: 73, y: 50, r: 13}]
+      roles: {tank: [[31, 42], [69, 42]], soin: [[22, 45], [78, 45]], dps: [[31, 58], [22, 56], [69, 58], [78, 56]]}
+    consignes:
+      tank: {long: "Miracle d'ombre (Shrouded Holy) marque cette fois les deux soigneurs : un groupe de quatre se serre à l'ouest, l'autre à l'est, juste au bord du cercle du boss pour que chacun puisse continuer à frapper.", court: "Votre groupe : ouest ou est"}
+      soin: {long: "Miracle d'ombre (Shrouded Holy) marque cette fois les deux soigneurs : chacun va avec son groupe de quatre, l'un à l'ouest, l'autre à l'est, juste au bord du cercle du boss. Soin de groupe ensuite.", court: "Chacun son groupe : ouest ou est"}
+      dps: {long: "Miracle d'ombre (Shrouded Holy) marque cette fois les deux soigneurs : un groupe de quatre se serre à l'ouest, l'autre à l'est, juste au bord du cercle du boss pour que chacun puisse continuer à frapper.", court: "Votre groupe : ouest ou est"}
+
+  extreme-dimension:
+    titre: "Une ligne par groupe, plusieurs coups"
+    quand: "Après une nouvelle double faille, puis à la fin"
+    fiab: R
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    consignes:
+      tank: {long: "Dimension zéro (Dimension Zero) vise les soigneurs d'une ligne qui frappe trois fois, puis quatre fois plus tard dans le combat. Partagez-la avec votre groupe et restez dans la ligne jusqu'au dernier coup. Gardez une protection de groupe pour la seconde.", court: "Dans la ligne jusqu'au dernier coup"}
+      soin: {long: "Dimension zéro (Dimension Zero) vise les soigneurs d'une ligne qui frappe trois fois, puis quatre fois plus tard dans le combat. Partagez-la avec votre groupe. Boucliers avant, soins entre les coups : la seconde fait nettement plus mal.", court: "Boucliers, puis soins entre les coups"}
+      dps: {long: "Dimension zéro (Dimension Zero) vise les soigneurs d'une ligne qui frappe trois fois, puis quatre fois plus tard dans le combat. Partagez-la avec votre groupe et restez dans la ligne jusqu'au dernier coup.", court: "Dans la ligne jusqu'au dernier coup"}
+
+  extreme-vortex-fusion:
+    titre: "Bandes courbes et chaînes en même temps"
+    quand: "Après la ligne à partager"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    consignes:
+      tous: {long: "Vortex du néant (Vacuum) et Fusion ancestrale (Meltdown) se superposent. Placez-vous tous dans le bon endroit près du boss, à l'opposé de la bande courte, avant d'être enchaîné ; puis ne bougez plus. Quand les chaînes disparaissent, quittez les ronds et courez à votre place fixe. Sprint aide. Torrents chaotiques (Gaze of the Void) revient ensuite, avec les orbes par rôle, comme la première fois.", court: "Placez-vous, immobile, puis courez"}
+
+  extreme-traque:
+    titre: "Des orbes vous poursuivent autour des rayons"
+    quand: "Vers la fin, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 23, y: 22, etiquette: "orbe"}
+        - {x: 77, y: 78, etiquette: "orbe"}
+      fleches: [[74, 24, 83, 40], [26, 76, 17, 60]]
+      roles: {tank: [[43, 44], [57, 44]], soin: [[43, 53], [57, 53]], dps: [[68, 18], [32, 82], [45, 62], [55, 62]]}
+    consignes:
+      tous: {long: "Poursuite du néant (Naught Hunts) relie deux joueurs, puis deux autres, à des orbes qui les suivent. Au même moment, les failles tirent des rayons qui ne laissent que le centre. Restez au milieu jusqu'à ce qu'ils soient passés, puis, relié, courez le long du bord dans le sens des aiguilles d'une montre ; les suivants reprennent dans le même sens. Une seconde salve de rayons frappe ensuite par le milieu : placez-vous entre eux, puis à deux ou à quatre pour l'onde qui suit. Tout recommence une fois.", court: "Relié : le bord, sens horaire"}
+
+  extreme-fin:
+    titre: "Tout revient, puis l'attaque finale"
+    quand: "Après les deux poursuites"
+    fiab: V
+    source: "sources/game/instances-anticreation.md#anticreation-extreme"
+    consignes:
+      tous: {long: "Le boss reprend ce que vous connaissez : Dimension zéro, Almageste, la double faille, les rayons, Congélation ancestrale, de nouveau la double faille et Dimension zéro, puis deux Pluies de météorites. Il finit par une dernière Almageste qui met tout le groupe K.-O. : il faut l'avoir vaincu avant, au bout d'environ onze minutes d'après un guide.", court: "Vainquez-le avant la dernière Almageste"}
