@@ -135,7 +135,7 @@ Diablothé :
 - Troisième fois et suivantes : une tasse hantée au bord et l'autre près du centre possible `[V]` (Gamer Escape, Nawiel, GAMEONLIFE, Zattou Inugami, schéma de CGW). Le texte de CGW parle de tasses opposées seulement : écart avec son propre schéma. Pour ce cas, les repères de Nawiel, du schéma de CGW et les positions de BossMod ne concordent pas `[?]` : la fiche n'en donne aucun.
 - Perdu : tout au bord, près d'une seule tasse, pour éviter le double coup `[V]` (nowff14, Hardcore Gamer). Suivre un autre joueur `[R]` (nowff14).
 - Théières meurtrières : treize tasses, trois vagues (cinq, quatre, quatre), flaques qui grandissent et font saigner ; attendre près des dernières tasses, reconnaissables quand la deuxième vague se remplit (Gamer Escape), puis prendre la place des premières flaques `[V]` (CGW, Gamer Escape, Icy Veins, Game8). Dernière goutte pendant ce temps `[V]` (CGW, TheGamer, Gamer Escape).
-- Dernière goutte : gros coup sur le tank `[V]` (tous sauf Game8) ; Plan machiavélique (*Sordid Steam*) : dégâts sur tous `[V]` (CGW, Gamer Escape, TheGamer, Hardcore Gamer, Eorzea Times, Nawiel).
+- Dernière goutte : gros coup sur le tank `[V]` (tous sauf Game8) ; Plan machiavélique (*Sordid Steam*) : dégâts sur tous `[V]` (CGW, Gamer Escape, TheGamer, Hardcore Gamer, Eorzea Times, Nawiel, GAMEONLIFE).
 
 Träumerei :
 
