@@ -1,0 +1,542 @@
+# Domaine divin - Aglaé (Aglaia) : raid en alliance d'Endwalker (patch 6.1), 24 joueurs en trois équipes de 8 (A, B, C),
+# niveau 90, niveau d'objet 565. Premier raid de la série Le Mythe éorzéen. Une seule version : clé `normal`.
+# Sources : sources/game/instances-domaine-divin-aglae.md (aglae-noms, -mission, -deblocage, -patchs, -salles, -byregot,
+# -emissaire, -rhalgr, -lions, -azeyma, -naldthal, -limites).
+# SPOILER : la seconde quête (70073) est un texte, sans numéro : le PNJ que le site afficherait dévoile l'histoire.
+# Noms des boss : les objectifs ne nomment que des lieux ; les noms viennent de la page officielle de la mission. Non masqués.
+# Trois cartes, z5r1/01 à /03. Pas de `trajet` : elles ne se suivent pas et le chemin est tout droit.
+# Salles : le lieu que nomme l'objectif (repères de carte) ; la place exacte du combat est déduite ([?]).
+# Équipes : aucune source ne donne de tâche fixe à A, B ou C. Contre Nald'thal, c'est un lien qui désigne la cible de chacune.
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,2 % par mètre). Tailles lues dans la feuille Action ;
+# côtés, sens et places sont des exemples : le jeu les tire au sort.
+brouillon: true
+slug: domaine-divin-aglae
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 866
+    deblocage:
+      - texte: "Raid facultatif, le premier de la série Le Mythe éorzéen : c'est lui qui ouvre les deux autres. Il faut avoir fini l'épopée de base d'Endwalker, puis le début de sa suite (patch 6.1) : le donjon Le legs d'Alzadaal (Alzadaal's Legacy) et la quête d'épopée qui vient juste après."
+        fiab: O
+        source: "sources/game/instances-domaine-divin-aglae.md#aglae-deblocage"
+      - {quete: 70072}
+      - texte: "Cette première quête vous mène à Mor Dhona, puis à Omphalos (The Omphalos). Là, acceptez la quête suivante, « Divins démêlés » (The Realm of the Gods) : c'est elle qui ouvre le raid. Si vous quittez Omphalos en chemin, on y retourne par Mor Dhona."
+        fiab: V
+        source: "sources/game/instances-domaine-divin-aglae.md#aglae-deblocage"
+      - texte: "Niveau 90 et niveau d'objet moyen de 565 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe. Un équipement au-dessus de 660 est ramené à 660."
+        fiab: O
+        source: "sources/game/instances-domaine-divin-aglae.md#aglae-mission"
+    boss:
+      - id: byregot
+        nom: {fr: "Byregot", en: "Byregot"}
+        salle: {x: 42.2, y: 64.6, cote: 8, carte: "z5r1/01"}
+        parties:
+          - titre: "L'arène carrée"
+            phases: [essentiel-raid, byr-foreuse, byr-eclairs]
+          - titre: "Les dalles qui glissent"
+            phases: [byr-dalles, byr-marteau, byr-tour, byr-doubles]
+      - id: emissaire
+        nom: {fr: "l'émissaire de Rhalgr", en: "Rhalgr's Emissary"}
+        salle: {x: 49.4, y: 46.7, cote: 8, carte: "z5r1/01"}
+        phases: [emi-moitie, emi-charges, emi-anneaux]
+      - id: rhalgr
+        nom: {fr: "Rhalgr", en: "Rhalgr"}
+        salle: {x: 40.0, y: 22.7, cote: 8, carte: "z5r1/01"}
+        phases: [rha-poing, rha-comete, rha-recul, rha-tanks, rha-comete-poing, rha-cones, rha-orbes]
+      - id: lions
+        nom: {fr: "le lion et la lionne d'Aglaé", en: "Lion of Aglaia & Lioness of Aglaia"}
+        salle: {x: 57.1, y: 54.2, cote: 8, carte: "z5r1/02"}
+        phases: [lio-griffes, lio-brasier, lio-seul]
+      - id: azeyma
+        nom: {fr: "Azeyma", en: "Azeyma"}
+        salle: {x: 50.0, y: 40.2, cote: 8, carte: "z5r1/02"}
+        parties:
+          - titre: "Les ailes et les éventails"
+            phases: [aze-ailes, aze-tanks, aze-mirages, aze-eventails, aze-retourne]
+          - titre: "La croix, le triangle, le soleil"
+            phases: [aze-croix, aze-triangle, aze-soleil]
+      - id: naldthal
+        nom: {fr: "Nald'thal", en: "Nald'thal"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z5r1/03"}
+        parties:
+          - titre: "Orange ou bleu"
+            phases: [nal-couleur, nal-dechaine, nal-fleches, nal-moitie]
+          - titre: "Les autres attaques"
+            phases: [nal-partage, nal-tanks, nal-spheres, nal-losanges]
+          - titre: "La balance"
+            phases: [nal-vases, nal-balance, nal-final]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune : vous êtes celui de la vôtre, et plusieurs attaques visent les trois tanks à la fois. Quatre grands combats, et deux plus courts entre eux. Aucune attaque ne dépend de votre lettre, A, B ou C.", court: "Un seul tank par équipe"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Quatre grands combats, et deux plus courts entre eux. Aucune attaque ne dépend de votre lettre, A, B ou C.", court: "Soignez votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Quatre grands combats, et deux plus courts entre eux. Aucune attaque ne dépend de votre lettre, A, B ou C : suivez le groupe.", court: "Suivez le groupe"}
+
+  # --- Byregot
+  byr-foreuse:
+    titre: "Le cercle bleu qui repousse"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-byregot"
+    schema:
+      boss: {x: 50, y: 30}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+      surs:
+        - {x: 60.5, y: 60.5, r: 3.5}
+      fleches: [[63, 63, 74, 74]]
+    consignes:
+      tank: {long: "Foreuse de Byregot (Byregot's Strike) : un cercle bleu s'affiche, Byregot saute dessus et repousse tout le monde. Le cercle lui-même tue : n'y restez pas. Mettez-vous juste à côté, avec le plus de place possible dans votre dos, en visant un coin. Au début, le bord de l'arène électrocute. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée. Aire de l'Artisan (Byregot's Ward) est un gros coup sur le tank visé : gardez une action défensive.", court: "À côté du cercle bleu, jamais dedans"}
+      soin: {long: "Foreuse de Byregot (Byregot's Strike) : un cercle bleu s'affiche, Byregot saute dessus et repousse tout le monde. Le cercle lui-même tue : n'y restez pas. Mettez-vous juste à côté, avec le plus de place possible dans votre dos, en visant un coin. Au début, le bord de l'arène électrocute. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée. Épreuve électrique (Ordeal of Thunder) blesse tout le raid, et Aire de l'Artisan (Byregot's Ward) frappe fort un tank.", court: "À côté du cercle bleu, jamais dedans"}
+      dps: {long: "Foreuse de Byregot (Byregot's Strike) : un cercle bleu s'affiche, Byregot saute dessus et repousse tout le monde. Le cercle lui-même tue : n'y restez pas. Mettez-vous juste à côté, avec le plus de place possible dans votre dos, en visant un coin. Au début, le bord de l'arène électrocute. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "À côté du cercle bleu, jamais dedans"}
+
+  byr-eclairs:
+    titre: "Le même saut, avec quatre éclairs"
+    quand: "Après le premier saut"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-byregot"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 40, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 40, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 40, rayon: 42}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 40, rayon: 42}
+      surs:
+        - {x: 60.5, y: 60.5, r: 3.5}
+      fleches: [[63, 63, 74, 74]]
+    consignes:
+      tous: {long: "Besogne de Byregot (Builder's Build) dessine une croix d'éclairs au pied du boss. Au saut suivant, ces éclairs partent du cercle bleu, et non plus de Byregot. Regardez le sens de la croix, imaginez-la posée sur le cercle bleu, et placez-vous entre deux branches : la poussée vous gardera entre les deux. (Schéma : exemple.)", court: "Entre deux éclairs, contre le cercle"}
+
+  byr-dalles:
+    titre: "Les marteaux poussent les dalles"
+    quand: "Quand deux côtés de l'arène s'effondrent"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-byregot"
+    consignes:
+      tous: {long: "L'arène devient un damier de trois dalles de large, sans bord : on peut tomber. Des marteaux apparaissent sur les côtés et poussent leur rangée d'une dalle vers l'autre côté. Les dalles bougent, pas vous. La dalle collée au marteau disparaît donc sous vos pieds : sur une rangée avec un marteau, ne restez jamais juste devant lui. La dalle du milieu est sûre.", court: "Jamais juste devant un marteau"}
+
+  byr-marteau:
+    titre: "Le marteau violet se déplace"
+    quand: "Après les premiers marteaux"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-byregot"
+    schema:
+      objets:
+        - {x: 24, y: 50, etiquette: "pousse"}
+        - {x: 37.8, y: 50, etiquette: "violet"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 19.5, x2: 50, y2: 80.5, largeur: 12.2}
+      surs:
+        - {x: 62.2, y: 62, r: 4}
+        - {x: 37.8, y: 62, r: 4}
+      fleches: [[40, 50, 49, 50]]
+    consignes:
+      tous: {long: "Fulguration funeste (Levinforge) plante un marteau violet sur une dalle : il va frapper toute sa colonne. Mais un marteau du bord pousse souvent sa rangée avant : le marteau violet glisse alors d'une dalle, et sa colonne aussi. Cherchez où il va finir, et placez-vous dans une autre colonne, sur une dalle qui ne tombera pas. (Schéma : la colonne frappée, une fois le marteau déplacé.)", court: "La colonne où il finira, pas l'actuelle"}
+
+  byr-tour:
+    titre: "La dalle qui dépasse"
+    quand: "Quand Byregot saute au bord"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-byregot"
+    schema:
+      objets:
+        - {x: 24, y: 50, etiquette: "pousse"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 19.5, x2: 50, y2: 80.5, largeur: 36.6}
+      surs:
+        - {x: 74.6, y: 50, r: 4}
+      fleches: [[62, 50, 72, 50]]
+    consignes:
+      tous: {long: "Tour de Byregot (Byregot's Spire) va frapper toute la largeur de l'arène. Les marteaux du bord créent la seule issue : chaque rangée poussée dépasse d'une dalle, hors de l'attaque. Choisissez une rangée qui a un marteau, et attendez sur la dalle la plus loin de lui. Dès que la rangée a glissé, avancez sur la dalle qui dépasse. Ne partez pas avant : il n'y a encore que le vide.", court: "Loin du marteau, puis un pas dehors"}
+
+  byr-doubles:
+    titre: "Cinq doubles : les lents d'abord"
+    quand: "Après la Tour de Byregot"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-byregot"
+    schema:
+      objets:
+        - {x: 88, y: 25.6, etiquette: "brille"}
+        - {x: 88, y: 50, etiquette: "brille"}
+        - {x: 88, y: 74.4, etiquette: "brille"}
+      dangers:
+        - {forme: bande, x1: 20, y1: 25.6, x2: 80, y2: 25.6, largeur: 12.2}
+        - {forme: bande, x1: 20, y1: 50, x2: 80, y2: 50, largeur: 12.2}
+        - {forme: bande, x1: 20, y1: 74.4, x2: 80, y2: 74.4, largeur: 12.2}
+      surs:
+        - {x: 30, y: 37.8, r: 4}
+        - {x: 30, y: 62.2, r: 4}
+      fleches: [[36, 39, 36, 49]]
+    consignes:
+      tous: {long: "Reproduction (Reproduce) : cinq doubles s'alignent sur un côté, et chacun envoie une file d'explosions tout droit. Trois brillent : leurs explosions avancent vite. Les deux autres sont lents. Attendez loin des doubles, en face d'un double qui ne brille pas. Quand la file rapide d'à côté est passée, entrez dans son couloir. Ensuite, les dalles et le marteau violet reviennent, avec plus de marteaux. (Schéma : exemple, les files rapides.)", court: "Face au double terne, puis à côté"}
+
+  # --- Émissaire de Rhalgr
+  emi-moitie:
+    titre: "La moitié devant lui"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-emissaire"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 29.8}
+      surs:
+        - {x: 50, y: 62, r: 5}
+    consignes:
+      tank: {long: "Taillade destructrice (Destructive Static) : l'émissaire frappe la moitié de l'arène devant lui. Passez dans son dos. Le français donne le même nom à un gros coup (Destructive Strike) qui touche aussi ceux qui sont près du tank : tournez l'émissaire loin du groupe, avec une action défensive.", court: "Dans son dos ; boss loin du groupe"}
+      soin: {long: "Taillade destructrice (Destructive Static) : l'émissaire frappe la moitié de l'arène devant lui. Passez dans son dos. Un gros coup (Destructive Strike) vise le tank : ne restez pas à côté de lui. Éclairs célestes (Bolts from the Blue) blesse tout le raid.", court: "Dans son dos, loin du tank"}
+      dps: {long: "Taillade destructrice (Destructive Static) : l'émissaire frappe la moitié de l'arène devant lui. Passez dans son dos. Un gros coup (Destructive Strike) vise le tank : ne restez pas à côté de lui. Des cercles tombent aussi sous des joueurs : bougez.", court: "Dans son dos, loin du tank"}
+
+  emi-charges:
+    titre: "Suivre les boules de foudre"
+    quand: "Quand un message annonce les charges"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-emissaire"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 29.8}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 29.8}
+      surs:
+        - {x: 62, y: 62, r: 4}
+        - {x: 38, y: 38, r: 4}
+    consignes:
+      tous: {long: "Deux boules violettes partent du centre, longent le bord sur un quart de tour, puis reviennent. Chacune entoure ainsi un quart de l'arène, et ces deux quarts sont frappés. Suivez leur tracé des yeux et restez en dehors. Aussitôt après, des cercles tombent sous des joueurs : bougez. Plus tard, l'émissaire frappe en plus la moitié devant lui : prenez le quart libre qui est dans son dos. (Schéma : exemple.)", court: "Hors des quarts tracés, puis bougez"}
+
+  emi-anneaux:
+    titre: "Le cercle, puis les anneaux"
+    quand: "Après les charges"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-emissaire"
+    consignes:
+      tous: {long: "Anneaux électriques (Boltloop) : deux cercles éclatent, puis un anneau autour de chacun, puis un anneau plus large. Mettez-vous juste au bord d'un des cercles. Dès qu'il a éclaté, entrez dedans : vous y êtes à l'abri des anneaux de ce côté. Regardez aussi ceux de l'autre cercle.", court: "Au bord d'un cercle, puis dedans"}
+
+  # --- Rhalgr
+  rha-poing:
+    titre: "Le poing sort de l'anneau"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    schema:
+      boss: {x: 55, y: 33}
+      objets:
+        - {x: 36, y: 6, etiquette: "frappé"}
+        - {x: 75, y: 6, etiquette: "libre"}
+      dangers:
+        - {forme: bande, x1: 30.5, y1: 10, x2: 30.5, y2: 95, largeur: 48.8}
+      surs:
+        - {x: 70, y: 48, r: 5}
+    consignes:
+      tous: {long: "L'arène est une main géante : on tombe entre les doigts. Anneaux astraux (Advent of the Eighth) fait apparaître deux grands anneaux au nord, un rouge et un bleu, et deux petits à côté de Rhalgr. Main du Destructeur (Hand of the Destroyer) : il arme le poing vers un petit anneau, et le coup sort du grand anneau de la même couleur. Toute cette moitié de la main est frappée. Passez du côté de l'autre couleur. Règne foudroyant (Lightning Reign) blesse tout le raid. (Schéma : exemple.)", court: "La couleur qu'il ne frappe pas"}
+
+  rha-comete:
+    titre: "La comète : s'éloigner"
+    quand: "Après le premier poing"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    consignes:
+      tous: {long: "Comète de Rhalgr (Broken World) : une grosse marque s'affiche sur la main, et une comète y tombe. Plus vous êtes loin, moins elle fait mal. Allez à l'autre bout, sans tomber.", court: "Loin de la grosse marque"}
+
+  rha-recul:
+    titre: "Se faire arrêter par un doigt"
+    quand: "Après la comète"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    schema:
+      dangers:
+        - {forme: cercle, x: 55, y: 36, r: 12.2}
+      surs:
+        - {x: 51.6, y: 54, r: 3.5}
+      fleches: [[50.6, 59, 46, 84]]
+    consignes:
+      tous: {long: "Comète d'annihilation (Rhalgr's Beacon) : un cercle violet apparaît dans la paume et va repousser tout le monde très loin. Des flèches vertes montrent où vous irez. Mettez-vous sur une flèche qui suit un doigt jusqu'au bout : le doigt replié vous arrête. Partout ailleurs, vous tombez. Restez hors du cercle violet.", court: "Sur une flèche qui suit un doigt"}
+
+  rha-tanks:
+    titre: "Un coup pour chaque tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    consignes:
+      tank: {long: "Foudre destructrice (Destructive Bolt) vise les trois tanks, avec un cercle autour de chacun : éloignez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Seul, avec une défense"}
+      soin: {long: "Foudre destructrice (Destructive Bolt) frappe les trois tanks : éloignez-vous d'eux et soignez le vôtre. Règne foudroyant (Lightning Reign) blesse encore tout le raid.", court: "Loin des tanks, soignez le vôtre"}
+      dps: {long: "Foudre destructrice (Destructive Bolt) frappe les trois tanks, avec un cercle autour de chacun : éloignez-vous d'eux.", court: "Loin des trois tanks"}
+
+  rha-comete-poing:
+    titre: "Comète et poing : deux cas"
+    quand: "Au milieu du combat, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    consignes:
+      tous: {long: "Une comète se prépare près d'un grand anneau. Regardez quel anneau Rhalgr va frapper. Si c'est celui de la comète, son poing la brise en morceaux qui partent de l'autre côté : courez sous la grosse marque de la comète, c'est le seul abri. Si c'est l'autre anneau, le poing frappe sa moitié et la comète tombe vraiment : sortez de cette moitié, le plus loin possible de la marque. La première fois, il n'y a qu'un anneau, et la comète est toujours brisée. Plus tard, des cercles visent ensuite des joueurs : écartez-vous.", court: "Comète frappée : dessous. Sinon : loin"}
+
+  rha-cones:
+    titre: "Les cônes, en deux temps"
+    quand: "Après comète et poing"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    consignes:
+      tous: {long: "Bâton grondant (Bronze Work) : quatre cônes partent de Rhalgr, puis quatre autres dans les espaces laissés libres. Attendez dans la seconde série. Dès que la première a frappé, passez à sa place. Des cercles visent aussi des joueurs en même temps : ne restez pas serrés.", court: "Dans les 2es cônes, puis les 1ers"}
+
+  rha-orbes:
+    titre: "Le doigt sans boule violette"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-rhalgr"
+    consignes:
+      tous: {long: "Enfer électrique (Hell of Lightning) pose des boules violettes sur certains doigts : elles vont éclater. Comète d'annihilation (Rhalgr's Beacon) suit. Repérez d'abord un doigt sans boule, puis mettez-vous sur la flèche verte qui y mène. Ensuite, les mêmes attaques reviennent.", court: "La flèche vers un doigt libre"}
+
+  # --- Lion et lionne
+  lio-griffes:
+    titre: "Un point d'abord, deux ensuite"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-lions"
+    consignes:
+      tank: {long: "Griffes torrides (Slash and Burn) : des points au-dessus de leur tête donnent l'ordre, un point d'abord, deux points ensuite. Le lion frappe en cercle autour de lui : éloignez-vous. La lionne frappe partout sauf sous elle : collez-vous à elle. À deux tanks, prenez-en un chacun. Immolation double (Double Immolation) blesse tout le raid.", court: "Lion : loin. Lionne : dessous"}
+      soin: {long: "Griffes torrides (Slash and Burn) : des points au-dessus de leur tête donnent l'ordre, un point d'abord, deux points ensuite. Le lion frappe en cercle autour de lui : éloignez-vous. La lionne frappe partout sauf sous elle : collez-vous à elle. Immolation double (Double Immolation) blesse tout le raid.", court: "Lion : loin. Lionne : dessous"}
+      dps: {long: "Griffes torrides (Slash and Burn) : des points au-dessus de leur tête donnent l'ordre, un point d'abord, deux points ensuite. Le lion frappe en cercle autour de lui : éloignez-vous. La lionne frappe partout sauf sous elle : collez-vous à elle. Attaquez tous le même : on commence souvent par le lion, car la lionne seule reste facile à frapper de près.", court: "Lion : loin. Lionne : dessous"}
+
+  lio-brasier:
+    titre: "Chacun frappe une moitié"
+    quand: "En alternance avec les griffes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-lions"
+    consignes:
+      tous: {long: "Brasier rugissant (Roaring Blaze) : chacun va frapper toute la moitié de l'arène devant lui, là encore dans l'ordre des points. Passez derrière celui qui a un point, puis derrière celui qui en a deux.", court: "Derrière le 1, puis derrière le 2"}
+
+  lio-seul:
+    titre: "Quand il n'en reste qu'un"
+    quand: "Quand l'un des deux est vaincu"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-lions"
+    consignes:
+      tous: {long: "Le survivant garde deux attaques, sans ordre à suivre. Brasier rugissant (Roaring Blaze) : passez derrière lui. Pour l'autre, le lion frappe autour de lui (Épreuve du feu écarlate, Trial by Fire) : éloignez-vous. La lionne frappe partout sauf sous elle (Griffes tourbillonnantes, Spinning Slash) : collez-vous à elle.", court: "Derrière ; puis lion loin, lionne près"}
+
+  # --- Azeyma
+  aze-ailes:
+    titre: "Devant ou derrière elle"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 150, rayon: 36.3}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 150, rayon: 36.3}
+      surs:
+        - {x: 50, y: 76, r: 4}
+        - {x: 50, y: 24, r: 4}
+    consignes:
+      tous: {long: "Ailes solaires (Solar Wings) : deux larges cônes frappent à sa gauche et à sa droite. Mettez-vous devant elle ou derrière elle. Six boules de feu restent là où les cônes ont frappé, et éclatent ensuite : gardez votre place jusqu'à la fin. Grandeur de la Gardienne (Warden's Prominence) blesse tout le raid.", court: "Devant ou derrière, sans bouger"}
+
+  aze-tanks:
+    titre: "Un coup pour chaque tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    consignes:
+      tank: {long: "Étreinte effervescente (Warden's Warmth) vise les trois tanks, avec un cercle autour de chacun : éloignez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Seul, avec une défense"}
+      soin: {long: "Étreinte effervescente (Warden's Warmth) frappe les trois tanks : éloignez-vous d'eux et soignez le vôtre.", court: "Loin des tanks, soignez le vôtre"}
+      dps: {long: "Étreinte effervescente (Warden's Warmth) frappe les trois tanks, avec un cercle autour de chacun : éloignez-vous d'eux.", court: "Loin des trois tanks"}
+
+  aze-mirages:
+    titre: "Les mirages soufflent les boules"
+    quand: "Après les ailes suivantes"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    consignes:
+      tous: {long: "Les ailes laissent encore six boules de feu. Cette fois, Mirages de chaleur (Sun's Shine) fait apparaître des copies d'Azeyma, qui soufflent des boules droit devant elles juste avant l'explosion. Une boule soufflée n'éclate plus à sa place : l'abri est aux pieds de la copie. Vérifiez seulement qu'aucune autre copie ne souffle vers vous.", court: "Aux pieds d'un mirage"}
+
+  aze-eventails:
+    titre: "Attendre l'arrêt des éventails"
+    quand: "Après les mirages"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 16, y: 50, etiquette: "éventail"}
+        - {x: 84, y: 50, etiquette: "éventail"}
+      dangers:
+        - {forme: cercle, x: 14, y: 50, r: 30.5}
+        - {forme: cercle, x: 86, y: 50, r: 30.5}
+      surs:
+        - {x: 50, y: 76, r: 4}
+        - {x: 50, y: 24, r: 4}
+    consignes:
+      tous: {long: "Éventails solaires (Solar Fans) : deux éventails partent tout droit vers deux bords opposés ; ne soyez pas sur leur ligne. Puis ils tournent au bord par quarts de tour, quatre ou cinq fois. Restez près d'Azeyma et suivez-les des yeux. Au Final enflammé (Radiant Finish), ils s'arrêtent et éclatent chacun dans un très grand cercle : allez à mi-chemin entre les deux, à un quart de tour de chacun.", court: "Au centre, puis entre les deux"}
+
+  aze-retourne:
+    titre: "Vite, dans son dos"
+    quand: "Juste après les éventails, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 36.3}
+      surs:
+        - {x: 50, y: 65, r: 5}
+    consignes:
+      tous: {long: "Retourné rayonnant (Fleeting Spark) frappe les trois quarts de l'arène : devant elle et sur ses côtés. La zone ne s'affiche qu'au dernier moment. Dès que le nom de l'attaque apparaît, ou qu'un message parle de flammes à ses pieds, passez dans son dos.", court: "Dans son dos dès l'annonce"}
+
+  aze-croix:
+    titre: "La croix de feu et les souffles"
+    quand: "Ensuite"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13.7, x2: 50, y2: 86.3, largeur: 12.2}
+        - {forme: bande, x1: 13.7, y1: 50, x2: 86.3, y2: 50, largeur: 12.2}
+      surs:
+        - {x: 66, y: 66, r: 4}
+        - {x: 34, y: 34, r: 4}
+        - {x: 66, y: 34, r: 4}
+        - {x: 34, y: 66, r: 4}
+    consignes:
+      tous: {long: "Repli solaire (Solar Fold) frappe en croix, puis laisse des flammes qui grandissent et coupent l'arène en quatre quarts. Des mirages arrivent au bord et soufflent ces flammes droit devant eux : le quart visé brûle en entier. Mettez-vous dans un quart vers lequel aucun mirage ne regarde. Avec deux mirages, leur propre quart convient. Plus tard ils sont trois : il ne reste qu'un seul quart, cherchez-le. (Schéma : la croix du début.)", court: "Le quart que personne ne souffle"}
+
+  aze-triangle:
+    titre: "Trois poussées dans le triangle"
+    quand: "Après la croix"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    consignes:
+      tous: {long: "Enclave embrasée (Wildfire Ward) met le feu partout, sauf dans un triangle au milieu. Des flèches s'affichent ensuite sur ses trois côtés, l'une après l'autre : retenez l'ordre. Scintillement incandescent (Illuminating Glimpse) pousse tout le monde dans ce même ordre. À chaque fois, placez-vous au milieu du côté d'où part la flèche : vous glissez vers la pointe d'en face, sans toucher le feu. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent deux poussées sur trois.", court: "Milieu du côté qui pousse, dans l'ordre"}
+
+  aze-soleil:
+    titre: "Les cercles, puis loin du soleil"
+    quand: "Après le triangle"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-azeyma"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 15, r: 22}
+      surs:
+        - {x: 50, y: 78, r: 5}
+    consignes:
+      tous: {long: "Aurore altière (Noble Dawn) : trois séries de cercles s'affichent, puis éclatent dans le même ordre. Attendez là où la dernière série s'est affichée, puis passez là où la première vient d'éclater. Crépuscule cérémoniel (Sublime Sunset) : Azeyma envoie ensuite le soleil vers le bord qu'elle regarde. Plus vous en êtes loin, moins il fait mal : courez au bord opposé, dans son dos. Les mêmes attaques reviennent ensuite. (Schéma : le soleil.)", court: "3e série, puis 1re ; puis dans son dos"}
+
+  # --- Nald'thal
+  nal-couleur:
+    titre: "La couleur du fond est la vraie"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 9.8}
+      surs:
+        - {x: 50, y: 67, r: 5}
+        - {x: 33, y: 50, r: 5}
+        - {x: 67, y: 50, r: 5}
+    consignes:
+      tank: {long: "Ce boss a deux têtes, et une seule commande à la fois. Nald : fond orange, ailes vers le haut. Thal : fond bleu, ailes vers le bas. Presque toutes ses attaques s'affichent en deux couleurs, mais seule celle du fond frappe. Il peut changer juste avant la fin : décidez au dernier moment. Première attaque : Vie ou mort : cercle de feu (Heat Above, Flames Below). Attendez à la limite des deux couleurs. Fond orange : le centre frappe, sortez. Fond bleu : tout le reste frappe, restez sous lui. Le bord de l'arène blesse. (Schéma : fond orange.)", court: "Orange : sortez. Bleu : sous lui"}
+      soin: {long: "Ce boss a deux têtes, et une seule commande à la fois. Nald : fond orange, ailes vers le haut. Thal : fond bleu, ailes vers le bas. Presque toutes ses attaques s'affichent en deux couleurs, mais seule celle du fond frappe. Il peut changer juste avant la fin : décidez au dernier moment. Première attaque : Vie ou mort : cercle de feu (Heat Above, Flames Below). Attendez à la limite des deux couleurs. Fond orange : le centre frappe, sortez. Fond bleu : tout le reste frappe, restez sous lui. Le bord de l'arène blesse. (Schéma : fond orange.) Flamme de vie, flamme de mort (As Above, So Below) blesse tout le raid.", court: "Orange : sortez. Bleu : sous lui"}
+      dps: {long: "Ce boss a deux têtes, et une seule commande à la fois. Nald : fond orange, ailes vers le haut. Thal : fond bleu, ailes vers le bas. Presque toutes ses attaques s'affichent en deux couleurs, mais seule celle du fond frappe. Il peut changer juste avant la fin : décidez au dernier moment. Première attaque : Vie ou mort : cercle de feu (Heat Above, Flames Below). Attendez à la limite des deux couleurs. Fond orange : le centre frappe, sortez. Fond bleu : tout le reste frappe, restez sous lui. Le bord de l'arène blesse. (Schéma : fond orange.)", court: "Orange : sortez. Bleu : sous lui"}
+
+  nal-dechaine:
+    titre: "Partage orange, poursuite bleue"
+    quand: "Après les premières attaques"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tous: {long: "Vie ou mort : déchaînement (Far Above, Deep Below) marque un joueur en orange et trois joueurs en bleu. Fond orange : tout le raid se met en ligne avec le joueur orange pour partager le coup. Fond bleu : des explosions suivent les trois joueurs bleus, qui partent au bord et courent sans s'arrêter, loin des autres.", court: "Orange : ensemble. Bleu : fuyez"}
+
+  nal-fleches:
+    titre: "Les cercles à flèches"
+    quand: "Après les premières attaques"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tous: {long: "Vie ou mort : calcination (Once Above, Ever Below) pose quatre groupes de trois cercles, deux orange et deux bleus, avec une flèche. À la fin, ceux de la couleur du fond éclatent et avancent dans le sens de leur flèche ; les autres disparaissent. Allez du côté de l'autre couleur. Attention à un changement de dernière seconde.", court: "Du côté de la couleur éteinte"}
+
+  nal-moitie:
+    titre: "La moitié où brille la lueur"
+    quand: "Après les cercles à flèches"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 36.3}
+      surs:
+        - {x: 50, y: 62, r: 5}
+    consignes:
+      tous: {long: "Enfer de feu (Hell of Fire) : une lueur sort d'une de ses têtes et frappe toute la moitié de l'arène de ce côté. Ce n'est pas toujours devant lui, et il peut se retourner pendant l'annonce : la lueur change alors de côté. Restez près du centre et passez à l'opposé de la lueur. (Schéma : exemple.)", court: "À l'opposé de la lueur, près de lui"}
+
+  nal-partage:
+    titre: "Trois cônes et un partage"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tous: {long: "Jugement céleste (Heavens' Trial) : trois joueurs reçoivent un cône qui les suit, un autre une marque de partage. Un cône sur vous : partez sur un côté, loin des autres. Sinon : rejoignez le joueur qui porte la marque.", court: "Cône : à l'écart. Sinon : ensemble"}
+
+  nal-tanks:
+    titre: "Un coup à trois, un coup chacun"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tank: {long: "Dogme doré (Golden Tenet) se partage : les trois tanks se serrent l'un contre l'autre. Dogme destructif (Stygian Tenet) vise chaque tank à part : éloignez-vous les uns des autres et du groupe. Gardez une action défensive pour chacun.", court: "Doré : à trois. Destructif : seul"}
+      soin: {long: "Dogme doré (Golden Tenet) est partagé par les trois tanks : ne vous mettez pas avec eux. Dogme destructif (Stygian Tenet) frappe chaque tank à part : restez loin et soignez le vôtre.", court: "Loin des tanks, soignez le vôtre"}
+      dps: {long: "Dogme doré (Golden Tenet) et Dogme destructif (Stygian Tenet) sont pour les trois tanks : restez loin d'eux.", court: "Loin des trois tanks"}
+
+  nal-spheres:
+    titre: "Les sphères : rester près de lui"
+    quand: "Avant les losanges"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tous: {long: "Anéantissement animique (Wayward Soul) : de grosses sphères tombent par trois, puis une par une en tournant autour de l'arène. Chacune frappe un grand cercle. Restez près du boss, juste à l'intérieur : quelques pas suffisent pour passer là où une sphère vient d'éclater. À la fin, tournez autour de lui avec elles.", court: "Contre le boss, tournez avec elles"}
+
+  nal-losanges:
+    titre: "Explosion ou poussée, dans l'ordre"
+    quand: "Après les sphères"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tous: {long: "Accumulation d'avoirs (Fired Up) pose deux marques, et plus tard trois. Les losanges donnent l'ordre : un, deux, trois. Le dessin du dessus donne l'effet, et il disparaît : retenez-le. Point bleu : explosion, éloignez-vous. Flèches jaunes : forte poussée, mettez-vous tout près. Flux de la fortune (Fortune's Flux) les déclenche. Placez-vous pour être poussé loin de l'explosion et jamais vers le bord. S'il y a deux poussées, laissez la première vous envoyer vers la seconde.", court: "Bleu : loin. Jaune : tout près"}
+
+  nal-vases:
+    titre: "Un réceptacle par équipe"
+    quand: "Au milieu du combat"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tank: {long: "Épreuve de la balance (Soul's Measure) : le boss se retire, et trois réceptacles d'âme apparaissent, avec l'apparence de joueurs. Des liens montrent lequel revient à votre équipe. Si vous n'avez pas de lien, suivez un membre de votre équipe. Évitez ses cônes. Fracas magmatique (Magmatic Spell) pose une marque de partage par équipe : restez avec la vôtre. Retenez de quel côté, est ou ouest, se trouvait votre réceptacle.", court: "Celui qui est lié à votre équipe"}
+      soin: {long: "Épreuve de la balance (Soul's Measure) : le boss se retire, et trois réceptacles d'âme apparaissent, avec l'apparence de joueurs. Des liens montrent lequel revient à votre équipe. Si vous n'avez pas de lien, suivez un membre de votre équipe. Évitez ses cônes. Fracas magmatique (Magmatic Spell) pose une marque de partage par équipe : rassemblez la vôtre et soignez-la. Retenez de quel côté, est ou ouest, se trouvait votre réceptacle.", court: "Avec votre équipe, puis soignez"}
+      dps: {long: "Épreuve de la balance (Soul's Measure) : le boss se retire, et trois réceptacles d'âme apparaissent, avec l'apparence de joueurs. Des liens montrent lequel revient à votre équipe. Si vous n'avez pas de lien, suivez un membre de votre équipe. Évitez ses cônes. Fracas magmatique (Magmatic Spell) pose une marque de partage par équipe : restez avec la vôtre. Retenez de quel côté, est ou ouest, se trouvait votre réceptacle.", court: "Celui qui est lié à votre équipe"}
+
+  nal-balance:
+    titre: "Équilibrer la balance, à 24"
+    quand: "Quand les trois réceptacles sont détruits"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tous: {long: "L'arène est coupée en deux, est et ouest, et une balance s'affiche au nord. Chaque joueur pèse un peu, chaque réceptacle détruit pèse comme plusieurs joueurs. Allez d'abord dans la moitié opposée à celle du réceptacle que votre équipe a détruit. Puis regardez la balance : si elle penche, quelques joueurs passent du côté léger. Dès qu'elle est droite, ne bougez plus. Un compte à rebours s'affiche, puis tout le monde est pétrifié. Si elle penche à ce moment, tout le raid meurt.", court: "Côté opposé, puis plus un pas"}
+
+  nal-final:
+    titre: "Deux attaques de la même couleur"
+    quand: "Après la pesée"
+    fiab: V
+    source: "sources/game/instances-domaine-divin-aglae.md#aglae-naldthal"
+    consignes:
+      tank: {long: "Après la pesée, la jauge de Transcendance de chaque équipe est pleine. Laissez-la aux DPS. Vie ou mort : arc ardent (Hearth Above, Flight Below) enchaîne deux attaques déjà vues, de la même couleur. Fond orange : sortez de dessous lui et groupez-vous sur le joueur orange. Fond bleu : restez sous lui, puis les trois joueurs bleus courent au bord. Le reste revient jusqu'à la fin.", court: "Orange : sortez groupés. Bleu : dessous"}
+      soin: {long: "Après la pesée, la jauge de Transcendance de chaque équipe est pleine. Vie ou mort : arc ardent (Hearth Above, Flight Below) enchaîne deux attaques déjà vues, de la même couleur. Fond orange : sortez de dessous lui et groupez-vous sur le joueur orange. Fond bleu : restez sous lui, puis les trois joueurs bleus courent au bord. Le reste revient jusqu'à la fin. Jugement infernal (Hells' Trial) blesse fortement tout le raid.", court: "Orange : sortez groupés. Bleu : dessous"}
+      dps: {long: "Après la pesée, la jauge de Transcendance de chaque équipe est pleine. Un DPS par équipe peut lancer sa Transcendance. Vie ou mort : arc ardent (Hearth Above, Flight Below) enchaîne deux attaques déjà vues, de la même couleur. Fond orange : sortez de dessous lui et groupez-vous sur le joueur orange. Fond bleu : restez sous lui, puis les trois joueurs bleus courent au bord. Le reste revient jusqu'à la fin.", court: "Orange : sortez groupés. Bleu : dessous"}
