@@ -30,7 +30,7 @@ Domaine divin - Euphrosyne (*Euphrosyne*) est le deuxième raid en alliance de l
 - Combats, dans l'ordre : Nophica ; Althyk et Nymeia ensemble ; Halone ; Menphina `[O]`. Deux passages sans boss : les racines de l'Arbre-Monde, puis le glacier ciselé `[O]` `[V]`.
 - Votre lettre d'équipe sert contre Halone, pour les trois tours puis les trois lances de glace : A au nord-ouest, B au sud, C au nord-est `[V]`. C'est une habitude de joueurs, pas une règle du jeu.
 - Ce qui surprend le plus : les cartes de Nymeia, à suivre quand leur décompte finit (tourner le dos, regarder, ne plus bouger ou bouger sans arrêt) `[V]`.
-- Trois moments pressés : vaincre Althyk ou Nymeia en huit ou neuf minutes, selon les guides ; détruire les lances de Halone, puis les piliers de Menphina, avant que la jauge atteigne 100 `[V]`.
+- Trois moments pressés : finir le combat contre Althyk et Nymeia en huit ou neuf minutes, selon les guides ; détruire les lances de Halone, puis les piliers de Menphina, avant que la jauge atteigne 100 `[V]`.
 - Plus aucune limite par semaine sur l'équipement (IL 620) depuis le patch 6.4 ; le raid est dans la mission aléatoire « raids en alliance » depuis ce même patch `[O]`.
 - Les guides ne s'accordent pas sur l'équipe qui prend Althyk et celle qui prend Nymeia `[?]`.
 - La place exacte des combats sur les cartes est déduite des objectifs et des cartes du jeu `[?]`.
