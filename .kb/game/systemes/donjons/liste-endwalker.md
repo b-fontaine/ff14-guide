@@ -40,7 +40,9 @@ Repères :
 - Piège de l'IL : les donjons des patchs 6.1 à 6.5 demandent 560 à 620 d'IL ; l'équipement du credo (*Credendum*) IL 660 acheté en mémoquartz poétiques au niveau 90 règle le problème `[R]`.
 - Les donjons de niveau 90 donnent des mémoquartz poétiques `[R]`.
 
-Guide de combat sur le site : [[game.instances.donjon-niveau-90-patch-6-5.carrefour]] (le donjon de niveau 90 du patch 6.5).
-Guides de combat sur le site : [[game.instances.ile-de-haam.carrefour]] (L'île de Haam).
+Guides de combat sur le site :
+
+- [[game.instances.donjon-niveau-90-patch-6-5.carrefour]] (le donjon de niveau 90 du patch 6.5)
+- [[game.instances.ile-de-haam.carrefour]] (L'île de Haam)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].

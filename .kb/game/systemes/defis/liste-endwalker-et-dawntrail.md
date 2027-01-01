@@ -70,13 +70,14 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 
 - Au niveau 100 la mission aléatoire « défis » prend les défis normaux de Dawntrail (voir [[game.systemes.roulettes.liste-des-roulettes]]).
 - Défi irréel : Le domaine de Shinryu (irréel), IL 690 : un seul irréel est disponible à la fois ; il s'ouvre via le mini-jeu Touché-tourné (*Faux Hollows*) `[R]`.
-- Guide sur le site : [[game.instances.defi-niveau-100-patch-7-5.carrefour]] (normal et extrême, `SPOILER` par son nom).
-- Guide sur le site : [[game.instances.defi-niveau-100-patch-7-3.carrefour]] (défi du patch 7.3, normal et extrême, `SPOILER` par son nom).
-- Guide sur le site : [[game.instances.defi-niveau-100-patch-7-2.carrefour]] (Le Sanctuaire du Serment, normal et extrême, `SPOILER` par son nom) ; [[game.instances.defi-niveau-99.carrefour]] (défi de niveau 99, normal et extrême, `SPOILER` par son nom).
-- Guide sur le site : [[game.instances.defi-niveau-100-patch-7-2.carrefour]] (Le Sanctuaire du Serment, normal et extrême, `SPOILER` par son nom).
-- Guide sur le site : [[game.instances.defi-niveau-100-patch-7-0.carrefour]] (Interphos, normal et extrême, `SPOILER` par son nom).
-- Guide sur le site : [[game.instances.defi-niveau-90-patch-6-5.carrefour]] (La Fracture abyssale, normal et extrême, `SPOILER` par son nom).
-- Guide sur le site : [[game.instances.defi-niveau-90-patch-6-4.carrefour]] (La Chaire de l'Exilée, normal et extrême, `SPOILER` par son nom).
+- Guides de combat sur le site :
+  - [[game.instances.defi-niveau-100-patch-7-5.carrefour]] (normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-100-patch-7-3.carrefour]] (défi du patch 7.3, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-100-patch-7-2.carrefour]] (Le Sanctuaire du Serment, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-99.carrefour]] (défi de niveau 99, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-100-patch-7-0.carrefour]] (Interphos, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-90-patch-6-5.carrefour]] (La Fracture abyssale, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-90-patch-6-4.carrefour]] (La Chaire de l'Exilée, normal et extrême, `SPOILER` par son nom)
 - Evercold (8.0) ajoutera de nouveaux défis ; cette note sera à revoir `[R]`.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.dawntrail.carrefour]], [[game.systemes.defis.carrefour]], [[game.instances.convoi-malefique.carrefour]] (Le Convoi maléfique, guide du combat), [[game.instances.chasse-a-l-arkveld-gardien.carrefour]] (Chasse à l'Arkveld Gardien, guide du combat), [[game.instances.worqor-lar-dor.carrefour]] (Worqor Lar Dor, guide du combat).
