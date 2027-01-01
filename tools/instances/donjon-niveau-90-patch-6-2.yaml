@@ -1,0 +1,317 @@
+# Donjon d'épopée de niveau 90 (IL 575), Endwalker (patch 6.2), une seule version.
+# Sources : sources/game/instances-donjon-niveau-90-patch-6-2.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Cinq guides rédigés séparément : Console Games Wiki, Thonky, Icy Veins, Gfinity, Game8 (japonais), et les formes
+# d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, trois boss masqués par prudence. Le déblocage est un texte, sans
+# numéro de quête : la page afficherait un PNJ et un lieu qui dévoilent l'histoire. Non repris, parce qu'ils répètent un nom
+# masqué ou sont évocateurs : les noms de partie, de salle et d'ennemis, celui de l'attaque aux anneaux d'yeux, et ceux des
+# attaques « du néant » (cercles, cône, anneau et partage).
+# Trois cartes (z5d1/01, /02, /03, SizeFactor 200), un boss sur chacune. Limite du format : un seul trajet, sur une seule
+# carte. La première est retenue : c'est celle que le jeu donne à la mission, et elle a l'entrée du donjon.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places
+# et orientations : des exemples, sauf mention.
+brouillon: true
+slug: donjon-niveau-90-patch-6-2
+type: donjon
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 869
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le donjon s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.2. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 575 pour s'inscrire. Au-delà de 630, l'équipement est ramené à 630.", fiab: O, source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"}
+    trajet:
+      points:
+        - [38.7, 45.0]   # 0 bout de l'ouest : départ supposé
+        - [44.5, 45.1]
+        - [48.1, 44.9]
+        - [52.2, 45.0]
+        - [52.2, 48.4]
+        - [52.2, 52.6]
+        - [55.5, 52.6]
+        - [58.8, 51.9]
+        - [59.0, 48.8]
+        - [59.0, 45.0]
+        - [59.1, 41.2]   # 10 salle du premier boss
+        - [63.2, 41.2]
+        - [68.5, 41.2]   # vers la deuxième partie
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin. Ce plan montre la première, jusqu'au premier boss et à la sortie qui le suit ; son point de départ est supposé. Les deux autres parties ont chacune leur carte, et un boss au bout. En route, sortez des cercles et des cônes dessinés au sol. Dans la troisième partie, des ennemis sautent sur vous quand vous passez à certains endroits : Piqué vif (Swoop) dessine un cercle là où ils vont tomber."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Dans la troisième partie, un ennemi frappe un très long cône devant lui, Souffrance (Karma) : ne vous coincez pas contre un mur, pour garder la place d'en sortir."
+        soin: "Les zones au sol sont faibles une par une, mais plusieurs à la fois peuvent tuer, surtout dans la troisième partie : surveillez vos pieds avant de soigner."
+        dps: "Attaquez tous le même groupe que le tank, avec vos attaques de zone. Dans la deuxième partie, certains ennemis sont gros : placez-vous pour en toucher plusieurs à la fois."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Rêveur maudit", en: "Evil Dreamer"}
+        revelateur: true
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 59.1, y: 41.2, cote: 8}
+        point: 10
+        phases: [un-tetes, un-cercles, un-abri, un-geante]
+      - id: deuxieme
+        nom: {fr: "Béatrice", en: "Beatrice"}
+        revelateur: true
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 63.9, y: 29.2, cote: 8, carte: "z5d1/02"}
+        phases: [deux-regard, deux-traits, deux-cone, deux-tank, deux-yeux, deux-ensemble]
+      - id: dernier
+        nom: {fr: "Scarmiglione", en: "Scarmiglione"}
+        revelateur: true
+        # Salle ronde, rayon de 20 unités (24,4 %), murets sur le bord, poison au-delà.
+        salle: {x: 49.4, y: 31.8, cote: 8, carte: "z5d1/03"}
+        phases: [fin-groupe, fin-salves, fin-recul, fin-plongeon, fin-dos, fin-tank, fin-serviteurs, fin-rafale]
+
+phases:
+  un-tetes:
+    titre: "Des têtes par vagues : regroupez-les"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Ce boss n'est pas un ennemi seul : des têtes volantes, faibles, arrivent par vagues. Attirez-les toutes au même endroit avec vos attaques de zone, pour que les autres les frappent ensemble. Certaines apparaissent d'abord au bord de la salle et tirent une ligne droite devant elles, Vision cauchemardesque (Dark Vision) : ne restez en face d'aucune. Une fois leur tir parti, elles rejoignent le combat : récupérez-les.", court: "Regroupez les têtes ; hors des lignes"}
+      soin: {long: "Ce boss n'est pas un ennemi seul : des têtes volantes, faibles, arrivent par vagues. Restez près du tank, pour que celles qui vous visent viennent à lui, et soignez-le. Certaines apparaissent d'abord au bord de la salle et tirent une ligne droite devant elles, Vision cauchemardesque (Dark Vision) : ne restez en face d'aucune.", court: "Près du tank ; hors des lignes"}
+      dps: {long: "Ce boss n'est pas un ennemi seul : des têtes volantes, faibles, arrivent par vagues. Restez près du tank et servez-vous de vos attaques de zone. Certaines apparaissent d'abord au bord de la salle et tirent une ligne droite devant elles, Vision cauchemardesque (Dark Vision) : ne restez en face d'aucune.", court: "Attaques de zone ; hors des lignes"}
+
+  un-cercles:
+    titre: "Un cercle sur chacun, entre les lignes"
+    quand: "Quand des têtes se placent tout autour de la salle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cercles de 6 unités (7,3 %) d'après les données ; places : un exemple. Les lignes ne sont pas dessinées : leur tracé varie.
+      dangers:
+        - {forme: cercle, x: 37.5, y: 36.5, r: 7.3}
+        - {forme: cercle, x: 62.5, y: 36.5, r: 7.3}
+        - {forme: cercle, x: 37.5, y: 63.5, r: 7.3}
+        - {forme: cercle, x: 62.5, y: 63.5, r: 7.3}
+      roles: {tank: [[37.5, 36.5]], soin: [[62.5, 63.5]], dps: [[62.5, 36.5], [37.5, 63.5]]}
+    consignes:
+      tous: {long: "Un cercle se pose sur chaque joueur et le suit. Écartez-vous les uns des autres, pour ne pas toucher vos voisins avec le vôtre. En même temps, les têtes placées autour de la salle préparent leurs lignes : choisissez une place entre deux lignes, plutôt vers le bord, où il y a plus d'espace.", court: "Écartez-vous, entre deux lignes"}
+
+  un-abri:
+    titre: "Toute la salle explose : tuez une tête pour vous abriter"
+    quand: "Quand des têtes s'alignent le long d'un bord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cercles de 12 unités (14,6 %) et lignes de 5 unités (6,1 %) d'après les données ; sept têtes d'après Game8.
+      # Leur disposition, le bord choisi et la tête tuée : un exemple. La tête tuée, à l'est, n'a plus de cercle.
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+        - {forme: cercle, x: 34, y: 50, r: 14.6}
+        - {forme: cercle, x: 42, y: 36.2, r: 14.6}
+        - {forme: cercle, x: 58, y: 36.2, r: 14.6}
+        - {forme: cercle, x: 42, y: 63.8, r: 14.6}
+        - {forme: cercle, x: 58, y: 63.8, r: 14.6}
+        - {forme: bande, x1: 41, y1: 28, x2: 41, y2: 72, largeur: 6.1}
+        - {forme: bande, x1: 50, y1: 26.5, x2: 50, y2: 73.5, largeur: 6.1}
+        - {forme: bande, x1: 59, y1: 28, x2: 59, y2: 72, largeur: 6.1}
+      objets: [{x: 65.5, y: 50, etiquette: "tuée"}]
+      surs: [{x: 70, y: 50, r: 3.4}]
+    consignes:
+      tank: {long: "D'autres têtes se répartissent dans la salle et préparent Cauchemar traumatique (Unite Mare) : leurs grands cercles la couvrent entièrement. Allez tous du même côté, hors du chemin des lignes, et tuez ensemble la tête la plus proche avant la fin de l'incantation. Son cercle disparaît : abritez-vous là où elle était.", court: "Tuez une tête, restez à sa place"}
+      soin: {long: "D'autres têtes se répartissent dans la salle et préparent Cauchemar traumatique (Unite Mare) : leurs grands cercles la couvrent entièrement. Suivez le groupe d'un côté, hors du chemin des lignes, et aidez à tuer la tête la plus proche avant la fin de l'incantation. Son cercle disparaît : abritez-vous là où elle était.", court: "Aidez à tuer une tête, puis sa place"}
+      dps: {long: "D'autres têtes se répartissent dans la salle et préparent Cauchemar traumatique (Unite Mare) : leurs grands cercles la couvrent entièrement. Allez tous du même côté, hors du chemin des lignes, et tuez ensemble la tête la plus proche avant la fin de l'incantation. Son cercle disparaît : abritez-vous là où elle était.", court: "Tuez une tête, restez à sa place"}
+
+  un-geante:
+    titre: "La tête géante : tuez-la dans la minute"
+    quand: "À la fin, quand les têtes se réunissent au centre"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cercles de 6 et de 18 unités (7,3 et 22 %) : données et BossMod. Places des trois têtes : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 35, y: 41, r: 22}
+        - {forme: cercle, x: 66, y: 38, r: 7.3}
+        - {forme: cercle, x: 52, y: 68, r: 7.3}
+      objets:
+        - {x: 35, y: 41, etiquette: "reliée"}
+      surs: [{x: 64, y: 54, r: 4}]
+    consignes:
+      tank: {long: "Les têtes se réunissent en une seule, géante, qui prépare très lentement Cauchemar sans fin (Endless Nightmare). Si elle finit, tout le groupe meurt : concentrez toutes vos attaques sur elle. Pendant ce temps, de petites têtes impossibles à viser préparent un cercle. Quand des liens en relient une à d'autres, elle les attire, grossit, et son cercle devient énorme : éloignez-vous-en. Allez plutôt du côté d'une tête sans lien, mais hors de son petit cercle.", court: "Tuez-la ; loin de la tête reliée"}
+      soin: {long: "Les têtes se réunissent en une seule, géante, qui prépare très lentement Cauchemar sans fin (Endless Nightmare). Si elle finit, tout le groupe meurt : attaquez-la dès que les soins le permettent. Pendant ce temps, de petites têtes impossibles à viser préparent un cercle. Quand des liens en relient une à d'autres, elle les attire, grossit, et son cercle devient énorme : éloignez-vous-en. Allez plutôt du côté d'une tête sans lien, mais hors de son petit cercle.", court: "Loin de la tête reliée ; attaquez"}
+      dps: {long: "Les têtes se réunissent en une seule, géante, qui prépare très lentement Cauchemar sans fin (Endless Nightmare). Si elle finit, tout le groupe meurt : concentrez toutes vos attaques sur elle. Pendant ce temps, de petites têtes impossibles à viser préparent un cercle. Quand des liens en relient une à d'autres, elle les attire, grossit, et son cercle devient énorme : éloignez-vous-en. Allez plutôt du côté d'une tête sans lien, mais hors de son petit cercle.", court: "Tuez-la ; loin de la tête reliée"}
+
+  deux-regard:
+    titre: "L'anneau d'yeux : tournez-lui le dos"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Un coup blesse d'abord tout le groupe. Puis un grand anneau bordé d'yeux se resserre sur le boss. Quand il se referme, Œil de la faucheuse (Death Foreseen) frappe ceux qui regardent ce point : tournez votre personnage dos au boss juste avant. Marcher sur l'anneau ne fait rien. Être pris donne Glas (Doom), un compte à rebours qui vous tue si le soigneur ne le retire pas.", court: "Dos au point où l'anneau se ferme"}
+      soin: {long: "Un coup blesse d'abord tout le groupe : soignez. Puis un grand anneau bordé d'yeux se resserre sur le boss. Quand il se referme, Œil de la faucheuse (Death Foreseen) frappe ceux qui regardent ce point : tournez votre personnage dos au boss juste avant. Marcher sur l'anneau ne fait rien. Un joueur pris reçoit Glas (Doom), un compte à rebours qui le tue : retirez-le aussitôt avec Guérison (Esuna).", court: "Dos à l'anneau ; Esuna contre Glas"}
+      dps: {long: "Un coup blesse d'abord tout le groupe. Puis un grand anneau bordé d'yeux se resserre sur le boss. Quand il se referme, Œil de la faucheuse (Death Foreseen) frappe ceux qui regardent ce point : tournez votre personnage dos au boss juste avant. Marcher sur l'anneau ne fait rien. Être pris donne Glas (Doom), un compte à rebours qui vous tue si le soigneur ne le retire pas.", court: "Dos au point où l'anneau se ferme"}
+
+  deux-traits:
+    titre: "Quatre traits brûlés : partez du dernier"
+    quand: "Quand le boss brûle le sol de ses rayons"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tous: {long: "Avec Lueur mystique (Beatific Scorn), le boss trace quatre traits au sol, l'un après l'autre. Chaque trait devient une série de grands cercles, et ils explosent dans l'ordre où ils ont été tracés. Placez-vous sur le dernier trait tracé, du côté le plus proche du premier. Dès que le premier a explosé, entrez dans la place qu'il laisse et restez-y. Les cercles débordent du trait et se chevauchent : gardez de la marge.", court: "Du dernier trait, allez au premier"}
+
+  deux-cone:
+    titre: "Un cône devant lui, puis un cercle sur chacun"
+    quand: "Après les traits"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cône de 120° et cercles de 6 unités (7,3 %) d'après les données ; direction et places : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 120, rayon: 24.4}
+        - {forme: cercle, x: 32, y: 46, r: 7.3}
+        - {forme: cercle, x: 41.5, y: 33, r: 7.3}
+        - {forme: cercle, x: 58.5, y: 33, r: 7.3}
+        - {forme: cercle, x: 68, y: 46, r: 7.3}
+      roles: {tank: [[68, 46]], soin: [[41.5, 33]], dps: [[32, 46], [58.5, 33]]}
+    consignes:
+      tous: {long: "Le boss frappe un large cône devant lui : passez sur ses côtés ou derrière lui. Il peut se tourner avant de frapper : fiez-vous à la zone dessinée au sol. En même temps, un cercle se pose sur chaque joueur. Écartez-vous les uns des autres, sans revenir dans le cône.", court: "Hors du cône, et écartez-vous"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Vers le même moment"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Mise sous silence (Hush) est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Mise sous silence (Hush) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Mise sous silence (Hush) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  deux-yeux:
+    titre: "Deux anneaux d'yeux, puis deux autres"
+    quand: "Au retour des anneaux"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Moment dessiné : les deux premiers anneaux. Zone sûre de 10 unités (12,2 %) d'après les données ; côtés visés : un exemple.
+      # Flèche : le côté où regarder.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.2, r_ext: 24.4}
+      objets:
+        - {x: 50, y: 30, etiquette: "yeux"}
+        - {x: 50, y: 70, etiquette: "yeux"}
+      fleches: [[54, 50, 60, 50]]
+      surs: [{x: 50, y: 50, r: 11.5}]
+    consignes:
+      tous: {long: "Cette fois, deux anneaux se ferment sur deux côtés opposés de la salle, puis deux autres sur les deux côtés restants. En même temps, tout le pourtour de la salle est frappé, deux fois : restez près du boss. Regardez d'abord vers un côté sans anneau. Dès que les deux premiers se sont fermés, tournez-vous d'un quart de tour pour les deux suivants. Juste après, un cercle se pose sur chaque joueur : écartez-vous, mais pas avant le dernier regard.", court: "Près du boss ; regard loin des yeux"}
+
+  deux-ensemble:
+    titre: "Les traits, avec un coup à partager"
+    quand: "Au retour des quatre traits"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tous: {long: "Les quatre traits reviennent, et Antipressure (nom anglais) marque en plus un joueur : rejoignez-le tous pour partager les dégâts. D'après un guide, cela se passe au centre, pendant que le boss trace ses traits ; allez ensuite du dernier au premier, comme avant. Ensuite, le boss reprend les mêmes attaques.", court: "Groupez-vous, puis comme avant"}
+
+  fin-groupe:
+    titre: "Un coup de groupe, et du poison tout autour"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Écho maudit (Cursed Echo) blesse tout le groupe, ne s'évite pas, et laisse un Saignement d'une dizaine de secondes. Le tour de la salle est empoisonné, peut-être seulement après les premiers cercles : n'allez jamais au-delà des murets du bord.", court: "Coup de groupe ; loin du bord"}
+      soin: {long: "Écho maudit (Cursed Echo) blesse tout le groupe, ne s'évite pas, et laisse un Saignement d'une dizaine de secondes que Guérison (Esuna) ne retire pas : continuez à soigner tout le monde. Le tour de la salle est empoisonné, peut-être seulement après les premiers cercles : n'allez jamais au-delà des murets du bord.", court: "Soignez longtemps ; loin du bord"}
+      dps: {long: "Écho maudit (Cursed Echo) blesse tout le groupe, ne s'évite pas, et laisse un Saignement d'une dizaine de secondes. Le tour de la salle est empoisonné, peut-être seulement après les premiers cercles : n'allez jamais au-delà des murets du bord.", court: "Coup de groupe ; loin du bord"}
+
+  fin-salves:
+    titre: "Des cercles par salves : épargnez les murets"
+    quand: "Après le coup de groupe"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cercles de 6 unités (7,3 %) d'après les données ; places : un exemple. Moment dessiné : les cercles sur les joueurs. Quatre murets seulement sont dessinés.
+      dangers:
+        - {forme: cercle, x: 50, y: 34, r: 7.3}
+        - {forme: cercle, x: 35, y: 50, r: 7.3}
+        - {forme: cercle, x: 65, y: 50, r: 7.3}
+        - {forme: cercle, x: 50, y: 66, r: 7.3}
+      objets: [{x: 57.9, y: 27, etiquette: "muret"}, {x: 42.1, y: 27, etiquette: "muret"}, {x: 73, y: 57.9, etiquette: "muret"}, {x: 27, y: 57.9, etiquette: "muret"}]
+      roles: {tank: [[50, 34]], soin: [[50, 66]], dps: [[35, 50], [65, 50]]}
+    consignes:
+      tous: {long: "Ravage putride (Rotten Rampage) pose plusieurs groupes de cercles, l'un après l'autre : glissez-vous dans les petits espaces libres. Entre deux groupes, chaque joueur reçoit aussi un cercle : écartez-vous. Chaque cercle touché donne un degré de Malédiction nécromantique (Brain Rot) : à trois degrés, vous devenez un zombi et ne contrôlez plus votre personnage. Les cercles détruisent les murets du bord, et vous en aurez besoin juste après : gardez le vôtre loin d'eux.", court: "Évitez tout ; votre cercle loin du mur"}
+
+  fin-recul:
+    titre: "Il vous repousse : un muret dans le dos"
+    quand: "Juste après les cercles"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cercle mortel de 9 unités (11 %) d'après les données ; murets encore debout : un exemple, à des places données par BossMod.
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11}
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 30}
+      objets: [{x: 42.1, y: 27, etiquette: "muret"}, {x: 73, y: 57.9, etiquette: "muret"}, {x: 32.8, y: 67.2, etiquette: "muret"}]
+      roles: {tank: [[44, 32.5]], soin: [[67.5, 56]], dps: [[39, 61], [35.5, 64.5]]}
+    consignes:
+      tous: {long: "Pirouette nécrophage (Blighted Bedevilment) tue ceux qui sont tout près du centre et repousse très loin tous les autres. Sortez du cercle central et placez-vous de façon qu'un muret encore debout soit juste derrière vous : il vous arrête avant le poison. Visez le milieu du muret, pas son bout, où vous pourriez glisser. D'après un guide, Portée de bras (Arm's Length) et Stoïcisme (Surecast) n'empêchent pas ce recul.", court: "Hors du centre, un muret derrière"}
+
+  fin-plongeon:
+    titre: "L'épée pointe un endroit : fuyez à l'opposé"
+    quand: "Quand le boss s'élève, l'épée tirée"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Cercle de 25 unités (30,5 %) d'après les données ; point visé : un exemple.
+      objets: [{x: 50, y: 33, etiquette: "épée"}]
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 30.5}
+      fleches: [[50, 48, 50, 65]]
+      roles: {tank: [[50, 71]], soin: [[43, 69]], dps: [[57, 69], [50, 66]]}
+    consignes:
+      tous: {long: "Lacération nécrophage (Blighted Bladework) : le boss s'élève et un trait rouge relie son épée à un point du sol, vers le bord. Il va y plonger et frapper plus de la moitié de la salle. Partez dès que vous voyez le trait, vers le côté opposé à ce point, sans entrer dans le poison.", court: "Loin du bout du trait rouge"}
+
+  fin-dos:
+    titre: "Il se retourne : passez derrière lui"
+    quand: "Dès qu'il a plongé"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    schema:
+      # Demi-salle (180°) d'après les données ; place du boss : un exemple.
+      boss: {x: 50, y: 33}
+      dangers:
+        - {forme: cone, x: 50, y: 33, angle: 180, ouverture: 180, rayon: 42}
+      surs: [{x: 50, y: 29.3, r: 2.8}]
+      fleches: [[41, 58, 41, 31], [59, 58, 59, 31]]
+    consignes:
+      tous: {long: "Arrivé près du bord, le boss se tourne vers le centre et lance Balayage nécrophage (Blighted Sweep) : tout ce qui est devant lui est frappé. Courez vers lui dès que son plongeon est passé, avec Sprint si besoin, et arrêtez-vous dans son dos, sans marcher dans le poison.", court: "Courez vers lui, puis dans son dos"}
+
+  fin-tank:
+    titre: "Le gros coup sur le tank, avec un cercle"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Vapeur de feu (Firedamp) est un gros coup sur vous, et il touche aussi ceux qui sont dans le cercle autour de vous. Écartez-vous des autres et lancez une action qui réduit les dégâts.", court: "Seul à l'écart, et protégez-vous"}
+      soin: {long: "Vapeur de feu (Firedamp) est un gros coup sur le tank, et il touche aussi ceux qui sont dans le cercle autour de lui : restez à distance de lui et gardez-lui un soin.", court: "Loin du tank, et soignez-le"}
+      dps: {long: "Vapeur de feu (Firedamp) est un gros coup sur le tank, et il touche aussi ceux qui sont dans le cercle autour de lui. Éloignez-vous du tank le temps du coup.", court: "Sortez du cercle du tank"}
+
+  fin-serviteurs:
+    titre: "Les serviteurs : tuez-les avant que la jauge soit pleine"
+    quand: "Vers la moitié de ses points de vie"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Avec Déclin rampant (Creeping Decay), le boss ne peut plus être attaqué, et une jauge de puissance se remplit. Des serviteurs apparaissent : regroupez-les et tuez-les tous au plus vite, la jauge s'arrête alors. Pendant ce temps, de grands cercles frappent le centre ou le tour de la salle, selon le cas : allez du côté libre. Puis vient un cercle sur chacun (écartez-vous) ou un coup à partager sur un joueur (rejoignez-le).", court: "Regroupez les serviteurs, tuez-les"}
+      soin: {long: "Avec Déclin rampant (Creeping Decay), le boss ne peut plus être attaqué, et une jauge de puissance se remplit. Des serviteurs apparaissent : aidez à les tuer au plus vite, la jauge s'arrête alors. Pendant ce temps, de grands cercles frappent le centre ou le tour de la salle, selon le cas : allez du côté libre. Puis vient un cercle sur chacun (écartez-vous) ou un coup à partager sur un joueur (rejoignez-le). Soyez prêt à soigner tout le groupe dès le dernier serviteur tombé.", court: "Aidez à les tuer ; cercles à éviter"}
+      dps: {long: "Avec Déclin rampant (Creeping Decay), le boss ne peut plus être attaqué, et une jauge de puissance se remplit. Des serviteurs apparaissent : tuez-les tous au plus vite avec vos attaques de zone, la jauge s'arrête alors. Pendant ce temps, de grands cercles frappent le centre ou le tour de la salle, selon le cas : allez du côté libre. Puis vient un cercle sur chacun (écartez-vous) ou un coup à partager sur un joueur (rejoignez-le).", court: "Tuez-les vite ; cercles à éviter"}
+
+  fin-rafale:
+    titre: "La rafale : une série de coups sur tout le groupe"
+    quand: "Dès que les serviteurs sont morts"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-2.md#donjon-90-62-normal"
+    consignes:
+      tank: {long: "Bourbier corrupteur (Corruptor's Pitch) blesse tout le groupe par une suite de coups rapides ; d'après un guide, le dernier est bien plus fort. Plus la jauge était haute, plus il fait mal ; jauge pleine, il tue tout le monde. Lancez vos actions qui protègent le groupe. Ensuite, le combat reprend avec les mêmes attaques qu'au début.", court: "Protégez le groupe jusqu'au bout"}
+      soin: {long: "Bourbier corrupteur (Corruptor's Pitch) blesse tout le groupe par une suite de coups rapides ; d'après un guide, le dernier est bien plus fort. Plus la jauge était haute, plus il fait mal ; jauge pleine, il tue tout le monde. Soignez sans attendre pendant les petits coups, pour que tous aient leurs points de vie au dernier. Ensuite, le combat reprend avec les mêmes attaques qu'au début.", court: "Soignez avant le dernier coup"}
+      dps: {long: "Bourbier corrupteur (Corruptor's Pitch) blesse tout le groupe par une suite de coups rapides ; d'après un guide, le dernier est bien plus fort. Plus la jauge était haute, plus il fait mal ; jauge pleine, il tue tout le monde. Rien à éviter. Ensuite, le combat reprend avec les mêmes attaques qu'au début.", court: "Rien à éviter : tenez bon"}
