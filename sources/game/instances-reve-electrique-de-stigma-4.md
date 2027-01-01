@@ -97,7 +97,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 Choix de masquage :
 
 - Les objectifs, dans les deux langues, ne nomment que le dernier boss ; la page officielle nomme les trois `[O]`. Le premier est masqué par prudence : son nom relie ce donjon à un adversaire connu d'une autre extension. Le deuxième ne dévoile rien.
-- Le nom français d'Electric Slide contient un mot du nom masqué : la fiche ne donne que l'anglais. Le premier renfort du dernier boss porte le même mot : la fiche écrit « une grande machine ».
+- Le nom français d'Electric Slide contient un mot du nom masqué : la fiche ne donne que l'anglais. Le nom anglais de Canon plasma expérimental (*Proto-wave Cannon*) en contient un autre : la fiche ne donne que le français. Le premier renfort du dernier boss porte le même mot : la fiche écrit « une grande machine ».
 - Le titre et le nom du dernier boss, qui y figure, ne disent rien de l'histoire : en clair. La quête, son PNJ et la zone de l'entrée en disent quelque chose : remplacés par une phrase neutre.
 
 Cartes `[O]` (XIVAPI Map 716, 717, 718), SizeFactor 200, 1 % de l'image = 10,24 unités du jeu. Repères (MapMarker 460 à 462), en % de l'image :
