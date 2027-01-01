@@ -33,7 +33,9 @@ Notes officielles `[O]` :
 - 7.5 : la limite hebdomadaire sur les récompenses du palier normal est supprimée (sauf la récompense de fin du match 4, libérée en 7.58).
 - 7.58 : l'Écho du sadique passe à 17 % (PV, dégâts, soins), dès le début du combat. Les données le confirment (InstanceContentBuff 14).
 
-Aucune note lue ne change les mécaniques. CGW écrit que les limites hebdomadaires du sadique ont été levées en 7.56 `[R]` ; la note officielle 7.56 n'a pas été lue, la fiche n'en parle pas.
+Note officielle 7.56 (lue le 2027-01-01, https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc/) : pour le palier sadique des poids lourds, plus de limite hebdomadaire d'entrée ni de butin, coffres toujours complets, accès direct à n'importe quel match, Écho activé `[O]`.
+
+Aucune note lue ne change les mécaniques.
 
 ## match2-noms
 

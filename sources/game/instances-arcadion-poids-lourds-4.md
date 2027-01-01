@@ -40,7 +40,9 @@ Notes officielles `[O]` :
 - 7.51 : ce combat en sadique est demandé pour le raid fatal *Dancing Mad*.
 - 7.58 : limite hebdomadaire de la *Heavy Holoblade* supprimée. L'Écho du sadique passe à 17 % (PV, dégâts, soins), dès le début du combat, sans augmenter après une défaite. InstanceContentBuff 14 pour la mission sadique.
 
-Aucune note lue ne retouche les mécaniques elles-mêmes. La note 7.56 n'a pas été lue ; CGW lui attribue la fin des limites hebdomadaires du sadique `[R]`.
+Note officielle 7.56 (lue le 2027-01-01, https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc/) : pour le palier sadique des poids lourds, plus de limite hebdomadaire d'entrée ni de butin, coffres toujours complets, accès direct à n'importe quel match, Écho activé `[O]`.
+
+Aucune note lue ne retouche les mécaniques elles-mêmes.
 
 ## match4-noms
 
