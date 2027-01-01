@@ -1,0 +1,459 @@
+# Poids lourds-légers CCA - match 1 (AAC Cruiserweight M1) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-legers-1.md (match1-noms, match1-notes, match1-normal, match1-sadique).
+# Carte x6r5/00 (« Ring des Chorégraphies endiablées »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le carré clair va de 45.1 à 54.9 (50 unités du jeu) ; le ring praticable en fait 40 (8 × 8 cases de 5), le reste est le bord mortel (bandes de 9.8 des schémas).
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage ; les bords des cases sont à 10.9, 20.7, 30.5, 40.2, 50, 59.8, 69.5, 79.3 et 89.1.
+# Les rayons et largeurs viennent de la feuille Action. Les places des joueurs et du boss sont indicatives.
+brouillon: true
+slug: arcadion-poids-lourds-legers-1
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1019
+    deblocage:
+      - texte: "Il faut avoir fini le premier palier de l'Arcadion en normal, les poids mi-lourds : quatre combats. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-noms"
+      - {quete: 70825}
+      - {quete: 70826}
+    boss:
+      - id: dancing-green
+        nom: {fr: "Dancing Green", en: "Dancing Green"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les pas de base"
+            phases: [n-bras, n-mia, n-pose, n-entaille, n-terrain]
+          - titre: "Les projecteurs et les vagues"
+            phases: [n-disco, n-vagues]
+          - titre: "Les grenouilles entrent en scène"
+            phases: [n-fievre, n-grenouilles, n-terrain-pose]
+          - titre: "Tout à la fois"
+            phases: [n-disco2, n-suite]
+
+  sadique:
+    mission: 1020
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds-légers en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-noms"
+      - texte: "Aucun raid sadique précédent n'est demandé."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-noms"
+      - texte: "L'inscription passe par l'outil de raid (Raid Finder), pas par l'outil de mission : on y cherche ou on y amène un groupe de huit."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-notes"
+    boss:
+      - id: dancing-green
+        nom: {fr: "Dancing Green", en: "Dancing Green"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Le début"
+            phases: [s-regles, s-entaille, s-programme, s-disco]
+          - titre: "La première fièvre"
+            phases: [s-fievre, s-bombes, s-vagues]
+          - titre: "Grenouilles et projecteurs"
+            phases: [s-grenouilles, s-disco2]
+          - titre: "La fin"
+            phases: [s-rappel, s-finale, s-terrain, s-limite]
+
+phases:
+  # --- normal
+  n-bras:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+    consignes:
+      tank: {long: "Lève les bras, balance-toi ! (Celebrate Good Times) touche tout le groupe, sans esquive possible. Réduisez les dégâts si vous le pouvez. Ne touchez jamais le bord du ring, qui peut tuer d'un coup : gardez toujours une case d'avance en esquivant.", court: "Dégâts sur tous ; loin du bord"}
+      soin: {long: "Lève les bras, balance-toi ! (Celebrate Good Times) touche tout le groupe, sans esquive possible. Remontez la vie de chacun. Ne touchez jamais le bord du ring, qui peut tuer d'un coup : gardez toujours une case d'avance en esquivant.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Lève les bras, balance-toi ! (Celebrate Good Times) touche tout le groupe, sans esquive possible ; les soigneurs s'en occupent. Ne touchez jamais le bord du ring, qui peut tuer d'un coup : gardez toujours une case d'avance en esquivant.", court: "Dégâts sur tous ; loin du bord"}
+
+  n-mia:
+    titre: "Une moitié du ring"
+    quand: "Dès le début, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 30.45, y1: 10.9, x2: 30.45, y2: 89.1, largeur: 39.1}
+      surs: [{x: 62, y: 60, r: 8}]
+    consignes:
+      tous: {long: "Danse le Mia ! (Do the Hustle) : un mur de carrés lumineux s'allume d'un côté du boss, celui de son bras levé. Cette moitié du ring va être frappée. Rien n'est dessiné au sol : regardez le boss, et passez de l'autre côté. Schéma : exemple où l'ouest est frappé.", court: "À l'opposé des carrés lumineux"}
+
+  n-pose:
+    titre: "Plusieurs coups d'un côté, un de l'autre"
+    quand: "Dès le début, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 30.45, y1: 10.9, x2: 30.45, y2: 89.1, largeur: 39.1}
+      surs: [{x: 58, y: 60, r: 6}]
+      fleches: [[58, 60, 42, 60]]
+    consignes:
+      tous: {long: "Double pointé & pose (2-snap Twist) : la moitié du ring où s'allument les carrés lumineux est frappée deux fois, puis l'autre moitié une fois. Attendez du côté sûr, tout près de la ligne du milieu, comptez les deux coups, puis traversez aussitôt : rien n'annonce le dernier. Quadruple pointé & pose (4-snap Twist) est pareil, avec quatre coups plus rapides avant de traverser. Le nom de l'attaque vous donne le nombre. Schéma : exemple où l'ouest est frappé d'abord.", court: "Comptez 2 ou 4 coups, puis traversez"}
+
+  n-entaille:
+    titre: "Un cône sur chaque tank"
+    quand: "Pendant le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 45, rayon: 44}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 45, rayon: 44}
+      roles: {tank: [[38, 38], [62, 38]], soin: [[44, 74], [56, 74]], dps: [[32, 62], [44, 62], [56, 62], [68, 62]]}
+    consignes:
+      tank: {long: "Entaille profonde (Deep Cut) frappe fort les deux tanks, chacun dans un cône qui part du boss vers lui. Écartez-vous l'un de l'autre, loin du groupe, et utilisez une réduction de dégâts.", court: "Tanks écartés, réduction de dégâts"}
+      soin: {long: "Entaille profonde (Deep Cut) frappe fort les deux tanks, chacun dans un cône qui part du boss vers lui. Ne restez ni près d'eux ni derrière eux, puis remontez leur vie.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Entaille profonde (Deep Cut) frappe fort les deux tanks, chacun dans un cône qui part du boss vers lui. Ne restez ni près d'eux ni derrière eux.", court: "Ni près ni derrière les tanks"}
+
+  n-terrain:
+    titre: "Le damier et le coup à partager"
+    quand: "Après le premier gros coup sur les tanks"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 15.8, y1: 10.9, x2: 15.8, y2: 20.7, largeur: 9.8}
+        - {forme: bande, x1: 35.35, y1: 10.9, x2: 35.35, y2: 20.7, largeur: 9.7}
+        - {forme: bande, x1: 54.9, y1: 10.9, x2: 54.9, y2: 20.7, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 10.9, x2: 74.4, y2: 20.7, largeur: 9.8}
+        - {forme: bande, x1: 25.6, y1: 20.7, x2: 25.6, y2: 30.5, largeur: 9.8}
+        - {forme: bande, x1: 45.1, y1: 20.7, x2: 45.1, y2: 30.5, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 20.7, x2: 64.65, y2: 30.5, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 20.7, x2: 84.2, y2: 30.5, largeur: 9.8}
+        - {forme: bande, x1: 15.8, y1: 30.5, x2: 15.8, y2: 40.2, largeur: 9.8}
+        - {forme: bande, x1: 35.35, y1: 30.5, x2: 35.35, y2: 40.2, largeur: 9.7}
+        - {forme: bande, x1: 54.9, y1: 30.5, x2: 54.9, y2: 40.2, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 30.5, x2: 74.4, y2: 40.2, largeur: 9.8}
+        - {forme: bande, x1: 25.6, y1: 40.2, x2: 25.6, y2: 50, largeur: 9.8}
+        - {forme: bande, x1: 45.1, y1: 40.2, x2: 45.1, y2: 50, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 40.2, x2: 64.65, y2: 50, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 40.2, x2: 84.2, y2: 50, largeur: 9.8}
+        - {forme: bande, x1: 15.8, y1: 50, x2: 15.8, y2: 59.8, largeur: 9.8}
+        - {forme: bande, x1: 35.35, y1: 50, x2: 35.35, y2: 59.8, largeur: 9.7}
+        - {forme: bande, x1: 54.9, y1: 50, x2: 54.9, y2: 59.8, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 50, x2: 74.4, y2: 59.8, largeur: 9.8}
+        - {forme: bande, x1: 25.6, y1: 59.8, x2: 25.6, y2: 69.5, largeur: 9.8}
+        - {forme: bande, x1: 45.1, y1: 59.8, x2: 45.1, y2: 69.5, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 59.8, x2: 64.65, y2: 69.5, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 59.8, x2: 84.2, y2: 69.5, largeur: 9.8}
+        - {forme: bande, x1: 15.8, y1: 69.5, x2: 15.8, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 35.35, y1: 69.5, x2: 35.35, y2: 79.3, largeur: 9.7}
+        - {forme: bande, x1: 54.9, y1: 69.5, x2: 54.9, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 69.5, x2: 74.4, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 25.6, y1: 79.3, x2: 25.6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 45.1, y1: 79.3, x2: 45.1, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 79.3, x2: 64.65, y2: 89.1, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 79.3, x2: 84.2, y2: 89.1, largeur: 9.8}
+    consignes:
+      tank: {long: "Terrain de danse (Funky Floor) allume le sol en damier : les cases rouges frappent, les noires sont sûres. Cinq fois de suite, les couleurs s'échangent. Tenez-vous au bord d'une case sûre et passez dans la case voisine, juste après chaque coup. Vers la fin, Tempo simple (Full Beat) marque un joueur : rejoignez-le tous, sur une case sûre, pour partager les dégâts. Schéma : exemple de damier.", court: "Changez de case ; tous sur le marqué"}
+      soin: {long: "Terrain de danse (Funky Floor) allume le sol en damier : les cases rouges frappent, les noires sont sûres. Cinq fois de suite, les couleurs s'échangent. Tenez-vous au bord d'une case sûre et passez dans la case voisine, juste après chaque coup. Vers la fin, Tempo simple (Full Beat) marque un joueur : c'est souvent un soigneur. Mettez-vous tous ensemble, sur une case sûre, pour partager les dégâts, puis soignez. Schéma : exemple de damier.", court: "Changez de case ; tous sur le marqué"}
+      dps: {long: "Terrain de danse (Funky Floor) allume le sol en damier : les cases rouges frappent, les noires sont sûres. Cinq fois de suite, les couleurs s'échangent. Tenez-vous au bord d'une case sûre et passez dans la case voisine, juste après chaque coup. Vers la fin, Tempo simple (Full Beat) marque un joueur : rejoignez-le tous, sur une case sûre, pour partager les dégâts. Schéma : exemple de damier.", court: "Changez de case ; tous sur le marqué"}
+
+  n-disco:
+    titre: "Les projecteurs"
+    quand: "Après le damier"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    consignes:
+      tank: {long: "Enfer du disco (Disco Infernal) touche tout le groupe et pose sur chacun deux comptes à rebours, un court (17 secondes) et un long (35 secondes). Quatre projecteurs se promènent sur le sol. Quand un compte à rebours finit, vous devez être dans une lumière, sinon vous êtes blessé, sonné et fragilisé ; on peut y être à plusieurs. Les lumières s'arrêtent puis repartent pendant les cinq dernières secondes : attendez-les là où elles vont, entre deux positions, au lieu de leur courir après. Entre les deux, esquivez Danse le Mia ! (Do the Hustle).", court: "Dans une lumière à la fin du compte"}
+      soin: {long: "Enfer du disco (Disco Infernal) touche tout le groupe, à soigner, et pose sur chacun deux comptes à rebours, un court (17 secondes) et un long (35 secondes). Quatre projecteurs se promènent sur le sol. Quand un compte à rebours finit, vous devez être dans une lumière, sinon vous êtes blessé, sonné et fragilisé ; on peut y être à plusieurs. Les lumières s'arrêtent puis repartent pendant les cinq dernières secondes : attendez-les là où elles vont, entre deux positions, au lieu de leur courir après. Entre les deux, esquivez Danse le Mia ! (Do the Hustle).", court: "Dans une lumière à la fin du compte"}
+      dps: {long: "Enfer du disco (Disco Infernal) touche tout le groupe et pose sur chacun deux comptes à rebours, un court (17 secondes) et un long (35 secondes). Quatre projecteurs se promènent sur le sol. Quand un compte à rebours finit, vous devez être dans une lumière, sinon vous êtes blessé, sonné et fragilisé ; on peut y être à plusieurs. Les lumières s'arrêtent puis repartent pendant les cinq dernières secondes : attendez-les là où elles vont, entre deux positions, au lieu de leur courir après. Entre les deux, esquivez Danse le Mia ! (Do the Hustle).", court: "Dans une lumière à la fin du compte"}
+
+  n-vagues:
+    titre: "Les vagues qui descendent"
+    quand: "Après les projecteurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 20.7, y1: 10.9, x2: 20.7, y2: 40.2, largeur: 19.6}
+        - {forme: bande, x1: 64.65, y1: 10.9, x2: 64.65, y2: 40.2, largeur: 48.9}
+      surs: [{x: 35.4, y: 50, r: 4.5}]
+      fleches: [[20.7, 42, 20.7, 56], [64.7, 42, 64.7, 56]]
+    consignes:
+      tous: {long: "Roulement de vagues (Ride the Waves) : des flèches s'allument au nord, sauf dans une colonne. Mettez-vous dans cette colonne : une vague de trois rangées descend partout ailleurs, case par case. Une deuxième vague la suit, avec une autre colonne libre : changez de colonne dans l'espace entre les deux vagues. Le boss lance Double ou Quadruple pointé & pose (2-snap ou 4-snap Twist) avant qu'elles aient fini : le nord du ring se libère en premier, derrière les vagues, et c'est là qu'il est le plus facile de l'esquiver. Schéma : exemple de première vague.", court: "Colonne sans flèche, puis la suivante"}
+
+  n-fievre:
+    titre: "Les huit grenouilles du fond"
+    quand: "Quand le boss saute au nord"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 25}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 30.45, y1: 10.9, x2: 30.45, y2: 89.1, largeur: 39.1}
+      surs: [{x: 58, y: 55, r: 6}]
+      objets: [{x: 15.8, y: 5.5, etiquette: "1"}, {x: 25.6, y: 5.5, etiquette: "2"}, {x: 35.4, y: 5.5, etiquette: "3"}, {x: 45.1, y: 5.5, etiquette: "4"}, {x: 54.9, y: 5.5, etiquette: "5"}, {x: 64.7, y: 5.5, etiquette: "6"}, {x: 74.4, y: 5.5, etiquette: "7"}, {x: 84.2, y: 5.5, etiquette: "8"}]
+    consignes:
+      tank: {long: "Le boss saute près du bord nord et appelle huit grenouilles derrière lui (Rassemblement des danseurs, Ensemble Assemble). Fièvre de l'Arcadion (Arcady Night Fever) : l'une après l'autre, de gauche à droite, chacune lève un bras vers la gauche ou la droite. Retenir l'ordre aide, mais les bras restent levés. Alors on danse ! (Let's Dance!) : dans le même ordre, huit coups frappent la moitié du ring que chaque grenouille désigne. Regardez vers le nord, restez près de la ligne du milieu et passez du côté opposé à chaque bras. Prends la pose ! (Let's Pose!) blesse ensuite ceux qui ont été touchés ; un sans-faute augmente vos dégâts pendant 20 secondes, et si personne n'a été touché, le groupe gagne de la jauge de transcendance (Limit Break). Schéma : exemple où la première moitié frappée est l'ouest.", court: "À l'opposé de chaque bras, 8 fois"}
+      soin: {long: "Le boss saute près du bord nord et appelle huit grenouilles derrière lui (Rassemblement des danseurs, Ensemble Assemble). Fièvre de l'Arcadion (Arcady Night Fever) : l'une après l'autre, de gauche à droite, chacune lève un bras vers la gauche ou la droite. Retenir l'ordre aide, mais les bras restent levés. Alors on danse ! (Let's Dance!) : dans le même ordre, huit coups frappent la moitié du ring que chaque grenouille désigne. Regardez vers le nord, restez près de la ligne du milieu et passez du côté opposé à chaque bras. Prends la pose ! (Let's Pose!) blesse ensuite ceux qui ont été touchés ; un sans-faute augmente vos dégâts pendant 20 secondes, et si personne n'a été touché, le groupe gagne de la jauge de transcendance (Limit Break). Soignez les autres après la pose. Schéma : exemple où la première moitié frappée est l'ouest.", court: "À l'opposé de chaque bras, 8 fois"}
+      dps: {long: "Le boss saute près du bord nord et appelle huit grenouilles derrière lui (Rassemblement des danseurs, Ensemble Assemble). Fièvre de l'Arcadion (Arcady Night Fever) : l'une après l'autre, de gauche à droite, chacune lève un bras vers la gauche ou la droite. Retenir l'ordre aide, mais les bras restent levés. Alors on danse ! (Let's Dance!) : dans le même ordre, huit coups frappent la moitié du ring que chaque grenouille désigne. Regardez vers le nord, restez près de la ligne du milieu et passez du côté opposé à chaque bras. Prends la pose ! (Let's Pose!) blesse ensuite ceux qui ont été touchés ; un sans-faute augmente vos dégâts pendant 20 secondes, et si personne n'a été touché, le groupe gagne de la jauge de transcendance (Limit Break). Pendant ce passage, vos attaques de dos ou de flanc réussissent de partout. Schéma : exemple où la première moitié frappée est l'ouest.", court: "À l'opposé de chaque bras, 8 fois"}
+
+  n-grenouilles:
+    titre: "Les rectangles des grenouilles"
+    quand: "Après la pose"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 25.55, y1: 10.9, x2: 25.55, y2: 89.1, largeur: 29.3}
+        - {forme: bande, x1: 74.45, y1: 10.9, x2: 74.45, y2: 89.1, largeur: 29.3}
+      roles: {tank: [[45.1, 35.4], [54.9, 64.7]], soin: [[54.9, 25.6], [45.1, 74.4]], dps: [[45.1, 15.8], [54.9, 45.1], [45.1, 54.9], [54.9, 84.2]]}
+    consignes:
+      tous: {long: "En avant les grenouilles ! (Frogtourage) : deux grenouilles glissent sur le ring, et chacune trace le tour d'un grand rectangle, qui explose ensuite (Flambée lunaire, Moonburn). Suivez-les des yeux et sortez des rectangles. La première fois, seules les deux colonnes du milieu sont sûres. En même temps, Tempo octuple (Eighth Beats) pose un cercle sur chaque joueur : étalez-vous sur toute la longueur des deux colonnes, sans vous toucher.", court: "Au milieu, étalés du nord au sud"}
+
+  n-terrain-pose:
+    titre: "Le damier avec les demi-salles"
+    quand: "Après les rectangles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 30.45, y1: 10.9, x2: 30.45, y2: 89.1, largeur: 39.1}
+        - {forme: bande, x1: 54.9, y1: 10.9, x2: 54.9, y2: 20.7, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 10.9, x2: 74.4, y2: 20.7, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 20.7, x2: 64.65, y2: 30.5, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 20.7, x2: 84.2, y2: 30.5, largeur: 9.8}
+        - {forme: bande, x1: 54.9, y1: 30.5, x2: 54.9, y2: 40.2, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 30.5, x2: 74.4, y2: 40.2, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 40.2, x2: 64.65, y2: 50, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 40.2, x2: 84.2, y2: 50, largeur: 9.8}
+        - {forme: bande, x1: 54.9, y1: 50, x2: 54.9, y2: 59.8, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 50, x2: 74.4, y2: 59.8, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 59.8, x2: 64.65, y2: 69.5, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 59.8, x2: 84.2, y2: 69.5, largeur: 9.8}
+        - {forme: bande, x1: 54.9, y1: 69.5, x2: 54.9, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 74.4, y1: 69.5, x2: 74.4, y2: 79.3, largeur: 9.8}
+        - {forme: bande, x1: 64.65, y1: 79.3, x2: 64.65, y2: 89.1, largeur: 9.7}
+        - {forme: bande, x1: 84.2, y1: 79.3, x2: 84.2, y2: 89.1, largeur: 9.8}
+      surs: [{x: 54.9, y: 64.7, r: 4}]
+      fleches: [[54.9, 64.7, 45.1, 64.7]]
+    consignes:
+      tous: {long: "Terrain de danse (Funky Floor) revient, et Double ou Quadruple pointé & pose (2-snap ou 4-snap Twist) s'y ajoute. Changez de case à chaque coup, comme la première fois, mais en restant le long de la ligne du milieu, du côté qui n'est pas frappé. Quand le côté change, traversez la ligne tout droit : la case d'en face est alors la bonne pour les deux attaques. Schéma : exemple où l'ouest est frappé.", court: "Case sûre, collé au milieu"}
+
+  n-disco2:
+    titre: "Projecteurs et rectangles ensemble"
+    quand: "Le passage le plus difficile"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    consignes:
+      tous: {long: "Enfer du disco (Disco Infernal) revient avec trois projecteurs, un compte à rebours de 10 secondes et un de 44. Suivez les lumières : l'astuce de la première fois ne vaut plus. Pour le premier compte, préférez une lumière hors des rectangles que tracent deux grenouilles ; sinon, sortez-en aussitôt après. Esquivez le pointé & pose (Twist) qui tombe au même moment. Deux autres grenouilles tracent ensuite d'autres rectangles, pendant un second pointé & pose. Pour le deuxième compte à rebours, choisissez une lumière hors des rectangles : il n'y en a qu'une ou deux. Une lumière posée dans un rectangle est un piège.", court: "Une lumière, mais hors des rectangles"}
+
+  n-suite:
+    titre: "Le spectacle recommence"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-normal"
+    consignes:
+      tous: {long: "Le boss n'a plus rien de nouveau. Il reprend les huit grenouilles du fond, les vagues, puis les projecteurs avec les rectangles, jusqu'à sa défaite. Les côtés et le nombre de coups peuvent changer : lisez le nom des attaques et regardez le boss plutôt que de réciter.", court: "Mêmes attaques, jusqu'à la victoire"}
+
+  # --- sadique
+
+  s-regles:
+    titre: "Se préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé, réparti en deux équipes de quatre (un tank, un soigneur, deux DPS), elles-mêmes divisées en paires fixes, avec une place convenue pour chacun. Toucher le bord du ring tue. Une erreur réduit vos dégâts pendant 30 secondes, alors que le temps est compté. Les attaques du normal reviennent, souvent à plusieurs à la fois.", court: "2 équipes de 4, des paires, des places"}
+
+  s-entaille:
+    titre: "Deux cônes qui font saigner"
+    quand: "Première attaque du combat, puis entre deux passages"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Entaille profonde (Deep Cut) frappe les deux joueurs que le boss vise en priorité (les deux premiers en inimitié), chacun dans un cône, et les fait saigner. C'est sa première attaque : les deux tanks activent leur posture, qui attire le boss, dès le départ. Séparez bien les deux cônes et réduisez les dégâts.", court: "2 postures de tank ; cônes séparés"}
+      soin: {long: "Entaille profonde (Deep Cut) frappe les deux tanks, chacun dans un cône, et les fait saigner une douzaine de secondes. Restez loin d'eux et soignez-les jusqu'au bout du saignement.", court: "Loin des tanks ; ils saignent"}
+      dps: {long: "Entaille profonde (Deep Cut) frappe les deux tanks, chacun dans un cône. Au tout début, laissez-les attirer le boss avant de frapper fort, et restez loin d'eux.", court: "Restez loin des deux tanks"}
+
+  s-programme:
+    titre: "Retenir A ou B"
+    quand: "Après le premier coup sur les tanks, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Programmation : face A ou face B (Flip to A-side, Flip to B-side) annonce ce qui suivra : retenez la lettre. Vient ensuite un pointé double, triple ou quadruple, par exemple Doublé pointé, pose & NUIT DE FOLIE ! (2-snap Twist & Drop the Needle) : deux, trois ou quatre coups d'un côté, un de l'autre, puis la face retenue. Face A : un cône par rôle, sur un tank, un soigneur et un DPS ; les tanks se mettent ensemble, à l'écart des deux autres rôles. Face B : deux lignes à partager partent vers les deux soigneurs ; une équipe de quatre avec chacun. Cela revient tout au long du combat.", court: "A : par rôle ; B : deux équipes"}
+      soin: {long: "Programmation : face A ou face B (Flip to A-side, Flip to B-side) annonce ce qui suivra : retenez la lettre. Vient ensuite un pointé double, triple ou quadruple, par exemple Doublé pointé, pose & NUIT DE FOLIE ! (2-snap Twist & Drop the Needle) : deux, trois ou quatre coups d'un côté, un de l'autre, puis la face retenue. Face A : un cône par rôle, sur un tank, un soigneur et un DPS ; les soigneurs se mettent ensemble, à l'écart des deux autres rôles. Face B : une ligne part vers chacun de vous deux ; écartez-vous l'un de l'autre, votre équipe de quatre la partage avec vous. Cela revient tout au long du combat.", court: "A : par rôle ; B : chacun son équipe"}
+      dps: {long: "Programmation : face A ou face B (Flip to A-side, Flip to B-side) annonce ce qui suivra : retenez la lettre. Vient ensuite un pointé double, triple ou quadruple, par exemple Doublé pointé, pose & NUIT DE FOLIE ! (2-snap Twist & Drop the Needle) : deux, trois ou quatre coups d'un côté, un de l'autre, puis la face retenue. Face A : un cône par rôle, sur un tank, un soigneur et un DPS ; les DPS se mettent ensemble, à l'écart des deux autres rôles. Face B : deux lignes à partager partent vers les deux soigneurs ; une équipe de quatre avec chacun. Cela revient tout au long du combat.", court: "A : par rôle ; B : deux équipes"}
+
+  s-disco:
+    titre: "Seul dans sa lumière, sur le damier"
+    quand: "Premier Enfer du disco"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Enfer du disco (Disco Infernal) : les tanks et soigneurs d'un côté, les DPS de l'autre, n'ont pas le même compte à rebours, 23 ou 31 secondes. À zéro, soyez dans une lumière où personne d'autre ne finit son compte en même temps, sous peine de mourir. La moitié ouest revient à une équipe, l'est à l'autre ; au corps à corps près du boss, à distance plus loin. Pendant ce temps, le damier (Terrain de danse, Funky Floor) ne s'arrête pas. S'y ajoute Pas extérieur (Inside Out), un cercle autour du boss puis un anneau, ou Pas intérieur (Outside In), l'inverse. Dès que le damier apparaît, regardez quelles cases sont rouges autour du boss : c'est ce qui décide des places sûres, à apprendre avec le groupe. Pendant les lumières, une face A ou B est annoncée : retenez-la, le pointé et cette face suivent le dernier compte à rebours.", court: "Seul dans une lumière, hors du rouge"}
+
+  s-fievre:
+    titre: "Dehors, dedans, et un cône chacun"
+    quand: "Fièvre de l'Arcadion"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: cercle, x: 50, y: 50, r: 13.7}
+      roles: {tank: [[42, 30], [58, 30]], soin: [[30, 42], [70, 42]], dps: [[30, 58], [42, 70], [58, 70], [70, 58]]}
+    consignes:
+      tous: {long: "Fièvre de l'Arcadion (Arcady Night Fever) : le boss va au centre. Huit fois de suite, il frappe tour à tour un cercle autour de lui, puis tout le reste du ring : commencez dehors, puis entrez, puis ressortez. À chaque coup, un cône part vers un joueur, une fois un DPS, une fois un tank ou un soigneur, et frappe encore au même endroit au coup suivant : faites un pas de côté après l'avoir reçu. Après le huitième coup, le dernier cône frappe encore une fois. Tanks et soigneurs au nord, DPS au sud, chacun dans sa direction. Chaque cône vous laisse une Bombe sonore (Wavelength), pour la suite.", court: "Dehors, dedans ; pas de côté après"}
+
+  s-bombes:
+    titre: "Les bombes, deux par deux, en dansant"
+    quand: "Juste après, pendant Alors on danse !"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Alors on danse ! (Let's Dance!) : les huit coups du normal, à esquiver d'après les bras des grenouilles. En même temps, les Bombes sonores (Wavelength) explosent par paires : une α avec une β, de même durée. Dès le début de l'attaque, lisez votre durée et alignez-vous du nord au sud, d'ordinaire la plus courte au nord. Retrouvez votre partenaire sur votre rangée et restez collés en passant d'un côté à l'autre. Deux bombes de même lettre, ou une troisième trop près, provoquent une explosion bien plus forte. Une fois la vôtre passée, restez loin des autres paires : vous êtes fragilisé.", court: "Durée courte au nord ; α avec β"}
+
+  s-vagues:
+    titre: "Par deux ou seul, entre les vagues"
+    quand: "Après la pose"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 15.8, y1: 10.9, x2: 15.8, y2: 50, largeur: 9.8}
+        - {forme: bande, x1: 40.25, y1: 10.9, x2: 40.25, y2: 50, largeur: 19.5}
+        - {forme: bande, x1: 74.45, y1: 10.9, x2: 74.45, y2: 50, largeur: 29.3}
+      surs: [{x: 25.6, y: 62, r: 4.5}, {x: 54.9, y: 62, r: 4.5}]
+    consignes:
+      tous: {long: "Une face A ou B est annoncée : gardez-la en tête. Roulement de vagues (Ride the Waves) laisse deux colonnes libres, une pour chaque équipe, puis elles se décalent. Dans votre colonne, Tempo quadruple (Quarter Beats) se partage par paires et Tempo octuple (Eighth Beats) demande d'être seul : les deux viennent, l'un après l'autre. Suivent Pas extérieur ou Pas intérieur (Inside Out, Outside In), le pointé, et la face retenue. Schéma : exemple de première vague.", court: "Quadruple : à deux. Octuple : seul"}
+
+  s-grenouilles:
+    titre: "Quatre grenouilles, deux petites zones sûres"
+    quand: "Après les vagues"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 25.55, y1: 10.9, x2: 25.55, y2: 89.1, largeur: 29.3}
+        - {forme: bande, x1: 74.45, y1: 10.9, x2: 74.45, y2: 89.1, largeur: 29.3}
+        - {forme: bande, x1: 50.0, y1: 30.5, x2: 50.0, y2: 69.5, largeur: 19.6}
+      surs: [{x: 50, y: 20.7, r: 9}, {x: 50, y: 79.3, r: 9}]
+    consignes:
+      tous: {long: "En avant les grenouilles ! (Frogtourage) : quatre grenouilles tracent des rectangles qui couvrent presque tout. Il reste deux petites zones, au nord et au sud ou à l'est et à l'ouest, une par équipe, selon ce que vous avez convenu. Regardez les grenouilles du milieu : si elles tournent pour entourer le centre, allez au nord ou au sud ; si elles s'écartent vers les bords, à l'est ou à l'ouest. Le boss lance en même temps Tempo quadruple (par paires) ou octuple (chacun dans un angle de la zone). Schéma : exemple où le nord et le sud sont sûrs.", court: "Nord et sud, ou est et ouest"}
+
+  s-disco2:
+    titre: "Lumière pour les uns, grenouilles pour les autres"
+    quand: "Deuxième Enfer du disco"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6, x2: 98.8, y2: 6, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 94, x2: 98.8, y2: 94, largeur: 9.8}
+        - {forme: bande, x1: 6, y1: 10.9, x2: 6, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 94, y1: 10.9, x2: 94, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 40.2, y: 40.2, angle: 315, ouverture: 45, rayon: 34}
+        - {forme: cone, x: 59.8, y: 40.2, angle: 45, ouverture: 45, rayon: 34}
+        - {forme: cone, x: 59.8, y: 59.8, angle: 135, ouverture: 45, rayon: 34}
+        - {forme: cone, x: 40.2, y: 59.8, angle: 225, ouverture: 45, rayon: 34}
+      surs: [{x: 50, y: 25.6, r: 5}, {x: 74.4, y: 50, r: 5}, {x: 50, y: 74.4, r: 5}, {x: 25.6, y: 50, r: 5}]
+      objets: [{x: 40.2, y: 40.2, etiquette: "g."}, {x: 59.8, y: 40.2, etiquette: "g."}, {x: 59.8, y: 59.8, etiquette: "g."}, {x: 40.2, y: 59.8, etiquette: "g."}]
+    consignes:
+      tous: {long: "Enfer du disco (Disco Infernal) donne un compte à rebours court (environ 10 secondes) à un groupe, tanks et soigneurs ou DPS, et un long (environ 20) à l'autre. Quatre grenouilles entourent le boss, en croix ou en diagonale. Compte court : allez seul dans une lumière. Elles se déplacent : suivez la vôtre et soyez dedans quand le compte finit. Compte long : placez-vous tout près d'une grenouille, à l'extérieur, pour que son cône (Vague dansante, Back-up Dance) parte vers le bord, loin des lumières. Puis échangez les rôles. Ne prenez pas deux cônes : le second tue. Entre les deux séries, une face A ou B est annoncée : retenez-la pour le pointé qui suit. Schéma : exemple avec les grenouilles (g.) en diagonale.", court: "Court : lumière. Long : grenouille"}
+
+  s-rappel:
+    titre: "La fièvre, puis une danse plus rapide"
+    quand: "Deuxième Rassemblement des danseurs"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Fièvre de l'Arcadion : rappel (Arcady Night Encore) se joue comme la première fois, aux mêmes places, mais ne laisse pas de bombe. Alors on danse, danse, danse ! (Let's Dance! Remix) est plus rapide, et les grenouilles peuvent aussi désigner le nord ou le sud. Restez tout près du boss et faites de petits pas : le côté sûr change entre quatre directions.", court: "Comme avant, puis 4 directions"}
+
+  s-finale:
+    titre: "Demi-salles, rectangles et cônes"
+    quand: "Dernières grenouilles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Les grenouilles attaquent par vagues. Deux d'entre elles lancent Danse le Mia ! (Do the Hustle), deux fois, puis le boss seul : à deux, elles ne laissent sûr qu'un quart du ring, au nord, au sud, à l'est ou à l'ouest. Ensuite, des rectangles explosent au milieu ou sur les bords, et quatre grenouilles en diagonale visent les plus proches : tanks et soigneurs prennent ces cônes la première fois, puis s'écartent des grenouilles la seconde. Pour finir, le boss et deux grenouilles frappent ensemble. Entaille profonde (Deep Cut) suit : préparez une réduction.", court: "Prenez les 1ers cônes, puis écartez"}
+      soin: {long: "Les grenouilles attaquent par vagues. Deux d'entre elles lancent Danse le Mia ! (Do the Hustle), deux fois, puis le boss seul : à deux, elles ne laissent sûr qu'un quart du ring, au nord, au sud, à l'est ou à l'ouest. Ensuite, des rectangles explosent au milieu ou sur les bords, et quatre grenouilles en diagonale visent les plus proches : tanks et soigneurs prennent ces cônes la première fois, puis s'écartent des grenouilles la seconde. Pour finir, le boss et deux grenouilles frappent ensemble. Entaille profonde (Deep Cut) tombe ensuite sur les tanks.", court: "Prenez les 1ers cônes, puis écartez"}
+      dps: {long: "Les grenouilles attaquent par vagues. Deux d'entre elles lancent Danse le Mia ! (Do the Hustle), deux fois, puis le boss seul : à deux, elles ne laissent sûr qu'un quart du ring, au nord, au sud, à l'est ou à l'ouest. Ensuite, des rectangles explosent au milieu ou sur les bords, et quatre grenouilles en diagonale visent les plus proches : laissez les tanks et soigneurs prendre ces cônes la première fois, puis prenez-les la seconde. Pour finir, le boss et deux grenouilles frappent ensemble.", court: "Laissez les 1ers cônes, prenez les 2es"}
+
+  s-terrain:
+    titre: "Un dernier damier"
+    quand: "Avant la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Terrain de danse (Funky Floor) revient, sans projecteurs. Restez près de votre partenaire. Dans l'ordre : Tempo quadruple (Quarter Beats, à deux) ou octuple (Eighth Beats, seul), puis Pas extérieur ou Pas intérieur (Inside Out, Outside In), puis l'autre Tempo, toujours sur une case sûre.", court: "Case sûre : à deux, ou seul"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Vers 10 minutes"
+    fiab: R
+    source: "sources/game/instances-arcadion-poids-lourds-legers-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Deux Lève les bras, balance-toi ! (Celebrate Good Times) de suite annoncent la fin. Après Rassemblement final (Frogtourage Finale), Fièvre de la nuit survoltée (Hi-NRG Fever) met tout le groupe à terre, quelques secondes après la dixième minute : le boss doit être vaincu avant. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.5, actif dès le début du combat, rend cette limite plus facile à tenir qu'à la sortie.", court: "Boss vaincu avant 10 minutes"}
