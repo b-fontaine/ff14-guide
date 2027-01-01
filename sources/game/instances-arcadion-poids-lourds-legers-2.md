@@ -106,7 +106,7 @@ Butin (Lodestone) `[O]` : normal, jetons « Holo-… des poids lourds-légers »
 CGW = Console Games Wiki, IV = Icy Veins, GE = Gamer Escape, G8 = Game8, PG = playguide2, BG = browsegames, BM = bossmod.
 
 - Bord du ring : tue (CGW), « bleed wall » (IV) : sources divergentes `[?]` ; la fiche dit seulement qu'il est dangereux `[V]`.
-- Averse de mousse : tout le groupe, (les six), remet le ring à neuf (CGW, IV) `[V]`.
+- Averse de mousse : tout le groupe (les six), remet le ring à neuf (CGW, IV) `[V]`.
 - Graffiti simple, dans cet ordre la première fois : bombes, bombes ailées, flèches, cible puis flèches (BM, GE, CGW) `[V]`. Bombes : explosent sur place, trois marques, zone affichée tard (CGW, GE) `[V]`. Bombes ailées : sautent dans le sens où elles regardent, d'environ la moitié du ring (CGW), 16 unités (BM), puis explosent ; rester près des marques (CGW, GE) ; leurs zones de départ sont sûres (IV) `[V]`. Avec 16 unités de saut et un rayon de 15, la marge est d'une unité sur la marque même : la fiche dit « sur la marque ou derrière ». G8 : la première fois, toutes vont vers l'est `[R]`, non repris.
 - Flèches : huit marques sur deux côtés, quatre par côté (GE), couloirs libres (CGW, GE, G8) `[V]`.
 - Cible : au centre, les flèches viennent de deux côtés opposés et forment deux triangles (GE, BG, G8) `[V]` ; d'est et d'ouest d'après G8 `[R]`, d'où l'exemple du schéma. L'ouverture des cônes du schéma est approchée `[?]`.
