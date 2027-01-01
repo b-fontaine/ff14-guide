@@ -1,0 +1,618 @@
+# Jeuno - La première perambulation : raid en alliance de Dawntrail, 24 joueurs en trois équipes de 8 (A, B, C),
+# niveau 100, niveau d'objet 695. Premier raid de la série Échos de Vana'diel. Une seule version : clé `normal`.
+# Sources : sources/game/instances-jeuno-premiere-perambulation.md (jeuno-noms, -mission, -deblocage, -patchs,
+# -salles, -passages, -prishe, -fafnir, -ark-angels, -dernier-boss, -limites).
+# Noms des boss : les objectifs du jeu ne nomment que des lieux ; les noms viennent de la page officielle de la mission.
+# SPOILER : le dernier boss est marqué `revelateur`. Ne pas citer son nom dans les textes ni dans un identifiant ;
+# le nom anglais d'« Alter ego » en contient un mot, il est donc omis.
+# Six cartes, z6r1/01 à /06. Salles des boss 1 à 3 : repères nommés par le jeu ; dernier boss : seule pièce de sa carte.
+# Pas de `trajet` : une carte par lieu. Consignes par équipe : une seule phase (ark-lien), d'après un seul guide ([R]).
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,22 % par mètre). Tailles lues dans la feuille
+# Action ; côtés, sens et places sont des exemples.
+slug: jeuno-premiere-perambulation
+brouillon: true
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1015
+    deblocage:
+      - texte: "Raid facultatif, le premier de la série Échos de Vana'diel : aucun autre raid à faire avant. Il faut seulement être au niveau 100 et avoir fini l'épopée de base de Dawntrail (quête « Le sentier de l'aurore », Dawntrail)."
+        fiab: O
+        source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-deblocage"
+      - {quete: 70769}
+      - texte: "Suivez cette quête : le raid en est une étape. Ensuite, on s'inscrit par l'Outil de mission, seul ou en équipe, avec un niveau d'objet moyen de 695 au moins. Pour le deuxième raid, continuez la série après celui-ci jusqu'à la quête « Jeuno » ; le troisième demande d'aller plus loin encore."
+        fiab: O
+        source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-deblocage"
+    boss:
+      - id: bas-jeuno
+        passage: true
+        nom: {fr: "le Bas Jeuno", en: "Lower Jeuno"}
+        salle: {x: 50.0, y: 56.4, cote: 24, carte: "z6r1/01"}
+        phases: [essentiel-raid, bas-jeuno]
+      - id: prishe
+        nom: {fr: "Prishe of the Distant Chains", en: "Prishe of the Distant Chains"}
+        salle: {x: 50.0, y: 31.0, cote: 8, carte: "z6r1/01"}
+        phases: [pri-poing, pri-coup, pri-batons, pri-epines, pri-orbes, pri-asura, pri-melange]
+      - id: boyahda
+        passage: true
+        nom: {fr: "l'Arbre de Boyahda", en: "The Boyahda Tree"}
+        salle: {x: 51.0, y: 52.5, cote: 26, carte: "z6r1/02"}
+        phases: [boyahda]
+      - id: fafnir
+        nom: {fr: "Fafnir", en: "Fafnir the Forgotten"}
+        salle: {x: 46.5, y: 39.2, cote: 8, carte: "z6r1/02"}
+        phases: [faf-queue, faf-gueule, faf-pattes, faf-souffle, faf-pointe, faf-darters, faf-vent, faf-terreur]
+      - id: ru-aun
+        passage: true
+        nom: {fr: "les Jardins de Ru'Aun", en: "Ru'Aun Gardens"}
+        salle: {x: 53.0, y: 53.8, cote: 40, carte: "z6r1/03"}
+        phases: [aun-gardiens, aun-despot]
+      - id: ark-angels
+        nom: {fr: "les cinq Ark Angels", en: "The Ark Angels"}
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z6r1/04"}
+        parties:
+          - titre: "D'abord : MR, GK et TT, un par équipe"
+            phases: [ark-lien, ark-nuage, ark-meikyo, ark-meteore, ark-spirale, ark-dragon, ark-guillotine]
+          - titre: "Ensuite : EV et HM"
+            phases: [ark-lumieres, ark-clones, ark-croix, ark-bouclier]
+          - titre: "À la fin : les cinq ensemble"
+            phases: [ark-ravage, ark-cinq, ark-arrogance, ark-scission]
+      - id: dernier
+        nom: {fr: "Shadow Lord", en: "Shadow Lord"}
+        revelateur: true
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "z6r1/06"}
+        parties:
+          - titre: "Première partie"
+            phases: [fin-entaille, fin-fracas, fin-implosion, fin-pointes, fin-poussee, fin-agonie]
+          - titre: "Seconde partie : il frappe plus fort"
+            phases: [fin-compte, fin-trois, fin-doubles, fin-rage, fin-cercles, fin-tours]
+          - titre: "Ensuite : la ronde et la croix"
+            phases: [fin-ronde, fin-croix, fin-arc]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune. Vous êtes donc le tank de la vôtre : plusieurs attaques visent les trois tanks à la fois. Quatre combats de boss, avec des groupes d'ennemis avant les trois premiers.", court: "Un tank par équipe, trois en tout"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Quatre combats de boss, avec des groupes d'ennemis avant les trois premiers. Prishe ouvre le sien par des dégâts sur tout le raid, OmniBannissement (Banishga), et le dernier boss fait de même après ses premières attaques, avec Haine de feu (Flames of Hatred).", court: "Votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Quatre combats de boss, avec des groupes d'ennemis avant les trois premiers.", court: "Restez avec le groupe"}
+
+  # --- Bas Jeuno
+  bas-jeuno:
+    titre: "Les premiers ennemis"
+    quand: "Jusqu'à l'Estrade des guerriers"
+    fiab: R
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-passages"
+    consignes:
+      tank: {long: "Rassemblez les ennemis. Séismartèlement (Seismostomp) : un Goblin Replica pose un cercle sous un joueur, puis saute dedans. Sortez-en. Le groupe battu, un portail mène au premier boss.", court: "Rassemblez ; sortez des cercles"}
+      soin: {long: "Séismartèlement (Seismostomp) : un Goblin Replica pose un cercle sous un joueur, puis saute dedans. Sortez-en. Le groupe battu, un portail mène au premier boss.", court: "Sortez des cercles"}
+      dps: {long: "Des ennemis en groupe : servez-vous de vos attaques de zone. Séismartèlement (Seismostomp) : un Goblin Replica pose un cercle sous un joueur, puis saute dedans. Sortez-en. Le groupe battu, un portail mène au premier boss.", court: "Attaques de zone ; hors des cercles"}
+
+  # --- Prishe
+  pri-poing:
+    titre: "Comptez les moulinets du poing"
+    quand: "Dès le début, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 22}
+      surs:
+        - {x: 50, y: 79, r: 5}
+      fleches: [[50, 75, 50, 62]]
+    consignes:
+      tous: {long: "Bourre-pif (Knuckle Sandwich) : trois anneaux se dessinent au sol, jaune, orange, violet. Prishe arme son poing une, deux ou trois fois, avec une réplique à chaque fois. Une fois : seul le petit cercle jaune est frappé. Deux fois : jusqu'à l'anneau orange. Trois fois : jusqu'au violet. Attendez juste dehors, puis entrez aussitôt : tout ce qui est autour est frappé, sans rien dessiner. Tomber de l'arène tue. (Schéma : deux fois, par exemple.)", court: "Dehors selon le compte, puis dedans"}
+
+  pri-coup:
+    titre: "Le coup de pied à partager à trois"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    consignes:
+      tank: {long: "Super coup de pied pulvérisant (Nullifying Dropkick) vise le tank qui tient le boss, mais se partage : les trois tanks se mettent au même endroit, loin des autres joueurs, avec une action défensive.", court: "Les 3 tanks ensemble, avec défense"}
+      soin: {long: "Super coup de pied pulvérisant (Nullifying Dropkick) est à partager entre les trois tanks. N'entrez pas dans leur cercle et préparez un soin.", court: "Loin des tanks ; préparez un soin"}
+      dps: {long: "Super coup de pied pulvérisant (Nullifying Dropkick) est à partager entre les trois tanks. N'entrez pas dans leur cercle.", court: "Loin des tanks"}
+
+  pri-batons:
+    titre: "Les bâtons et leurs flèches"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    consignes:
+      tous: {long: "Tempête bannissante (Banish Storm) plante deux bâtons, puis trois les fois suivantes. Chacun porte trois flèches : des cercles vont avancer dans ces directions. Placez-vous là où aucune flèche ne passe. Vers la fin, Miracle (Holy) pose un cercle sur plusieurs joueurs : écartez-vous, car deux cercles qui se touchent peuvent tuer, d'après le wiki.", court: "Entre les flèches, puis écartez-vous"}
+
+  pri-epines:
+    titre: "Projeté au-dessus des épines"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    consignes:
+      tous: {long: "Épines adamantines (Crystalline Thorns) couvre le sol, sauf une zone au milieu et deux coins opposés : restez au milieu. Puis Uppercut auroral (Auroral Uppercut) vous projette loin du centre. Trois flèches partent de vous ; le nombre de fois où Prishe arme son poing dit laquelle compte : une fois la jaune (court), deux fois l'orange, trois fois la violette (long). Une fois : restez au milieu, tourné vers un endroit libre. Deux fois : d'après un guide, visez le milieu d'un bord, en penchant vers un coin libre. Trois fois : droit vers un coin libre. Dans le doute, mieux vaut finir dans les épines que dans le vide.", court: "Comptez, puis visez un sol libre"}
+
+  pri-orbes:
+    titre: "La grille d'orbes"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    consignes:
+      tous: {long: "OmniBannissement IV (Banishga IV) blesse tout le raid et couvre l'arène d'orbes. Ils éclatent par vagues, du bord vers le milieu ou du milieu vers le bord. Les premiers à grossir et à briller éclatent les premiers : tenez-vous près d'un orbe encore petit, voisin de ceux qui brillent, puis entrez là où ceux-ci viennent d'éclater.", court: "Près d'un petit, puis là où ça a éclaté"}
+
+  pri-asura:
+    titre: "Huit coups à partager"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    consignes:
+      tank: {long: "Poings d'Asura (Asuran Fists) : une tour où tout le raid se regroupe pour partager huit coups. Entrez-y et n'en sortez pas avant le dernier, qui est le plus fort d'après un guide.", court: "Tous dans la tour, jusqu'au bout"}
+      soin: {long: "Poings d'Asura (Asuran Fists) : une tour où tout le raid se regroupe pour partager huit coups. Entrez-y, soignez le groupe pendant toute la série ; le dernier coup est le plus fort d'après un guide.", court: "Dans la tour, soignez sans arrêt"}
+      dps: {long: "Poings d'Asura (Asuran Fists) : une tour où tout le raid se regroupe pour partager huit coups. Entrez-y et n'en sortez pas avant le dernier.", court: "Tous dans la tour, jusqu'au bout"}
+
+  pri-melange:
+    titre: "Les mêmes attaques, deux par deux"
+    quand: "Jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-prishe"
+    consignes:
+      tous: {long: "Prishe mélange ce que vous connaissez : le poing pendant les bâtons ou les orbes, les épines pendant les bâtons ou les orbes. Comptez le poing tout en évitant les cercles, et ne vous placez pour lui qu'ensuite. Quand des épines sont au sol, ne vous laissez pas enfermer dans un coin.", court: "Comptez en évitant, placez-vous après"}
+
+  # --- Arbre de Boyahda
+  boyahda:
+    titre: "Les bêtes de la forêt"
+    quand: "Jusqu'à la Volière aux dragons"
+    fiab: R
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-passages"
+    consignes:
+      tank: {long: "Rassemblez les ennemis. Rouste verticale (Scoop) d'un Elder Goobbue : un large éventail vers un joueur au hasard, sortez-en. Aquarius prépare Cent poings (Hundred Fists), une grosse attaque sur son tank : coupez-la avec Interjection (Interject), ou prenez une action défensive.", court: "Coupez Cent poings d'Aquarius"}
+      soin: {long: "Rouste verticale (Scoop) d'un Elder Goobbue : un large éventail vers un joueur au hasard, sortez-en. Aquarius prépare Cent poings (Hundred Fists), une grosse attaque sur son tank : si personne ne la coupe, soignez-le.", court: "Hors de l'éventail ; soignez le tank"}
+      dps: {long: "Rouste verticale (Scoop) d'un Elder Goobbue : un large éventail vers un joueur au hasard, sortez-en. Aquarius prépare Cent poings (Hundred Fists), une grosse attaque sur son tank : les tireurs (barde, machiniste, danseur) peuvent la couper avec Écorche-tête (Head Graze).", court: "Hors de l'éventail ; tireur : coupez"}
+
+  # --- Fafnir
+  faf-queue:
+    titre: "La queue brille : devant lui"
+    quand: "Dès le début, souvent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 270, rayon: 36}
+      surs:
+        - {x: 50, y: 30, r: 7}
+    consignes:
+      tous: {long: "Le combat s'ouvre par Souffle de matière noire (Dark Matter Blast), qui blesse tout le raid ; le bord de l'arène devient alors dangereux. Puis Posture offensive (Offensive Posture) annonce une attaque parmi trois : regardez ce qui rougeoie sur lui ; un message à l'écran le dit aussi, la première fois. Sa queue : il balaie les trois quarts de l'arène avec Fléau pointu (Spike Flail). Seul le quart devant sa tête est libre. (Schéma : il regarde vers le nord.)", court: "Queue : devant sa tête"}
+
+  faf-gueule:
+    titre: "La gueule brille : au milieu"
+    quand: "Souvent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    consignes:
+      tous: {long: "Sa gueule rougeoie : il s'envole et crache le feu tout autour de lui, avec Souffle de dragon (Dragon Breath). Rien ne se dessine au sol. Venez près de lui, au milieu, et restez-y : le feu brûle encore un moment, et y entrer peut tuer, d'après deux guides. Repérez l'endroit où le souffle a commencé : c'est là que le feu s'éteint en premier, et c'est par là qu'il faut sortir si l'attaque suivante vous chasse du milieu.", court: "Gueule : près de lui, au milieu"}
+
+  faf-pattes:
+    titre: "Les pattes brillent : au bord"
+    quand: "Souvent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 29.3}
+      surs:
+        - {x: 50, y: 82, r: 2}
+        - {x: 50, y: 18, r: 2}
+        - {x: 82, y: 50, r: 2}
+        - {x: 18, y: 50, r: 2}
+    consignes:
+      tous: {long: "Ses pattes rougeoient : il s'envole et retombe avec Atterrissage (Touchdown), qui frappe un très grand cercle. Courez vers le bord le plus éloigné de lui, sans entrer dans la zone dangereuse qui l'entoure. Si le feu de la gueule brûle encore, attendez au milieu et sortez là où il s'éteint en premier. (Schéma : il retombe au centre.)", court: "Pattes : vers le bord"}
+
+  faf-souffle:
+    titre: "La ligne à partager"
+    quand: "Après les postures"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    consignes:
+      tank: {long: "Souffle maléfique (Baleful Breath) : quatre coups à la suite sur une ligne, à partager entre tous. Mettez-vous avec le groupe et n'en sortez qu'après le quatrième.", court: "Tous dans la ligne, quatre coups"}
+      soin: {long: "Souffle maléfique (Baleful Breath) : quatre coups à la suite sur une ligne, à partager entre tous. Mettez-vous avec le groupe, soignez entre les coups et n'en sortez qu'après le quatrième.", court: "Dans la ligne, soignez les 4 coups"}
+      dps: {long: "Souffle maléfique (Baleful Breath) : quatre coups à la suite sur une ligne, à partager entre tous. Mettez-vous avec le groupe et n'en sortez qu'après le quatrième.", court: "Tous dans la ligne, quatre coups"}
+
+  faf-pointe:
+    titre: "Un cercle sur chaque tank"
+    quand: "Après la ligne"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    consignes:
+      tank: {long: "Pointe acérée (Sharp Spike) frappe chacun des trois tanks, avec un cercle autour de lui. Écartez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Seul, à l'écart, avec défense"}
+      soin: {long: "Pointe acérée (Sharp Spike) frappe chacun des trois tanks, avec un cercle autour de lui. Restez loin d'eux et soignez le vôtre juste après.", court: "Loin des tanks ; soignez le vôtre"}
+      dps: {long: "Pointe acérée (Sharp Spike) frappe chacun des trois tanks, avec un cercle autour de lui. Restez loin d'eux.", court: "Loin des tanks"}
+
+  faf-darters:
+    titre: "Les petits dragons d'abord"
+    quand: "Deux fois, puis encore si le combat dure"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    consignes:
+      tank: {long: "Des Darter apparaissent : attrapez-les vite et tournez-les dos au groupe ; un guide conseille de les rassembler près de Fafnir. S'ils vivent trop longtemps, ils lancent Venin (Venom), un gros coup devant eux ; d'après ce même guide, Interjection (Interject) peut le couper. Pour la deuxième vague, qui vient des deux côtés, ce guide envoie l'équipe A à l'ouest et l'équipe C à l'est.", court: "Attrapez-les, dos au groupe"}
+      soin: {long: "Des Darter apparaissent et touchent des joueurs au hasard avec Sphère putride (Pestilent Sphere). Soignez ceux qui baissent et ne passez pas devant eux : s'ils vivent trop longtemps, ils lancent Venin (Venom), un gros coup en face.", court: "Soignez ; jamais devant eux"}
+      dps: {long: "Des Darter apparaissent : tuez-les avant de revenir à Fafnir, avec vos attaques de zone. Ne passez pas devant eux : s'ils vivent trop longtemps, ils lancent Venin (Venom), un gros coup en face.", court: "Tuez-les d'abord, jamais de face"}
+
+  faf-vent:
+    titre: "Les tornades et les anneaux de vent"
+    quand: "Après les premiers petits dragons"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    consignes:
+      tank: {long: "Aile d'hurricane (Hurricane Wing) blesse tout le raid huit ou neuf fois, le dernier coup plus fort. Puis tout arrive ensemble. D'abord, fuyez les trois grandes tornades qui tournent : elles tuent. Évitez aussi les petites. Ensuite, les anneaux de vent ; un guide conseille de rester vers le milieu. Si le centre est dessiné en premier, attendez juste à côté, puis entrez-y dès qu'il a été frappé. Si c'est le bord, le centre est frappé en dernier : sortez-en d'un pas quand l'anneau voisin vient de frapper. Des cercles tombent aussi sous des joueurs : n'y restez pas. Trois joueurs en portent un grand : qu'ils s'écartent.", court: "Fuyez les tornades ; vers le milieu"}
+      soin: {long: "Aile d'hurricane (Hurricane Wing) blesse tout le raid huit ou neuf fois, le dernier coup plus fort : gardez un gros soin de groupe. Puis tout arrive ensemble. D'abord, fuyez les trois grandes tornades qui tournent : elles tuent. Évitez aussi les petites. Ensuite, les anneaux de vent ; un guide conseille de rester vers le milieu. Si le centre est dessiné en premier, attendez juste à côté, puis entrez-y dès qu'il a été frappé. Si c'est le bord, le centre est frappé en dernier : sortez-en d'un pas quand l'anneau voisin vient de frapper. Des cercles tombent aussi sous des joueurs : n'y restez pas. Trois joueurs en portent un grand : qu'ils s'écartent.", court: "Gros soin ; fuyez les tornades"}
+      dps: {long: "Aile d'hurricane (Hurricane Wing) blesse tout le raid huit ou neuf fois. Puis tout arrive ensemble. D'abord, fuyez les trois grandes tornades qui tournent : elles tuent. Évitez aussi les petites. Ensuite, les anneaux de vent ; un guide conseille de rester vers le milieu. Si le centre est dessiné en premier, attendez juste à côté, puis entrez-y dès qu'il a été frappé. Si c'est le bord, le centre est frappé en dernier : sortez-en d'un pas quand l'anneau voisin vient de frapper. Des cercles tombent aussi sous des joueurs : n'y restez pas. Trois joueurs en portent un grand : qu'ils s'écartent.", court: "Fuyez les tornades ; vers le milieu"}
+
+  faf-terreur:
+    titre: "Il se pose au bord : tête ou ailes"
+    quand: "Après les tornades"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-fafnir"
+    schema:
+      boss: {x: 50, y: 18}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14, x2: 50, y2: 86, largeur: 24.4}
+      surs:
+        - {x: 28, y: 50, r: 6}
+        - {x: 72, y: 50, r: 6}
+    consignes:
+      tous: {long: "Fafnir se pose au bord, face à l'arène, et une partie de lui brille en violet. Sa tête, ou tout son corps selon les guides : Terreur absolue (Absolute Terror) frappe la bande du milieu, allez sur un côté. Ses ailes : Aile de terreur (Winged Terror) frappe les deux côtés, allez au milieu, devant sa tête. Ensuite les postures reviennent pendant que des cercles tombent sous des joueurs, avec Rugissement ignoble (Horrid Roar) : être touché, d'après le wiki, vous fait perdre un instant le contrôle de votre personnage. (Schéma : la tête.)", court: "Tête : sur un côté. Ailes : au milieu"}
+
+  # --- Jardins de Ru'Aun
+  aun-gardiens:
+    titre: "Détournez les yeux"
+    quand: "Premier groupe"
+    fiab: R
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-passages"
+    consignes:
+      tous: {long: "Éclat mystérieux (Mysterious Light) d'un Sprinkler aveugle ceux qui le regardent : tournez-lui le dos. Un soigneur peut retirer l'aveuglement avec Guérison (Esuna). Île plongeante (Isle Drop) d'un Groundskeeper : un cercle sous un joueur au hasard, sortez-en.", court: "Dos aux Sprinkler ; hors des cercles"}
+
+  aun-despot:
+    titre: "Despot vous attire"
+    quand: "Second groupe"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-passages"
+    consignes:
+      tank: {long: "Typhon de lariats (Scrapline Storm) : Despot attire tout le monde, puis frappe un cercle autour de lui : éloignez-vous. Aussitôt après, il frappe tout le reste : revenez contre lui. Il prépare aussi Panzerfaust, une grosse attaque sur son tank, qu'Interjection (Interject) peut couper d'après un guide.", court: "Loin, puis contre lui ; coupez-le"}
+      soin: {long: "Typhon de lariats (Scrapline Storm) : Despot attire tout le monde, puis frappe un cercle autour de lui : éloignez-vous. Aussitôt après, il frappe tout le reste : revenez contre lui. D'après un guide, Stoïcisme (Surecast) annule l'attraction.", court: "Loin de lui, puis contre lui"}
+      dps: {long: "Typhon de lariats (Scrapline Storm) : Despot attire tout le monde, puis frappe un cercle autour de lui : éloignez-vous. Aussitôt après, il frappe tout le reste : revenez contre lui. Il prépare aussi Panzerfaust, une grosse attaque sur son tank : d'après un guide, on peut la couper, avec Écorche-tête (Head Graze) pour les tireurs.", court: "Loin de lui, puis contre lui"}
+
+  # --- Ark Angels
+  ark-lien:
+    titre: "Frappez celui auquel vous êtes relié"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "Combat décisif (The Decisive Battle) relie chacun des trois ennemis à une équipe. Vous ne blessez que celui auquel vous êtes relié ; son symbole (α, β ou γ) est aussi sur vous. Attirez le vôtre, sans vous éloigner des deux autres. D'après le wiki, leurs points de vie s'équilibrent. Le bord de l'arène devient vite dangereux.", court: "Tenez l'ennemi relié à vous"}
+      soin: {long: "Combat décisif (The Decisive Battle) relie chacun des trois ennemis à une équipe. Votre équipe ne blesse que celui auquel elle est reliée ; son symbole (α, β ou γ) est aussi sur vous. Restez avec votre équipe. Le bord de l'arène devient vite dangereux.", court: "Restez avec votre équipe"}
+      dps: {long: "Combat décisif (The Decisive Battle) relie chacun des trois ennemis à une équipe. Vous ne blessez que celui auquel vous êtes relié ; si vous l'avez perdu, cherchez l'ennemi qui porte au-dessus de la tête le même symbole que vous (α, β ou γ). Le bord de l'arène devient vite dangereux.", court: "Seulement l'ennemi à votre symbole"}
+    equipes:
+      A: {long: "MR, d'après un seul guide qui ne le garantit pas : fiez-vous d'abord à votre lien.", court: "MR (d'après un guide)"}
+      B: {long: "GK, d'après un seul guide qui ne le garantit pas : fiez-vous d'abord à votre lien.", court: "GK (d'après un guide)"}
+      C: {long: "TT, d'après un seul guide qui ne le garantit pas : fiez-vous d'abord à votre lien.", court: "TT (d'après un guide)"}
+
+  ark-nuage:
+    titre: "Un cercle sur chaque tank"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "Brise-nuage (Cloudsplitter) de MR frappe chacun des trois tanks, avec un cercle autour de lui. Écartez-vous du groupe et des deux autres tanks, avec une action défensive.", court: "Seul, à l'écart, avec défense"}
+      soin: {long: "Brise-nuage (Cloudsplitter) de MR frappe chacun des trois tanks, avec un cercle autour de lui. Restez loin d'eux et soignez le vôtre juste après.", court: "Loin des tanks ; soignez le vôtre"}
+      dps: {long: "Brise-nuage (Cloudsplitter) de MR frappe chacun des trois tanks, avec un cercle autour de lui. Restez loin d'eux.", court: "Loin des tanks"}
+
+  ark-meikyo:
+    titre: "La glace, l'œil, puis la fleur"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tous: {long: "Meikyô Shisui de GK enchaîne quatre dangers. 1. Des lignes de glace croisées : tenez-vous dans un carré libre, puis passez là où elles viennent de frapper, car une seconde grille suit. 2. En même temps, tournez le dos à l'orbe marqué d'un œil, sinon vous êtes changé en pierre. 3. Une fleur rose grandit : éloignez-vous. 4. Six éventails partent de l'orbe : glissez-vous entre deux, et courez à la fleur. Elle est redevenue petite et c'est le seul endroit sûr.", court: "Grille, dos à l'œil, puis à la fleur"}
+
+  ark-meteore:
+    titre: "Coupez Météore"
+    quand: "Message à l'écran"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "TT prépare Météore (Meteor), annoncé par un message à l'écran. Il faut l'interrompre avec Interjection (Interject). D'après un guide, cela marche même si TT n'est pas l'ennemi de votre équipe, et Météore tue tout le raid s'il aboutit.", court: "Interjection sur TT"}
+      soin: {long: "TT prépare Météore (Meteor), annoncé par un message à l'écran. Un tank ou un tireur doit l'interrompre. S'il aboutit, tout le raid prend d'énormes dégâts, mortels d'après un guide.", court: "Un tank ou un tireur le coupe"}
+      dps: {long: "TT prépare Météore (Meteor), annoncé par un message à l'écran. Les tireurs (barde, machiniste, danseur) doivent l'interrompre avec Écorche-tête (Head Graze), à défaut d'un tank. D'après un guide, cela marche même si TT n'est pas l'ennemi de votre équipe, et Météore tue tout le raid s'il aboutit.", court: "Tireur : Écorche-tête sur TT"}
+
+  ark-spirale:
+    titre: "Les éventails qui tournent"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 120, ouverture: 30, rayon: 30}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 30, rayon: 30}
+      surs:
+        - {x: 43.5, y: 41, r: 3}
+      fleches: [[56, 24, 68, 31]]
+    consignes:
+      tous: {long: "Tourbillon de dégâts (Havoc Spiral) : MR se place au centre et trois éventails vont tourner dans le sens des flèches. Mettez-vous juste derrière l'un d'eux et suivez-le, en restant près du centre. À la fin, Charge en spirale (Spiral Finish) repousse tout le monde : partez du centre pour ne pas finir dans le bord dangereux, ou annulez la poussée avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). (Schéma : sens des aiguilles d'une montre, par exemple.)", court: "Suivez l'éventail, près du centre"}
+
+  ark-dragon:
+    titre: "Trois regroupements, un par équipe"
+    quand: "Avant la fin de cette partie"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "Chute du dragon (Dragonfall) de GK vise un soigneur de chaque équipe. Regroupez-vous sur celui de la vôtre pour partager le coup, loin des deux autres équipes : d'après le wiki, deux coups reçus tuent.", court: "Sur votre soigneur, loin des autres"}
+      soin: {long: "Chute du dragon (Dragonfall) de GK vise un soigneur de chaque équipe. Si c'est vous, ne bougez plus et laissez votre équipe venir ; sinon, rejoignez votre collègue. Restez loin des deux autres équipes : d'après le wiki, deux coups reçus tuent.", court: "Votre équipe sur vous, loin des autres"}
+      dps: {long: "Chute du dragon (Dragonfall) de GK vise un soigneur de chaque équipe. Regroupez-vous sur celui de la vôtre pour partager le coup, loin des deux autres équipes : d'après le wiki, deux coups reçus tuent.", court: "Sur votre soigneur, loin des autres"}
+
+  ark-guillotine:
+    titre: "Derrière TT, quatre coups"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    schema:
+      boss: {x: 50, y: 68}
+      dangers:
+        - {forme: cone, x: 50, y: 68, angle: 0, ouverture: 240, rayon: 48}
+      surs:
+        - {x: 50, y: 78, r: 3}
+    consignes:
+      tous: {long: "Guillotine de TT : il se place près du bord, face à l'arène, et sa zone grandit jusqu'à couvrir presque tout. Seul son dos est libre : courez-y tout de suite. Il frappe quatre fois : ne revenez devant lui qu'après le quatrième coup. (Schéma : TT au sud, par exemple.)", court: "Dans son dos jusqu'au 4e coup"}
+
+  ark-lumieres:
+    titre: "Ne marchez pas dans les lumières"
+    quand: "Quand EV et HM arrivent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "Les trois premiers s'en vont, EV et HM les remplacent. Plus de lien : tout le monde peut frapper n'importe lequel. Entaille de domination (Dominion Slash) d'EV blesse tout le raid et laisse au sol des flaques de lumière : les toucher fait mal et vous envoie en l'air.", court: "Plus de lien ; hors des flaques"}
+      soin: {long: "Les trois premiers s'en vont, EV et HM les remplacent. Entaille de domination (Dominion Slash) d'EV blesse tout le raid : soin de groupe. Elle laisse au sol des flaques de lumière : les toucher fait mal et vous envoie en l'air.", court: "Soin de groupe ; hors des flaques"}
+      dps: {long: "Les trois premiers s'en vont, EV et HM les remplacent. Plus de lien : vous pouvez frapper n'importe lequel. Entaille de domination (Dominion Slash) d'EV blesse tout le raid et laisse au sol des flaques de lumière : les toucher fait mal et vous envoie en l'air.", court: "Plus de lien ; hors des flaques"}
+
+  ark-clones:
+    titre: "Fuyez votre double"
+    quand: "Juste après les lumières"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tous: {long: "Utsusemi de HM crée quatre doubles, chacun relié à un joueur au hasard. Si c'est vous, courez et ne vous arrêtez pas : s'il vous rattrape, vous mourez. Il est lent. Évitez les flaques de lumière en chemin, et continuez tant que les doubles sont là. Si vous n'êtes pas relié, laissez passer les autres.", court: "Relié : courez jusqu'à la fin"}
+
+  ark-croix:
+    titre: "La croix"
+    quand: "Juste après les doubles"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 15, x2: 50, y2: 85, largeur: 14.6}
+        - {forme: bande, x1: 15, y1: 50, x2: 85, y2: 50, largeur: 14.6}
+      surs:
+        - {x: 34, y: 34, r: 5}
+        - {x: 66, y: 34, r: 5}
+        - {x: 34, y: 66, r: 5}
+        - {x: 66, y: 66, r: 5}
+    consignes:
+      tous: {long: "Double tranchant (Cross Reaver) de HM trace deux fines entailles en croix. Chacune s'élargit ensuite en une large bande : mettez-vous entre les branches. Si un double vous suit encore, continuez à courir. Puis Miracle (Holy) d'EV blesse tout le raid.", court: "Entre les branches de la croix"}
+
+  ark-bouclier:
+    titre: "Le bouclier, puis l'interruption"
+    quand: "Compte à rebours"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "HM prépare Mijin Gakure, trente secondes d'incantation : si elle aboutit, tout le raid meurt. EV le protège avec un bouclier. Ciblez et détruisez Ark Shield, puis coupez aussitôt HM avec Interjection (Interject). Gardez-la pour ce moment.", court: "Ark Shield, puis Interjection sur HM"}
+      soin: {long: "HM prépare Mijin Gakure, trente secondes d'incantation : si elle aboutit, tout le raid meurt. EV le protège avec un bouclier. Aidez à détruire Ark Shield ; un tank ou un tireur coupe ensuite l'incantation de HM.", court: "Aidez à détruire Ark Shield"}
+      dps: {long: "HM prépare Mijin Gakure, trente secondes d'incantation : si elle aboutit, tout le raid meurt. EV le protège avec un bouclier. Lâchez tout et détruisez Ark Shield. Dès qu'il tombe, les tireurs coupent HM avec Écorche-tête (Head Graze).", court: "Ark Shield tout de suite, puis coupez"}
+
+  ark-ravage:
+    titre: "Les charges, puis le grand cercle"
+    quand: "Au retour de MR"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tous: {long: "Ravage (Rampage) de MR dessine des lignes l'une après l'autre : il va charger le long de chacune, puis finir par un grand cercle. Tenez-vous hors des lignes ; quand les premières ont disparu, passez par là pour sortir du cercle. TT revient juste après avec Guillotine : soyez prêt à courir dans son dos.", court: "Hors des lignes, puis hors du cercle"}
+
+  ark-cinq:
+    titre: "Regroupez-les et frappez"
+    quand: "Quand les cinq sont là"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "Les cinq sont présents et tout le monde peut les frapper. Rassemblez-les. Leurs attaques reviennent mélangées, par exemple la grille de glace avec la croix, et Météore (Meteor) en même temps : gardez Interjection (Interject) pour TT, puis pour HM quand il est presque mort, d'après le wiki. Il y a trois tanks : partagez-vous la tâche.", court: "Rassemblez ; gardez Interjection"}
+      soin: {long: "Les cinq sont présents. Leurs attaques reviennent mélangées, par exemple la grille de glace avec la croix, et Météore (Meteor) en même temps. Placez-vous d'abord, soignez ensuite.", court: "Placez-vous d'abord, soignez ensuite"}
+      dps: {long: "Les cinq sont présents et tout le monde peut les frapper : servez-vous de vos attaques de zone. Leurs attaques reviennent mélangées, par exemple la grille de glace avec la croix, et Météore (Meteor) en même temps : les tireurs gardent Écorche-tête (Head Graze) pour TT, puis pour HM quand il est presque mort, d'après le wiki.", court: "Attaques de zone ; coupez Météore"}
+
+  ark-arrogance:
+    titre: "Cinq coups à partager"
+    quand: "Quand les cinq sont là"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "Arrogance incarnée (Arrogance Incarnate) d'EV vise un joueur : tout le raid se regroupe sur lui pour partager cinq coups. Dès que c'est fini, éloignez-vous du groupe : Brise-nuage (Cloudsplitter) suit souvent.", court: "Partagez, puis partez à l'écart"}
+      soin: {long: "Arrogance incarnée (Arrogance Incarnate) d'EV vise un joueur : tout le raid se regroupe sur lui pour partager cinq coups. Soignez pendant la série. Brise-nuage (Cloudsplitter), sur les trois tanks, suit souvent.", court: "Regroupez-vous, soignez la série"}
+      dps: {long: "Arrogance incarnée (Arrogance Incarnate) d'EV vise un joueur : tout le raid se regroupe sur lui pour partager cinq coups. Restez jusqu'au dernier.", court: "Regroupez-vous, cinq coups"}
+
+  ark-scission:
+    titre: "Les coups critiques de HM"
+    quand: "Vers la fin ; HM presque mort, d'après le wiki"
+    fiab: R
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-ark-angels"
+    consignes:
+      tank: {long: "HM saute au centre, lance Destro-frappes (Mighty Strikes), puis Scission critique (Critical Reaver) : plusieurs coups sur tout le raid. D'après le wiki, il la prépare ensuite une seconde fois, et celle-là tue tout le monde si personne ne l'interrompt : Interjection (Interject).", court: "Coupez Scission critique de HM"}
+      soin: {long: "HM saute au centre, lance Destro-frappes (Mighty Strikes), puis Scission critique (Critical Reaver) : plusieurs coups sur tout le raid, soignez fort. D'après le wiki, il la prépare ensuite une seconde fois, et un tank ou un tireur doit l'interrompre, sinon tout le monde meurt.", court: "Gros soin de groupe"}
+      dps: {long: "HM saute au centre, lance Destro-frappes (Mighty Strikes), puis Scission critique (Critical Reaver) : plusieurs coups sur tout le raid. D'après le wiki, il la prépare ensuite une seconde fois, et celle-là tue tout le monde si personne ne l'interrompt : Écorche-tête (Head Graze) pour les tireurs. Achevez HM vite.", court: "Achevez HM ; tireur : coupez-le"}
+
+  # --- Dernier boss
+  fin-entaille:
+    titre: "Deux coups d'épée à retenir"
+    quand: "Dès le début, souvent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 225, rayon: 36}
+      surs:
+        - {x: 34, y: 50, r: 4}
+      fleches: [[38, 60, 62, 60]]
+    consignes:
+      tous: {long: "Giga-entaille (Giga Slash) : deux épées fantômes montrent, l'une après l'autre, les deux côtés qu'il va frapper. Retenez l'ordre. Il frappe d'abord très large d'un côté, puis plus large encore de l'autre. Tenez-vous tout près de lui, à sa gauche ou à sa droite, à l'opposé du premier coup, puis traversez aussitôt. Être touché fait saigner : il faut être soigné vite. Le bord de l'arène est dangereux pendant tout le combat. (Schéma : premier coup vers l'est, par exemple.)", court: "À l'opposé du 1er, puis traversez"}
+
+  fin-fracas:
+    titre: "Les quatre lignes qui s'écartent"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tous: {long: "Fracas dans l'ombre (Umbra Smash) : quatre lignes partent de lui, l'une après l'autre, une par côté. Chacune, après avoir frappé, se dédouble en deux vagues qui s'éloignent à gauche et à droite. Restez vers le milieu, à côté de la première ligne, et entrez là où elle vient de frapper.", court: "Près du milieu, là où ça a frappé"}
+
+  fin-implosion:
+    titre: "La main au gros orbe"
+    quand: "Souvent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 36}
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+      surs:
+        - {x: 27, y: 50, r: 7}
+    consignes:
+      tous: {long: "Implosion : il tient un orbe dans chaque main, et l'un des deux grossit. Toute la moitié de l'arène de ce côté-là va être frappée, ainsi qu'un cercle autour de lui. Allez du côté du petit orbe, hors du cercle. Regardez ses mains, pas le sol : d'après un guide, la grande zone se dessine trop tard. (Schéma : gros orbe à l'est, par exemple.)", court: "Côté du petit orbe, hors du cercle"}
+
+  fin-pointes:
+    titre: "Là où les pointes regardent, ça frappe"
+    quand: "Quand le sol change"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    schema:
+      dangers:
+        - {forme: cercle, x: 36, y: 36, r: 9.8}
+        - {forme: cercle, x: 64, y: 36, r: 9.8}
+        - {forme: cercle, x: 64, y: 64, r: 9.8}
+        - {forme: cercle, x: 36, y: 64, r: 9.8}
+      surs:
+        - {x: 50, y: 36, r: 2.5}
+        - {x: 64, y: 50, r: 2.5}
+        - {x: 50, y: 64, r: 2.5}
+        - {x: 36, y: 50, r: 2.5}
+    consignes:
+      tous: {long: "Fureur sonique (Chthonic Fury) blesse tout le raid et ne laisse que quatre ronds reliés par d'étroits passages ; le reste du sol est dangereux. Puis des dessins hérissés de pointes apparaissent, autour des ronds ou en un grand carré. Une seule règle : ce que les pointes regardent va être frappé. Pointes vers l'intérieur des ronds : allez sur un passage. Pointes vers l'extérieur : restez dans un rond, à l'intérieur du dessin, plus petit que le rond d'après un guide. Pour le carré : pointes vers l'intérieur, sortez-en ; vers l'extérieur, restez dedans. Plus tard, les deux dessins arrivent ensemble : cherchez l'endroit qu'aucune pointe ne regarde. (Schéma : pointes vers l'intérieur des ronds ; le sol hors des ronds et des passages, non dessiné, reste dangereux.)", court: "Jamais du côté que visent les pointes"}
+
+  fin-poussee:
+    titre: "Poussé d'un rond à l'autre"
+    quand: "Sur les quatre ronds"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tous: {long: "Rafale nova (Dark Nebula) : une ligne violette apparaît et va repousser tout le monde de part et d'autre. Collez-vous à elle, dans un rond, du côté où un passage mène à un autre rond : vous y serez poussé sans toucher le sol dangereux. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée. Implosion suit : regardez ses mains.", court: "Collé à la ligne, face à un passage"}
+
+  fin-agonie:
+    titre: "Tous ensemble pour partager"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tank: {long: "Écho d'agonie (Echoes of Agony) vise un joueur : tout le raid se regroupe sur lui pour partager cinq coups, sept dans la seconde partie. Restez jusqu'au dernier.", court: "Regroupez-vous jusqu'au dernier coup"}
+      soin: {long: "Écho d'agonie (Echoes of Agony) vise un joueur : tout le raid se regroupe sur lui pour partager cinq coups, sept dans la seconde partie. Soignez pendant toute la série.", court: "Regroupez-vous, soignez la série"}
+      dps: {long: "Écho d'agonie (Echoes of Agony) vise un joueur : tout le raid se regroupe sur lui pour partager cinq coups, sept dans la seconde partie. Restez jusqu'au dernier.", court: "Regroupez-vous jusqu'au dernier coup"}
+
+  fin-compte:
+    titre: "Le compte à rebours"
+    quand: "Au début de la seconde partie"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tank: {long: "Après Crépuscule (Nightfall), un compte à rebours s'affiche : à zéro, Fracas de tera (Tera Slash) frappe très fort tout le raid, sans qu'on puisse l'éviter. Lancez vos protections de groupe dans les dernières secondes.", court: "Protections de groupe juste avant zéro"}
+      soin: {long: "Après Crépuscule (Nightfall), un compte à rebours s'affiche : à zéro, Fracas de tera (Tera Slash) frappe très fort tout le raid, sans qu'on puisse l'éviter. Tout le monde au maximum et sous bouclier avant zéro, puis gros soin. D'après le wiki, un joueur peu équipé et sans protection peut en mourir.", court: "Boucliers avant zéro, gros soin après"}
+      dps: {long: "Après Crépuscule (Nightfall), un compte à rebours s'affiche : à zéro, Fracas de tera (Tera Slash) frappe très fort tout le raid, sans qu'on puisse l'éviter. Si votre job réduit les dégâts du groupe, c'est le moment.", court: "Réduisez les dégâts si vous pouvez"}
+
+  fin-trois:
+    titre: "Trois coups d'épée au lieu de deux"
+    quand: "Seconde partie, souvent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tous: {long: "Giga-entaille crépusculaire (Giga Slash: Nightfall) : comme avant, un côté puis l'autre, mais un troisième coup suit, devant lui ou derrière lui, sur un peu plus de la moitié de l'arène. Retenez les trois épées fantômes dans l'ordre. Restez tout près de lui, pour n'avoir qu'un pas à faire à chaque fois.", court: "Côté, autre côté, puis face ou dos"}
+
+  fin-doubles:
+    titre: "Lui d'abord, son double ensuite"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tous: {long: "Alter ego fait apparaître deux doubles qui imitent ses attaques et qu'on ne peut pas frapper. Tout s'enchaîne : ses trois coups d'épée, puis les deux coups d'un double, puis son Implosion, puis celle d'un double. Pendant que vous évitez une attaque, regardez déjà la suivante : l'épée fantôme du double, puis les mains du boss, puis celles du double. Si vous êtes perdu, suivez le groupe.", court: "3 coups, 2 coups, ses mains, le double"}
+
+  fin-rage:
+    titre: "Les lignes sur les tanks, puis les cercles"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tank: {long: "Rage débridée (Unbridled Rage) : une ligne frappe chacun des trois tanks. Écartez-vous les uns des autres et tournez la ligne loin du groupe, avec une action défensive.", court: "Ligne loin du groupe, défense"}
+      soin: {long: "Rage débridée (Unbridled Rage) : une ligne frappe chacun des trois tanks. Ne restez ni devant ni derrière un tank. Juste après, Nova noire (Dark Nova) pose un cercle sur plusieurs joueurs : écartez-vous, puis soignez.", court: "Hors des lignes, puis écartez-vous"}
+      dps: {long: "Rage débridée (Unbridled Rage) : une ligne frappe chacun des trois tanks. Ne restez ni devant ni derrière un tank. Juste après, Nova noire (Dark Nova) pose un cercle sur plusieurs joueurs : écartez-vous.", court: "Hors des lignes, puis écartez-vous"}
+
+  fin-cercles:
+    titre: "Attendre dans les derniers cercles"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tous: {long: "Cercle entravant (Binding Sigil) : trois séries de cercles roses s'allument et s'effacent, puis éclatent dans le même ordre. Inutile de tout retenir : allez là où la troisième série s'est allumée, près d'un cercle de la première. Dès que celui-ci a éclaté, courez jusqu'à son centre : d'après le wiki, aucun autre cercle ne le recouvre. Être touché vous immobilise ; un second cercle peut alors vous tuer, d'après un guide.", court: "Sur les 3es, puis au centre d'un 1er"}
+
+  fin-tours:
+    titre: "Trois tours, une par équipe"
+    quand: "Seconde partie"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tank: {long: "Frappe accablante (Damning Strikes) : trois tours où il faut partager les dégâts. D'après le wiki, un joueur par équipe est enfermé dans une bulle et poussé vers l'une d'elles : c'est normal. L'idéal est une équipe par tour : suivez la vôtre. Si une tour est presque vide, allez-y avec une action défensive ; d'après un guide, un tank bien préparé peut en tenir une seul.", court: "Votre tour, ou la plus vide"}
+      soin: {long: "Frappe accablante (Damning Strikes) : trois tours où il faut partager les dégâts. D'après le wiki, un joueur par équipe est enfermé dans une bulle et poussé vers l'une d'elles : c'est normal. L'idéal est une équipe par tour : suivez la vôtre et préparez un soin de groupe. Si une tour est presque vide, allez-y.", court: "Avec votre équipe ; soin de groupe"}
+      dps: {long: "Frappe accablante (Damning Strikes) : trois tours où il faut partager les dégâts. D'après le wiki, un joueur par équipe est enfermé dans une bulle et poussé vers l'une d'elles : c'est normal. L'idéal est une équipe par tour : suivez la vôtre. Si une tour est presque vide, allez-y.", court: "Votre tour, ou la plus vide"}
+
+  fin-ronde:
+    titre: "La ronde des quatre poussées"
+    quand: "Quand les ronds reviennent"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    schema:
+      fleches: [[36, 60, 36, 41], [40, 36, 59, 36], [64, 40, 64, 59], [60, 64, 41, 64]]
+    consignes:
+      tous: {long: "Le sol se réduit de nouveau aux quatre ronds, et Rafale nova (Dark Nebula) trace quatre lignes l'une après l'autre, en tournant dans un sens. Collez-vous à la première, du côté qui vous pousse vers la deuxième, et ainsi de suite ; un guide conseille un petit pas par-dessus la ligne à chaque arrivée. Pendant ce temps, le boss prépare ses trois coups d'épée sur le dernier rond : retenez-les en chemin. Ensuite, les pointes reviennent et plusieurs joueurs portent un cercle : écartez-vous. (Schéma : sens des aiguilles d'une montre, par exemple.)", court: "De ligne en ligne, dans le même sens"}
+
+  fin-croix:
+    titre: "La croix, puis au centre"
+    quand: "Quand le sol redevient normal"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    schema:
+      dangers:
+        - {forme: bande, x1: 25, y1: 25, x2: 75, y2: 75, largeur: 12.2}
+        - {forme: bande, x1: 75, y1: 25, x2: 25, y2: 75, largeur: 12.2}
+      surs:
+        - {x: 50, y: 34, r: 4}
+      fleches: [[50, 39, 50, 48]]
+    consignes:
+      tous: {long: "Fracas dans l'ombre (Umbra Smash) revient : évitez ses quatre lignes comme avant. Puis deux doubles tirent chacun une ligne qui traverse l'arène, en croix, de biais. Attendez entre deux branches, près du centre. Dès que la croix a frappé, entrez au centre : les vagues s'en éloignent. Ses coups d'épée suivent, regardez-les depuis là.", court: "Entre deux branches, puis au centre"}
+
+  fin-arc:
+    titre: "Le long chargement"
+    quand: "Après la croix"
+    fiab: V
+    source: "sources/game/instances-jeuno-premiere-perambulation.md#jeuno-dernier-boss"
+    consignes:
+      tank: {long: "Arc fatal (Doom Arc), longue incantation : gros dégâts sur tout le raid, puis un saignement. Protections de groupe. D'après le wiki, le boss frappe ensuite plus fort ; les attaques de la seconde partie recommencent jusqu'à sa défaite.", court: "Protections de groupe"}
+      soin: {long: "Arc fatal (Doom Arc), longue incantation : gros dégâts sur tout le raid, puis un saignement. Boucliers avant, gros soin après, et continuez à soigner tant que dure le saignement. D'après le wiki, le boss frappe ensuite plus fort.", court: "Boucliers, puis soignez longtemps"}
+      dps: {long: "Arc fatal (Doom Arc), longue incantation : gros dégâts sur tout le raid, puis un saignement. Si votre job réduit les dégâts du groupe, c'est le moment. D'après le wiki, le boss frappe ensuite plus fort : finissez vite.", court: "Réduisez les dégâts, finissez vite"}
