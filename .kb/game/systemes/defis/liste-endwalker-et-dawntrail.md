@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour", "game.instances.defi-niveau-100-patch-7-3.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour", "game.instances.anticreation.carrefour", "game.instances.defi-niveau-100-patch-7-3.carrefour"]
 ---
 
 Liste des défis d'Endwalker (niveaux 83 à 90) et de Dawntrail (niveaux 93 à 100), patch 7.58. Les noms marqués `SPOILER` révèlent des éléments d'intrigue : ne pas les lire avant d'avoir fini l'épopée correspondante.
@@ -70,6 +70,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 
 - Au niveau 100 la mission aléatoire « défis » prend les défis normaux de Dawntrail (voir [[game.systemes.roulettes.liste-des-roulettes]]).
 - Défi irréel : Le domaine de Shinryu (irréel), IL 690 : un seul irréel est disponible à la fois ; il s'ouvre via le mini-jeu Touché-tourné (*Faux Hollows*) `[R]`.
+- Guide sur le site : [[game.instances.anticreation.carrefour]] (normal et extrême, `SPOILER` par son nom).
 - Guide sur le site : [[game.instances.defi-niveau-100-patch-7-3.carrefour]] (défi du patch 7.3, normal et extrême, `SPOILER` par son nom).
 - Evercold (8.0) ajoutera de nouveaux défis ; cette note sera à revoir `[R]`.
 
