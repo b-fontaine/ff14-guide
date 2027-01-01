@@ -28,7 +28,7 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 | Le Prisme de l'Aitia — The Aitiascope | 89 | 520 / 550 | gain de niveaux | épopée (scénario principal) |
 | L'Issue aux Impasses — The Dead Ends `SPOILER` | 90 | 540 / 570 | donjons avancés | épopée (scénario principal) |
 | Risette-sur-lune — Smileton | 90 | 540 / 600 | donjons avancés | optionnel : « La face cachée de la lune » (Cutting the Cheese), Loporrite tout affolé, Vieille Sharlayan |
-| Rêve électrique de Stigma-4 — The Stigma Dreamscape | 90 | 540 / 600 | donjons avancés | optionnel : « Les Omicrons rêvent-ils de moutons électriques ? » (Where No Loporrit Has Gone Before), Jammingway, Vieille Sharlayan |
+| Rêve électrique de Stigma-4 — The Stigma Dreamscape | 90 | 540 / 600 | donjons avancés | optionnel : quête à Vieille Sharlayan après la fin de l'épopée 6.0 (non nommée, elle dévoile l'histoire) |
 | Le legs d'Alzadaal — Alzadaal's Legacy `SPOILER` | 90 | 560 / 600 | donjons avancés | épopée (scénario principal) |
 | Le Château de Troïa — The Fell Court of Troia `SPOILER` | 90 | 575 / 630 | donjons avancés | épopée (scénario principal) |
 | Lapis Manalis | 90 | 590 / 630 | donjons avancés | épopée (scénario principal) |

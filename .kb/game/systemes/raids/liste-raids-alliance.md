@@ -65,7 +65,7 @@ Quête de départ : « Rencontre en noir et blanc » (*Word about Komra*), Nain 
 | Domaine divin - Euphrosyne (*Euphrosyne*) | 90 | 595 |
 | Domaine divin - Thalie (*Thaleia*) | 90 | 625 |
 
-Quête de départ : « Le monde chimérique » (*A Mission in Mor Dhona*), membre des Élèves de Baldesion (*Fresh-faced Student*), Vieille Sharlayan (*Old Sharlayan*) X:9.1 Y:11.5 `[V]`, puis « Divins démêlés » (*The Realm of the Gods*), G'raha Tia, Omphalos (*The Omphalos*) X:6.2 Y:6.3 `[O]` `[V]` ; IL 565 et niveau 90.
+Quête de départ : « Le monde chimérique » (*A Mission in Mor Dhona*), membre des Élèves de Baldesion (*Fresh-faced Student*), Vieille Sharlayan (*Old Sharlayan*) X:9.1 Y:11.5 `[V]`, puis « Divins démêlés » (*The Realm of the Gods*), à l'Omphalos (*The Omphalos*) X:6.2 Y:6.3 `[O]` `[V]` ; IL 565 et niveau 90.
 
 Guide du premier raid : [[game.instances.domaine-divin-aglae.carrefour]]. Guide du deuxième raid : [[game.instances.domaine-divin-euphrosyne.carrefour]]. Guide du troisième raid : [[game.instances.domaine-divin-thalie.carrefour]].
 

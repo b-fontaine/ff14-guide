@@ -27,7 +27,7 @@ Domaine divin - Aglaé (*Aglaia*) est le premier raid en alliance de la série L
 
 - Niveau 90, IL moyen 565 au moins, équipement ramené à 660 au plus ; 24 joueurs en trois équipes de 8 (1 tank, 2 soigneurs, 5 DPS chacune) ; 120 minutes `[O]`.
 - Déblocage, en deux quêtes `[O]` : « Le monde chimérique » (*A Mission in Mor Dhona*), donnée par un membre des Élèves de Baldesion à Vieille Sharlayan X:9.1 Y:11.5, puis « Divins démêlés » (*The Realm of the Gods*), à prendre à Omphalos, où la première vous mène.
-- Condition : avoir fini l'épopée de base d'Endwalker, puis le donjon Le legs d'Alzadaal (*Alzadaal's Legacy*, patch 6.1) et la quête d'épopée qui le suit `[O]`.
+- Condition : avoir fini l'épopée de base d'Endwalker, puis le donjon de niveau 90 du patch 6.1 et la quête d'épopée qui le suit `[O]`.
 - Il ouvre la série : il faut le finir pour accéder aux deux raids suivants `[O]`.
 - Combats, dans l'ordre : Byregot ; l'émissaire de Rhalgr ; Rhalgr ; le lion et la lionne d'Aglaé ; Azeyma ; Nald'thal `[O]` `[V]`.
 - Aucune tâche ne dépend de la lettre de votre équipe. Contre Nald'thal, un lien montre à chaque équipe le réceptacle d'âme à détruire `[V]`.
