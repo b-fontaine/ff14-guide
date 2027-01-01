@@ -1,0 +1,418 @@
+# L'île de Haam : donjon d'épopée de niveau 90 (IL 605), Endwalker (patch 6.4), une seule version.
+# Sources : sources/game/instances-ile-de-haam.md (haam-noms, haam-normal).
+# Six guides lus (Gamer Escape, Console Games Wiki, Thonky, Icy Veins, Game8, PCGamesN) et les formes d'attaques des
+# données du jeu. Aucune note officielle de 6.41 à 7.58 ne signale de changement de ces combats.
+# Pas de spoiler : titre et boss restent en clair. Les notes officielles 6.4 ne masquent pas le titre ; les trois boss sont
+# des bêtes sauvages sans rôle dans l'histoire, nommées par la page officielle de la mission. Choix signalé dans la PR.
+# Le déblocage est un texte, sans `quete: 70272` : la page afficherait le PNJ et le lieu de la quête, qui dévoilent des
+# éléments de l'histoire ; les notes officielles masquent d'ailleurs la quête (« ??? »).
+# Trois cartes (k5d2/01 à 03, SizeFactor 200), une par partie ; le jeu ne rattache à la mission que la première. Limite du
+# format : un seul trajet, sur une seule carte. La troisième est retenue (`carte`) : la plus longue, avec le dernier boss.
+# Tracé posé à l'œil sur la carte, qui ne montre qu'un chemin.
+# Salles : les objectifs du jeu les nomment (cirque glacé, caverne de Cap-cyan, bassin éthéré) et les cartes portent ces noms.
+# Schémas indicatifs, en % du recadrage (cote 8 : un yalm vaut environ 1,2 %). La taille des zones suit les données du jeu ;
+# leur place et leur nombre ne viennent d'aucune source, sauf mention dans les sources.
+brouillon: true
+slug: ile-de-haam
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 822
+    renforts: true
+    carte: "k5d2/03"
+    deblocage:
+      - {texte: "Suivez l'épopée (l'histoire principale) après la fin d'Endwalker : le donjon s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.4. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-ile-de-haam.md#haam-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 605 pour s'inscrire. Au-dessus du niveau 90, vous y êtes ramené, et votre équipement est plafonné au niveau d'objet 660.", fiab: O, source: "sources/game/instances-ile-de-haam.md#haam-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-ile-de-haam.md#haam-normal"}
+    trajet:
+      points:
+        - [44.5, 70.4]   # 0 départ de cette carte
+        - [45.0, 67.8]
+        - [45.8, 66.5]
+        - [47.6, 65.5]
+        - [49.2, 63.1]
+        - [50.5, 61.1]
+        - [52.8, 58.5]
+        - [54.9, 56.2]
+        - [55.4, 54.6]
+        - [53.6, 52.3]
+        - [51.5, 49.7]
+        - [49.9, 48.1]
+        - [49.4, 45.5]
+        - [50.2, 39.3]
+        - [51.2, 34.4]
+        - [51.9, 31.1]   # 15 Bassin éthéré : octomammouth
+      consignes:
+        tous: "Le donjon a trois parties, chacune avec sa carte et son boss. Ce plan montre la troisième, avec le dernier boss. Avant elle, vous traversez une banquise jusqu'au premier boss, puis l'île jusqu'à une caverne où attend le deuxième. Les ennemis ordinaires sont peu dangereux d'après un guide : sortez de leurs cônes, de leurs cercles et de leurs lignes."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite."
+        soin: "D'après un guide, les cercles et les cônes des ennemis ordinaires visent un joueur au hasard, pas toujours le tank : gardez un œil sur tout le groupe."
+        dps: "D'après un guide, les cercles et les cônes des ennemis ordinaires visent un joueur au hasard : soyez prêt à bouger."
+      fiab: R
+      source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    boss:
+      - id: lyngbakr
+        nom: {fr: "Lyngbakr", en: "Lyngbakr"}
+        # Cirque glacé : salle ronde, centre 54.5, 34.7, rayon 1.9 de l'image k5d2/01 (24 % du recadrage).
+        salle: {x: 54.5, y: 34.7, cote: 8, carte: "k5d2/01"}
+        phases: [lyng-echo, lyng-souffle, lyng-petites, lyng-grandes, lyng-maree, lyng-melange, lyng-bloup]
+      - id: arkas
+        nom: {fr: "Arkas", en: "Arkas"}
+        # Caverne de Cap-cyan : salle ronde, centre 63.4, 28.5, rayon 1.4 de l'image k5d2/02 (18 % du recadrage).
+        salle: {x: 63.4, y: 28.5, cote: 8, carte: "k5d2/02"}
+        phases: [arkas-cri, arkas-bond, arkas-griffe, arkas-tourne, arkas-ravage, arkas-partage, arkas-eruption]
+      - id: octomammouth
+        nom: {fr: "octomammouth", en: "Octomammoth"}
+        # Bassin éthéré : cinq plateformes rondes en arc, à 25 yalms du boss. Recadrage : boss en 50, 35.4 ;
+        # plateformes (rayon 9) en 19.5/35.4, 28.4/57, 50/66, 71.6/57 et 80.5/35.4.
+        salle: {x: 51.9, y: 29.8, cote: 8}
+        point: 15
+        phases: [octo-vague, octo-fauche, octo-regard, octo-crachat, octo-souffle, octo-cristaux, octo-double, octo-gouttes]
+
+phases:
+  # --- Lyngbakr
+  lyng-echo:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    consignes:
+      tank: {long: "Écho sinistre (Upsweep) blesse tout le groupe et ne s'évite pas. S'il y a de la glace dans la salle, il la fait aussi exploser : voyez les phases suivantes.", court: "Coup de groupe"}
+      soin: {long: "Écho sinistre (Upsweep) blesse tout le groupe et ne s'évite pas : soignez tout le monde. S'il y a de la glace dans la salle, il la fait aussi exploser : voyez les phases suivantes.", court: "Coup de groupe : soignez"}
+      dps: {long: "Écho sinistre (Upsweep) blesse tout le groupe et ne s'évite pas. S'il y a de la glace dans la salle, il la fait aussi exploser : voyez les phases suivantes.", court: "Coup de groupe"}
+
+  lyng-souffle:
+    titre: "Le souffle sur une moitié de la salle"
+    quand: "Régulièrement, souvent juste après les explosions de glace"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 180, rayon: 25}
+      surs: [{x: 50, y: 61, r: 6}]
+      fleches: [[38, 44, 40, 57], [62, 44, 60, 57]]
+      roles: {tank: [[50, 56]], soin: [[50, 67]], dps: [[43, 62], [57, 62]]}
+    consignes:
+      tous: {long: "Souffle supratidal (Tidal Breath) : le boss se tourne, vers un joueur au hasard d'après un guide, et balaie toute la moitié de la salle qui est devant lui. Regardez où il se tourne et passez derrière lui.", court: "Passez derrière le boss"}
+
+  lyng-petites:
+    titre: "Les petits blocs de glace"
+    quand: "Après la première Charge physique"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 42, r: 9.8}
+        - {forme: cercle, x: 62, y: 36, r: 9.8}
+        - {forme: cercle, x: 56, y: 66, r: 9.8}
+      objets: [{x: 36, y: 42, etiquette: "glace"}, {x: 62, y: 36, etiquette: "glace"}, {x: 56, y: 66, etiquette: "glace"}]
+      surs: [{x: 39, y: 60, r: 5}, {x: 67, y: 52, r: 5}]
+      roles: {tank: [[64, 52]], soin: [[38, 63]], dps: [[41, 58], [69, 54]]}
+    consignes:
+      tank: {long: "Charge physique (Body Slam) blesse le groupe et fait sortir des blocs de glace du sol. Écho sinistre (Upsweep) suit : la glace vibre, puis chaque bloc explose dans un cercle plus grand que lui. Tenez-vous loin des blocs.", court: "Loin des blocs de glace"}
+      soin: {long: "Charge physique (Body Slam) blesse le groupe et fait sortir des blocs de glace du sol. Écho sinistre (Upsweep) suit, avec des dégâts sur tous : la glace vibre, puis chaque bloc explose dans un cercle plus grand que lui. Tenez-vous loin des blocs et soignez le groupe.", court: "Loin de la glace, puis soignez"}
+      dps: {long: "Charge physique (Body Slam) blesse le groupe et fait sortir des blocs de glace du sol. Écho sinistre (Upsweep) suit : la glace vibre, puis chaque bloc explose dans un cercle plus grand que lui. Tenez-vous loin des blocs.", court: "Loin des blocs de glace"}
+
+  lyng-grandes:
+    titre: "Les grands blocs de glace"
+    quand: "À la deuxième Charge physique"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 42, r: 18.3}
+        - {forme: cercle, x: 60, y: 60, r: 18.3}
+      objets: [{x: 36, y: 42, etiquette: "grand bloc"}, {x: 60, y: 60, etiquette: "grand bloc"}]
+      surs: [{x: 61, y: 34, r: 5}]
+      roles: {tank: [[58, 35]], soin: [[65, 36]], dps: [[61, 30], [62, 38]]}
+    consignes:
+      tous: {long: "Même enchaînement, mais les blocs sont plus hauts et leurs explosions bien plus larges. Dès que la glace sort du sol, allez le plus loin possible de tous les blocs, sans attendre l'incantation d'Écho sinistre (Upsweep).", court: "Le plus loin possible des blocs"}
+
+  lyng-maree:
+    titre: "Écartez-vous, puis regroupez-vous"
+    quand: "Pendant que les grands blocs explosent, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 36, r: 6}
+        - {forme: cercle, x: 36, y: 52, r: 6}
+        - {forme: cercle, x: 64, y: 52, r: 6}
+        - {forme: cercle, x: 50, y: 66, r: 6}
+      roles: {tank: [[50, 36]], soin: [[50, 66]], dps: [[36, 52], [64, 52]]}
+    consignes:
+      tank: {long: "Marée montante (Floodstide) : chacun porte un cercle qui le suit ; écartez-vous les uns des autres. Aussitôt après, Déferlement soudain (Tidalspout) marque un seul joueur : rejoignez-le tous pour partager le coup. D'après un guide, Souffle supratidal (Tidal Breath) vient juste après : filez derrière le boss.", court: "Écartez-vous, puis tous ensemble"}
+      soin: {long: "Marée montante (Floodstide) : chacun porte un cercle qui le suit ; écartez-vous les uns des autres. Aussitôt après, Déferlement soudain (Tidalspout) marque un seul joueur (vous, d'après un guide) : regroupez-vous tous pour partager le coup, puis soignez. D'après un guide, Souffle supratidal (Tidal Breath) vient juste après : filez derrière le boss.", court: "Écartez-vous, groupez-vous, soignez"}
+      dps: {long: "Marée montante (Floodstide) : chacun porte un cercle qui le suit ; écartez-vous les uns des autres. Aussitôt après, Déferlement soudain (Tidalspout) marque un seul joueur : rejoignez-le tous pour partager le coup. D'après un guide, Souffle supratidal (Tidal Breath) vient juste après : filez derrière le boss.", court: "Écartez-vous, puis tous ensemble"}
+
+  lyng-melange:
+    titre: "Petits et grands blocs à la fois"
+    quand: "À la troisième Charge physique, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 39, y: 38, r: 18.3}
+        - {forme: cercle, x: 58, y: 66, r: 9.8}
+      objets: [{x: 39, y: 38, etiquette: "grand bloc"}, {x: 58, y: 66, etiquette: "petit bloc"}]
+      surs: [{x: 44, y: 62, r: 4}]
+      fleches: [[45, 61, 55, 64]]
+      roles: {tank: [[46, 59]], soin: [[43, 66]], dps: [[41, 61], [46, 64]]}
+    consignes:
+      tous: {long: "Cette fois, petits et grands blocs couvrent presque toute la salle, mais les petits explosent d'abord. Repérez les grands blocs. Attendez hors des petits cercles, au plus près d'une place sans grand bloc. Dès que les petits blocs ont explosé, allez à leur place, loin des grands. Souffle supratidal (Tidal Breath) suit souvent : passez alors derrière le boss.", court: "Petits d'abord, puis prenez leur place"}
+
+  lyng-bloup:
+    titre: "Le gros coup sur le tank"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    consignes:
+      tank: {long: "Bloup sonique (Sonic Bloop) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Bloup sonique (Sonic Bloop) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Bloup sonique (Sonic Bloop) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  # --- Arkas
+  arkas-cri:
+    titre: "Le cri, puis l'anneau de foudre"
+    quand: "Dès le début, puis une seconde fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.5, r_ext: 18.5}
+      roles: {tank: [[50, 42]], soin: [[50, 59]], dps: [[42, 53], [58, 53]]}
+    consignes:
+      tank: {long: "Cri de guerre (Battle Cry) blesse tout le groupe. La seconde fois, il entoure aussi la salle de foudre : restez loin du bord, qui vous ferait perdre des PV pendant un moment.", court: "Coup de groupe ; évitez le bord"}
+      soin: {long: "Cri de guerre (Battle Cry) blesse tout le groupe : soignez. La seconde fois, il entoure aussi la salle de foudre : restez loin du bord, qui fait perdre des PV pendant un moment.", court: "Soignez ; évitez le bord"}
+      dps: {long: "Cri de guerre (Battle Cry) blesse tout le groupe. La seconde fois, il entoure aussi la salle de foudre : restez loin du bord, qui vous ferait perdre des PV pendant un moment.", court: "Coup de groupe ; évitez le bord"}
+
+  arkas-bond:
+    titre: "Le bond, puis les éclairs au sol"
+    quand: "Au début du combat, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 38, r: 12.2}
+        - {forme: bande, x1: 50, y1: 38, x2: 36, y2: 60, largeur: 5}
+        - {forme: bande, x1: 50, y1: 38, x2: 50, y2: 67, largeur: 5}
+        - {forme: bande, x1: 50, y1: 38, x2: 64, y2: 60, largeur: 5}
+      boss: {x: 50, y: 38}
+      surs: [{x: 44, y: 60, r: 3}, {x: 56, y: 60, r: 3}]
+      roles: {tank: [[56, 57]], soin: [[44, 62]], dps: [[44, 57], [56, 62]]}
+    consignes:
+      tous: {long: "Bond électrique (Lightning Leap) : un grand cercle apparaît près du bord, et le boss y saute. Éloignez-vous-en. Des éclairs courent ensuite sur le sol depuis ce point, puis frappent : placez-vous entre eux, avec de la marge, car les coups sont plus larges que les éclairs. Un second bond suit : surveillez déjà le cercle suivant.", court: "Loin du bond, puis entre les éclairs"}
+
+  arkas-griffe:
+    titre: "Le gros coup sur le tank"
+    quand: "Après les bonds, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    consignes:
+      tank: {long: "Griffe éventreuse (Ripper Claw) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Griffe éventreuse (Ripper Claw) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Griffe éventreuse (Ripper Claw) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  arkas-tourne:
+    titre: "Le cercle autour du boss, puis la croix"
+    quand: "Après Griffe éventreuse, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 12.2}
+        - {forme: bande, x1: 50, y1: 32, x2: 50, y2: 68, largeur: 9.8}
+        - {forme: bande, x1: 32, y1: 50, x2: 68, y2: 50, largeur: 9.8}
+      boss: {x: 50, y: 50}
+      surs: [{x: 60, y: 60, r: 1.8}, {x: 40, y: 60, r: 1.8}, {x: 60, y: 40, r: 1.8}, {x: 40, y: 40, r: 1.8}]
+      roles: {tank: [[40, 40]], soin: [[40, 60]], dps: [[60, 40], [60, 60]]}
+    consignes:
+      tous: {long: "Griffe tournoyante (Spinning Claw) : un cercle autour du boss ; éloignez-vous de lui. Des éclairs droits partent ensuite de ce cercle, à peu près en croix. Placez-vous entre deux éclairs, bien au milieu : le coup est nettement plus large que le trait dessiné au sol.", court: "Loin du boss, puis entre les éclairs"}
+
+  arkas-ravage:
+    titre: "Les quatre bonds dans une salle réduite"
+    quand: "Après le second Cri de guerre"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 12.5, r_ext: 18.5}
+        - {forme: cercle, x: 50, y: 39, r: 12.2}
+      boss: {x: 50, y: 39}
+      surs: [{x: 50, y: 58, r: 4}]
+      fleches: [[50, 48, 50, 54]]
+      roles: {tank: [[46, 56]], soin: [[50, 61]], dps: [[54, 56], [50, 56]]}
+    consignes:
+      tous: {long: "Ravage tonitruant (Lightning Rampage) : comme Bond électrique (Lightning Leap), mais quatre fois de suite et plus vite, alors que le bord de la salle est encore couvert de foudre. Évitez d'abord le grand cercle du bond, puis glissez-vous entre les éclairs au sol. D'après un guide, l'anneau de foudre disparaît après le dernier bond.", court: "Évitez d'abord les grands cercles"}
+
+  arkas-partage:
+    titre: "Regroupez-vous, puis partez"
+    quand: "Après les quatre bonds"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 44}
+      dangers:
+        - {forme: cercle, x: 50, y: 56, r: 12.2}
+      surs: [{x: 38, y: 42, r: 4}, {x: 62, y: 42, r: 4}]
+      fleches: [[46, 54, 40, 45], [54, 54, 60, 45]]
+      roles: {tank: [[48, 54]], soin: [[52, 54]], dps: [[48, 58], [52, 58]]}
+    consignes:
+      tank: {long: "Griffe survoltée (Lightning Claw) marque un joueur : rejoignez-le tous pour partager le coup. Il laisse de la foudre au sol à cet endroit, qui explose peu après dans un grand cercle : éloignez-vous-en tout de suite.", court: "Regroupez-vous, puis partez vite"}
+      soin: {long: "Griffe survoltée (Lightning Claw) marque un joueur : rejoignez-le tous pour partager le coup. Il laisse de la foudre au sol à cet endroit, qui explose peu après dans un grand cercle : éloignez-vous-en tout de suite, et soignez en marchant.", court: "Groupez-vous, partez, soignez"}
+      dps: {long: "Griffe survoltée (Lightning Claw) marque un joueur : rejoignez-le tous pour partager le coup. Il laisse de la foudre au sol à cet endroit, qui explose peu après dans un grand cercle : éloignez-vous-en tout de suite.", court: "Regroupez-vous, puis partez vite"}
+
+  arkas-eruption:
+    titre: "Coup de groupe et trois cercles"
+    quand: "Après le coup à partager ; le boss reprend ensuite ses attaques"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 42, y: 42, r: 7.3}
+        - {forme: cercle, x: 61, y: 46, r: 7.3}
+        - {forme: cercle, x: 47, y: 61, r: 7.3}
+      roles: {tank: [[52, 39]], soin: [[37, 53]], dps: [[57, 57], [58, 61]]}
+    consignes:
+      tank: {long: "Éruption d'éclairs (Electric Eruption) blesse tout le groupe et pose trois ronds de foudre au sol, qui explosent peu après : sortez-en.", court: "Coup de groupe ; sortez des ronds"}
+      soin: {long: "Éruption d'éclairs (Electric Eruption) blesse tout le groupe et pose trois ronds de foudre au sol, qui explosent peu après : sortez-en et soignez.", court: "Soignez ; sortez des ronds"}
+      dps: {long: "Éruption d'éclairs (Electric Eruption) blesse tout le groupe et pose trois ronds de foudre au sol, qui explosent peu après : sortez-en.", court: "Coup de groupe ; sortez des ronds"}
+
+  # --- octomammouth
+  octo-vague:
+    titre: "Cinq plateformes, et un coup de groupe"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      roles: {tank: [[50, 61]], soin: [[50, 70]], dps: [[46, 66], [54, 66]]}
+    consignes:
+      tank: {long: "On se bat sur cinq plateformes rondes, reliées par de courts passages, en arc devant le boss. Vague rugissante (Tidal Roar) blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe"}
+      soin: {long: "On se bat sur cinq plateformes rondes, reliées par de courts passages, en arc devant le boss. Vague rugissante (Tidal Roar) blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Coup de groupe : soignez"}
+      dps: {long: "On se bat sur cinq plateformes rondes, reliées par de courts passages, en arc devant le boss. Vague rugissante (Tidal Roar) blesse tout le groupe et ne s'évite pas.", court: "Coup de groupe"}
+
+  octo-fauche:
+    titre: "La plateforme sans tentacule"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: cercle, x: 19.5, y: 35.4, r: 9.5}
+        - {forme: cercle, x: 28.4, y: 57, r: 9.5}
+        - {forme: cercle, x: 50, y: 66, r: 9.5}
+        - {forme: cercle, x: 80.5, y: 35.4, r: 9.5}
+      surs: [{x: 71.6, y: 57, r: 8}]
+      fleches: [[59, 66, 66, 62]]
+      roles: {tank: [[69, 53]], soin: [[74, 61]], dps: [[68, 59], [75, 55]]}
+    consignes:
+      tous: {long: "Octofauche (Octostroke) : des tentacules sortent de l'eau par deux, devant et derrière quatre des cinq plateformes, et Fauchage (Clearout) balaie ces quatre plateformes en entier. Allez sur la cinquième, celle qui n'a aucun tentacule. Ensuite, les tentacules frappent encore plusieurs fois en ligne, avec Rossée (Wallop), à travers leur plateforme : restez sur la plateforme libre. Attention, l'anneau de la phase suivante y passe aussi.", court: "La plateforme sans tentacule"}
+
+  octo-regard:
+    titre: "L'anneau au milieu des plateformes"
+    quand: "Pendant les coups de tentacules"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: anneau, x: 50, y: 35.4, r_int: 24.4, r_ext: 31.7}
+      surs: [{x: 75, y: 60.4, r: 2.5}]
+      roles: {tank: [[72, 62.5]], soin: [[75, 60.5]], dps: [[69, 65], [77.5, 57.5]]}
+    consignes:
+      tous: {long: "Regard transperçant (Vivid Eyes) : un anneau étroit autour du boss passe par le milieu des plateformes et par les passages entre elles. Restez sur votre plateforme et mettez-vous tout devant, contre le boss, ou tout au fond, où il y a un peu plus de place.", court: "Tout devant ou tout au fond"}
+
+  octo-crachat:
+    titre: "Une bulle sur chaque plateforme"
+    quand: "Après l'anneau, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: cercle, x: 19.5, y: 35.4, r: 9.8}
+        - {forme: cercle, x: 28.4, y: 57, r: 9.8}
+        - {forme: cercle, x: 50, y: 66, r: 9.8}
+        - {forme: cercle, x: 71.6, y: 57, r: 9.8}
+        - {forme: cercle, x: 80.5, y: 35.4, r: 9.8}
+      surs: [{x: 60.9, y: 61.6, r: 2}, {x: 39.1, y: 61.6, r: 2}, {x: 76, y: 46.3, r: 2}, {x: 24, y: 46.3, r: 2}]
+    consignes:
+      tous: {long: "Crachat aqueux (Saline Spit) : une boule d'eau se pose sur chacune des cinq plateformes, puis chaque plateforme explose en entier. Mettez-vous sur un des courts passages entre deux plateformes, bien au milieu.", court: "Sur un passage entre deux plateformes"}
+
+  octo-souffle:
+    titre: "Le souffle sur une moitié de l'arc"
+    quand: "Après les bulles"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: cone, x: 50, y: 35.4, angle: 225, ouverture: 180, rayon: 42.7}
+      surs: [{x: 80.5, y: 35.4, r: 7}]
+      fleches: [[59, 66, 76, 46]]
+      roles: {tank: [[78, 32]], soin: [[83, 39]], dps: [[78, 39], [83, 32]]}
+    consignes:
+      tous: {long: "Souffle supratidal (Tidal Breath) : le boss se tourne d'un côté et balaie toute la moitié de la zone qui est devant lui. Courez vers l'autre bout de l'arc : seules les plateformes derrière ses flancs sont sûres. Partez dès le début de l'incantation et utilisez Sprint si vous êtes loin.", court: "Au bout de l'arc, dans son dos"}
+
+  octo-cristaux:
+    titre: "Les cristaux reliés au boss"
+    quand: "Après le souffle, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: cercle, x: 19.5, y: 35.4, r: 14.6}
+        - {forme: cercle, x: 50, y: 66, r: 14.6}
+        - {forme: cercle, x: 80.5, y: 35.4, r: 14.6}
+      surs: [{x: 28.4, y: 57, r: 5}, {x: 71.6, y: 57, r: 5}]
+      roles: {tank: [[70, 55]], soin: [[74, 59]], dps: [[69, 59], [28, 57]]}
+    consignes:
+      tous: {long: "Télékinésie (Telekinesis) : le boss soulève trois cristaux, derrière trois plateformes, et un lien montre la plateforme que chacun vise. Ces trois plateformes explosent, et les cercles débordent sur les passages. Allez au milieu d'une plateforme que rien ne vise ; ne restez pas sur un passage.", court: "Une plateforme que rien ne vise"}
+
+  octo-double:
+    titre: "Le souffle et les tentacules ensemble"
+    quand: "Dans la suite du combat"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: cone, x: 50, y: 35.4, angle: 225, ouverture: 180, rayon: 42.7}
+        - {forme: cone, x: 94, y: 35.4, angle: 270, ouverture: 120, rayon: 19.5}
+        - {forme: cercle, x: 71.6, y: 57, r: 9.5}
+      objets: [{x: 94, y: 35.4, etiquette: "tentacule"}]
+      surs: [{x: 72.6, y: 35.4, r: 1.8}]
+      roles: {tank: [[73, 33]], soin: [[73, 37.8]], dps: [[74.2, 31.2], [74.2, 39.6]]}
+    consignes:
+      tous: {long: "Souffle et fauche (Breathstroke) réunit les deux attaques. Regardez d'abord où le boss se tourne et courez du côté opposé. Là, en général, aucune plateforme n'est tout à fait libre : cherchez celle qui n'a qu'un seul tentacule, devant ou derrière, et collez-vous au bord opposé à ce tentacule. La place sûre est étroite.", court: "Dans son dos, loin du seul tentacule"}
+
+  octo-gouttes:
+    titre: "L'anneau, avec un cercle sur chacun"
+    quand: "Dans la suite du combat, après de nouvelles bulles"
+    fiab: V
+    source: "sources/game/instances-ile-de-haam.md#haam-normal"
+    schema:
+      boss: {x: 50, y: 35.4}
+      dangers:
+        - {forme: anneau, x: 50, y: 35.4, r_int: 24.4, r_ext: 31.7}
+        - {forme: cercle, x: 25, y: 60.4, r: 7.3}
+        - {forme: cercle, x: 50, y: 70.8, r: 7.3}
+        - {forme: cercle, x: 75, y: 60.4, r: 7.3}
+        - {forme: cercle, x: 85.4, y: 35.4, r: 7.3}
+      roles: {tank: [[50, 70.8]], soin: [[75, 60.4]], dps: [[25, 60.4], [85.4, 35.4]]}
+    consignes:
+      tank: {long: "Boule d'eau (Water Drop) : chacun porte un cercle qui le suit, pendant que Regard transperçant (Vivid Eyes) passe au milieu des plateformes. Écartez-vous, au mieux un joueur par plateforme, et tenez-vous tout devant ou tout au fond.", court: "Une plateforme chacun, hors de l'anneau"}
+      soin: {long: "Boule d'eau (Water Drop) : chacun porte un cercle qui le suit, pendant que Regard transperçant (Vivid Eyes) passe au milieu des plateformes. Écartez-vous, au mieux un joueur par plateforme, et tenez-vous tout devant ou tout au fond. Soignez ensuite.", court: "Écartez-vous, évitez l'anneau, soignez"}
+      dps: {long: "Boule d'eau (Water Drop) : chacun porte un cercle qui le suit, pendant que Regard transperçant (Vivid Eyes) passe au milieu des plateformes. Écartez-vous, au mieux un joueur par plateforme, et tenez-vous tout devant ou tout au fond.", court: "Une plateforme chacun, hors de l'anneau"}
