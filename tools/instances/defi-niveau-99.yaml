@@ -1,0 +1,736 @@
+# Défi d'épopée de niveau 99 de Dawntrail (patch 7.0), version normale et extrême.
+# Sources : sources/game/instances-defi-niveau-99.md (noms révélateurs : voir son ancre -spoiler).
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, boss non nommé. La quête de la version normale est un texte :
+# son nom, son PNJ et son lieu dévoilent l'histoire. Trois attaques (deux coups sur les tanks, un coup de groupe) sont
+# décrites sans leur nom anglais, ou sans nom du tout, pour la même raison.
+# Échelle : arène carrée de 40 unités posée sur la pointe, plateformes de 20 unités (16 cases de 5), centres à 30 unités.
+# Une unité vaut 1,4 % du recadrage ; les cinq plateformes y tiennent à leur place. La carte du jeu dessine un losange
+# plus grand que l'arène : le bord est donc redessiné en rouge. Les tracés sont des exemples : côtés, cases et couloirs
+# changent à chaque fois.
+brouillon: true
+slug: defi-niveau-99
+type: defi
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 995
+    renforts: true
+    deblocage:
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le défi s'ouvre au niveau 99, pendant une quête de l'épopée. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+      - texte: "Aucun niveau d'objet minimum n'est demandé. Un équipement meilleur que 680 est ramené à 680 pendant le combat."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+      - texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support). Un effet vous évite alors un premier K.-O. ; mais dans la deuxième partie, si vous tombez du bord, elle recommence. Ne suivez pas vos alliés les yeux fermés : certains se placent mal."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+      - texte: "Si tout le groupe est vaincu, l'essai suivant est plus facile : l'Écho (Echo) ajoute à chaque fois 10 % de points de vie, de dégâts et de soins, jusqu'à 50 %, à condition que l'essai ait duré au moins 3 minutes."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 14}
+        parties:
+          - titre: "Première partie : la grande arène"
+            phases: [normal-ouverture, normal-moities, normal-lames, normal-trainee, normal-melange]
+          - titre: "Deuxième partie : la petite plateforme"
+            phases: [normal-circuit, normal-aurore, normal-synchro, normal-passerelle, normal-demi, normal-passerelle-double, normal-devoir, normal-synchro-double]
+
+  extreme:
+    mission: 996
+    deblocage:
+      - texte: "Terminez l'épopée de Dawntrail telle qu'elle est sortie (mise à jour 7.0), au niveau 100."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+      - {quete: 70540}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Tuliyollal : il ouvre l'extrême, sans autre quête."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+      - texte: "Il faut un niveau d'objet moyen de 690 ou plus."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+      - texte: "C'est un combat difficile, d'une dizaine de minutes, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun un partenaire (un tank avec un DPS de mêlée, un soigneur avec un DPS à distance), une case fixe sur la plateforme de 16 cases, et un ordre de passage pour la ligne qui traverse l'arène."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+      - texte: "Si tout le groupe est vaincu, l'Écho (Echo) aide aussi l'essai suivant : 5 % à chaque fois, jusqu'à 25 %, à condition que l'essai ait duré au moins 3 minutes."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 14}
+        parties:
+          - titre: "L'ouverture, sur la grande arène"
+            phases: [extreme-croix, extreme-liens]
+          - titre: "La petite plateforme"
+            phases: [extreme-epees, extreme-passerelle, extreme-cases]
+          - titre: "Retour sur la grande arène"
+            phases: [extreme-grille, extreme-rangee, extreme-tourbillon]
+          - titre: "Deux plateformes"
+            phases: [extreme-coup, extreme-geantes, extreme-tornade, extreme-devoir, extreme-chaines]
+          - titre: "La fin : tout revient, en plus serré"
+            phases: [extreme-grille-fin, extreme-rangee-fin, extreme-plateforme-fin, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-ouverture:
+    titre: "Un coup pour tous, un coup pour le tank"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+      roles: {tank: [[50, 34], [60, 38]], soin: [[36, 60], [64, 60]], dps: [[40, 68], [50, 66], [60, 68], [50, 76]]}
+    consignes:
+      tank: {long: "Débordement spirituel blesse tout le groupe : protection de groupe. Un peu plus tard, un gros coup vise le tank que le boss attaque : lancez une action qui réduit les dégâts. Ne touchez jamais le bord de l'arène, bleu en jeu et rouge sur les schémas : il fait saigner.", court: "Réduisez les dégâts ; loin du bord"}
+      soin: {long: "Débordement spirituel blesse tout le groupe : soin de groupe. Un peu plus tard, un gros coup vise le tank que le boss attaque : remontez-le. Ne touchez jamais le bord de l'arène, bleu en jeu et rouge sur les schémas : il fait saigner.", court: "Soin de groupe, puis soignez le tank"}
+      dps: {long: "Débordement spirituel blesse tout le groupe, sans qu'on puisse l'éviter. Le gros coup qui vient un peu plus tard est pour le tank. Ne touchez jamais le bord de l'arène, bleu en jeu et rouge sur les schémas : il fait saigner.", court: "Restez loin du bord bleu"}
+
+  normal-moities:
+    titre: "Une moitié, puis l'autre"
+    quand: "Juste après l'ouverture, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 39.5}
+      surs: [{x: 32, y: 50, r: 9}]
+      fleches: [[40, 64, 60, 64]]
+    consignes:
+      tous: {long: "Doubles tranchants (Double-edged Swords) frappe une moitié de l'arène, devant ou derrière le boss, puis aussitôt l'autre. Regardez quel côté s'affiche en premier, restez de l'autre, tout près de la ligne du milieu, puis traversez dès que le premier coup est parti. Le schéma montre la moitié est frappée d'abord, en exemple.", court: "Près du milieu, puis traversez"}
+
+  normal-lames:
+    titre: "Des silhouettes, puis des explosions"
+    quand: "Après un deuxième coup de groupe"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cercle, x: 33, y: 42, r: 11.2}
+        - {forme: cercle, x: 62, y: 31, r: 11.2}
+        - {forme: cercle, x: 67, y: 58, r: 11.2}
+        - {forme: cercle, x: 42, y: 71, r: 11.2}
+      surs: [{x: 46, y: 30, r: 5}]
+    consignes:
+      tank: {long: "Des silhouettes jaunes apparaissent sur l'arène. Lames calamiteuses (Calamity's Edge) blesse tout le groupe : protection de groupe. Puis chaque silhouette laisse la place à un jet d'énergie qui explose en cercle. Le cercle s'affiche tard : éloignez-vous des jets sans l'attendre. Leur place sur le schéma est un exemple.", court: "Protection ; loin des jets jaunes"}
+      soin: {long: "Des silhouettes jaunes apparaissent sur l'arène. Lames calamiteuses (Calamity's Edge) blesse tout le groupe : soin de groupe. Puis chaque silhouette laisse la place à un jet d'énergie qui explose en cercle. Le cercle s'affiche tard : éloignez-vous des jets sans l'attendre. Leur place sur le schéma est un exemple.", court: "Soin ; loin des jets jaunes"}
+      dps: {long: "Des silhouettes jaunes apparaissent sur l'arène. Lames calamiteuses (Calamity's Edge) blesse tout le groupe, puis chaque silhouette laisse la place à un jet d'énergie qui explose en cercle. Le cercle s'affiche tard : éloignez-vous des jets sans l'attendre. Leur place sur le schéma est un exemple.", court: "Loin des jets jaunes"}
+
+  normal-trainee:
+    titre: "Des lignes se referment, puis s'écartent"
+    quand: "Après les explosions"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: bande, x1: 48.0, y1: 12.5, x2: 87.5, y2: 52.0, largeur: 5.6}
+        - {forme: bande, x1: 12.5, y1: 48.0, x2: 52.0, y2: 87.5, largeur: 5.6}
+        - {forme: bande, x1: 48.0, y1: 87.5, x2: 87.5, y2: 48.0, largeur: 5.6}
+        - {forme: bande, x1: 12.5, y1: 52.0, x2: 52.0, y2: 12.5, largeur: 5.6}
+      fleches: [[64.8, 35.2, 57.9, 42.1], [35.2, 64.8, 42.1, 57.9], [64.8, 64.8, 57.9, 57.9], [35.2, 35.2, 42.1, 42.1]]
+    consignes:
+      tous: {long: "Traînée vorpale (Vorpal Trail) trace une ligne le long de chaque bord. Les lignes avancent vers le centre, puis repartent vers les bords. Quand elles approchent du milieu, passez là où elles viennent de frapper ; quand elles repartent, revenez vers le centre. En même temps, le boss frappe une moitié de l'arène, puis l'autre (Doubles tranchants) : finissez du bon côté, puis changez. C'est le passage le plus délicat de cette partie.", court: "Passez derrière les lignes"}
+
+  normal-melange:
+    titre: "Explosions et moitiés à la fois"
+    quand: "À la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 39.5}
+        - {forme: cercle, x: 33, y: 42, r: 11.2}
+        - {forme: cercle, x: 42, y: 71, r: 11.2}
+        - {forme: cercle, x: 65, y: 40, r: 11.2}
+      surs: [{x: 46, y: 54, r: 4}]
+    consignes:
+      tous: {long: "Les jets d'énergie reviennent pendant que le boss frappe une moitié, puis l'autre. Trouvez une place sans jet du premier côté sûr, près du milieu, puis traversez. Ensuite une scène coupe le combat et le boss retrouve toute sa vie : c'est normal. Si le groupe échoue après cette scène, il repart de là, pas du début.", court: "Loin des jets, du côté sûr"}
+
+  normal-circuit:
+    titre: "Près ou loin : regardez ses lames"
+    quand: "Au début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cercle, x: 50, y: 50, r: 14.0}
+      surs: [{x: 50, y: 79, r: 6}]
+      fleches: [[50, 62, 50, 72]]
+    consignes:
+      tous: {long: "Avec Circuit frappeur (Smiting Circuit), des lames brillantes flottent autour du boss. Pointées vers lui, à l'intérieur de son cercle : sortez de ce cercle. Pointées vers l'extérieur : restez dans son cercle, tout contre lui. Le schéma montre le premier cas.", court: "Lames dedans : sortez ; dehors : entrez"}
+
+  normal-aurore:
+    titre: "L'arène rétrécit, des épées tombent"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 32.7, y1: 47.5, x2: 37.7, y2: 52.5, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 42.6, x2: 42.6, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 37.7, x2: 47.5, y2: 42.6, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 32.7, x2: 52.5, y2: 37.7, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 52.5, x2: 42.6, y2: 57.4, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 47.5, x2: 47.5, y2: 52.5, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 42.6, x2: 52.5, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 57.4, x2: 47.5, y2: 62.3, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 52.5, x2: 52.5, y2: 57.4, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 62.3, x2: 52.5, y2: 67.3, largeur: 7.0}
+      surs: [{x: 59.9, y: 50.0, r: 4}]
+    consignes:
+      tank: {long: "Âge de l'aurore (Dawn of an Age) blesse fort tout le groupe : protection de groupe. Seul un petit carré de 16 cases reste au centre : allez-y avant la fin de l'incantation. À partir de là, tomber du bord tue. Puis Vollok (Vollok) plante des épées sur dix cases : placez-vous sur une des six cases sans épée. Sur les schémas, les traits rouges sont le bord des plateformes.", court: "Au centre, puis case sans épée"}
+      soin: {long: "Âge de l'aurore (Dawn of an Age) blesse fort tout le groupe : soin de groupe. Seul un petit carré de 16 cases reste au centre : allez-y avant la fin de l'incantation. À partir de là, tomber du bord tue. Puis Vollok (Vollok) plante des épées sur dix cases : placez-vous sur une des six cases sans épée. Sur les schémas, les traits rouges sont le bord des plateformes.", court: "Au centre, puis case sans épée ; soin"}
+      dps: {long: "Âge de l'aurore (Dawn of an Age) blesse fort tout le groupe. Seul un petit carré de 16 cases reste au centre : allez-y avant la fin de l'incantation. À partir de là, tomber du bord tue. Puis Vollok (Vollok) plante des épées sur dix cases : placez-vous sur une des six cases sans épée. Sur les schémas, les traits rouges sont le bord des plateformes.", court: "Au centre, puis case sans épée"}
+
+  normal-synchro:
+    titre: "Copiez la plateforme voisine"
+    quand: "Après les premières épées"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 0.6, y1: 79.6, x2: 20.4, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 99.4, x2: 40.1, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 79.6, x2: 20.4, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 59.9, x2: 0.6, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 32.7, y1: 47.5, x2: 37.7, y2: 52.5, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 42.6, x2: 42.6, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 37.7, x2: 47.5, y2: 42.6, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 32.7, x2: 52.5, y2: 37.7, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 52.5, x2: 42.6, y2: 57.4, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 47.5, x2: 47.5, y2: 52.5, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 42.6, x2: 52.5, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 57.4, x2: 47.5, y2: 62.3, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 52.5, x2: 52.5, y2: 57.4, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 62.3, x2: 52.5, y2: 67.3, largeur: 7.0}
+        - {forme: bande, x1: 3.1, y1: 77.2, x2: 8.0, y2: 82.1, largeur: 7.0}
+        - {forme: bande, x1: 8.0, y1: 72.2, x2: 13.0, y2: 77.2, largeur: 7.0}
+        - {forme: bande, x1: 13.0, y1: 67.3, x2: 17.9, y2: 72.2, largeur: 7.0}
+        - {forme: bande, x1: 17.9, y1: 62.3, x2: 22.8, y2: 67.3, largeur: 7.0}
+        - {forme: bande, x1: 8.0, y1: 82.1, x2: 13.0, y2: 87.0, largeur: 7.0}
+        - {forme: bande, x1: 13.0, y1: 77.2, x2: 17.9, y2: 82.1, largeur: 7.0}
+        - {forme: bande, x1: 17.9, y1: 72.2, x2: 22.8, y2: 77.2, largeur: 7.0}
+        - {forme: bande, x1: 13.0, y1: 87.0, x2: 17.9, y2: 92.0, largeur: 7.0}
+        - {forme: bande, x1: 17.9, y1: 82.1, x2: 22.8, y2: 87.0, largeur: 7.0}
+        - {forme: bande, x1: 17.9, y1: 92.0, x2: 22.8, y2: 96.9, largeur: 7.0}
+      objets: [{x: 20.4, y: 79.6, etiquette: "épées"}]
+      surs: [{x: 59.9, y: 50.0, r: 4}]
+      fleches: [[31.2, 68.8, 38.6, 61.4]]
+    consignes:
+      tank: {long: "Récolte amère (Bitter Reaping) frappe fort les deux tanks : réduisez chacun les dégâts. Ensuite, Vollok (Vollok) plante des épées sur une des quatre plateformes voisines, et Synchronisation (Sync) fait briller cette plateforme et la vôtre : les mêmes cases vont être frappées chez vous. Imaginez la plateforme voisine qui glisse sur la vôtre, sans tourner, et prenez une case sans épée. Tournez la caméra pour bien la voir.", court: "Réduisez ; puis case vide à côté"}
+      soin: {long: "Récolte amère (Bitter Reaping) frappe fort les deux tanks : soignez-les. Ensuite, Vollok (Vollok) plante des épées sur une des quatre plateformes voisines, et Synchronisation (Sync) fait briller cette plateforme et la vôtre : les mêmes cases vont être frappées chez vous. Imaginez la plateforme voisine qui glisse sur la vôtre, sans tourner, et prenez une case sans épée. Tournez la caméra pour bien la voir.", court: "Soignez les tanks ; copiez à côté"}
+      dps: {long: "Vollok (Vollok) plante des épées sur une des quatre plateformes voisines, et Synchronisation (Sync) fait briller cette plateforme et la vôtre : les mêmes cases vont être frappées chez vous. Imaginez la plateforme voisine qui glisse sur la vôtre, sans tourner, et prenez une case sans épée. Tournez la caméra pour bien la voir.", court: "Case sans épée, comme à côté"}
+
+  normal-passerelle:
+    titre: "Suivez les liens bleus"
+    quand: "Juste après, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 0.6, y1: 79.6, x2: 20.4, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 99.4, x2: 40.1, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 79.6, x2: 20.4, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 59.9, x2: 0.6, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 3.1, y1: 82.1, x2: 22.8, y2: 62.3, largeur: 7.0}
+        - {forme: bande, x1: 13.0, y1: 92.0, x2: 32.7, y2: 72.2, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 57.4, x2: 57.4, y2: 37.7, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 67.3, x2: 67.3, y2: 47.5, largeur: 7.0}
+      surs: [{x: 40.1, y: 45.1, r: 3.2}, {x: 45.1, y: 40.1, r: 3.2}, {x: 50.0, y: 54.9, r: 3.2}, {x: 54.9, y: 50.0, r: 3.2}]
+      fleches: [[22.8, 62.3, 37.7, 57.4], [32.7, 72.2, 47.5, 67.3]]
+    consignes:
+      tous: {long: "Passerelle (Gateway) relie par des liens bleus les couloirs de votre plateforme à ceux de ses voisines. Deux épées se posent au bout de deux couloirs d'une plateforme voisine, puis traversent tout (Traque incisive, Forged Track). Elles ne continuent pas tout droit : chacune suit le lien bleu au bout de son couloir et ressort dans le couloir relié. Suivez les deux liens du regard et restez dans un autre couloir. Cela recommence depuis une autre plateforme. Le schéma est un exemple.", court: "Épée, lien bleu, couloir à éviter"}
+
+  normal-demi:
+    titre: "La bonne moitié, près ou loin"
+    quand: "Quand la grande arène revient"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 39.5}
+        - {forme: cercle, x: 50, y: 50, r: 14.0}
+      surs: [{x: 25, y: 50, r: 7}]
+    consignes:
+      tank: {long: "Actualisation (Actualize) blesse tout le groupe et rend la grande arène : protection de groupe. Demi-plénitude (Half Full) frappe la moitié de l'arène du côté de la lame levée qui brille : passez de l'autre côté. Demi-circuit (Half Circuit) y ajoute les lames flottantes : pointées vers le boss, sortez de son cercle ; vers l'extérieur, entrez-y, toujours du côté sans la lame levée. Un cercle peut aussi suivre chaque joueur (Méga Feu, Fire III) : écartez-vous les uns des autres.", court: "Côté sans lame, près ou loin"}
+      soin: {long: "Actualisation (Actualize) blesse tout le groupe et rend la grande arène : soin de groupe. Demi-plénitude (Half Full) frappe la moitié de l'arène du côté de la lame levée qui brille : passez de l'autre côté. Demi-circuit (Half Circuit) y ajoute les lames flottantes : pointées vers le boss, sortez de son cercle ; vers l'extérieur, entrez-y, toujours du côté sans la lame levée. Un cercle peut aussi suivre chaque joueur (Méga Feu, Fire III) : écartez-vous les uns des autres.", court: "Côté sans lame, près ou loin ; soin"}
+      dps: {long: "Actualisation (Actualize) blesse tout le groupe et rend la grande arène. Demi-plénitude (Half Full) frappe la moitié de l'arène du côté de la lame levée qui brille : passez de l'autre côté. Demi-circuit (Half Circuit) y ajoute les lames flottantes : pointées vers le boss, sortez de son cercle ; vers l'extérieur, entrez-y, toujours du côté sans la lame levée. Un cercle peut aussi suivre chaque joueur (Méga Feu, Fire III) : écartez-vous les uns des autres.", court: "Côté sans lame, près ou loin"}
+
+  normal-passerelle-double:
+    titre: "Quatre épées, puis quatre autres"
+    quand: "Quand l'arène rétrécit de nouveau"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 37.7, y1: 57.4, x2: 57.4, y2: 37.7, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 67.3, x2: 67.3, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 42.6, x2: 57.4, y2: 62.3, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 32.7, x2: 67.3, y2: 52.5, largeur: 7.0}
+      surs: [{x: 35.2, y: 50.0, r: 3.2}, {x: 45.1, y: 40.1, r: 3.2}, {x: 45.1, y: 59.9, r: 3.2}, {x: 54.9, y: 50.0, r: 3.2}]
+    consignes:
+      tous: {long: "Passerelle (Gateway) revient avec quatre épées : deux sur chacune de deux plateformes voisines. Un lien entre le boss et ces plateformes montre lesquelles partent. Suivez les liens bleus d'une plateforme, puis de l'autre, et prenez une case hors des quatre couloirs. Pendant ce temps, quatre autres épées se posent sur les deux plateformes restantes : regardez-les déjà et recommencez. Le schéma montre un résultat possible.", court: "Case hors des quatre couloirs"}
+
+  normal-devoir:
+    titre: "Alignez-vous pour quatre coups"
+    quand: "Après les épées"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      boss: {x: 50, y: 38}
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+      surs: [{x: 50, y: 59, r: 6}]
+      fleches: [[50, 45, 50, 53]]
+    consignes:
+      tank: {long: "Devoir d'acier (Duty's Edge) vise un joueur d'une large ligne et frappe quatre fois. Mettez-vous tous dans la ligne, serrés, pour partager les dégâts, et restez-y jusqu'au quatrième coup. Gardez-lui une protection de groupe.", court: "Serrés jusqu'au 4e coup ; protégez"}
+      soin: {long: "Devoir d'acier (Duty's Edge) vise un joueur d'une large ligne et frappe quatre fois. Mettez-vous tous dans la ligne, serrés, pour partager les dégâts, et restez-y jusqu'au quatrième coup. Soignez le groupe entre les coups.", court: "Serrés ; soignez entre les coups"}
+      dps: {long: "Devoir d'acier (Duty's Edge) vise un joueur d'une large ligne et frappe quatre fois. Mettez-vous tous dans la ligne, serrés, pour partager les dégâts, et restez-y jusqu'au quatrième coup.", court: "Serrés jusqu'au 4e coup"}
+
+  normal-synchro-double:
+    titre: "Deux plateformes à copier : un seul quart sûr"
+    quand: "Après les quatre coups, puis tout recommence"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 0.6, y1: 79.6, x2: 20.4, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 99.4, x2: 40.1, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 79.6, x2: 20.4, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 59.9, x2: 0.6, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 79.6, x2: 79.6, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 99.4, x2: 99.4, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 79.6, x2: 79.6, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 59.9, x2: 59.9, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 5.6, y1: 84.6, x2: 25.3, y2: 64.8, largeur: 14.0}
+        - {forme: bande, x1: 35.2, y1: 54.9, x2: 54.9, y2: 35.2, largeur: 14.0}
+        - {forme: bande, x1: 64.8, y1: 74.7, x2: 84.6, y2: 94.4, largeur: 14.0}
+        - {forme: bande, x1: 35.2, y1: 45.1, x2: 54.9, y2: 64.8, largeur: 14.0}
+      surs: [{x: 59.9, y: 50.0, r: 5}]
+      fleches: [[31.2, 68.8, 38.6, 61.4], [68.8, 68.8, 61.4, 61.4]]
+    consignes:
+      tous: {long: "Les épées se posent sur la moitié de deux plateformes voisines à la fois. Quand Synchronisation (Sync) les fait briller, les deux dessins frappent ensemble chez vous : il ne reste qu'un quart de la plateforme. Repérez la moitié libre de la première, puis celle de la seconde : allez là où elles se croisent. La fois suivante, le boss ajoute Demi-plénitude (Half Full) : évitez aussi le côté de la lame qui brille. Ensuite tout se répète jusqu'à la victoire.", court: "Le quart libre des deux à la fois"}
+
+  # --- version extrême
+  extreme-croix:
+    titre: "Une croix, puis un seul quart sûr"
+    quand: "Dès le début, et à la toute fin"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: bande, x1: 25, y1: 10, x2: 25, y2: 90, largeur: 50}
+        - {forme: bande, x1: 10, y1: 31.5, x2: 90, y2: 31.5, largeur: 63}
+      objets: [{x: 36, y: 50, etiquette: "épée"}]
+      surs: [{x: 59, y: 71, r: 6.5}]
+    consignes:
+      tank: {long: "Actualisation (Actualize) blesse tout le groupe : protection de groupe. D'abord Division multidirectionnelle (Multidirectional Divide) trace une croix en diagonale : sortez-en. Elle revient plus large, avec des lignes fines qui quadrillent l'arène : cherchez un carré resté sombre, là où les lignes sont espacées. Le boss incante en même temps un coup sur trois quarts de l'arène, qui part une seconde après les lignes : cherchez donc ce carré sombre directement dans le quart sûr. Demi-recul (Backward Half) : allez derrière lui, hors de son cercle, du côté où l'épée ne brille pas. Demi-avancée (Forward Half) : allez devant lui, hors de son cercle, du côté où l'épée brille, parce qu'il saute devant et se retourne. Le schéma montre un demi-recul, boss tourné vers le nord, épée à l'ouest, sans les lignes. Le bord fait saigner.", court: "Recul : dos, sombre ; avancée : brillant"}
+      soin: {long: "Actualisation (Actualize) blesse tout le groupe : soin de groupe. D'abord Division multidirectionnelle (Multidirectional Divide) trace une croix en diagonale : sortez-en. Elle revient plus large, avec des lignes fines qui quadrillent l'arène : cherchez un carré resté sombre, là où les lignes sont espacées. Le boss incante en même temps un coup sur trois quarts de l'arène, qui part une seconde après les lignes : cherchez donc ce carré sombre directement dans le quart sûr. Demi-recul (Backward Half) : allez derrière lui, hors de son cercle, du côté où l'épée ne brille pas. Demi-avancée (Forward Half) : allez devant lui, hors de son cercle, du côté où l'épée brille, parce qu'il saute devant et se retourne. Le schéma montre un demi-recul, boss tourné vers le nord, épée à l'ouest, sans les lignes. Le bord fait saigner.", court: "Recul : dos, sombre ; avancée : brillant"}
+      dps: {long: "Actualisation (Actualize) blesse tout le groupe. D'abord Division multidirectionnelle (Multidirectional Divide) trace une croix en diagonale : sortez-en. Elle revient plus large, avec des lignes fines qui quadrillent l'arène : cherchez un carré resté sombre, là où les lignes sont espacées. Le boss incante en même temps un coup sur trois quarts de l'arène, qui part une seconde après les lignes : cherchez donc ce carré sombre directement dans le quart sûr. Demi-recul (Backward Half) : allez derrière lui, hors de son cercle, du côté où l'épée ne brille pas. Demi-avancée (Forward Half) : allez devant lui, hors de son cercle, du côté où l'épée brille, parce qu'il saute devant et se retourne. Le schéma montre un demi-recul, boss tourné vers le nord, épée à l'ouest, sans les lignes. Le bord fait saigner.", court: "Recul : dos, sombre ; avancée : brillant"}
+
+  extreme-liens:
+    titre: "Les tanks prennent les deux liens"
+    quand: "Pendant la deuxième croix"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cercle, x: 29, y: 50, r: 11.2}
+        - {forme: cercle, x: 71, y: 50, r: 11.2}
+      roles: {tank: [[29, 50], [71, 50]], soin: [[45, 66], [55, 66]], dps: [[41, 74], [50, 74], [59, 74], [50, 82]]}
+    consignes:
+      tank: {long: "La croix et ses lignes reviennent. Le boss relie en même temps deux joueurs : prenez chacun un lien en passant dessus, emmenez-le loin du groupe et de l'autre tank, à l'ouest et à l'est, sur un carré sûr, et lancez une forte protection. Chaque lien finit en une grosse explosion. Âge de l'aurore (Dawn of an Age) suit : protection de groupe.", court: "Un lien chacun, loin du groupe"}
+      soin: {long: "La croix et ses lignes reviennent. Le boss relie en même temps deux joueurs : serrez-vous derrière lui pour que les tanks prennent les liens facilement, sur un carré sûr, loin d'eux. Soignez les deux tanks. Âge de l'aurore (Dawn of an Age) suit : soin de groupe.", court: "Derrière le boss ; soignez les tanks"}
+      dps: {long: "La croix et ses lignes reviennent. Le boss relie en même temps deux joueurs : serrez-vous derrière lui pour que les tanks prennent les liens facilement, sur un carré sûr, loin d'eux.", court: "Derrière le boss, loin des tanks"}
+
+  extreme-epees:
+    titre: "Deux plateformes copiées, plus une moitié"
+    quand: "Dès que l'arène rétrécit"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 0.6, y1: 79.6, x2: 20.4, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 99.4, x2: 40.1, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 79.6, x2: 20.4, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 59.9, x2: 0.6, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 79.6, x2: 79.6, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 99.4, x2: 99.4, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 79.6, x2: 79.6, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 59.9, x2: 59.9, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 3.1, y1: 77.2, x2: 8.0, y2: 82.1, largeur: 7.0}
+        - {forme: bande, x1: 32.7, y1: 77.2, x2: 37.7, y2: 82.1, largeur: 7.0}
+        - {forme: bande, x1: 17.9, y1: 72.2, x2: 22.8, y2: 77.2, largeur: 7.0}
+        - {forme: bande, x1: 17.9, y1: 82.1, x2: 22.8, y2: 87.0, largeur: 7.0}
+        - {forme: bande, x1: 82.1, y1: 67.3, x2: 87.0, y2: 72.2, largeur: 7.0}
+        - {forme: bande, x1: 67.3, y1: 72.2, x2: 72.2, y2: 77.2, largeur: 7.0}
+        - {forme: bande, x1: 87.0, y1: 82.1, x2: 92.0, y2: 87.0, largeur: 7.0}
+        - {forme: bande, x1: 72.2, y1: 87.0, x2: 77.2, y2: 92.0, largeur: 7.0}
+        - {forme: bande, x1: 32.7, y1: 47.5, x2: 37.7, y2: 52.5, largeur: 7.0}
+        - {forme: bande, x1: 62.3, y1: 47.5, x2: 67.3, y2: 52.5, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 42.6, x2: 52.5, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 47.5, y1: 52.5, x2: 52.5, y2: 57.4, largeur: 7.0}
+        - {forme: bande, x1: 52.5, y1: 37.7, x2: 57.4, y2: 42.6, largeur: 7.0}
+        - {forme: bande, x1: 37.7, y1: 42.6, x2: 42.6, y2: 47.5, largeur: 7.0}
+        - {forme: bande, x1: 57.4, y1: 52.5, x2: 62.3, y2: 57.4, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 57.4, x2: 47.5, y2: 62.3, largeur: 7.0}
+      surs: [{x: 45.1, y: 50.0, r: 3.2}, {x: 54.9, y: 50.0, r: 3.2}]
+      fleches: [[31.2, 68.8, 38.6, 61.4], [68.8, 68.8, 61.4, 61.4]]
+    consignes:
+      tous: {long: "Il ne reste que 16 cases, et tomber du bord tue. Vollok (Vollok) plante quatre épées sur chacune des quatre plateformes voisines. Synchronisation (Sync) en relie deux à la vôtre : leurs huit cases vont être frappées chez vous. Un guide donne un raccourci : si les deux plateformes reliées ont chacune deux épées au centre, la place sûre est au bord, mais pas dans un coin ; sinon, elle est au centre. Demi-plénitude (Half Full) frappe presque en même temps la moitié du côté de l'épée qui brille : prenez la case libre de l'autre côté ; si la ligne du milieu la coupe, tenez-vous dans sa moitié sûre. Cette moitié n'est pas dessinée : des deux ronds verts du schéma, un seul resterait sûr.", court: "Case libre, côté sans épée brillante"}
+
+  extreme-passerelle:
+    titre: "Liens bleus, rouges et verts"
+    quand: "Après les épées"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 0.6, y1: 79.6, x2: 20.4, y2: 99.4, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 99.4, x2: 40.1, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 79.6, x2: 20.4, y2: 59.9, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 59.9, x2: 0.6, y2: 79.6, largeur: 1}
+        - {forme: bande, x1: 0.6, y1: 20.4, x2: 20.4, y2: 40.1, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 40.1, x2: 40.1, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 20.4, x2: 20.4, y2: 0.6, largeur: 1}
+        - {forme: bande, x1: 20.4, y1: 0.6, x2: 0.6, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 37.7, y1: 57.4, x2: 57.4, y2: 37.7, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 62.3, x2: 62.3, y2: 42.6, largeur: 7.0}
+        - {forme: bande, x1: 42.6, y1: 37.7, x2: 62.3, y2: 57.4, largeur: 20.9}
+        - {forme: bande, x1: 17.9, y1: 96.9, x2: 37.7, y2: 77.2, largeur: 7.0}
+        - {forme: bande, x1: 3.1, y1: 82.1, x2: 22.8, y2: 62.3, largeur: 7.0}
+        - {forme: bande, x1: 8.0, y1: 13.0, x2: 27.8, y2: 32.7, largeur: 7.0}
+      objets: [{x: 11.0, y: 15.9, etiquette: "feu"}]
+      surs: [{x: 35.2, y: 50.0, r: 3.2}, {x: 50.0, y: 64.8, r: 3.2}]
+    consignes:
+      tous: {long: "Passerelle enchantée (Greater Gateway) relie les couloirs des plateformes. Trois épées partent : deux par des liens bleus, une par un lien rouge ou vert. Commencez par les bleus : suivez-les et évitez leurs deux couloirs. Lien rouge, le feu : le coup couvre trois couloirs, il ne reste que deux cases. Lien vert, le vent : un seul couloir, mais le souffle vous pousse sur les côtés. Annulez-le avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast), ou placez-vous pour que la poussée vous laisse sur une case sûre, pas dans le vide. Le schéma montre un lien rouge, en exemple.", court: "2 lignes bleues, 3 rouges ; vert : vent"}
+
+  extreme-cases:
+    titre: "Un joueur par case"
+    quand: "Juste après les couloirs"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+      roles: {tank: [[45.1, 40.1], [54.9, 59.9]], soin: [[35.2, 50.0], [64.8, 50.0]], dps: [[54.9, 40.1], [45.1, 59.9], [45.1, 50.0], [54.9, 50.0]]}
+    consignes:
+      tank: {long: "Un triangle jaune marque chaque joueur : Trappe de Vollok (Chasm of Vollok) va frapper la case où chacun se tient. Dès que les couloirs ont frappé, allez à la case prévue avant le combat : un joueur par case, jamais deux. Lancez une protection de groupe. Actualisation (Actualize) suit aussitôt et rend la grande arène. Les places du schéma sont un exemple.", court: "Seul sur votre case ; protégez"}
+      soin: {long: "Un triangle jaune marque chaque joueur : Trappe de Vollok (Chasm of Vollok) va frapper la case où chacun se tient. Dès que les couloirs ont frappé, allez à la case prévue avant le combat : un joueur par case, jamais deux. Remontez vite tout le monde. Actualisation (Actualize) suit aussitôt et rend la grande arène. Les places du schéma sont un exemple.", court: "Seul sur votre case ; gros soin"}
+      dps: {long: "Un triangle jaune marque chaque joueur : Trappe de Vollok (Chasm of Vollok) va frapper la case où chacun se tient. Dès que les couloirs ont frappé, allez à la case prévue avant le combat : un joueur par case, jamais deux. Actualisation (Actualize) suit aussitôt et rend la grande arène. Les places du schéma sont un exemple.", court: "Seul sur votre case"}
+
+  extreme-grille:
+    titre: "Sur l'épée, ou entre les épées"
+    quand: "Sur la grande arène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cercle, x: 50.0, y: 20.4, r: 5.6}
+        - {forme: cercle, x: 59.9, y: 30.2, r: 5.6}
+        - {forme: cercle, x: 69.8, y: 40.1, r: 5.6}
+        - {forme: cercle, x: 79.6, y: 50.0, r: 5.6}
+        - {forme: anneau, x: 20.4, y: 50.0, r_int: 4.2, r_ext: 11.2}
+        - {forme: anneau, x: 30.2, y: 59.9, r_int: 4.2, r_ext: 11.2}
+        - {forme: anneau, x: 40.1, y: 69.8, r_int: 4.2, r_ext: 11.2}
+        - {forme: anneau, x: 50.0, y: 79.6, r_int: 4.2, r_ext: 11.2}
+      surs: [{x: 30.2, y: 59.9, r: 3.2}, {x: 40.1, y: 69.8, r: 3.2}]
+      fleches: [[58.9, 41.1, 53.0, 47.0], [44.1, 55.9, 50.0, 50.0]]
+    consignes:
+      tous: {long: "Lames repoussantes (Projection of Triumph) pose seize épées en grille. Deux rangées de repères traversent l'arène, puis deux autres. Quand un repère passe sur une épée, il explose. Un anneau : placez-vous sur l'épée, au creux de l'anneau. Une boule de feu : placez-vous entre les épées. Avancez d'un cran à la fois, en regardant la rangée qui arrive. Après la troisième explosion, le boss lance Demi-recul ou Demi-avancée : évitez la quatrième, puis filez dans le quart sûr. Deux autres explosions suivent, la dernière pendant Actualisation (Actualize) : continuez à les éviter.", court: "Anneau : sur l'épée ; feu : entre"}
+
+  extreme-rangee:
+    titre: "Une ligne descend : passez un par un"
+    quand: "Après la grille d'épées"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: bande, x1: 10, y1: 15.6, x2: 90, y2: 15.6, largeur: 2}
+      fleches: [[24, 19, 24, 29], [76, 19, 76, 29]]
+      roles: {tank: [[42.4, 21.5], [57.6, 21.5]], dps: [[50, 31], [50, 40], [50, 67], [50, 76]], soin: [[50, 49], [50, 58]]}
+    consignes:
+      tank: {long: "Salve repoussante (Projection of Turmoil) marque chaque joueur, puis une ligne descend du nord au sud. Quand un joueur marqué touche la ligne, une explosion frappe tous ceux qui sont près de lui et les fragilise quelques secondes. Il faut donc toucher la ligne un par un, sans se presser. Dans une méthode courante, les deux tanks passent les premiers, ensemble mais chacun de son côté, sans se toucher : au nord, un peu à l'ouest et un peu à l'est, avec une forte protection. Ensuite, suivez la ligne dans son dos et serrez-vous sur chaque joueur qui passe, pour partager.", court: "Premiers, seuls ; puis suivez la ligne"}
+      soin: {long: "Salve repoussante (Projection of Turmoil) marque chaque joueur, puis une ligne descend du nord au sud. Quand un joueur marqué touche la ligne, une explosion frappe tous ceux qui sont près de lui et les fragilise quelques secondes. Il faut donc toucher la ligne un par un, sans se presser. Dans une méthode courante, les tanks passent d'abord, seuls. Les autres attendent en file vers le sud ; un guide met dans l'ordre deux DPS de mêlée, les soigneurs, puis les DPS à distance. À votre tour, touchez la ligne avec, près de vous, ceux qui sont déjà passés : les dégâts se partagent. Ensuite, suivez-la dans son dos. Soignez entre chaque passage.", court: "À votre tour, avec ceux déjà passés"}
+      dps: {long: "Salve repoussante (Projection of Turmoil) marque chaque joueur, puis une ligne descend du nord au sud. Quand un joueur marqué touche la ligne, une explosion frappe tous ceux qui sont près de lui et les fragilise quelques secondes. Il faut donc toucher la ligne un par un, sans se presser. Dans une méthode courante, les tanks passent d'abord, seuls. Les autres attendent en file vers le sud ; un guide met dans l'ordre deux DPS de mêlée, les soigneurs, puis les DPS à distance. À votre tour, touchez la ligne avec, près de vous, ceux qui sont déjà passés. Ensuite, suivez-la dans son dos pour partager les coups suivants.", court: "À votre tour, avec ceux déjà passés"}
+
+  extreme-tourbillon:
+    titre: "Trois coups sur le tank"
+    quand: "Juste après la ligne"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cercle, x: 50, y: 31, r: 7.0}
+      fleches: [[62, 40, 55, 35]]
+      roles: {tank: [[50, 31], [66, 43]], soin: [[43, 66], [57, 66]], dps: [[37, 73], [50, 70], [63, 73], [50, 80]]}
+    consignes:
+      tank: {long: "Tourbillon amer (Bitter Whirlwind) frappe trois fois le tank que le boss attaque, et chaque coup rend le suivant plus dur. Tenez-vous loin du groupe : le coup déborde autour de vous. Soit un tank encaisse les trois avec son action d'invincibilité, soit l'autre prend le boss après le premier coup, puis vous le reprenez après le deuxième. Âge de l'aurore (Dawn of an Age) suit : protection de groupe.", court: "Invincible, ou échangez à chaque coup"}
+      soin: {long: "Tourbillon amer (Bitter Whirlwind) frappe trois fois le tank que le boss attaque, et chaque coup rend le suivant plus dur. Restez loin des tanks et gardez vos gros soins pour eux. Âge de l'aurore (Dawn of an Age) suit : revenez au centre, soin de groupe.", court: "Gros soins sur le tank"}
+      dps: {long: "Tourbillon amer (Bitter Whirlwind) frappe trois fois le tank que le boss attaque et déborde autour de lui : restez loin des tanks. Âge de l'aurore (Dawn of an Age) suit : revenez au centre.", court: "Loin des tanks, puis au centre"}
+
+  extreme-coup:
+    titre: "Par deux : l'un est projeté en face"
+    quand: "Quand l'arène rétrécit pour la deuxième fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 20.4, x2: 79.6, y2: 40.1, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 40.1, x2: 99.4, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 20.4, x2: 79.6, y2: 0.6, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 0.6, x2: 59.9, y2: 20.4, largeur: 1}
+      fleches: [[60.4, 39.6, 68.3, 31.7]]
+      roles: {soin: [[43.6, 41.6]], tank: [[53.5, 51.5]], dps: [[47.4, 37.8], [57.3, 47.6]]}
+    consignes:
+      tous: {long: "Une seconde plateforme apparaît au nord-ouest ou au nord-est. Coup de Vollok (Drum of Vollok) marque soit les quatre DPS, soit les tanks et les soigneurs. Mettez-vous par deux avec votre partenaire, une rangée par paire. Le joueur marqué se tient derrière ; l'autre se place juste devant lui, du côté de la nouvelle plateforme, et il est projeté dessus. Le marqué reste. Le schéma montre deux des quatre paires, avec les tanks et les soigneurs marqués, en exemple.", court: "Marqué : derrière ; l'autre : devant"}
+
+  extreme-geantes:
+    titre: "Deux épées géantes, puis un joueur par case"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      boss: {x: 64.8, y: 35.2}
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 20.4, x2: 79.6, y2: 40.1, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 40.1, x2: 99.4, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 20.4, x2: 79.6, y2: 0.6, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 0.6, x2: 59.9, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 45.1, y1: 54.9, x2: 54.9, y2: 64.8, largeur: 14.0}
+        - {forme: bande, x1: 45.1, y1: 35.2, x2: 54.9, y2: 45.1, largeur: 14.0}
+        - {forme: bande, x1: 74.7, y1: 25.3, x2: 84.6, y2: 35.2, largeur: 14.0}
+        - {forme: bande, x1: 74.7, y1: 5.6, x2: 84.6, y2: 15.4, largeur: 14.0}
+      roles: {tank: [[59.9, 44.7], [65.2, 50.0]], soin: [[54.5, 50.0], [59.9, 55.3]], dps: [[64.4, 20.4], [69.8, 25.7], [69.8, 15.0], [75.1, 20.4]]}
+    consignes:
+      tous: {long: "Vollok (Vollok) plante une épée géante sur chaque plateforme. Elle couvre quatre cases, et Synchronisation (Sync) la recopie sur l'autre plateforme : il reste huit cases libres sur chacune, en deux carrés de quatre. Trappe de Vollok (Chasm of Vollok) se recopie aussi : votre case est frappée à la même place en face. Les deux groupes prennent donc des carrés différents : celui qui touche le boss, chacun de son côté, comme sur le schéma. Un joueur par case, mêlée et tanks près du boss, les autres derrière.", court: "Une case chacun, près du boss"}
+
+  extreme-tornade:
+    titre: "Une seule plateforme sûre : prenez la tornade"
+    quand: "Après les épées géantes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      boss: {x: 64.8, y: 35.2}
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 20.4, x2: 79.6, y2: 40.1, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 40.1, x2: 99.4, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 20.4, x2: 79.6, y2: 0.6, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 0.6, x2: 59.9, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 40.1, y1: 59.9, x2: 59.9, y2: 40.1, largeur: 27.9}
+        - {forme: bande, x1: 62.3, y1: 17.9, x2: 82.1, y2: 37.7, largeur: 7.0}
+        - {forme: bande, x1: 69.8, y1: 20.4, x2: 84.6, y2: 5.6, largeur: 14.0}
+      objets: [{x: 54.9, y: 54.9, etiquette: "tornade"}, {x: 74.7, y: 15.4, etiquette: "tornade"}]
+      surs: [{x: 87.5, y: 22.3, r: 5.5}]
+      fleches: [[58.9, 51.0, 79.7, 30.2]]
+    consignes:
+      tous: {long: "Méga Vent (Aero III) pose une tornade sur chaque plateforme : elle vous projette sur l'autre. Le boss, entre les deux, lance Demi-avancée ou Demi-recul. Demi-avancée : la plateforme sûre est devant lui, du côté de l'épée qui brille. Demi-recul : elle est derrière lui, du côté sombre. Dans les deux cas, évitez la rangée de cases la plus proche du vide entre les deux. Si vous êtes sur la mauvaise plateforme, entrez dans la tornade, de préférence par le côté qui fait face à l'autre plateforme ; sinon, ne la touchez pas. Avancez dès l'atterrissage, et ne touchez plus aucune tornade : la seconde tue.", court: "Mauvais côté : tornade, une seule fois"}
+
+  extreme-devoir:
+    titre: "Serrez-vous pour quatre coups"
+    quand: "Juste après, tous sur la même plateforme"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 20.4, x2: 79.6, y2: 40.1, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 40.1, x2: 99.4, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 20.4, x2: 79.6, y2: 0.6, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 0.6, x2: 59.9, y2: 20.4, largeur: 1}
+      objets: [{x: 54.9, y: 54.9, etiquette: "tornade"}, {x: 74.7, y: 15.4, etiquette: "tornade"}]
+      surs: [{x: 85.6, y: 24.3, r: 5}]
+    consignes:
+      tank: {long: "Devoir d'acier (Duty's Edge) vise un joueur d'une large ligne et frappe quatre fois, de plus en plus fort. Serrez-vous tous dans la ligne loin des tornades, toujours là, et gardez-lui vos meilleures protections de groupe.", court: "Serrés ; grosses protections"}
+      soin: {long: "Devoir d'acier (Duty's Edge) vise un joueur d'une large ligne et frappe quatre fois, de plus en plus fort. Serrez-vous tous dans la ligne loin des tornades, toujours là, et gardez-lui vos plus gros soins.", court: "Serrés ; gros soins"}
+      dps: {long: "Devoir d'acier (Duty's Edge) vise un joueur d'une large ligne et frappe quatre fois, de plus en plus fort. Serrez-vous tous dans la ligne, loin des tornades, toujours là, jusqu'au quatrième coup.", court: "Serrés jusqu'au 4e coup"}
+
+  extreme-chaines:
+    titre: "Cassez la chaîne avec l'autre tornade"
+    quand: "Après les quatre coups"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.2, y1: 50.0, x2: 50.0, y2: 69.8, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 69.8, x2: 69.8, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 69.8, y1: 50.0, x2: 50.0, y2: 30.2, largeur: 1}
+        - {forme: bande, x1: 50.0, y1: 30.2, x2: 30.2, y2: 50.0, largeur: 1}
+        - {forme: bande, x1: 59.9, y1: 20.4, x2: 79.6, y2: 40.1, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 40.1, x2: 99.4, y2: 20.4, largeur: 1}
+        - {forme: bande, x1: 99.4, y1: 20.4, x2: 79.6, y2: 0.6, largeur: 1}
+        - {forme: bande, x1: 79.6, y1: 0.6, x2: 59.9, y2: 20.4, largeur: 1}
+      objets: [{x: 54.9, y: 54.9, etiquette: "tornade"}, {x: 74.7, y: 15.4, etiquette: "tornade"}]
+      fleches: [[70.8, 19.3, 51.0, 41.1]]
+      roles: {tank: [[78.1, 26.8], [83.6, 32.2]], soin: [[86.0, 18.9], [91.5, 24.3]], dps: [[48.5, 36.7], [54.0, 42.1], [41.6, 43.6], [47.0, 49.0]]}
+    consignes:
+      tous: {long: "Chaînes brûlantes (Burning Chains) attache chaque DPS à un tank ou à un soigneur. Éloignez-vous assez, et vite, pour casser la chaîne : sinon, d'après un guide, les deux joueurs meurent. Ceux qui n'ont pas encore pris de tornade la prennent maintenant et passent sur l'autre plateforme ; les autres s'écartent sans y toucher. Rapprochez-vous ensuite, sans quitter votre plateforme : Actualisation (Actualize) blesse tout le groupe et rend la grande arène. Le schéma est un exemple.", court: "Pas encore pris la tornade : allez-y"}
+
+  extreme-grille-fin:
+    titre: "La grille, avec une moitié, près ou loin"
+    quand: "De retour sur la grande arène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 180, rayon: 39.5}
+        - {forme: cercle, x: 50, y: 50, r: 14.0}
+      surs: [{x: 25, y: 50, r: 7}]
+    consignes:
+      tank: {long: "Lames repoussantes (Projection of Triumph) revient : sur l'épée pour un anneau, entre les épées pour une boule de feu. Cette fois, le boss commence à lancer Demi-circuit (Half Circuit) à la deuxième explosion. Évitez la troisième, puis passez du côté où la lame levée ne brille pas : hors du cercle du boss si ses lames flottantes pointent vers lui, dedans si elles pointent vers l'extérieur. Trois autres explosions suivent : continuez à les éviter. Le schéma montre les lames pointées vers lui, sans la grille. Avant la dernière, les deux liens reviennent : prenez-en un chacun et éloignez-vous.", court: "Moitié sûre, 3 explosions ; un lien"}
+      soin: {long: "Lames repoussantes (Projection of Triumph) revient : sur l'épée pour un anneau, entre les épées pour une boule de feu. Cette fois, le boss commence à lancer Demi-circuit (Half Circuit) à la deuxième explosion. Évitez la troisième, puis passez du côté où la lame levée ne brille pas : hors du cercle du boss si ses lames flottantes pointent vers lui, dedans si elles pointent vers l'extérieur. Trois autres explosions suivent : continuez à les éviter. Le schéma montre les lames pointées vers lui, sans la grille. Avant la dernière, les deux liens reviennent : laissez-les aux tanks, derrière le boss, puis soignez-les.", court: "Moitié sûre ; puis soignez les tanks"}
+      dps: {long: "Lames repoussantes (Projection of Triumph) revient : sur l'épée pour un anneau, entre les épées pour une boule de feu. Cette fois, le boss commence à lancer Demi-circuit (Half Circuit) à la deuxième explosion. Évitez la troisième, puis passez du côté où la lame levée ne brille pas : hors du cercle du boss si ses lames flottantes pointent vers lui, dedans si elles pointent vers l'extérieur. Trois autres explosions suivent : continuez à les éviter. Le schéma montre les lames pointées vers lui, sans la grille. Avant la dernière, les deux liens reviennent : laissez-les aux tanks, serrés derrière le boss.", court: "Moitié sûre, puis 3 explosions"}
+
+  extreme-rangee-fin:
+    titre: "La ligne, avec trois moitiés frappées"
+    quand: "Juste après les liens"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 6.5, x2: 93.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 93.5, y1: 50, x2: 50, y2: 93.5, largeur: 5.6}
+        - {forme: bande, x1: 50, y1: 93.5, x2: 6.5, y2: 50, largeur: 5.6}
+        - {forme: bande, x1: 6.5, y1: 50, x2: 50, y2: 6.5, largeur: 5.6}
+        - {forme: bande, x1: 10, y1: 38, x2: 90, y2: 38, largeur: 2}
+        - {forme: bande, x1: 30, y1: 10.5, x2: 30, y2: 89.5, largeur: 40}
+      fleches: [[76, 41, 76, 51]]
+      roles: {tank: [[55, 28.5], [61, 30.5]], dps: [[55, 38], [65, 35.5], [55, 67], [55, 76]], soin: [[55, 49], [55, 58]]}
+    consignes:
+      tank: {long: "Salve repoussante (Projection of Turmoil) revient, dans le même ordre. Pendant que la ligne descend, le boss lance trois fois Demi-plénitude (Half Full) : toute la file se décale du côté où l'épée ne brille pas, tout près de la ligne du milieu, et continue de passer un par un. Tourbillon amer (Bitter Whirlwind) suit : invincibilité, ou échange du boss entre les coups.", court: "Même ordre, côté sombre ; puis 3 coups"}
+      soin: {long: "Salve repoussante (Projection of Turmoil) revient, dans le même ordre. Pendant que la ligne descend, le boss lance trois fois Demi-plénitude (Half Full) : toute la file se décale du côté où l'épée ne brille pas, tout près de la ligne du milieu, et continue de passer un par un. Tourbillon amer (Bitter Whirlwind) suit : gros soins sur le tank.", court: "Même ordre, du côté sombre"}
+      dps: {long: "Salve repoussante (Projection of Turmoil) revient, dans le même ordre. Pendant que la ligne descend, le boss lance trois fois Demi-plénitude (Half Full) : toute la file se décale du côté où l'épée ne brille pas, tout près de la ligne du milieu, et continue de passer un par un. Tourbillon amer (Bitter Whirlwind) suit : loin des tanks.", court: "Même ordre, du côté sombre"}
+
+  extreme-plateforme-fin:
+    titre: "Épées, cases, quatre coups, couloirs"
+    quand: "Sur la petite plateforme, une dernière fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    consignes:
+      tank: {long: "Âge de l'aurore (Dawn of an Age) rend la petite plateforme. Les épées de deux plateformes se recopient, cette fois sans moitié frappée, puis chacun rejoint sa case pour Trappe de Vollok (Chasm of Vollok). Serrez-vous aussitôt pour les quatre coups de Devoir d'acier (Duty's Edge), avec vos protections de groupe. Les liens bleus, rouges et verts reviennent ensuite, et de nouveau un joueur par case.", court: "Épées, case, serrés, couloirs, case"}
+      soin: {long: "Âge de l'aurore (Dawn of an Age) rend la petite plateforme. Les épées de deux plateformes se recopient, cette fois sans moitié frappée, puis chacun rejoint sa case pour Trappe de Vollok (Chasm of Vollok). Serrez-vous aussitôt pour les quatre coups de Devoir d'acier (Duty's Edge), avec vos gros soins. Les liens bleus, rouges et verts reviennent ensuite, et de nouveau un joueur par case.", court: "Épées, case, serrés, couloirs, case"}
+      dps: {long: "Âge de l'aurore (Dawn of an Age) rend la petite plateforme. Les épées de deux plateformes se recopient, cette fois sans moitié frappée, puis chacun rejoint sa case pour Trappe de Vollok (Chasm of Vollok). Serrez-vous aussitôt pour les quatre coups de Devoir d'acier (Duty's Edge). Les liens bleus, rouges et verts reviennent ensuite, et de nouveau un joueur par case.", court: "Épées, case, serrés, couloirs, case"}
+
+  extreme-fin:
+    titre: "Dernière croix, puis frappez fort"
+    quand: "Quand la grande arène revient"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-99.md#defi-niveau-99-extreme"
+    consignes:
+      tous: {long: "Actualisation (Actualize) rend la grande arène. La croix, ses lignes et le quart sûr du début reviennent une dernière fois. Le boss lance ensuite une dernière Actualisation, beaucoup plus longue, qui tue tout le groupe : il doit tomber avant.", court: "Comme au début, puis tout en dégâts"}
