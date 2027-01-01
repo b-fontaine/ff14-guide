@@ -134,7 +134,7 @@ Deuxième boss :
 - Déluge spectral (*Phantom Flood*) : anneau, petit cercle sûr sous le boss, qui reste ensuite la seule zone sûre `[V]` (les cinq).
 - Extra Ténèbres (*Dark II*) : deux séries de cônes alternés `[V]` (les cinq ; six et six : CGW, Gamer Escape).
 - Larmes spectrales (*Telltale Tears*) : cercle sur les trois joueurs autres que le tank `[V]` (Thonky, Gamer Escape ; CGW : trois joueurs).
-- Cri hébété (*Lost Hope*) et Danger nécrotique (*Necrohazard*) : déplacement imposé par le doigt, chemins jusqu'au mur, dégâts très forts ailleurs `[V]` (les cinq). Attendre que le doigt pointe vers le chemin `[R]` (Thonky) ; avancer par petits coups `[R]` (Game8). Trois chemins d'après CGW et Gamer Escape ; BossMod relève deux formes, à trois et à quatre chemins : la fiche ne donne pas de nombre.
+- Cri hébété (*Lost Hope*) et Danger nécrotique (*Necrohazard*) : déplacement imposé par le doigt, chemins jusqu'au mur, dégâts très forts ailleurs `[V]` (les cinq). Attendre que le doigt pointe vers le chemin `[R]` (Thonky) ; appuyer par petits coups, puis maintenir la touche du bon côté `[R]` (Game8). Trois chemins d'après CGW et Gamer Escape ; BossMod relève deux formes, à trois et à quatre chemins : la fiche ne donne pas de nombre.
 - Explosion sanguine (*Bloodburst*) : dégâts sur tous `[V]` (CGW, Thonky, Gamer Escape).
 - Arcs et Larmes spectrales ensemble `[V]` (CGW, Thonky, Gamer Escape).
 - Extra Ténèbres avec Assombrissement des âmes (*Soul Douse*), à partager `[V]` (CGW, Thonky ; Gamer Escape : marque de regroupement).
@@ -144,16 +144,16 @@ Dernier boss :
 - Griffes enragées (*Raging Claw*) : moitié de salle devant lui, plusieurs coups, vers un joueur au hasard ; passer derrière `[V]` (les cinq pour la zone ; joueur au hasard : CGW, Thonky).
 - Lapin sphinx (*Leporine Loaf*) : dégâts sur tous, bord dangereux `[V]` (CGW, Icy Veins ; Thonky, Gamer Escape pour le bord). Deux séries dans un ordre variable `[V]` (CGW, Gamer Escape).
 - Terre bondissante (*Leaping Earth*) : quatre courbes puis quatre autres, deux fois, puis une spirale `[V]` (CGW, Thonky, Gamer Escape, Game8).
-- Danse du roc (*Boulder Dance*) : trois flèches, cercles au départ et à l'arrivée `[V]` (CGW, Thonky, Gamer Escape, Game8). Seconde fois avec Pointes acérées (*Jagged Edge*) `[V]` (CGW, Gamer Escape, Game8).
+- Danse du roc (*Boulder Dance*) : trois flèches, cercles au départ et à l'arrivée `[V]` (CGW, Thonky, Gamer Escape, Game8). Seconde fois avec Pointes acérées (*Jagged Edge*) `[V]` (CGW, Gamer Escape, Game8) ; quatre places sûres près du bord, cardinales ou diagonales `[R]` (CGW).
 - Ciselage terrestre (*Crater Carve*) : le milieu s'effondre `[V]` (les cinq). Tomber tue ; éviter les actions qui rapprochent du boss `[R]` (CGW).
 - Rugissement bestial (*Beastly Roar*) : du côté opposé `[V]` (CGW, Thonky, Gamer Escape, Game8).
-- Cercles tournants : fuir dans leur sens, jusqu'au boss `[V]` (Thonky : vers le boss, loin des cercles, qui s'arrêtent avant lui ; Gamer Escape : vers le dos du boss ; Game8 : ne pas se laisser rattraper). CGW écrit « dodge in the opposite direction » : compris comme « à l'opposé des cercles ». Sens variable `[V]` (CGW, Game8). Nom de l'attaque : Rafale rocailleuse, rattaché par BossMod `[R]`. Sprint `[R]` (CGW). Projection en l'air `[V]` (CGW, Gamer Escape).
-- Saut, Griffes enragées, Pointes acérées, puis Giga Terre turalienne (*Turali Stone IV*) à partager `[V]` (CGW, Gamer Escape, Game8). Regroupement aux pieds du boss `[R]` (Game8).
+- Cercles tournants : fuir dans leur sens, jusqu'au boss `[V]` (Thonky : vers le boss, loin des cercles, qui s'arrêtent avant lui ; Gamer Escape : vers le dos du boss ; Game8 : ne pas se laisser rattraper). CGW écrit « dodge in the opposite direction » : compris comme « à l'opposé des cercles ». Sens variable `[V]` (CGW, Game8) ; c'est celui où le boss regarde `[R]` (Gamer Escape). Nom de l'attaque : Rafale rocailleuse, rattaché par BossMod `[R]`. Sprint `[R]` (CGW). Projection en l'air `[V]` (CGW, Gamer Escape).
+- Saut, Griffes enragées, Pointes acérées, puis Giga Terre turalienne (*Turali Stone IV*) à partager `[V]` (CGW, Gamer Escape, Game8). Les cercles de Pointes acérées frappent après les griffes `[V]` (Gamer Escape, Game8). Regroupement aux pieds du boss `[R]` (Game8).
 - Hurlement sonique (*Sonic Howl*) : dégâts sur tous `[V]` (CGW, Thonky, Gamer Escape, Icy Veins), deux fois `[V]` (Thonky, Gamer Escape). Glaire fétide (*Slabber*) : gros coup sur le tank `[V]` (les mêmes quatre).
 
 Consignes par rôle : les guides distinguent peu les rôles. « Soignez » et « protégez-vous » ne font qu'expliquer ce qu'ils disent des dégâts.
 
 Limites :
 
-- Aucune source ne donne la place des flèches du dernier boss, des arcs du deuxième, ni la direction des lignes du premier : schémas indicatifs `[?]`.
+- Aucune source ne donne la place exacte des flèches du dernier boss (CGW ne cite, pour la seconde série, que les places sûres), des arcs du deuxième, ni la direction des lignes du premier : schémas indicatifs `[?]`.
 - Les emplacements repris de BossMod (chute du cristal, chemins, courbes, spirale, cercles tournants) ne viennent que de lui `[R]`.
