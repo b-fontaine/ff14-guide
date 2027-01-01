@@ -20,7 +20,7 @@ liens: ["game.systemes.raids.carrefour", "game.systemes.raids.liste-raids-a-8-re
 Poids mi-lourds CCA - match 3 (*AAC Light-heavyweight M3*) est le troisième des quatre combats du premier palier de l'Arcadion, le raid à 8 joueurs de Dawntrail `[O]`. L'adversaire est Brute Bomber. Deux versions, sur le même ring `[O]` :
 
 - Normal : niveau 100, IL 685 `[O]`. « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), à Solution Neuf, ouvre la série, une fois finie l'épopée du patch 7.0 `[O]`. Après les matchs 1 et 2, « Une brute explosive et sans scrupules » (*Vile Heat*), Yaana, Locaux de la Société de l'Arcadion, ouvre ce combat `[O]`.
-- Sadique : niveau 100, IL 710 `[O]`. Pas de quête propre : on parle à Gabbro, Solution Neuf X:22.3 Y:17.1, après avoir fini les quatre matchs du palier en normal `[V]`. Il est difficile et demande un groupe préparé.
+- Sadique : niveau 100, IL 710 `[O]`. Pas de quête propre : on parle à Gabbro, Solution Neuf X:22.3 Y:17.1, après avoir fini les quatre matchs du palier en normal `[O]`. Il est difficile et demande un groupe préparé.
 
 Ce qu'il faut retenir en normal `[V]` :
 

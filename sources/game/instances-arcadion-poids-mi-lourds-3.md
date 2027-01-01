@@ -32,7 +32,7 @@ Trouvé mais non lisible : VideoGamesChronicle (page protégée).
 Notes officielles `[O]` :
 
 - 7.01 : ajout du palier, niveau 100, niveau d'objet 685 ou plus, 8 joueurs, 90 minutes ; il faut d'abord la quête « A New Challenger Appears ». Les coffres donnent des jetons à échanger auprès de Hhihwi, Solution Neuf (X:8.7 Y:13.4), un par match et par semaine à l'époque.
-- 7.05, sadique : niveau d'objet 710 ou plus pour ce match, 90 minutes. À l'origine, inscription par l'outil de raid seulement, et une récompense par semaine.
+- 7.05, sadique : niveau d'objet 710 ou plus pour ce match, 90 minutes. À l'origine, inscription par l'outil de raid seulement, et une récompense par semaine. On y accède en parlant à Gabbro, Solution Neuf (X:22.3 Y:17.1), après la quête « The Neoteric Witch » (70501, match 4).
 - 7.1 : la limite hebdomadaire sur les récompenses du palier normal est supprimée, sauf pour la récompense de fin du match 4 (libérée en 7.18).
 - 7.18 : en sadique, plus de limite hebdomadaire d'entrée ni de butin, coffres toujours complets, et les joueurs peuvent aller directement à n'importe quel match.
 - 7.2 : les quatre matchs sadiques passent dans l'outil de mission (*Duty Finder*).
@@ -45,7 +45,7 @@ Les données (InstanceContent, champ `ReqInstance`) rattachent les sadiques 2, 3
 
 ## match3-noms
 
-Missions `[O]` (ContentFinderCondition) : 989 « Poids mi-lourds CCA - match 3 », niveau 100, IL 685, outil de mission et mission aléatoire des raids normaux ; 990 « Poids mi-lourds CCA - match 3 (sadique) », niveau 100, IL 710, outil de mission (`IsInDutyFinder` vrai). 8 joueurs, 90 minutes. Plafond d'équipement : `ItemLevelSync` n'est pas donné pour ces missions, et la valeur de ParamGrow au niveau 100 (690) est inférieure au minimum du sadique ; le plafond réel n'est donc pas établi `[?]`, la fiche n'en parle pas.
+Missions `[O]` (ContentFinderCondition) : 989 « Poids mi-lourds CCA - match 3 », niveau 100, IL 685, outil de mission et mission aléatoire des raids normaux ; 990 « Poids mi-lourds CCA - match 3 (sadique) », niveau 100, IL 710, outil de mission (`IsInDutyFinder` vrai). 8 joueurs, 90 minutes. Plafond d'équipement : `ItemLevelSync` à 0, et la valeur de ParamGrow au niveau 100 (690) est inférieure au minimum du sadique ; le plafond réel n'est donc pas établi `[?]`, la fiche n'en parle pas.
 
 Adversaire : « Vaincre Brute Bomber » (InstanceContentTextData 40200, les deux versions), BNpcName 13356, même nom en anglais ; la fiche du Lodestone le nomme aussi `[O]`. C'est un nom de scène, annoncé par la description officielle de la mission : il n'est pas masqué.
 
@@ -55,7 +55,7 @@ Déblocage du normal `[O]` (feuille Quest) :
 - 70497 ouvre le match 1 (30135), 70498 le match 2 (30137), 70499 n'a pas de combat ; chacune demande la précédente, dans les Locaux de la Société de l'Arcadion (*Greenroom*).
 - 70500 « Une brute explosive et sans scrupules » (*Vile Heat*), Yaana, même lieu, demande 70499 ; c'est elle qui porte la mission (INSTANCEDUNGEON0 = 30139). Icy Veins l'appelle par erreur la deuxième quête de la série.
 
-Déblocage du sadique : aucune quête de la suite (70496 à 70501) ne porte la mission 30140 `[O]`, donc pas d'entrée au catalogue du site. Parler à Gabbro, Solution Neuf (X:22.3 Y:17.1), après avoir fini le palier en normal (quête 70501, match 4) : CGW et Icy Veins `[V]`.
+Déblocage du sadique : aucune quête de la suite (70496 à 70501) ne porte la mission 30140 `[O]`, donc pas d'entrée au catalogue du site. Parler à Gabbro, Solution Neuf (X:22.3 Y:17.1), après avoir fini le palier en normal (quête 70501, match 4) : note 7.05 `[O]`, CGW et Icy Veins.
 
 Carte `[O]` : x6r3/00 (« Ring du Bombardement brutal »), SizeFactor 400. Le carré clair va de 43,2 % à 56,8 %, soit 70 unités de côté. Le ring praticable n'en fait que 30 d'après bossmod `[R]`, confirmé par les schémas d'Icy Veins (bombes à 7,3 et 8,9 unités du centre pour un rayon d'explosion de 8) ; le reste est le bord en feu.
 
@@ -88,7 +88,7 @@ Attaques `[O]` (Action ; taille en unités du jeu, N = normal, S = sadique) :
 | Feu brutal | Bombarian Flame | S 37871 | allume les mèches |
 | Explosion de mana | Mana Explosion | S 37875, 39527 | tout le terrain |
 | Nova de mèches | Fuseflare | S 37874 | tout le terrain, fin du combat |
-| Quadruple spéciale brutale, Octuple spéciale brutale | Quadroboom Bombarian Special, Octoboom Bombarian Special | S 37898, 38738, 37899 à 37908 | tout le terrain, cercle de 10, puis anneau |
+| Quadruple spéciale brutale, Octuple spéciale brutale | Quadroboom Bombarian Special, Octoboom Bombarian Special | S 37898, 38738, 37899 à 37908 | tout le terrain, cercle de 10, puis tout sauf 6 ; à la fin, cercle de 8 au centre et projection de 10 (BM) |
 | Fixation de bombo à mèche | Fuse or Foe | S 37891 | mèches sur les joueurs |
 | Spéciale brutale ultime | Special Bombarian Special | S 37931 à 37941 | fin du combat |
 
@@ -127,9 +127,9 @@ CGW, IV, G8 et BM comme ci-dessus ; ES = The Escapist, PG = Prima Games.
 - Dopage : bras en feu, anneau au lieu du cercle, projection au lieu de la distance (tous) ; toujours en feu la première fois, puis au hasard (CGW, G8, BM ; ES dit le hasard après la cinquième utilisation) `[V]`. IV écrit que le premier lariat après le dopage est encore un cercle : erreur, contredite par CGW, G8, ES et BM.
 - Combat d'équipe et Chaîne de la mort : deux doubles sur deux bords voisins, chaîne visible du seul joueur, subir la première charge du sien et éviter l'autre (tous) ; coin sûr ensuite : celui que les deux ont frappé (CGW, IV, G8, ES) `[V]`. Le schéma suit l'exemple d'IV : doubles au nord et à l'ouest, coin sud-est.
 - Bombos à mèche sadiques : mèche des joueurs par groupe de rôles (tous) ; courtes près des bombes longues, longues près du centre, puis échange (tous) `[V]`. Place d'attente côté des trois longues, puis de l'autre côté (CGW, IV) `[V]`. Disposition du schéma : image d'IV, conforme à la description de CGW `[V]`.
-- Champs de mèches : quatre courtes, quatre longues, comptes à rebours de 26 et 44 secondes (CGW, IV ; 25 et 44 pour G8, 25 et 43 pour ES, 23 et 45 pour PG) ; une à la fois, courtes d'abord, dégâts et fragilité à chaque fois, groupe perdu si une étincelle atteint le centre (CGW, IV, G8, PG) `[V]`. Deux secondes de fragilité : CGW `[R]`. Toucher une seconde étincelle tue (CGW, BM) `[V]`. La flaque tue (IV, G8) ou brûle (CGW, ES) : la fiche dit de ne pas y entrer. L'ordre des joueurs varie : non donné.
-- Spéciale brutale : cinq coups avant le cercle (CGW, G8, BM ; quatre pour IV, ES et PG), cercle, petit disque sûr, projection depuis le centre vers un coin, paires ou seul (CGW, G8, IV, PG) `[V]`.
+- Champs de mèches : quatre courtes, quatre longues, comptes à rebours de 26 et 44 secondes (CGW, IV ; 25 et 44 pour G8, 25 et 43 pour ES, 23 et 45 pour PG) ; une à la fois, courtes d'abord, dégâts et fragilité à chaque fois, groupe perdu si une étincelle atteint le centre (CGW, IV, G8, PG) `[V]`. Deux secondes de fragilité : CGW `[R]`. Toucher une seconde étincelle tue (CGW, BM) `[V]`. La flaque tue (IV, G8) ou brûle (CGW, ES) : la fiche dit de ne pas y entrer. L'ordre des joueurs varie : non donné. La fin du compte à rebours tue (IV, statut 4020) `[V]`.
+- Spéciale brutale : cinq coups avant le cercle (CGW, G8, BM ; quatre pour IV, ES et PG), cercle, petit disque sûr, projection depuis le centre vers un coin, paires ou seul (CGW, G8, IV, PG) `[V]`. La chute frappe aussi le centre : IV dit de ne pas y rester, la feuille Action 37907 et BM donnent un cercle de 8 `[V]`.
 - Bombos à mèche et Combat d'équipe : bombes d'abord, puis être touché par le boss et par son double (CGW, IV, G8, ES) `[V]` ; même disposition des bombes (IV, CGW) `[V]`.
-- Fixation de bombo à mèche : la longueur des mèches ne compte pas (CGW, G8), esquive puis places (CGW, IV, G8, ES), tanks et corps à corps aux points cardinaux, soigneurs et distance dans les coins (CGW, IV), traverser par le milieu (CGW, IV) `[V]`. G8 répartit les coins autrement (DPS à distance au nord, soigneurs au sud) : le schéma suit cette disposition.
+- Fixation de bombo à mèche : la longueur des mèches ne compte pas (CGW, G8), esquive puis places (CGW, IV, G8, ES), tanks et corps à corps aux points cardinaux, soigneurs et distance dans les coins (CGW, IV), traverser par le milieu (CGW, IV) `[V]`. G8 répartit les coins autrement (DPS à distance au nord, soigneurs au sud) : le schéma suit cette disposition. Les derniers anneaux tombent pendant les explosions : petits pas autour de sa place (IV, G8) `[V]`.
 - Seconde série de tours : boss au milieu d'un bord, Combo de lariats, projection vers un coin à l'opposé du bras (CGW, IV) `[V]`.
 - Fin : Sandwich de poings, Dopage, Spéciale brutale ultime (CGW, IV, ES, BM) `[V]` ; entre 11 min 10 s et 11 min 20 s (IV, ES) `[V]`.
