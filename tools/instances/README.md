@@ -10,6 +10,7 @@ Les positions sont des pourcentages (0 à 100) : de l'image de la carte pour `tr
 brouillon: true                   # tant que le propriétaire n'a pas relu
 slug: cratere-des-tisons          # = nom du fichier sans extension
 type: defi                        # donjon | defi | raid
+titre_revelateur: false           # facultatif ; true = le nom de la mission dévoile l'histoire (voir « Noms qui dévoilent l'histoire »)
 patch: "7.58"
 maj: 2026-12-30
 difficultes:                      # ordre = ordre d'affichage ; la première est la référence
@@ -29,6 +30,7 @@ difficultes:                      # ordre = ordre d'affichage ; la première est
     boss:
       - id: ifrit
         nom: {fr: "Ifrit", en: "Ifrit"}
+        revelateur: false         # facultatif ; true = le nom de ce boss dévoile l'histoire
         salle: {x: 50.0, y: 50.0, cote: 9.3}   # facultatif : centre et côté du recadrage carré ; cote ≥ 8
                                   # salle.carte, facultatif : la carte d'un autre étage pour ce recadrage
         point: 11                 # facultatif (donjons) : indice dans trajet.points
@@ -76,6 +78,27 @@ Un raid en alliance réunit trois équipes de 8, nommées A, B et C par le jeu. 
 
 Une rencontre qui n'est pas un boss (une salle d'ennemis, un couloir à mécanique entre deux boss) se décrit comme une entrée de la liste `boss`, avec `passage: true`. Son `nom` est alors celui du lieu ou de la rencontre (« le couloir des Lamentations »), pas celui d'un ennemi ; `salle`, `point`, `phases` et `parties` s'emploient comme pour un boss. La page la numérote à sa place dans l'ordre du parcours, la marque « Passage sans boss », et ne parle ni de « sa salle » ni de « ce boss » ; la carte annonce des « étapes » au lieu de « boss » dès qu'une fiche a un passage.
 
+## Noms qui dévoilent l'histoire
+
+Deux champs facultatifs, indépendants ; une fiche qui ne s'en sert pas ne change pas.
+
+```yaml
+titre_revelateur: true            # en tête de fiche : le nom de la mission, dans toutes ses difficultés
+# …
+      - id: dernier
+        nom: {fr: "…", en: "…"}
+        revelateur: true          # sous le nom du boss, à répéter dans chaque difficulté où il paraît
+```
+
+- **Ce que voit le joueur.** « Défi de niveau 100 (nom masqué) » à la place du titre, « Dernier boss (nom masqué) » à la place du boss, avec un bouton « Afficher le nom » (« Afficher les noms » quand la fiche en masque plusieurs). Le choix vaut pour toute la fiche, il est retenu dans le navigateur, et le même bouton, dans la fiche et au sommaire, remasque. Sur les autres pages, le nom masqué est lui-même un bouton qui l'affiche ; on le remasque depuis la fiche ou le sommaire. Les textes alternatifs et les légendes de carte restent neutres même une fois le nom affiché.
+- **Affiché d'office** quand le profil du joueur est réglé et qu'il a dépassé le chapitre d'épopée que demande la première difficulté (`ouverture.chapitre`, calculé). Le chapitre du profil est celui que le joueur est en train de suivre : y être ne suffit pas. Un nom du dernier chapitre connu du site n'est donc jamais affiché d'office, ni celui d'une fiche dont le chapitre est inconnu. Sans profil réglé, tout est masqué.
+- **Partout sur le site.** À la construction, chaque page est relue (`site/src/middleware.ts`, `site/src/lib/noms.ts`) : le nom français ou anglais y est remplacé dans les textes, les attributs et le titre de l'onglet, y compris dans les consignes de la fiche, sur les autres fiches, le parcours, « Ce soir » et les notes. Dans une phrase, il devient « [nom masqué] ». Un titre marqué emporte aussi le nom des quêtes de `deblocage`, mais seulement là où ce nom est seul, entre guillemets ou entre parenthèses, pour ne pas masquer des mots courants.
+- **Seul le nom entier est reconnu** (article et difficulté entre parenthèses mis à part). Un surnom ou un seul mot du nom resterait lisible : `assembler` avertit quand un texte de la fiche en cite un mot à majuscule ; écrire alors « le boss ». Un nom coupé par une mise en forme (un mot en gras au milieu) n'est pas reconnu non plus : la construction l'affiche en `AVERT`. Les autres indices (titre d'une phase, nom d'une attaque, PNJ d'une quête) sont à relire soi-même.
+- **Un nom d'un seul mot sans majuscule** (« gardien ») n'est masqué que dans la page de sa fiche : ailleurs, ce peut être un mot ordinaire. Un mot à majuscule, lui, est masqué partout : marquer « Titan » masquerait aussi le nom du sort « Invocation Titan ».
+- **Un nom marqué par plusieurs fiches** suit, dans la page de chacune, le choix fait pour elle ; ailleurs, celui de la fiche du chapitre le plus tardif.
+- **Ce qui ne peut pas être masqué** : l'adresse de la page, qui contient le `slug`. Pour une mission révélatrice, choisir un `slug` neutre dès la création de la fiche. Le nom reste aussi dans le code source de la page, caché, comme dans les collections.
+- Un boss que la fiche ne nomme pas (« Le boss ») n'a rien à masquer : `valider` refuse `revelateur` dans ce cas.
+
 ## Ce que `valider` contrôle
 
 Chaque message commence par l'endroit (`phase souffle : …`, `normal / boss ifrit : …`). `valider` ne lit ni le réseau ni `data/` ; la vérification des sources passe par la fonction `ancre_existe` qu'on lui donne (`ancres_des_sources(racine)` pour les vraies sources).
@@ -95,7 +118,7 @@ Chaque message commence par l'endroit (`phase souffle : …`, `normal / boss ifr
 - `equipes` d'une phase est facultatif. Présent, il porte les trois équipes `A`, `B` et `C`, sans autre clé ; chacune a un `long` et un `court`, et ce `court` tient en 30 caractères (trois lignes de plus dans la vignette de la vue Rappel).
 - `schema.equipes` est facultatif : un dictionnaire dont les clés sont parmi `A`, `B`, `C`, chacune une liste de positions `[x, y]`.
 - `passage` d'un boss, s'il est présent, est un booléen.
-- `brouillon`, s'il est présent, est un booléen.
+- `brouillon` et `titre_revelateur`, s'ils sont présents, sont des booléens ; `revelateur` d'un boss aussi, et il est refusé sur un boss nommé « Boss » ou « Le boss ».
 
 ## Ce que `assembler` produit
 

@@ -4,6 +4,7 @@ Une fiche décrit un donjon, un défi ou un raid (déblocage, trajet, boss et pa
 phases de combat, consignes par rôle et, en alliance, par équipe). Le format et les règles sont dans `tools/instances/README.md`.
 Rien ici ne lit le réseau ni `data/`.
 """
+import re
 from pathlib import Path
 
 import yaml
@@ -303,11 +304,14 @@ def _boss(b, ou_diff, nb_points, phases, cites, ancre_existe, err):
     if not _texte(bid):
         err.append(f"{ou_diff} : boss sans id (texte attendu, pas {bid!r})")
         bid = None
-    if "passage" in b and not isinstance(b["passage"], bool):
-        err.append(f"{ou} : passage doit être un booléen")
+    for champ in ("passage", "revelateur"):
+        if champ in b and not isinstance(b[champ], bool):
+            err.append(f"{ou} : {champ} doit être un booléen")
     nom = b.get("nom")
     if not (isinstance(nom, dict) and _texte(nom.get("fr")) and _texte(nom.get("en"))):
         err.append(f"{ou} : nom {{fr, en}} manquant")
+    elif b.get("revelateur") is True and nom["fr"].lower() in ("boss", "le boss"):
+        err.append(f"{ou} : revelateur : « {nom['fr']} » n'est pas un nom à masquer")
     s = b.get("salle")
     if "salle" in b and not isinstance(s, dict):
         err.append(f"{ou} : salle doit être {{x, y, cote}}")
@@ -385,8 +389,9 @@ def valider(fiche: dict, nom: str, ancre_existe) -> list[str]:
     err: list[str] = []
     if not isinstance(fiche, dict):
         return [f"{nom} : la fiche doit être un dictionnaire"]
-    if "brouillon" in fiche and not isinstance(fiche["brouillon"], bool):
-        err.append("brouillon doit être un booléen")
+    for champ in ("brouillon", "titre_revelateur"):
+        if champ in fiche and not isinstance(fiche[champ], bool):
+            err.append(f"{champ} doit être un booléen")
     if fiche.get("slug") != nom:
         err.append(f"slug {fiche.get('slug')!r} différent du nom du fichier {nom!r}")
     if fiche.get("type") not in TYPES:
@@ -419,6 +424,43 @@ def _phases_exportees(liste, phases, premiere, propre_ici):
              "propre": propre_ici and pid not in premiere,
              "schema": phases[pid].get("schema"), "consignes": phases[pid]["consignes"],
              "equipes": phases[pid].get("equipes")} for pid in liste]
+
+
+def _textes(v, ou=()):
+    """Textes affichés d'une fiche, avec leur endroit : ni identifiants, ni sources, ni noms de boss."""
+    if isinstance(v, str):
+        yield " / ".join(ou), v
+    elif isinstance(v, dict):
+        for k, w in v.items():
+            if k not in ("id", "source", "fiab", "nom", "carte", "forme"):
+                yield from _textes(w, ou + (str(k),))
+    elif isinstance(v, list):
+        for i, w in enumerate(v):
+            yield from _textes(w, ou + (w["id"] if isinstance(w, dict) and "id" in w else str(i + 1),))
+
+
+def _noms_en_abrege(fiche, noms):
+    """Avertit quand un texte de la fiche cite un mot d'un nom révélateur sans le nom entier.
+
+    Le site ne masque que le nom entier (site/src/lib/noms.ts) : « Éternelle » seul resterait lisible.
+    """
+    def droit(t):
+        return re.sub(r"\s+", " ", re.sub("[–—]", "-", t.replace("’", "'")))
+
+    noms = sorted({re.sub(r"^(l'|les? |la |the )", "", re.sub(r"\s*\([^)]*\)$", "", droit(n)), flags=re.I) for n in noms},
+                  key=len, reverse=True)
+    mots = {m for n in noms for m in re.findall(r"\w{3,}", n) if m[0].isupper()} - {"Les", "Des", "The"}
+    mots |= {n.lower() for n in noms if " " not in n}   # un seul mot : le site n'en masque pas la forme sans majuscule
+    textes = [(f"phase {pid} / {ou}", t) for pid, p in (fiche.get("phases") or {}).items() for ou, t in _textes(p)]
+    textes += list(_textes(fiche["difficultes"]))
+    for ou, t in textes:
+        t = droit(t)
+        for n in noms:
+            initiale = f"[{n[0].lower()}{n[0].upper()}]" if " " in n or n[0].islower() else re.escape(n[0])
+            t = re.sub(rf"(?<!\w){initiale}{re.escape(n[1:])}(?!\w)", " ", t)
+        for m in dict.fromkeys(re.findall(r"\w+", t)):
+            if m in mots:
+                yield f"{ou} : « {m} » vient d'un nom marqué révélateur et resterait lisible"
 
 
 def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
@@ -493,6 +535,7 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
             parties = ([{"titre": p.get("titre"), "phases": p["phases"]} for p in b["parties"]]
                        if "parties" in b else [{"titre": None, "phases": b["phases"]}])
             boss.append({"id": b["id"], "nom": b["nom"], "passage": bool(b.get("passage", False)),
+                         "revelateur": bool(b.get("revelateur", False)),
                          "point": b.get("point"), "salle": salle,
                          "parties": [{"titre": p["titre"],
                                       "phases": _phases_exportees(p["phases"], phases, premiere, propre_ici)}
@@ -512,5 +555,9 @@ def assembler(fiche, missions, quete, coche, epopee, ouvrant=None):
     if not difficultes:
         return None, avert
     t = difficultes[0]
-    return ({"slug": fiche["slug"], "type": fiche["type"], "nom": t["nom"], "ext": ext, "niv": t["niv"],
+    titre_revelateur = bool(fiche.get("titre_revelateur", False))
+    reveles = [b["nom"] for d in difficultes for b in d["boss"] if b["revelateur"]]
+    reveles += [d["nom"] for d in difficultes] if titre_revelateur else []
+    avert.extend(_noms_en_abrege(fiche, [n[langue] for n in reveles for langue in ("fr", "en") if n[langue]]))
+    return ({"slug": fiche["slug"], "type": fiche["type"], "nom": t["nom"], "titre_revelateur": titre_revelateur, "ext": ext, "niv": t["niv"],
              "patch": fiche["patch"], "maj": str(fiche["maj"]), "difficultes": difficultes}, avert)

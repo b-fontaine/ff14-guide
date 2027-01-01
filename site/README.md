@@ -69,6 +69,7 @@ Tests : `task test:site` (JavaScript du site, `node --test`), `task test` (outil
 - `src/pages/` : Ce soir, accueil, parcours, épopée, jobs, vol, collections (montures et mascottes), guides (`notes/`), à propos.
 - `src/components/` : quête, contenu du parcours, formulaire de profil, cristal SVG.
 - `src/compte/` : compte facultatif (pages, accès dans l'en-tête, module Firebase), voir plus bas.
+- `src/lib/noms.ts`, `src/middleware.ts`, `src/scripts/noms.ts` : noms d'instance et de boss qui dévoilent l'histoire, masqués dans le HTML de toutes les pages à la construction, puis affichés selon le choix du joueur (`ff14g:noms-affiches`) ou son profil (`tools/instances/README.md`, « Noms qui dévoilent l'histoire »). Sans fiche qui en marque, les pages sortent telles quelles.
 - `src/lib/site.ts` : données et libellés (construction) ; `src/lib/profil.ts` : profil, portée et cases cochées (navigateur).
 - `src/lib/temps-jeu.ts` (jour et semaine de jeu), `journal.ts` (historique des soirs), `ce-soir.ts` (rendez-vous et tuiles), `suivi.ts` (liaison avec les coches) : modules de la page Ce soir, testés par `node --test`.
 - `src/styles/global.css` : palette (thèmes sombre et clair), typographie, composants communs.
