@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-2.carrefour", "game.instances.arcadion-poids-lourds-3.carrefour", "game.instances.arcadion-poids-lourds-4.carrefour", "game.instances.arcadion-poids-lourds-legers-1.carrefour", "game.instances.arcadion-poids-lourds-legers-2.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-2.carrefour", "game.instances.arcadion-poids-lourds-3.carrefour", "game.instances.arcadion-poids-lourds-4.carrefour", "game.instances.arcadion-poids-lourds-legers-1.carrefour", "game.instances.arcadion-poids-lourds-legers-2.carrefour", "game.instances.arcadion-poids-lourds-legers-3.carrefour"]
 ---
 
 Les trois séries de raids à 8 les plus récentes, avec un palier à chaque patch pair (x.0, x.2, x.4) `[R]`. Fonctionnement : [[game.systemes.raids.raids-normaux-fonctionnement]] ; séries plus anciennes : [[game.systemes.raids.liste-raids-a-8-anciens]].
@@ -52,6 +52,8 @@ Guides sur le site : [[game.instances.arcadion-poids-lourds-1.carrefour]], premi
 Palier Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-1.carrefour]], premier combat.
 
 Palier Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-2.carrefour]], deuxième combat.
+
+Guide sur le site, palier Poids lourds-légers : [[game.instances.arcadion-poids-lourds-legers-3.carrefour]], troisième combat.
 
 Remarques :
 - Les noms de combats (« Cloaque », « Fournaise »…) ne sont pas listés : ils révèlent des éléments d'intrigue.
