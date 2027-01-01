@@ -108,7 +108,7 @@ Le Clyteum, mission 1011 : niveau 100, niveau d'objet moyen 750 ou plus, 4 joueu
 Parcours :
 
 - Trois zones, une carte chacune, un boss au bout de chacune `[O]` (cartes et repères). La première n'offre qu'un chemin. Supposé `[?]` : le point de départ, au bout du sud.
-- Entre le premier et le deuxième boss : le trappeur visiteur lance Toile d'Arachné (*Arachne Web*), grand cercle au sol sur un chemin étroit `[R]` (Icy Veins ; EpicCarry le reprend). Les autres groupes n'ont rien de menaçant `[R]` (Icy Veins, EpicCarry). S'arrêter dans un endroit large plutôt que dans un couloir `[R]` (EpicCarry seul).
+- Entre le premier et le deuxième boss : le trappeur visiteur lance Toile d'Arachné (*Arachne Web*), grand cercle au sol sur un chemin étroit `[R]` (Icy Veins ; EpicCarry le reprend). Les groupes avant le premier et avant le dernier boss n'ont rien de menaçant `[R]` (Icy Veins ; EpicCarry le reprend, en ajoutant que le tank doit se protéger et le soigneur être prêt). S'arrêter dans un endroit large plutôt que dans un couloir `[R]` (EpicCarry seul).
 - Icy Veins conseille d'enchaîner tous les groupes jusqu'au mur : non repris, le public du site joue tranquillement.
 - Coffres d'après CGW : (9.5, 13.4), (11.6, 11.1), (8.7, 16.0), (13.2, 10.4) `[R]`. Non repris dans la fiche.
 
@@ -123,9 +123,9 @@ Commun aux trois combats : rater une mécanique laisse Vulnérabilité augmenté
 Œil blindé :
 
 - Œil sur moi (*Eyes on Me*) : dégâts magiques sur tous `[V]` (CGW, Thonky, Icy Veins, Game8). La première fois, le bord devient dangereux et l'aire se réduit à un carré `[R]` (CGW ; EpicCarry le reprend).
-- Rayon pétrifiant (*Petrifying Beam*) : le cône bouge avant de se fixer, à gauche ou à droite ; passer de l'autre côté `[V]` (CGW, Thonky, Icy Veins, Game8 ; données : 100°). Rester près du boss en attendant `[V]` (Thonky, Game8). Le boss va au mur nord `[R]` (CGW ; Game8 : au fond de la salle). Pétrification si l'on est touché `[R]` (CGW ; le nom de l'attaque s'accorde). EpicCarry déconseille d'attendre l'arrêt complet du cône.
+- Rayon pétrifiant (*Petrifying Beam*) : le cône bouge avant de se fixer, à gauche ou à droite ; passer de l'autre côté `[V]` (CGW, Thonky, Icy Veins, Game8 ; données : 100°). Rester près du boss en attendant `[V]` (Thonky, Game8). Sa tête, ou son regard, tourne du côté visé `[V]` (CGW, Game8). Le boss va au mur nord `[R]` (CGW ; Game8 : au fond de la salle). Pétrification si l'on est touché `[R]` (CGW ; le nom de l'attaque s'accorde). EpicCarry déconseille d'attendre l'arrêt complet du cône.
 - Missiles sol-sol (*Surface Missile*) : petits cercles dans toute la salle `[V]` (CGW, Thonky ; données : rayon 5). Moment : pendant le deuxième Rayon pétrifiant d'après CGW, après un Œil sur moi tardif d'après Thonky.
-- Balayage de scanner (*Motion Scanner*) : bande qui traverse la salle ; bouger ou agir dedans fait exploser et projette en l'air `[V]` (CGW, Icy Veins, Game8 ; Thonky pour le mouvement). Rengainer l'arme `[R]` (Game8). La bande vient de la gauche ou de la droite `[R]` (Game8).
+- Balayage de scanner (*Motion Scanner*) : bande qui traverse la salle ; bouger ou agir dedans fait exploser et projette en l'air `[V]` (CGW, Icy Veins, Game8 ; Thonky pour le mouvement). Rengainer l'arme pour ne pas bouger `[R]` (Game8) ; les attaques automatiques comptent comme une action `[R]` (EpicCarry). La bande vient de la gauche ou de la droite `[R]` (Game8).
 - Missile à énergie cinétique (*Penetrator Missile*) : marque de regroupement `[V]` (CGW, Thonky, Icy Veins). Cible : au hasard d'après CGW, un soigneur d'après Icy Veins, « a player » d'après Thonky. Sans barre d'incantation `[R]` (CGW).
 - Missile antipersonnel (*Anti-personnel Missile*) : cercle sur chaque joueur, s'écarter `[V]` (CGW, Thonky ; données : rayon 6). Combiné avec le balayage d'après CGW, juste après d'après Thonky.
 

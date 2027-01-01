@@ -2,7 +2,7 @@
 id: game.instances.clyteum.carrefour
 titre: "Le Clyteum — sommaire"
 type: carrefour
-resume: "Le Clyteum : donjon d'épopée de niveau 100 (niveau d'objet 750) du patch 7.5, une seule version, Renforts et Adjuration possibles ; trois boss (l'œil blindé, le chort, Malphas). On s'immobilise contre le premier, on bouge sans arrêt contre le dernier."
+resume: "Le Clyteum : donjon d'épopée de niveau 100 (niveau d'objet 750) du patch 7.5, une seule version, Renforts et Adjuration possibles ; trois boss (l'œil blindé, le chort, Malphas). Contre le premier, on s'immobilise quand la bande rouge passe ; contre le dernier, on bouge pendant le compte à rebours."
 tags: ["instances", "donjons", "clyteum", "dawntrail", "epopee", "expert"]
 publics: ["niveau-max", "tous"]
 patch: "7.58"
@@ -22,7 +22,7 @@ Le Clyteum (*The Clyteum*) est un donjon de l'épopée de Dawntrail, ajouté au 
 - Présent dans la mission aléatoire « expert » au patch 7.58 `[O]` ; il donne de l'équipement de niveau d'objet 765 `[O]`. Evercold (8.0) changera la composition de cette mission aléatoire `[?]`.
 - Boss : l'œil blindé (*Eye of the Scorpion*), le chort (*Chort*), puis Malphas `[O]`.
 - Contre l'œil blindé : quand la bande rouge du Balayage de scanner (*Motion Scanner*) est sur vous, plus un pas ni une action ; pour le grand cône, on attend près de lui puis on passe de l'autre côté `[V]`.
-- Contre le chort : on le suit des yeux quand il roule autour de la salle, on sort de sa ligne, puis on court au centre avant d'être repoussé ; les quatre tours se prennent tous ensemble, dans l'ordre `[V]`.
+- Contre le chort : on le suit des yeux quand il roule autour de la salle, on sort de sa ligne, puis, après sa dernière traversée, on court au centre avant d'être repoussé ; les quatre tours se prennent tous ensemble, dans l'ordre `[V]`.
 - Contre Malphas : les grandes marionnettes frappent en cône, les petites en cercle ; pendant Ensecrètement (*String Up*), on bouge jusqu'à la fin du compte à rebours `[V]`.
 - Sur le guide, le point de départ et la place des dangers dans les schémas sont indicatifs `[?]`.
 
