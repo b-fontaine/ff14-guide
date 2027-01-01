@@ -21,7 +21,7 @@ Alexandrie (*Alexandria*, `SPOILER` par son nom) est le donjon qui termine l'ép
 - Il s'ouvre en suivant l'épopée, pendant sa dernière quête du patch 7.0 `[V]`.
 - Faisable sans autres joueurs, avec les Renforts ou l'Adjuration `[O]`. Dans ce cas, après un K.O. contre un boss, l'essai suivant donne un effet qui évite un K.O. (jusqu'à cinq) `[O]`.
 - Il est dans la mission aléatoire « donjons supérieurs » depuis la mise à jour 7.2 ; elle demande un niveau d'objet moyen de 720 depuis la 7.5 `[O]`. Cette liste change à chaque mise à jour majeure.
-- Boss, dans l'ordre : Anti-virus X (*Antivirus X*) `SPOILER`, Amalgame Y (*Amalgam*) `SPOILER`, Annihilation (*Eliminator*) `[O]`.
+- Boss, dans l'ordre : Anti-virus X (*Antivirus X*) `SPOILER`, Amalgame Y (*Amalgam*) `SPOILER`, et un dernier que la fiche ne nomme pas `[O]`.
 - Premier boss : cinq repères éclatent dans leur ordre d'apparition ; on se met sur les ronds et on s'écarte des lignes des croix `[V]`.
 - Deuxième boss : une ligne électrique dessine un triangle sur la moitié de la salle qui va être frappée `[V]`.
 - Dernier boss : on fuit toujours le côté de l'épée ; au milieu du combat, on détruit six pylônes `[V]`.
