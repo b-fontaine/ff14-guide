@@ -1,0 +1,530 @@
+# Le centre de recherche de Yuweyawata : donjon d'épopée de niveau 100 (IL 690), Dawntrail (patch 7.1), une seule version.
+# Sources : sources/game/instances-centre-de-recherche-de-yuweyawata.md (yuweyawata-noms, yuweyawata-normal).
+# Cinq guides lus, rédigés séparément (Console Games Wiki, Thonky, Gamer Escape, Game8, Icy Veins), et les formes
+# d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# Pas de spoiler : le titre est en clair (les notes officielles 7.1 l'écrivent à côté de missions qu'elles masquent) ; les
+# trois boss sont masqués par prudence. Le déblocage est un texte, sans `quete: 70782` : la page afficherait le PNJ et le
+# lieu de la quête. Les noms de salle et de partie qui donnent un indice sont omis.
+# Trois cartes (x6d6/01 à 03, SizeFactor 200), une par boss. Limite du format : un seul trajet, sur une seule carte. La
+# première est retenue, celle que le jeu donne à la mission ; la suite est décrite en mots. Point de départ (bout du sud)
+# déduit de l'ordre des objectifs et des repères : « ? ».
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu vaut environ 1,22 %). La taille des
+# zones suit les données du jeu ; leur place et leur orientation sont des exemples, sauf mention.
+slug: centre-de-recherche-de-yuweyawata
+type: donjon
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1008
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 100, pendant les quêtes ajoutées par la mise à jour 7.1. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 690 pour s'inscrire. Au-delà de 730, l'équipement est ramené à 730.", fiab: O, source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"}
+    trajet:
+      points:
+        - [46.6, 72.2]   # 0 bout du sud : départ supposé
+        - [46.9, 68.0]
+        - [46.6, 64.3]
+        - [45.3, 61.3]
+        - [44.2, 58.5]
+        - [44.3, 54.8]
+        - [44.7, 52.0]
+        - [45.6, 49.5]
+        - [47.6, 48.2]
+        - [51.0, 47.1]
+        - [53.2, 45.6]
+        - [53.7, 42.0]
+        - [53.7, 38.2]   # 12 salle du premier boss
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin. Ce plan montre la première, jusqu'au premier boss ; le point de départ est supposé. Chaque partie compte quelques groupes d'ennemis, puis un boss. En route, sortez des zones dessinées au sol. Dans la première partie, le golem électrique (Electrogolem) frappe en ligne devant lui. Dans la deuxième, le cors géant (Giant Corse) frappe un cône devant lui et un cercle sur un joueur. Dans la troisième, le rocher robuste (Sprightly Stone) frappe un grand cercle autour de lui, et le golem d'argile robuste (Sprightly Clay Golem) un large cône devant lui."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Dans la deuxième partie, des ennemis apparaissent et visent le joueur le plus proche : passez devant."
+        soin: "D'après un guide, les ennemis ordinaires frappent un peu plus fort avant le dernier boss. Plusieurs visent un joueur au hasard avec un cône ou un cercle : gardez un œil sur vos pieds."
+        dps: "Plusieurs ennemis ordinaires visent un joueur au hasard avec un cône ou un cercle. Laissez le tank passer devant : dans la deuxième partie, des ennemis apparaissent et visent le joueur le plus proche."
+      fiab: R
+      source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    boss:
+      - id: premier
+        nom: {fr: "zaghnal de Lindblum", en: "Lindblum Zaghnal"}
+        revelateur: true
+        # Salle ronde, centre 53.7, 38.2, rayon 1.9 de l'image x6d6/01 ; dans le recadrage, ≈ 24 %.
+        salle: {x: 53.7, y: 38.2, cote: 8}
+        point: 12
+        phases: [un-groupe, un-lignes, un-chute, un-eclairs, un-electropes, un-cercles]
+      - id: deuxieme
+        nom: {fr: "Kanilokka", en: "Overseer Kanilokka"}
+        revelateur: true
+        # Salle ronde, centre 52.8, 58.8, rayon 1.9 de l'image x6d6/02. Bord dangereux à partir de 15 unités (18,3 %),
+        # puis de 5 unités (6,1 %).
+        salle: {x: 52.8, y: 58.8, cote: 8, carte: "x6d6/02"}
+        phases: [deux-tank, deux-arcs, deux-anneau, deux-cones, deux-ecart, deux-chemins, deux-arcs-cercles, deux-partage]
+      - id: dernier
+        nom: {fr: "Lunipyati", en: "Lunipyati"}
+        revelateur: true
+        # Centre 50, 50 de l'image x6d6/03 ; le combat se tient dans un cercle de 15 unités (18,3 %), puis dans un anneau
+        # dont le trou fait 11 unités (13,4 %).
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "x6d6/03"}
+        parties:
+          - {titre: "La salle entière", phases: [fin-griffes, fin-bord, fin-courbes, fin-spirale, fin-fleches]}
+          - {titre: "Le trou au milieu", phases: [fin-trou, fin-rugissement, fin-tour, fin-griffes-cercles, fin-partage, fin-coups]}
+
+phases:
+  un-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    consignes:
+      tank: {long: "Électrification étendue (Electrical Overload) blesse tout le groupe et ne s'évite pas. Continuez à frapper. Contre les trois boss, une erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule, d'après un guide.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Électrification étendue (Electrical Overload) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après. Contre les trois boss, une erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule, d'après un guide.", court: "Coup de groupe : soignez"}
+      dps: {long: "Électrification étendue (Electrical Overload) blesse tout le groupe et ne s'évite pas. Continuez à frapper. Contre les trois boss, une erreur vous fait subir plus de dégâts pendant une minute, et cela se cumule, d'après un guide.", court: "Coup de groupe, inévitable"}
+
+  un-lignes:
+    titre: "Trois séries de lignes depuis le cristal"
+    quand: "Quand il frappe un cristal au bord"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Largeur des lignes d'après les données ; cristal, nombre et direction des lignes : indicatifs.
+      boss: {x: 50, y: 30}
+      objets:
+        - {x: 50, y: 24, etiquette: "cristal"}
+      dangers:
+        - {forme: bande, x1: 50, y1: 26, x2: 30, y2: 60, largeur: 6.1}
+        - {forme: bande, x1: 50, y1: 26, x2: 44, y2: 73, largeur: 6.1}
+        - {forme: bande, x1: 50, y1: 26, x2: 58, y2: 73, largeur: 6.1}
+        - {forme: bande, x1: 50, y1: 26, x2: 72, y2: 58, largeur: 6.1}
+      surs: [{x: 38, y: 62, r: 4}, {x: 51, y: 67, r: 2.5}, {x: 63, y: 62, r: 4}]
+      roles: {tank: [[51, 67]], soin: [[38, 62]], dps: [[63, 62]]}
+    consignes:
+      tous: {long: "Croc perçant (Gore) : le boss frappe un cristal au bord de la salle. Puis, pendant Lancer d'électrope (Caber Toss), une longue incantation, trois séries de lignes partent de ce cristal, l'une après l'autre. Placez-vous entre deux lignes, loin du cristal : les espaces y sont plus larges. Dès qu'une série a frappé, passez là où étaient ses lignes.", court: "Entre les lignes, loin du cristal"}
+
+  un-chute:
+    titre: "Le cristal retombe : fuyez la flèche"
+    quand: "À la fin des trois séries"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercle de 26 unités d'après les données ; il tombe à l'un de quatre endroits, ici le sud-est (BossMod).
+      boss: {x: 50, y: 30}
+      objets:
+        - {x: 60, y: 60, etiquette: "chute"}
+      dangers:
+        - {forme: cercle, x: 60, y: 60, r: 31.7}
+      surs: [{x: 35.3, y: 35.3, r: 3.2}]
+      fleches: [[47, 48, 39, 40]]
+      roles: {tank: [[35.3, 35.3]]}
+    consignes:
+      tous: {long: "À la fin de Lancer d'électrope (Caber Toss), une flèche jaune montre où le cristal va retomber. Un cercle immense frappe autour de ce point, et il ne se dessine qu'au dernier moment. Partez dès que vous voyez la flèche, jusqu'au bord opposé.", court: "Loin du bout de la flèche, au bord"}
+
+  un-eclairs:
+    titre: "D'autres lignes, puis un cercle sur chacun"
+    quand: "Juste après la chute du cristal"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Largeur des lignes (5 et 10 unités) d'après les données ; direction et nombre : indicatifs. Moment dessiné : les lignes.
+      objets:
+        - {x: 60, y: 60, etiquette: "cristal"}
+      dangers:
+        - {forme: bande, x1: 60, y1: 60, x2: 27, y2: 45, largeur: 12.2}
+        - {forme: bande, x1: 60, y1: 60, x2: 52, y2: 27, largeur: 6.1}
+        - {forme: bande, x1: 60, y1: 60, x2: 73, y2: 42, largeur: 6.1}
+        - {forme: bande, x1: 60, y1: 60, x2: 44, y2: 73, largeur: 12.2}
+      surs: [{x: 39, y: 35, r: 5}, {x: 63.5, y: 35, r: 4}, {x: 33.5, y: 57.5, r: 2.5}]
+      roles: {tank: [[39, 35]], soin: [[33.5, 57.5]], dps: [[63.5, 35]]}
+    consignes:
+      tous: {long: "Le cristal tombé lance encore des lignes, des fines et des larges, qui se suivent vite : ne vous arrêtez pas. Vers la fin, Pluie d'éclairs (Lightning Storm) pose un cercle sur chaque joueur. Il ne frappe qu'après les dernières lignes : évitez-les d'abord, puis écartez-vous les uns des autres.", court: "Évitez les lignes, puis écartez-vous"}
+
+  un-electropes:
+    titre: "Détruisez les blocs avant la fin de leur jauge"
+    quand: "Quand il plante ses crocs au milieu"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercles de 6 unités d'après les données ; place et nombre des blocs et des cercles : indicatifs.
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 37, y: 40, etiquette: "bloc"}
+        - {x: 64, y: 58, etiquette: "bloc"}
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 7.3}
+        - {forme: cercle, x: 61, y: 42, r: 7.3}
+        - {forme: cercle, x: 38, y: 61, r: 7.3}
+        - {forme: cercle, x: 52, y: 67, r: 7.3}
+      roles: {tank: [[43.5, 41]], soin: [[50, 58.5]], dps: [[31, 47], [70.5, 55]]}
+    consignes:
+      tank: {long: "Le boss plante ses crocs au milieu : Électrification planaire (Sparking Fissure) blesse plusieurs fois tout le groupe, et des blocs d'électrope brut (Raw Electrope) apparaissent peu à peu, chacun avec une jauge. Détruisez chaque bloc avant que sa jauge soit pleine, en commençant par la plus remplie : sinon, Électrisation (Electrify) blesse tout le groupe. D'après un guide, deux explosions en même temps tuent tout le monde. Évitez les cercles au sol. Une dernière Électrification planaire, plus longue, termine la série.", court: "La jauge la plus pleine d'abord"}
+      soin: {long: "Le boss plante ses crocs au milieu : Électrification planaire (Sparking Fissure) blesse plusieurs fois tout le groupe, et des blocs d'électrope brut (Raw Electrope) apparaissent peu à peu, chacun avec une jauge. Soignez tout le monde pendant que les autres détruisent les blocs, et aidez-les dès que vous pouvez : un bloc dont la jauge se remplit blesse tout le groupe avec Électrisation (Electrify). Évitez les cercles au sol. Gardez un soin pour la dernière Électrification planaire, plus longue, qui termine la série.", court: "Coups répétés : soignez le groupe"}
+      dps: {long: "Le boss plante ses crocs au milieu : Électrification planaire (Sparking Fissure) blesse plusieurs fois tout le groupe, et des blocs d'électrope brut (Raw Electrope) apparaissent peu à peu, chacun avec une jauge. Laissez le boss et détruisez chaque bloc avant que sa jauge soit pleine, en commençant par la plus remplie : sinon, Électrisation (Electrify) blesse tout le groupe. D'après un guide, deux explosions en même temps tuent tout le monde. Évitez les cercles au sol. Une dernière Électrification planaire, plus longue, termine la série.", court: "La jauge la plus pleine d'abord"}
+
+  un-cercles:
+    titre: "Un cercle sur chacun, et d'autres au sol"
+    quand: "Si le combat dure"
+    fiab: R
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercles au sol de 6 unités d'après les données ; leur place est indicative. Un cercle manque sur le dessin, faute de place.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 33, r: 7.3}
+        - {forme: cercle, x: 64, y: 43, r: 7.3}
+        - {forme: cercle, x: 59, y: 64, r: 7.3}
+        - {forme: cercle, x: 41, y: 65, r: 7.3}
+        - {forme: cercle, x: 35, y: 44, r: 7.3}
+      roles: {tank: [[57, 49]], soin: [[50, 69.5]], dps: [[35, 57], [68, 55]]}
+    consignes:
+      tous: {long: "D'après un guide, à la fin du combat, Pluie d'éclairs (Lightning Storm) pose un cercle sur chaque joueur pendant que six cercles apparaissent au sol. Trouvez une place hors des cercles au sol, sans vous coller à un autre joueur.", court: "Hors des cercles, loin des autres"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    consignes:
+      tank: {long: "Âme ténébreuse (Dark Souls) est un gros coup sur vous seul, qui ne s'évite pas. Utilisez une action de protection pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Âme ténébreuse (Dark Souls) est un gros coup sur le tank, qui ne s'évite pas. Gardez un soin prêt pour lui.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Âme ténébreuse (Dark Souls) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  deux-arcs:
+    titre: "Le bord devient dangereux, et des arcs traversent"
+    quand: "Au début du combat"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Bord dangereux de 15 à 20 unités et épaisseur des arcs (4 unités) d'après les données. Trois arcs sont dessinés, en
+      # segments ; leur place est indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: bande, x1: 33, y1: 46, x2: 42, y2: 43, largeur: 4.9}
+        - {forme: bande, x1: 42, y1: 43, x2: 54, y2: 43, largeur: 4.9}
+        - {forme: bande, x1: 54, y1: 43, x2: 66, y2: 47, largeur: 4.9}
+        - {forme: bande, x1: 41, y1: 34, x2: 44, y2: 45, largeur: 4.9}
+        - {forme: bande, x1: 44, y1: 45, x2: 44, y2: 56, largeur: 4.9}
+        - {forme: bande, x1: 44, y1: 56, x2: 40, y2: 66, largeur: 4.9}
+        - {forme: bande, x1: 56, y1: 33, x2: 59, y2: 43, largeur: 4.9}
+        - {forme: bande, x1: 59, y1: 43, x2: 60, y2: 54, largeur: 4.9}
+        - {forme: bande, x1: 60, y1: 54, x2: 57, y2: 67, largeur: 4.9}
+      surs: [{x: 50, y: 36.5, r: 3}]
+      roles: {tank: [[50, 36.5]], soin: [[36, 55]], dps: [[51, 63]]}
+    consignes:
+      tank: {long: "Libération des âmes (Free Spirits) blesse tout le groupe, puis le bord de la salle devient dangereux : il vous ralentit, vous blesse pendant quelques secondes et réduit vos dégâts. Aussitôt, des arcs fins traversent la salle par séries. Restez loin du bord, trouvez un espace entre les arcs, puis passez là où une série vient de frapper. Ne vous arrêtez pas : les séries se suivent vite.", court: "Entre les arcs, loin du bord"}
+      soin: {long: "Libération des âmes (Free Spirits) blesse tout le groupe : soignez. Puis le bord de la salle devient dangereux : il ralentit, blesse pendant quelques secondes et réduit les dégâts. Aussitôt, des arcs fins traversent la salle par séries. Restez loin du bord, trouvez un espace entre les arcs, puis passez là où une série vient de frapper.", court: "Soignez ; entre les arcs, loin du bord"}
+      dps: {long: "Libération des âmes (Free Spirits) blesse tout le groupe, puis le bord de la salle devient dangereux : il vous ralentit, vous blesse pendant quelques secondes et réduit vos dégâts. Aussitôt, des arcs fins traversent la salle par séries. Restez loin du bord, trouvez un espace entre les arcs, puis passez là où une série vient de frapper. Ne vous arrêtez pas : les séries se suivent vite.", court: "Entre les arcs, loin du bord"}
+
+  deux-anneau:
+    titre: "Il ne reste qu'un petit cercle sous le boss"
+    quand: "Après les arcs"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Petit cercle de 5 unités d'après les données. Le boss est au centre ; son repère cacherait la zone sûre.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 6.1, r_ext: 24.4}
+      surs: [{x: 50, y: 50, r: 6.1}]
+      fleches: [[38, 40, 47, 47.5], [62, 40, 53, 47.5], [38, 60, 47, 52.5], [62, 60, 53, 52.5]]
+    consignes:
+      tous: {long: "Déluge spectral (Phantom Flood) frappe toute la salle, sauf un petit cercle sous le boss. Venez à ses pieds. Après le coup, tout le reste du sol demeure dangereux : restez dans ce petit cercle.", court: "Aux pieds du boss, et restez-y"}
+
+  deux-cones:
+    titre: "Six cônes, puis six autres"
+    quand: "Dans le petit cercle, puis plus tard en grand"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Moment dessiné : la première série, la deuxième fois, quand la salle est plus grande. Cônes de 30° d'après les données ;
+      # orientation indicative.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 18.3}
+        - {forme: cone, x: 50, y: 50, angle: 60, ouverture: 30, rayon: 18.3}
+        - {forme: cone, x: 50, y: 50, angle: 120, ouverture: 30, rayon: 18.3}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 18.3}
+        - {forme: cone, x: 50, y: 50, angle: 240, ouverture: 30, rayon: 18.3}
+        - {forme: cone, x: 50, y: 50, angle: 300, ouverture: 30, rayon: 18.3}
+      surs: [{x: 56.5, y: 38.7, r: 2.6}, {x: 63, y: 50, r: 2.6}, {x: 56.5, y: 61.3, r: 2.6}, {x: 43.5, y: 61.3, r: 2.6}, {x: 37, y: 50, r: 2.6}, {x: 43.5, y: 38.7, r: 2.6}]
+      fleches: [[56.5, 38.7, 51, 36]]
+    consignes:
+      tous: {long: "Extra Ténèbres (Dark II) : six cônes partent du boss. Mettez-vous entre deux cônes. Six autres se dessinent alors dans les espaces libres : attendez que les premiers frappent, puis passez aussitôt là où l'un d'eux vient de frapper. La première fois, vous êtes dans le petit cercle : un ou deux pas suffisent, sans en sortir.", court: "Entre deux cônes, puis à côté"}
+
+  deux-ecart:
+    titre: "Un cercle sur chacun, sauf le tank"
+    quand: "Juste après les cônes"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # À l'échelle : cercles de 5 unités sur des joueurs répartis au bord du petit cercle.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 6.1, r_ext: 24.4}
+        - {forme: cercle, x: 44.7, y: 50, r: 6.1}
+        - {forme: cercle, x: 50, y: 55.3, r: 6.1}
+        - {forme: cercle, x: 55.3, y: 50, r: 6.1}
+      roles: {tank: [[50, 44.7]], soin: [[50, 55.3]], dps: [[44.7, 50], [55.3, 50]]}
+    consignes:
+      tank: {long: "Larmes spectrales (Telltale Tears) pose un cercle sur les trois autres joueurs. Vous n'en avez pas : choisissez un bord du petit cercle sous le boss et n'en bougez plus, pour leur laisser la place.", court: "Un bord du petit cercle, sans bouger"}
+      soin: {long: "Larmes spectrales (Telltale Tears) pose un cercle sur vous et sur les deux DPS. Écartez-vous les uns des autres, chacun à un bord du petit cercle sous le boss, sans en sortir, et laissez une place au tank.", court: "Chacun son bord, sans sortir"}
+      dps: {long: "Larmes spectrales (Telltale Tears) pose un cercle sur les deux DPS et le soigneur. Écartez-vous les uns des autres, chacun à un bord du petit cercle sous le boss, sans en sortir, et laissez une place au tank.", court: "Chacun son bord, sans sortir"}
+
+  deux-chemins:
+    titre: "Le doigt qui tourne : suivez un chemin au mur"
+    quand: "Quand un doigt tourne au-dessus de vous"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Une des deux formes de chemins relevées par BossMod (l'autre en a quatre), simplifiée en segments.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 6.1, r_ext: 24.4}
+      surs: [{x: 50, y: 27.5, r: 2.6}, {x: 70.5, y: 61.5, r: 2.6}, {x: 29.5, y: 61.8, r: 2.6}]
+      fleches: [[49.8, 45.1, 46, 38.4], [46, 38.4, 48.8, 34.9], [48.8, 34.9, 53.5, 32.3], [53.5, 32.3, 50, 27], [54.9, 53.1, 56.1, 58.2], [56.1, 58.2, 60.5, 60.4], [60.5, 60.4, 65.9, 56.3], [65.9, 56.3, 70.5, 61], [45.1, 52.4, 38, 53.1], [38, 53.1, 36.8, 58.5], [36.8, 58.5, 35.1, 62], [35.1, 62, 29.5, 61.8]]
+    consignes:
+      tous: {long: "Cri hébété (Lost Hope) fait tourner un doigt au-dessus de votre tête : vous ne pouvez avancer que dans la direction qu'il montre. On ne peut plus viser le boss : il prépare Danger nécrotique (Necrohazard) au milieu, pendant une quinzaine de secondes. Des chemins sûrs et sinueux s'ouvrent jusqu'au mur. Attendez que le doigt pointe vers le chemin, avancez, et faites de même à chaque virage. Un guide conseille d'appuyer par petits coups, puis de maintenir la touche quand vous partez du bon côté. Allez jusqu'au mur même : plus près du milieu, les dégâts peuvent vous tuer. Évitez le sol dangereux.", court: "Avancez selon le doigt, jusqu'au mur"}
+
+  deux-arcs-cercles:
+    titre: "Les arcs reviennent, avec un cercle sur chacun"
+    quand: "Après les chemins"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Même remarque que pour les premiers arcs. Cercles de 5 unités d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: bande, x1: 33, y1: 46, x2: 42, y2: 43, largeur: 4.9}
+        - {forme: bande, x1: 42, y1: 43, x2: 54, y2: 43, largeur: 4.9}
+        - {forme: bande, x1: 54, y1: 43, x2: 66, y2: 47, largeur: 4.9}
+        - {forme: bande, x1: 41, y1: 34, x2: 44, y2: 45, largeur: 4.9}
+        - {forme: bande, x1: 44, y1: 45, x2: 44, y2: 56, largeur: 4.9}
+        - {forme: bande, x1: 44, y1: 56, x2: 40, y2: 66, largeur: 4.9}
+        - {forme: bande, x1: 56, y1: 33, x2: 59, y2: 43, largeur: 4.9}
+        - {forme: bande, x1: 59, y1: 43, x2: 60, y2: 54, largeur: 4.9}
+        - {forme: bande, x1: 60, y1: 54, x2: 57, y2: 67, largeur: 4.9}
+        - {forme: cercle, x: 50, y: 36.5, r: 6.1}
+        - {forme: cercle, x: 37, y: 55, r: 6.1}
+        - {forme: cercle, x: 50.5, y: 63, r: 6.1}
+        - {forme: cercle, x: 65, y: 58, r: 6.1}
+      roles: {tank: [[50, 36.5]], soin: [[37, 55]], dps: [[50.5, 63], [65, 58]]}
+    consignes:
+      tank: {long: "Explosion sanguine (Bloodburst) blesse tout le groupe. Puis Libération des âmes (Free Spirits) blesse de nouveau tout le monde, rend le bord dangereux et ramène les arcs. En même temps, Larmes spectrales (Telltale Tears) pose des cercles sur les joueurs. Évitez les arcs d'abord, en vous tenant à distance des autres.", court: "Entre les arcs, loin des autres"}
+      soin: {long: "Explosion sanguine (Bloodburst) blesse tout le groupe : soignez. Puis Libération des âmes (Free Spirits) blesse de nouveau tout le monde, rend le bord dangereux et ramène les arcs. En même temps, Larmes spectrales (Telltale Tears) pose des cercles sur les joueurs. Évitez les arcs d'abord, en vous tenant à distance des autres.", court: "Soignez ; évitez les arcs, espacez-vous"}
+      dps: {long: "Explosion sanguine (Bloodburst) blesse tout le groupe. Puis Libération des âmes (Free Spirits) blesse de nouveau tout le monde, rend le bord dangereux et ramène les arcs. En même temps, Larmes spectrales (Telltale Tears) pose des cercles sur les joueurs. Évitez les arcs d'abord, en vous tenant à distance des autres.", court: "Entre les arcs, loin des autres"}
+
+  deux-partage:
+    titre: "Les cônes, puis tous sur le joueur marqué"
+    quand: "Après les arcs et les cercles"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Moment dessiné : le regroupement. Cercle de 6 unités d'après les données ; joueur marqué au hasard, ici le soigneur.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+      surs: [{x: 50, y: 60, r: 7.3}]
+      fleches: [[39, 45, 45, 55], [61, 45, 55, 55], [50, 42, 50, 53]]
+      roles: {soin: [[50, 60]], tank: [[50, 39]], dps: [[37, 43], [63, 43]]}
+    consignes:
+      tous: {long: "Extra Ténèbres (Dark II) revient : six cônes, puis six autres. Cette fois, Assombrissement des âmes (Soul Douse) marque un joueur au hasard. Évitez les deux séries de cônes, puis rejoignez tous le joueur marqué pour partager les dégâts. Si c'est vous, restez près des autres.", court: "Évitez les cônes, puis tous ensemble"}
+
+  fin-griffes:
+    titre: "Toute la moitié devant lui"
+    quand: "Au début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Demi-cercle de 180° d'après les données ; joueur visé indicatif, ici un DPS.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 24}
+      surs: [{x: 50, y: 37, r: 8}]
+      fleches: [[61, 57, 61, 44]]
+      roles: {tank: [[43, 40]], soin: [[50, 33]], dps: [[61, 57], [57, 40]]}
+    consignes:
+      tous: {long: "Griffes enragées (Raging Claw) : le boss se tourne vers un joueur au hasard et frappe plusieurs fois toute la moitié de la salle devant lui. La zone ne se dessine qu'au dernier moment. Regardez où il se tourne, passez derrière lui, et restez-y jusqu'au dernier coup.", court: "Derrière lui, jusqu'au dernier coup"}
+
+  fin-bord:
+    titre: "Le bord devient dangereux"
+    quand: "Avant les courbes et les flèches"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Bord dangereux à partir de 15 unités d'après BossMod.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+      roles: {tank: [[50, 38]], soin: [[50, 64]], dps: [[39, 55], [61, 55]]}
+    consignes:
+      tank: {long: "Lapin sphinx (Leporine Loaf) blesse tout le groupe, et le bord de la salle devient dangereux : restez dans le grand cercle du milieu. Le boss ne bouge plus ensuite. Deux épreuves se suivent, dans un ordre qui change : d'une part les courbes puis la spirale, d'autre part les flèches.", court: "Coup de groupe ; loin du bord"}
+      soin: {long: "Lapin sphinx (Leporine Loaf) blesse tout le groupe : soignez. Le bord de la salle devient dangereux : restez dans le grand cercle du milieu. Le boss ne bouge plus ensuite. Deux épreuves se suivent, dans un ordre qui change : d'une part les courbes puis la spirale, d'autre part les flèches.", court: "Soignez le groupe ; loin du bord"}
+      dps: {long: "Lapin sphinx (Leporine Loaf) blesse tout le groupe, et le bord de la salle devient dangereux : restez dans le grand cercle du milieu. Le boss ne bouge plus ensuite. Deux épreuves se suivent, dans un ordre qui change : d'une part les courbes puis la spirale, d'autre part les flèches.", court: "Coup de groupe ; loin du bord"}
+
+  fin-courbes:
+    titre: "Quatre courbes, puis quatre autres"
+    quand: "Quand des lignes courbes partent du boss"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Moment dessiné : la première vague. Cercles de 5 unités ; leur place suit BossMod, l'orientation est un exemple.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: cercle, x: 50, y: 50, r: 6.1}
+        - {forme: cercle, x: 47.3, y: 43.3, r: 6.1}
+        - {forme: cercle, x: 51.2, y: 35.7, r: 6.1}
+        - {forme: cercle, x: 58.5, y: 34.7, r: 6.1}
+        - {forme: cercle, x: 56.7, y: 47.3, r: 6.1}
+        - {forme: cercle, x: 64.3, y: 51.2, r: 6.1}
+        - {forme: cercle, x: 65.3, y: 58.5, r: 6.1}
+        - {forme: cercle, x: 52.7, y: 56.7, r: 6.1}
+        - {forme: cercle, x: 48.8, y: 64.3, r: 6.1}
+        - {forme: cercle, x: 41.5, y: 65.3, r: 6.1}
+        - {forme: cercle, x: 43.3, y: 52.7, r: 6.1}
+        - {forme: cercle, x: 35.7, y: 48.8, r: 6.1}
+        - {forme: cercle, x: 34.7, y: 41.5, r: 6.1}
+      surs: [{x: 64.1, y: 42.5, r: 2.4}, {x: 57.5, y: 64.1, r: 2.4}, {x: 35.9, y: 57.5, r: 2.4}, {x: 42.5, y: 35.9, r: 2.4}]
+      roles: {tank: [[64.1, 42.5]], soin: [[35.9, 57.5]], dps: [[57.5, 64.1], [42.5, 35.9]]}
+    consignes:
+      tous: {long: "Quatre lignes courbes partent du boss, puis quatre autres dans les espaces libres. Terre bondissante (Leaping Earth) fait éclater des cercles le long des premières, du centre vers le bord, puis le long des autres. Mettez-vous dans le plus large espace entre les premières lignes. Dès que leurs cercles ont éclaté, passez à leur place. La même attaque revient aussitôt, avec un autre dessin.", court: "Grand espace, puis place des premières"}
+
+  fin-spirale:
+    titre: "La spirale : au bord, puis au centre"
+    quand: "Après les deux séries de courbes"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Moment dessiné : le début, quand le centre éclate. Place des cercles d'après BossMod ; orientation : un exemple.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: cercle, x: 50.0, y: 50.0, r: 6.1}
+        - {forme: cercle, x: 43.5, y: 52.2, r: 6.1}
+        - {forme: cercle, x: 44.4, y: 45.1, r: 6.1}
+        - {forme: cercle, x: 51.7, y: 42.9, r: 6.1}
+        - {forme: cercle, x: 57.3, y: 48.8, r: 6.1}
+        - {forme: cercle, x: 55.7, y: 56.1, r: 6.1}
+        - {forme: cercle, x: 50.0, y: 60.4, r: 6.1}
+      surs: [{x: 56, y: 65.3, r: 1.6}, {x: 61, y: 39, r: 2.6}]
+      fleches: [[56, 65.3, 51.5, 54], [61, 39, 54, 46]]
+    consignes:
+      tous: {long: "Une seule longue ligne s'enroule autour du boss. Des cercles éclatent le long de cette spirale, du centre vers le bord. Commencez loin du boss, par exemple près du bout de la ligne, sans toucher le bord dangereux. Quand le centre a fini d'éclater et que les cercles arrivent vers vous, courez sous le boss.", court: "Loin du boss, puis courez sous lui"}
+
+  fin-fleches:
+    titre: "Trois flèches : évitez leurs deux bouts"
+    quand: "Quand trois flèches rouges apparaissent"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercles de 7 unités d'après les données ; place des flèches : indicative. Boss au centre, non dessiné.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: cercle, x: 40, y: 60, r: 8.5}
+        - {forme: cercle, x: 37.5, y: 44, r: 8.5}
+        - {forme: cercle, x: 46, y: 37, r: 8.5}
+        - {forme: cercle, x: 61, y: 38.5, r: 8.5}
+        - {forme: cercle, x: 64, y: 51, r: 8.5}
+        - {forme: cercle, x: 56, y: 63.5, r: 8.5}
+      surs: [{x: 50, y: 50, r: 4.5}]
+      fleches: [[40, 60, 37.5, 46], [46, 37, 59, 38], [64, 51, 57.5, 61.5]]
+    consignes:
+      tous: {long: "Trois flèches courbes montrent le chemin de gros vers. Danse du roc (Boulder Dance) frappe un cercle au départ de chaque flèche, puis un autre à son arrivée, qui ne se dessine qu'au dernier moment ; ces cercles restent dangereux quelques secondes. Tenez-vous loin des deux bouts de chaque flèche. L'attaque revient avec un autre dessin, et Pointes acérées (Jagged Edge) pose alors un cercle sur chaque joueur : évitez d'abord les vers, puis écartez-vous. D'après un guide, quatre places sont sûres cette fois près du bord, sans le toucher : en haut, en bas, à gauche et à droite, ou bien dans les diagonales.", court: "Loin des deux bouts, puis écartez-vous"}
+
+  fin-trou:
+    titre: "Le milieu s'effondre : allez au bord"
+    quand: "Après les deux épreuves"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercle de 11 unités d'après les données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+      fleches: [[43, 43, 38.5, 38.5], [57, 43, 61.5, 38.5], [43, 57, 38.5, 61.5], [57, 57, 61.5, 61.5]]
+      roles: {tank: [[50, 34.2]], soin: [[50, 65.8]], dps: [[34.2, 50], [65.8, 50]]}
+    consignes:
+      tous: {long: "Ciselage terrestre (Crater Carve) fissure le milieu de la salle. Écartez-vous vers le bord, sans toucher l'extérieur dangereux : le centre s'effondre et laisse un trou jusqu'à la fin du combat. Y tomber vous tue. D'après un guide, évitez aussi les actions qui vous font bondir vers le boss : elles peuvent vous jeter dans le trou.", court: "Au bord ; plus aucun bond"}
+
+  fin-rugissement:
+    titre: "Le rugissement : du côté opposé"
+    quand: "Dès que le trou est ouvert"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Boss sur l'anneau, comme chez BossMod ; côté indicatif. Le disque du milieu est le trou.
+      boss: {x: 50, y: 34.1}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+      surs: [{x: 50, y: 65.9, r: 2.4}]
+      fleches: [[62, 39, 66, 52], [66, 52, 57, 64], [38, 39, 34, 52], [34, 52, 43, 64]]
+    consignes:
+      tank: {long: "Rugissement bestial (Beastly Roar) frappe d'autant plus fort que vous êtes près du boss. Faites le tour du trou jusqu'au côté opposé. Préparez Sprint : la suite se joue en courant.", court: "Au côté opposé, par le tour"}
+      soin: {long: "Rugissement bestial (Beastly Roar) frappe d'autant plus fort que l'on est près du boss. Faites le tour du trou jusqu'au côté opposé, puis soignez le groupe après le coup. Préparez Sprint : la suite se joue en courant.", court: "Au côté opposé, puis soignez"}
+      dps: {long: "Rugissement bestial (Beastly Roar) frappe d'autant plus fort que vous êtes près du boss. Faites le tour du trou jusqu'au côté opposé. Préparez Sprint : la suite se joue en courant.", court: "Au côté opposé, par le tour"}
+
+  fin-tour:
+    titre: "Les cercles font le tour : ne vous laissez pas rattraper"
+    quand: "Juste après le rugissement"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercles de 5 unités, tous les 22,5° (BossMod) ; ici ils tournent dans le sens des aiguilles d'une montre, l'autre sens existe.
+      boss: {x: 50, y: 34.1}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: cercle, x: 56.1, y: 35.3, r: 6.1}
+        - {forme: cercle, x: 61.2, y: 38.8, r: 6.1}
+        - {forme: cercle, x: 64.7, y: 43.9, r: 6.1}
+        - {forme: cercle, x: 65.9, y: 50.0, r: 6.1}
+        - {forme: cercle, x: 64.7, y: 56.1, r: 6.1}
+      fleches: [[49, 66, 38, 61], [38, 61, 34, 50], [34, 50, 38, 39.5], [38, 39.5, 46, 34.6]]
+      roles: {tank: [[36, 57]], soin: [[43, 64.5]], dps: [[34.2, 49]]}
+    consignes:
+      tous: {long: "Aussitôt après le rugissement, des cercles éclatent l'un après l'autre sur l'anneau, depuis le boss, dans un sens ou dans l'autre : c'est Rafale rocailleuse (Rock Blast). D'après un guide, ils partent du côté où le boss regarde. Voyez de quel côté ils arrivent et courez dans le même sens qu'eux, sans vous laisser rattraper, jusqu'au boss ; ils s'arrêtent avant de l'atteindre. Ne traversez pas le trou. Sprint aide. Un cercle vous projette en l'air.", court: "Fuyez les cercles, jusqu'au boss"}
+
+  fin-griffes-cercles:
+    titre: "Les griffes, avec un cercle sur chacun"
+    quand: "Quand le boss saute ailleurs"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Ici le boss regarde vers l'est. Demi-cercle de 180° d'après les données ; le disque du milieu est le trou.
+      boss: {x: 50, y: 34.1}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+        - {forme: cone, x: 50, y: 34.1, angle: 90, ouverture: 180, rayon: 38}
+      surs: [{x: 44.5, y: 35.1, r: 2.4}, {x: 36.5, y: 41.6, r: 2.4}]
+      roles: {tank: [[46.5, 34.5]], dps: [[38.5, 39], [34.2, 48]], soin: [[36, 57.5]]}
+    consignes:
+      tous: {long: "Le boss saute un peu plus loin et relance Griffes enragées (Raging Claw) : passez derrière lui et restez-y. Pendant les coups, Pointes acérées (Jagged Edge) pose un cercle sur chaque joueur. Écartez-vous les uns des autres le long de l'anneau, toujours derrière lui, sans marcher dans le trou. Ces cercles frappent après les coups : vous avez encore le temps de vous écarter.", court: "Derrière lui, écartés sur l'anneau"}
+
+  fin-partage:
+    titre: "Une marque : tous ensemble"
+    quand: "Juste après les cercles"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    schema:
+      # Cercle de 6 unités d'après les données ; joueur marqué au hasard, ici le soigneur.
+      boss: {x: 50, y: 34.1}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 13.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 18.3, r_ext: 24.4}
+      surs: [{x: 38.5, y: 39, r: 2.4}]
+      fleches: [[34.2, 50, 35, 45]]
+      roles: {tank: [[46, 34.6]], soin: [[38.5, 39]], dps: [[34.2, 50], [37, 59]]}
+    consignes:
+      tous: {long: "Giga Terre turalienne (Turali Stone IV) marque un joueur au hasard. Rejoignez-le tous, en suivant l'anneau, pour partager les dégâts. Un guide conseille de se regrouper aux pieds du boss.", court: "Tous sur le joueur marqué"}
+
+  fin-coups:
+    titre: "Deux coups sur le groupe, puis un sur le tank"
+    quand: "Avant que la série recommence"
+    fiab: V
+    source: "sources/game/instances-centre-de-recherche-de-yuweyawata.md#yuweyawata-normal"
+    consignes:
+      tank: {long: "Hurlement sonique (Sonic Howl) blesse tout le groupe, deux fois de suite, et ne s'évite pas. Puis Glaire fétide (Slabber) est un gros coup sur vous : utilisez une action de protection. Ensuite, tout recommence au rugissement.", court: "Protégez-vous pour le dernier coup"}
+      soin: {long: "Hurlement sonique (Sonic Howl) blesse tout le groupe, deux fois de suite, et ne s'évite pas : soignez entre les deux. Puis Glaire fétide (Slabber) est un gros coup sur le tank : gardez-lui un soin. Ensuite, tout recommence au rugissement.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Hurlement sonique (Sonic Howl) blesse tout le groupe, deux fois de suite, et ne s'évite pas. Puis Glaire fétide (Slabber) est un gros coup sur le tank. Continuez à frapper : ensuite, tout recommence au rugissement.", court: "Inévitable ; continuez à frapper"}
