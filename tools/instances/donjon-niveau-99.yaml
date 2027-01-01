@@ -1,0 +1,353 @@
+# Donjon d'épopée de niveau 99 (IL 650), Dawntrail (patch 7.0), une seule version.
+# Sources : sources/game/instances-donjon-niveau-99.md (noms révélateurs : voir son ancre -spoiler).
+# Guides rédigés séparément : Console Games Wiki, Thonky, Gamer Escape, Icy Veins, Game8 (anglais et japonais), et deux
+# blogs japonais (nowff14, ff14jikoman). Le code de BossMod Reborn n'a servi qu'à des mesures, sauf mention.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, deuxième et dernier boss masqués par prudence. Le premier est
+# une bête dont le nom ne dit rien : il reste en clair.
+# Le déblocage est un texte, sans numéro de quête : la page afficherait un PNJ et un lieu qui dévoilent l'histoire. Les
+# noms de lieu et le nom complet des ennemis ordinaires (il contient celui du donjon) ne sont pas repris.
+# Cinq cartes (x6d2/01 à 05, SizeFactor 200). Limite du format : un seul trajet, sur une seule carte. La quatrième est
+# retenue (`carte`) : le plus long chemin, celui du passage caché, et elle porte la salle du deuxième boss.
+# Salles : repères de la carte et centres de BossMod. Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu
+# vaut 1,22 %). Tailles d'après les données du jeu ; places relevées sur les schémas de nowff14, sauf mention.
+slug: donjon-niveau-99
+type: donjon
+brouillon: true
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 825
+    renforts: true
+    carte: "x6d2/04"
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 99. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 650 pour s'inscrire. Au-delà de 680, l'équipement est ramené à 680.", fiab: O, source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"}
+    trajet:
+      points:
+        - [47.3, 46.6]   # 0 départ de la deuxième partie
+        - [50.0, 46.3]
+        - [51.9, 46.3]
+        - [52.2, 48.4]
+        - [54.4, 48.4]
+        - [56.0, 49.7]
+        - [60.0, 49.7]
+        - [63.2, 50.3]
+        - [64.1, 52.6]
+        - [62.2, 57.3]   # la carte laisse un blanc entre ces deux points
+        - [60.0, 58.2]
+        - [57.9, 57.3]
+        - [56.3, 56.1]
+        - [49.5, 56.1]
+        - [44.1, 56.1]
+        - [38.6, 56.1]
+        - [38.6, 53.5]
+        - [38.6, 50.0]   # 17 deuxième boss
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin. Ce plan montre la deuxième, jusqu'au deuxième boss. Dans la première, un ascenseur barre la route : utilisez son panneau de commande. Le premier boss attend un peu plus loin, dans une salle à part. Dans la deuxième, le chemin semble finir en cul-de-sac : ce mur est une illusion, traversez-le. Plus loin, l'aérostat frappe un anneau autour de lui, Cercle de napalm (Incendiary Circle) : mettez-vous sur lui, au centre de l'anneau. Dans la troisième, la dernière salle avant le boss abrite une énorme tortue. Son Piétinement brutal (Hard Stomp) frappe un très grand cercle autour d'elle : éloignez-vous dès qu'il commence."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Ceux de la première partie frappent fort, avec en plus de gros coups sur vous : lancez une action qui réduit les dégâts à chaque groupe. Dans la deuxième, les tourelles tirent un cône vers vous : tournez-les à l'écart des autres. La tortue de la fin ne peut pas être étourdie."
+        soin: "Dans la première partie, le tank prend de gros coups : gardez ses PV hauts. Contre la tortue de la fin, Sérénité (Repose) l'endort et arrête Piétinement brutal (Hard Stomp) : ciblez-la et lancez le sort dès que l'attaque commence. Cela marche trois fois ; ensuite, elle résiste."
+        dps: "Plusieurs ennemis tirent une ligne ou un cercle sur un joueur au hasard : sortez de la zone dessinée au sol. D'autres frappent un cercle autour d'eux : reculez. Contre la tortue de la fin, sortez de son grand cercle, puis revenez frapper ; si le soigneur l'endort à temps, le cercle n'éclate pas."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Herpekaris", en: "Herpekaris"}
+        # Salle carrée, centre 50, 50, 35 unités de côté : de 28.6 à 71.4 dans le recadrage.
+        salle: {x: 50.0, y: 50.0, cote: 8, carte: "x6d2/03"}
+        phases: [un-groupe, un-poison, un-balayages, un-poison-cercles, un-ligne, un-tank]
+      - id: deuxieme
+        nom: {fr: "Mystificatrix", en: "Deceiver"}
+        revelateur: true
+        # Salle carrée, centre 38.6, 50 ; après la première attaque, 40 unités de côté : de 25.6 à 74.4 dans le recadrage.
+        salle: {x: 38.6, y: 50.0, cote: 8}
+        point: 17
+        phases: [deux-groupe, deux-bras, deux-soldats, deux-tourelles, deux-poussee, deux-ensemble]
+      - id: dernier
+        nom: {fr: "Ambrose", en: "Ambrose the Undeparted"}
+        revelateur: true
+        # Salle rectangulaire, centre 56.8, 39.45 ; après la première attaque, 30 unités sur 39 : de 31.7 à 68.3 en largeur
+        # et de 26.2 à 73.8 en hauteur dans le recadrage.
+        salle: {x: 56.8, y: 39.45, cote: 8, carte: "x6d2/05"}
+        parties:
+          - titre: "Les attaques une par une"
+            phases: [fin-groupe, fin-moitie, fin-cages, fin-fleches, fin-tank]
+          - titre: "Les attaques ensemble, et la lance"
+            phases: [fin-fleches-moitie, fin-lance, fin-lignes, fin-cercles]
+
+phases:
+  # --- premier boss
+  un-groupe:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Cri strident (Strident Shriek) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Cri strident (Strident Shriek) blesse tout le groupe et ne s'évite pas. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Cri strident (Strident Shriek) blesse tout le groupe et ne s'évite pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  un-poison:
+    titre: "Fuyez le côté du bras levé"
+    quand: "Après l'apparition de deux boules vertes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      # Boss dessiné un peu trop bas : à sa place, il couvrirait les deux boules.
+      boss: {x: 50, y: 56}
+      dangers:
+        - {forme: bande, x1: 41.4, y1: 28.6, x2: 41.4, y2: 71.4, largeur: 25.6}
+      objets: [{x: 44.4, y: 43.6, etiquette: "1"}, {x: 56, y: 43.6, etiquette: "2"}]
+      roles: {tank: [[66, 34]], soin: [[67, 52]], dps: [[65, 43], [64, 62]]}
+    consignes:
+      tous: {long: "Vasoconstricteur (Vasoconstrictor) pose deux boules vertes devant le boss, une à gauche et une à droite : n'y entrez pas, elles empoisonnent. Puis Effusion toxique (Venomspill) : le boss lève un bras au-dessus d'une des deux. De ce côté, des cercles vont couvrir la moitié de la salle, et un peu plus. Allez de l'autre côté, vers le bord. Il recommence, quatre fois en tout : revenez vers le milieu après chaque série, et regardez de nouveau quel bras se lève. D'après un guide, il frappe deux fois de chaque côté. Les numéros du schéma sont les deux boules ; il frappe ici la 1.", court: "Côté opposé au bras levé, quatre fois"}
+
+  un-balayages:
+    titre: "Trois balayages de suite"
+    quand: "Quand trois zones clignotent l'une après l'autre"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      # Boss non dessiné (il est à la pointe de la zone) : il couvrirait la flèche.
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 285, ouverture: 210, rayon: 30.5}
+      roles: {tank: [[56, 44.5]], soin: [[55.5, 58]], dps: [[59.5, 51.5]]}
+      fleches: [[56, 50, 41, 50]]
+    consignes:
+      tous: {long: "Anarchie du mal (Writhing Riot) montre trois zones, sans blesser : un grand balayage à gauche, un à droite, et un cône derrière le boss. L'ordre change. Retenez-le, car elles frappent ensuite dans le même ordre, très vite. Commencez dans un endroit que la première ne touche pas, tout près du boss. Dès qu'elle a frappé, passez là où elle était, sur le côté, à l'abri des deux suivantes. Si la zone de derrière est la première, restez du côté que la deuxième ne touche pas, puis changez de côté dès qu'elle a frappé. Le schéma montre un exemple : la première à gauche, puis le passage de l'autre côté ; le boss est à la pointe de la zone.", court: "Retenez l'ordre ; changez de côté"}
+
+  un-poison-cercles:
+    titre: "Le bras levé, puis un cercle sur chacun"
+    quand: "À la deuxième série de boules vertes et aux suivantes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tous: {long: "La même suite de quatre, mais chacun porte en plus un cercle qui le suit, Décharge toxique (Poison Heart). Il éclate vers la fin de la série. Évitez d'abord les cercles au sol, puis écartez-vous les uns des autres, sans retourner du mauvais côté.", court: "Même chose, puis écartez-vous"}
+
+  un-ligne:
+    titre: "La ligne à partager"
+    quand: "Après la deuxième série de boules vertes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Agonie collective (Collective Agony) : une ligne part du boss vers un joueur. Mettez-vous tous dedans, les dégâts se partagent.", court: "Tous dans la ligne"}
+      soin: {long: "Agonie collective (Collective Agony) : une ligne part du boss vers un joueur. Mettez-vous tous dedans, les dégâts se partagent. Soignez ensuite.", court: "Tous dans la ligne, puis soignez"}
+      dps: {long: "Agonie collective (Collective Agony) : une ligne part du boss vers un joueur. Mettez-vous tous dedans, les dégâts se partagent.", court: "Tous dans la ligne"}
+
+  un-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après la ligne à partager"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Rouste (Convulsive Crush) est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Rouste (Convulsive Crush) est un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Rouste (Convulsive Crush) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  # --- deuxième boss
+  deux-groupe:
+    titre: "Le coup sur tout le groupe, et le bord devient dangereux"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y allez pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y allez pas. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y allez pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  deux-bras:
+    titre: "Deux quarts de salle, sous ses bras"
+    quand: "Quand le boss tend ses deux longs bras"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 34.5}
+      roles: {tank: [[42, 41]], soin: [[67, 66]], dps: [[32, 44], [59, 58]]}
+    consignes:
+      tous: {long: "Bras bionique (Bionic Thrash) : le boss tend un bras au-dessus de deux quarts de la salle, en diagonale, et frappe les deux. Mettez-vous dans l'un des deux autres quarts. La zone n'apparaît au sol que tard : regardez les bras.", court: "Un quart de salle sans bras"}
+
+  deux-soldats:
+    titre: "La rangée de robots : devant une image floue"
+    quand: "Quand dix robots s'alignent au nord"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 32.9, y1: 25.6, x2: 32.9, y2: 74.4, largeur: 4.9}
+        - {forme: bande, x1: 42.7, y1: 25.6, x2: 42.7, y2: 74.4, largeur: 4.9}
+        - {forme: bande, x1: 52.4, y1: 25.6, x2: 52.4, y2: 74.4, largeur: 4.9}
+        - {forme: bande, x1: 62.2, y1: 25.6, x2: 62.2, y2: 74.4, largeur: 4.9}
+        - {forme: bande, x1: 72, y1: 25.6, x2: 72, y2: 74.4, largeur: 4.9}
+      roles: {tank: [[47.6, 40]], soin: [[37.8, 58]], dps: [[57.3, 45], [67.1, 52]]}
+    consignes:
+      tank: {long: "Unités de soutien (Initialize Androids) : dix robots s'alignent au nord, et chacun tire une ligne droit devant lui. Certains scintillent, comme une image brouillée : ce sont des illusions, leur tir ne part pas. Tenez-vous dans la ligne d'un robot flou. Les vrais attaquent ensuite le groupe : attirez-les sur vous.", court: "Devant un robot flou, puis attirez-les"}
+      soin: {long: "Unités de soutien (Initialize Androids) : dix robots s'alignent au nord, et chacun tire une ligne droit devant lui. Certains scintillent, comme une image brouillée : ce sont des illusions, leur tir ne part pas. Tenez-vous dans la ligne d'un robot flou. Les vrais attaquent ensuite le groupe : surveillez les PV du tank.", court: "Devant un robot flou, puis soignez"}
+      dps: {long: "Unités de soutien (Initialize Androids) : dix robots s'alignent au nord, et chacun tire une ligne droit devant lui. Certains scintillent, comme une image brouillée : ce sont des illusions, leur tir ne part pas. Tenez-vous dans la ligne d'un robot flou. Les vrais attaquent ensuite le groupe : tuez-les avec vos attaques de zone.", court: "Devant un robot flou, puis tuez-les"}
+
+  deux-tourelles:
+    titre: "Les tourelles : d'un côté, puis de l'autre"
+    quand: "Après les robots"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 25.6, y1: 50, x2: 74.4, y2: 50, largeur: 24.4}
+      objets: [{x: 19.5, y: 31.7, etiquette: "floue"}, {x: 19.5, y: 68.3, etiquette: "floue"}]
+      roles: {tank: [[45, 31.7]], soin: [[42, 68.3]], dps: [[60, 31.7], [58, 68.3]]}
+    consignes:
+      tous: {long: "Tourelles (Initialize Turrets) : quatre grosses tourelles carrées sortent d'un côté de la salle et tirent chacune une large ligne. Deux sont floues : placez-vous devant l'une d'elles. Aussitôt après, quatre autres sortent du côté opposé. Regardez de nouveau lesquelles sont floues : les lignes sûres ne sont plus les mêmes. Le schéma montre la première rangée, à l'ouest. Les tourelles restent en place pour l'attaque suivante.", court: "Devant une floue, puis en face"}
+
+  deux-poussee:
+    titre: "La poussée : cette fois, une vraie tourelle"
+    quand: "Juste après les tourelles"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      objets: [{x: 19.5, y: 41.5, etiquette: "vraie"}, {x: 19.5, y: 57.5, etiquette: "vraie"}, {x: 80.5, y: 31.7, etiquette: "vraie"}, {x: 80.5, y: 68.3, etiquette: "vraie"}]
+      roles: {tank: [[46, 43.9]], soin: [[46, 56.1]], dps: [[54, 31.7], [54, 68.3]]}
+      fleches: [[42, 43.9, 33, 43.9], [42, 56.1, 33, 56.1], [58, 31.7, 67, 31.7], [58, 68.3, 67, 68.3]]
+    consignes:
+      tank: {long: "Surtension (Surge) vous pousse depuis la ligne du milieu, vers l'est ou l'ouest selon votre côté, jusqu'au bord dangereux. Seule une vraie tourelle vous arrête : placez-vous en face d'une tourelle nette, pas d'une floue, qui ne retient rien. Chacun porte aussi un cercle, Électrorayon (Electray) : prenez chacun la vôtre si possible, sinon écartez-vous après la poussée. Portée de bras (Arm's Length) empêche la poussée.", court: "Face à une tourelle nette ; écartés"}
+      soin: {long: "Surtension (Surge) vous pousse depuis la ligne du milieu, vers l'est ou l'ouest selon votre côté, jusqu'au bord dangereux. Seule une vraie tourelle vous arrête : placez-vous en face d'une tourelle nette, pas d'une floue, qui ne retient rien. Chacun porte aussi un cercle, Électrorayon (Electray) : prenez chacun la vôtre si possible, sinon écartez-vous après la poussée. Stoïcisme (Surecast) empêche la poussée. Soignez ensuite.", court: "Face à une tourelle nette ; écartés"}
+      dps: {long: "Surtension (Surge) vous pousse depuis la ligne du milieu, vers l'est ou l'ouest selon votre côté, jusqu'au bord dangereux. Seule une vraie tourelle vous arrête : placez-vous en face d'une tourelle nette, pas d'une floue, qui ne retient rien. Chacun porte aussi un cercle, Électrorayon (Electray) : prenez chacun la vôtre si possible, sinon écartez-vous après la poussée. Portée de bras (Arm's Length), pour le corps à corps et les tireurs, ou Stoïcisme (Surecast), pour les mages, empêche la poussée.", court: "Face à une tourelle nette ; écartés"}
+
+  deux-ensemble:
+    titre: "Les robots et les bras ensemble"
+    quand: "À la deuxième rangée de robots et aux suivantes"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 34.5}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 90, rayon: 34.5}
+        - {forme: bande, x1: 28, y1: 25.6, x2: 28, y2: 74.4, largeur: 4.9}
+        - {forme: bande, x1: 42.7, y1: 25.6, x2: 42.7, y2: 74.4, largeur: 14.6}
+        - {forme: bande, x1: 64.7, y1: 25.6, x2: 64.7, y2: 74.4, largeur: 19.5}
+      surs: [{x: 32.9, y: 38, r: 2.4}, {x: 52.4, y: 62, r: 2.4}]
+    consignes:
+      tous: {long: "Cette fois, deux robots seulement sont flous, et le boss tend en même temps ses bras au-dessus de deux quarts de la salle, Bras bionique (Bionic Thrash). Trouvez d'abord un robot flou, mettez-vous dans sa ligne, puis avancez ou reculez le long de cette ligne pour sortir de sous les bras. Tuez ensuite les vrais robots. Les tourelles et la poussée reviennent après, et la série recommence. Le schéma donne un exemple : les deux ronds montrent où se placer ; toute la partie de leur ligne hors des bras est sûre.", court: "Ligne d'un robot flou, hors des bras"}
+
+  # --- dernier boss
+  fin-groupe:
+    titre: "Le coup sur tout le groupe, et le bord devient dangereux"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Psychovague (Psychic Wave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y allez pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Psychovague (Psychic Wave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y allez pas. Soignez tout le monde aussitôt après.", court: "Coup de groupe : soignez"}
+      dps: {long: "Psychovague (Psychic Wave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux pour tout le combat : n'y allez pas. Continuez à frapper.", court: "Coup de groupe, inévitable"}
+
+  fin-moitie:
+    titre: "Passez derrière lui"
+    quand: "Au début du combat, puis avec les cases à flèches"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 38.1, x2: 68.3, y2: 38.1, largeur: 23.8}
+      roles: {tank: [[50, 60]], soin: [[50, 70]], dps: [[41, 58], [59, 58]]}
+    consignes:
+      tous: {long: "Réplétion (Overwhelming Charge) frappe toute la moitié de la salle devant le boss, au nord ou au sud. Regardez vers où il est tourné, et passez derrière lui. La zone n'apparaît au sol que tard.", court: "Derrière le boss"}
+
+  fin-cages:
+    titre: "Deux cages vont céder"
+    quand: "Quand deux cages tremblent et brillent, à l'est et à l'ouest"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 34.1, x2: 68.3, y2: 34.1, largeur: 15.9}
+        - {forme: bande, x1: 31.7, y1: 50, x2: 68.3, y2: 50, largeur: 15.9}
+      objets: [{x: 12, y: 34.1, etiquette: "cage"}, {x: 88, y: 50, etiquette: "cage"}]
+      roles: {tank: [[45, 63]], soin: [[36, 68]], dps: [[56, 69], [64, 63]]}
+    consignes:
+      tank: {long: "Psychokinésie (Psychokinesis) : une cage de chaque côté de la salle tremble et change de couleur. Ses barreaux vont traverser la salle en ligne droite. La salle compte trois rangées : tenez-vous dans celle dont aucune cage ne brille. Trois ennemis sortent ensuite des cages : attirez-les sur vous.", court: "Rangée sans cage qui brille ; attirez"}
+      soin: {long: "Psychokinésie (Psychokinesis) : une cage de chaque côté de la salle tremble et change de couleur. Ses barreaux vont traverser la salle en ligne droite. La salle compte trois rangées : tenez-vous dans celle dont aucune cage ne brille. Trois ennemis sortent ensuite des cages : surveillez les PV du tank.", court: "Rangée sans cage qui brille"}
+      dps: {long: "Psychokinésie (Psychokinesis) : une cage de chaque côté de la salle tremble et change de couleur. Ses barreaux vont traverser la salle en ligne droite. La salle compte trois rangées : tenez-vous dans celle dont aucune cage ne brille. Trois ennemis sortent ensuite des cages : tuez-les avec vos attaques de zone.", court: "Rangée sans cage qui brille ; tuez"}
+
+  fin-fleches:
+    titre: "Les quatre cases à flèches"
+    quand: "Quand le sol se divise en quatre cases bleues"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 40.85, y1: 26.2, x2: 40.85, y2: 50, largeur: 18.3}
+        - {forme: bande, x1: 59.15, y1: 50, x2: 59.15, y2: 73.8, largeur: 18.3}
+      roles: {tank: [[45.5, 68]], soin: [[36, 66]], dps: [[54.5, 32], [64, 34]]}
+      fleches: [[36, 38, 24, 38], [64, 62, 76, 62], [40.85, 62, 40.85, 42], [59.15, 38, 59.15, 58]]
+    consignes:
+      tous: {long: "Psychochamp (Extrasensory Field) : chaque case va vous pousser dans le sens de ses flèches, d'environ la longueur d'une case. Deux cases poussent vers le bord dangereux, à l'est et à l'ouest : évitez-les. Mettez-vous dans une case dont les flèches vont vers la case voisine, au nord ou au sud, sans vous coller à la ligne du milieu. Une action contre les poussées marche aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast).", court: "Case qui pousse au nord ou au sud"}
+
+  fin-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "De temps en temps"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Taillade voltaïque (Voltaic Slash) est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Taillade voltaïque (Voltaic Slash) est un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Taillade voltaïque (Voltaic Slash) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  fin-fleches-moitie:
+    titre: "Laissez-vous pousser derrière lui"
+    quand: "Quand les cases à flèches reviennent"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 61.9, x2: 68.3, y2: 61.9, largeur: 23.8}
+      objets: [{x: 40.85, y: 67, etiquette: "départ"}]
+      surs: [{x: 40.85, y: 40, r: 5}]
+      fleches: [[40.85, 62, 40.85, 46]]
+    consignes:
+      tous: {long: "Psychochamp réplétif (Psychokinetic Charge) réunit les cases à flèches et la frappe devant le boss, juste après. Une seule case convient : elle est devant le boss, et ses flèches vont vers son dos. Attendez au milieu de cette case, sans vous coller à la ligne du milieu de la salle, même si cette moitié va être frappée : la poussée vous emmène derrière lui juste avant le coup. N'utilisez donc ici ni Portée de bras (Arm's Length) ni Stoïcisme (Surecast). Dans l'exemple du schéma, le boss regarde vers le sud.", court: "Devant lui, flèches vers son dos"}
+
+  fin-lance:
+    titre: "La lance, au fond de la salle"
+    quand: "Au milieu du combat, puis à chaque série"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 73.8, r: 26.9}
+      roles: {tank: [[50, 33]], soin: [[60, 37]], dps: [[41, 33], [35, 41]]}
+    consignes:
+      tous: {long: "Électrolance (Electrolance) : le boss jette sa lance au sud de la salle, où elle frappe un très grand cercle. Courez vers le nord, près du boss. Restez au nord, et regardez les lignes qui vont apparaître au sol.", court: "Courez au nord"}
+
+  fin-lignes:
+    titre: "La lance revient en zigzag"
+    quand: "Juste après la lance"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 73.8, x2: 73.4, y2: 67.6, largeur: 12.2}
+        - {forme: bande, x1: 73.4, y1: 67.6, x2: 25.5, y2: 53.8, largeur: 12.2}
+        - {forme: bande, x1: 25.5, y1: 53.8, x2: 73.4, y2: 40.5, largeur: 12.2}
+        - {forme: bande, x1: 73.4, y1: 40.5, x2: 24.7, y2: 28.3, largeur: 12.2}
+        - {forme: bande, x1: 24.7, y1: 28.3, x2: 73.4, y2: 23.3, largeur: 12.2}   # fin du passage estimée, hors du schéma source
+        - {forme: bande, x1: 73.4, y1: 23.3, x2: 50, y2: 73.8, largeur: 12.2}
+        - {forme: bande, x1: 50, y1: 73.8, x2: 50, y2: 33.5, largeur: 12.2}
+      surs: [{x: 34.8, y: 41, r: 3}]
+    consignes:
+      tous: {long: "Psychokinésie (Psychokinesis) : des lignes rouges dessinent le trajet de la lance, un zigzag du sud au nord, puis un retour en diagonale vers le sud, et enfin une ligne tout droit vers le boss. Elles disparaissent avant de frapper, et chaque passage est plus large que la ligne. Cherchez le plus grand espace vide : il est contre le bord est ou le bord ouest, du côté que la diagonale ne traverse pas, à un tiers de la salle environ en partant du nord, et non dans le coin. Allez-y tant que les lignes se voient. Ne revenez pas trop vite vers le boss : le dernier passage, par le milieu, tombe plus tard.", court: "Bord est ou ouest, pas dans le coin"}
+
+  fin-cercles:
+    titre: "Les mêmes attaques, et un cercle sur chacun"
+    quand: "Après la lance, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-99.md#donjon-99-normal"
+    consignes:
+      tank: {long: "Les cages, puis les cases à flèches avec la frappe devant le boss, reviennent avec une difficulté de plus : chacun porte un cercle qui le suit, Psychovolute (Whorl of the Mind). Évitez d'abord l'attaque comme avant, puis écartez-vous. Attirez ensuite sur vous les ennemis sortis des cages.", court: "Évitez, puis écartez-vous"}
+      soin: {long: "Les cages, puis les cases à flèches avec la frappe devant le boss, reviennent avec une difficulté de plus : chacun porte un cercle qui le suit, Psychovolute (Whorl of the Mind). Évitez d'abord l'attaque comme avant, puis écartez-vous. Soignez tout le monde ensuite.", court: "Évitez, écartez-vous, soignez"}
+      dps: {long: "Les cages, puis les cases à flèches avec la frappe devant le boss, reviennent avec une difficulté de plus : chacun porte un cercle qui le suit, Psychovolute (Whorl of the Mind). Évitez d'abord l'attaque comme avant, puis écartez-vous. Tuez ensuite les ennemis sortis des cages.", court: "Évitez, puis écartez-vous"}
