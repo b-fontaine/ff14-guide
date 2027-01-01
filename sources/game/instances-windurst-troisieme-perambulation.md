@@ -130,12 +130,13 @@ Quatre vagues, décrites par le CGW et GE `[V]`. Icy Veins n'en dit qu'un mot, G
 - Vague 1 : trois Acrolith et six Lamia Rover ; cercle d'Acrolith.
 - Vague 2 : lignes en deux fois, projection depuis le centre entre les deux, puis deux cercles. Rester près du centre : EpicCarry `[R]`, cohérent avec une projection rayonnante.
 - Vague 3 : lion, demi-arène devant lui ; huit cercles qui laissent huit Assault Bhoot ; grand cercle sur un tank ; dégâts à tout le raid.
-- Vague 4, Medusa Swarmsinger : explosions en croix puis en diagonale (CGW ; GE : l'un ou l'autre ordre) ; demi-arène du côté nommé ; lignes croisées en deux fois avec un regard qui pétrifie. Pétrification de 8 secondes, qu'un soigneur enlève (CGW ; Status 1511).
+- Vague 4, Medusa Swarmsinger : explosions en croix puis en diagonale (CGW ; GE : l'un ou l'autre ordre) ; demi-arène du côté nommé (celui de l'ennemi ou du joueur : aucun guide ne le précise `[?]`) ; lignes croisées en deux fois avec un regard qui pétrifie. Pétrification de 8 secondes, qu'un soigneur enlève (CGW ; Status 1511).
 
 ## windurst-alexander
 
 Recoupé par CGW, Icy Veins, GE et Game8 `[V]`, sauf mention contraire.
 
+- Bord de l'arène dangereux après la première attaque : CGW seul `[R]` ; il le dit aussi du dernier boss.
 - Flèche divine : éventail d'un quart qui tourne dans le sens annoncé par la cible ; disque et deux anneaux, du centre au bord ou l'inverse (GE, Game8, Action) ; puis cercles sur des joueurs.
 - Jugement impartial : deux jauges, la première pleine frappe d'abord.
 - Sacrement radiant : grille de cinq sur cinq (CGW, GE) ; se tenir sur une des dernières cases (GE, Game8) puis entrer dans une case déjà explosée.
@@ -162,6 +163,7 @@ Recoupé par CGW, Icy Veins, GE et Game8 `[V]`, sauf mention contraire.
 - Aratama : dégâts à tout le raid, projection et 8 secondes au sol (CGW, GE).
 - Goutte de pluie : se tenir là où deux orbes tombent côte à côte (Icy Veins, GE, Game8).
 - Grâce malveillante : huit éventails (GE, Game8), demi-arène du côté qui brille.
+- Dans la dernière partie, l'anneau qui accompagne les doubles peut être orange ou vert : GE seul `[R]` ; le CGW ne cite que le vert.
 - Doubles : une rangée, en ligne droite, juste après le coup du boss (CGW, Game8) ; dix d'après GE.
 - Libération infernale : trois tours à partager, puis explosion des flaques élargies ; rester au bord de la tour (Icy Veins, GE).
 - Comète : trois tanks. Météore : trois tanks et d'autres joueurs (quinze d'après GE).
@@ -177,7 +179,7 @@ Recoupé par CGW, Icy Veins, GE et Game8 `[V]`, sauf mention contraire.
 - Tours : deux fois huit, un joueur chacune, soins réduits 20 secondes. Tour vide : gros dégâts et saignement (GE) `[R]`.
 - Croix d'acier : coin avant du côté nommé, face au boss.
 - Embrasements jumeaux : côté de l'anneau, à l'avant.
-- Éclair : cercle puis deux anneaux. GE seul détaille le déplacement ; la consigne « au bord, puis dedans » vient d'EpicCarry et des rayons de la feuille Action.
+- Éclair : cercle puis deux anneaux. GE seul détaille le déplacement ; la consigne « au bord, puis dedans » vient d'EpicCarry et des rayons de la feuille Action : phase étiquetée `[R]`.
 - Flamme cosmique : partir d'un bord, entrer dans un cercle éclaté (Icy Veins, GE).
 - Rayon atomique : deux lignes mobiles, trois secondes de décompte (GE).
 - Supernova : trois coups partagés ; Nova noire peut suivre : Game8 seul `[R]`.
