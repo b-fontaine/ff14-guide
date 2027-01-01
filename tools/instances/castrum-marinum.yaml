@@ -1,0 +1,574 @@
+# Castrum Marinum : défi facultatif de niveau 80 (patch 5.4, Shadowbringers), et sa version extrême.
+# Sources : sources/game/instances-castrum-marinum.md.
+# SPOILER : le titre ne dévoile rien, il reste lisible ; le nom du boss est masqué (`revelateur`). La fiche ne dit pas qui
+# est l'adversaire qui le remplace un moment dans la deuxième partie. Les attaques dont le nom évoque le boss ou ce
+# personnage sont décrites sans être nommées, ou abrégées entre guillemets (voir #castrum-marinum-spoiler).
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent le texte des sources.
+# Échelle : une unité du jeu vaut 1,63 dans le recadrage. Première partie : cercle de 25 unités de rayon (40,7), puis 20
+# (32,6), puis 15 (24,4) ; l'anneau extérieur est le vide. Deuxième partie : carré de 40 unités, de 17,4 à 82,6 ; les quatre
+# bandes du bord sont les flammes, sauf dans « Duo », où ce sont les lignes des épées. Le carré n'est pas dessiné sur la carte du jeu, qui ne montre que le cercle.
+brouillon: true
+slug: castrum-marinum
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 762
+    deblocage:
+      - texte: "C'est un défi facultatif, hors de l'épopée (l'histoire principale). Il arrive au bout de trois quêtes de niveau 80 de la série « Complainte de Werlyt », qui s'ouvre après les quêtes d'épopée de la mise à jour 5.2."
+        fiab: V
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+      - {quete: 69319}
+      - {quete: 69431}
+      - {quete: 69516}
+      - texte: "Il faut un niveau d'objet moyen de 485 ou plus. Au-dessus de 530, votre équipement est ramené à 530. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Arme Émeraude", en: "the Emerald Weapon"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 12}
+        parties:
+          - titre: "Première partie : la plate-forme ronde"
+            phases: [normal-coups, rayons, normal-aimants, normal-moitie, normal-recul, normal-mains, normal-lasers, normal-orbes]
+          - titre: "Deuxième partie : le carré bordé de flammes"
+            phases: [normal-cones, normal-fleches, croix, normal-epees, normal-soldats]
+
+  extreme:
+    mission: 763
+    deblocage:
+      - texte: "Terminez d'abord la version normale, avec sa quête."
+        fiab: V
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+      - {quete: 69378}
+      - texte: "Cette quête se fait en une seule conversation et sert à plusieurs extrêmes. Déjà faite ? Reparlez quand même au maquettiste des Forges (warmachina fanatic) après la version normale : c'est lui qui ouvre l'extrême."
+        fiab: R
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+      - texte: "Il faut un niveau d'objet moyen de 500 ou plus ; au-dessus de 530, votre équipement est ramené à 530. Pas de Renforts (Duty Support)."
+        fiab: O
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+      - texte: "Au niveau 80, c'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, formez quatre paires, donnez à chacune une direction, et choisissez un sens de rotation."
+        fiab: V
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+      - texte: "Votre personnage a dépassé le niveau 80 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile."
+        fiab: R
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-castrum-marinum.md#castrum-marinum-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Arme Émeraude", en: "the Emerald Weapon"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 12}
+        parties:
+          - titre: "Première partie : la plate-forme ronde"
+            phases: [extreme-spheres, rayons, extreme-aimants, extreme-mines, extreme-mains, extreme-plasma, extreme-lasers]
+          - titre: "Deuxième partie : flèches, épées et avions"
+            phases: [extreme-cones, extreme-fleches, extreme-epees, extreme-avions, extreme-canon]
+          - titre: "Fin de la deuxième partie : tout se combine"
+            phases: [extreme-moitie, extreme-bas, extreme-soldats, croix, extreme-fin]
+
+phases:
+  # --- commun aux deux versions
+  rayons:
+    titre: "Les deux rayons qui tournent"
+    quand: "Deux fois par cycle ; une flèche autour du boss donne le sens"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 40.7}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 60, rayon: 40.7}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+      fleches: [[60, 14, 78, 27], [40, 86, 22, 73], [76, 50, 70, 64], [24, 50, 30, 36]]
+      roles: {tank: [[24, 50]], soin: [[74, 46]], dps: [[76, 53], [26, 46]]}
+    consignes:
+      tous: {long: "Le boss tire un rayon devant lui et un derrière, puis les fait tourner dans le sens de la flèche. Tournez avec eux, entre les deux. En même temps, le sol explose au centre, puis en anneaux de plus en plus loin : commencez juste hors du cercle central, puis rentrez dès qu'il a explosé. Ne restez pas au bord : il s'effondre à la fin, et la chute tue.", court: "Tournez avec eux, jamais au bord"}
+
+  croix:
+    titre: "« Duo » : une croix sous chacun"
+    quand: "Une marque en + ou en × sous chaque joueur"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.4, y1: 22, x2: 82.6, y2: 22, largeur: 16.3}
+        - {forme: bande, x1: 17.4, y1: 78, x2: 82.6, y2: 78, largeur: 16.3}
+        - {forme: bande, x1: 22, y1: 17.4, x2: 22, y2: 82.6, largeur: 16.3}
+        - {forme: bande, x1: 78, y1: 17.4, x2: 78, y2: 82.6, largeur: 16.3}
+        - {forme: bande, x1: 50, y1: 20, x2: 20, y2: 50, largeur: 16.3}
+        - {forme: bande, x1: 20, y1: 50, x2: 50, y2: 80, largeur: 16.3}
+        - {forme: bande, x1: 50, y1: 80, x2: 80, y2: 50, largeur: 16.3}
+        - {forme: bande, x1: 80, y1: 50, x2: 50, y2: 20, largeur: 16.3}
+      surs: [{x: 50, y: 50, r: 11}]
+      objets:
+        - {x: 22, y: 22, etiquette: "+"}
+        - {x: 78, y: 22, etiquette: "+"}
+        - {x: 22, y: 78, etiquette: "+"}
+        - {x: 78, y: 78, etiquette: "+"}
+        - {x: 50, y: 21, etiquette: "×"}
+        - {x: 79, y: 50, etiquette: "×"}
+        - {x: 50, y: 79, etiquette: "×"}
+        - {x: 21, y: 50, etiquette: "×"}
+    consignes:
+      tous: {long: "Chacun dépose une grande épée là où il se trouve, et des lignes en partent dans le sens de sa marque. Si vous avez un +, allez près d'un coin. Si vous avez un ×, allez près du milieu d'un côté. Ne vous posez pas sur un autre joueur, ni dans les flammes. Dès que les épées sont tombées, courez au centre : il reste libre.", court: "+ au coin, × au côté, puis centre"}
+
+  # --- normal
+  normal-coups:
+    titre: "Le coup sur le tank, puis le coup sur tous"
+    quand: "Dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    consignes:
+      tank: {long: "Le combat s'ouvre sur un gros coup contre vous : utilisez une défense dès que le boss engage. Ultima magitek (Optimized Ultima) blesse plus tard tout le groupe, puis régulièrement ; on ne peut pas l'éviter.", court: "Défense dès le début"}
+      soin: {long: "Le combat s'ouvre sur un gros coup contre le tank : protégez-le avant, soignez-le après. Plus tard, puis régulièrement, Ultima magitek (Optimized Ultima) blesse tout le groupe et ne s'évite pas : soignez tout le monde.", court: "Le tank, puis tout le groupe"}
+      dps: {long: "Le premier gros coup vise le tank. Ultima magitek (Optimized Ultima) blesse plus tard tout le groupe, puis régulièrement ; on ne peut pas l'éviter : continuez de frapper.", court: "Rien à éviter : frappez"}
+
+  normal-aimants:
+    titre: "Les mines aimantées : entre les deux mêmes signes"
+    quand: "Électroaimant magitek (Magitek Magnetism), plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 23, y: 36, r: 19.5}
+        - {forme: cercle, x: 77, y: 36, r: 19.5}
+        - {forme: cercle, x: 50, y: 70, r: 19.5}
+      surs: [{x: 50, y: 32, r: 6}]
+      objets:
+        - {x: 40, y: 36, etiquette: "+"}
+        - {x: 60, y: 36, etiquette: "+"}
+        - {x: 50, y: 70, etiquette: "mine"}
+      fleches: [[36, 36, 23, 36], [64, 36, 77, 36]]
+    consignes:
+      tous: {long: "Trois mines se posent, et chacune va exploser dans un grand cercle. Deux sont reliées et portent un signe. Deux signes pareils (+ et +, ou − et −) : elles s'écartent juste avant d'exploser, placez-vous entre elles. Deux signes différents : elles se rapprochent, éloignez-vous de l'endroit où elles vont se rejoindre. Restez toujours loin de la mine sans signe.", court: "Mêmes signes : entre. Sinon : loin"}
+
+  normal-moitie:
+    titre: "La moitié de l'arène : du côté de l'aile éteinte"
+    quand: "Salve latérale (Sidescathe), après Séparation (Split)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 70.35, y1: 9.3, x2: 70.35, y2: 90.7, largeur: 40.7}
+      surs: [{x: 32, y: 50, r: 12}]
+      fleches: [[62, 62, 40, 62]]
+      roles: {tank: [[38, 42]], soin: [[28, 50]], dps: [[38, 56], [32, 42]]}
+    consignes:
+      tous: {long: "Le boss se coupe en deux : ses jambes s'en vont, le haut du corps reste. Une de ses ailes s'illumine, et toute la moitié de l'arène de ce côté est frappée. Passez du côté de l'aile éteinte, hors de la zone affichée au sol.", court: "Du côté de l'aile éteinte"}
+
+  normal-recul:
+    titre: "Les jambes retombent : gardez du sol derrière vous"
+    quand: "Juste après la moitié d'arène, un cercle bleu au sol"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 26, r: 9.8}
+      surs: [{x: 50, y: 42, r: 5}]
+      objets: [{x: 50, y: 26, etiquette: "jambes"}]
+      fleches: [[50, 48, 50, 73]]
+      roles: {tank: [[50, 42]], soin: [[44, 42]], dps: [[56, 42]]}
+    consignes:
+      tank: {long: "Les jambes du boss retombent sur le cercle bleu et repoussent tout le monde. Mettez-vous juste à côté du cercle, pas dedans, avec le plus de sol possible derrière vous : la chute tue. Portée de bras (Arm's Length) annule le recul.", court: "Près du cercle, du sol dans le dos"}
+      soin: {long: "Les jambes du boss retombent sur le cercle bleu et repoussent tout le monde. Mettez-vous juste à côté du cercle, pas dedans, avec le plus de sol possible derrière vous : la chute tue. Stoïcisme (Surecast) annule le recul. Soignez ensuite.", court: "Près du cercle, du sol dans le dos"}
+      dps: {long: "Les jambes du boss retombent sur le cercle bleu et repoussent tout le monde. Mettez-vous juste à côté du cercle, pas dedans, avec le plus de sol possible derrière vous : la chute tue. Portée de bras (Arm's Length), ou Stoïcisme (Surecast) pour les lanceurs de sorts, annule le recul.", court: "Près du cercle, du sol dans le dos"}
+
+  normal-mains:
+    titre: "Les mains sortent : collez-vous au boss"
+    quand: "Peu après le second passage des rayons, puis Divide Et Impera"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 13, r_ext: 40.7}
+      surs: [{x: 50, y: 50, r: 11}]
+      fleches: [[50, 72, 50, 60], [30, 42, 40, 46], [70, 42, 60, 46]]
+    consignes:
+      tank: {long: "Des mains flottantes apparaissent autour du boss : allez aussitôt contre lui, car un anneau frappe tout le reste de l'arène, presque sans prévenir. Divide Et Impera vous porte ensuite un gros coup : utilisez une défense, à l'écart du groupe.", court: "Contre le boss, puis défense"}
+      soin: {long: "Des mains flottantes apparaissent autour du boss : allez aussitôt contre lui, car un anneau frappe tout le reste de l'arène, presque sans prévenir. Avec Divide Et Impera, le tank prend un gros coup, puis chacun est touché : écartez-vous des autres, puis soignez.", court: "Contre le boss, puis écart"}
+      dps: {long: "Des mains flottantes apparaissent autour du boss : allez aussitôt contre lui, car un anneau frappe tout le reste de l'arène, presque sans prévenir. Avec Divide Et Impera, le tank prend un gros coup, puis chacun est touché : écartez-vous des autres.", court: "Contre le boss, puis écart"}
+
+  normal-lasers:
+    titre: "Trois lignes droites, plusieurs fois"
+    quand: "Pulsation laser (Pulse Laser)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 40.7}
+        - {forme: bande, x1: 50, y1: 50, x2: 62, y2: 72, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 50, x2: 26, y2: 56, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 50, x2: 60, y2: 27, largeur: 9.8}
+      surs: [{x: 66, y: 50, r: 6}]
+    consignes:
+      tous: {long: "Le boss vise des joueurs au hasard avec trois lignes droites, plusieurs fois de suite. Les lignes s'affichent au sol : faites un pas de côté à chaque série. L'arène est devenue petite, gardez un œil sur le bord.", court: "Un pas de côté, loin du bord"}
+
+  normal-orbes:
+    titre: "Les orbes, avec la moitié d'arène et le recul"
+    quand: "À la Séparation (Split) suivante"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 40.7}
+        - {forme: bande, x1: 62.2, y1: 26, x2: 62.2, y2: 74, largeur: 24.4}
+      surs: [{x: 31, y: 50, r: 5}]
+      objets:
+        - {x: 32, y: 34, etiquette: "orbe"}
+        - {x: 50, y: 27, etiquette: "orbe"}
+        - {x: 68, y: 34, etiquette: "orbe"}
+      fleches: [[35, 38, 45, 47], [50, 32, 50, 44], [65, 38, 55, 47]]
+    consignes:
+      tous: {long: "Les mains du boss se placent autour de l'arène et lancent des orbes lents, qui vont vers le centre puis continuent de l'autre côté. Allez d'abord du côté de l'aile éteinte, puis laissez passer les orbes en vous glissant entre eux. Le cercle bleu revient juste après : mettez-vous à côté, avec le plus de sol possible derrière vous. Ce cycle recommence jusqu'à ce que le boss n'ait presque plus de vie.", court: "Aile éteinte, orbes, puis cercle bleu"}
+
+  normal-cones:
+    titre: "Un cône vers chacun"
+    quand: "Divide Et Impera, au début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 8.7, x2: 100, y2: 8.7, largeur: 17.4}
+        - {forme: bande, x1: 0, y1: 91.3, x2: 100, y2: 91.3, largeur: 17.4}
+        - {forme: bande, x1: 8.7, y1: 17.4, x2: 8.7, y2: 82.6, largeur: 17.4}
+        - {forme: bande, x1: 91.3, y1: 17.4, x2: 91.3, y2: 82.6, largeur: 17.4}
+        - {forme: cercle, x: 50, y: 30, r: 6.5}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 150, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 210, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 30, rayon: 32}
+      roles: {tank: [[50, 30]], soin: [[70, 50], [30, 50]], dps: [[60, 67], [40, 67]]}
+    consignes:
+      tank: {long: "Après une scène, l'arène est un carré bordé de flammes qui tuent. Si le groupe échoue à partir d'ici, il reprend à cet endroit, pas au début. D'après un guide, il faut pour cela avoir frappé le boss au moins une fois. Divide Et Impera vous porte un gros coup : utilisez une défense, et tenez-vous à l'écart du groupe.", court: "Défense, à l'écart du groupe"}
+      soin: {long: "Après une scène, l'arène est un carré bordé de flammes qui tuent. Si le groupe échoue à partir d'ici, il reprend à cet endroit, pas au début. D'après un guide, il faut pour cela avoir frappé le boss au moins une fois. Divide Et Impera frappe fort le tank, et un cône part du boss vers chaque joueur : écartez-vous des autres, puis soignez.", court: "Votre cône pour vous seul, puis soin"}
+      dps: {long: "Après une scène, l'arène est un carré bordé de flammes qui tuent. Si le groupe échoue à partir d'ici, il reprend à cet endroit, pas au début. D'après un guide, il faut pour cela avoir frappé le boss au moins une fois. Divide Et Impera frappe fort le tank, et un cône part du boss vers chaque joueur : écartez-vous des autres, tout autour du boss.", court: "Votre cône pour vous seul"}
+
+  normal-fleches:
+    titre: "« Unus » : la flèche vous pousse à travers l'arène"
+    quand: "Une flèche bleue sous trois joueurs"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 0, y1: 8.7, x2: 100, y2: 8.7, largeur: 17.4}
+        - {forme: bande, x1: 0, y1: 91.3, x2: 100, y2: 91.3, largeur: 17.4}
+        - {forme: bande, x1: 8.7, y1: 17.4, x2: 8.7, y2: 82.6, largeur: 17.4}
+        - {forme: bande, x1: 91.3, y1: 17.4, x2: 91.3, y2: 82.6, largeur: 17.4}
+        - {forme: cercle, x: 40, y: 27, r: 8.1}
+        - {forme: cercle, x: 64, y: 27, r: 8.1}
+        - {forme: cercle, x: 40, y: 44, r: 8.1}
+      fleches: [[27, 74, 27, 24], [52, 74, 52, 24], [77, 74, 77, 24]]
+      roles: {dps: [[27, 78], [52, 78]], soin: [[77, 78]]}
+    consignes:
+      tous: {long: "Si une flèche bleue est sous vos pieds, vous allez être projeté très loin dans son sens. Mettez le bord de l'arène dans votre dos, sans toucher les flammes, flèche vers l'intérieur. Choisissez un couloir sans cercle orange et sans autre joueur. Si vous n'avez pas de flèche, sortez des couloirs des autres : vous seriez poussé aussi.", court: "Bord dans le dos, couloir libre"}
+
+  normal-epees:
+    titre: "« Tres » : trois paires d'épées, dans l'ordre"
+    quand: "Trois fois deux épées tombent, l'une après l'autre"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 17.4, x2: 50, y2: 82.6, largeur: 16.3}
+        - {forme: bande, x1: 17.4, y1: 50, x2: 82.6, y2: 50, largeur: 16.3}
+      surs: [{x: 70, y: 30, r: 8}]
+      objets:
+        - {x: 50, y: 50, etiquette: "1re"}
+        - {x: 28, y: 72, etiquette: "2e"}
+        - {x: 76, y: 24, etiquette: "3e"}
+      fleches: [[66, 34, 55, 45]]
+    consignes:
+      tous: {long: "Trois paires d'épées tombent, puis tirent de longues lignes croisées, dans l'ordre où elles sont tombées. Tout le sol semble dangereux, mais tout ne part pas en même temps. Retenez la première et la dernière paire. Dès que la dernière est tombée, et pas avant, allez à sa place ; puis passez dans la zone de la première dès qu'elle a tiré.", court: "Zone de la 3e, puis celle de la 1re"}
+
+  normal-soldats:
+    titre: "Les soldats tirent : suivez les trous"
+    quand: "Le boss disparaît, un adversaire prend sa place"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 29.65, y1: 17.4, x2: 29.65, y2: 82.6, largeur: 24.5}
+        - {forme: bande, x1: 66.3, y1: 17.4, x2: 66.3, y2: 82.6, largeur: 32.6}
+      surs: [{x: 45.9, y: 50, r: 4}]
+      objets:
+        - {x: 24, y: 12, etiquette: "soldats"}
+        - {x: 72, y: 12, etiquette: "soldats"}
+        - {x: 46, y: 12, etiquette: "trou"}
+      fleches: [[46, 56, 54, 60]]
+    consignes:
+      tank: {long: "Un adversaire remplace le boss : attirez-le tout de suite sur vous. Des soldats se rangent ensuite sur un bord, en trois rangs, et chaque rang tire tout droit, l'un après l'autre. Dans chaque rang, il manque un soldat. Mettez-vous face au trou du premier rang, le plus proche de vous, puis décalez-vous face à celui du deuxième, puis du troisième. D'après un guide, ils tirent une seconde fois depuis un autre bord.", court: "Prenez-le, puis suivez les trous"}
+      soin: {long: "Un adversaire remplace le boss. Des soldats se rangent sur un bord, en trois rangs, et chaque rang tire tout droit, l'un après l'autre. Dans chaque rang, il manque un soldat. Mettez-vous face au trou du premier rang, le plus proche de vous, puis décalez-vous face à celui du deuxième, puis du troisième. D'après un guide, ils tirent une seconde fois depuis un autre bord.", court: "Face au trou : rang 1, 2, puis 3"}
+      dps: {long: "Un adversaire remplace le boss : continuez de frapper, d'après un guide ses blessures comptent ensuite pour le boss. Des soldats se rangent sur un bord, en trois rangs, et chaque rang tire tout droit, l'un après l'autre. Dans chaque rang, il manque un soldat. Mettez-vous face au trou du premier rang, le plus proche de vous, puis décalez-vous face à celui du deuxième, puis du troisième. D'après un guide, ils tirent une seconde fois depuis un autre bord.", court: "Face au trou : rang 1, 2, puis 3"}
+
+  # --- extrême, première partie
+  extreme-spheres:
+    titre: "Huit sphères à faire éclater par deux"
+    quand: "Condensation d'éthéroplasma (Aetheroplasm Production), au début"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 50, y: 16, etiquette: "bleu"}
+        - {x: 74, y: 26, etiquette: "jaune"}
+        - {x: 84, y: 50, etiquette: "jaune"}
+        - {x: 74, y: 74, etiquette: "bleu"}
+        - {x: 50, y: 84, etiquette: "jaune"}
+        - {x: 26, y: 74, etiquette: "bleu"}
+        - {x: 16, y: 50, etiquette: "bleu"}
+        - {x: 26, y: 26, etiquette: "jaune"}
+      fleches: [[56, 22, 68, 26], [78, 56, 74, 67], [44, 78, 32, 74], [22, 44, 26, 33]]
+      roles: {tank: [[47, 25], [53, 75]], soin: [[25, 53], [75, 47]], dps: [[54, 25], [46, 75], [25, 46], [75, 54]]}
+    consignes:
+      tank: {long: "Le combat s'ouvre sur un gros coup contre vous, puis un coup sur tous. Quatre sphères bleues et quatre jaunes avancent ensuite vers le centre : si elles se rejoignent, tout le groupe meurt. Avec votre partenaire, touchez ensemble celle de votre direction, en même temps que les autres paires, revenez vers le centre pour être soigné, puis prenez la voisine dans le sens convenu. Elle doit être de l'autre couleur, sinon elle vous tue : dans ce cas, allez à la sphère d'en face, et l'autre paire vient à la vôtre.", court: "À deux : une bleue, une jaune"}
+      soin: {long: "Un gros coup sur le tank, puis un coup sur tous. Quatre sphères bleues et quatre jaunes avancent vers le centre : si elles se rejoignent, tout le groupe meurt. Avec votre partenaire, touchez ensemble celle de votre direction, en même temps que les autres paires, revenez vers le centre et soignez tout le monde, puis prenez la voisine dans le sens convenu. Elle doit être de l'autre couleur, sinon elle vous tue : dans ce cas, allez à la sphère d'en face, et l'autre paire vient à la vôtre.", court: "Une, soin au centre, puis l'autre"}
+      dps: {long: "Après un coup sur tous, quatre sphères bleues et quatre jaunes avancent vers le centre : si elles se rejoignent, tout le groupe meurt. Avec votre partenaire, touchez ensemble celle de votre direction, en même temps que les autres paires, revenez vers le centre pour être soigné, puis prenez la voisine dans le sens convenu. Elle doit être de l'autre couleur, sinon elle vous tue : dans ce cas, allez à la sphère d'en face, et l'autre paire vient à la vôtre.", court: "À deux : une bleue, une jaune"}
+
+  extreme-aimants:
+    titre: "Trois mines, et les tanks à l'écart"
+    quand: "Premier Électroaimant magitek (Magitek Magnetism)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 32.6, r_ext: 40.7}
+        - {forme: cercle, x: 23, y: 36, r: 19.5}
+        - {forme: cercle, x: 77, y: 36, r: 19.5}
+        - {forme: cercle, x: 50, y: 74, r: 19.5}
+      surs: [{x: 50, y: 30, r: 6}]
+      objets:
+        - {x: 40, y: 36, etiquette: "+"}
+        - {x: 60, y: 36, etiquette: "+"}
+        - {x: 50, y: 74, etiquette: "mine"}
+      fleches: [[36, 36, 23, 36], [64, 36, 77, 36]]
+      roles: {tank: [[27, 68], [73, 68]], soin: [[47, 28]], dps: [[53, 28], [50, 33]]}
+    consignes:
+      tank: {long: "Une marque est posée sur chaque tank : l'explosion fait d'autant plus mal qu'on en est près. Allez chacun d'un côté de la mine sans signe, loin du groupe et l'un de l'autre, hors des grands cercles, et utilisez une grosse défense.", court: "Un de chaque côté de la mine seule"}
+      soin: {long: "Mettez-vous avec les DPS entre les deux mines du même signe : elles s'écartent juste avant d'exploser. Les tanks partent à l'opposé, car chacun va exploser : soignez-les ensuite.", court: "Entre les mêmes signes, loin des tanks"}
+      dps: {long: "Mettez-vous avec les soigneurs entre les deux mines du même signe : elles s'écartent juste avant d'exploser. Les tanks partent à l'opposé, car chacun va exploser : ne les suivez pas.", court: "Entre les mêmes signes, loin des tanks"}
+
+  extreme-mines:
+    titre: "Cinq mines : cherchez les deux mêmes signes"
+    quand: "Juste après les trois premières"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    consignes:
+      tous: {long: "Cinq mines se posent : une paire au même signe, une paire aux signes différents, et une sans signe. Ne cherchez que la paire au même signe et placez-vous entre ses deux mines : elles s'écartent juste avant d'exploser. Les deux signes différents se rejoignent : n'y allez pas. Les rayons qui tournent reviennent ensuite, et le bord s'effondre encore.", court: "Entre les deux mêmes signes"}
+
+  extreme-mains:
+    titre: "Les mains sortent, puis rentrent"
+    quand: "Avant et après Séparation (Split)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 13, r_ext: 40.7}
+      surs: [{x: 50, y: 50, r: 11}]
+      fleches: [[50, 72, 50, 60], [30, 42, 40, 46], [70, 42, 60, 46]]
+    consignes:
+      tank: {long: "Les mains sortent : allez aussitôt contre le boss (schéma). Divide Et Impera vise ensuite un tank : les deux tanks se serrent l'un contre l'autre, avec une défense, loin des autres. Plus tard, les mains rentrent : c'est l'inverse, allez vite près du bord, sans tomber. Ni l'une ni l'autre de ces deux attaques ne s'affiche au sol.", court: "Sorties : contre. Rentrées : au bord"}
+      soin: {long: "Les mains sortent : allez aussitôt contre le boss (schéma). Avec Divide Et Impera, les deux tanks se partagent un gros coup et chacun des autres est touché : écartez-vous, puis soignez. Plus tard, les mains rentrent : c'est l'inverse, allez vite près du bord, sans tomber. Ni l'une ni l'autre de ces deux attaques ne s'affiche au sol.", court: "Sorties : contre. Rentrées : au bord"}
+      dps: {long: "Les mains sortent : allez aussitôt contre le boss (schéma). Avec Divide Et Impera, les deux tanks se partagent un gros coup et chacun des autres est touché : écartez-vous. Plus tard, les mains rentrent : c'est l'inverse, allez vite près du bord, sans tomber. Ni l'une ni l'autre de ces deux attaques ne s'affiche au sol.", court: "Sorties : contre. Rentrées : au bord"}
+
+  extreme-plasma:
+    titre: "Loin du boss, puis loin du cercle noir"
+    quand: "Jet de plasma (Expire), après Séparation (Split)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 40.7}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: cercle, x: 50, y: 28, r: 9.8}
+      surs: [{x: 50, y: 72, r: 2.4}]
+      objets: [{x: 50, y: 28, etiquette: "noir"}]
+      fleches: [[30, 36, 30, 62], [70, 36, 70, 62]]
+    consignes:
+      tous: {long: "Les jambes du boss restent et un grand cercle explose autour d'elles : allez près du bord, sans tomber. Un cercle rouge et noir apparaît aussi à un bord. Il paraît petit, mais il grossit d'un coup et couvre une bonne partie de l'arène : partez à l'opposé.", court: "Près du bord, à l'opposé du noir"}
+
+  extreme-lasers:
+    titre: "Cinq mines et deux lignes à viser ailleurs"
+    quand: "Troisième Électroaimant magitek, avec Pulsation laser (Pulse Laser)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    consignes:
+      tous: {long: "Cinq mines reviennent, et deux joueurs portent une marque rouge : une ligne va partir du boss vers chacun d'eux. Si vous êtes marqué, visez loin de l'endroit sûr, puis rejoignez-le. Les autres attendent entre les deux mines au même signe. D'après un guide, la ligne jette hors de l'arène. La suite répète les mains et Divide Et Impera ; d'après un autre, la première partie doit être finie en 5 minutes 40 environ : gardez la transcendance (limit break), l'attaque commune du groupe, pour la fin.", court: "Marqué : visez loin, puis revenez"}
+
+  # --- extrême, deuxième partie
+  extreme-cones:
+    titre: "Les tanks ensemble, un cône vers chaque autre"
+    quand: "Divide Et Impera, au début, après les avions, puis à la fin"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 8.7, x2: 100, y2: 8.7, largeur: 17.4}
+        - {forme: bande, x1: 0, y1: 91.3, x2: 100, y2: 91.3, largeur: 17.4}
+        - {forme: bande, x1: 8.7, y1: 17.4, x2: 8.7, y2: 82.6, largeur: 17.4}
+        - {forme: bande, x1: 91.3, y1: 17.4, x2: 91.3, y2: 82.6, largeur: 17.4}
+        - {forme: cone, x: 50, y: 50, angle: 60, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 108, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 156, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 204, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 252, ouverture: 30, rayon: 32}
+        - {forme: cone, x: 50, y: 50, angle: 300, ouverture: 30, rayon: 32}
+      roles: {tank: [[46, 30], [54, 30]], soin: [[58, 68], [42, 68]], dps: [[67, 40], [33, 40], [69, 56], [31, 56]]}
+    consignes:
+      tank: {long: "L'arène est maintenant un carré bordé de flammes qui tuent ; en cas d'échec, le groupe reprend ici. Les deux tanks se serrent l'un contre l'autre et utilisent une défense : ils se partagent le gros coup.", court: "Les deux tanks ensemble, défense"}
+      soin: {long: "L'arène est maintenant un carré bordé de flammes qui tuent ; en cas d'échec, le groupe reprend ici. Un cône part du boss vers chaque joueur qui n'est pas tank : placez-vous tout autour de lui, à des places fixées d'avance. Puis soignez.", court: "À votre place, seul dans votre cône"}
+      dps: {long: "L'arène est maintenant un carré bordé de flammes qui tuent ; en cas d'échec, le groupe reprend ici. Un cône part du boss vers chaque joueur qui n'est pas tank : placez-vous tout autour de lui, à des places fixées d'avance.", court: "À votre place, seul dans votre cône"}
+
+  extreme-fleches:
+    titre: "« Unus » : six flèches, chacun son couloir"
+    quand: "Une flèche bleue sous tous, sauf les tanks"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 28, y1: 17.4, x2: 28, y2: 82.6, largeur: 8.1}
+        - {forme: bande, x1: 38, y1: 17.4, x2: 38, y2: 82.6, largeur: 8.1}
+        - {forme: bande, x1: 62, y1: 17.4, x2: 62, y2: 82.6, largeur: 8.1}
+        - {forme: bande, x1: 72, y1: 17.4, x2: 72, y2: 82.6, largeur: 8.1}
+        - {forme: bande, x1: 17.4, y1: 36, x2: 82.6, y2: 36, largeur: 8.1}
+        - {forme: bande, x1: 17.4, y1: 64, x2: 82.6, y2: 64, largeur: 8.1}
+      surs: [{x: 50, y: 50, r: 7}]
+      fleches: [[28, 25, 28, 34], [38, 25, 38, 34], [62, 75, 62, 66], [72, 75, 72, 66], [75, 36, 66, 36], [25, 64, 34, 64]]
+      roles: {tank: [[47, 50], [53, 50]], soin: [[80, 36], [20, 64]], dps: [[28, 20], [38, 20], [62, 80], [72, 80]]}
+    consignes:
+      tank: {long: "Vous n'avez pas de flèche, mais les lignes des autres vous pousseraient aussi : restez tous les deux au centre, pendant que les autres gardent les côtés.", court: "Au centre, hors des couloirs"}
+      soin: {long: "Votre flèche vous projette presque d'un bord à l'autre. Allez au bord qui est derrière elle, sans toucher les flammes. Évitez les coins : vous y gênez le côté voisin. Convenez d'avance de prendre tous la droite, ou tous la gauche, de votre côté, pour laisser le centre aux tanks.", court: "Bord dans le dos, jamais au coin"}
+      dps: {long: "Votre flèche vous projette presque d'un bord à l'autre. Allez au bord qui est derrière elle, sans toucher les flammes. Évitez les coins : vous y gênez le côté voisin. Convenez d'avance de prendre tous la droite, ou tous la gauche, de votre côté, pour laisser le centre aux tanks.", court: "Bord dans le dos, jamais au coin"}
+
+  extreme-epees:
+    titre: "« Tres » : une paire au centre, deux dans les coins"
+    quand: "Trois fois deux épées tombent, l'une après l'autre"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 17.4, x2: 50, y2: 82.6, largeur: 16.3}
+        - {forme: bande, x1: 17.4, y1: 50, x2: 82.6, y2: 50, largeur: 16.3}
+      surs: [{x: 64, y: 36, r: 5}]
+      objets:
+        - {x: 50, y: 50, etiquette: "1re"}
+        - {x: 28, y: 72, etiquette: "2e"}
+        - {x: 76, y: 24, etiquette: "3e"}
+      fleches: [[62, 38, 54, 46]]
+    consignes:
+      tous: {long: "Les lignes partent dans l'ordre de chute des épées, et vite. Retenez seulement la première et la dernière paire. D'après un guide, la paire du centre est toujours la première ou la dernière, jamais la deuxième : vous passez donc d'un coin au centre, ou du centre à un coin. Attendez juste au bord de la zone de la première paire, entrez-y dès qu'elle a tiré.", court: "Au bord de la 1re, puis dedans"}
+
+  extreme-avions:
+    titre: "Cinq avions numérotés"
+    quand: "Un adversaire remplace le boss ; les avions sont à l'ouest"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.4, y1: 36.9, x2: 82.6, y2: 36.9, largeur: 19.6}
+      surs: [{x: 50, y: 51, r: 4}]
+      objets:
+        - {x: 11, y: 23.9, etiquette: "3"}
+        - {x: 11, y: 36.9, etiquette: "1"}
+        - {x: 11, y: 50, etiquette: "5"}
+        - {x: 11, y: 63.1, etiquette: "2"}
+        - {x: 11, y: 76.1, etiquette: "4"}
+      fleches: [[18, 36.9, 32, 36.9], [56, 47, 60, 39]]
+    consignes:
+      tank: {long: "Un adversaire remplace le boss : attirez-le sur vous, vers l'ouest d'après un guide. Cinq avions portent chacun un numéro : dans cet ordre, chacun envoie une suite d'explosions tout droit, d'un bord à l'autre. Attendez dans le couloir d'un grand numéro, puis passez dans un couloir voisin déjà bombardé.", court: "Prenez-le ; grand numéro, puis décalez"}
+      soin: {long: "Un adversaire remplace le boss et frappe fort des joueurs au hasard : soignez-les. Cinq avions portent chacun un numéro : dans cet ordre, chacun envoie une suite d'explosions tout droit, d'un bord à l'autre. Attendez dans le couloir d'un grand numéro, puis passez dans un couloir voisin déjà bombardé.", court: "Grand numéro, puis couloir bombardé"}
+      dps: {long: "Un adversaire remplace le boss : frappez-le, d'après un guide ses blessures comptent ensuite pour le boss. Cinq avions portent chacun un numéro : dans cet ordre, chacun envoie une suite d'explosions tout droit, d'un bord à l'autre. Attendez dans le couloir d'un grand numéro, puis passez dans un couloir voisin déjà bombardé.", court: "Grand numéro, puis couloir bombardé"}
+
+  extreme-canon:
+    titre: "Le canon : au centre, décalé vers un coin"
+    quand: "Canon magitek (Magitek Cannon), juste après les avions"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 0, y1: 8.7, x2: 100, y2: 8.7, largeur: 17.4}
+        - {forme: bande, x1: 0, y1: 91.3, x2: 100, y2: 91.3, largeur: 17.4}
+        - {forme: bande, x1: 8.7, y1: 17.4, x2: 8.7, y2: 82.6, largeur: 17.4}
+        - {forme: bande, x1: 91.3, y1: 17.4, x2: 91.3, y2: 82.6, largeur: 17.4}
+      objets: [{x: 50, y: 50, etiquette: "tir"}]
+      fleches: [[56, 44, 75, 25], [44, 44, 25, 25], [56, 56, 75, 75], [44, 56, 25, 75]]
+    consignes:
+      tous: {long: "Un tir au centre repousse tout le monde vers les flammes, qui tuent. Courez tout près du centre et décalez-vous vers un coin : poussé en diagonale, vous avez assez de place. Face au milieu d'un côté, vous finiriez dans les flammes. Un coup sur tous suit, puis Divide Et Impera.", court: "Près du centre, vers un coin"}
+
+  extreme-moitie:
+    titre: "Le haut du corps reste : épées et recul"
+    quand: "Après Séparation (Split), une fois sur deux"
+    fiab: R
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 30, y: 70, r: 9.8}
+      surs: [{x: 43, y: 57, r: 4}]
+      objets:
+        - {x: 30, y: 70, etiquette: "recul"}
+        - {x: 76, y: 24, etiquette: "3e"}
+        - {x: 50, y: 50, etiquette: "1re"}
+      fleches: [[46, 54, 65, 35], [70, 40, 56, 50]]
+    consignes:
+      tous: {long: "Une aile s'illumine et frappe la moitié de l'arène de son côté, avec Salve latérale (Sidescathe) : passez de l'autre. Les trois paires d'épées tombent ensuite, celle du centre d'abord d'après un guide, avec un cercle qui repousse. Placez-vous près de ce cercle pour être poussé vers la dernière paire, puis courez au centre dès que la première a tiré. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), lancé quand la dernière paire tombe, annule le recul. D'après deux guides, un cercle noir qui grossit peut aussi apparaître : si vous en voyez un, tenez-vous-en loin.", court: "Poussé vers la 3e, puis au centre"}
+
+  extreme-bas:
+    titre: "Les jambes restent : épées et cercle noir"
+    quand: "L'autre fois ; l'ordre des deux change d'un essai à l'autre"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 28, y: 72, r: 32.6}
+      surs: [{x: 66, y: 34, r: 7}]
+      objets: [{x: 28, y: 72, etiquette: "noir"}]
+      fleches: [[50, 50, 61, 39]]
+    consignes:
+      tous: {long: "Jet de plasma (Expire) explose autour des jambes : éloignez-vous du centre. Les trois paires d'épées tombent ensuite, avec un cercle noir qui grossit jusqu'à couvrir la moitié de l'arène ou presque. Évitez les épées comme la première fois, mais toujours du côté opposé au cercle noir. Ici, pas de recul.", court: "Comme avant, à l'opposé du noir"}
+
+  extreme-soldats:
+    titre: "Les avions et les soldats ensemble"
+    quand: "Deuxième disparition du boss"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 29.65, y1: 17.4, x2: 29.65, y2: 82.6, largeur: 24.5}
+        - {forme: bande, x1: 66.3, y1: 17.4, x2: 66.3, y2: 82.6, largeur: 32.6}
+      surs: [{x: 45.9, y: 50, r: 4}]
+      objets:
+        - {x: 11, y: 23.9, etiquette: "3"}
+        - {x: 11, y: 36.9, etiquette: "1"}
+        - {x: 11, y: 50, etiquette: "5"}
+        - {x: 11, y: 63.1, etiquette: "2"}
+        - {x: 11, y: 76.1, etiquette: "4"}
+        - {x: 28, y: 12, etiquette: "soldats"}
+        - {x: 72, y: 12, etiquette: "soldats"}
+        - {x: 46, y: 12, etiquette: "trou"}
+      fleches: [[47, 50, 54, 50]]
+    consignes:
+      tous: {long: "Un tank reprend l'adversaire sur lui. Les avions sont à l'ouest, trois rangs de soldats au nord. Mettez-vous dans le couloir de l'avion numéro 5, qui part en dernier : vous n'avez plus que les soldats à surveiller. Placez-vous face au trou du premier rang, puis face à celui du deuxième, toujours juste à côté, puis du troisième. Sortez ensuite du couloir du 5, et finissez près du centre, vers un coin, pour le tir qui repousse.", court: "Couloir du 5, trous, puis centre"}
+
+  extreme-fin:
+    titre: "La fin : flèches, cônes, puis le temps limite"
+    quand: "Après la seconde Séparation (Split)"
+    fiab: V
+    source: "sources/game/instances-castrum-marinum.md#castrum-marinum-extreme"
+    consignes:
+      tous: {long: "« Unus » revient avec ses flèches, puis Divide Et Impera avec ses cônes : mêmes places que la première fois. Ensuite le boss prépare une version plus longue d'Ultima magitek (Optimized Ultima), qui tue tout le monde. D'après un guide, elle arrive environ 6 minutes 15 après le début de cette partie.", court: "Mêmes places, puis finissez-le vite"}
