@@ -187,7 +187,7 @@ Recoupé par CGW, Icy Veins, GE et Game8 `[V]`, sauf mention contraire.
 - Explosion stellaire : un joueur attiré et enfermé, à rejoindre pour partager.
 - Triade ancienne : eau (dégâts depuis le centre, cercle, puis anneaux de plus en plus loin) ou vent (attraction, cercle au centre, tornades) ; feu (boules qui tirent une ligne là où elles pointent) ou foudre (boules qui poursuivent un joueur) ; terre ou glace sur trois cases d'un bord. Sables : Enfoncement, mortel s'il va au bout (CGW) `[R]`. Glace : on glisse (CGW) `[R]`. GE suppose qu'elle gèle. Elle dure pendant le Courant Gaea qui suit (Icy Veins) `[R]`.
 - Deux Courants Gaea de suite en seconde partie (quatre guides), puis Fronde de Cronos ou Cascade Uranos (Game8, GE).
-- Les attaques de la première partie reviennent, plus vite (CGW, GE).
+- Les attaques de la première partie reviennent (CGW, GE), plus vite (CGW) `[R]`.
 
 ## sandoria-limites
 
