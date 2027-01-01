@@ -1,0 +1,515 @@
+# Défi d'épopée de niveau 89 d'Endwalker (patch 6.0), version normale et extrême.
+# Sources : sources/game/instances-defi-niveau-89.md (noms révélateurs : voir son ancre -spoiler).
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, boss non nommé (nom.en répète nom.fr pour cette raison).
+# La quête de la version normale est un texte : son nom et son PNJ dévoilent l'histoire. Une attaque et deux ennemis
+# portent le nom du boss : ils sont décrits sans être nommés.
+# Échelle : arène ronde de 20 unités de rayon, centrée sur la carte ; une unité vaut 1,953 % du recadrage, l'arène va
+# de 11 à 89. Les tracés sont des exemples : l'orientation et l'ordre changent à chaque fois.
+brouillon: true
+slug: defi-niveau-89
+type: defi
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 790
+    renforts: true
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le défi s'ouvre au niveau 89, pendant une quête de l'épopée. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: "V"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+      - texte: "Aucun niveau d'objet minimum n'est demandé. Un équipement meilleur que 550 est ramené à 550 pendant le combat. Le défi fait aussi partie de la mission aléatoire « défis »."
+        fiab: "O"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+      - texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) : c'est un bon choix pour une première fois. Un effet vous évite alors deux K.-O. Attention, il ne sert à rien contre le bord de l'arène : si vous le touchez, le combat recommence."
+        fiab: "R"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+      - texte: "Si tout le groupe est vaincu, l'essai suivant est plus facile : l'effet Écho (Echo) ajoute à chaque fois 10 % de points de vie, de dégâts et de soins, jusqu'à 50 %, à condition que l'essai ait duré au moins 3 minutes."
+        fiab: "O"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : trois armes, trois esquives"
+            phases: [normal-bord, normal-rouge, normal-vert, normal-bleu, normal-tanks]
+          - titre: "Deuxième partie : les six cristaux"
+            phases: [normal-cristaux, normal-ligne, normal-marques, normal-explosion]
+          - titre: "Troisième partie : les armes reviennent, avec un supplément"
+            phases: [normal-supplement, normal-etoile, normal-chakrams]
+          - titre: "Dernière partie : les vagues"
+            phases: [normal-vagues, normal-echos]
+
+  extreme:
+    mission: 791
+    deblocage:
+      - texte: "Terminez l'épopée d'Endwalker telle qu'elle est sortie (mise à jour 6.0), au niveau 90."
+        fiab: "V"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+      - {quete: 69707}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Vieille Sharlayan : il ouvre l'extrême, sans autre quête."
+        fiab: "R"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+      - texte: "Il faut un niveau d'objet moyen de 560 ou plus. Au-dessus de 660, votre équipement est ramené à 660. Pas de Renforts ici : il faut un groupe de 8 joueurs."
+        fiab: "O"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+      - texte: "C'est un combat difficile, d'une dizaine de minutes, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun une place fixe autour du boss, un groupe de quatre (un tank, un soigneur, deux DPS) à l'ouest ou à l'est, et un cristal par rôle pour les premières vagues."
+        fiab: "V"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+      - texte: "Si tout le groupe est vaincu, l'Écho (Echo) aide aussi l'essai suivant : 5 % à chaque fois, jusqu'à 25 %, à condition que l'essai ait duré au moins 3 minutes."
+        fiab: "O"
+        source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : une arme et un élément"
+            phases: [extreme-sabre, extreme-armes, extreme-elements, extreme-aureoles, extreme-tanks]
+          - titre: "Deuxième partie : les cristaux et les deux doubles"
+            phases: [extreme-cristaux, extreme-explosion]
+          - titre: "Troisième partie : les vagues et les abris"
+            phases: [extreme-abri, extreme-arc, extreme-sablier, extreme-chakrams, extreme-etoile]
+          - titre: "Dernière partie : le coin, puis le centre"
+            phases: [extreme-coin, extreme-eclatement, extreme-centre, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-bord:
+    titre: "Ne touchez jamais le bord"
+    quand: "Dès le début, et pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    consignes:
+      tank: {long: "Le cercle de lumière qui entoure l'arène met K.-O. dès qu'on le touche : gardez le boss au centre et ne reculez jamais sans regarder. Il ouvre sur Radiance du héros (Heros's Radiance), un coup sur tout le groupe, impossible à éviter.", court: "Boss au centre, loin du bord"}
+      soin: {long: "Le cercle de lumière qui entoure l'arène met K.-O. dès qu'on le touche : ne reculez jamais sans regarder. Le boss ouvre sur Radiance du héros (Heros's Radiance), un coup sur tout le groupe, impossible à éviter : soignez tout le monde après. Cette attaque et ses variantes reviendront souvent.", court: "Loin du bord ; soin de groupe"}
+      dps: {long: "Le cercle de lumière qui entoure l'arène met K.-O. dès qu'on le touche : ne reculez jamais sans regarder. Le boss ouvre sur Radiance du héros (Heros's Radiance), un coup sur tout le groupe, impossible à éviter : continuez de frapper.", court: "Loin du bord ; frappez"}
+
+  normal-rouge:
+    titre: "Rouge : collez-vous au boss"
+    quand: "Après Changement de cape"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 9.8, r_ext: 39}
+      surs: [{x: 50, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Avec Changement de cape (Dawn Mantle), le boss change d'arme. Aucune zone orange ne s'affiche au sol : regardez les symboles qui flottent autour de lui. Des chakrams rouges (des anneaux de lancer) annoncent que toute l'arène sera frappée, sauf sous le boss. Entrez dans le cercle dessiné à ses pieds et restez-y jusqu'au coup.", court: "Rouge : sous le boss"}
+
+  normal-vert:
+    titre: "Vert : éloignez-vous"
+    quand: "Après Changement de cape"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+      fleches: [[50, 62, 50, 76], [38, 50, 24, 50], [62, 50, 76, 50]]
+    consignes:
+      tous: {long: "Des bâtons verts autour du boss annoncent un grand cercle sous lui, jusqu'à la moitié de la distance qui le sépare du bord. Écartez-vous, sans aller jusqu'au bord de l'arène. Juste après vient souvent Radiance du mage (Magos's Radiance), un coup sur tout le groupe, impossible à éviter.", court: "Vert : loin du boss, pas au bord"}
+
+  normal-bleu:
+    titre: "Bleu : en diagonale, et pas trop près"
+    quand: "Après Changement de cape"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 19.5}
+        - {forme: bande, x1: 11, y1: 50, x2: 89, y2: 50, largeur: 19.5}
+      surs: [{x: 69, y: 31, r: 7}, {x: 31, y: 31, r: 7}, {x: 69, y: 69, r: 7}, {x: 31, y: 69, r: 7}]
+    consignes:
+      tous: {long: "Des épées bleues autour du boss annoncent une large croix centrée sur lui. Mettez-vous en diagonale, entre deux branches. Les branches sont aussi larges que le boss : si vous restez collé à lui, vous êtes touché.", court: "Bleu : en diagonale, un peu loin"}
+
+  normal-tanks:
+    titre: "Deux coups sur les tanks"
+    quand: "Après l'esquive : avec les chakrams, ou avec l'épée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 39}
+      roles: {tank: [[50, 33], [50, 65]], soin: [[43, 69], [57, 69]], dps: [[40, 60], [60, 60], [47, 76], [53, 76]]}
+    consignes:
+      tank: {long: "Selon l'arme, le boss vous vise de deux façons. Après les chakrams, Mépris de la muse (Mousa's Scorn) se partage : les deux tanks se mettent au même endroit, à l'écart du groupe. En général après l'épée, Fragmentation du héros (Heros's Sundering) frappe un large cône vers celui que le boss attaque : il tourne le boss dos au groupe, et l'autre tank s'écarte et reste derrière le boss (c'est le schéma). Réduisez les dégâts les deux fois.", court: "Rouge : à deux. Bleu : un seul devant"}
+      soin: {long: "Après les chakrams, le boss lance un coup que les deux tanks se partagent, Mépris de la muse (Mousa's Scorn) : ne restez pas près d'eux. En général après l'épée, Fragmentation du héros (Heros's Sundering) frappe un large cône vers un tank : restez derrière le boss. Gardez un bon soin pour les tanks.", court: "Loin des tanks ; soignez-les"}
+      dps: {long: "Après les chakrams, le boss lance un coup que les deux tanks se partagent, Mépris de la muse (Mousa's Scorn) : ne restez pas près d'eux. En général après l'épée, Fragmentation du héros (Heros's Sundering) frappe un large cône vers un tank : restez derrière le boss.", court: "Loin des tanks, derrière le boss"}
+
+  normal-cristaux:
+    titre: "Détruisez les six cristaux"
+    quand: "Quand le boss a perdu un quart de sa vie, environ"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      objets:
+        - {x: 50, y: 20, etiquette: "cristal"}
+        - {x: 76, y: 35, etiquette: "cristal"}
+        - {x: 76, y: 65, etiquette: "cristal"}
+        - {x: 50, y: 80, etiquette: "cristal"}
+        - {x: 24, y: 65, etiquette: "cristal"}
+        - {x: 24, y: 35, etiquette: "cristal"}
+    consignes:
+      tank: {long: "Le boss devient intouchable et six cristaux se dressent autour de l'arène. Une jauge se remplit : si elle atteint 100 avant que tous soient détruits, le groupe est vaincu. L'ordre compte peu, mais frappez tous le même cristal, puis passez au voisin. Commencez à l'est ou à l'ouest. Rien à garder sur vous : frappez. La place des cristaux sur le schéma est approximative.", court: "Tous sur le même cristal"}
+      soin: {long: "Le boss devient intouchable et six cristaux se dressent autour de l'arène. Une jauge se remplit : si elle atteint 100 avant que tous soient détruits, le groupe est vaincu. L'ordre compte peu, mais restez avec le groupe, qui frappe un cristal à la fois en commençant à l'est ou à l'ouest. Aidez à frapper entre deux soins. La place des cristaux sur le schéma est approximative.", court: "Restez avec le groupe et frappez"}
+      dps: {long: "Le boss devient intouchable et six cristaux se dressent autour de l'arène. Une jauge se remplit : si elle atteint 100 avant que tous soient détruits, le groupe est vaincu. L'ordre compte peu, mais frappez tous le même cristal, puis passez au voisin. Commencez à l'est ou à l'ouest : la première esquive vous y envoie. La place des cristaux sur le schéma est approximative.", court: "Tous sur le même cristal"}
+
+  normal-ligne:
+    titre: "Une ligne au milieu : filez sur les côtés"
+    quand: "Pendant les cristaux"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 58.6}
+      fleches: [[40, 50, 20, 50], [60, 50, 80, 50]]
+      surs: [{x: 17, y: 50, r: 3}, {x: 83, y: 50, r: 3}]
+    consignes:
+      tous: {long: "Une ligne orange très brillante coupe l'arène en deux. Plus vous en êtes loin, moins le coup fait mal. Si elle va du nord au sud, allez à l'est ou à l'ouest ; si elle va d'est en ouest, allez au nord ou au sud. Approchez-vous du bord, sans le toucher. Changez de cristal s'il le faut.", court: "Loin de la ligne, près du bord"}
+
+  normal-marques:
+    titre: "Un seul marqué : ensemble. Tous marqués : écartés"
+    quand: "Pendant les cristaux"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    consignes:
+      tank: {long: "Méga Terre cristallisée (Crystalline Stone III) marque un seul joueur : rejoignez-le tous, pour partager le coup. Méga Glace cristallisée (Crystalline Blizzard III) pose un cercle sur chacun : écartez-vous, pour ne toucher personne.", court: "1 marque : ensemble. 8 : écartés"}
+      soin: {long: "Méga Terre cristallisée (Crystalline Stone III) marque un seul joueur : rejoignez-le tous, pour partager le coup. Méga Glace cristallisée (Crystalline Blizzard III) pose un cercle sur chacun : écartez-vous, pour ne toucher personne. Soignez le groupe entre les deux.", court: "1 marque : ensemble. 8 : écartés"}
+      dps: {long: "Méga Terre cristallisée (Crystalline Stone III) marque un seul joueur : rejoignez-le tous, pour partager le coup. Si c'est vous, placez-vous près du cristal que le groupe frappe. Méga Glace cristallisée (Crystalline Blizzard III) pose un cercle sur chacun : écartez-vous, pour ne toucher personne.", court: "1 marque : ensemble. 8 : écartés"}
+
+  normal-explosion:
+    titre: "Le plus gros coup du combat"
+    quand: "Dès que le dernier cristal est détruit"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    consignes:
+      tank: {long: "Exode (Exodus) frappe tout le groupe, plus fort si la jauge était haute. Rien à éviter : lancez une protection de groupe. Le combat reprend ensuite dans la première arène.", court: "Protection de groupe"}
+      soin: {long: "Exode (Exodus) frappe tout le groupe, plus fort si la jauge était haute. Rien à éviter : remontez la vie de tous et posez vos protections avant, soignez après. Le combat reprend ensuite dans la première arène.", court: "Tous à fond avant ; soignez après"}
+      dps: {long: "Exode (Exodus) frappe tout le groupe, plus fort si la jauge était haute. Rien à éviter : si votre job peut réduire les dégâts du groupe, c'est le moment. Le combat reprend ensuite dans la première arène.", court: "Rien à éviter : réduisez si possible"}
+
+  normal-supplement:
+    titre: "L'arme d'abord, la pierre ou la glace ensuite"
+    quand: "Au retour dans la première arène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    consignes:
+      tous: {long: "Cristallisation (Crystallize) prépare un deuxième coup. Regardez ce qui tourne autour du boss : des pierres, ou des éclats de glace. Il change ensuite d'arme : faites d'abord l'esquive de l'arme (rouge, vert ou bleu). Aussitôt après, avec les pierres, un seul joueur est marqué : rassemblez-vous. Avec la glace, chacun porte un cercle : écartez-vous.", court: "L'arme, puis groupés ou écartés"}
+
+  normal-etoile:
+    titre: "Une étoile au sol : restez entre les lignes"
+    quand: "Avec le bâton (vert)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11.7}
+        - {forme: cercle, x: 65.6, y: 50, r: 11.7}
+        - {forme: cercle, x: 42.2, y: 63.5, r: 11.7}
+        - {forme: cercle, x: 42.2, y: 36.5, r: 11.7}
+        - {forme: cercle, x: 50, y: 16.8, r: 11.7}
+        - {forme: cercle, x: 78.7, y: 33.4, r: 11.7}
+        - {forme: cercle, x: 78.7, y: 66.6, r: 11.7}
+        - {forme: cercle, x: 50, y: 83.2, r: 11.7}
+        - {forme: cercle, x: 21.3, y: 66.6, r: 11.7}
+        - {forme: cercle, x: 21.3, y: 33.4, r: 11.7}
+      surs: [{x: 63, y: 27.5, r: 4}, {x: 63, y: 72.5, r: 4}, {x: 24, y: 50, r: 4}]
+    consignes:
+      tous: {long: "Cercle parhélique (Parhelic Circle) dessine une étoile de lignes vertes : six longues et trois courtes. Une boule explose au bout de chaque ligne, et une autre au centre. Repérez deux lignes longues sans ligne courte entre elles, et tenez-vous dans ce vide, à mi-chemin du bord. Des cercles de glace peuvent suivre aussitôt : écartez-vous après les boules.", court: "Entre deux lignes, à mi-chemin du bord"}
+
+  normal-chakrams:
+    titre: "Trois éventails : retenez le premier"
+    quand: "Avec les chakrams (rouge)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 60, rayon: 39}
+      objets:
+        - {x: 6, y: 50, etiquette: "1"}
+        - {x: 72, y: 12, etiquette: "2"}
+        - {x: 72, y: 88, etiquette: "3"}
+      surs: [{x: 38, y: 29, r: 5}]
+      fleches: [[36, 34, 30, 46]]
+    consignes:
+      tous: {long: "Parhélie (Parhelion) lance des chakrams dans trois directions, l'une après l'autre : restez dans un trou, et retenez la première direction. Les chakrams attendent au bord. Avec Subparhélie (Subparhelion), ils retraversent toute l'arène, dans le même ordre. Placez-vous juste à côté du chemin des premiers, sans être dedans ni sur celui des deuxièmes. Dès que les premiers sont passés, entrez dans leur chemin : les autres ne vous toucheront pas.", court: "À côté du 1er tir, puis dedans"}
+
+  normal-vagues:
+    titre: "Quatre vagues : trouvez le coin libre"
+    quand: "Après Halo radiant, puis en boucle jusqu'à la fin"
+    fiab: R
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 31.3}
+        - {forme: bande, x1: 11, y1: 48, x2: 89, y2: 48, largeur: 31.3}
+        - {forme: bande, x1: 89, y1: 30.5, x2: 11, y2: 30.5, largeur: 31.3}
+        - {forme: bande, x1: 67.6, y1: 89, x2: 67.6, y2: 11, largeur: 31.3}
+      fleches: [[50, 3, 50, 15], [3, 48, 15, 48], [97, 30.5, 85, 30.5], [67.6, 97, 67.6, 85]]
+      surs: [{x: 29, y: 73, r: 5}]
+    consignes:
+      tank: {long: "Halo radiant (Radiant Halo) frappe tout le groupe. Puis Vague de Lumière (Lightwave) fait entrer quatre grandes vagues par les bords. Elles traversent l'arène en ligne droite, très lentement, et deux partent avant les autres. Elles ne passent pas toutes par le milieu : un coin reste libre. Menez-y le boss, pour que tout le monde puisse frapper, sans coller au bord. Si une vague vient vers vous, décalez-vous. Le schéma est un exemple.", court: "Menez le boss dans le coin libre"}
+      soin: {long: "Halo radiant (Radiant Halo) frappe tout le groupe : soignez. Puis Vague de Lumière (Lightwave) fait entrer quatre grandes vagues par les bords. Elles traversent l'arène en ligne droite, très lentement, et deux partent avant les autres. Elles ne passent pas toutes par le milieu : un coin reste libre. Allez-y avec le groupe, sans coller au bord. Si une vague vient vers vous, décalez-vous. Le schéma est un exemple.", court: "Soignez, puis allez au coin libre"}
+      dps: {long: "Halo radiant (Radiant Halo) frappe tout le groupe. Puis Vague de Lumière (Lightwave) fait entrer quatre grandes vagues par les bords. Elles traversent l'arène en ligne droite, très lentement, et deux partent avant les autres. Elles ne passent pas toutes par le milieu : un coin reste libre. Allez-y avec le groupe, sans coller au bord. Si une vague vient vers vous, décalez-vous. Le schéma est un exemple.", court: "Allez dans le coin libre"}
+
+  normal-echos:
+    titre: "Restez ensemble pour cinq coups"
+    quand: "Pendant que les vagues avancent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-normal"
+    consignes:
+      tank: {long: "Échos (Echoes) marque un joueur et le frappe cinq fois : serrez-vous tous sur lui et ne partez pas après le premier coup. Les vagues sont lentes : vous aurez le temps de les éviter ensuite. Puis les attaques déjà vues reviennent, jusqu'à la victoire.", court: "Groupés pour 5 coups, puis bougez"}
+      soin: {long: "Échos (Echoes) marque un joueur et le frappe cinq fois : serrez-vous tous sur lui et ne partez pas après le premier coup. Protégez le groupe avant, soignez pendant. Les vagues sont lentes : vous aurez le temps de les éviter ensuite. Puis les attaques déjà vues reviennent, jusqu'à la victoire.", court: "Groupés pour 5 coups ; soignez"}
+      dps: {long: "Échos (Echoes) marque un joueur et le frappe cinq fois : serrez-vous tous sur lui et ne partez pas après le premier coup. Les vagues sont lentes : vous aurez le temps de les éviter ensuite. Puis les attaques déjà vues reviennent, jusqu'à la victoire.", court: "Groupés pour 5 coups, puis bougez"}
+
+  # --- version extrême
+  extreme-sabre:
+    titre: "Restez groupés d'entrée"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    consignes:
+      tank: {long: "Le bord de l'arène met K.-O. au contact, comme en normal. Après Radiance du héros (Heros's Radiance), un coup sur tout le groupe, Sabre de brillance (Shining Saber) vise un joueur au hasard, sans marque au sol : le coup se partage. Restez groupés jusque-là et lancez une protection de groupe.", court: "Groupés, sous protection"}
+      soin: {long: "Le bord de l'arène met K.-O. au contact, comme en normal. Après Radiance du héros (Heros's Radiance), un coup sur tout le groupe, Sabre de brillance (Shining Saber) vise un joueur au hasard, sans marque au sol : le coup se partage. Restez groupés et remontez la vie de tous entre les deux.", court: "Groupés ; soignez entre les deux"}
+      dps: {long: "Le bord de l'arène met K.-O. au contact, comme en normal. Après Radiance du héros (Heros's Radiance), un coup sur tout le groupe, Sabre de brillance (Shining Saber) vise un joueur au hasard, sans marque au sol : le coup se partage. Restez groupés jusque-là.", court: "Restez groupés"}
+
+  extreme-armes:
+    titre: "La couleur d'abord, l'élément ensuite"
+    quand: "Trois fois dans la première partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    consignes:
+      tous: {long: "Le boss prépare un élément avec Cristallisation (Crystallize), puis change d'arme. Les esquives d'arme sont celles du normal : rouge, sous le boss ; vert, loin de lui ; bleu, en diagonale et pas trop près. Faites-les d'abord. L'élément frappe aussitôt après : prenez votre place dès que l'arme a frappé. Les deux premières armes sont les chakrams et le bâton, dans un ordre variable ; la troisième est toujours l'épée.", court: "L'arme, puis votre place"}
+
+  extreme-elements:
+    titre: "Eau : deux groupes. Glace : écartés. Terre : ensemble"
+    quand: "Juste après chaque arme"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 27, r: 9.8}
+        - {forme: cercle, x: 50, y: 73, r: 9.8}
+        - {forme: cercle, x: 27, y: 50, r: 9.8}
+        - {forme: cercle, x: 73, y: 50, r: 9.8}
+        - {forme: cercle, x: 33, y: 33, r: 9.8}
+        - {forme: cercle, x: 67, y: 33, r: 9.8}
+        - {forme: cercle, x: 33, y: 67, r: 9.8}
+        - {forme: cercle, x: 67, y: 67, r: 9.8}
+      roles: {tank: [[50, 27], [50, 73]], soin: [[27, 50], [73, 50]], dps: [[33, 33], [67, 33], [33, 67], [67, 67]]}
+    consignes:
+      tank: {long: "Regardez ce qui entoure le boss. Des bulles d'eau : un partage sur chaque soigneur, donc deux groupes de quatre, un à l'ouest, un à l'est. Des éclats de glace : un cercle sur chacun, à votre place fixe (c'est le schéma). Des pierres : un seul partage, tous ensemble. L'eau vient en premier, la glace en deuxième ; la troisième fois, regardez bien.", court: "Eau : 4 et 4. Glace : seul. Terre : 8"}
+      soin: {long: "Regardez ce qui entoure le boss. Des bulles d'eau : un partage sur chacun de vous deux, donc séparez-vous, un à l'ouest, un à l'est, chacun avec son groupe de quatre. Des éclats de glace : un cercle sur chacun, à votre place fixe (c'est le schéma). Des pierres : un seul partage, tous ensemble. L'eau vient en premier, la glace en deuxième ; la troisième fois, regardez bien.", court: "Eau : 4 et 4. Glace : seul. Terre : 8"}
+      dps: {long: "Regardez ce qui entoure le boss. Des bulles d'eau : un partage sur chaque soigneur, donc deux groupes de quatre, un à l'ouest, un à l'est. Des éclats de glace : un cercle sur chacun, à votre place fixe (c'est le schéma). Des pierres : un seul partage, tous ensemble. L'eau vient en premier, la glace en deuxième ; la troisième fois, regardez bien.", court: "Eau : 4 et 4. Glace : seul. Terre : 8"}
+
+  extreme-aureoles:
+    titre: "Deux grands éventails : lisez le nom"
+    quand: "Après chacune des deux premières armes, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 150, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 150, rayon: 39}
+      surs: [{x: 69, y: 50, r: 4}, {x: 31, y: 50, r: 4}]
+    consignes:
+      tous: {long: "Auréole (Aureole) frappe devant et derrière le boss : mettez-vous sur ses côtés, dans une bande étroite (c'est le schéma). Auréole latérale (Lateral Aureole) frappe ses deux côtés : mettez-vous juste devant ou juste derrière lui. On ne sait pas d'avance laquelle viendra : lisez le nom pendant l'incantation.", court: "Auréole : côtés. Latérale : dos"}
+
+  extreme-tanks:
+    titre: "Un coup à deux, un coup en cône"
+    quand: "Après les chakrams ; plus tard, après deux séries de vagues"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    consignes:
+      tank: {long: "Après les chakrams, Mépris de la muse (Mousa's Scorn) se partage entre les deux tanks : même endroit, à l'écart du groupe. Dans la troisième partie, Fragmentation du héros (Heros's Sundering) frappe un large cône vers celui que le boss attaque : il tourne le boss dos au groupe, et l'autre tank s'écarte et reste derrière. Aucun des deux coups n'oblige à échanger le boss. Réduisez les dégâts à chaque fois.", court: "Rouge : à deux. Cône : un seul devant"}
+      soin: {long: "Après les chakrams, les deux tanks se partagent un gros coup, Mépris de la muse (Mousa's Scorn). Dans la troisième partie, Fragmentation du héros (Heros's Sundering) frappe un large cône vers un tank : restez derrière le boss. Après le bâton, c'est tout le groupe que Radiance du mage (Magos's Radiance) blesse.", court: "Loin des tanks ; soignez-les"}
+      dps: {long: "Après les chakrams, les deux tanks se partagent un gros coup, Mépris de la muse (Mousa's Scorn) : restez à l'écart. Dans la troisième partie, Fragmentation du héros (Heros's Sundering) frappe un large cône vers un tank : restez derrière le boss.", court: "Loin des tanks, derrière le boss"}
+
+  extreme-cristaux:
+    titre: "Les trois cristaux brillants d'abord"
+    quand: "Quand le boss disparaît"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      objets:
+        - {x: 50, y: 20, etiquette: "5"}
+        - {x: 76, y: 36, etiquette: "4"}
+        - {x: 76, y: 64, etiquette: "3"}
+        - {x: 50, y: 80, etiquette: "2"}
+        - {x: 24, y: 64, etiquette: "1"}
+        - {x: 24, y: 36, etiquette: "6"}
+      roles: {tank: [[69, 25], [65, 78]], soin: [[26, 74], [15, 50]], dps: [[17, 59], [20, 69], [33, 60], [33, 69]]}
+    consignes:
+      tank: {long: "Six cristaux et deux doubles du boss apparaissent, et la jauge monte : à 100, le groupe est vaincu. Prenez chacun un double et gardez-le loin du cristal que le groupe frappe : un cristal relié à un double résiste presque à tout. Évitez aussi de coller les deux doubles l'un à l'autre, ils frappent plus fort. Tournez avec le groupe, et réduisez les dégâts : leurs coups font très mal. À la fin, séparez-les pour qu'on les achève. Les chiffres du schéma donnent un ordre possible, quand le sud brille.", court: "Un double chacun, loin du groupe"}
+      soin: {long: "Six cristaux et deux doubles du boss apparaissent, et la jauge monte : à 100, le groupe est vaincu. Trois cristaux, au nord ou au sud, lancent une colonne de lumière et remplissent la jauge bien plus vite : ils passent en premier. Leur arrivée blesse tout le groupe (Cristal pur, Pure Crystal) : soignez-le d'abord. Chaque tank prend ensuite un double : soignez-les sans relâche, leurs coups font très mal. Frappez les cristaux dès que vous pouvez. Les chiffres du schéma donnent un ordre possible, quand le sud brille.", court: "Veillez sur les tanks, puis frappez"}
+      dps: {long: "Six cristaux et deux doubles du boss apparaissent, et la jauge monte : à 100, le groupe est vaincu. Trois cristaux, au nord ou au sud, lancent une colonne de lumière et remplissent la jauge bien plus vite : détruisez-les en premier, ensemble, puis les trois autres en tournant toujours dans le même sens. Chaque cristal détruit blesse beaucoup les doubles : gardez ceux-ci pour la fin. Les chiffres du schéma donnent un ordre possible, quand le sud brille.", court: "Cristaux brillants, autres, doubles"}
+
+  extreme-explosion:
+    titre: "Un gros coup, puis un autre au retour"
+    quand: "Quand cristaux et doubles sont vaincus"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    consignes:
+      tank: {long: "Exode (Exodus) frappe tout le groupe, plus fort si la jauge était haute. Le boss revient ensuite avec Halo (Halo), encore un coup sur tout le groupe. Une protection de groupe pour chacun.", court: "Protection de groupe, deux fois"}
+      soin: {long: "Exode (Exodus) frappe tout le groupe, plus fort si la jauge était haute : tout le monde doit être au maximum. Le boss revient ensuite avec Halo (Halo), encore un coup sur tout le groupe.", court: "Tous à fond avant ; soignez après"}
+      dps: {long: "Exode (Exodus) frappe tout le groupe, plus fort si la jauge était haute. Le boss revient ensuite avec Halo (Halo), encore un coup sur tout le groupe. Rien à éviter.", court: "Rien à éviter"}
+
+  extreme-abri:
+    titre: "Cachez-vous derrière le cristal épargné"
+    quand: "Premières vagues"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 2, x2: 50, y2: 22.7, largeur: 31.3}
+        - {forme: bande, x1: 77.3, y1: 6, x2: 77.3, y2: 34.4, largeur: 31.3}
+      objets:
+        - {x: 50, y: 22.7, etiquette: "1"}
+        - {x: 69.5, y: 34.4, etiquette: "2"}
+        - {x: 30.5, y: 34.4, etiquette: "abri"}
+        - {x: 50, y: 81.2, etiquette: "3"}
+      surs: [{x: 24, y: 38.3, r: 2}, {x: 24, y: 34.4, r: 2}]
+      fleches: [[18, 39, 18, 33]]
+    consignes:
+      tous: {long: "Quatre cristaux se dressent : trois en arc au nord, un seul au sud. Deux vagues arrivent du nord. Quand une vague touche un cristal, il explose sur toute l'arène, et seul un autre cristal peut vous protéger. L'explosion part du cristal touché, pas du boss. Allez tous derrière le cristal du nord qu'aucune vague ne menace (l'abri du schéma), du côté opposé à celui qui va exploser. Décalez-vous d'un pas entre la première et la deuxième explosion.", court: "Cristal épargné, côté opposé au coup"}
+
+  extreme-arc:
+    titre: "Un cristal par rôle"
+    quand: "Juste après les deux premières explosions"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      boss: {x: 50, y: 34.4}
+      dangers:
+        - {forme: cone, x: 50, y: 34.4, angle: 284, ouverture: 90, rayon: 36}
+        - {forme: cone, x: 50, y: 34.4, angle: 0, ouverture: 90, rayon: 24}
+        - {forme: cone, x: 50, y: 34.4, angle: 76, ouverture: 90, rayon: 36}
+      objets:
+        - {x: 50, y: 22.7, etiquette: "cristal"}
+        - {x: 69.5, y: 34.4, etiquette: "cristal"}
+        - {x: 30.5, y: 34.4, etiquette: "cristal"}
+        - {x: 50, y: 81.2, etiquette: "3"}
+      roles: {tank: [[71.8, 28.9], [73, 26.1]], soin: [[28.2, 28.9], [27, 26.1]], dps: [[49.3, 18.5], [50.7, 18.5], [50, 17], [50, 15.5]]}
+    consignes:
+      tous: {long: "Arc infralatéral (Infralateral Arc) lance trois cônes : un vers un tank, un vers un soigneur, un vers un DPS. Tanks, soigneurs et DPS se placent donc chacun derrière un des trois cristaux du nord, comme convenu avant le combat. Au même moment, la vague atteint le cristal du sud, qui explose : restez bien derrière votre cristal, par rapport au sud. Si vous hésitez, pensez à l'explosion avant le cône. La répartition du schéma est un exemple.", court: "Chaque rôle derrière son cristal"}
+
+  extreme-sablier:
+    titre: "Tournez autour du cristal du centre"
+    quand: "Deuxièmes vagues"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      objets:
+        - {x: 30.5, y: 34.4, etiquette: "1"}
+        - {x: 69.5, y: 34.4, etiquette: "2"}
+        - {x: 30.5, y: 69.5, etiquette: "3"}
+        - {x: 69.5, y: 69.5, etiquette: "4"}
+        - {x: 50, y: 52, etiquette: "abri"}
+      fleches: [[58, 61, 43, 61], [42, 60, 57, 45], [58, 43, 43, 43]]
+    consignes:
+      tous: {long: "Cinq cristaux : un au centre, quatre autour. Le boss commence par Gloire du héros (Heros's Glory), qui frappe toute la moitié devant lui : passez dans son dos. Revenez aussitôt au cristal du centre, votre abri. Deux vagues font exploser les quatre autres, l'un après l'autre : mettez-vous chaque fois du côté du centre opposé au cristal qui explose (les flèches montrent le trajet, si la vague de l'ouest est en avance). Enfin, le boss saute près d'un des quatre et recommence Gloire du héros pendant qu'une vague touche le cristal du centre : courez dans son dos, derrière le cristal qui s'y trouve.", court: "Le centre pour abri, puis son dos"}
+
+  extreme-chakrams:
+    titre: "Trois éventails, avec un partage au milieu"
+    quand: "Avec les chakrams, après les vagues"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 60, rayon: 39}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 60, rayon: 39}
+      objets:
+        - {x: 6, y: 50, etiquette: "1"}
+        - {x: 72, y: 12, etiquette: "2"}
+        - {x: 72, y: 88, etiquette: "3"}
+      surs: [{x: 45, y: 40, r: 2}, {x: 31, y: 20, r: 3}]
+      fleches: [[41, 41, 35, 49], [27, 27, 20, 40]]
+    consignes:
+      tous: {long: "Parhélie (Parhelion) et Subparhélie (Subparhelion) se jouent comme en normal : attendez à côté du chemin des premiers chakrams, sur celui des troisièmes, puis entrez dans le premier dès qu'il est libre. Entre les deux, Cristallisation (Crystallize) ajoute toujours l'eau : attendez donc en deux groupes de quatre, par exemple un près du boss et un près du bord, assez loin l'un de l'autre. L'eau frappe juste avant que les premiers chakrams repartent.", court: "Deux groupes, puis le 1er chemin"}
+
+  extreme-etoile:
+    titre: "L'étoile, puis chacun chez soi"
+    quand: "Avec le bâton, après les vagues"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11.7}
+        - {forme: cercle, x: 65.6, y: 50, r: 11.7}
+        - {forme: cercle, x: 42.2, y: 63.5, r: 11.7}
+        - {forme: cercle, x: 42.2, y: 36.5, r: 11.7}
+        - {forme: cercle, x: 50, y: 16.8, r: 11.7}
+        - {forme: cercle, x: 78.7, y: 33.4, r: 11.7}
+        - {forme: cercle, x: 78.7, y: 66.6, r: 11.7}
+        - {forme: cercle, x: 50, y: 83.2, r: 11.7}
+        - {forme: cercle, x: 21.3, y: 66.6, r: 11.7}
+        - {forme: cercle, x: 21.3, y: 33.4, r: 11.7}
+      surs: [{x: 63, y: 27.5, r: 4}, {x: 63, y: 72.5, r: 4}, {x: 24, y: 50, r: 4}, {x: 83, y: 50, r: 4}, {x: 33.5, y: 78.5, r: 4}, {x: 33.5, y: 21.5, r: 4}]
+    consignes:
+      tous: {long: "Cercle parhélique (Parhelic Circle) dessine la même étoile qu'en normal. Il y a six abris : entre deux lignes longues, ou derrière une ligne courte, près du bord. Répartissez-vous déjà entre eux, ceux qui frappent de loin vers le bord. La Cristallisation (Crystallize) est toujours la glace : juste après les boules, un cercle explose sur chacun. Écartez-vous dès que les boules ont explosé.", court: "Un abri, puis écartez-vous"}
+
+  extreme-coin:
+    titre: "Le coin libre, et cinq coups à partager"
+    quand: "Dernière partie, deux fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 31.3}
+        - {forme: bande, x1: 11, y1: 48, x2: 89, y2: 48, largeur: 31.3}
+        - {forme: bande, x1: 89, y1: 30.5, x2: 11, y2: 30.5, largeur: 31.3}
+        - {forme: bande, x1: 67.6, y1: 89, x2: 67.6, y2: 11, largeur: 31.3}
+      fleches: [[50, 3, 50, 15], [3, 48, 15, 48], [97, 30.5, 85, 30.5], [67.6, 97, 67.6, 85]]
+      surs: [{x: 29, y: 73, r: 5}]
+    consignes:
+      tank: {long: "La première fois, Halo radiant (Radiant Halo) frappe tout le groupe. Puis quatre vagues entrent par les quatre bords et couvrent tout, sauf un coin. Menez-y le boss, sans coller au bord. Ensuite, Échos (Echoes) frappe cinq fois le même joueur : restez tous serrés sur lui jusqu'au dernier coup.", court: "Boss au coin libre ; 5 coups groupés"}
+      soin: {long: "La première fois, Halo radiant (Radiant Halo) frappe tout le groupe. Puis quatre vagues entrent par les quatre bords et couvrent tout, sauf un coin. Allez-y ensemble, sans coller au bord. Ensuite, Échos (Echoes) frappe cinq fois le même joueur : restez serrés sur lui, protégez avant le premier coup et soignez pendant.", court: "Coin libre ; 5 coups groupés"}
+      dps: {long: "La première fois, Halo radiant (Radiant Halo) frappe tout le groupe. Puis quatre vagues entrent par les quatre bords et couvrent tout, sauf un coin. Allez-y ensemble, sans coller au bord. Ensuite, Échos (Echoes) frappe cinq fois le même joueur : restez tous serrés sur lui jusqu'au dernier coup.", court: "Coin libre ; 5 coups groupés"}
+
+  extreme-eclatement:
+    titre: "Les tanks ensemble, les autres écartés"
+    quand: "Dès le cinquième coup"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    consignes:
+      tank: {long: "Dès le dernier coup d'Échos, un nouveau coup vise les deux tanks : partagez-le à deux, au même endroit. Ne bougez presque pas, c'est aux autres de s'éloigner. Attention aux premières vagues, qui ne sont pas encore sorties.", court: "Les deux tanks ensemble, sur place"}
+      soin: {long: "Dès le dernier coup d'Échos, Spectre lumineux (Bright Spectrum) pose un cercle sur chaque soigneur et chaque DPS : écartez-vous les uns des autres, et des tanks, qui partagent leur propre coup. Attention aux premières vagues, qui ne sont pas encore sorties.", court: "Seul, loin des tanks et des vagues"}
+      dps: {long: "Dès le dernier coup d'Échos, Spectre lumineux (Bright Spectrum) pose un cercle sur chaque soigneur et chaque DPS : écartez-vous les uns des autres, et des tanks, qui partagent leur propre coup. Attention aux premières vagues, qui ne sont pas encore sorties.", court: "Seul, loin des tanks et des vagues"}
+
+  extreme-centre:
+    titre: "Les vagues reviennent : tous au centre"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 89, y1: 29.5, x2: 11, y2: 29.5, largeur: 31.3}
+        - {forme: bande, x1: 29.5, y1: 11, x2: 29.5, y2: 89, largeur: 31.3}
+        - {forme: bande, x1: 11, y1: 70.5, x2: 89, y2: 70.5, largeur: 31.3}
+        - {forme: bande, x1: 70.5, y1: 89, x2: 70.5, y2: 11, largeur: 31.3}
+      fleches: [[97, 29.5, 85, 29.5], [29.5, 3, 29.5, 15], [3, 70.5, 15, 70.5], [70.5, 97, 70.5, 85]]
+      surs: [{x: 50, y: 50, r: 4.5}]
+    consignes:
+      tank: {long: "Quatre nouvelles vagues longent les bords : seul le centre de l'arène est sûr. Dès que les cercles ont explosé, ramenez-y le boss en courant, tourné vers le nord pour que chacun retrouve sa place.", court: "Boss au centre, tourné au nord"}
+      soin: {long: "Quatre nouvelles vagues longent les bords : seul le centre de l'arène est sûr. Dès que les cercles ont explosé, courez-y avec le groupe. Le temps est court : soignez en chemin.", court: "Courez au centre"}
+      dps: {long: "Quatre nouvelles vagues longent les bords : seul le centre de l'arène est sûr. Dès que les cercles ont explosé, courez-y avec le groupe. Le temps est court.", court: "Courez au centre"}
+
+  extreme-fin:
+    titre: "Un élément, une attaque connue, une arme"
+    quand: "Entre les vagues, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-89.md#defi-niveau-89-extreme"
+    consignes:
+      tous: {long: "Après chaque passage au centre, le boss enchaîne dans un nouvel ordre : Cristallisation (Crystallize), une attaque connue, l'élément, puis un changement d'arme. La première fois, c'est l'eau avec Sabre de brillance (Shining Saber) : tous ensemble pour le sabre, puis deux groupes aussitôt. Ensuite viennent la glace, puis la terre, chacune avec une Auréole. Après une dernière épée, une très longue Radiance du héros (Heros's Radiance) met tout le monde K.-O. : il faut avoir vaincu le boss avant.", court: "L'attaque, l'élément, puis l'arme"}
