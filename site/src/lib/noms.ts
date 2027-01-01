@@ -194,10 +194,10 @@ const SANS_FERMETURE = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img
 const ATTRIBUTS_GARDES = /^(?:href|src|srcset|id|for|class|style|data-noms-reels|data-nom)$/i;
 /** Balises qui ne coupent pas une phrase, pour reconnaître un nom à cheval sur plusieurs. */
 const EN_LIGNE = new Set(['a', 'abbr', 'b', 'em', 'i', 'mark', 'small', 'span', 'strong', 'sub', 'sup', 'u']);
-const TEXTE_SEUL = new Set(['title', 'option', 'textarea', 'text', 'tspan', 'desc']);
+const TEXTE_SEUL = new Set(['title', 'option', 'textarea', 'desc']);
 const SANS_BOUTON = new Set(['a', 'button', 'label', 'summary']);
 
-type Contexte = { nom: string; garde: boolean; plat: boolean; inerte: boolean; anglais: boolean };
+type Contexte = { nom: string; garde: boolean; plat: boolean; svg: boolean; inerte: boolean; anglais: boolean };
 
 /**
  * Masque les noms marqués dans le HTML d'une page : le libellé est visible, le nom reste dans un élément caché que
@@ -209,7 +209,7 @@ export function masquerPage(html: string, liste: Marque[], signaler?: (nom: stri
   let lisible = '';
   // Le nom anglais qui suit de près son nom français ne répète pas le libellé.
   let precedent: Marque | null = null;
-  const pile: Contexte[] = [{ nom: '', garde: false, plat: false, inerte: false, anglais: false }];
+  const pile: Contexte[] = [{ nom: '', garde: false, plat: false, svg: false, inerte: false, anglais: false }];
   const sortie = html.replace(JETON, (jeton: string, brut?: string) => {
     const c = pile[pile.length - 1];
     if (brut || jeton.startsWith('<!')) return jeton;
@@ -238,6 +238,7 @@ export function masquerPage(html: string, liste: Marque[], signaler?: (nom: stri
         nom,
         garde: c.garde || / data-nom-reel(?:="")? hidden[\s=>]/.test(jeton),
         plat: c.plat || TEXTE_SEUL.has(nom),
+        svg: c.svg || nom === 'text',
         inerte: c.inerte || SANS_BOUTON.has(nom),
         anglais: / lang="en"/.test(jeton),
       });
@@ -258,12 +259,14 @@ function masquerTexte(texte: string, liste: Marque[], c: Contexte, precedent: Ma
     vu(m, entier);
     if (c.plat) return entier ? m.libelle : DANS_UN_TEXTE;
     const libelle = entier ? m.libelle : DANS_UN_TEXTE;
+    const porteur = `class="nom-cache" data-nom="${m.slug}" data-nom-ch="${m.ch}"`;
+    if (c.svg) return `<tspan ${porteur}><tspan data-nom-neutre>${libelle}</tspan><tspan data-nom-reel hidden>${nom}</tspan></tspan>`;
     const neutre =
       entier && c.anglais && precedent?.slug === m.slug && precedent.libelle === m.libelle
         ? ''
         : c.inerte
           ? `<span class="nom-neutre" data-nom-neutre>${libelle}</span>`
           : `<button type="button" class="nom-neutre" data-nom-neutre data-nom-afficher title="Afficher le nom" disabled>${libelle}</button>`;
-    return `<span class="nom-cache" data-nom="${m.slug}" data-nom-ch="${m.ch}">${neutre}<span data-nom-reel hidden>${nom}</span></span>`;
+    return `<span ${porteur}>${neutre}<span data-nom-reel hidden>${nom}</span></span>`;
   });
 }

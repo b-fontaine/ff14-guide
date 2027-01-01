@@ -139,10 +139,14 @@ test('dans un lien, un bouton, un libellé, un résumé : pas de bouton imbriqu�
   }
 });
 test('après le lien fermé, le bouton revient', () => assert.match(page('<a href="/">x</a> <img src="a.png"><p>Éveil de Zorg</p>'), /data-nom-afficher/));
-test('titre, option et texte de dessin : texte neutre, sans balise', () => {
+test('titre et option : texte neutre, sans balise', () => {
   assert.equal(page('<title>L\'Éveil de Zorg — Site</title>'), "<title>L'[nom masqué] — Site</title>");
   assert.equal(page('<option>Éveil de Zorg</option>'), '<option>Défi de niveau 100 (nom masqué)</option>');
-  assert.equal(page('<svg><text x="1">Éveil de Zorg</text></svg>'), '<svg><text x="1">Défi de niveau 100 (nom masqué)</text></svg>');
+});
+test('étiquette d\'un schéma : masquée puis affichable, avec les éléments que SVG admet', () => {
+  const h = page('<svg><text x="1">Éveil de Zorg</text></svg>');
+  assert.match(h, /<tspan data-nom-neutre>Défi de niveau 100 \(nom masqué\)<\/tspan><tspan data-nom-reel hidden>Éveil de Zorg<\/tspan>/);
+  assert.doesNotMatch(h, /<(?:span|button)/);
 });
 test('attributs : neutralisés, sauf les adresses et les noms réels réservés au script', () => {
   assert.equal(page('<img alt="Carte : Éveil de Zorg" src="/Éveil de Zorg.png">'), '<img alt="Carte : [nom masqué]" src="/Éveil de Zorg.png">');

@@ -22,9 +22,10 @@ function rendre() {
   for (const el of document.querySelectorAll<HTMLElement>('.nom-cache[data-nom]')) {
     const visible = nomsVisibles(el);
     const neutre = enfant(el, '[data-nom-neutre]');
-    if (neutre) neutre.hidden = visible;
+    // toggleAttribute : une étiquette de schéma est un élément SVG, sans propriété hidden.
+    neutre?.toggleAttribute('hidden', visible);
     if (neutre instanceof HTMLButtonElement) neutre.disabled = false;
-    enfant(el, '[data-nom-reel]')!.hidden = !visible;
+    enfant(el, '[data-nom-reel]')!.toggleAttribute('hidden', !visible);
   }
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-nom-bascule]')) {
     b.hidden = false;
