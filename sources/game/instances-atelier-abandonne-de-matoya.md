@@ -76,7 +76,7 @@ Non lus : Guide Strats et Icy Veins (page introuvable) ; les vidéos citées par
 
 Objectifs : le français et l'anglais désignent la même chose ; seul le dernier boss y est nommé `[O]`. Les noms des deux premiers viennent de la Base de données d'Éorzéa et de BNpcName. Aucun n'est remplacé par « ??? ».
 
-Masquage : le titre est un nom de lieu, que les notes 5.4 donnent en clair et que la base ne marque pas `SPOILER` : il reste affiché. Le nom du dernier boss dit ce que l'on vient faire dans ce lieu : masqué par prudence. Ceux des deux premiers ne disent rien : affichés. Ses noms d'attaque sont des mots de cuisine : ceux qui ne trahissent ni son nom ni l'histoire sont gardés, pour que le joueur reconnaisse l'incantation. Le titre de la quête, son PNJ et son lieu dévoilent l'histoire : la fiche n'a pas d'étape `quete`.
+Masquage : le titre est un nom de lieu, que les notes 5.4 donnent en clair et que la base ne marque pas `SPOILER` : il reste affiché. Le nom du dernier boss dit ce que l'on vient faire dans ce lieu : masqué par prudence. Ceux des deux premiers ne disent rien : affichés. Les noms d'attaque du dernier boss sont des mots de cuisine : ceux qui ne trahissent ni son nom ni l'histoire sont gardés, pour que le joueur reconnaisse l'incantation. Le titre de la quête, son PNJ et son lieu dévoilent l'histoire : la fiche n'a pas d'étape `quete`.
 
 Cartes `[O]` (XIVAPI Map 627 à 630 et 639), SizeFactor 200, 1 % de l'image = 10,24 unités du jeu. Repères à icône (60442) : (50.0, 42.5) sur `d4d1/01`, (50.0, 36.4) sur `/02`, (50.0, 50.3) sur `/04`, (50.8, 33.2) sur `/05` (bout de la troisième partie, sans boss). `/03` n'en a pas.
 
