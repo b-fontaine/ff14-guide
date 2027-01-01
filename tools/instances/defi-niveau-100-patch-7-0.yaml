@@ -1,0 +1,826 @@
+# Interphos (the Interphos) : dernier défi de l'épopée de Dawntrail à sa sortie (7.0), et sa version extrême (7.1).
+# Sources : sources/game/instances-defi-niveau-100-patch-7-0.md.
+# SPOILER : la fiche ne nomme ni le boss ni le personnage allié, et ne dit rien de l'histoire (voir
+# #defi-niveau-100-patch-7-0-spoiler). nom.en répète nom.fr pour cette raison. Les noms sont dans le fichier de sources.
+# Plusieurs noms d'attaque disent qui est le boss : ces attaques sont décrites sans être nommées, ou sans leur nom anglais.
+# Les schémas sont indicatifs : la mécanique est sourcée, les positions traduisent les formes et les schémas des sources.
+# Échelle : carré de 40 unités du jeu, centré, de 10,9 à 89,1 du recadrage ; une unité vaut 1,95. Le boss est hors de
+# l'arène, au nord. Dans les arènes transformées, le vide est dessiné en rouge par des bandes et des cônes.
+brouillon: true
+slug: defi-niveau-100-patch-7-0
+titre_revelateur: true
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 984
+    deblocage:
+      - texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : la mission s'ouvre au niveau 100, pendant la dernière quête de la mise à jour 7.0, après un donjon. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-acces"
+      - texte: "Il faut un niveau d'objet moyen de 670 ou plus ; au-delà de 700, votre équipement est ramené à 700. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "L'arène entière, puis le sablier"
+            phases: [normal-moities, normal-aspiration, normal-cercles, normal-sablier, normal-recul-coin, normal-couronne, normal-recul-cote]
+          - titre: "Les deux îlots : en l'air ou au sol"
+            phases: [normal-murs-haut, normal-murs-bas, normal-moities-air]
+          - titre: "La grande attaque et la suite"
+            phases: [normal-marques, normal-immobile, normal-lignes, normal-aspiration-machines]
+          - titre: "La dernière partie"
+            phases: [normal-pres, normal-eventails]
+
+  extreme:
+    mission: 1017
+    deblocage:
+      - texte: "Terminez l'épopée de Dawntrail (l'histoire principale) de la mise à jour 7.0 : c'est la quête qui ouvre aussi la version normale, au niveau 100. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-acces"
+      - {quete: 70540}
+      - texte: "Reparlez ensuite au ménestrel errant, à Tuliyollal : il ouvre l'extrême, sans autre quête. Il faut un niveau d'objet moyen de 710 ou plus."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-acces"
+      - texte: "C'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, formez deux groupes de quatre (un tank, un soigneur, deux DPS), l'un à l'ouest et l'autre à l'est, et donnez à chacun une place fixe en arc de cercle devant le boss."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "L'ouverture et l'arène du vent"
+            phases: [extreme-aspiration, extreme-vent, extreme-chaines, extreme-vents, extreme-tanks, extreme-lignes]
+          - titre: "L'arène de la terre"
+            phases: [extreme-tours, extreme-empire, extreme-meteores, extreme-abri]
+          - titre: "Les triangles et la grande attaque"
+            phases: [extreme-triangles, extreme-autorite, extreme-recul]
+          - titre: "L'arène de la glace"
+            phases: [extreme-ponts, extreme-glacons, extreme-retour, extreme-orage, extreme-seuil]
+          - titre: "La seconde partie"
+            phases: [extreme-transfert, extreme-explosions, extreme-tours-tanks, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-moities:
+    titre: "La main qui brille montre le côté frappé"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 30.5, y1: 10.9, x2: 30.5, y2: 89.1, largeur: 39.1}
+      fleches: [[59.8, 61.7, 40.2, 61.7]]
+      roles: {tank: [[54.9, 26.6], [59.8, 22.7]], soin: [[55.9, 52.0], [61.7, 48.0]], dps: [[55.9, 34.4], [61.7, 32.4], [55.9, 42.2], [61.7, 40.2]]}
+    consignes:
+      tous: {long: "Avec Force légitime (Legitimate Force), une main du boss se met à briller, puis une autre : chacune frappe toute sa moitié de l'arène, dans cet ordre. Tenez-vous près de la ligne du milieu, du côté épargné par la première, puis passez de l'autre dès que le premier coup est parti. Plus tard, les deux mains peuvent briller du même côté : restez alors où vous êtes. Le boss reste toujours au nord, hors de l'arène. Rien ne vous retient au bord : ne tombez pas.", court: "Loin de la 1re main, puis de la 2e"}
+
+  normal-aspiration:
+    titre: "Fuyez la partie du sol qui se déforme"
+    quand: "Peu après le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cone, x: 50.0, y: 10.9, angle: 180, ouverture: 70, rayon: 78.1}
+      surs:
+        - {x: 24.6, y: 30.5, r: 7.8}
+        - {x: 75.4, y: 30.5, r: 7.8}
+      objets:
+        - {x: 18.8, y: 73.4, etiquette: "1"}
+        - {x: 50.0, y: 73.4, etiquette: "2"}
+        - {x: 81.2, y: 73.4, etiquette: "3"}
+    consignes:
+      tank: {long: "Pendant Dîme d'éther (Aethertithe), tout le groupe perd des PV sans arrêt et une grille verte couvre le sol. Une partie de la grille se déforme, en éventail devant le boss : à gauche, au milieu ou à droite. Quittez-la : elle aspire et met K.-O. d'un coup. Cela arrive trois fois de suite, une fois par endroit, dans un ordre qui change. Restez près du boss : le chemin est plus court. Le schéma montre le milieu, en exemple.", court: "Hors du sol déformé, trois fois"}
+      soin: {long: "Pendant Dîme d'éther (Aethertithe), tout le groupe perd des PV sans arrêt : gardez un soin de groupe actif. Une partie de la grille verte se déforme, en éventail devant le boss : à gauche, au milieu ou à droite. Quittez-la : elle aspire et met K.-O. d'un coup. Cela arrive trois fois de suite, une fois par endroit, dans un ordre qui change. Le schéma montre le milieu, en exemple.", court: "Hors du sol déformé ; soin de groupe"}
+      dps: {long: "Pendant Dîme d'éther (Aethertithe), tout le groupe perd des PV sans arrêt et une grille verte couvre le sol. Une partie de la grille se déforme, en éventail devant le boss : à gauche, au milieu ou à droite. Quittez-la : elle aspire et met K.-O. d'un coup. Cela arrive trois fois de suite, une fois par endroit, dans un ordre qui change. Restez près du boss : le chemin est plus court. Le schéma montre le milieu, en exemple.", court: "Hors du sol déformé, trois fois"}
+
+  normal-cercles:
+    titre: "Un cercle vous suit : sortez-en quand il se fige"
+    quand: "Après la grille verte"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cercle, x: 26.6, y: 57.8, r: 13.7}
+        - {forme: cercle, x: 71.5, y: 63.7, r: 13.7}
+      fleches: [[26.6, 57.8, 43.2, 50.0], [71.5, 63.7, 57.8, 52.0]]
+      roles: {tank: [[50.0, 22.7], [57.8, 24.6]], soin: [[26.6, 57.8], [53.9, 42.2]], dps: [[71.5, 63.7], [44.1, 30.5], [42.2, 38.3], [59.8, 34.4]]}
+    consignes:
+      tank: {long: "Déploiement fait apparaître des cercles orange qui suivent des joueurs, l'un après l'autre. Si l'un vous suit, emmenez-le à l'écart. Quand il se fige et vire au vert, sortez-en aussitôt : huit lignes vont le traverser. Pendant ce temps, Réquisitoire guerrier (Prosecution of War) frappe fort le tank que vise le boss : réduisez les dégâts.", court: "Cercle figé : sortez ; dégâts réduits"}
+      soin: {long: "Déploiement fait apparaître des cercles orange qui suivent des joueurs, l'un après l'autre. Si l'un vous suit, emmenez-le à l'écart. Quand il se fige et vire au vert, sortez-en aussitôt : huit lignes vont le traverser. Pendant ce temps, Réquisitoire guerrier (Prosecution of War) frappe fort un tank : soignez-le.", court: "Cercle figé : sortez ; soignez le tank"}
+      dps: {long: "Déploiement fait apparaître des cercles orange qui suivent des joueurs, l'un après l'autre. Si l'un vous suit, emmenez-le à l'écart. Quand il se fige et vire au vert, sortez-en aussitôt : huit lignes vont le traverser. Évitez aussi les cercles des autres.", court: "Cercle figé : sortez-en"}
+
+  normal-sablier:
+    titre: "L'arène change : une ligne suit deux joueurs"
+    quand: "Au premier changement d'arène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.3, y1: 10.9, x2: 18.3, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 81.7, y1: 10.9, x2: 81.7, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 50.0, y1: 59.8, x2: 50.0, y2: 89.1, largeur: 78.1}
+        - {forme: cone, x: 42.7, y: 35.4, angle: 270, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 57.3, y: 35.4, angle: 90, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 50.0, y: 27.7, angle: 0, ouverture: 88, rayon: 7.8}
+        - {forme: cone, x: 50.0, y: 43.0, angle: 180, ouverture: 88, rayon: 7.8}
+      surs:
+        - {x: 50.0, y: 15.8, r: 4.7}
+      objets:
+        - {x: 30.5, y: 54.9, etiquette: "relié"}
+        - {x: 69.5, y: 54.9, etiquette: "relié"}
+      fleches: [[30.5, 50.0, 40.2, 40.2], [69.5, 50.0, 59.8, 40.2]]
+    consignes:
+      tank: {long: "Transfert virtuel (Virtual Shift) blesse tout le groupe : protection de groupe. Il ne reste ensuite qu'une arène en forme de sablier ; tout le rouge du schéma est du vide. Une large ligne horizontale est reliée à deux joueurs et se place à mi-chemin entre eux. Reliés : allez ensemble vers le bas, pour que la ligne y frappe, puis sortez-en. Les autres : restez près du boss.", court: "Relié : ligne en bas ; sinon au nord"}
+      soin: {long: "Transfert virtuel (Virtual Shift) blesse tout le groupe : soin de groupe. Il ne reste ensuite qu'une arène en forme de sablier ; tout le rouge du schéma est du vide. Une large ligne horizontale est reliée à deux joueurs et se place à mi-chemin entre eux. Reliés : allez ensemble vers le bas, pour que la ligne y frappe, puis sortez-en. Les autres : restez près du boss.", court: "Relié : ligne en bas ; soin de groupe"}
+      dps: {long: "Transfert virtuel (Virtual Shift) blesse tout le groupe, puis il ne reste qu'une arène en forme de sablier ; tout le rouge du schéma est du vide. Une large ligne horizontale est reliée à deux joueurs et se place à mi-chemin entre eux. Reliés : allez ensemble vers le bas, pour que la ligne y frappe, puis sortez-en. Les autres : restez près du boss.", court: "Relié : ligne en bas ; sinon au nord"}
+
+  normal-recul-coin:
+    titre: "Un coin vous repousse : reculez en diagonale"
+    quand: "Dans l'arène en sablier"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.3, y1: 10.9, x2: 18.3, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 81.7, y1: 10.9, x2: 81.7, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 50.0, y1: 59.8, x2: 50.0, y2: 89.1, largeur: 78.1}
+        - {forme: cone, x: 42.7, y: 35.4, angle: 270, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 57.3, y: 35.4, angle: 90, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 50.0, y: 27.7, angle: 0, ouverture: 88, rayon: 7.8}
+        - {forme: cone, x: 50.0, y: 43.0, angle: 180, ouverture: 88, rayon: 7.8}
+      objets:
+        - {x: 26.6, y: 12.9, etiquette: "souffle"}
+      fleches: [[42.2, 27.1, 56.1, 41.0]]
+      roles: {tank: [[36.3, 21.1]], dps: [[40.6, 25.6]]}
+    consignes:
+      tous: {long: "Rafale descendante (Downburst) part d'un coin du sablier et repousse tout le monde. Placez-vous sur la diagonale qui part de ce coin, tout près de lui : vous glisserez le long du passage au lieu de tomber. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent ce recul ; un seul des deux reculs, car l'action ne revient pas à temps. Le schéma prend le coin nord-ouest en exemple.", court: "Près du coin, dos à la diagonale"}
+
+  normal-couronne:
+    titre: "Rejoignez le point où les machines se rassemblent"
+    quand: "Juste après le premier recul"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: anneau, x: 50.0, y: 35.4, r_int: 9.8, r_ext: 46.9}
+      surs:
+        - {x: 50.0, y: 35.4, r: 8.8}
+    consignes:
+      tous: {long: "Cinq machines volantes se rassemblent au-dessus d'un point. Tout va exploser sauf ce point : tenez-vous sous elles. La zone ne s'affiche qu'au dernier moment, alors bougez dès que vous les voyez se poser. Le schéma prend le centre en exemple.", court: "Sous les machines"}
+
+  normal-recul-cote:
+    titre: "Le vent traverse : partez d'un bout"
+    quand: "Dans l'arène en sablier, ensuite"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.3, y1: 10.9, x2: 18.3, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 81.7, y1: 10.9, x2: 81.7, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 50.0, y1: 59.8, x2: 50.0, y2: 89.1, largeur: 78.1}
+        - {forme: cone, x: 42.7, y: 35.4, angle: 270, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 57.3, y: 35.4, angle: 90, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 50.0, y: 27.7, angle: 0, ouverture: 88, rayon: 7.8}
+        - {forme: cone, x: 50.0, y: 43.0, angle: 180, ouverture: 88, rayon: 7.8}
+      fleches: [[32.4, 15.8, 67.6, 15.8], [32.4, 54.9, 67.6, 54.9]]
+      roles: {tank: [[28.5, 15.8]], soin: [[28.5, 54.9]]}
+    consignes:
+      tous: {long: "Rafale latérale (Powerful Gust) souffle depuis l'est ou l'ouest et repousse très loin. Allez sur la barre du haut ou celle du bas, au bout d'où vient le vent : elle est juste assez longue pour vous retenir. Jamais au milieu du sablier. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) marchent aussi, si vous ne les avez pas déjà lancés. Puis l'arène redevient entière, et les attaques du début reviennent. Le schéma prend un vent d'ouest en exemple.", court: "Au bout de la barre, côté du vent"}
+
+  normal-murs-haut:
+    titre: "Vous flottez : visez un trou du haut"
+    quand: "Au deuxième changement d'arène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 14.8, y1: 14.8, x2: 14.8, y2: 85.2, largeur: 7.8}
+        - {forme: bande, x1: 30.5, y1: 14.8, x2: 30.5, y2: 85.2, largeur: 15.6}
+        - {forme: bande, x1: 52.0, y1: 14.8, x2: 52.0, y2: 85.2, largeur: 19.5}
+        - {forme: bande, x1: 77.3, y1: 14.8, x2: 77.3, y2: 85.2, largeur: 23.4}
+      surs:
+        - {x: 40.2, y: 38.3, r: 3.1}
+        - {x: 63.7, y: 38.3, r: 3.1}
+      objets:
+        - {x: 40.2, y: 14.8, etiquette: "trou"}
+        - {x: 63.7, y: 14.8, etiquette: "trou"}
+    consignes:
+      tous: {long: "Il ne reste que deux îlots, mais Anomalie gravitationnelle (Gravitational Anomaly) vous fait flotter : vous pouvez passer au-dessus du vide, sans jamais toucher le bord extérieur. Fortification (Castellation) dresse alors un mur au nord, percé de trous en haut et en bas, puis le lance sur vous. Il pousse dehors tous ceux qu'il touche, et rien n'annule ce recul. Tant que vous flottez, mettez-vous en face d'un trou du haut. Les couloirs libres du schéma sont un exemple.", court: "En l'air : face à un trou du haut"}
+
+  normal-murs-bas:
+    titre: "Vous retombez : sur un îlot, face à un trou du bas"
+    quand: "Dès que la gravité augmente"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 10.9, x2: 65.6, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 53.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 53.9, x2: 65.6, y2: 89.1, largeur: 15.6}
+      surs:
+        - {x: 28.5, y: 38.3, r: 3.1}
+        - {x: 71.5, y: 38.3, r: 3.1}
+      objets:
+        - {x: 28.5, y: 14.8, etiquette: "trou"}
+        - {x: 71.5, y: 14.8, etiquette: "trou"}
+      fleches: [[28.5, 22.7, 28.5, 32.4], [71.5, 22.7, 71.5, 32.4]]
+    consignes:
+      tous: {long: "Un message annonce que la gravité augmente : vous allez retomber. Soyez au-dessus d'un des deux îlots à ce moment, sinon c'est la chute. Un nouveau mur arrive : vous êtes au sol, alors mettez-vous en face d'un trou du bas. Ensuite vous flottez de nouveau, et un dernier mur se passe par un trou du haut. Tout le rouge du schéma est du vide ; les trous sont un exemple.", court: "Au sol : sur un îlot, trou du bas"}
+
+  normal-moities-air:
+    titre: "En flottant, évitez les deux moitiés"
+    quand: "Après le dernier mur"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 30.5, y1: 10.9, x2: 30.5, y2: 89.1, largeur: 39.1}
+      objets:
+        - {x: 34.4, y: 53.9, etiquette: "îlot"}
+        - {x: 65.6, y: 53.9, etiquette: "îlot"}
+      fleches: [[61.7, 38.3, 38.3, 38.3]]
+      roles: {tank: [[55.9, 28.5], [61.7, 28.5]], soin: [[55.9, 46.1], [61.7, 46.1]], dps: [[57.8, 22.7], [67.6, 34.4], [67.6, 42.2], [57.8, 53.9]]}
+    consignes:
+      tous: {long: "Le boss relance Force légitime (Legitimate Force) pendant que vous flottez encore : chaque îlot est dans une moitié, il faut donc passer de l'un à l'autre en volant. Partez du côté épargné, près du milieu, puis traversez dès le premier coup. Finissez au-dessus d'un îlot : d'après un guide, vous cessez de flotter ensuite. Puis l'arène redevient entière.", court: "Volez d'une moitié à l'autre"}
+
+  normal-marques:
+    titre: "DPS aux coins, puis retrouvez quelqu'un"
+    quand: "Au début d'Autorité absolue"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cercle, x: 16.8, y: 16.8, r: 23.4}
+        - {forme: cercle, x: 83.2, y: 16.8, r: 23.4}
+        - {forme: cercle, x: 16.8, y: 83.2, r: 23.4}
+        - {forme: cercle, x: 83.2, y: 83.2, r: 23.4}
+      fleches: [[24.6, 24.6, 40.2, 40.2], [75.4, 24.6, 59.8, 40.2], [24.6, 75.4, 40.2, 59.8], [75.4, 75.4, 59.8, 59.8]]
+      roles: {tank: [[45.1, 46.1], [54.9, 46.1]], soin: [[45.1, 55.9], [54.9, 55.9]], dps: [[16.8, 16.8], [83.2, 16.8], [16.8, 83.2], [83.2, 83.2]]}
+    consignes:
+      tank: {long: "Autorité absolue (Absolute Authority) est la grande attaque du combat : le groupe perd des PV sans arrêt. Les quatre DPS portent une marque qui explose d'autant plus fort qu'on en est près : restez au centre, loin d'eux, et réduisez les dégâts du groupe. Juste après, un triangle rouge apparaît sur chacun : collez-vous à au moins un autre joueur.", court: "Au centre, puis à deux ou plus"}
+      soin: {long: "Autorité absolue (Absolute Authority) est la grande attaque du combat : le groupe perd des PV sans arrêt, gardez vos meilleurs soins pour elle. Les quatre DPS portent une marque qui explose d'autant plus fort qu'on en est près : restez au centre, loin d'eux. Juste après, un triangle rouge apparaît sur chacun : collez-vous à au moins un autre joueur.", court: "Au centre, soignez, puis à deux"}
+      dps: {long: "Autorité absolue (Absolute Authority) est la grande attaque du combat : le groupe perd des PV sans arrêt. Chaque DPS porte une marque qui explose d'autant plus fort qu'on en est près : allez chacun dans un coin différent, sans tomber. Dès l'explosion, un triangle rouge apparaît sur chacun : revenez vite vous coller à au moins un autre joueur.", court: "Un coin chacun, puis à deux ou plus"}
+
+  normal-immobile:
+    titre: "Évitez les ronds, arrêtez-vous, tournez le dos"
+    quand: "Juste après les triangles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    consignes:
+      tank: {long: "De grands ronds couvrent l'arène en laissant quelques places libres, puis d'autres ronds ailleurs : changez de place avec le groupe. Un compte à rebours s'affiche alors sur vous : à zéro, ne bougez plus du tout, sinon vous explosez. Au même moment, un œil marque les deux soigneurs : tournez-leur le dos avant de vous arrêter, ou vous serez pétrifié.", court: "À zéro : arrêt, dos aux soigneurs"}
+      soin: {long: "De grands ronds couvrent l'arène en laissant quelques places libres, puis d'autres ronds ailleurs : changez de place avec le groupe. Un compte à rebours s'affiche alors sur chacun : à zéro, ne bougez plus du tout. Au même moment, vous portez un œil : tournez le dos à l'autre soigneur. La jauge de transcendance se remplit ensuite d'un coup : avec plusieurs K.-O., un soigneur peut la lancer pour relever tout le monde.", court: "À zéro : arrêt, dos à l'autre soigneur"}
+      dps: {long: "De grands ronds couvrent l'arène en laissant quelques places libres, puis d'autres ronds ailleurs : changez de place avec le groupe. Un compte à rebours s'affiche alors sur vous : à zéro, ne bougez plus du tout, sinon vous explosez. Au même moment, un œil marque les deux soigneurs : tournez-leur le dos avant de vous arrêter, ou vous serez pétrifié.", court: "À zéro : arrêt, dos aux soigneurs"}
+
+  normal-lignes:
+    titre: "Une ligne chacun, puis toutes à la fois"
+    quand: "Après Autorité absolue"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 0.2, y2: 28.5, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 7.5, y2: 46.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 20.7, y2: 57.8, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 38.3, y2: 65.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 61.7, y2: 65.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 79.3, y2: 57.8, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 92.5, y2: 46.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 99.8, y2: 28.5, largeur: 9.8}
+      roles: {tank: [[16.8, 22.7], [83.2, 22.7]], soin: [[30.5, 42.2], [69.5, 42.2]], dps: [[21.7, 34.4], [78.3, 34.4], [42.2, 47.1], [57.8, 47.1]]}
+    consignes:
+      tous: {long: "Diviser pour mieux régner (Divide and Conquer) tire une ligne sur chaque joueur, à tour de rôle, depuis le boss. Déployez-vous en arc de cercle devant lui, avec de la place entre vous, et n'en bougez presque plus. Une fois tout le monde visé, huit lignes partent en même temps, une par joueur : si vous êtes déjà écartés, il n'y a rien à faire. Plus vous êtes loin du boss, plus il y a de place.", court: "En arc, chacun sa ligne"}
+
+  normal-aspiration-machines:
+    titre: "Sol déformé et machines ensemble"
+    quand: "Peu après les lignes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    consignes:
+      tank: {long: "Dîme d'éther (Aethertithe) revient, avec les machines volantes en plus. Repérez où elles se rassemblent : en fuyant les parties du sol qui se déforment, choisissez toujours le côté de ce point. Après le deuxième éventail environ, entrez sous les machines. Les attaques déjà vues reviennent ensuite, jusqu'à ce que le boss descende vers 30 % de ses PV : une scène se lance alors.", court: "Hors du sol déformé, vers les machines"}
+      soin: {long: "Dîme d'éther (Aethertithe) revient, avec les machines volantes en plus : soin de groupe. Repérez où elles se rassemblent : en fuyant les parties du sol qui se déforment, choisissez toujours le côté de ce point. Après le deuxième éventail environ, entrez sous les machines. Les attaques déjà vues reviennent ensuite, jusqu'à ce que le boss descende vers 30 % de ses PV : une scène se lance alors.", court: "Vers les machines ; soin de groupe"}
+      dps: {long: "Dîme d'éther (Aethertithe) revient, avec les machines volantes en plus. Repérez où elles se rassemblent : en fuyant les parties du sol qui se déforment, choisissez toujours le côté de ce point. Après le deuxième éventail environ, entrez sous les machines. Les attaques déjà vues reviennent ensuite, jusqu'à ce que le boss descende vers 30 % de ses PV : une scène se lance alors.", court: "Hors du sol déformé, vers les machines"}
+
+  normal-pres:
+    titre: "Collez-vous devant le boss"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: anneau, x: 50.0, y: 24.6, r_int: 11.7, r_ext: 70.3}
+      surs:
+        - {x: 50.0, y: 24.6, r: 10.7}
+    consignes:
+      tous: {long: "Cette dernière partie est courte et plus facile. Quand un grand anneau s'affiche, toute l'arène va exploser sauf un rond juste devant le boss, au milieu du bord nord : allez-y et attendez l'explosion.", court: "Juste devant le boss"}
+
+  normal-eventails:
+    titre: "Entre les éventails"
+    quand: "Jusqu'à la victoire"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-normal"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cone, x: 50.0, y: 10.9, angle: 120, ouverture: 30, rayon: 74.2}
+        - {forme: cone, x: 50.0, y: 10.9, angle: 180, ouverture: 30, rayon: 74.2}
+        - {forme: cone, x: 50.0, y: 10.9, angle: 240, ouverture: 30, rayon: 74.2}
+      surs:
+        - {x: 31.4, y: 43.2, r: 5.9}
+        - {x: 68.6, y: 43.2, r: 5.9}
+    consignes:
+      tank: {long: "Cinq coups blessent tout le groupe : protection de groupe. En même temps, des éventails partent du boss et laissent des passages entre eux, puis d'autres partent dans ces passages : décalez-vous à chaque fois. Le grand anneau et les éventails se répètent jusqu'à la victoire.", court: "Entre les éventails"}
+      soin: {long: "Cinq coups blessent tout le groupe : soin de groupe. En même temps, des éventails partent du boss et laissent des passages entre eux, puis d'autres partent dans ces passages : décalez-vous à chaque fois. Le grand anneau et les éventails se répètent jusqu'à la victoire.", court: "Entre les éventails ; soin de groupe"}
+      dps: {long: "Cinq coups blessent tout le groupe. En même temps, des éventails partent du boss et laissent des passages entre eux, puis d'autres partent dans ces passages : décalez-vous à chaque fois. Le grand anneau et les éventails se répètent jusqu'à la victoire.", court: "Entre les éventails"}
+
+  # --- version extrême
+  extreme-aspiration:
+    titre: "Évitez l'éventail, puis partagez par quatre"
+    quand: "Dès le début, trois fois de suite"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cone, x: 50.0, y: 10.9, angle: 180, ouverture: 70, rayon: 78.1}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 14.8, y2: 38.7, largeur: 15.6}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 85.2, y2: 38.7, largeur: 15.6}
+      roles: {tank: [[34.4, 22.7], [65.6, 22.7]], soin: [[25.6, 29.5], [74.4, 29.5]], dps: [[18.8, 30.5], [22.7, 37.3], [81.2, 30.5], [77.3, 37.3]]}
+    consignes:
+      tank: {long: "Dîme d'éther (Aethertithe) blesse sans arrêt et aspire tour à tour trois parties de l'arène, comme en normal. Après chacune, Tribut (Retribute) tire une large ligne sur chaque soigneur : chaque groupe de quatre la partage, un groupe à l'ouest, l'autre à l'est, sans croiser les lignes. Tenez-vous devant votre groupe : le joueur le plus proche du boss prend plus de dégâts. Gardez aussi votre posture : le boss attaque les deux joueurs qu'il vise le plus.", court: "Devant votre groupe, hors de l'éventail"}
+      soin: {long: "Dîme d'éther (Aethertithe) blesse sans arrêt et aspire tour à tour trois parties de l'arène, comme en normal : soin de groupe. Après chacune, Tribut (Retribute) tire une large ligne sur vous : restez avec votre groupe de quatre, derrière le tank, un groupe à l'ouest, l'autre à l'est, sans croiser les lignes.", court: "Avec le groupe, derrière le tank"}
+      dps: {long: "Dîme d'éther (Aethertithe) blesse sans arrêt et aspire tour à tour trois parties de l'arène, comme en normal. Après chacune, Tribut (Retribute) tire une large ligne sur chaque soigneur : partagez celle de votre groupe de quatre, derrière le tank, un groupe à l'ouest, l'autre à l'est, sans croiser les lignes.", court: "Ligne à partager, derrière le tank"}
+
+  extreme-vent:
+    titre: "Une tornade par groupe, au nord-ouest et au sud-est"
+    quand: "Première arène : le vent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.3, y1: 10.9, x2: 18.3, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 81.7, y1: 10.9, x2: 81.7, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 50.0, y1: 59.8, x2: 50.0, y2: 89.1, largeur: 78.1}
+        - {forme: cone, x: 42.7, y: 35.4, angle: 270, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 57.3, y: 35.4, angle: 90, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 50.0, y: 27.7, angle: 0, ouverture: 88, rayon: 7.8}
+        - {forme: cone, x: 50.0, y: 43.0, angle: 180, ouverture: 88, rayon: 7.8}
+        - {forme: cercle, x: 40.2, y: 25.2, r: 9.8}
+        - {forme: cercle, x: 59.8, y: 45.5, r: 9.8}
+      fleches: [[44.1, 29.3, 50.0, 35.4], [55.9, 41.4, 50.0, 35.4]]
+      roles: {tank: [[43.0, 26.6], [57.0, 44.1]], soin: [[39.1, 26.2], [60.9, 44.5]], dps: [[40.2, 22.1], [36.3, 22.1], [59.8, 48.6], [63.7, 48.6]]}
+    consignes:
+      tous: {long: "Transfert virtuel (Virtual Shift) blesse tout le groupe et change l'arène en sablier ; tout le rouge des bords est du vide. Avec Loi du vent (Laws of Wind), chaque soigneur reçoit un cercle à partager, qui laisse une tornade : n'y retournez plus. Groupe 1 : entre le centre et le coin nord-ouest. Groupe 2 : entre le centre et le coin sud-est. Ainsi, l'autre diagonale et les deux barres restent libres. Revenez tous au centre dès que c'est partagé.", court: "Partage par quatre, puis au centre"}
+
+  extreme-chaines:
+    titre: "DPS au nord-est, tanks et soigneurs au sud-ouest"
+    quand: "Juste après les tornades"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.3, y1: 10.9, x2: 18.3, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 81.7, y1: 10.9, x2: 81.7, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 50.0, y1: 59.8, x2: 50.0, y2: 89.1, largeur: 78.1}
+        - {forme: cone, x: 42.7, y: 35.4, angle: 270, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 57.3, y: 35.4, angle: 90, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 50.0, y: 27.7, angle: 0, ouverture: 88, rayon: 7.8}
+        - {forme: cone, x: 50.0, y: 43.0, angle: 180, ouverture: 88, rayon: 7.8}
+        - {forme: cercle, x: 40.2, y: 25.2, r: 9.8}
+        - {forme: cercle, x: 59.8, y: 45.5, r: 9.8}
+      fleches: [[52.0, 33.4, 63.7, 21.3], [48.0, 37.3, 36.3, 49.4]]
+      roles: {tank: [[28.5, 52.0], [28.5, 57.8]], soin: [[35.4, 52.9], [35.4, 57.8]], dps: [[65.6, 17.8], [71.5, 17.8], [65.6, 12.9], [71.5, 12.9]]}
+    consignes:
+      tank: {long: "Chaînes suppliciantes (Missing Link) relie chaque DPS à un tank ou à un soigneur et vous blesse jusqu'à la rupture. Partez tous serrés au centre : plus la chaîne est courte au départ, plus elle casse vite. Dès qu'elle apparaît, courez au coin sud-ouest, à l'opposé des DPS. Regardez déjà les mains du boss.", court: "Du centre vers le sud-ouest"}
+      soin: {long: "Chaînes suppliciantes (Missing Link) relie chaque DPS à un tank ou à un soigneur et vous blesse jusqu'à la rupture. Partez tous serrés au centre : plus la chaîne est courte au départ, plus elle casse vite. Dès qu'elle apparaît, courez au coin sud-ouest, à l'opposé des DPS. Regardez déjà les mains du boss.", court: "Du centre vers le sud-ouest"}
+      dps: {long: "Chaînes suppliciantes (Missing Link) relie chaque DPS à un tank ou à un soigneur et vous blesse jusqu'à la rupture. Partez tous serrés au centre : plus la chaîne est courte au départ, plus elle casse vite. Dès qu'elle apparaît, courez au coin nord-est, à l'opposé des tanks et des soigneurs. Regardez déjà les mains du boss.", court: "Du centre vers le nord-est"}
+
+  extreme-vents:
+    titre: "Deux moitiés, puis au bon bout de la barre"
+    quand: "Juste après les chaînes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.3, y1: 10.9, x2: 18.3, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 81.7, y1: 10.9, x2: 81.7, y2: 59.8, largeur: 14.6}
+        - {forme: bande, x1: 50.0, y1: 59.8, x2: 50.0, y2: 89.1, largeur: 78.1}
+        - {forme: cone, x: 42.7, y: 35.4, angle: 270, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 57.3, y: 35.4, angle: 90, ouverture: 92, rayon: 17.4}
+        - {forme: cone, x: 50.0, y: 27.7, angle: 0, ouverture: 88, rayon: 7.8}
+        - {forme: cone, x: 50.0, y: 43.0, angle: 180, ouverture: 88, rayon: 7.8}
+        - {forme: cercle, x: 40.2, y: 25.2, r: 9.8}
+        - {forme: cercle, x: 59.8, y: 45.5, r: 9.8}
+      objets:
+        - {x: 31.4, y: 52.0, etiquette: "ouest"}
+        - {x: 68.6, y: 12.9, etiquette: "est"}
+      fleches: [[28.5, 15.8, 63.7, 15.8], [71.5, 54.9, 36.3, 54.9]]
+    consignes:
+      tous: {long: "Force légitime (Legitimate Force) frappe une moitié de l'arène, puis l'autre : la première main qui brille indique le premier côté. Chacun porte aussi un vent, qui le poussera très loin à la fin de son compte à rebours. Vent du ponant (West Wind of Change) pousse vers l'est : attendez au bout ouest d'une barre. Vent du levant (East Wind of Change) pousse vers l'ouest : attendez au bout est. Une petite sphère verte flotte à côté de vous, du côté d'où viendra le vent. Lancez Sprint : le temps est court. Puis Monde brisé (World Shatter) blesse tout le groupe et rend l'arène entière.", court: "2 moitiés, puis au bout de la barre"}
+
+  extreme-tanks:
+    titre: "Deux gros coups : les tanks se relaient"
+    quand: "Au retour à l'arène entière, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    consignes:
+      tank: {long: "Réquisitoire guerrier (Prosecution of War) frappe deux fois de suite, et le premier coup rend le second mortel. Le second tank lance Provocation (Provoke) pendant l'incantation, pour que le boss le vise au second coup. Un tank seul peut aussi tout prendre avec son action d'invulnérabilité. Décidez-le avant le combat.", court: "Provocation entre les deux coups"}
+      soin: {long: "Réquisitoire guerrier (Prosecution of War) frappe deux fois de suite : les tanks se relaient, ou l'un des deux encaisse tout avec son invulnérabilité. Soignez-les entre les coups.", court: "Soignez les deux tanks"}
+      dps: {long: "Réquisitoire guerrier (Prosecution of War) frappe deux fois de suite les tanks, qui se relaient. Ne dépassez pas le second tank en agressivité, et préparez votre place en arc pour la suite.", court: "Laissez les tanks se relayer"}
+
+  extreme-lignes:
+    titre: "Une ligne chacun, puis décalez-vous"
+    quand: "Juste après les coups sur les tanks"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 0.2, y2: 28.5, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 7.5, y2: 46.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 20.7, y2: 57.8, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 38.3, y2: 65.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 61.7, y2: 65.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 79.3, y2: 57.8, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 92.5, y2: 46.1, largeur: 9.8}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 99.8, y2: 28.5, largeur: 9.8}
+      fleches: [[42.2, 47.1, 50.0, 47.7], [57.8, 47.1, 64.3, 45.3]]
+      roles: {tank: [[16.8, 22.7], [83.2, 22.7]], soin: [[21.7, 34.4], [78.3, 34.4]], dps: [[30.5, 42.2], [69.5, 42.2], [42.2, 47.1], [57.8, 47.1]]}
+    consignes:
+      tous: {long: "Diviser pour mieux régner (Divide and Conquer) tire une ligne sur chaque joueur, l'un après l'autre. Ouvrez-vous en arc devant le boss, le groupe 1 à l'ouest, le groupe 2 à l'est, avec un passage libre entre deux joueurs : être touché deux fois tue. Une fois les huit lignes tirées, elles frappent toutes une seconde fois, aux mêmes endroits : faites un pas de côté dans le passage libre. Une attaque blesse ensuite tout le groupe, puis l'arène change de nouveau.", court: "En arc, puis un pas de côté"}
+
+  extreme-tours:
+    titre: "Flottez, évitez deux moitiés, puis huit tours"
+    quand: "Deuxième arène : la terre"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 10.9, x2: 65.6, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 53.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 53.9, x2: 65.6, y2: 89.1, largeur: 15.6}
+      surs:
+        - {x: 30.5, y: 26.6, r: 3.9}
+        - {x: 30.5, y: 50.0, r: 3.9}
+        - {x: 38.3, y: 26.6, r: 3.9}
+        - {x: 38.3, y: 50.0, r: 3.9}
+        - {x: 61.7, y: 26.6, r: 3.9}
+        - {x: 61.7, y: 50.0, r: 3.9}
+        - {x: 69.5, y: 26.6, r: 3.9}
+        - {x: 69.5, y: 50.0, r: 3.9}
+      objets:
+        - {x: 34.4, y: 34.4, etiquette: "puits"}
+        - {x: 65.6, y: 34.4, etiquette: "puits"}
+      roles: {tank: [[38.3, 26.6], [61.7, 26.6]], soin: [[38.3, 50.0], [61.7, 50.0]], dps: [[30.5, 26.6], [69.5, 26.6], [30.5, 50.0], [69.5, 50.0]]}
+    consignes:
+      tous: {long: "Il ne reste que deux îlots, avec au milieu de chacun un puits lumineux : marcher dedans vous fait flotter, ou vous repose au sol si vous flottiez déjà. Flottez tout de suite et rejoignez le milieu de l'arène pour éviter les deux moitiés de Force légitime (Legitimate Force). Filez ensuite sur votre îlot, groupe 1 à l'ouest et groupe 2 à l'est, repassez dans le puits pour vous poser, et entrez chacun dans une des quatre tours de Loi de la terre (Laws of Earth). En l'air, une tour ne compte pas. Lancez Sprint.", court: "En l'air au milieu, puis au sol : tour"}
+
+  extreme-empire:
+    titre: "Lien au coin, cercle au bord, les autres aux tours"
+    quand: "Juste après les huit tours"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 10.9, x2: 65.6, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 53.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 53.9, x2: 65.6, y2: 89.1, largeur: 15.6}
+        - {forme: cercle, x: 14.8, y: 38.3, r: 19.5}
+        - {forme: cercle, x: 85.2, y: 38.3, r: 19.5}
+      surs:
+        - {x: 34.4, y: 28.5, r: 3.9}
+        - {x: 34.4, y: 48.0, r: 3.9}
+        - {x: 65.6, y: 28.5, r: 3.9}
+        - {x: 65.6, y: 48.0, r: 3.9}
+      objets:
+        - {x: 14.8, y: 14.8, etiquette: "lien"}
+        - {x: 85.2, y: 14.8, etiquette: "lien"}
+        - {x: 14.8, y: 38.3, etiquette: "cercle"}
+        - {x: 85.2, y: 38.3, etiquette: "cercle"}
+    consignes:
+      tous: {long: "Empire gravitationnel (Gravitational Empire) donne un rôle à chacun, sur chaque îlot. Un joueur est relié au boss : flottez et allez au coin nord de votre côté, pour emmener son large éventail loin des autres. Un joueur porte un grand cercle : flottez et allez près du bord, à l'ouest ou à l'est, sans le toucher, car il tue. Les deux joueurs sans rien restent au sol et prennent les deux tours de l'îlot, l'une au nord, l'autre au sud.", court: "Lien : coin ; cercle : bord ; sinon tour"}
+
+  extreme-meteores:
+    titre: "Premiers météores sur l'îlot, seconds dans le vide"
+    quand: "Juste après, tous en l'air"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 10.9, x2: 65.6, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 53.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 53.9, x2: 65.6, y2: 89.1, largeur: 15.6}
+      surs:
+        - {x: 28.5, y: 25.6, r: 2.3}
+        - {x: 28.5, y: 43.2, r: 2.3}
+        - {x: 40.2, y: 25.6, r: 2.3}
+        - {x: 40.2, y: 43.2, r: 2.3}
+        - {x: 59.8, y: 25.6, r: 2.3}
+        - {x: 59.8, y: 43.2, r: 2.3}
+        - {x: 71.5, y: 25.6, r: 2.3}
+        - {x: 71.5, y: 43.2, r: 2.3}
+      objets:
+        - {x: 28.5, y: 25.6, etiquette: "1"}
+        - {x: 40.2, y: 25.6, etiquette: "1"}
+        - {x: 28.5, y: 43.2, etiquette: "1"}
+        - {x: 40.2, y: 43.2, etiquette: "1"}
+        - {x: 59.8, y: 25.6, etiquette: "1"}
+        - {x: 71.5, y: 25.6, etiquette: "1"}
+        - {x: 59.8, y: 43.2, etiquette: "1"}
+        - {x: 71.5, y: 43.2, etiquette: "1"}
+        - {x: 50.0, y: 34.4, etiquette: "2"}
+    consignes:
+      tous: {long: "Flottez tous. Impact de météore (Meteor Impact) dépose deux fois un météore sous chaque joueur. Première fois : quatre par îlot, bien écartés, un vers chaque coin, et ceux du fond un peu en avant, pour garder la place de s'abriter derrière. Trop proches, ils explosent et c'est l'échec. Seconde fois : sortez aussitôt au-dessus du vide, où les météores tombent sans rester. Soins et protections : ces coups font mal. Les places se fixent avant le combat ; le schéma en montre une.", court: "1ers aux coins, seconds dans le vide"}
+
+  extreme-abri:
+    titre: "Cachez-vous derrière un météore, quatre fois"
+    quand: "Dès que les seconds météores sont tombés"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 10.9, x2: 65.6, y2: 22.7, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 53.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 65.6, y1: 53.9, x2: 65.6, y2: 89.1, largeur: 15.6}
+      surs:
+        - {x: 27.9, y: 32.8, r: 2.9}
+        - {x: 59.2, y: 32.8, r: 2.9}
+      objets:
+        - {x: 28.5, y: 25.6, etiquette: "météore"}
+        - {x: 28.5, y: 43.2, etiquette: "météore"}
+        - {x: 40.2, y: 25.6, etiquette: "météore"}
+        - {x: 40.2, y: 43.2, etiquette: "météore"}
+        - {x: 59.8, y: 25.6, etiquette: "météore"}
+        - {x: 59.8, y: 43.2, etiquette: "météore"}
+        - {x: 71.5, y: 25.6, etiquette: "météore"}
+        - {x: 71.5, y: 43.2, etiquette: "météore"}
+      fleches: [[34.4, 11.9, 29.7, 20.7], [65.6, 11.9, 61.1, 20.7]]
+    consignes:
+      tous: {long: "Reposez-vous au sol par le puits de votre îlot. Coup gravitationnel (Weighty Blow) tire quatre fois sur un joueur de chaque îlot, et un tir direct tue. Restez à quatre, juste derrière un météore : il arrête le tir et se brise. Commencez par un météore de devant, puis passez ensemble au suivant, dans l'ordre fixé avant le combat. Les quatre doivent être détruits : ceux qui restent explosent quand l'arène redevient entière, et c'est l'échec. Le schéma montre le premier tir.", court: "À quatre derrière un météore, 4 fois"}
+
+  extreme-triangles:
+    titre: "Quatre lignes : deux joueurs règlent chacune"
+    quand: "Après d'autres coups sur les tanks"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 30.5, y1: 10.9, x2: 30.5, y2: 89.1, largeur: 23.4}
+        - {forme: bande, x1: 69.5, y1: 10.9, x2: 69.5, y2: 89.1, largeur: 23.4}
+        - {forme: bande, x1: 10.9, y1: 30.5, x2: 89.1, y2: 30.5, largeur: 23.4}
+        - {forme: bande, x1: 10.9, y1: 69.5, x2: 89.1, y2: 69.5, largeur: 23.4}
+      objets:
+        - {x: 30.5, y: 7.0, etiquette: "1"}
+        - {x: 93.0, y: 30.5, etiquette: "2"}
+        - {x: 69.5, y: 91.0, etiquette: "3"}
+        - {x: 7.0, y: 69.5, etiquette: "4"}
+      roles: {dps: [[14.8, 14.8], [50.0, 14.8], [85.2, 14.8], [85.2, 50.0], [85.2, 85.2], [50.0, 85.2], [14.8, 85.2], [14.8, 50.0]]}
+    consignes:
+      tous: {long: "Avec Déploiement, un triangle apparaît sur chaque bord, relié à deux joueurs, et tirera une large ligne droit devant lui. Il se place à mi-chemin entre ses deux joueurs. L'un va au milieu de ce bord, l'autre au coin, toujours dans le même sens pour les quatre triangles : convenez du sens avant le combat (les guides en donnent deux). Ne croisez pas vos liens. Ainsi, les coins, les milieux et le centre sont épargnés. En même temps, Rayon atomique (Atomic Ray) met un immense cercle sur chacun, mortel si deux se touchent : ces huit places suffisent à les écarter.", court: "Un au milieu du bord, l'autre au coin"}
+
+  extreme-autorite:
+    titre: "Tous ensemble, le long du bord nord"
+    quand: "Juste après les triangles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cercle, x: 18.8, y: 16.8, r: 15.6}
+        - {forme: cercle, x: 32.4, y: 16.8, r: 15.6}
+      surs:
+        - {x: 83.2, y: 16.8, r: 5.5}
+      fleches: [[42.2, 16.8, 75.4, 16.8]]
+    consignes:
+      tank: {long: "Autorité absolue (Absolute Authority) pose quatre fois de grands ronds sous des joueurs. Serrez-vous tous dans un coin nord, puis glissez ensemble le long du bord nord à chaque rond, jusqu'à l'autre coin. Là, restez collés : quatre joueurs d'un même rôle explosent, un autre a un cercle à partager, puis les triangles rouges demandent d'être à deux ou plus. Lancez vos protections de groupe. D'autres équipes envoient les quatre marqués aux coins : demandez avant.", court: "Serrés, du coin au coin ; protections"}
+      soin: {long: "Autorité absolue (Absolute Authority) pose quatre fois de grands ronds sous des joueurs. Serrez-vous tous dans un coin nord, puis glissez ensemble le long du bord nord à chaque rond, jusqu'à l'autre coin. Là, restez collés : quatre joueurs d'un même rôle explosent, un autre a un cercle à partager, puis les triangles rouges demandent d'être à deux ou plus. C'est le moment de vos gros soins. D'autres équipes envoient les quatre marqués aux coins : demandez avant.", court: "Serrés, du coin au coin ; gros soins"}
+      dps: {long: "Autorité absolue (Absolute Authority) pose quatre fois de grands ronds sous des joueurs. Serrez-vous tous dans un coin nord, puis glissez ensemble le long du bord nord à chaque rond, jusqu'à l'autre coin. Là, restez collés : quatre joueurs d'un même rôle explosent, un autre a un cercle à partager, puis les triangles rouges demandent d'être à deux ou plus. D'autres équipes envoient les quatre marqués aux coins : demandez avant.", court: "Serrés, d'un coin nord à l'autre"}
+
+  extreme-recul:
+    titre: "Un souffle part du nord"
+    quand: "À la fin d'Autorité absolue"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      fleches: [[26.6, 16.8, 26.6, 73.4], [50.0, 22.7, 50.0, 79.3], [73.4, 16.8, 73.4, 73.4]]
+    consignes:
+      tous: {long: "Dès que les triangles rouges ont disparu, lancez Portée de bras (Arm's Length) ou Stoïcisme (Surecast) : un souffle part du nord et projette tout le monde vers le sud, sur presque toute la longueur de l'arène. Pas trop tôt, car l'effet doit durer jusqu'au souffle. Un guide dit qu'on peut aussi se coller au bord nord. Puis l'arène change pour la troisième fois.", court: "Anti-recul après les triangles"}
+
+  extreme-ponts:
+    titre: "Bougez à la fin, puis un seul joueur par pont"
+    quand: "Troisième arène : la glace"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 14.8, y1: 10.9, x2: 14.8, y2: 89.1, largeur: 7.8}
+        - {forme: bande, x1: 85.2, y1: 10.9, x2: 85.2, y2: 89.1, largeur: 7.8}
+        - {forme: bande, x1: 50.0, y1: 69.5, x2: 50.0, y2: 89.1, largeur: 62.5}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 30.5, largeur: 7.8}
+        - {forme: bande, x1: 40.2, y1: 10.9, x2: 40.2, y2: 38.3, largeur: 11.7}
+        - {forme: bande, x1: 40.2, y1: 46.1, x2: 40.2, y2: 53.9, largeur: 11.7}
+        - {forme: bande, x1: 40.2, y1: 61.7, x2: 40.2, y2: 69.5, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 38.3, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 46.1, x2: 59.8, y2: 53.9, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 61.7, x2: 59.8, y2: 69.5, largeur: 11.7}
+      objets:
+        - {x: 40.2, y: 42.2, etiquette: "pont"}
+        - {x: 59.8, y: 42.2, etiquette: "pont"}
+        - {x: 40.2, y: 57.8, etiquette: "pont"}
+        - {x: 59.8, y: 57.8, etiquette: "pont"}
+      roles: {dps: [[50.0, 34.4], [50.0, 40.2]], tank: [[50.0, 48.0]], soin: [[50.0, 55.9]]}
+    consignes:
+      tous: {long: "L'arène devient deux longues bandes et un couloir étroit au milieu, où tout le monde commence. Loi de la glace (Laws of Ice) affiche un compte à rebours et donne Réfrigération (Freezing Up) : soyez en mouvement quand il se termine, sinon vous gelez sur place. Quatre ponts de glace relient alors le couloir aux deux bandes. Chacun ne porte qu'un joueur à la fois : à deux, il casse et vous tombez. Laissez toujours passer celui qui est le plus près, puis traversez.", court: "Bougez ; un seul joueur par pont"}
+
+  extreme-glacons:
+    titre: "Étirez votre lien vers la bande opposée"
+    quand: "Juste après la formation des ponts"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 14.8, y1: 10.9, x2: 14.8, y2: 89.1, largeur: 7.8}
+        - {forme: bande, x1: 85.2, y1: 10.9, x2: 85.2, y2: 89.1, largeur: 7.8}
+        - {forme: bande, x1: 50.0, y1: 69.5, x2: 50.0, y2: 89.1, largeur: 62.5}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 30.5, largeur: 7.8}
+        - {forme: bande, x1: 40.2, y1: 10.9, x2: 40.2, y2: 38.3, largeur: 11.7}
+        - {forme: bande, x1: 40.2, y1: 46.1, x2: 40.2, y2: 53.9, largeur: 11.7}
+        - {forme: bande, x1: 40.2, y1: 61.7, x2: 40.2, y2: 69.5, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 38.3, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 46.1, x2: 59.8, y2: 53.9, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 61.7, x2: 59.8, y2: 69.5, largeur: 11.7}
+      objets:
+        - {x: 30.5, y: 73.4, etiquette: "1"}
+        - {x: 41.2, y: 73.4, etiquette: "2"}
+        - {x: 58.8, y: 73.4, etiquette: "3"}
+        - {x: 69.5, y: 73.4, etiquette: "4"}
+        - {x: 13.9, y: 42.2, etiquette: "5"}
+        - {x: 13.9, y: 59.8, etiquette: "6"}
+        - {x: 86.1, y: 42.2, etiquette: "7"}
+        - {x: 86.1, y: 59.8, etiquette: "8"}
+      fleches: [[30.5, 69.5, 69.5, 16.8], [41.2, 69.5, 78.3, 16.8], [58.8, 69.5, 21.7, 16.8], [69.5, 69.5, 30.5, 16.8]]
+    consignes:
+      tous: {long: "Ruée (Rush) fait pousser huit glaçons : quatre au sud, puis deux à l'ouest et deux à l'est. Le groupe du sud se relie aux quatre joueurs d'un rôle, l'autre groupe à l'autre rôle. Éloignez-vous le plus possible de votre glaçon, sinon le choc vous jette dehors. Glaçon de la moitié ouest : bande est ; glaçon de la moitié est : bande ouest. Pont nord pour les deux glaçons extérieurs du sud et pour les glaçons nord des côtés ; pont sud pour les autres. Ne restez pas devant un glaçon : il tire une ligne mortelle. Le schéma montre les quatre liens du sud.", court: "Loin du glaçon, côté opposé"}
+
+  extreme-retour:
+    titre: "Revenez au milieu pour les deux moitiés"
+    quand: "Dès que les glaçons ont tiré"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 14.8, y1: 10.9, x2: 14.8, y2: 89.1, largeur: 7.8}
+        - {forme: bande, x1: 85.2, y1: 10.9, x2: 85.2, y2: 89.1, largeur: 7.8}
+        - {forme: bande, x1: 50.0, y1: 69.5, x2: 50.0, y2: 89.1, largeur: 62.5}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 30.5, largeur: 7.8}
+        - {forme: bande, x1: 40.2, y1: 10.9, x2: 40.2, y2: 38.3, largeur: 11.7}
+        - {forme: bande, x1: 40.2, y1: 46.1, x2: 40.2, y2: 53.9, largeur: 11.7}
+        - {forme: bande, x1: 40.2, y1: 61.7, x2: 40.2, y2: 69.5, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 10.9, x2: 59.8, y2: 38.3, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 46.1, x2: 59.8, y2: 53.9, largeur: 11.7}
+        - {forme: bande, x1: 59.8, y1: 61.7, x2: 59.8, y2: 69.5, largeur: 11.7}
+      fleches: [[26.6, 42.2, 48.0, 42.2], [26.6, 57.8, 48.0, 57.8], [73.4, 42.2, 52.0, 42.2], [73.4, 57.8, 52.0, 57.8]]
+    consignes:
+      tous: {long: "Force légitime (Legitimate Force) frappe encore une moitié, puis l'autre : il faut être revenu dans le couloir du milieu. Reprenez le même pont, toujours un par un. Le rôle parti en second revient d'abord, le rôle parti en premier ensuite. Si le pont n'est pas libre, attendez : d'après un guide, mieux vaut encaisser un coup que casser le pont. Loi de la glace (Laws of Ice) revient aussitôt : soyez de nouveau en mouvement à la fin du compte à rebours. Elle répare aussi les ponts cassés.", court: "Même pont, un par un ; puis bougez"}
+
+  extreme-orage:
+    titre: "Deux liens à emmener dehors, quatre fois"
+    quand: "Juste après la seconde mise en mouvement"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cercle, x: 20.7, y: 13.9, r: 31.2}
+        - {forme: cercle, x: 79.3, y: 13.9, r: 31.2}
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 73.4, largeur: 15.6}
+      objets:
+        - {x: 20.7, y: 13.9, etiquette: "lien"}
+        - {x: 79.3, y: 13.9, etiquette: "lien"}
+      roles: {tank: [[47.1, 52.0]], soin: [[52.9, 55.9], [47.1, 58.8]], dps: [[52.9, 62.7], [47.1, 66.6]]}
+    consignes:
+      tank: {long: "Orage morne (Drear Rising) relie deux joueurs à une énorme explosion et tire une ligne à partager sur le groupe, quatre fois de suite. Les deux reliés traversent les ponts et vont au bout nord des bandes, un à l'ouest, un à l'est. L'explosion rend la suivante mortelle pour eux. Le plan courant : les DPS de mêlée prennent les premiers liens, les deux tanks prennent les deuxièmes, puis gardent les deux derniers sous invulnérabilité, lancée pendant la troisième ligne.", court: "2es liens, puis invulnérables"}
+      soin: {long: "Orage morne (Drear Rising) relie deux joueurs à une énorme explosion et tire une ligne à partager sur le groupe, quatre fois de suite. Les deux reliés vont au bout nord des bandes, un de chaque côté. Restez au sud du couloir avec le groupe pour partager la ligne : la première vise un soigneur, les suivantes un joueur qui vient de porter un lien. Le plan courant : les DPS de mêlée prennent les premiers liens, les tanks tous les autres.", court: "Au sud du couloir : partagez la ligne"}
+      dps: {long: "Orage morne (Drear Rising) relie deux joueurs à une énorme explosion et tire une ligne à partager sur le groupe, quatre fois de suite. Le plan courant : les deux DPS de mêlée se placent devant, prennent les premiers liens et courent au bout nord des bandes, un à l'ouest, un à l'est. Les tanks prennent tous les suivants. Les autres DPS restent au sud du couloir et partagent la ligne. D'autres équipes font tourner les quatre rôles.", court: "Mêlée : 1ers liens ; sinon : partage"}
+
+  extreme-seuil:
+    titre: "Videz la jauge avant la grande attaque"
+    quand: "Une fois l'arène redevenue entière"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    consignes:
+      tank: {long: "Plus rien de nouveau : deux coups sur les tanks, des dégâts sur tout le groupe et deux moitiés à éviter. Puis le boss lance une longue attaque. Si ses PV sont alors presque à zéro (0,1 %), elle blesse seulement tout le groupe et la seconde partie commence ; sinon, c'est l'échec. Gardez une protection de groupe pour ce moment.", court: "PV à 0,1 % avant la fin ; protection"}
+      soin: {long: "Plus rien de nouveau : deux coups sur les tanks, des dégâts sur tout le groupe et deux moitiés à éviter. Puis le boss lance une longue attaque. Si ses PV sont alors presque à zéro (0,1 %), elle blesse seulement tout le groupe et la seconde partie commence ; sinon, c'est l'échec. Gardez un soin de groupe pour ce moment.", court: "PV à 0,1 % avant la fin ; soin"}
+      dps: {long: "Plus rien de nouveau : deux coups sur les tanks, des dégâts sur tout le groupe et deux moitiés à éviter. Puis le boss lance une longue attaque. Si ses PV sont alors presque à zéro (0,1 %), elle blesse seulement tout le groupe et la seconde partie commence ; sinon, c'est l'échec. Frappez sans vous arrêter.", court: "PV à 0,1 % avant la fin"}
+
+  extreme-transfert:
+    titre: "Devinez la prochaine arène, puis écartez-vous"
+    quand: "Au début de la seconde partie, deux fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      roles: {tank: [[33.2, 24.0], [66.8, 24.0]], soin: [[41.6, 38.9], [58.4, 38.9]], dps: [[33.8, 45.7], [66.2, 45.7], [27.3, 53.1], [72.7, 53.1]]}
+    consignes:
+      tous: {long: "Transfert radical (Radical Shift) montre deux des trois arènes déjà vues, l'une à l'ouest, l'autre à l'est, et dessine leurs contours au sol. Regardez tourner le décor derrière le boss. Dans le sens des aiguilles d'une montre : l'arène de l'est arrive. Dans l'autre sens : celle de l'ouest. Tenez-vous dans ses contours, sinon vous tombez. Chacun porte aussi un cercle, mortel si deux se touchent. Les huit places du schéma tiennent dans les trois arènes : tanks devant, puis soigneurs, mêlée et distance. Tout cela arrive deux fois de suite et frappe très fort : soins et protections.", court: "Bons contours, chacun à sa place"}
+
+  extreme-explosions:
+    titre: "Entrez là où ça vient d'exploser"
+    quand: "Une fois l'arène redevenue entière"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: cercle, x: 15.8, y: 15.8, r: 11.7}
+        - {forme: cercle, x: 50.0, y: 15.8, r: 11.7}
+        - {forme: cercle, x: 84.2, y: 15.8, r: 11.7}
+      objets:
+        - {x: 32.8, y: 42.2, etiquette: "ensuite"}
+        - {x: 67.2, y: 42.2, etiquette: "ensuite"}
+      fleches: [[33.4, 16.8, 45.1, 20.7], [50.0, 26.6, 50.0, 53.9]]
+      roles: {dps: [[33.4, 16.8]]}
+    consignes:
+      tous: {long: "Distortion dimensionnelle (Dimensional Distortion) fait avancer des explosions depuis le nord, en rangées décalées. Placez-vous au nord, juste à côté de l'une des premières. Dès qu'elle a explosé, entrez à sa place, puis suivez-la vers le milieu. Partez ensuite au sud : toute la moitié nord va être frappée.", court: "À côté, puis dedans, puis au sud"}
+
+  extreme-tours-tanks:
+    titre: "Une tour par tank, puis seize coups"
+    quand: "Juste après les explosions"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    schema:
+      boss: {x: 50.0, y: 6.1}
+      dangers:
+        - {forme: bande, x1: 50.0, y1: 10.9, x2: 50.0, y2: 50.0, largeur: 78.1}
+        - {forme: cercle, x: 30.5, y: 65.6, r: 7.8}
+        - {forme: cercle, x: 69.5, y: 65.6, r: 7.8}
+      roles: {tank: [[30.5, 65.6], [69.5, 65.6]], soin: [[46.1, 65.6], [53.9, 65.6]], dps: [[46.1, 73.4], [53.9, 73.4], [46.1, 81.2], [53.9, 81.2]]}
+    consignes:
+      tank: {long: "Toute la moitié nord de l'arène est frappée, et deux tours apparaissent au sud. Entrez chacun dans la vôtre, un à l'ouest, un à l'est, avec une action qui réduit les dégâts : elles frappent l'une après l'autre. Huit vagues blessent ensuite tout le groupe, puis huit coups en ligne sont à partager tous ensemble, serrés devant le boss. Étalez vos protections de groupe.", court: "Votre tour, puis serrés pour la ligne"}
+      soin: {long: "Toute la moitié nord de l'arène est frappée : restez au sud, hors des deux tours, réservées aux tanks. Huit vagues blessent ensuite tout le groupe, puis huit coups en ligne sont à partager tous ensemble, serrés devant le boss. C'est le passage le plus lourd : étalez vos soins et vos boucliers.", court: "Au sud, hors des tours ; gros soins"}
+      dps: {long: "Toute la moitié nord de l'arène est frappée : restez au sud, hors des deux tours, réservées aux tanks. Huit vagues blessent ensuite tout le groupe, puis huit coups en ligne sont à partager tous ensemble, serrés devant le boss.", court: "Au sud, hors des tours, puis serrés"}
+
+  extreme-fin:
+    titre: "Deux changements d'arène, puis la fin"
+    quand: "Après les coups en ligne"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-100-patch-7-0.md#defi-niveau-100-patch-7-0-extreme"
+    consignes:
+      tous: {long: "Transfert radical (Radical Shift) revient deux fois, comme au début de cette partie : lisez le sens du décor, tenez-vous dans les bons contours, écartez-vous. L'arène redevient ensuite entière et le boss lance sa dernière attaque. Il doit être vaincu avant la fin de l'incantation, sinon c'est l'échec.", court: "2 arènes, puis tout donner"}
