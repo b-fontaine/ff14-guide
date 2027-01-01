@@ -1,0 +1,607 @@
+# Alexander - Le Poignet du Fils (Alexander - The Cuff of the Son) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-alexander-poignet-du-fils.md (poignet-fils-noms, -deblocage, -patchs, -salles, -normal, -sadique).
+# Deux cartes (2048 × 2048, SizeFactor 200) : d2a6/01, la coursive d'entretien (carte que le jeu donne à la mission), et
+# d2a6/02, les cinq hangars d'armement HA-66 à HA-70, qui porte le trajet et les quatre boss.
+# Salles : le Tourbillonneur est situé par ses coordonnées sur le Console Games Wiki (11.2, 7.6), dans le HA-70 ; les trois
+# autres sont déduits de l'ordre des combats et de l'ordre des salles, du sud au nord ([?]).
+# Schémas : indicatifs, en % du recadrage (cote 8 : 1 mètre du jeu vaut environ 1,2 %). Rayons et largeurs tirés de la
+# feuille Action, sauf le cercle de n-foreuse, choisi pour l'exemple ; places des mines, des répliques, des flaques et des joueurs choisies pour l'exemple, sauf les places
+# ouest, est et centre de s-compression et s-terre-feu, conseillées par le Console Games Wiki.
+slug: alexander-poignet-du-fils
+type: raid
+patch: "7.58"
+maj: 2026-12-31
+brouillon: true
+
+difficultes:
+  normal:
+    mission: 137
+    carte: "d2a6/02"
+    deblocage:
+      - texte: "Il faut d'abord avoir fini le combat précédent, Le Poing du Fils, et sa quête, « Le petit monde de Roundrox » (Rearmed)."
+        fiab: V
+        source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-deblocage"
+      - {quete: 67786}
+    trajet: &trajet
+      points:
+        - [50.0, 58.5]   # 0 hangar HA-66
+        - [50.0, 52.9]   # 1 hangar HA-67
+        - [50.0, 46.7]   # 2 hangar HA-68
+        - [50.0, 40.4]   # 3 hangar HA-69
+        - [50.0, 34.2]   # 4 hangar HA-70
+      consignes:
+        tous: "Après la coursive d'entretien, qui a sa propre carte, les hangars se suivent en ligne droite, du sud au nord. Les quatre boss se battent l'un après l'autre, dans cet ordre : le Fracasseur, le Bagarreur, l'Arnaqueur, le Tourbillonneur."
+      fiab: "?"   # l'ordre des boss est recoupé ; leur place dans les hangars est déduite, sauf celle du dernier
+      source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-salles"
+    boss:
+      - id: coursive
+        passage: true
+        nom: {fr: "la coursive d'entretien", en: "Serviceway #763"}
+        salle: {x: 51.5, y: 56.3, cote: 9, carte: "d2a6/01"}
+        phases: [n-coursive]
+      - id: fracasseur
+        nom: {fr: "Fracasseur", en: "Blaster"}
+        salle: &salle-fracasseur {x: 50.0, y: 52.9, cote: 8}
+        point: 1
+        phases: [n-mines, n-repliques, n-explosion]
+      - id: bagarreur
+        nom: {fr: "Bagarreur", en: "Brawler"}
+        salle: &salle-bagarreur {x: 50.0, y: 46.7, cote: 8}
+        point: 2
+        phases: [n-tir, n-laser, n-double-laser, n-foreuse]
+      - id: arnaqueur
+        nom: {fr: "Arnaqueur", en: "Swindler"}
+        salle: &salle-arnaqueur {x: 50.0, y: 40.4, cote: 8}
+        point: 3
+        phases: [n-denivellation, n-biomath, n-compte]
+      - id: tourbillonneur
+        nom: {fr: "Tourbillonneur", en: "Vortexer"}
+        salle: &salle-tourbillonneur {x: 50.0, y: 34.2, cote: 8}
+        point: 4
+        phases: [n-force-brute, n-compression, n-terre-cyclone, n-glace, n-ultraflash]
+
+  sadique:
+    mission: 148
+    carte: "d2a6/02"
+    deblocage:
+      - texte: "La quête demande d'avoir fini « Une question de temps » (A Gob in the Machine), dernière quête de la suite du Fils en normal : les quatre combats normaux passent donc avant."
+        fiab: V
+        source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-deblocage"
+      - {quete: 67790}
+      - texte: "Cette quête ouvre aussi Le Poignet du Fils en sadique, pas seulement Le Poing."
+        fiab: V
+        source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-deblocage"
+      - texte: "Depuis le patch 3.4, les combats sadiques du Fils n'ont plus d'ordre imposé : on peut commencer par celui qu'on veut."
+        fiab: O
+        source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-deblocage"
+    trajet: *trajet
+    boss:
+      - id: fracasseur
+        nom: {fr: "Fracasseur", en: "Blaster"}
+        salle: *salle-fracasseur
+        point: 1
+        parties:
+          - titre: "À savoir avant de commencer"
+            phases: [s-limite]
+          - titre: "Le combat"
+            phases: [s-poing, s-explosion, s-mines, s-charge, s-cinq-repliques, s-liens]
+      - id: bagarreur
+        nom: {fr: "Bagarreur", en: "Brawler"}
+        salle: *salle-bagarreur
+        point: 2
+        parties:
+          - titre: "Première phase : les armes aux bras"
+            phases: [s-tir, s-laser, s-double-laser, s-foreuse, s-double-foreuse, s-chakrams]
+          - titre: "Seconde phase : les orbes de plasma"
+            phases: [s-orbes, s-orbes-geants]
+      - id: arnaqueur
+        nom: {fr: "Arnaqueur", en: "Swindler"}
+        salle: *salle-arnaqueur
+        point: 3
+        phases: [s-denivellation, s-compte, s-biomath, s-gobelins, s-canonniers]
+      - id: tourbillonneur
+        nom: {fr: "Tourbillonneur", en: "Vortexer"}
+        salle: *salle-tourbillonneur
+        point: 4
+        phases: [s-force-brute, s-compression, s-terre-feu, s-glace, s-eau-2, s-cyclone, s-ultraflash]
+
+phases:
+  # ================================================================ normal
+  n-coursive:
+    titre: "Les ennemis avant les boss"
+    quand: "Dès l'entrée"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tous: {long: "Deux groupes d'ennemis barrent le chemin avant le premier boss. Il faut les vaincre tous pour avancer.", court: "Deux groupes d'ennemis à vaincre"}
+
+  # --- Fracasseur
+  n-mines:
+    titre: "Les mines"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 37, y: 42, r: 6}
+        - {forme: cercle, x: 63, y: 40, r: 6}
+        - {forme: cercle, x: 56, y: 66, r: 6}
+      roles: {tank: [[45, 57]], soin: [[40, 62]], dps: [[36, 55], [44, 66]]}
+    consignes:
+      tank: {long: "Missiles balistiques (Ballistic Missile) : des cercles apparaissent au sol, puis une mine reste à chaque endroit. N'y entrez pas : une mine blesse aussi ceux qui sont autour, repousse et peut paralyser. Si elles tombent près du boss, déplacez-le pour que tout le monde puisse le frapper sans marcher dessus.", court: "Écartez le boss des mines"}
+      soin: {long: "Missiles balistiques (Ballistic Missile) : des cercles apparaissent au sol, puis une mine reste à chaque endroit. Ne marchez pas dessus : une mine blesse aussi ceux qui sont autour, repousse et peut poser Paralysie (Paralysis).", court: "Ne marchez pas sur les mines"}
+      dps: {long: "Missiles balistiques (Ballistic Missile) : des cercles apparaissent au sol, puis une mine reste à chaque endroit. Ne marchez pas dessus : une mine blesse aussi ceux qui sont autour, repousse et peut poser Paralysie (Paralysis).", court: "Ne marchez pas sur les mines"}
+
+  n-repliques:
+    titre: "Les quatre répliques qui chargent"
+    quand: "Quand quatre joueurs sont marqués"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 30, y1: 40, x2: 73, y2: 40, largeur: 6}
+        - {forme: bande, x1: 62, y1: 29, x2: 62, y2: 72, largeur: 6}
+        - {forme: bande, x1: 70, y1: 62, x2: 27, y2: 62, largeur: 6}
+        - {forme: bande, x1: 38, y1: 71, x2: 38, y2: 28, largeur: 6}
+      objets:
+        - {x: 30, y: 40, etiquette: "réplique"}
+        - {x: 62, y: 29, etiquette: "réplique"}
+        - {x: 70, y: 62, etiquette: "réplique"}
+        - {x: 38, y: 71, etiquette: "réplique"}
+      surs: [{x: 30, y: 51, r: 5}, {x: 70, y: 51, r: 5}]
+      roles: {tank: [[50, 56]], soin: [[30, 51]], dps: [[70, 51]]}
+    consignes:
+      tous: {long: "Quatre joueurs sont marqués et une réplique du Fracasseur (Blaster mirage) tombe sur chacun : écartez-vous les uns des autres pour ne pas cumuler les dégâts. Regardez ensuite dans quel sens chaque réplique est tournée : un instant plus tard, elle fonce tout droit devant elle (Super charge, Supercharge). Ne restez devant aucune.", court: "Écartés, puis pas devant une réplique"}
+
+  n-explosion:
+    titre: "Les coups qu'on ne peut pas éviter"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tank: {long: "Force brute (Brute Force) frappe fort le tank qui tient le boss, sans prévenir. Explosion mentale (Mind Blast) blesse tout le groupe : personne ne peut l'éviter. Pas besoin d'échanger le boss entre tanks ici.", court: "Coup fort sur vous, sans échange"}
+      soin: {long: "Explosion mentale (Mind Blast) blesse tout le groupe, sans prévenir : soignez tout le monde. Force brute (Brute Force) frappe fort le tank.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Explosion mentale (Mind Blast) blesse tout le groupe : personne ne peut l'éviter, les soigneurs s'en occupent.", court: "Dégâts sur tous, inévitables"}
+
+  # --- Bagarreur
+  n-tir:
+    titre: "Les tirs sur le tank"
+    quand: "Tout le combat, entre deux changements d'arme"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tank: {long: "Tank principal (celui qui tient le boss) : tournez-le dos au groupe. Tir magique (Magicked Mark) vous frappe et ajoute un cumul de Vulnérabilité magique augmentée (Magic Vulnerability Up) : vous subissez de plus en plus de dégâts. Vers 3 cumuls, l'autre tank prend le boss avec Provocation (Provoke).", court: "Échange entre tanks vers 3 cumuls"}
+      soin: {long: "Placez-vous derrière le boss, avec le groupe. Tir magique (Magicked Mark) frappe le tank et le rend de plus en plus fragile : surveillez sa vie jusqu'à l'échange entre tanks.", court: "Derrière le boss ; surveillez le tank"}
+      dps: {long: "Placez-vous derrière le boss, avec le groupe, et regardez ses bras : l'arme qu'il y fixe annonce sa prochaine attaque.", court: "Derrière le boss ; regardez ses bras"}
+
+  n-laser:
+    titre: "Un seul canon : le tank encaisse seul"
+    quand: "Quand le boss a un canon à un bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 26, largeur: 10}
+      surs: [{x: 50, y: 62, r: 6}]
+      roles: {tank: [[50, 42]], soin: [[54, 63]], dps: [[46, 60], [50, 66]]}
+    consignes:
+      tank: {long: "Pulsoréacteur (Single Buster) : une ligne qui part vers vous et frappe fort. Encaissez-la seul, avec une réduction de dégâts, loin du groupe. Même l'action de votre job qui vous empêche de mourir ne vous sauverait pas d'un coup trop fort.", court: "Seul, avec une grosse défense"}
+      soin: {long: "Pulsoréacteur (Single Buster) : une ligne qui part vers le tank et le frappe fort. Restez derrière le boss, hors de la ligne, et soignez le tank.", court: "Hors de la ligne ; soignez le tank"}
+      dps: {long: "Pulsoréacteur (Single Buster) : une ligne qui part vers le tank. Restez derrière le boss, hors de la ligne.", court: "Restez derrière, hors de la ligne"}
+
+  n-double-laser:
+    titre: "Deux canons : tous ensemble"
+    quand: "Quand le boss a un canon à chaque bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 74, largeur: 19.5}
+      fleches: [[42, 42, 45, 58]]
+      roles: {tank: [[47, 61]], soin: [[53, 61]], dps: [[47, 67], [53, 67]]}
+    consignes:
+      tank: {long: "Double pulsoréacteur (Double Buster) : une large ligne qui part vers vous, à partager entre tous. Traversez le boss et rejoignez le groupe derrière lui : il se tourne vers vous et tout le monde encaisse ensemble.", court: "Rejoignez le groupe derrière le boss"}
+      soin: {long: "Double pulsoréacteur (Double Buster) : une large ligne à partager. Restez groupés derrière le boss : le tank vous rejoint et vous encaissez tous ensemble. Soignez aussitôt après.", court: "Restez groupés, puis soignez"}
+      dps: {long: "Double pulsoréacteur (Double Buster) : une large ligne à partager. Restez groupés derrière le boss : le tank vous rejoint et vous encaissez tous ensemble. Ne fuyez pas.", court: "Restez groupés avec le tank"}
+
+  n-foreuse:
+    titre: "Une foreuse : éloignez-vous"
+    quand: "Quand le boss a une foreuse à un bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11}
+      fleches: [[43, 57, 36, 65], [57, 57, 64, 65], [50, 60, 50, 69]]
+      roles: {tank: [[50, 42], [70, 50]], soin: [[50, 71]], dps: [[34, 66], [66, 66]]}
+    consignes:
+      tank: {long: "Roquette-foreuse (Rocket Drill) : une attaque sur un joueur au hasard, d'autant plus forte qu'il est près du boss. Tank principal (celui qui tient le boss) : gardez-le en place pendant que les autres s'éloignent. Second tank : éloignez-vous comme les autres.", court: "Principal : sur place ; 2e tank : loin"}
+      soin: {long: "Roquette-foreuse (Rocket Drill) : une attaque sur un joueur au hasard, d'autant plus forte qu'il est près du boss. Dès que vous voyez la foreuse, éloignez-vous.", court: "Foreuse : loin du boss"}
+      dps: {long: "Roquette-foreuse (Rocket Drill) : une attaque sur un joueur au hasard, d'autant plus forte qu'il est près du boss. Dès que vous voyez la foreuse, éloignez-vous, même au corps à corps.", court: "Foreuse : loin du boss"}
+
+  # --- Arnaqueur
+  n-denivellation:
+    titre: "Rouge en haut, violet en bas"
+    quand: "Quand le boss prépare Dénivellation"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tous: {long: "Dénivellation (Height) : le sol se divise en cases hautes, qui brillent en rouge, et en cases basses. Chacun reçoit une icône : rouge (Calcul de dénivelé 1, Low Arithmeticks), montez sur une case haute ; violette (Calcul de dénivelé 2, High Arithmeticks), descendez sur une case basse. Regardez votre icône à vous, ne suivez pas les autres. Une erreur blesse et vous rend plus fragile.", court: "Icône rouge : en haut ; violette : bas"}
+
+  n-biomath:
+    titre: "Les dégâts qui suivent"
+    quand: "Après chaque Dénivellation"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tank: {long: "Biomathématiques (Bio-arithmeticks) blesse tout le groupe, et bien plus ceux qui se sont trompés de case. Tir magique (Magicked Mark) vous frappe aussi de temps en temps. Pas d'échange entre tanks, sauf si vous vous êtes trompé de case.", court: "Dégâts sur tous ; pas d'échange"}
+      soin: {long: "Biomathématiques (Bio-arithmeticks) blesse tout le groupe, et bien plus ceux qui se sont trompés de case : soignez-les en premier. Tir magique (Magicked Mark) frappe aussi le tank.", court: "Soignez d'abord ceux qui ont raté"}
+      dps: {long: "Biomathématiques (Bio-arithmeticks) blesse tout le groupe, et bien plus ceux qui se sont trompés de case. On ne peut pas l'éviter.", court: "Dégâts sur tous, inévitables"}
+
+  n-compte:
+    titre: "Compter les orbes"
+    quand: "Quand un cercle entoure un joueur"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tous: {long: "Compte (Enumeration) : un cercle suit un joueur, avec des orbes au-dessus de sa tête. Il faut autant de joueurs dans le cercle que d'orbes, le joueur visé compris. Si le compte est bon, les dégâts sont faibles ou nuls. S'il y a trop de monde dans le cercle, sortez-en.", court: "Autant de joueurs que d'orbes"}
+
+  # --- Tourbillonneur
+  n-force-brute:
+    titre: "Les coups sur le tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tank: {long: "Force brute (Brute Force) vous frappe fort, sans prévenir, et ajoute un cumul de Vulnérabilité physique augmentée (Physical Vulnerability Up). À 2 ou 3 cumuls, l'autre tank prend le boss avec Provocation (Provoke).", court: "Échange entre tanks à 2 ou 3 cumuls"}
+      soin: {long: "Force brute (Brute Force) frappe fort le tank, sans prévenir, et le rend de plus en plus fragile : gardez sa vie haute jusqu'à l'échange entre tanks.", court: "Gardez la vie du tank haute"}
+      dps: {long: "Force brute (Brute Force) frappe fort le tank. Les tanks s'échangent le boss : laissez-les faire et continuez à frapper.", court: "Coups sur le tank : frappez le boss"}
+
+  n-compression:
+    titre: "Le joueur qui porte l'eau"
+    quand: "Après Grippage élémentaire"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    consignes:
+      tous: {long: "Grippage élémentaire (Elemental Jammer) entoure un joueur de bleu : c'est Compression aqueuse (Compressed Water). Une vingtaine de secondes plus tard, un jaillissement d'eau (waterspout) apparaît là où il se tient. Si c'est vous, posez-le à l'écart, sans aller tout au bord : il servira d'abri à tout le groupe.", court: "Marqué : posez l'eau à l'écart"}
+
+  n-terre-cyclone:
+    titre: "Les flaques, puis le repoussement"
+    quand: "Pendant que l'eau se prépare"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 35, y: 40, r: 6}
+        - {forme: cercle, x: 32, y: 51, r: 6}
+        - {forme: cercle, x: 65, y: 38, r: 6}
+        - {forme: cercle, x: 69, y: 49, r: 6}
+      fleches: [[50, 58, 50, 72]]
+      roles: {tank: [[46, 55]], soin: [[54, 56]], dps: [[48, 59], [53, 61]]}
+    consignes:
+      tous: {long: "Missile de terre (Earth Missile) : des cercles apparaissent sous des joueurs et laissent des flaques qui blessent et ralentissent : sortez-en. Puis Super cyclone (Super Cyclone) repousse tout le monde loin du boss. Avant, vérifiez qu'il n'y a pas de flaque derrière vous.", court: "Pas de flaque dans le dos"}
+
+  n-glace:
+    titre: "Geler l'eau"
+    quand: "Quand des joueurs sont marqués par la glace"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 63, y: 50, etiquette: "eau"}
+      dangers:
+        - {forme: cercle, x: 65, y: 44, r: 7.3}
+      fleches: [[58, 34, 63, 40]]
+      roles: {tank: [[44, 50]], soin: [[42, 58]], dps: [[65, 43], [40, 44]]}
+    consignes:
+      tous: {long: "Missile de glace (Ice Missile) : des joueurs reçoivent un cercle de glace. Si c'est vous, amenez-le de façon à toucher le jaillissement d'eau, puis sortez du sol gelé. Un seul suffit : l'eau devient un bloc de glace, l'abri du prochain coup.", court: "Marqué : votre glace sur l'eau"}
+
+  n-ultraflash:
+    titre: "Tous derrière la glace"
+    quand: "Quand le boss prépare Ultraflash"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 63, y: 50, etiquette: "glace"}
+      surs: [{x: 74, y: 50, r: 6}]
+      roles: {tank: [[71, 46]], soin: [[77, 47]], dps: [[71, 54], [77, 53]]}
+    consignes:
+      tous: {long: "Ultraflash (Ultra Flash) met K.-O. tous ceux que le boss voit. Courez derrière le bloc de glace, pour qu'il soit entre le boss et vous, et restez-y jusqu'à la fin de l'incantation. C'est l'attaque la plus dangereuse du raid.", court: "Cachez-vous derrière la glace"}
+
+  # ================================================================ sadique
+  s-limite:
+    titre: "Quatre boss, un seul chronomètre"
+    quand: "Dès le premier coup sur le Fracasseur"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Cette version est difficile : elle demande un groupe de 8 joueurs préparé, qui s'est réparti les rôles avant. Le groupe a une dizaine de minutes (10 min 30 s d'après un guide) pour vaincre les quatre boss, temps de marche compris : au-delà, tout le monde est vaincu. Si le groupe tombe, il recommence au premier boss.", court: "Une dizaine de minutes pour les 4"}
+
+  s-poing:
+    titre: "Les coups sur le tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Force brute (Brute Force) frappe fort le tank principal et ajoute un cumul de Vulnérabilité magique augmentée (Magic Vulnerability Up). Le second tank (celui qui ne tient pas le boss) ne le reprend pas : ces coups sont physiques, et il doit rester sans cumul pour la mine cachée.", court: "Pas d'échange contre ce boss"}
+      soin: {long: "Force brute (Brute Force) frappe fort le tank principal. Les tanks ne s'échangent pas le boss ici : soutenez toujours le même.", court: "Soutenez le même tank tout le combat"}
+      dps: {long: "Force brute (Brute Force) ne vise que le tank principal. Frappez le boss.", court: "Coups sur le tank : frappez le boss"}
+
+  s-explosion:
+    titre: "L'incantation à interrompre"
+    quand: "Quand le boss prépare Explosion mentale"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Explosion mentale (Mind Blast) blesse tout le groupe si elle va au bout. Contrairement au normal, on peut l'arrêter : un tank avec Interjection (Interject), par exemple. Décidez qui s'en charge avant le combat.", court: "Interrompez-la (Interjection)"}
+      soin: {long: "Explosion mentale (Mind Blast) blesse tout le groupe si personne ne l'interrompt : soyez prêts à soigner tout le monde.", court: "Ratée ? Soignez tout le groupe"}
+      dps: {long: "Explosion mentale (Mind Blast) blesse tout le groupe si elle va au bout. On peut l'arrêter : les DPS à distance physiques ont Écorche-tête (Head Graze). Décidez qui s'en charge avant le combat.", court: "Interrompez-la (Écorche-tête)"}
+
+  s-mines:
+    titre: "Les mines, dont une invisible"
+    quand: "À chaque Missiles balistiques"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 38, r: 6}
+        - {forme: cercle, x: 64, y: 40, r: 6}
+      objets:
+        - {x: 60, y: 65, etiquette: "bleue"}
+      fleches: [[53, 59, 58, 63]]
+      roles: {tank: [[45, 53], [60, 65]], soin: [[36, 58]], dps: [[41, 60], [34, 52]]}
+    consignes:
+      tank: {long: "Missiles balistiques (Ballistic Missile) : deux mines ordinaires et une mine bleue, qui devient invisible. Tank principal : écartez le boss des mines. Second tank : retenez la place de la bleue, attendez que les autres s'éloignent, puis marchez dessus avec une réduction de dégâts. Si personne ne la déclenche, tout le groupe est vaincu. Elle repousse : ne vous faites pas envoyer sur une autre mine.", court: "2e tank : déclenchez la mine bleue"}
+      soin: {long: "Missiles balistiques (Ballistic Missile) : deux mines ordinaires, à ne pas toucher, et une mine bleue qui devient invisible. Éloignez-vous de la bleue : le second tank la déclenche exprès. Soignez-le juste après.", court: "Loin de la bleue ; soignez le 2e tank"}
+      dps: {long: "Missiles balistiques (Ballistic Missile) : deux mines ordinaires, à ne pas toucher, et une mine bleue qui devient invisible. Éloignez-vous de la bleue : le second tank la déclenche exprès.", court: "Loin de la mine bleue"}
+
+  s-charge:
+    titre: "Les répliques qui chargent"
+    quand: "Quand quatre joueurs sont marqués, sans lien"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Quatre joueurs sont marqués : allez chacun vers un bord libre, une réplique du Fracasseur (Blaster mirage) vous tombe dessus. Chaque réplique se tourne ensuite vers un joueur au hasard et fonce tout droit (Super charge, Supercharge). Regardez où elles sont tournées et sortez de leurs lignes : le choc fait de gros dégâts et réduit les vôtres pendant une minute.", court: "Au bord, puis hors des lignes"}
+
+  s-cinq-repliques:
+    titre: "Cinq répliques à tuer"
+    quand: "À la moitié de la vie du boss, ou avant avec le temps"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Le boss disparaît ; quatre petites répliques et une grande préparent chacune une Explosion mentale (Mind Blast), impossible à interrompre. Aidez à les tuer : chacune qui aboutit blesse tout le groupe et peut réduire ses dégâts. Ensuite, le tank principal est marqué et le boss lui retombe dessus : écartez-vous du groupe.", court: "Tuez-les, puis écartez-vous (marqué)"}
+      soin: {long: "Le boss disparaît ; quatre petites répliques et une grande préparent chacune une Explosion mentale (Mind Blast), impossible à interrompre. Chacune qui aboutit blesse tout le groupe et peut réduire ses dégâts. Ensuite, le boss retombe sur le tank principal : éloignez-vous de lui.", court: "Soignez, puis loin du tank marqué"}
+      dps: {long: "Le boss disparaît ; quatre petites répliques et une grande préparent chacune une Explosion mentale (Mind Blast), impossible à interrompre. Tuez vite les quatre petites, puis la grande, au centre, plus résistante. Ensuite, le boss retombe sur le tank principal : éloignez-vous de lui.", court: "Les 4 petites, puis la grande"}
+
+  s-liens:
+    titre: "Les répliques reliées à un joueur"
+    quand: "Après les cinq répliques"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Quatre répliques tombent sur les joueurs marqués, puis chacune se relie à un joueur. Si un lien vous touche, regardez la pose de votre réplique. Bras levés (Missile aveuglant, Blinder) : tournez-lui le dos. Penchée en avant (Tacle puissant, Power Tackle) : faites-lui face. Vous évitez ainsi le plus gros des dégâts.", court: "Bras levés : dos ; penchée : face"}
+
+  # --- Bagarreur, sadique
+  s-tir:
+    titre: "L'échange entre tanks"
+    quand: "Tir magique, avant chaque changement d'arme"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Le tank sans Vulnérabilité magique augmentée (Magic Vulnerability Up), donc celui qui n'a pas tenu le Fracasseur, commence. Tir magique (Magicked Mark) en ajoute un cumul à chaque fois : échangez le boss à 2 cumuls, 3 au plus.", court: "Commencez sans cumul ; échange à 2"}
+      soin: {long: "Tir magique (Magicked Mark) frappe fort le tank et le rend de plus en plus fragile aux lasers. Gardez-le haut en vie jusqu'à l'échange.", court: "Gardez la vie du tank haute"}
+      dps: {long: "Après chaque Tir magique (Magicked Mark), le boss fixe une arme parmi quatre à ses bras, dans un ordre au hasard, chacune une fois avant de recommencer. Regardez ses bras.", court: "Regardez ses bras : quatre armes"}
+
+  s-laser:
+    titre: "Un canon : le tank seul"
+    quand: "Un canon à un bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Pulsoréacteur (Single Buster) : une ligne très puissante vers le tank principal. Encaissez-la seul, loin du groupe, avec une grosse réduction de dégâts : sans elle, le coup peut tuer.", court: "Seul, avec une grosse défense"}
+      soin: {long: "Pulsoréacteur (Single Buster) : une ligne très puissante vers le tank principal. Restez hors de la ligne et ayez un gros soin prêt.", court: "Gros soin prêt pour le tank"}
+      dps: {long: "Pulsoréacteur (Single Buster) : une ligne très puissante vers le tank principal. Restez derrière le boss.", court: "Restez derrière le boss"}
+
+  s-double-laser:
+    titre: "Deux canons : tous ensemble"
+    quand: "Un canon à chaque bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Double pulsoréacteur (Double Buster) : une large ligne à partager, dirigée vers le tank principal. Rejoignez le groupe derrière le boss. Un tank qui a déjà au moins 2 cumuls de Vulnérabilité magique augmentée reste en dehors.", court: "Avec le groupe, sauf si 2 cumuls"}
+      soin: {long: "Double pulsoréacteur (Double Buster) : une large ligne à partager. Groupez-vous derrière le boss avec le tank principal, puis soignez tout le monde.", court: "Groupés derrière, puis soignez"}
+      dps: {long: "Double pulsoréacteur (Double Buster) : une large ligne à partager. Groupez-vous derrière le boss avec le tank principal.", court: "Groupés derrière le boss"}
+
+  s-foreuse:
+    titre: "Une foreuse : loin du boss"
+    quand: "Une foreuse à un bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Roquette-foreuse (Rocket Drill) : une attaque sur un joueur au hasard, d'autant plus forte qu'il est près du boss. Éloignez-vous. Elle ne touche que ce joueur : vous pouvez rester côte à côte.", court: "Foreuse : loin du boss"}
+
+  s-double-foreuse:
+    titre: "Deux foreuses : le plus près et le plus loin"
+    quand: "Une foreuse à chaque bras"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 44, r: 11}
+        - {forme: cercle, x: 50, y: 72, r: 11}
+      roles: {tank: [[50, 44], [66, 48]], soin: [[34, 52]], dps: [[50, 72], [67, 56]]}
+    consignes:
+      tank: {long: "Écrasement foreuse double (Double Drill Crush) : un gros coup de zone sur le joueur le plus près du boss et sur le plus éloigné ; ceux qui sont autour sont repoussés et étourdis. Tank principal : soyez le plus près, sauf si vous avez au moins 2 cumuls de Vulnérabilité magique augmentée. Second tank : restez à mi-distance, avec les autres.", court: "Principal : au plus près ; 2e : à part"}
+      soin: {long: "Écrasement foreuse double (Double Drill Crush) : un gros coup de zone sur le joueur le plus près du boss et sur le plus éloigné. Tenez-vous à mi-distance, loin de ces deux joueurs.", court: "À mi-distance, loin des deux visés"}
+      dps: {long: "Écrasement foreuse double (Double Drill Crush) : un gros coup de zone sur le joueur le plus près du boss et sur le plus éloigné. Un DPS à distance choisi d'avance va au bord pour être le plus loin ; les autres restent à mi-distance, à l'écart de lui.", court: "Un DPS à distance au bord, seul"}
+
+  s-chakrams:
+    titre: "Les disques qui tournent"
+    quand: "Trois fois, dans la première minute et demie"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Des chakrams de vapeur (steam chakrams), de petits disques rouges, tournent autour de la salle et frappent juste sous eux. Ne vous laissez pas passer dessus : ils posent Paralysie (Paralysis) pour 30 secondes. Ils restent là pendant la seconde phase.", court: "Jamais sous un disque rouge"}
+
+  s-orbes:
+    titre: "Les petits et moyens orbes"
+    quand: "Quand le boss n'a presque plus de vie"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Le boss se met au centre et des orbes avancent vers lui. Les verts, de taille moyenne (plasma puissant γ, Power Plasma gamma), éclatent quand on les touche : c'est au tank sans Vulnérabilité magique augmentée d'aller dedans, à l'écart des autres, avec une réduction de dégâts. Le boss utilise encore ses quatre armes.", court: "Tank sans cumul : touchez les verts"}
+      soin: {long: "Le boss se met au centre et des orbes avancent vers lui. Chaque petit ou moyen orbe qui l'atteint blesse tout le groupe et réduit ses dégâts pendant une minute. Restez loin du tank qui fait éclater les verts. Le boss utilise encore ses quatre armes.", court: "Loin des orbes verts ; soignez"}
+      dps: {long: "Le boss se met au centre et des orbes avancent vers lui. Tuez les petits (plasma puissant α, Power Plasma alpha) avant qu'ils l'atteignent, sinon ils blessent tout le groupe et réduisent vos dégâts pendant une minute. Laissez les verts au tank. Le boss utilise encore ses quatre armes.", court: "Tuez les petits, pas les verts"}
+
+  s-orbes-geants:
+    titre: "Les deux orbes géants"
+    quand: "Deuxième vague d'orbes"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Deux orbes géants (plasma puissant β, Power Plasma beta), trop résistants pour être tués, vont exploser au centre. Ensemble, ils tuent le groupe : étourdissez l'un des deux, toujours le même, avec Coup bas (Low Blow), pour qu'il arrive plus tard.", court: "Étourdissez un seul des deux géants"}
+      soin: {long: "Deux orbes géants (plasma puissant β, Power Plasma beta) vont exploser au centre l'un après l'autre, si un tank en a retardé un. Remontez toute l'équipe entre les deux explosions.", court: "Soignez tous entre les deux"}
+      dps: {long: "Deux orbes géants (plasma puissant β, Power Plasma beta) vont exploser au centre : n'essayez pas de les tuer. Continuez sur les petits orbes. Quand le boss a utilisé sa dernière arme, il s'éteint et le chemin s'ouvre.", court: "Ignorez les géants, tuez les petits"}
+
+  # --- Arnaqueur, sadique
+  s-denivellation:
+    titre: "Rouge en haut, violet en bas"
+    quand: "Quand le boss prépare Dénivellation"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Dénivellation (Height) marche comme en normal : icône rouge (Calcul de dénivelé 1, Low Arithmeticks), case haute ; icône violette (Calcul de dénivelé 2, High Arithmeticks), case basse. Mais ici, une erreur met K.-O. Attendez que les cases aient fini de bouger avant de choisir.", court: "Rouge en haut, violet en bas, ou K.-O."}
+
+  s-compte:
+    titre: "Compter les orbes, en deux groupes"
+    quand: "Souvent en même temps que Dénivellation"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Compte (Enumeration) vise un tank et un soigneur ; il faut le nombre exact de joueurs, de 2 à 4, dans chaque cercle, sinon ceux qui y sont meurent. Les deux tanks restent avec les deux DPS au corps à corps. À 2 orbes : les deux tanks seuls. À 4 : tous les quatre. À 3 : décidez avant qui sort. Placez le boss à un croisement de cases.", court: "Tanks + corps à corps, au compte juste"}
+      soin: {long: "Compte (Enumeration) vise un tank et un soigneur ; il faut le nombre exact de joueurs, de 2 à 4, dans chaque cercle, sinon ceux qui y sont meurent. Les deux soigneurs restent avec les deux DPS à distance. À 2 orbes : les deux soigneurs seuls. À 4 : tous les quatre. À 3 : décidez avant qui sort.", court: "Soigneurs + distance, au compte juste"}
+      dps: {long: "Compte (Enumeration) : il faut le nombre exact de joueurs, de 2 à 4, dans chaque cercle, sinon ceux qui y sont meurent. Corps à corps avec les tanks, distance avec les soigneurs. À 2 orbes : sortez. À 4 : entrez. À 3 : décidez avant qui sort. Tenez-vous à la limite entre case haute et case basse.", court: "2 orbes : sortez ; 4 orbes : entrez"}
+
+  s-biomath:
+    titre: "Les dégâts réguliers"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Tir magique (Magicked Mark) frappe fort le tank principal, et plus encore quand des gobelins sont en vie. Gardez vos réductions de dégâts pour ce moment.", court: "Défenses quand des gobelins vivent"}
+      soin: {long: "Biomathématiques (Bio-arithmeticks) blesse tout le groupe : soignez aussitôt. Tir magique (Magicked Mark) frappe fort le tank principal, et plus encore quand des gobelins sont en vie.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Biomathématiques (Bio-arithmeticks) blesse tout le groupe : on ne peut pas l'éviter. Le boss frappe plus fort tant que des gobelins sont en vie : tuez-les d'abord.", court: "Dégâts sur tous ; gobelins d'abord"}
+
+  s-gobelins:
+    titre: "La vague de gobelins"
+    quand: "Première arrivée de renforts"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Une douzaine d'ennemis foncent sur le tank principal, et chaque gobelin en vie renforce le boss. Choisissez une méthode avant. Soit le tank principal utilise son invulnérabilité pendant qu'un DPS magique balaie tout avec la Transcendance (Limit Break). Soit le second tank emmène le boss de l'autre côté de la salle, loin des gobelins que Soutien énergétique (Auxiliary Power) renforcerait, et les deux tanks réduisent les dégâts.", court: "Encaissez fort ; méthode décidée avant"}
+      soin: {long: "Une douzaine d'ennemis arrivent et foncent sur le tank principal : gardez-le en vie. Chaque gobelin en vie renforce le boss, qui frappe alors bien plus fort.", court: "Gardez le tank principal en vie"}
+      dps: {long: "Une douzaine d'ennemis arrivent sur le tank principal. Étourdissez aussitôt le casque-dur midin (Midan hardhelm) et le cerveau-dur midin (Midan hardmind), qui protègent les autres, et tuez tout avec vos attaques de zone. Un DPS magique peut garder la Transcendance (Limit Break) du groupe pour ce moment.", court: "Étourdissez casque-dur et cerveau-dur"}
+
+  s-canonniers:
+    titre: "Les quatre canonniers"
+    quand: "Seconde arrivée de renforts"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Quatre canonniers midins (Midan gunners) apparaissent au nord, au sud, à l'est et à l'ouest. Tank principal : gardez le boss loin d'eux, au centre. Second tank : occupez-vous d'un canonnier.", court: "Boss au centre ; 2e tank : un canonnier"}
+      soin: {long: "Quatre canonniers midins (Midan gunners) apparaissent au nord, au sud, à l'est et à l'ouest. Ils tirent de plus en plus fort tant qu'ils vivent : attendez-vous à de gros dégâts.", court: "Dégâts qui montent : soignez"}
+      dps: {long: "Quatre canonniers midins (Midan gunners) apparaissent au nord, au sud, à l'est et à l'ouest. Ils tirent de plus en plus fort : tuez-les au plus vite. Décidez avant : trois DPS en prennent un chacun, le second tank le quatrième, et le dernier DPS aide.", court: "Un canonnier chacun, le 4e DPS aide"}
+
+  # --- Tourbillonneur, sadique
+  s-force-brute:
+    titre: "Les coups sur le tank"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tank: {long: "Force brute (Brute Force) frappe très fort et ajoute un cumul de Vulnérabilité physique augmentée (Physical Vulnerability Up). Échangez le boss vers 2 cumuls. Le bon moment varie selon les guides : convenez-en avant le combat.", court: "Échange convenu, vers 2 cumuls"}
+      soin: {long: "Force brute (Brute Force) frappe très fort le tank qui tient le boss : gardez sa vie haute tout le combat.", court: "Gardez la vie du tank haute"}
+      dps: {long: "Force brute (Brute Force) ne vise que le tank. Ce boss est le plus difficile des quatre : une seule erreur peut faire tout recommencer.", court: "Coups sur le tank : frappez le boss"}
+
+  s-compression:
+    titre: "L'eau à cinq environ, la foudre à deux"
+    quand: "20 secondes après Grippage élémentaire"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    schema:
+      boss: {x: 45, y: 50}
+      surs: [{x: 33, y: 50, r: 9.8}, {x: 70, y: 50, r: 6}]
+      objets:
+        - {x: 33, y: 33, etiquette: "eau"}
+        - {x: 70, y: 35, etiquette: "foudre"}
+      roles: {tank: [[39, 50], [50, 68]], soin: [[33, 44], [68, 50]], dps: [[28, 47], [28, 54], [34, 56], [73, 50]]}
+    consignes:
+      tank: {long: "Grippage élémentaire (Elemental Jammer) pose Compression aqueuse (Compressed Water) sur un DPS et Compression électrique (Compressed Lightning) sur un autre. L'eau se partage à cinq environ ; la foudre se prend à deux exactement, à l'opposé. Tank principal : amenez le boss près de l'eau et partagez-la. Second tank : restez à l'écart des deux, pour ne pas recevoir l'eau ensuite.", court: "Principal : à l'eau ; 2e tank : à part"}
+      soin: {long: "L'eau (Compression aqueuse, Compressed Water) se partage à cinq environ, par exemple à l'ouest. La foudre (Compression électrique, Compressed Lightning) se prend à deux exactement, à l'opposé : à trois, elle frappe trop fort ; seul, on fait perdre tout le groupe. Un soigneur choisi d'avance prend la première foudre avec le DPS qui la porte. Si le porteur de l'une ou de l'autre meurt, le groupe est vaincu aussi.", court: "Un soigneur prend la 1re foudre"}
+      dps: {long: "Eau (Compression aqueuse, Compressed Water) : partagez-la à cinq environ, puis fuyez aussitôt le jaillissement d'eau, qui frappe qui reste près. Foudre (Compression électrique, Compressed Lightning) : prenez-la à deux exactement, à l'opposé ; à trois, elle frappe trop fort, et seul, vous faites perdre tout le groupe. Chacune passe ensuite à un autre joueur. Qui vient de porter l'eau prend la foudre suivante.", court: "Eau à cinq, foudre à deux, jamais seul"}
+
+  s-terre-feu:
+    titre: "Se grouper, puis se disperser"
+    quand: "Après chaque Grippage, puis une seconde fois"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 57, r: 7}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 21, largeur: 5}
+        - {forme: bande, x1: 50, y1: 50, x2: 78, y2: 43, largeur: 5}
+        - {forme: bande, x1: 50, y1: 50, x2: 36, y2: 75, largeur: 5}
+        - {forme: bande, x1: 50, y1: 50, x2: 66, y2: 74, largeur: 5}
+      roles: {tank: [[50, 30]], soin: [[70, 45]], dps: [[40, 68], [62, 68]]}
+    consignes:
+      tous: {long: "Missile de terre (Earth Missile) : quatre flaques tombent sous des joueurs. Restez groupés, par exemple au centre, pour les empiler, puis sortez-en. Aussitôt après, Rayon de feu (Fire Beam) vise un tank, un soigneur et deux DPS, marqués d'une flèche rouge : dispersez-vous pour que chaque ligne ne touche que sa cible.", court: "Groupés pour la terre, puis dispersés"}
+
+  s-glace:
+    titre: "Geler la première eau"
+    quand: "Juste après la première eau"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Missile de glace (Ice Missile) : deux joueurs sont marqués. Posez votre glace un peu à côté du premier jaillissement d'eau, sans le coller : le sol gelé s'étend et le gèle tout seul. Ce bloc de glace est l'abri de la fin : il ne doit pas être détruit.", court: "Marqué : glace à côté de l'eau"}
+
+  s-eau-2:
+    titre: "Détruire la deuxième eau"
+    quand: "Au second Rayon de feu"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "L'eau et la foudre explosent une deuxième fois : prenez l'eau ailleurs, loin du bloc de glace. Au Rayon de feu (Fire Beam) suivant, un joueur visé doit faire passer sa ligne sur ce deuxième jaillissement d'eau pour le détruire, sinon il explose sur tout le groupe, ce qui peut suffire à le vaincre. Personne ne doit viser le bloc de glace.", court: "Feu sur l'eau, jamais sur la glace"}
+
+  s-cyclone:
+    titre: "Le repoussement et la troisième eau"
+    quand: "Après le second Rayon de feu"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    consignes:
+      tous: {long: "Super cyclone (Super Cyclone) repousse tout le monde, juste avant la troisième explosion de l'eau et de la foudre. Placez-vous autour du boss pour être envoyé au bon endroit : les deux joueurs de la foudre d'un côté, ceux de l'eau de l'autre. Puis fuyez l'eau.", court: "Laissez-vous pousser vers votre place"}
+
+  s-ultraflash:
+    titre: "Tous derrière la glace"
+    quand: "À la fin de chaque cycle"
+    fiab: V
+    source: "sources/game/instances-alexander-poignet-du-fils.md#poignet-fils-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      objets:
+        - {x: 33, y: 50, etiquette: "glace"}
+      surs: [{x: 25, y: 50, r: 6}]
+      roles: {tank: [[27, 46]], soin: [[22, 47]], dps: [[27, 54], [22, 53]]}
+    consignes:
+      tous: {long: "Ultraflash (Ultra Flash) met K.-O. tous ceux que le boss voit : cachez-vous derrière le bloc de glace. L'attaque détruit la glace et la dernière eau, et efface les effets d'eau et de foudre. Puis tout recommence, jusqu'à la victoire ou la fin du temps.", court: "Cachez-vous derrière la glace"}
