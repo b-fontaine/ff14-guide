@@ -1,0 +1,405 @@
+# L'Avant-garde : donjon d'épopée de niveau 97 (IL 645), Dawntrail (patch 7.0), une seule version.
+# Sources : sources/game/instances-l-avant-garde.md (avant-garde-noms, avant-garde-normal).
+# Sept guides lus, rédigés séparément (Console Games Wiki, Thonky, Gamer Escape, TheGamer, Icy Veins, Game8 en deux
+# langues, NowFF14), et les formes d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures.
+# Pas de spoiler : le titre est en clair (mot courant, déjà affiché par la base) ; le
+# premier et le dernier boss sont masqués par prudence. Le déblocage est un texte, sans `quete: 70462` : la page
+# afficherait le PNJ et le lieu de la quête. Les noms d'attaque du dernier boss qui dévoilent quelque chose sont décrits
+# sans être cités, ou donnés en français seulement.
+# Une seule carte (x6d1/00, SizeFactor 200) : 1 % de l'image = 10,24 unités du jeu.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod. Tracé posé à l'œil.
+# Les schémas sont indicatifs : positions en % du recadrage (cote 8 : une unité du jeu vaut environ 1,22 %). La taille des
+# zones suit les données du jeu ; leur place et leur orientation sont des exemples.
+slug: l-avant-garde
+type: donjon
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 831
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Dawntrail (l'histoire principale) : le donjon s'ouvre au niveau 97. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 645 pour s'inscrire. Au-dessus du niveau 98, vous êtes ramené au niveau 98, et l'équipement au niveau d'objet 675.", fiab: O, source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust).", fiab: V, source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"}
+      - {texte: "Avec les Renforts ou l'Adjuration, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"}
+    trajet:
+      points:
+        - [50.0, 95.5]   # 0 Périmètre extérieur : départ
+        - [49.3, 89.0]
+        - [49.5, 83.0]
+        - [47.0, 80.5]
+        - [41.5, 79.4]   # Secteur d'attente
+        - [40.2, 75.5]
+        - [40.2, 68.2]   # 6 Garage central : premier boss
+        - [40.2, 62.5]
+        - [41.5, 58.1]
+        - [45.1, 57.8]
+        - [45.1, 44.3]   # Aire de stockage
+        - [50.0, 44.3]
+        - [50.0, 38.3]   # 12 Salle d'inspection sécuritaire : deuxième boss
+        - [50.0, 16.8]   # bout du pont de connexion
+        - [58.7, 16.8]   # Centre de commandement
+        - [58.8, 6.0]    # 15 Salle de contrôle : dernier boss
+      consignes:
+        tous: "Un seul chemin, du sud vers le nord, en trois parties : quelques groupes d'ennemis, puis un boss. Sortez des zones dessinées au sol. Dans la première partie, trois ennemis motorisés foncent droit devant eux, côte à côte : placez-vous entre leurs lignes. Les trois suivants frappent un anneau ou un cercle autour d'eux : regardez le sol. Plus loin, des tourelles tirent de longues lignes ; quand trois d'entre elles ne laissent aucun espace, longez les bords du couloir, d'après un guide. L'aérostat (Aerostat) frappe aussi un anneau autour de lui : collez-vous à lui."
+        tank: "Dans la première partie, les leptocyons (Leptocyon) vous frappent fort. Prenez un groupe à la fois si c'est votre première visite, et réduisez les dégâts sans attendre. Beaucoup d'ennemis attaquent dès qu'ils vous voient : passez devant. Une des sentinelles frappe un large cône devant elle : tournez-la dos au groupe."
+        soin: "Les premiers groupes sont les plus rudes pour le tank, à cause des leptocyons (Leptocyon) : gardez ses PV hauts. Les groupes suivants sont plus calmes, d'après un guide."
+        dps: "Laissez le tank passer devant : beaucoup d'ennemis attaquent dès qu'ils vous voient. Ne restez pas devant les sentinelles : l'une d'elles frappe un large cône."
+      fiab: R
+      source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    boss:
+      - id: premier
+        nom: {fr: "commandant de L'Avant-garde R8", en: "Vanguard commander R8"}
+        revelateur: true
+        # Salle carrée, centre 40.2, 68.2 ; bord sûr à 17 unités du centre, soit 20,75 % du recadrage.
+        salle: {x: 40.2, y: 68.2, cote: 8}
+        point: 6
+        phases: [un-vague, un-coin, un-centre, un-lignes, un-cercles, un-grille, un-double]
+      - id: deuxieme
+        nom: {fr: "Protecteur", en: "Protector"}
+        # Salle rectangulaire, centre 50, 38.3 ; 24 unités d'ouest en est, 40 du nord au sud.
+        salle: {x: 50.0, y: 38.3, cote: 8}
+        point: 12
+        phases: [deux-vague, deux-tirs, deux-barrieres, deux-tank, deux-bombe, deux-murs, deux-partage, deux-cercles]
+      - id: dernier
+        nom: {fr: "Zander le constricteur", en: "Zander the Snakeskinner"}
+        revelateur: true
+        # Salle ronde, centre 58.8, 6.0 ; bord sûr à 17 unités du centre.
+        salle: {x: 58.8, y: 6.0, cote: 8}
+        point: 15
+        parties:
+          - titre: "Première partie"
+            phases: [trois-vague, trois-moitie, trois-tank, trois-quart]
+          - titre: "Seconde partie"
+            phases: [trois-cone, trois-vagues, trois-tank, trois-balayage, trois-cri]
+
+phases:
+  # --- premier boss
+  un-vague:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tank: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat : n'y mettez plus les pieds.", court: "Coup de groupe ; évitez le bord"}
+      soin: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas : soignez tout le monde aussitôt après. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Soignez ; évitez le bord"}
+      dps: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat : n'y mettez plus les pieds.", court: "Coup de groupe ; évitez le bord"}
+
+  un-coin:
+    titre: "Lame du côté du virage : allez dans un coin"
+    quand: "Déplacement rapide, toujours ce cas la première fois"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 20.7}
+      objets: [{x: 37, y: 50, etiquette: "lame"}]
+      fleches: [[50, 54, 50, 66], [50, 66, 38, 62]]
+      surs: [{x: 67.5, y: 67.5, r: 3}, {x: 67.5, y: 32.5, r: 3}, {x: 32.5, y: 32.5, r: 3}, {x: 32.5, y: 67.5, r: 3}]
+      roles: {tank: [[67.5, 67.5]], soin: [[67.5, 32.5]], dps: [[32.5, 32.5], [32.5, 67.5]]}
+    consignes:
+      tous: {long: "Déplacement rapide (Enhanced Mobility) : le boss montre au sol un chemin rouge. Il va foncer vers le sud, puis tourner en cercle autour de la salle, avec une longue lame d'un seul côté. Regardez de quel côté le chemin tourne. Si la lame est du même côté que ce virage, elle balaie tout l'intérieur du cercle : allez dans un coin de la salle, sans toucher le bord.", court: "Lame et virage ensemble : un coin"}
+
+  un-centre:
+    titre: "Lame à l'opposé du virage : restez au centre"
+    quand: "Déplacement rapide, l'autre cas"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 13.4, r_ext: 30}
+        - {forme: bande, x1: 41.5, y1: 50, x2: 41.5, y2: 70.7, largeur: 17}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 67, largeur: 7.3}
+      objets: [{x: 37, y: 50, etiquette: "lame"}]
+      fleches: [[50, 54, 50, 66], [50, 66, 62, 62]]
+      roles: {tank: [[57.5, 44.5]], soin: [[50, 39.5]], dps: [[43, 43.5], [59, 52]]}
+    consignes:
+      tous: {long: "Déplacement rapide (Enhanced Mobility), l'autre cas : la lame est du côté opposé au virage du chemin rouge. Elle balaie alors tout l'extérieur du cercle, coins compris. Restez près du centre, à l'intérieur du cercle, mais pas au sud du boss du côté de la lame : elle frappe là en premier. Écartez-vous aussi du chemin qu'il prend vers le sud.", court: "Lame à l'opposé : au centre"}
+
+  un-lignes:
+    titre: "Quatre lignes, glissez-vous entre elles"
+    quand: "Premier Déploiement, quand il ordonne des « assauts rapides »"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 29.3, x2: 31.7, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 43.9, y1: 29.3, x2: 43.9, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 56.1, y1: 29.3, x2: 56.1, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 68.3, y1: 29.3, x2: 68.3, y2: 70.7, largeur: 6.1}
+      fleches: [[31.7, 24, 31.7, 34], [43.9, 24, 43.9, 34], [56.1, 24, 56.1, 34], [68.3, 24, 68.3, 34]]
+      roles: {tank: [[50, 41]], soin: [[62.2, 58]], dps: [[37.8, 45], [37.8, 58]]}
+    consignes:
+      tous: {long: "Déploiement (Dispatch) : quatre alliés du boss s'alignent le long d'un côté de la salle et vont la traverser tout droit. Les lignes n'apparaissent au sol qu'au dernier moment : dès que vous les voyez arriver, placez-vous entre deux d'entre eux.", court: "Entre deux lignes"}
+
+  un-cercles:
+    titre: "Quatre cercles qui grandissent"
+    quand: "Deuxième Déploiement, quand il ordonne des « attaques aériennes »"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 37.8, y: 39, r: 17.1}
+        - {forme: cercle, x: 50, y: 33.5, r: 17.1}
+        - {forme: cercle, x: 62.2, y: 61, r: 17.1}
+        - {forme: cercle, x: 50, y: 66.5, r: 17.1}
+      surs: [{x: 31.8, y: 59, r: 2.5}, {x: 68.2, y: 41, r: 2.5}]
+      roles: {tank: [[31.5, 56.5]], soin: [[31.5, 63]], dps: [[68.5, 37], [68.5, 43.5]]}
+    consignes:
+      tous: {long: "Déploiement (Dispatch) : quatre alliés du boss se placent autour de la salle, en l'air. Chacun marque un petit cercle qui grandit beaucoup avant de frapper. Deux endroits restent sûrs, près des bords est et ouest, dans les deux coins sans cercle. Allez-y tout de suite, sans toucher le bord.", court: "Un coin sans cercle, tout de suite"}
+
+  un-grille:
+    titre: "La grille, et un cercle sur chacun"
+    quand: "Troisième Déploiement"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.7, y1: 29.3, x2: 31.7, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 43.9, y1: 29.3, x2: 43.9, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 56.1, y1: 29.3, x2: 56.1, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 68.3, y1: 29.3, x2: 68.3, y2: 70.7, largeur: 6.1}
+        - {forme: bande, x1: 29.3, y1: 31.7, x2: 70.7, y2: 31.7, largeur: 6.1}
+        - {forme: bande, x1: 29.3, y1: 43.9, x2: 70.7, y2: 43.9, largeur: 6.1}
+        - {forme: bande, x1: 29.3, y1: 56.1, x2: 70.7, y2: 56.1, largeur: 6.1}
+        - {forme: bande, x1: 29.3, y1: 68.3, x2: 70.7, y2: 68.3, largeur: 6.1}
+      roles: {tank: [[62.2, 37.8]], soin: [[37.8, 37.8]], dps: [[37.8, 62.2], [62.2, 62.2]]}
+    consignes:
+      tous: {long: "Huit alliés arrivent par deux côtés voisins : leurs lignes se croisent et forment une grille. En même temps, Électrotir (Electrosurge) pose sur chacun un cercle qui le suit. Prenez chacun un carré libre de la grille, loin des autres.", court: "Un carré libre chacun"}
+
+  un-double:
+    titre: "Deux vagues de cercles : le bord, puis le centre"
+    quand: "Quatrième Déploiement"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 35.4, y: 35.4, r: 17.1}
+        - {forme: cercle, x: 64.6, y: 35.4, r: 17.1}
+        - {forme: cercle, x: 35.4, y: 64.6, r: 17.1}
+        - {forme: cercle, x: 64.6, y: 64.6, r: 17.1}
+      surs: [{x: 50, y: 50, r: 3.5}]
+      fleches: [[31.8, 59, 45.5, 51.5], [68.2, 41, 54.5, 48.5]]
+    consignes:
+      tous: {long: "Les mêmes cercles qui grandissent, en deux vagues. Abritez-vous de la première dans un des deux coins sans cercle, comme la fois d'avant. Quatre autres cercles commencent alors à grandir dans les quatre coins, y compris sous vos pieds : ne paniquez pas. Dès que la première vague a frappé, courez au centre de la salle. Le schéma montre cette seconde vague.", court: "Coin sûr, puis courez au centre"}
+
+  # --- deuxième boss
+  deux-vague:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tank: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Coup de groupe ; évitez le bord"}
+      soin: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas : soignez tout le monde aussitôt après. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Soignez ; évitez le bord"}
+      dps: {long: "Électrovague (Electrowave) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Coup de groupe ; évitez le bord"}
+
+  deux-tirs:
+    titre: "Une pluie de tirs : bougez sans cesse"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tous: {long: "Système de détection (Search and Destroy) : des tourelles au bord de la salle visent les joueurs avec des lignes fines et de petits cercles, pendant un bon moment. Continuez à marcher, d'un endroit vide à l'autre. Restez un peu écartés : serrés, vous attirez tous les tirs au même endroit. Être touché une fois ou deux n'est pas grave.", court: "Marchez, loin des autres"}
+
+  deux-barrieres:
+    titre: "Tournez avec les cônes, sans toucher les barrières"
+    quand: "Après la pluie de tirs"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 30, rayon: 24.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 30, rayon: 24.4}
+        - {forme: cercle, x: 50, y: 50, r: 7.3}
+        - {forme: cercle, x: 57.6, y: 42.3, r: 6.1}
+        - {forme: cercle, x: 39.5, y: 65.5, r: 6.1}
+        - {forme: bande, x1: 64.6, y1: 35.4, x2: 59.8, y2: 40.2, largeur: 1.5}
+        - {forme: bande, x1: 35.4, y1: 35.4, x2: 40.2, y2: 40.2, largeur: 1.5}
+        - {forme: bande, x1: 50, y1: 40.2, x2: 50, y2: 45.1, largeur: 1.5}
+        - {forme: bande, x1: 54.9, y1: 54.9, x2: 59.8, y2: 59.8, largeur: 1.5}
+        - {forme: bande, x1: 45.1, y1: 54.9, x2: 40.2, y2: 59.8, largeur: 1.5}
+        - {forme: bande, x1: 50, y1: 59.8, x2: 50, y2: 64.6, largeur: 1.5}
+      fleches: [[55, 28, 62, 32], [45, 72, 38, 68]]
+      roles: {tank: [[44, 35]], soin: [[56.5, 65]], dps: [[41.5, 29], [58.5, 71]]}
+    consignes:
+      tank: {long: "Barrière de brouillage (Fulminous Fence) dresse six petits murs électriques : les toucher vous paralyse. Puis, avec Fulgurocanon rotatif (Battery Circuit), deux cônes partent de part et d'autre du boss et font un tour complet, dans le sens que montre la flèche. Placez-vous juste derrière un cône et suivez-le en contournant les murs. Évitez aussi le cercle sous le boss et ceux qui tombent sur votre route.", court: "Suivez un cône, évitez les murs"}
+      soin: {long: "Barrière de brouillage (Fulminous Fence) dresse six petits murs électriques : les toucher paralyse. Puis, avec Fulgurocanon rotatif (Battery Circuit), deux cônes partent de part et d'autre du boss et font un tour complet, dans le sens que montre la flèche. Placez-vous juste derrière un cône et suivez-le en contournant les murs. Évitez aussi le cercle sous le boss et ceux qui tombent sur votre route. Si un joueur est paralysé, Guérison (Esuna) le libère.", court: "Suivez un cône ; Guérison si besoin"}
+      dps: {long: "Barrière de brouillage (Fulminous Fence) dresse six petits murs électriques : les toucher vous paralyse. Puis, avec Fulgurocanon rotatif (Battery Circuit), deux cônes partent de part et d'autre du boss et font un tour complet, dans le sens que montre la flèche. Placez-vous juste derrière un cône et suivez-le en contournant les murs. Évitez aussi le cercle sous le boss et ceux qui tombent sur votre route.", court: "Suivez un cône, évitez les murs"}
+
+  deux-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Après les cônes"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tank: {long: "Foudre rapide (Rapid Thunder) : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Foudre rapide (Rapid Thunder) : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Foudre rapide (Rapid Thunder) ne vise que le tank : continuez à frapper.", court: "Continuez à frapper"}
+
+  deux-bombe:
+    titre: "La bombe : immobile à zéro"
+    quand: "Après le gros coup sur le tank, puis à chaque série"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 35.3, y1: 47.6, x2: 64.7, y2: 47.6, largeur: 4.9}
+        - {forme: bande, x1: 35.3, y1: 52.4, x2: 64.7, y2: 52.4, largeur: 4.9}
+      objets: [{x: 70, y: 50, etiquette: "1"}, {x: 70, y: 57.3, etiquette: "2"}, {x: 70, y: 42.7, etiquette: "2"}]
+      fleches: [[50, 59, 50, 53], [50, 41, 50, 47]]
+      roles: {tank: [[43, 58]], soin: [[57, 58]], dps: [[43, 42], [57, 42]]}
+    consignes:
+      tous: {long: "Tir de bombe accélératrice (Motion Sensor) pose sur chacun une bombe à retardement : Bombe à accélération (Acceleration Bomb). Si vous bougez quand son compte à rebours arrive à zéro, elle explose. En attendant, des lignes traversent la salle une à une, du centre vers le nord et le sud, deux fois de suite. Attendez sur la deuxième ligne ; dès que la première a tiré, passez à sa place. Refaites-le à la seconde série, puis ne bougez plus jusqu'à la fin du compte à rebours. D'après un guide, mieux vaut aussi n'attaquer personne à ce moment-là.", court: "Évitez, puis plus un geste à zéro"}
+
+  deux-murs:
+    titre: "La pluie de tirs, entre les barrières"
+    quand: "Après la bombe"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tous: {long: "Système de détection (Search and Destroy) revient, avec des murs électriques disposés autrement. Repérez-les d'abord, puis marchez d'un endroit vide à l'autre sans les toucher : la paralysie est pire que les tirs.", court: "Marchez sans toucher les murs"}
+
+  deux-partage:
+    titre: "La ligne à partager"
+    quand: "Après la pluie de tirs : cette ligne ou les grands cercles"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 74.4, largeur: 9.8}
+      roles: {tank: [[50, 58.5]], soin: [[47, 66]], dps: [[53, 66]]}
+    consignes:
+      tous: {long: "Méga Fulgurocanon (Heavy Blast Cannon) : une large ligne part du boss vers un joueur au hasard. Mettez-vous tous dedans : les dégâts se partagent. Si elle vous vise, ne fuyez pas, restez près du groupe.", court: "Tous dans la ligne"}
+
+  deux-cercles:
+    titre: "Un grand cercle sur chacun"
+    quand: "Après la pluie de tirs : ces cercles ou la ligne à partager"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 40, y: 34, r: 9.8}
+        - {forme: cercle, x: 60, y: 34, r: 9.8}
+        - {forme: cercle, x: 40, y: 66, r: 9.8}
+        - {forme: cercle, x: 60, y: 66, r: 9.8}
+      roles: {tank: [[40, 34]], soin: [[60, 66]], dps: [[60, 34], [40, 66]]}
+    consignes:
+      tous: {long: "Foudre traqueuse (Tracking Bolt) pose sur chacun un grand cercle qui le suit. Écartez-vous le plus possible les uns des autres, par exemple un joueur vers chaque coin, sans toucher le bord.", court: "Écartez-vous, un coin chacun"}
+
+  # --- dernier boss
+  trois-vague:
+    titre: "Le coup sur tout le groupe"
+    quand: "Dès le début, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tank: {long: "Électrothermie (Electrothermia) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Coup de groupe ; évitez le bord"}
+      soin: {long: "Électrothermie (Electrothermia) blesse tout le groupe et ne s'évite pas : soignez tout le monde aussitôt après. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Soignez ; évitez le bord"}
+      dps: {long: "Électrothermie (Electrothermia) blesse tout le groupe et ne s'évite pas. La première fois, le bord de la salle devient dangereux jusqu'à la fin du combat.", court: "Coup de groupe ; évitez le bord"}
+
+  trois-moitie:
+    titre: "Une ligne, puis toute cette moitié explose"
+    quand: "Après le premier coup de groupe"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 20.7}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 70.7, largeur: 4.9}
+      roles: {tank: [[50, 41]], soin: [[58, 36]], dps: [[41, 44], [44, 34.5]]}
+    consignes:
+      tous: {long: "Sabre de souffrance : le boss frappe une ligne droit devant lui. Le sol se met alors à rougeoyer de ce côté, et toute cette moitié de la salle explose quelques secondes plus tard. Passez derrière le boss.", court: "Passez derrière le boss"}
+
+  trois-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Une fois par série"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tank: {long: "Sabrage rapide (Saber Rush) en première partie, Tir d'ombre (Shade Shot) en seconde partie : un gros coup, sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : réduisez les dégâts"}
+      soin: {long: "Sabrage rapide (Saber Rush) en première partie, Tir d'ombre (Shade Shot) en seconde partie : un gros coup sur le tank seul. Remontez ses PV avant, puis soignez-le aussitôt.", court: "Gros coup : soignez le tank"}
+      dps: {long: "Sabrage rapide (Saber Rush) en première partie, Tir d'ombre (Shade Shot) en seconde partie : un gros coup qui ne vise que le tank. Continuez à frapper.", court: "Continuez à frapper"}
+
+  trois-quart:
+    titre: "Quatre lignes : un seul quart est sûr"
+    quand: "Après le gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 20.7}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 20.7}
+      objets: [{x: 50, y: 74, etiquette: "1"}, {x: 26, y: 50, etiquette: "2"}]
+      roles: {tank: [[56, 44]], soin: [[54, 33.5]], dps: [[66.5, 45.5], [63, 36]]}
+    consignes:
+      tous: {long: "Sabre de souffrance, quatre fois de suite, en tournant chaque fois d'un quart de tour dans le sens des aiguilles d'une montre. Les deux premières lignes condamnent deux moitiés de la salle : il ne reste qu'un quart, celui qu'aucune des deux ne touche. Là, chacun porte un cercle qui le suit, Choc de souffrance : écartez-vous. La première moitié explose juste avant ces cercles : vous pouvez alors déborder dessus. Puis tout recommence avec les deux autres côtés : le quart sûr est alors celui d'en face.", court: "Le quart sûr, puis écartez-vous"}
+
+  trois-cone:
+    titre: "Un large cône devant lui"
+    quand: "Au début de la seconde partie"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 23.2}
+      roles: {tank: [[50, 40.5]], soin: [[39, 44]], dps: [[41.5, 54], [50, 60]]}
+    consignes:
+      tous: {long: "Le combat n'est pas fini : la barre de vie du boss se remplit, et ses attaques changent. La première est un large cône, un quart de la salle, devant lui. Sortez de la zone dessinée au sol et passez sur son côté ou derrière lui.", court: "Sortez du cône"}
+
+  trois-vagues:
+    titre: "La ligne en vagues : collé au boss, du bon côté"
+    quand: "Après le cône, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 26.5, y: 50}
+      dangers:
+        - {forme: cone, x: 29.3, y: 50, angle: 45, ouverture: 90, rayon: 23.2}
+        - {forme: cone, x: 39.4, y: 50, angle: 135, ouverture: 90, rayon: 23.2}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 90, rayon: 23.2}
+        - {forme: cone, x: 60.2, y: 50, angle: 135, ouverture: 90, rayon: 23.2}
+      fleches: [[30, 49, 34.5, 45.5], [34.5, 45.5, 40, 50.5], [40, 50.5, 45, 54.5], [45, 54.5, 50.5, 49.5]]
+      surs: [{x: 34.5, y: 57, r: 4}]
+      roles: {tank: [[33, 54]], soin: [[36.5, 62.5]], dps: [[37.3, 56.5]]}
+    consignes:
+      tous: {long: "Le boss va au bord de la salle et trace devant lui une ligne en vagues, avec quatre marques d'épée. Il va suivre cette ligne et frapper un large cône à chaque marque, une fois d'un côté, une fois de l'autre, très vite. Regardez la toute première vague, près du boss : si elle part vers le nord, mettez-vous au sud de la ligne, et inversement. Restez collé à lui et ne le devancez pas. Il recommence aussitôt depuis l'autre bord : courez le rejoindre et faites la même chose.", court: "Près de lui, à l'opposé de la vague"}
+
+  trois-balayage:
+    titre: "Lisez le nom de l'attaque : « avant » ou « arrière »"
+    quand: "Quatre fois de suite, après le gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 180, rayon: 20.7}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 20.7}
+        - {forme: bande, x1: 50, y1: 50, x2: 29.3, y2: 50, largeur: 4.9}
+      roles: {tank: [[55, 44.5]], soin: [[56, 36]], dps: [[63.5, 45], [63, 37.5]]}
+    consignes:
+      tous: {long: "Le boss frappe une ligne devant lui et balaie en même temps une moitié de la salle. Le nom de l'attaque dit laquelle. S'il finit par « avant » (Foreguard en anglais), la moitié devant lui : passez derrière. S'il finit par « arrière » (Rearguard), la moitié derrière lui : restez devant, à côté de la ligne. Comme en première partie, le côté de la ligne rougeoie ensuite et explose un peu plus tard, pendant le balayage suivant. Il recommence quatre fois, en tournant d'un quart de tour dans le sens des aiguilles d'une montre : dès la deuxième fois, évitez à la fois la moitié qui rougeoie et celle qu'il va balayer. Il reste un quart sûr. Après la quatrième, quittez aussi la dernière moitié qui rougeoie. Sur le schéma, le sud rougeoie et le boss, tourné vers l'ouest, balaie « avant ».", court: "Si avant, derrière ; si arrière, devant"}
+
+  trois-cri:
+    titre: "Le coup sur tout le groupe"
+    quand: "Après les quatre balayages"
+    fiab: V
+    source: "sources/game/instances-l-avant-garde.md#avant-garde-normal"
+    consignes:
+      tank: {long: "Un cri du boss blesse tout le groupe et ne s'évite pas. La série reprend ensuite avec la ligne en vagues.", court: "Coup de groupe, inévitable"}
+      soin: {long: "Un cri du boss blesse tout le groupe et ne s'évite pas : soignez tout le monde aussitôt après. La série reprend ensuite avec la ligne en vagues.", court: "Coup de groupe : soignez"}
+      dps: {long: "Un cri du boss blesse tout le groupe et ne s'évite pas. La série reprend ensuite avec la ligne en vagues.", court: "Coup de groupe, inévitable"}
