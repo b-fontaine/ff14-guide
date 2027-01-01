@@ -54,7 +54,7 @@ Adversaire : « Vaincre l'hippokampos » (InstanceContentTextData 30902), le mê
 
 Déblocage du normal :
 
-- La série commence par « “Tous les démons” » (*The Crystal from Beyond*, 70011), Nemjiji, Vieille Sharlayan, après « Arpenteur des finitudes » (70000, la dernière quête d'épopée de la 6.0) `[O]`, confirmé par CGW et Icy Veins `[V]`. La base la cite déjà ; ni son PNJ ni son lieu ne racontent quelque chose.
+- La série commence par « “Tous les démons” » (*The Crystal from Beyond*, 70011), Nemjiji, Vieille Sharlayan X:9.6 Y:12.0 (données du jeu, arrondies ; CGW et Icy Veins écrivent 11.9), après « Arpenteur des finitudes » (70000, la dernière quête d'épopée de la 6.0) `[O]`, confirmé par CGW et Icy Veins `[V]`. La base la cite déjà ; ni son PNJ ni son lieu ne racontent quelque chose.
 - « Aux portes du pénitencier » (*Where Familiars Dare*, 70012, `SPOILER`), Thémis, Elpis : porte le premier combat (INSTANCEDUNGEON0 = 30111) `[O]`. Tue : PNJ et lieu révélateurs.
 - « En eaux troubles » (*Under the Surface*, 70013, `SPOILER`), Érichthonios, parvis du Pandæmonium, précédée de 70012 : c'est elle qui porte ce combat (INSTANCEDUNGEON0 = 30113) `[O]`, confirmé par CGW, Icy Veins, Gamer Escape et FF14予習室 `[V]`. Tue : PNJ et lieu révélateurs.
 - Suite du palier : « Changement de décor » (70014, mission 30109), « L'ombre du grand geôlier » (*Who Wards the Warders?*, 70015, mission 30107), toutes deux `SPOILER` `[O]`.
