@@ -1,0 +1,416 @@
+# Défi extrême de niveau 80 du patch 5.25 (Shadowbringers), lié à l'histoire de Bozja. Il n'existe pas de version normale :
+# la seule difficulté de la fiche est « extreme » (le combat de l'histoire est une mission en solo, à l'intérieur d'une quête).
+# Sources : sources/game/instances-defi-niveau-80-patch-5-25.md.
+# SPOILER : titre et nom du boss masqués (`titre_revelateur`, `revelateur`). Les quêtes sont citées en `texte` : une étape
+# {quete: …} masquerait leur nom sur tout le site, où elles servent à ouvrir Bozja. Ne pas nommer non plus les totems du combat,
+# la prison du bord, ni les croix bleues (leur nom est aussi l'attaque d'un autre personnage) : voir #defi-80-525-spoiler.
+# Les schémas sont indicatifs. Échelle : une unité du jeu vaut 1,95 dans le recadrage. L'arène est un carré de 50 unités
+# (1,2 à 98,8), ramené à 40 (10,9 à 89,1) par la bordure lumineuse : ce sont les quatre bandes de chaque schéma.
+# Tailles des attaques : feuille Action. Places des joueurs : exemple tiré des places en étoile des guides.
+slug: defi-niveau-80-patch-5-25
+type: defi
+brouillon: true
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  extreme:
+    mission: 725
+    deblocage:
+      - texte: "Ce défi facultatif n'existe qu'en extrême : il n'y a pas de version normale pour s'entraîner. Il s'ouvre avec les toutes premières quêtes de l'histoire de Bozja, avant même l'entrée sur le champ de bataille."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+      - texte: "Il faut d'abord un job de combat au niveau 80, avoir fini l'épopée de Shadowbringers telle qu'à sa sortie (5.0), et la série de raids facultative « Retour à Ivalice », de Stormblood, jusqu'à la quête « L'ange du monastère » (The City of Lost Angels)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+      - texte: "Prenez alors « La relique perdue » (Hail to the Queen) auprès de Keiten, à Kugane. Deux quêtes la suivent : « Les lames de Gunnhildr et les fileurs de songes » (Path to the Past), puis « Prélude à la catastrophe » (The Bozja Incident), qui se termine par une longue mission en solo, avec des alliés."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+      - texte: "La suite se passe à Gangos, le camp de la Résistance. Parlez-y à l'auteur étranger (wandering dramaturge) avec un job de combat de niveau 80 : cette simple conversation ouvre le défi."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+      - texte: "On s'inscrit par l'outil de mission (Duty Finder). Il faut un niveau d'objet moyen de 470 ou plus ; au-dessus de 530, votre équipement est ramené à 530. Le défi se joue à 8, sans Renforts (Duty Support)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+      - texte: "Au niveau 80, c'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, donnez à chacun une place autour du boss, comme les huit directions d'une boussole. Formez aussi deux groupes de quatre, avec un soigneur dans chacun : l'un ira au nord, l'autre au sud."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+      - texte: "Votre personnage a dépassé le niveau 80 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Varis yae Galvus", en: "Varis yae Galvus"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Première partie : les attaques, une par une"
+            phases: [bord, croix-bleues, balayage, coup-tanks, croix-rouge, recul, contre, croix-verte]
+          - titre: "Deuxième partie : la croix géante, puis trois séries dans le désordre"
+            phases: [croix-geante, serie-recul, serie-contre, serie-explosion, bouclier]
+          - titre: "Dernière partie : les cônes qui tournent, et tout se combine"
+            phases: [cones, cones-suite, cones-copies, tout-ensemble, rouge-balayage]
+
+phases:
+  # --- première partie
+  bord:
+    titre: "Le bord lumineux, et votre place"
+    quand: "Peu après le début, jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+      roles: {tank: [[50.0, 26.0], [50.0, 74.0]], soin: [[33.0, 67.0], [67.0, 67.0]], dps: [[26.0, 50.0], [74.0, 50.0], [33.0, 33.0], [67.0, 33.0]]}
+    consignes:
+      tank: {long: "Le bord de l'arène s'illumine : qui le touche est enfermé dans une prison qui le blesse sans arrêt. Un tank garde le boss au milieu, tourné vers le nord ; l'autre reste au sud avec le groupe. Le boss marche très lentement : ne l'éloignez pas du centre, il serait long à ramener. Le schéma montre les huit places en étoile à retenir pour plus tard.", court: "Boss au milieu, face au nord"}
+      soin: {long: "Le bord de l'arène s'illumine : qui le touche est enfermé dans une prison qui le blesse sans arrêt, jusqu'à ce qu'un autre joueur la casse. Le reste du temps, restez groupés au sud, derrière le boss. Le schéma montre les huit places en étoile à retenir pour plus tard.", court: "Au sud du boss, jamais au bord"}
+      dps: {long: "Le bord de l'arène s'illumine : qui le touche est enfermé dans une prison qui le blesse sans arrêt. Si un joueur y est pris, cassez-la vite : elle a très peu de vie. Le reste du temps, restez groupés au sud, derrière le boss. Le schéma montre les huit places en étoile à retenir pour plus tard.", court: "Au sud du boss ; cassez les prisons"}
+
+  croix-bleues:
+    titre: "Les croix bleues : tous tournés pareil"
+    quand: "Altius, dès le début, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 15.6}
+      surs: [{x: 25, y: 50, r: 9}, {x: 75, y: 50, r: 9}]
+      roles: {tank: [[50, 36], [45, 62]], soin: [[55, 62]], dps: [[45, 73], [55, 73]]}
+    consignes:
+      tank: {long: "Un coup blesse tout le monde et pose une croix bleue sur chacun. Plus tard, chaque croix file tout droit, dans la direction où son joueur regardait à la fin de l'incantation. Le tank qui tient le boss regarde vers le sud ; l'autre se serre avec le groupe. Toutes les croix partent alors sur la même ligne, et les côtés restent libres.", court: "Qui tient le boss : face au sud"}
+      soin: {long: "Un coup blesse tout le monde et pose une croix bleue sur chacun : soignez. Plus tard, chaque croix file tout droit, dans la direction où son joueur regardait à la fin de l'incantation. Serrez-vous donc au sud du boss, tous tournés vers le nord : les croix partent sur une seule ligne, et les côtés restent libres.", court: "Serrés, face au nord, puis soin"}
+      dps: {long: "Un coup blesse tout le monde et pose une croix bleue sur chacun. Plus tard, chaque croix file tout droit, dans la direction où son joueur regardait à la fin de l'incantation. Serrez-vous donc au sud du boss, tous tournés vers le nord : les croix partent sur une seule ligne, et les côtés restent libres.", court: "Serrés, face au nord, puis écart"}
+
+  balayage:
+    titre: "Quatre coups devant, puis un derrière"
+    quand: "Alea Jacta Est (Alea Iacta Est)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 210, rayon: 55}
+      surs: [{x: 50, y: 34, r: 7}]
+      objets: [{x: 50, y: 66, etiquette: "1 à 4"}, {x: 50, y: 18, etiquette: "5"}]
+      fleches: [[62, 58, 60, 40], [40, 40, 38, 58]]
+    consignes:
+      tous: {long: "Le boss se tourne vers un joueur au hasard et frappe quatre fois devant lui, sur plus de la moitié de l'arène. Il marque une pause, puis frappe une cinquième fois derrière lui. Restez groupés pour savoir d'avance de quel côté il se tournera. Passez dans son dos dès qu'il incante, comptez quatre coups, puis retraversez. Si des croix bleues attendent, elles partent avec le dernier coup ou juste après : arrêtez-vous un peu sur le côté.", court: "Dans son dos, 4 coups, puis retour"}
+
+  coup-tanks:
+    titre: "Le gros coup à partager entre tanks"
+    quand: "Citius, tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 55}
+      roles: {tank: [[44, 33], [56, 33]], soin: [[44, 64], [56, 64]], dps: [[38, 73], [50, 73], [62, 73], [50, 83]]}
+    consignes:
+      tank: {long: "Un énorme coup en cône, devant le boss. Mettez-vous tous les deux devant lui, au nord, et utilisez une défense : le coup se partage. D'après un guide, une invincibilité permet aussi de le prendre seul.", court: "Les deux tanks au nord, défense"}
+      soin: {long: "Un énorme coup en cône, devant le boss, que les deux tanks se partagent. Restez derrière lui, au sud, et soignez les tanks.", court: "Derrière lui, soignez les tanks"}
+      dps: {long: "Un énorme coup en cône, devant le boss, que les deux tanks se partagent. Restez derrière lui, au sud : rien d'autre à faire.", court: "Restez derrière lui"}
+
+  croix-rouge:
+    titre: "La croix rouge, et le partage par quatre"
+    quand: "Ignis Est, puis Festina Lente"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 89.1, largeur: 15.6}
+      surs: [{x: 77, y: 30, r: 11}, {x: 77, y: 70, r: 11}]
+      fleches: [[59, 56, 66, 62], [59, 44, 66, 38]]
+      roles: {tank: [[72, 25], [72, 65]], soin: [[82, 25], [82, 65]], dps: [[72, 35], [82, 35], [72, 75], [82, 75]]}
+    consignes:
+      tank: {long: "Le boss se tourne vers un joueur au hasard et pose devant lui une croix rouge, pointée de ce côté : ne restez pas sur le petit rectangle au sol. Un peu plus tard, un grand cercle explose autour du boss et la croix file tout droit : sortez du cercle central et de la ligne. Au même moment, chaque soigneur est visé par un coup à partager : rejoignez votre groupe de quatre.", court: "Hors du cercle, un groupe de 4"}
+      soin: {long: "Le boss se tourne vers un joueur au hasard et pose devant lui une croix rouge, pointée de ce côté : ne restez pas sur le petit rectangle au sol. Un peu plus tard, un grand cercle explose autour du boss et la croix file tout droit : sortez du cercle central et de la ligne. Au même moment, chacun des deux soigneurs est visé par un coup à partager : soyez à la place convenue, avec votre groupe, et loin de l'autre soigneur. Puis soignez.", court: "À votre place, hors du cercle"}
+      dps: {long: "Le boss se tourne vers un joueur au hasard et pose devant lui une croix rouge, pointée de ce côté : ne restez pas sur le petit rectangle au sol. Un peu plus tard, un grand cercle explose autour du boss et la croix file tout droit : sortez du cercle central et de la ligne. Au même moment, chaque soigneur est visé par un coup à partager : rejoignez votre groupe de quatre.", court: "Hors du cercle, un groupe de 4"}
+
+  recul:
+    titre: "La jauge qui repousse"
+    quand: "Bouclier-canon : Choc magitek (Electrified Gunshield)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 15.6}
+      surs: [{x: 74, y: 50, r: 4}]
+      fleches: [[70, 50, 59, 50], [69, 31, 58, 42]]
+    consignes:
+      tank: {long: "Une jauge se remplit ; à 100, le boss repousse tout le monde vers le bord. Entre-temps, il refait les croix bleues et la croix rouge : groupez-vous, puis sortez du cercle et des lignes, sur un côté. Dès que le cercle a explosé, courez contre le boss, car le recul suit aussitôt. Portée de bras (Arm's Length), lancée juste avant, l'annule : vers 85 sur la jauge, d'après un guide.", court: "Cercle évité, puis contre le boss"}
+      soin: {long: "Une jauge se remplit ; à 100, le boss repousse tout le monde vers le bord. Entre-temps, il refait les croix bleues et la croix rouge : groupez-vous, puis sortez du cercle et des lignes, sur un côté. Dès que le cercle a explosé, courez contre le boss, car le recul suit aussitôt. Stoïcisme (Surecast), lancé juste avant, l'annule : vers 85 sur la jauge, d'après un guide.", court: "Cercle évité, puis contre le boss"}
+      dps: {long: "Une jauge se remplit ; à 100, le boss repousse tout le monde vers le bord. Entre-temps, il refait les croix bleues et la croix rouge : groupez-vous, puis sortez du cercle et des lignes, sur un côté. Dès que le cercle a explosé, courez contre le boss, car le recul suit aussitôt. Portée de bras (Arm's Length), ou Stoïcisme (Surecast) pour les lanceurs de sorts, l'annule : vers 85 sur la jauge, d'après un guide.", court: "Cercle évité, puis contre le boss"}
+
+  contre:
+    titre: "Les deux boucliers violets : ne les frappez pas"
+    quand: "Bouclier-canon : Contre magitek (Reinforced Gunshield)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 28}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 28}
+      surs: [{x: 64, y: 50, r: 5}, {x: 36, y: 50, r: 5}]
+      objets: [{x: 50, y: 28, etiquette: "bouclier"}, {x: 50, y: 66, etiquette: "bouclier"}]
+    consignes:
+      tank: {long: "La jauge se remplit plus vite que les autres. Partagez d'abord le gros coup en cône, puis arrêtez de frapper juste avant 100 et rengainez, car même les coups automatiques comptent. Deux boucliers violets apparaissent, devant et derrière le boss, ou sur ses deux côtés. Frapper un côté protégé vous repousse, vous fait saigner et réduit vos dégâts. Placez-vous face à un côté libre, puis reprenez.", court: "Gros coup, stop, puis côté libre"}
+      soin: {long: "La jauge se remplit plus vite que les autres, et les tanks prennent le gros coup juste avant la fin. Cessez d'attaquer un instant : deux boucliers violets apparaissent, devant et derrière le boss, ou sur ses deux côtés, et renvoient les coups. Qui s'y trompe saigne : soignez-le. Attaquez seulement depuis un côté libre.", court: "Stop, puis attaquez côté libre"}
+      dps: {long: "La jauge se remplit plus vite que les autres. Arrêtez de frapper juste avant 100 et rengainez, car même les coups automatiques comptent. Deux boucliers violets apparaissent, devant et derrière le boss, ou sur ses deux côtés, pendant environ 5 secondes. Frapper un côté protégé vous repousse, vous fait saigner et réduit vos dégâts. Placez-vous face à un côté libre, puis reprenez.", court: "Stop avant 100, puis côté libre"}
+
+  croix-verte:
+    titre: "La croix verte : près du boss, mais écartés"
+    quand: "Ventus Est, avec Explosion magitek (Loaded Gunshield)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 55}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 89.1, largeur: 15.6}
+      surs: [{x: 50, y: 38, r: 7}, {x: 36, y: 50, r: 5}, {x: 64, y: 50, r: 5}]
+      fleches: [[64, 64, 74, 74], [36, 64, 26, 74], [36, 36, 26, 26], [64, 36, 74, 26]]
+      roles: {tank: [[50, 34], [41, 59]], soin: [[37, 62], [63, 62]], dps: [[33, 50], [67, 50], [38, 38], [62, 38]]}
+    consignes:
+      tous: {long: "C'est l'inverse de la rouge : tout explose sauf un cercle autour du boss, et la croix verte file tout droit. Mettez-vous dans ce cercle, chacun du côté de sa place en étoile. Si la ligne passe sur vous, décalez-vous un instant vers un voisin, conseille un guide. Dès que la croix a explosé, écartez-vous : la jauge arrive à 100 et un cercle explose sous chacun. Deux cercles reçus à la fois tuent.", court: "Dans le cercle, puis à votre place"}
+
+  # --- deuxième partie
+  croix-geante:
+    titre: "La croix géante, retenue par les tanks"
+    quand: "Vivere Militare Est, après une courte scène"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    consignes:
+      tank: {long: "Deux emplacements « Repousser l'attaque » (Blade's Pulse) apparaissent : chaque tank en prend un tout de suite, avec une défense qui dure, puis appuie vite sur les touches demandées à l'écran. S'il en manque un, ou si un tank meurt, tout le groupe meurt. Aucun tank ne doit donc être à terre juste avant.", court: "Prenez-en un, défense, martelez"}
+      soin: {long: "Les deux tanks retiennent une croix géante et perdent de la vie sans arrêt, et des coups réguliers blessent tout le groupe : gardez vos gros soins de groupe pour ce moment. D'après un guide, un dernier coup part quand la croix est détruite : que tout le monde soit bien soigné. Si un tank est mort juste avant, relevez-le en premier.", court: "Gros soins sur tous, sans arrêt"}
+      dps: {long: "Les tanks retiennent une croix géante : détruisez-la. Vous avez 60 secondes au plus, mais chaque seconde épuise vos soigneurs. Lancez vos attaques les plus fortes. Si elle n'est pas détruite à temps, tout le groupe meurt.", court: "Tout sur la croix géante"}
+
+  serie-recul:
+    titre: "Série du recul : tourelles et copies du boss"
+    quand: "Une des trois séries, dans un ordre variable"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+      surs: [{x: 65.6, y: 62, r: 7}]
+      objets:
+        - {x: 18.8, y: 6, etiquette: "copie"}
+        - {x: 34.4, y: 6, etiquette: "copie"}
+        - {x: 50, y: 6, etiquette: "copie"}
+        - {x: 81.2, y: 6, etiquette: "copie"}
+      fleches: [[65.6, 61, 58, 54]]
+    consignes:
+      tank: {long: "La jauge qui repousse se lance, et cinq tourelles arrivent. Deux d'entre elles s'attachent à des joueurs par un lien : chaque tank en prend un en passant dans le lien, avec une défense. Quatre copies du boss se rangent au nord, et chacune frappe tout droit : allez dans le seul couloir sans copie. Dès qu'elles ont frappé, courez contre le boss ou lancez Portée de bras (Arm's Length). Puis viennent les quatre coups devant et un derrière.", court: "Un lien chacun, couloir, puis le boss"}
+      soin: {long: "La jauge qui repousse se lance, et cinq tourelles arrivent. Les tanks prennent les liens de deux d'entre elles : soignez-les. Quatre copies du boss se rangent au nord, et chacune frappe tout droit : allez dans le seul couloir sans copie. Dès qu'elles ont frappé, courez contre le boss ou lancez Stoïcisme (Surecast). Puis viennent les quatre coups devant et un derrière.", court: "Couloir libre, puis contre le boss"}
+      dps: {long: "La jauge qui repousse se lance, et cinq tourelles arrivent. Détruisez les trois que l'on peut cibler : au bout de 35 secondes environ, d'après un guide, elles explosent et peuvent tuer le groupe. Évitez les lignes fines qu'elles tirent. Un autre guide conseille de commencer par les plus éloignées du couloir sûr. Laissez les liens aux tanks. Quatre copies du boss se rangent au nord, et chacune frappe tout droit : allez dans le seul couloir sans copie. Dès qu'elles ont frappé, courez contre le boss ou annulez le recul. Puis viennent les quatre coups devant et un derrière.", court: "3 tourelles, couloir, puis le boss"}
+
+  serie-contre:
+    titre: "Série des boucliers violets : avec la croix verte"
+    quand: "Une des trois séries, dans un ordre variable"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 55}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 89.1, largeur: 15.6}
+      surs: [{x: 63, y: 49, r: 4}, {x: 37, y: 49, r: 4}, {x: 50, y: 37, r: 4}]
+      fleches: [[54, 62, 61, 56], [46, 62, 39, 56]]
+    consignes:
+      tous: {long: "Groupés au sud pour les croix bleues, restez-y le temps que le boss pose la croix verte. Glissez ensuite sur un côté, tout près du boss : le cercle autour de lui est le seul endroit sûr. Les boucliers violets arrivent presque en même temps : arrêtez de frapper, puis ne frappez que depuis un côté libre. S'ils sont sur ses deux côtés, passez au nord une fois les croix bleues parties, pas au sud, où file la ligne verte. Une erreur vous repousse dans l'explosion. Le gros coup à partager entre tanks termine la série.", court: "Près du boss, frappez un côté libre"}
+
+  serie-explosion:
+    titre: "Série de l'explosion : croix rouge, puis couloir"
+    quand: "Une des trois séries, dans un ordre variable"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+      surs: [{x: 65.6, y: 30, r: 7}, {x: 65.6, y: 70, r: 7}]
+      objets:
+        - {x: 18.8, y: 6, etiquette: "copie"}
+        - {x: 34.4, y: 6, etiquette: "copie"}
+        - {x: 50, y: 6, etiquette: "copie"}
+        - {x: 81.2, y: 6, etiquette: "copie"}
+      roles: {tank: [[61.5, 25], [61.5, 66]], soin: [[69.7, 25], [69.7, 66]], dps: [[61.5, 35], [69.7, 35], [61.5, 76], [69.7, 76]]}
+    consignes:
+      tous: {long: "Le boss pose la croix rouge : sortez du cercle central et de la ligne, chacun à sa place en étoile. Un cercle explose sous chacun presque en même temps que la croix. Quatre copies du boss sont alors rangées au nord : courez dans le seul couloir sans copie (schéma), un groupe de quatre au nord, l'autre au sud. Vous y partagez le coup sur les soigneurs, juste après le passage des copies. Le gros coup sur les tanks suit : les autres passent au sud.", court: "Écart, couloir libre, deux groupes"}
+
+  bouclier:
+    titre: "Le bouclier à briser"
+    quand: "Après les trois séries ; le boss part au nord"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 16, angle: 110, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 130, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 150, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 170, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 190, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 210, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 230, ouverture: 10, rayon: 70}
+        - {forme: cone, x: 50, y: 16, angle: 250, ouverture: 10, rayon: 70}
+      objets: [{x: 50, y: 16, etiquette: "bouclier"}]
+      roles: {tank: [[45.5, 41], [54.5, 41]], soin: [[37.5, 37.7], [62.5, 37.7]], dps: [[31, 32], [69, 32], [26.5, 24.5], [73.5, 24.5]]}
+    consignes:
+      tous: {long: "Le boss s'abrite derrière un grand bouclier et prépare une attaque qui tue tout le monde : brisez-le en moins de 50 secondes environ. Il lance deux attaques, dans un ordre variable : lisez le nom de l'incantation. Étincelle magitek (Magitek Spark) : un cône très fin vers chacun ; formez un arc, personne devant ni derrière un autre (schéma). Flammes magitek (Magitek Torch) : une ligne à partager ; serrez-vous tous devant le bouclier.", court: "Étincelle : en arc. Flammes : serrés"}
+
+  # --- dernière partie
+  cones:
+    titre: "Les cônes qui tournent : déposez, rentrez"
+    quand: "Fortius, au début de la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 45, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 135, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 225, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 315, ouverture: 22.5, rayon: 55}
+      fleches: [[50, 20, 50, 32], [50, 80, 50, 68], [20, 50, 32, 50], [80, 50, 68, 50]]
+      roles: {tank: [[50.0, 17.0], [50.0, 83.0]], soin: [[26.7, 73.3], [73.3, 73.3]], dps: [[17.0, 50.0], [83.0, 50.0], [26.7, 26.7], [73.3, 26.7]]}
+    consignes:
+      tous: {long: "Chacun reçoit un cône venu du boss et laisse une flaque sous lui. Allez à votre place en étoile, tout près du bord lumineux sans le toucher, pour y déposer la flaque. Le premier coup ne s'évite pas. Aussitôt touché, avancez tout droit vers le boss, sans faire un pas de côté. Personne ne doit être devant ou derrière un autre. Il existe d'autres méthodes : mettez-vous d'accord avant.", court: "Flaque au bord, puis tout droit"}
+
+  cones-suite:
+    titre: "Trois rotations : un pas de côté, puis retour"
+    quand: "Juste après le premier coup de Fortius"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: cone, x: 50, y: 50, angle: 22.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 67.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 112.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 157.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 202.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 247.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 292.5, ouverture: 22.5, rayon: 55}
+        - {forme: cone, x: 50, y: 50, angle: 337.5, ouverture: 22.5, rayon: 55}
+      surs: [{x: 50, y: 34, r: 3}, {x: 50, y: 66, r: 3}, {x: 34, y: 50, r: 3}, {x: 66, y: 50, r: 3}]
+      roles: {tank: [[50.0, 34.0], [50.0, 66.0]], soin: [[38.7, 61.3], [61.3, 61.3]], dps: [[34.0, 50.0], [66.0, 50.0], [38.7, 38.7], [61.3, 38.7]]}
+    consignes:
+      tous: {long: "Les cônes tournent ensuite autour du boss et frappent encore trois fois. Première rotation : ils tombent entre les joueurs, ne bougez pas (schéma). Ensuite, faites un pas de côté, à l'endroit où un cône vient de frapper : à gauche ou à droite, peu importe. Après la rotation suivante, revenez à votre place. Restez-y, écartés, car la jauge d'explosion arrive à 100 : un cercle explose sous chacun. Suivent le partage par quatre autour des soigneurs, puis le gros coup sur les tanks.", court: "Immobile, un pas de côté, puis retour"}
+
+  cones-copies:
+    titre: "Les cônes, puis les copies et le recul"
+    quand: "Fortius, pour la deuxième fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    schema:
+      dangers:
+        - {forme: bande, x1: 1.2, y1: 6.05, x2: 98.8, y2: 6.05, largeur: 9.8}
+        - {forme: bande, x1: 1.2, y1: 93.95, x2: 98.8, y2: 93.95, largeur: 9.8}
+        - {forme: bande, x1: 6.05, y1: 10.9, x2: 6.05, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 93.95, y1: 10.9, x2: 93.95, y2: 89.1, largeur: 9.8}
+        - {forme: bande, x1: 18.8, y1: 10.9, x2: 18.8, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 34.4, y1: 10.9, x2: 34.4, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 15.6}
+        - {forme: bande, x1: 81.2, y1: 10.9, x2: 81.2, y2: 89.1, largeur: 15.6}
+      surs: [{x: 65.6, y: 55, r: 7}]
+      objets:
+        - {x: 18.8, y: 6, etiquette: "copie"}
+        - {x: 34.4, y: 6, etiquette: "copie"}
+        - {x: 50, y: 6, etiquette: "copie"}
+        - {x: 81.2, y: 6, etiquette: "copie"}
+      fleches: [[50, 66, 62, 60], [64, 54, 57, 51]]
+    consignes:
+      tous: {long: "La jauge qui repousse se lance, et quatre copies du boss se rangent au nord. Ne vous en occupez pas tout de suite : faites d'abord les cônes qui tournent, comme la première fois. Repérez en même temps le couloir sans copie. Dès la dernière rotation, entrez-y. Les copies frappent, puis le recul part aussitôt : courez contre le boss, ou annulez-le avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast).", court: "Cônes, couloir libre, puis le boss"}
+
+  tout-ensemble:
+    titre: "Tout part au cinquième coup"
+    quand: "Après le recul : croix bleues, copies, croix verte"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    consignes:
+      tous: {long: "Plusieurs attaques s'empilent et attendent. Groupez-vous au sud pour les croix bleues, tous tournés pareil, jamais vers le couloir libre. Allez ensuite dans le couloir sans copie et partagez-y le coup sur les soigneurs, un groupe de quatre au nord, un au sud. Le boss pose la croix verte, puis commence ses cinq coups : passez dans son dos pour les quatre premiers, puis revenez devant lui. Le cinquième frappe derrière, et tout part en même temps : soyez tout près du boss, dans le couloir libre, hors de la ligne de la croix verte. Le gros coup sur les tanks suit.", court: "Couloir, dos du boss, puis devant"}
+
+  rouge-balayage:
+    titre: "La croix rouge avec le balayage, puis la fin"
+    quand: "Ignis Est, puis Alea Jacta Est (Alea Iacta Est)"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-80-patch-5-25.md#defi-80-525-extreme"
+    consignes:
+      tous: {long: "Le boss pose la croix rouge, puis frappe quatre fois devant lui et une fois derrière. Cette fois, rester contre lui est impossible : le grand cercle explose avec le cinquième coup. Passez dans son dos, décalé sur un côté. Après le quatrième coup, repassez devant lui par ce côté, hors du cercle central et hors de la ligne de la croix. Les cônes reviennent ensuite. Si le combat dure trop, environ 12 minutes d'après un guide, le boss relance Altius et tue tout le monde.", court: "Dans son dos, de côté, puis devant"}
