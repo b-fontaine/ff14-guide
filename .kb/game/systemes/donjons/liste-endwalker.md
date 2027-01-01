@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour"]
 ---
 
 Liste des donjons d'Endwalker (niveaux 81 à 90), au patch 7.58. Niveaux 81 à 89 : « gain de niveaux » ; niveau 90 : « donjons avancés ». Les noms marqués `SPOILER` révèlent des éléments d'intrigue.
@@ -29,7 +29,7 @@ Le classement « épopée » / « optionnel » est déduit du genre de journal d
 | L'Issue aux Impasses — The Dead Ends `SPOILER` | 90 | 540 / 570 | donjons avancés | épopée (scénario principal) |
 | Risette-sur-lune — Smileton | 90 | 540 / 600 | donjons avancés | optionnel : « La face cachée de la lune » (Cutting the Cheese), Loporrite tout affolé, Vieille Sharlayan |
 | Rêve électrique de Stigma-4 — The Stigma Dreamscape | 90 | 540 / 600 | donjons avancés | optionnel : « Les Omicrons rêvent-ils de moutons électriques ? » (Where No Loporrit Has Gone Before), Jammingway, Vieille Sharlayan |
-| Le legs d'Alzadaal — Alzadaal's Legacy | 90 | 560 / 600 | donjons avancés | épopée (scénario principal) |
+| Le legs d'Alzadaal — Alzadaal's Legacy `SPOILER` | 90 | 560 / 600 | donjons avancés | épopée (scénario principal) |
 | Le Château de Troïa — The Fell Court of Troia `SPOILER` | 90 | 575 / 630 | donjons avancés | épopée (scénario principal) |
 | Lapis Manalis | 90 | 590 / 630 | donjons avancés | épopée (scénario principal) |
 | L'île de Haam — The Aetherfont | 90 | 605 | donjons avancés | épopée (scénario principal) |
@@ -46,5 +46,6 @@ Guides de combat sur le site :
 - [[game.instances.ile-de-haam.carrefour]] (L'île de Haam)
 - [[game.instances.lapis-manalis.carrefour]] (Lapis Manalis)
 - [[game.instances.donjon-niveau-90-patch-6-2.carrefour]] (le donjon de niveau 90 du patch 6.2)
+- [[game.instances.donjon-niveau-90-patch-6-1.carrefour]] (le donjon de niveau 90 du patch 6.1)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].
