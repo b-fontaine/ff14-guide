@@ -34,7 +34,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Anglais | Français | Feuille, ligne |
 |---|---|---|
 | Mistwake | Le Sillage brumeux | ContentFinderCondition 1064 |
-| Beyond the Mountains | Un continent nébuleux | Quest 70964 |
+| Beyond the Mountains `SPOILER` | Un continent nébuleux `SPOILER` | Quest 70964 |
 | Alexandria Crater `SPOILER` | Vestiges d'Alexandrie `SPOILER` | PlaceName 4762 |
 | Quan Caverns | grotte de Kwane | PlaceName 5357, carte x6d9/01 |
 | Electrope Mine | Mine abandonnée | repère de la carte x6d9/01 |
@@ -85,7 +85,7 @@ Fiche technique :
 - Niveau 100, niveau d'objet minimum 735, 1 à 4 joueurs, 90 minutes `[O]` (notes 7.4, ContentFinderCondition 1064). Pas de synchronisation de niveau d'objet propre à la mission (`ItemLevelSync` 0) ; au niveau 100, `ParamGrow` donne un plafond de 690, inférieur au minimum demandé : son effet réel n'est pas établi `[?]`, la fiche n'en dit rien.
 - Renforts, Adjuration et mode exploration `[O]` (notes 7.4). Depuis 7.4, en Renforts ou en Adjuration, un joueur mis K.O. par un boss reçoit à l'essai suivant « Volonté inébranlable », un degré par K.O. (5 au plus), chaque degré évitant un K.O. `[O]`.
 - Mission aléatoire « expert » depuis 7.4 ; toujours en 7.5, avec Le Clyteum ; IL moyen demandé pour cette mission aléatoire : 750 depuis 7.5 `[O]`.
-- Déblocage : quête d'épopée 70964 (niveau 100, après la quête 70963), genre « Les machinations des Hivernautes » `[O]` ; CGW, Thonky, Gamer Escape et Icy Veins donnent la même quête `[V]`. Les notes officielles 7.4 masquent la quête et le lieu (« ??? »). La fiche ne la nomme pas : la page du site afficherait son PNJ et son lieu, `SPOILER`.
+- Déblocage : quête d'épopée 70964 (niveau 100, après la quête 70963), genre « Les machinations des Hivernautes » `SPOILER` `[O]` ; CGW, Thonky, Gamer Escape et Icy Veins donnent la même quête `[V]`. Les notes officielles 7.4 masquent la quête et le lieu (« ??? »). La fiche ne la nomme pas : la page du site afficherait son PNJ et son lieu, `SPOILER`.
 - Butin : équipement de niveau d'objet 755 `[R]` (CGW, Icy Veins).
 
 Objectifs français du jeu `[O]` (InstanceContentTextData 43100 à 43105) : « Franchir la grotte de Kwane », « Vaincre le catoblépas de Tréno », « Franchir la plaine de Tréno », « Vaincre Amdusias », « Franchir le centre-ville de Tréno », « Vaincre le griffon de foudre ». Les noms anglais correspondent un à un.
@@ -96,12 +96,12 @@ Trajet :
 - Ordre des lieux `[R]` (Overgear), conforme aux repères des cartes : grotte de Kwane, Mine abandonnée, Territoire des fauves (premier boss), Voie ferroviaire, plaine de Tréno, Entrée de Tréno, Grande Porte, Parvis (deuxième boss), Quartier périphérique, Avenue principale, Allée pavée, Avenue principale, Place de l'hôtel de ville (troisième boss).
 - Salles des boss `[V]` : CGW (titres des répliques) et Overgear les nomment ; positions lues sur les repères des cartes. Le tracé de la fiche est posé à l'œil.
 - On descend le long des rails après le premier boss `[R]` (Icy Veins). Dans la plaine, la foudre tombe par endroits en cercles au sol `[R]` (Gamer Escape).
-- Ennemis ordinaires : peu dangereux `[R]` (Icy Veins) ; plusieurs lancent un cône ou une ligne vers le joueur qui a le plus d'hostilité `[R]` (Gamer Escape), formes confirmées par la feuille Action (45204 à 45206, 45209).
+- Ennemis ordinaires : peu dangereux avant les deux premiers boss, deuxième groupe parfois pénible avant le troisième `[R]` (Icy Veins) ; un zemzelett lance un cercle autour de lui, d'autres un cône ou une ligne vers le joueur qui a le plus d'hostilité `[R]` (Gamer Escape), formes confirmées par la feuille Action (45204 à 45206, 45209).
 - Âmes de foudre brumeuses : par trois, Coup de tonnerre, grand cercle (rayon 8) `[V]` (Icy Veins, Gamer Escape, Action 45208). Centré sur elles d'après Icy Veins, posé sur le tank d'après Gamer Escape ; Action 45208 vise un endroit (portée 15). Interruptible d'après Gamer Escape seul `[R]`.
 
 Catoblépas de Tréno :
 
-- Tremblement de terre : dégâts de groupe `[V]` (les cinq guides). Suit toujours Lumière du diable `[R]` (CGW) ; Gamer Escape le place aussi après.
+- Tremblement de terre : dégâts de groupe `[V]` (les cinq guides). Suit toujours Lumière du diable d'après CGW ; dans l'ordre de Gamer Escape, il la suit la première fois et la troisième, mais Rayon d'éclair vient après la deuxième `[?]` : la fiche dit « souvent ».
 - Extra Foudre : un cercle sur chaque joueur (rayon 5) et d'autres au sol ; ils brisent les rochers `[V]`. Sept cercles au sol `[R]` (Gamer Escape). Si l'on doit toucher un rocher, viser celui qui est déjà condamné `[R]` (Gamer Escape). Lancé avant chaque Lumière du diable `[R]` (Gamer Escape).
 - Lumière du diable : toute la salle, 7 s d'incantation ; s'abriter derrière un rocher, sinon pétrification et K.O. au coup suivant `[V]`. Moins de rochers en fin de combat `[R]` (Game8).
 - Méga Foudre : gros coup sur le tank, petit cercle (rayon 4) `[V]` (CGW, Thonky, données du jeu).

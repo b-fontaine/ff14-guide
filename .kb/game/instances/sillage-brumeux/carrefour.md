@@ -19,7 +19,7 @@ Le Sillage brumeux (*Mistwake*) est un donjon de l'épopée de Dawntrail, ajout�
 
 - Niveau 100, niveau d'objet minimum 735, 1 à 4 joueurs, 90 minutes `[O]`. Il s'ouvre en suivant l'épopée, pendant les quêtes de la mise à jour 7.4 `[V]`.
 - Faisable sans autres joueurs, avec les Renforts ou l'Adjuration `[O]`. Dans ce cas, après un K.O. contre un boss, l'essai suivant donne un effet qui évite un K.O. (jusqu'à cinq) `[O]`.
-- Il est dans la mission aléatoire « expert » au patch 7.58, avec Le Clyteum `[O]` ; cette liste change à chaque mise à jour majeure.
+- Il est dans la mission aléatoire « expert », avec Le Clyteum, depuis la mise à jour 7.5 `[O]` ; cette liste change à chaque mise à jour majeure.
 - Boss, dans l'ordre : catoblépas de Tréno (*Treno Catoblepas*), Amdusias, griffon de foudre (*Thundergust Griffin*) `[O]`.
 - Catoblépas : la foudre brise les rochers de la salle ; gardez-en un intact pour vous cacher derrière pendant Lumière du diable (*Bedeviling Light*) `[V]`.
 - Amdusias : placez-vous là où il n'y a pas d'orbe autour de lui, puis évitez les bulles de poison que ses charges font éclater `[V]`.
