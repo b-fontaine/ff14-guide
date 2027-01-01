@@ -6,11 +6,11 @@ resume: "Point d'entrée sur les raids : à 8 par extension, en alliance à 24, 
 tags: ["raids", "sommaire"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-31
+maj: 2027-01-01
 fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.alexander-poignet-du-pere.carrefour", "game.instances.dedale-antique.carrefour", "game.instances.tour-de-syrcus.carrefour", "game.instances.monde-des-tenebres.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.cite-defendue-de-mhach.carrefour", "game.instances.dun-scaith.carrefour", "game.instances.alexander-bras-du-pere.carrefour", "game.instances.alexander-fardeau-du-pere.carrefour", "game.instances.alexander-poing-du-fils.carrefour", "game.instances.alexander-poignet-du-fils.carrefour", "game.instances.alexander-bras-du-fils.carrefour", "game.instances.windurst-troisieme-perambulation.carrefour", "game.instances.arcadion-poids-lourds-4.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.raids-alliance", "game.systemes.raids.liste-raids-alliance", "game.systemes.raids.sadique-et-fatal", "game.systemes.raids.butin-hebdomadaire", "game.systemes.roulettes.carrefour", "game.systemes.defis.carrefour", "game.systemes.donjons.carrefour", "game.instances.alexander-poing-du-pere.carrefour", "game.instances.alexander-poignet-du-pere.carrefour", "game.instances.dedale-antique.carrefour", "game.instances.tour-de-syrcus.carrefour", "game.instances.monde-des-tenebres.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.cite-defendue-de-mhach.carrefour", "game.instances.dun-scaith.carrefour", "game.instances.alexander-bras-du-pere.carrefour", "game.instances.alexander-fardeau-du-pere.carrefour", "game.instances.alexander-poing-du-fils.carrefour", "game.instances.alexander-poignet-du-fils.carrefour", "game.instances.alexander-bras-du-fils.carrefour", "game.instances.windurst-troisieme-perambulation.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-4.carrefour"]
 ---
 
 Les raids sont les contenus de groupe les plus longs. Notes du sujet :
@@ -36,6 +36,7 @@ Les raids sont les contenus de groupe les plus longs. Notes du sujet :
 - [[game.instances.cite-defendue-de-mhach.carrefour]] : le guide de La Cité défendue de Mhach, raid en alliance de Heavensward.
 - [[game.instances.dun-scaith.carrefour]] : le guide de Dun Scaith, dernier raid en alliance de la série Ombre de Mhach.
 - [[game.instances.windurst-troisieme-perambulation.carrefour]] : le guide de Windurst - La troisième perambulation, dernier raid en alliance des Échos de Vana'diel.
+- [[game.instances.arcadion-poids-lourds-1.carrefour]] : le guide de Poids lourds CCA - match 1, premier combat du dernier palier de l'Arcadion, normal et sadique.
 - [[game.instances.arcadion-poids-lourds-4.carrefour]] : le guide de Poids lourds CCA - match 4, dernier combat de l'Arcadion, normal et sadique.
 
 Voir aussi : [[game.systemes.roulettes.carrefour]], [[game.systemes.defis.carrefour]], [[game.systemes.donjons.carrefour]].

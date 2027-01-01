@@ -1,0 +1,390 @@
+# Poids lourds CCA - match 1 (AAC Heavyweight M1) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-1.md (match1-noms, match1-notes, match1-normal, match1-sadique).
+# Carte x6r9/00 (« Ring fatal »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le ring est le carré clair au centre de la carte, x et y de 46.1 à 53.9 : 40 unités du jeu de côté, 4 × 4 cases de 10.
+# Avec le recadrage (x 50, y 50, côté 9), 1 unité = 2,17 % du recadrage ; les bords des cases sont à 6.6, 28.3, 50, 71.7 et 93.4.
+# Les rayons des cercles et la largeur des colonnes viennent de la feuille Action. Les places des joueurs sont indicatives.
+brouillon: true
+slug: arcadion-poids-lourds-1
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1068
+    deblocage:
+      - texte: "Il faut avoir fini les deux premiers paliers de l'Arcadion en normal, poids mi-lourds puis poids lourds-légers : huit combats. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-noms"
+      - {quete: 70971}
+      - {quete: 70972}
+    boss:
+      - id: vamp-fatale
+        nom: {fr: "Vamp Fatale", en: "Vamp Fatale"}
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Les attaques de base"
+            phases: [n-voix, n-demi-lunes, n-chauves-souris, n-extreme]
+          - titre: "La machine à lames"
+            phases: [n-torture, n-vol, n-cri, n-torture-lunes]
+          - titre: "Le ring rond"
+            phases: [n-final, n-liberation, n-pluie]
+          - titre: "Les engins de torture"
+            phases: [n-lames, n-tours]
+          - titre: "Les mêmes attaques, en plus grand"
+            phases: [n-renforcee, n-melange]
+
+  sadique:
+    mission: 1069
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-noms"
+      - texte: "Aucun raid sadique précédent n'est demandé."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-noms"
+      - texte: "L'inscription passe par l'outil de raid (Raid Finder), pas par l'outil de mission : on y cherche ou on y amène un groupe de huit."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-notes"
+    boss:
+      - id: vamp-fatale
+        nom: {fr: "Vamp Fatale", en: "Vamp Fatale"}
+        salle: {x: 50, y: 50, cote: 9}
+        parties:
+          - titre: "Le début"
+            phases: [s-regles, s-extreme, s-bombe, s-pluie]
+          - titre: "La machine à lames"
+            phases: [s-torture]
+          - titre: "Le ring rond"
+            phases: [s-liberation, s-reprise]
+          - titre: "Les engins de torture"
+            phases: [s-engins]
+          - titre: "La fin"
+            phases: [s-geoles, s-ondes, s-duel, s-derniere, s-griffure, s-limite]
+
+phases:
+  # --- normal
+  n-voix:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Voix mortelle (Killer Voice) touche tout le groupe, sans esquive possible. Réduisez les dégâts si vous le pouvez : d'autres attaques du même genre, sous d'autres noms, marquent chaque changement de décor. Restez loin du vide : on peut tomber du ring, et la chute tue.", court: "Dégâts sur tous ; loin du vide"}
+      soin: {long: "Voix mortelle (Killer Voice) touche tout le groupe, sans esquive possible. Remontez la vie de chacun : d'autres attaques du même genre, sous d'autres noms, marquent chaque changement de décor. Restez loin du vide : on peut tomber du ring, et la chute tue.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Voix mortelle (Killer Voice) touche tout le groupe, sans esquive possible ; les soigneurs s'en occupent. Restez loin du vide : on peut tomber du ring, et la chute tue.", court: "Dégâts sur tous ; loin du vide"}
+
+  n-demi-lunes:
+    titre: "Une moitié du ring, puis l'autre"
+    quand: "Dès le début, puis jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 28.3, y1: 6.6, x2: 28.3, y2: 93.4, largeur: 43.4}
+      surs: [{x: 61, y: 60, r: 8}]
+      fleches: [[61, 60, 39, 60]]
+    consignes:
+      tank: {long: "Demi-lunes (Half Moon) : le boss s'apprête à frapper du pied son orbe rouge, d'un côté : cette moitié du ring est frappée en premier. Placez-vous de l'autre côté, tout près de la ligne du milieu, puis traversez dès que le coup est parti : l'autre moitié est frappée aussitôt après. Tenez le boss droit, face au nord : sa coupe sera plus facile à lire pour tous. Schéma : exemple où l'ouest est frappé d'abord.", court: "À l'opposé de l'orbe, puis traversez"}
+      soin: {long: "Demi-lunes (Half Moon) : le boss s'apprête à frapper du pied son orbe rouge, d'un côté : cette moitié du ring est frappée en premier. Placez-vous de l'autre côté, tout près de la ligne du milieu, puis traversez dès que le coup est parti : l'autre moitié est frappée aussitôt après. Schéma : exemple où l'ouest est frappé d'abord.", court: "À l'opposé de l'orbe, puis traversez"}
+      dps: {long: "Demi-lunes (Half Moon) : le boss s'apprête à frapper du pied son orbe rouge, d'un côté : cette moitié du ring est frappée en premier. Placez-vous de l'autre côté, tout près de la ligne du milieu, puis traversez dès que le coup est parti : l'autre moitié est frappée aussitôt après. Schéma : exemple où l'ouest est frappé d'abord.", court: "À l'opposé de l'orbe, puis traversez"}
+
+  n-chauves-souris:
+    titre: "L'anneau et les chauves-souris"
+    quand: "Après Demi-lunes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 21.7}
+    consignes:
+      tous: {long: "Piétinement fatal (Vamp Stomp) : sortez du grand cercle au centre et regardez où se posent les chauves-souris, qui tournent autour du boss. Un anneau de lumière part ensuite du centre : chaque chauve-souris qu'il touche explose en cercle. Les deux plus proches du centre explosent d'abord : restez près du milieu, à l'écart de ces deux-là. Une fois qu'elles ont explosé, le centre est sûr. Schéma : le premier cercle.", court: "Hors du cercle, puis près du centre"}
+
+  n-extreme:
+    titre: "Le gros coup sur les deux tanks"
+    quand: "Juste après les chauves-souris"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 28, y: 32, r: 13}
+        - {forme: cercle, x: 72, y: 32, r: 13}
+      roles: {tank: [[28, 32], [72, 32]], soin: [[42, 72], [58, 72]], dps: [[38, 80], [46, 80], [54, 80], [62, 80]]}
+    consignes:
+      tank: {long: "Attaque extrême (Hardcore) frappe fort les deux tanks, chacun dans un cercle. Écartez-vous l'un de l'autre et du groupe, et utilisez une réduction de dégâts.", court: "Tanks écartés, réduction de dégâts"}
+      soin: {long: "Attaque extrême (Hardcore) frappe fort les deux tanks, chacun dans un cercle. Restez loin d'eux et remontez leur vie.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Attaque extrême (Hardcore) frappe fort les deux tanks, chacun dans un cercle. Restez loin d'eux.", court: "Restez loin des deux tanks"}
+
+  n-torture:
+    titre: "La machine qui avance"
+    quand: "Quand le ring rétrécit"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 6.6, x2: 17.45, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 28.3, y1: 17.45, x2: 71.7, y2: 17.45, largeur: 21.7}
+      objets: [{x: 50, y: 17.45, etiquette: "machine"}]
+    consignes:
+      tank: {long: "Crissement sadique (Sadistic Screech) blesse tout le groupe et détruit les colonnes de gauche et de droite : soyez au milieu avant la fin. Vamp Fatale quitte le ring, et la torture fatale (Coffinmaker), une rangée de lames, barre le nord et avance case par case ; toucher ses cases tue. Détruisez-la avant qu'elle ait tout recouvert. Entaille funèbre (Coffinfiller) : deux de ses quatre colonnes sont frappées, puis aussitôt les deux autres ; esquivez, puis entrez là où elle vient de frapper.", court: "Au milieu ; détruisez la machine"}
+      soin: {long: "Crissement sadique (Sadistic Screech) blesse tout le groupe et détruit les colonnes de gauche et de droite : soyez au milieu avant la fin, puis soignez. Vamp Fatale quitte le ring, et la torture fatale (Coffinmaker), une rangée de lames, barre le nord et avance case par case ; toucher ses cases tue. Entaille funèbre (Coffinfiller) : deux de ses quatre colonnes sont frappées, puis aussitôt les deux autres ; esquivez, puis entrez là où elle vient de frapper.", court: "Au milieu ; esquivez les colonnes"}
+      dps: {long: "Crissement sadique (Sadistic Screech) blesse tout le groupe et détruit les colonnes de gauche et de droite : soyez au milieu avant la fin. Vamp Fatale quitte le ring, et la torture fatale (Coffinmaker), une rangée de lames, barre le nord et avance case par case. Tout sur elle : il faut la détruire avant qu'elle ait tout recouvert. Au corps à corps, ne marchez pas sur ses cases, cela tue. Entaille funèbre (Coffinfiller) : deux de ses quatre colonnes sont frappées, puis aussitôt les deux autres ; esquivez, puis entrez là où elle vient de frapper.", court: "Tout sur la machine, sans la toucher"}
+
+  n-vol:
+    titre: "Un cercle sur chacun, et la machine avance"
+    quand: "Première avancée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 6.6, x2: 17.45, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 28.3, y1: 28.3, x2: 71.7, y2: 28.3, largeur: 43.4}
+      objets: [{x: 50, y: 17.45, etiquette: "machine"}]
+      fleches: [[50, 42, 50, 62]]
+    consignes:
+      tous: {long: "Vol écorcheur (Flaying Fry) pose un cercle sur chaque joueur, en même temps qu'Avancée (Dead Wake), qui pousse la machine d'une rangée vers vous. Reculez dans les quatre cases qui restent au sud, et écartez-vous les uns des autres.", court: "Reculez d'une rangée, écartez-vous"}
+
+  n-cri:
+    titre: "Deux groupes, un par soigneur"
+    quand: "Deuxième avancée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 6.6, x2: 17.45, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 28.3, y1: 39.15, x2: 71.7, y2: 39.15, largeur: 65.1}
+      objets: [{x: 50, y: 39.15, etiquette: "machine"}]
+      roles: {tank: [[33, 79], [67, 79]], soin: [[37, 83], [63, 83]], dps: [[33, 88], [41, 88], [59, 88], [67, 88]]}
+    consignes:
+      tank: {long: "Cri pénétrant (Penetrating Pitch) marque les deux soigneurs : chacun doit partager ses dégâts avec un groupe. Répartissez-vous à quatre et quatre si possible, sans prendre les deux coups. La machine avance encore d'une rangée : placez-vous dans les deux dernières cases, au sud.", court: "4 par soigneur, tout au sud"}
+      soin: {long: "Cri pénétrant (Penetrating Pitch) vous marque tous les deux : chacun partage ses dégâts avec un groupe. Écartez-vous tôt de l'autre soigneur, un à gauche, un à droite : être pris dans les deux coups tue. La machine avance encore d'une rangée : placez-vous dans les deux dernières cases, au sud.", court: "Un à gauche, un à droite, au sud"}
+      dps: {long: "Cri pénétrant (Penetrating Pitch) marque les deux soigneurs : chacun doit partager ses dégâts avec un groupe. Répartissez-vous à quatre et quatre si possible, sans prendre les deux coups. La machine avance encore d'une rangée : placez-vous dans les deux dernières cases, au sud.", court: "4 par soigneur, tout au sud"}
+
+  n-torture-lunes:
+    titre: "Colonnes et demi-lunes ensemble"
+    quand: "Après la deuxième avancée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Vamp Fatale se place tout au sud, derrière vous. Entaille funèbre (Coffinfiller) et Demi-lunes (Half Moon) partent en même temps : regardez l'orbe derrière vous, mettez-vous dans une colonne sûre du côté opposé, puis passez de l'autre côté, dans une colonne déjà frappée. Finissez la machine : Vamp Fatale redevient alors attaquable et le ring est réparé.", court: "À l'opposé de l'orbe, puis traversez"}
+      soin: {long: "Vamp Fatale se place tout au sud, derrière vous. Entaille funèbre (Coffinfiller) et Demi-lunes (Half Moon) partent en même temps : regardez l'orbe derrière vous, mettez-vous dans une colonne sûre du côté opposé, puis passez de l'autre côté, dans une colonne déjà frappée. La machine détruite, un nouveau Crissement sadique (Sadistic Screech) blesse tout le groupe et répare le ring : soignez.", court: "À l'opposé de l'orbe, puis traversez"}
+      dps: {long: "Vamp Fatale se place tout au sud, derrière vous. Entaille funèbre (Coffinfiller) et Demi-lunes (Half Moon) partent en même temps : regardez l'orbe derrière vous, mettez-vous dans une colonne sûre du côté opposé, puis passez de l'autre côté, dans une colonne déjà frappée. Finissez la machine : Vamp Fatale redevient alors attaquable et le ring est réparé.", court: "Orbe derrière vous ; finissez la machine"}
+
+  n-final:
+    titre: "Le bord interdit et les cercles au sol"
+    quand: "Après Fauchage du public"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Fauchage du public (Crowd Kill), puis Final fatal (Finale Fatale) : deux attaques sur tout le groupe. Le ring devient rond : son bord est dangereux, restez à l'intérieur. Des cercles rouge sombre apparaissent au sol, par vagues : sortez-en à chaque fois.", court: "Loin du bord, hors des cercles"}
+      soin: {long: "Fauchage du public (Crowd Kill), puis Final fatal (Finale Fatale) : deux attaques sur tout le groupe, à soigner. Le ring devient rond : son bord est dangereux, restez à l'intérieur. Des cercles rouge sombre apparaissent au sol, par vagues : sortez-en à chaque fois.", court: "Soignez ; loin du bord et des cercles"}
+      dps: {long: "Fauchage du public (Crowd Kill), puis Final fatal (Finale Fatale) : deux attaques sur tout le groupe. Le ring devient rond : son bord est dangereux, restez à l'intérieur. Des cercles rouge sombre apparaissent au sol, par vagues : sortez-en à chaque fois.", court: "Loin du bord, hors des cercles"}
+
+  n-liberation:
+    titre: "Quatre joueurs marqués, puis des croix"
+    quand: "Pendant les cercles au sol, deux fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Libération d'éther (Aetherletting) marque quatre joueurs d'un cercle, puis, plus tard, les quatre autres. Marqué : éloignez-vous des autres, plutôt vers l'extérieur si vous jouez à distance, sans toucher le bord ni vous arrêter dans un cercle rouge. Le cercle de chaque joueur marqué laisse au sol des fissures en forme de + ou de X : ces lignes vont exploser sur toute la longueur du ring. Placez-vous là où aucune ne pointe.", court: "Marqué : écartez-vous. Fuyez les lignes"}
+
+  n-pluie:
+    titre: "Plusieurs coups à partager"
+    quand: "Après les croix"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Pluie brutale (Brutal Rain) frappe quatre fois de suite un joueur marqué. Mettez-vous tous sur lui jusqu'au dernier coup, avec une réduction de dégâts. Après d'autres cercles au sol, Soif insatiable (Insatiable Thirst) touche tout le groupe et rend au ring sa forme carrée.", court: "Tous sur le marqué, 4 coups"}
+      soin: {long: "Pluie brutale (Brutal Rain) frappe quatre fois de suite un joueur marqué, souvent un soigneur. Mettez-vous tous ensemble jusqu'au dernier coup et soignez pendant toute la série. Après d'autres cercles au sol, Soif insatiable (Insatiable Thirst) touche tout le groupe et rend au ring sa forme carrée.", court: "Groupez-vous, soignez les 4 coups"}
+      dps: {long: "Pluie brutale (Brutal Rain) frappe quatre fois de suite un joueur marqué. Mettez-vous tous sur lui jusqu'au dernier coup. Après d'autres cercles au sol, Soif insatiable (Insatiable Thirst) touche tout le groupe et rend au ring sa forme carrée.", court: "Tous sur le marqué, 4 coups"}
+
+  n-lames:
+    titre: "Les lames qui traversent"
+    quand: "Au deuxième rétrécissement"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 6.6, x2: 17.45, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 93.4, largeur: 21.7}
+    consignes:
+      tank: {long: "Crissement sadique (Sadistic Screech) détruit de nouveau les colonnes de gauche et de droite : soyez au milieu. Ensuite, de grandes lames passent d'est en ouest et de petites du nord au sud, sans arrêt. Les toucher blesse et fait saigner : gardez un œil sur elles en faisant tout le reste.", court: "Au milieu, évitez les lames"}
+      soin: {long: "Crissement sadique (Sadistic Screech) détruit de nouveau les colonnes de gauche et de droite : soyez au milieu. Ensuite, de grandes lames passent d'est en ouest et de petites du nord au sud, sans arrêt. Les toucher blesse et fait saigner. Voix mortelle (Killer Voice) tombe aussi pendant ce passage : gardez tout le monde en bonne santé.", court: "Évitez les lames, soignez le groupe"}
+      dps: {long: "Crissement sadique (Sadistic Screech) détruit de nouveau les colonnes de gauche et de droite : soyez au milieu. Ensuite, de grandes lames passent d'est en ouest et de petites du nord au sud, sans arrêt. Les toucher blesse et fait saigner : gardez un œil sur elles en faisant tout le reste.", court: "Au milieu, évitez les lames"}
+
+  n-tours:
+    titre: "Deux tours, puis deux boules à pointes"
+    quand: "Pendant que les lames passent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tank: {long: "Deux tours, des cercles au sol où il faut se tenir, apparaissent ensemble : un joueur doit se tenir dans chacune, sinon elle explose sur tout le groupe. Si l'une est vide, prenez-la. Chaque tour laisse un fléau fatal (Fatal Flail), une boule à pointes : frappez-la avant la fin d'Explosion de pointes (Barbed Burst), qui blesse tout le groupe. Cela recommence avec deux autres tours, puis un Crissement sadique (Sadistic Screech) rend le ring entier.", court: "1 joueur par tour, puis les boules"}
+      soin: {long: "Deux tours, des cercles au sol où il faut se tenir, apparaissent ensemble : un joueur doit se tenir dans chacune, sinon elle explose sur tout le groupe. Si l'une est vide, prenez-la. Chaque tour laisse un fléau fatal (Fatal Flail), une boule à pointes que le groupe doit détruire avant la fin d'Explosion de pointes (Barbed Burst), qui blesse tout le monde. Cela recommence avec deux autres tours, puis un Crissement sadique (Sadistic Screech) rend le ring entier.", court: "1 joueur par tour, soignez le groupe"}
+      dps: {long: "Deux tours, des cercles au sol où il faut se tenir, apparaissent ensemble : un joueur doit se tenir dans chacune, sinon elle explose sur tout le groupe. Si l'une est vide, prenez-la. Chaque tour laisse un fléau fatal (Fatal Flail), une boule à pointes : laissez le boss et détruisez-les toutes les deux avant la fin d'Explosion de pointes (Barbed Burst), qui blesse tout le groupe. Cela recommence avec deux autres tours, puis un Crissement sadique (Sadistic Screech) rend le ring entier.", court: "1 joueur par tour, puis les 2 boules"}
+
+  n-renforcee:
+    titre: "Des zones plus grandes"
+    quand: "Après le deuxième Fauchage du public"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 32.65, y1: 6.6, x2: 32.65, y2: 93.4, largeur: 52.1}
+      surs: [{x: 74, y: 60, r: 8}]
+      fleches: [[74, 60, 26, 60]]
+    consignes:
+      tank: {long: "L'orbe du boss a grossi. Demi-lunes (Half Moon) dépasse maintenant le milieu : mettez-vous au-delà du cercle dessiné sous le boss, puis traversez plus loin. Attaque extrême (Hardcore) couvre un cercle bien plus large : les deux tanks s'éloignent franchement l'un de l'autre et du groupe. Pluie brutale (Brutal Rain) passe à cinq coups.", court: "Tanks très loin l'un de l'autre"}
+      soin: {long: "L'orbe du boss a grossi. Demi-lunes (Half Moon) dépasse maintenant le milieu : mettez-vous au-delà du cercle dessiné sous le boss, puis traversez plus loin. Attaque extrême (Hardcore) couvre un cercle bien plus large autour de chaque tank : tenez-vous loin d'eux. Pluie brutale (Brutal Rain) passe à cinq coups.", court: "Demi-lunes : visez plus loin du milieu"}
+      dps: {long: "L'orbe du boss a grossi. Demi-lunes (Half Moon) dépasse maintenant le milieu : mettez-vous au-delà du cercle dessiné sous le boss, puis traversez plus loin. Attaque extrême (Hardcore) couvre un cercle bien plus large autour de chaque tank : tenez-vous loin d'eux. Pluie brutale (Brutal Rain) passe à cinq coups.", court: "Demi-lunes : visez plus loin du milieu"}
+
+  n-melange:
+    titre: "Chauves-souris et cercles en même temps"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-normal"
+    consignes:
+      tous: {long: "Final fatal (Finale Fatale) revient, cette fois avec Piétinement fatal (Vamp Stomp) : esquivez les chauves-souris près du centre, comme au début, en sortant aussi des cercles rouge sombre. Le boss répète ensuite des attaques déjà vues jusqu'à sa défaite.", court: "Chauves-souris et cercles à la fois"}
+
+  # --- sadique
+  s-regles:
+    titre: "Chaque erreur renforce le boss"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé, réparti d'avance en deux équipes de quatre (un tank, un soigneur, deux DPS), et une place fixe pour chacun. Quand un joueur est touché par une zone évitable, ou tombe, le boss gagne un cumul d'Éther amplifié (Satisfied) et frappe plus fort ; Fauchage du public (Crowd Kill) lui en donne quatre. À huit cumuls, Demi-lunes (Half Moon) et Attaque extrême (Hardcore) couvrent bien plus de terrain : c'est toujours le cas après le deuxième Fauchage du public.", court: "2 équipes de 4 ; pas d'erreur"}
+
+  s-extreme:
+    titre: "Le gros coup sur les deux tanks"
+    quand: "Après la première Voix mortelle"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Attaque extrême (Hardcore) frappe les deux joueurs que le boss vise en priorité (les deux premiers en inimitié), dans un cercle que rien n'affiche au sol. Les deux tanks activent dès le début leur posture, qui attire le boss, s'écartent et réduisent les dégâts. À huit cumuls d'Éther amplifié (Satisfied), le cercle devient énorme.", court: "2 postures de tank ; écartez-vous"}
+      soin: {long: "Attaque extrême (Hardcore) frappe les deux tanks, dans un cercle que rien n'affiche au sol. Restez loin d'eux et remontez leur vie. À huit cumuls d'Éther amplifié (Satisfied), le cercle devient énorme.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Attaque extrême (Hardcore) frappe les deux tanks, dans un cercle que rien n'affiche au sol. Restez loin d'eux. À huit cumuls d'Éther amplifié (Satisfied), le cercle devient énorme.", court: "Restez loin des deux tanks"}
+
+  s-bombe:
+    titre: "L'anneau vous fait exploser aussi"
+    quand: "Piétinement fatal"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Piétinement fatal (Vamp Stomp) : comme en normal, mais chacun porte Bombe ailée (Curse of the Bombpyre). Quand l'anneau vous touche, vous explosez en cercle : soyez seul à ce moment, loin des chauves-souris, car deux explosions qui se chevauchent peuvent tuer. Comme les DPS au corps à corps, laissez-vous toucher tôt, près du centre, chacun de son côté, puis revenez au milieu.", court: "Touché par l'anneau : soyez seul"}
+      soin: {long: "Piétinement fatal (Vamp Stomp) : comme en normal, mais chacun porte Bombe ailée (Curse of the Bombpyre). Quand l'anneau vous touche, vous explosez en cercle : soyez seul à ce moment, car deux explosions qui se chevauchent peuvent tuer. Attendez vers les coins, laissez passer les explosions des chauves-souris, puis touchez l'anneau à votre tour et rejoignez le centre.", court: "Attendez dans un coin, seul"}
+      dps: {long: "Piétinement fatal (Vamp Stomp) : comme en normal, mais chacun porte Bombe ailée (Curse of the Bombpyre). Quand l'anneau vous touche, vous explosez en cercle : soyez seul à ce moment, loin des chauves-souris, car deux explosions qui se chevauchent peuvent tuer. Au corps à corps, laissez-vous toucher tôt, près du centre, puis revenez au milieu. À distance, attendez vers les coins et passez après.", court: "Mêlée tôt et près, distance après"}
+
+  s-pluie:
+    titre: "Plusieurs coups à partager"
+    quand: "Plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Pluie brutale (Brutal Rain) : mettez-vous tous ensemble jusqu'au dernier coup et réduisez les dégâts. Trois coups au début, puis davantage à mesure que le combat avance.", court: "Tous ensemble, réduisez les dégâts"}
+      soin: {long: "Pluie brutale (Brutal Rain) vise un soigneur : tout le groupe se met sur lui jusqu'au dernier coup. Trois coups au début, puis davantage à mesure que le combat avance.", court: "Groupez-vous, soignez chaque coup"}
+      dps: {long: "Pluie brutale (Brutal Rain) : mettez-vous tous ensemble jusqu'au dernier coup. Trois coups au début, puis davantage à mesure que le combat avance.", court: "Tous ensemble jusqu'au dernier coup"}
+
+  s-torture:
+    titre: "La machine et les demi-lunes ensemble"
+    quand: "Au premier rétrécissement"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 17.45, y1: 6.6, x2: 17.45, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 82.55, y1: 6.6, x2: 82.55, y2: 93.4, largeur: 21.7}
+        - {forme: bande, x1: 28.3, y1: 17.45, x2: 71.7, y2: 17.45, largeur: 21.7}
+      objets: [{x: 50, y: 17.45, etiquette: "machine"}]
+    consignes:
+      tank: {long: "Détruisez la torture fatale (Coffinmaker) avant qu'elle recouvre le ring. Ne comptez pas sur un dessin au sol : deux de ses lames brillent, puis les deux autres, et frappent dans cet ordre. En même temps, Vamp Fatale lance Demi-lunes (Half Moon) depuis un côté : c'est la moitié avant (côté machine) ou arrière qui est frappée d'abord. Partez dans une colonne et une moitié sûres, puis glissez en diagonale. À la fin, Vamp Fatale se place au sud et frappe à gauche ou à droite, même si la machine vient d'être détruite. Reculez à chaque Avancée (Dead Wake), qui tue.", court: "Lisez les lames qui brillent et l'orbe"}
+      soin: {long: "La torture fatale (Coffinmaker) avance vers le sud. Ne comptez pas sur un dessin au sol : deux de ses lames brillent, puis les deux autres, et frappent dans cet ordre. En même temps, Vamp Fatale lance Demi-lunes (Half Moon) depuis un côté : c'est la moitié avant (côté machine) ou arrière qui est frappée d'abord. Partez dans une colonne et une moitié sûres, puis glissez en diagonale. À la fin, Vamp Fatale se place au sud et frappe à gauche ou à droite, même si la machine vient d'être détruite. Reculez à chaque Avancée (Dead Wake), qui tue.", court: "Lisez les lames qui brillent et l'orbe"}
+      dps: {long: "Détruisez la torture fatale (Coffinmaker) avant qu'elle recouvre le ring. Ne comptez pas sur un dessin au sol : deux de ses lames brillent, puis les deux autres, et frappent dans cet ordre. En même temps, Vamp Fatale lance Demi-lunes (Half Moon) depuis un côté : c'est la moitié avant (côté machine) ou arrière qui est frappée d'abord. Partez dans une colonne et une moitié sûres, puis glissez en diagonale. À la fin, Vamp Fatale se place au sud et frappe à gauche ou à droite, même si la machine vient d'être détruite. Au corps à corps, reculez à temps : Avancée (Dead Wake) tue.", court: "Lames et orbe ; reculez à temps"}
+
+  s-liberation:
+    titre: "Les croix à poser près du bord"
+    quand: "Après Final fatal"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Le ring est devenu rond, et toucher son bord tue : restez juste à l'intérieur. Libération d'éther (Aetherletting) : des cônes partent du boss en tournant, et les joueurs sont marqués à tour de rôle. Chacun a sa place fixe autour du ring, juste entre deux cônes, près du bord : posez-y votre cercle sans recouvrir celui d'un autre. Une fois tous les cercles posés, retrouvez-vous au centre exact : si chacun a bien posé le sien, aucune ligne n'y passe.", court: "Cercle près du bord, puis au centre"}
+
+  s-reprise:
+    titre: "Des attaques connues, dans le ring rond"
+    quand: "Avant que le ring redevienne carré"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Attaque extrême (Hardcore), Piétinement fatal (Vamp Stomp), Demi-lunes (Half Moon), puis Pluie brutale (Brutal Rain) reviennent, dans un ring plus petit. Reprenez les mêmes places qu'au début. Si l'orbe du boss a grossi, il a déjà huit cumuls : visez plus loin.", court: "Mêmes places, moins d'espace"}
+
+  s-engins:
+    titre: "Tours, boules et sceptre"
+    quand: "Au deuxième rétrécissement, trois vagues"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Les lames traversent le ring, comme en normal. À chaque vague, prenez chacun une des deux tours, avec une réduction de dégâts : un tank au nord, l'autre au sud. Chacune laisse un fléau fatal (Fatal Flail) à détruire avant Explosion de pointes (Barbed Burst). Ne restez pas dans la zone du sceptre fatal (Deadly Doornail), qui grandit.", court: "Une tour par tank, à chaque vague"}
+      soin: {long: "Les lames traversent le ring, comme en normal, et font saigner. À chaque vague, les tanks prennent les deux tours, et Voix mortelle (Killer Voice) tombe aussi pendant ce passage : gardez tout le monde en bonne santé. Ne restez pas dans la zone du sceptre fatal (Deadly Doornail), qui grandit.", court: "Soignez à chaque vague, fuyez les lames"}
+      dps: {long: "Les lames traversent le ring, comme en normal. À chaque vague, les tours des tanks laissent deux fléaux fatals (Fatal Flail), et un sceptre fatal (Deadly Doornail) pose une zone qui grandit et fait exploser plus tôt les fléaux qu'elle atteint. À distance : le sceptre d'abord. Au corps à corps : les fléaux, avant Explosion de pointes (Barbed Burst). Tout doit être détruit avant le Crissement sadique (Sadistic Screech) qui termine ce passage.", court: "Sceptre à distance, fléaux en mêlée"}
+
+  s-geoles:
+    titre: "Quatre geôles à casser seul"
+    quand: "Après le deuxième Fauchage du public"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Final fatal (Finale Fatale) a rendu le ring rond, au bord mortel. Enfer carcéral (Hell in a Cell) : quatre tours apparaissent. La première équipe de quatre y entre, un joueur par tour, dans un ordre fixé d'avance. Chacun se retrouve enfermé avec une geôle fatale (Charnel Cell) que lui seul peut blesser : détruisez-la pour sortir. La seconde équipe prend les quatre tours suivantes : être pris deux fois tue.", court: "Équipe 1, puis équipe 2 : 1 par tour"}
+
+  s-ondes:
+    titre: "Les cônes, pour ceux qui sont dehors"
+    quand: "Pendant les geôles, deux fois par équipe"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Lisez le nom de l'attaque. Onde étalée (Ultrasonic Spread) : un cône sur un tank, un sur un soigneur, un sur un DPS. Le vôtre est le plus large et frappe très fort : prenez le plus grand espace entre deux tours, avec une réduction de dégâts. Onde agrégée (Ultrasonic Amp) : les quatre joueurs dehors partagent le cône dans ce même espace.", court: "Étalée ou agrégée : le grand espace"}
+      soin: {long: "Lisez le nom de l'attaque. Onde étalée (Ultrasonic Spread) : un cône sur un tank, un sur un soigneur, un sur un DPS. Le tank prend le plus grand espace entre deux tours ; allez dans l'espace voisin convenu, sans toucher ceux qui sont enfermés. Onde agrégée (Ultrasonic Amp) : partagez le cône à quatre dans le grand espace.", court: "Onde étalée, écart ; agrégée, ensemble"}
+      dps: {long: "Lisez le nom de l'attaque. Onde étalée (Ultrasonic Spread) : un cône sur un tank, un sur un soigneur, un sur un DPS. Le tank prend le plus grand espace entre deux tours ; allez dans l'espace voisin convenu, sans toucher ceux qui sont enfermés. Onde agrégée (Ultrasonic Amp) : partagez le cône à quatre dans le grand espace.", court: "Onde étalée, écart ; agrégée, ensemble"}
+
+  s-duel:
+    titre: "Liés à une chauve-souris"
+    quand: "Après les geôles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Chiroptère mortel (Undead Deathmatch) : deux grandes tours, une par équipe de quatre. Un lien vous attache ensuite à une chauve-souris qui tourne autour du boss : suivez-la, car un lien trop long blesse et affaiblit. En même temps, évitez cinq séries de cônes. Dès la quatrième, regardez le signe au-dessus de votre chauve-souris ; son attaque part après la cinquième : un cercle plein, collez-vous au boss ; un anneau, mettez-vous sous la chauve-souris. Tout cela se fait deux fois, et elle peut changer de sens.", court: "Cercle, au boss ; anneau, sous elle"}
+
+  s-derniere:
+    titre: "Une dernière série, en plus grand"
+    quand: "Après Chiroptère mortel"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tank: {long: "Pluie brutale (Brutal Rain), Piétinement fatal (Vamp Stomp), Demi-lunes (Half Moon), puis Attaque extrême (Hardcore) reviennent, dans le ring rond. Les deux dernières sont agrandies : pour Attaque extrême, allez le plus loin possible de l'autre tank et du groupe, sans toucher le bord.", court: "Tanks très loin l'un de l'autre"}
+      soin: {long: "Pluie brutale (Brutal Rain), Piétinement fatal (Vamp Stomp), Demi-lunes (Half Moon), puis Attaque extrême (Hardcore) reviennent, dans le ring rond. Les deux dernières sont agrandies : traversez plus loin du milieu pour Demi-lunes, puis laissez beaucoup de place aux tanks.", court: "Plus loin du milieu et des tanks"}
+      dps: {long: "Pluie brutale (Brutal Rain), Piétinement fatal (Vamp Stomp), Demi-lunes (Half Moon), puis Attaque extrême (Hardcore) reviennent, dans le ring rond. Les deux dernières sont agrandies : traversez plus loin du milieu pour Demi-lunes, puis laissez beaucoup de place aux tanks.", court: "Plus loin du milieu et des tanks"}
+
+  s-griffure:
+    titre: "Les cônes qui alternent"
+    quand: "Pendant Chiroptère mortel, puis avant la fin"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Griffure sanguine (Sanguine Scratch) : cinq séries de cônes. Seule la première est dessinée au sol. Tenez-vous dans un espace libre, puis entrez là où un cône vient de frapper, et recommencez : chaque série vise les endroits que la précédente a épargnés.", court: "Entrez là où ça vient de frapper"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Vers 10 minutes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-1.md#match1-sadique"
+    consignes:
+      tous: {long: "Après un troisième Fauchage du public (Crowd Kill), le boss lance un dernier Final fatal (Finale Fatale), qui met tout le groupe à terre. Il doit être vaincu avant ce coup, qui tombe quelques secondes après la dixième minute. L'Écho, un bonus de 17 % aux PV, aux dégâts et aux soins depuis le patch 7.58, actif dès le début du combat, rend cette limite plus facile à tenir.", court: "Boss vaincu avant 10 minutes"}
