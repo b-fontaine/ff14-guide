@@ -19,7 +19,7 @@ Rêve électrique de Stigma-4 (*the Stigma Dreamscape*) est un donjon facultatif
 
 - Niveau 90, niveau d'objet moyen 540 ou plus, 4 joueurs, 90 minutes `[O]`. Depuis la mise à jour 6.2, l'équipement y est ramené à 600 `[O]`.
 - Il s'ouvre par une quête annexe de Vieille Sharlayan, près de la petite éthérite du Port de l'Érudit, une fois finie l'épopée d'Endwalker de la 6.0 `[V]`.
-- Ni Renforts ni Adjuration : il faut d'autres joueurs `[O]`.
+- Ni Renforts ni Adjuration : il se fait normalement avec d'autres joueurs. L'option « Sans restriction » permet d'y entrer sans groupe complet `[O]`.
 - Il est dans la mission aléatoire « donjons avancés » `[O]`.
 - Trois boss : le premier a un nom révélateur (il est dans le fichier de sources), puis Arch-Lambda et Stigma-4 `[O]`.
 - Premier boss : des flèches montrent la moitié de la salle qu'il va frapper ; sans flèches, c'est le nom de l'attaque (avant ou arrière) qui le dit. Posez les flaques près du bord, puis prenez la poussée au centre `[V]`.

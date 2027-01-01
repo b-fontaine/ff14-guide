@@ -61,15 +61,18 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 | Chemical Missile | Missile au napalm | Action 25384 (3 s), puis 25385 (cercle de rayon 6) |
 | Electric Slide | Glissement Oméga `SPOILER` | Action 25386 (cercle de rayon 6, 5 s) |
 | Guided Missile | Missile à tête chercheuse | Action 25382 (3 s) |
+| Iron Kiss | Impact de missile | Action 25383 (cercle de rayon 3) |
 | Mustard Bomb | Obus d'ypérite | Action 25387 (cercle de rayon 5, 5 s) |
 | Wheel | Roue | Action 25525 (une cible, 5 s) |
 | Atomic Flame | Flammes atomiques | Action 25524 (rayon 40, 5 s) |
 | Auto-mobile Assault Cannon | Assaut plasmique | Action 25515 (5,9 s) |
+| Entrench | Manœuvre d'assaut violent | Action 25518, annonce des charges (largeur 8, 1,5 s) ; 25521, ligne rouge du milieu (rectangle 41 × 8, 7,5 s) |
 | Wave Cannon | Canon plasma | Action 25519 (demi-cercle de rayon 40, 2,5 s) |
 | Auto-mobile Sniper Cannon | Canon plasma longue portée | Action 25520 (7 s), 25522 (rectangle, longueur 40, largeur 6) |
 | AI Takeover | Appel de renforts | Action 25641 (5 s) |
 | Proto-wave Cannon | Canon plasma expérimental | Action 25642, 25643 (demi-cercle de rayon 60, 7 s) |
 | Self-destruct | Auto-destruction | Action 25644, 25647 (rayon 60, 15 s) |
+| Touchdown | Atterrissage | Action 26873 (cercle de rayon 7, 2 s) |
 | Fire Breath | Souffle enflammé | Action 25646 (cône de rayon 40, dessin `gl_fan120_1bf` : 120°, 7 s) |
 | Rush | Ruée | Action 25645 (ligne de largeur 5, 5 s) |
 | Mindhack | Piratage mental | Action 25648 (rayon 50, 5 s) |
@@ -109,7 +112,7 @@ Mission 784 : niveau 90 (synchronisé à 90), niveau d'objet moyen 540 ou plus, 
 - Synchronisation du niveau d'objet à 600, ajoutée par la mise à jour 6.2 `[O]` (notes 6.2 ; `ItemLevelSync`).
 - Donjon facultatif. Quête annexe 69704, niveau 90, à Vieille Sharlayan, X:11.0 Y:13.8 (calculé depuis la position du PNJ), à une trentaine d'unités de la petite éthérite du Port de l'Érudit (X:11.6 Y:13.8) `[O]` ; icône bleue des quêtes de déblocage (`EventIconType` 8) `[O]`. Elle ouvre le donjon `[V]` (CGW, TheGamer, Gamer Escape, Game8). Elle fait d'abord voyager, puis entrer dans le donjon `[V]` (CGW, TheGamer).
 - Condition : avoir fini la dernière quête de l'épopée de la 6.0 `[V]` (XIVAPI, `PreviousQuest` ; CGW, Game8, FF14予習室).
-- Ni Renforts ni Adjuration `[O]` : la mission n'est pas parmi les 77 lignes de la feuille DawnContent. GAMEONLIFE le dit aussi pour l'Adjuration `[R]`. Le mode exploration existe (`AllowExplorerMode`), l'option « Sans restriction » aussi (`AllowUndersized`) `[O]`.
+- Ni Renforts ni Adjuration `[O]` : la mission n'est pas parmi les 77 lignes de la feuille DawnContent. GAMEONLIFE le dit aussi pour l'Adjuration `[R]`. Le mode exploration existe (`AllowExplorerMode`), l'option « Sans restriction » aussi (`AllowUndersized`) `[O]` ; les notes 7.0 l'ouvrent aux missions des mises à jour 6.x `[O]`. Qu'on puisse finir le donjon seul ainsi n'a pas été lu.
 - Missions aléatoires `[O]` : « expert » jusqu'à la 6.1, puis « donjons nv 90 » (6.2), fondue dans « donjons avancés » par la 7.0. Depuis la 7.2, « donjons avancés » demande d'avoir fini la dernière quête de l'épopée de Dawntrail de la 7.0.
 - Récompenses : accessoires de niveau d'objet 560, mémoquartz allagois poétiques `[O]` (page de la mission).
 - Trois boss, dans l'ordre : Proto-Oméga `SPOILER`, Arch-Lambda, Stigma-4 `[O]` (page de la mission).
@@ -133,20 +136,20 @@ Premier boss `SPOILER` :
 
 - Après sa première attaque, le bord de la salle fait saigner `[V]` (CGW, TheGamer, Gamer Guides, ゆい).
 - Salve d'obus latérale (*Side Cannons*), première attaque `[V]` (Gamer Escape, Gamer Guides) : une moitié, à gauche ou à droite du boss, annoncée par des flèches au sol `[V]` (toutes).
-- Contre-salve avant, arrière (*Forward*, *Rear Interceptors*) : toute la moitié devant ou derrière `[V]` (toutes). Pas de flèches `[V]` (TheGamer, Game8 : lire l'incantation ; FF14予習室 : trop tard si on attend la zone). Eorzean Tavern parle de flèches ici : contredit, non repris.
+- Contre-salve avant, arrière (*Forward*, *Rear Interceptors*) : toute la moitié devant ou derrière `[V]` (Gamer Escape, Gamer Guides, CGW, ゆい, GAMEONLIFE ; TheGamer et Game8 ne décrivent que l'arrière). Pas de flèches `[V]` (TheGamer, Game8 : lire l'incantation ; FF14予習室 : trop tard si on attend la zone). Eorzean Tavern parle de flèches ici : contredit, non repris.
 - Missile au napalm (*Chemical Missile*) : cercles sur trois joueurs, puis flaque brûlante `[V]` (Gamer Escape, Gamer Guides, Game8, FF14予習室, GAMEONLIFE). Qui : tous sauf le tank `[R]` (CGW), trois au hasard (Game8, Gamer Guides), tous (TheGamer) `[?]`. La 6.08 a corrigé ce ciblage sans dire la règle `[O]`. À poser au bord ou dans les coins `[V]` (Gamer Guides, FF14予習室).
-- Electric Slide : marque de regroupement sur un joueur, puis tout le monde est repoussé depuis lui `[V]` (toutes) ; lui ne bouge pas `[V]` (Gamer Escape, 神ゲー攻略). À prendre près du centre `[V]` (Gamer Guides, GAMEONLIFE), sans flaque ni bord dans son dos `[V]`. Portée de bras ou Stoïcisme annulent la poussée `[V]` (Gamer Guides, CGW, Gamer Escape). Distance : 15 unités `[R]` (BossMod), « un peu moins de la moitié du côté » (Gamer Escape).
+- Electric Slide : marque de regroupement sur un joueur, puis tout le monde est repoussé depuis lui `[V]` (toutes) ; le boss lui saute dessus `[R]` (CGW) ; lui ne bouge pas `[V]` (Gamer Escape, 神ゲー攻略). À prendre près du centre `[V]` (Gamer Guides, GAMEONLIFE), sans flaque ni bord dans son dos `[V]`. Portée de bras ou Stoïcisme annulent la poussée `[V]` (Gamer Guides, CGW, Gamer Escape). Distance : 15 unités `[R]` (BossMod), « un peu moins de la moitié du côté » (Gamer Escape).
 - Missile à tête chercheuse (*Guided Missile*) : deux joueurs reliés, missiles lents, explosion au contact ou après un moment, petite flaque `[V]` (toutes). À éloigner vers le bord `[V]` (Gamer Guides, FF14予習室, ゆい, 攻略の虎). 攻略の虎 dit qu'ils visent les DPS, les autres deux joueurs au hasard `[?]` ; ciblage corrigé par la 6.08.
-- Plus tard, missiles et napalm en même temps, suivis d'Electric Slide `[V]` (Gamer Escape, Gamer Guides, Game8).
+- Electric Slide suit aussi les premiers missiles `[V]` (Gamer Escape ; Gamer Guides : « peut »). Plus tard, missiles et napalm en même temps, suivis d'Electric Slide `[V]` (Gamer Escape, Gamer Guides, Game8).
 - Obus d'ypérite (*Mustard Bomb*) : gros coup sur le tank `[V]` (toutes), en cercle de rayon 5 `[O]` (données).
 - Garder le boss immobile aide tout le monde `[R]` (Gamer Guides).
 
 Arch-Lambda :
 
 - Roue (*Wheel*), première attaque, gros coup sur le tank ; Flammes atomiques (*Atomic Flame*), dégâts sur tous `[V]` (toutes).
-- Assaut plasmique (*Auto-mobile Assault Cannon*) : retour au centre, quatre lignes rouges montrées l'une après l'autre puis effacées, puis quatre charges sur ce trajet `[V]` (toutes). Attendre à côté du dernier arrêt, hors du trajet `[V]` (Gamer Guides, Game8, Gamer Escape, ゆい). Le canon fait plus mal que la charge : en cas de doute, l'éviter d'abord `[R]` (攻略の虎). Largeur des charges : 8 unités `[R]` (BossMod).
+- Assaut plasmique (*Auto-mobile Assault Cannon*) : retour au centre, quatre lignes rouges montrées l'une après l'autre puis effacées, puis quatre charges sur ce trajet `[V]` (toutes). Attendre à côté du dernier arrêt, hors du trajet `[V]` (Gamer Guides, Game8, Gamer Escape, ゆい). Le canon fait plus mal que la charge : en cas de doute, l'éviter d'abord `[R]` (攻略の虎). Largeur des charges : 8 unités `[O]` (Action 25518). Pendant l'annonce, aucune charge ne passe au bord de la salle derrière le boss `[R]` (FF14予習室).
 - Canon plasma (*Wave Cannon*), aussitôt après : il se retourne vers le centre et frappe toute la moitié devant lui ; se mettre derrière `[V]` (TheGamer, Gamer Guides, CGW, 攻略の虎).
-- Canon plasma longue portée (*Auto-mobile Sniper Cannon*) : boss au bord, au nord `[V]` (CGW, TheGamer, Gamer Guides) ; ligne au milieu de la salle avec quatre marques de un à quatre points, une marque sur chaque joueur ; se placer à côté de la sienne, hors de la ligne `[V]` (toutes). Un tir part de chaque marque vers son joueur `[V]`. De 1 à 4 en partant du boss `[R]` (ゆい). Être seul de son côté suffit aussi `[R]` (Game8) : non repris.
+- Canon plasma longue portée (*Auto-mobile Sniper Cannon*) : boss au bord, au nord `[V]` (CGW, TheGamer, Gamer Guides) ; ligne au milieu de la salle avec quatre marques de un à quatre points, une marque sur chaque joueur ; se placer à côté de la sienne, hors de la ligne, que le boss parcourt ensuite `[V]` (toutes). Un tir part de chaque marque vers son joueur `[V]`. De 1 à 4 en partant du boss `[R]` (ゆい). Être seul de son côté suffit aussi `[R]` (Game8) : non repris.
 - Ensuite il recommence `[V]` (Gamer Escape, Gamer Guides, TheGamer).
 
 Stigma-4 :
@@ -157,10 +160,10 @@ Stigma-4 :
 - Machine (châssis expérimental Oméga) : au sud de la salle `[R]` (Gamer Guides) ; Canon plasma expérimental (*Proto-wave Cannon*) sur la moitié que montrent les flèches `[V]` (toutes) ; puis Auto-destruction (*Self-destruct*), dégâts sur tous si elle n'est pas détruite avant `[V]` (toutes). CGW juge ces dégâts supportables et propose d'ignorer les renforts `[R]` : non repris, les autres conseillent de les détruire.
 - Dragon hybride : à l'est ou à l'ouest `[V]` (Gamer Guides, Gamer Escape, FF14予習室) ; il blesse là où il atterrit `[V]` (Gamer Escape, Gamer Guides) ; Souffle enflammé (*Fire Breath*), très large cône, se tenir à côté ou derrière lui `[V]` (toutes) ; puis Auto-destruction `[V]`.
 - Poings (proto-astéropoings) : six sur un côté, à l'est ou à l'ouest, traversent la salle `[V]` (Gamer Escape, Gamer Guides, CGW, GAMEONLIFE) ; six des huit rangées marquées au sol `[R]` (Gamer Escape ; cohérent avec des rangées de 5 unités dans une salle de 40). Se mettre dans une rangée libre `[V]`.
-- Spirale ou anneau : le boss change de forme, puis frappe sans incantation ni zone dessinée `[V]` (FF14予習室, GAMEONLIFE, Game8). Spirale : cercle autour de lui, s'éloigner. Anneau : tout sauf près de lui, se coller à lui `[V]` (toutes). Rayon 16 pour la spirale `[O]` ; zone sûre de l'anneau : 7 unités `[R]` (BossMod).
-- Piratage mental (*Mindhack*) : dégâts sur tous `[V]` (GAMEONLIFE ; données) et marche forcée au bout d'une dizaine de secondes, dans le sens de la flèche affichée, par rapport au personnage `[V]` (Gamer Escape, 攻略の虎, CGW). C'est le personnage qui compte, pas la caméra, et attaquer le fait tourner : cesser d'attaquer `[R]` (FF14予習室). Combiné avec la spirale ou l'anneau, qui frappe juste après `[V]` (toutes).
+- Spirale ou anneau : le boss l'annonce par une réplique `[V]` (Gamer Guides, Game8), change de forme, puis frappe sans incantation ni zone dessinée `[V]` (FF14予習室, GAMEONLIFE, Game8). Spirale : cercle autour de lui, s'éloigner. Anneau : tout sauf près de lui, se coller à lui `[V]` (toutes). Rayon 16 pour la spirale `[O]` ; zone sûre de l'anneau : 7 unités `[R]` (BossMod).
+- Piratage mental (*Mindhack*) : dégâts sur tous `[V]` (GAMEONLIFE ; données) et marche forcée au bout d'une dizaine de secondes, dans le sens de la flèche affichée, par rapport au personnage `[V]` (Gamer Escape, 攻略の虎, CGW). C'est le personnage qui compte, pas la caméra, et attaquer le fait tourner : cesser d'attaquer `[R]` (FF14予習室). Attention au bord qui saigne avec la spirale `[R]` (Game8). Durée de la marche : 2 s `[R]` (BossMod), soit environ 12 unités `[?]` (calcul). Combiné avec la spirale ou l'anneau, qui frappe juste après `[V]` (toutes).
 - Rayon atomique (*Atomic Ray*) : dégâts sur tous et saignement `[V]` (CGW, Gamer Guides, GAMEONLIFE). Guérison (*Esuna*) retire le saignement `[R]` (Gamer Guides).
-- Appel de renforts polyvalents (*Multi-AI Takeover*) : les poings, avec la machine ou le dragon `[V]` (Gamer Escape, Gamer Guides, GAMEONLIFE, 攻略の虎) ; CGW dit « deux des trois ». Les poings passent d'abord `[V]` (GAMEONLIFE, ゆい ; données : 5 s contre 7 s). Puis alternance avec Piratage mental `[V]` (Gamer Escape, Gamer Guides).
+- Appel de renforts polyvalents (*Multi-AI Takeover*) : les poings, avec la machine ou le dragon `[V]` (Gamer Escape, Gamer Guides, GAMEONLIFE, 攻略の虎) ; CGW dit « deux des trois ». Les poings passent d'abord `[V]` (GAMEONLIFE, ゆい ; données : 5 s contre 7 s). La marche forcée peut arriver avant que la machine soit détruite `[R]` (ゆい). Puis alternance avec Piratage mental `[V]` (Gamer Escape, Gamer Guides).
 
 Consignes par rôle : les guides distinguent peu les rôles. « Soignez » et « protégez-vous » ne font qu'expliquer ce qu'ils disent des dégâts.
 
