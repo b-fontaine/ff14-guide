@@ -54,8 +54,8 @@ Oiseaux et objets `[O]` (BNpcName) : oiselet étincelant (*sunbird*), oiselet de
 
 Déblocage du normal :
 
-- La série commence par « “Tous les démons” » (*The Crystal from Beyond*, 70011), Nemjiji, Vieille Sharlayan X:9.6 Y:11.9, après « Arpenteur des finitudes » (70000, la dernière quête d'épopée de la 6.0) `[O]`, confirmé par CGW et Icy Veins `[V]`.
-- « Aux portes du pénitencier » (70012, `SPOILER` par son PNJ) ouvre le premier combat ; « En eaux troubles » (70013, `SPOILER`) le deuxième ; « Changement de décor » (*The Fires of Creation*, 70014, `SPOILER` par son PNJ, Thémis, et son lieu, le parvis) porte ce combat (INSTANCEDUNGEON0 = 30109) `[O]`, confirmé par CGW et Icy Veins `[V]`. La fiche ne cite que 70011.
+- La série commence par « “Tous les démons” » (*The Crystal from Beyond*, 70011), Nemjiji, Vieille Sharlayan X:9.6 Y:12.0 (calcul sur les données ; CGW et Icy Veins écrivent 11.9), après « Arpenteur des finitudes » (70000, la dernière quête d'épopée de la 6.0) `[O]`, confirmé par CGW et Icy Veins `[V]`.
+- « Aux portes du pénitencier » (70012, `SPOILER` par son PNJ) ouvre le premier combat ; « En eaux troubles » (70013, `SPOILER`) le deuxième ; « Changement de décor » (*The Fires of Creation*, 70014, `SPOILER` par son PNJ, Thémis, et son lieu, le parvis) porte ce combat (INSTANCEDUNGEON0 = 30109) `[O]`, confirmé par CGW et Icy Veins `[V]`. La fiche ne cite que 70011, en texte, sans en faire une étape `quete` : son nom serait alors masqué aussi sur la page Parcours du site.
 - « L'ombre du grand geôlier » (*Who Wards the Warders?*, 70015, `SPOILER`) porte le quatrième combat (30107) et finit le palier `[O]`.
 
 Déblocage du sadique : aucune des quêtes 70010 à 70015 ne porte la mission 30110 `[O]`, donc pas d'entrée au catalogue du site. Il faut avoir fini 70015, puis parler à Nemjiji, Labyrinthos X:8.4 Y:27.4 `[O]`, confirmé par CGW et The Balance `[V]`.

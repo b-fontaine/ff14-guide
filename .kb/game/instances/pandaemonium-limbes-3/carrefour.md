@@ -19,7 +19,7 @@ liens: ["game.systemes.raids.carrefour", "game.systemes.raids.liste-raids-a-8-re
 
 Ce combat (*Asphodelos: The Third Circle*, souvent abrégé P3) est le troisième des quatre des Limbes du Pandæmonium, premier palier du raid à 8 joueurs d'Endwalker `[O]`. Cette note ne nomme ni son titre français ni son boss, et ne dit rien de l'histoire. Deux versions `[O]` :
 
-- Normal : niveau 90, niveau d'objet (IL) 565, équipement plafonné à 660 par le niveau, sans Renforts `[O]`. La série s'ouvre auprès de Nemjiji, Vieille Sharlayan X:9.6 Y:11.9, une fois finie l'épopée de la 6.0 ; la quête qui suit le deuxième combat ouvre celui-ci `[V]`.
+- Normal : niveau 90, niveau d'objet (IL) 565, équipement plafonné à 660 par le niveau, sans Renforts `[O]`. La série s'ouvre auprès de Nemjiji, Vieille Sharlayan X:9.6 Y:12.0, une fois finie l'épopée de la 6.0 ; la quête qui suit le deuxième combat ouvre celui-ci `[V]`.
 - Sadique : niveau 90, IL 580 `[O]`. Pas de quête propre : on parle à Nemjiji, Labyrinthos X:8.4 Y:27.4, après les quatre combats du palier en normal et la quête du dernier `[O]`. Il est difficile et demande un groupe préparé.
 
 Ce qu'il faut retenir en normal `[V]` :
