@@ -6,13 +6,14 @@ resume: "Tous les défis d'Endwalker et de Dawntrail (niveau 90 et 100), extrêm
 tags: ["defis", "trials", "liste"]
 publics: ["tous"]
 patch: "7.58"
-maj: 2026-12-30
+maj: 2027-01-01
 fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour", "game.instances.defi-niveau-100-patch-7-5.carrefour", "game.instances.convoi-malefique.carrefour", "game.instances.defi-niveau-100-patch-7-3.carrefour", "game.instances.chasse-a-l-arkveld-gardien.carrefour", "game.instances.defi-niveau-100-patch-7-2.carrefour", "game.instances.worqor-lar-dor.carrefour", "game.instances.defi-niveau-99.carrefour", "game.instances.defi-niveau-100-patch-7-0.carrefour", "game.instances.defi-niveau-90-patch-6-5.carrefour", "game.instances.defi-niveau-90-patch-6-4.carrefour"]
+  - sources/game/instances-temple-dore-d-araya.md#araya-acces
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.roulettes.liste-des-roulettes", "game.systemes.defis.types-de-defis", "game.extensions.dawntrail.carrefour", "game.systemes.defis.carrefour", "game.instances.defi-niveau-100-patch-7-5.carrefour", "game.instances.convoi-malefique.carrefour", "game.instances.defi-niveau-100-patch-7-3.carrefour", "game.instances.chasse-a-l-arkveld-gardien.carrefour", "game.instances.defi-niveau-100-patch-7-2.carrefour", "game.instances.worqor-lar-dor.carrefour", "game.instances.defi-niveau-99.carrefour", "game.instances.defi-niveau-100-patch-7-0.carrefour", "game.instances.defi-niveau-90-patch-6-5.carrefour", "game.instances.defi-niveau-90-patch-6-4.carrefour", "game.instances.temple-dore-d-araya.carrefour", "game.instances.defi-niveau-90-patch-6-3.carrefour", "game.instances.defi-niveau-90-patch-6-2.carrefour"]
 ---
 
 Liste des défis d'Endwalker (niveaux 83 à 90) et de Dawntrail (niveaux 93 à 100), patch 7.58. Les noms marqués `SPOILER` révèlent des éléments d'intrigue : ne pas les lire avant d'avoir fini l'épopée correspondante.
@@ -30,6 +31,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 | Le Mont du Supplice — Mount Ordeals `SPOILER` | 90 | 595 | 8 |
 | La Chaire de l'Exilée — the Voidcast Dais `SPOILER` | 90 | 615 | 8 |
 | La Fracture abyssale — the Abyssal Fracture `SPOILER` | 90 | 625 | 8 |
+| Le temple doré d'Araya — the Gilded Araya (facultatif, sans version extrême) | 90 | 625 | 8 |
 
 ### Défis extrêmes (difficiles et facultatifs, voir [[game.systemes.defis.deblocage-extremes]])
 | Défi (FR — EN) | Niv. | IL min | Joueurs |
@@ -78,6 +80,9 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
   - [[game.instances.defi-niveau-100-patch-7-0.carrefour]] (Interphos, normal et extrême, `SPOILER` par son nom)
   - [[game.instances.defi-niveau-90-patch-6-5.carrefour]] (La Fracture abyssale, normal et extrême, `SPOILER` par son nom)
   - [[game.instances.defi-niveau-90-patch-6-4.carrefour]] (La Chaire de l'Exilée, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.temple-dore-d-araya.carrefour]] (Le temple doré d'Araya, défi facultatif du patch 6.55)
+  - [[game.instances.defi-niveau-90-patch-6-3.carrefour]] (Le Mont du Supplice, normal et extrême, `SPOILER` par son nom)
+  - [[game.instances.defi-niveau-90-patch-6-2.carrefour]] (La Toison des tempêtes, normal et extrême, `SPOILER` par son nom)
 - Evercold (8.0) ajoutera de nouveaux défis ; cette note sera à revoir `[R]`.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.dawntrail.carrefour]], [[game.systemes.defis.carrefour]], [[game.instances.convoi-malefique.carrefour]] (Le Convoi maléfique, guide du combat), [[game.instances.chasse-a-l-arkveld-gardien.carrefour]] (Chasse à l'Arkveld Gardien, guide du combat), [[game.instances.worqor-lar-dor.carrefour]] (Worqor Lar Dor, guide du combat).
