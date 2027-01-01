@@ -1,0 +1,384 @@
+# Deuxième combat du Paradis du Pandæmonium, dernier palier du raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-paradis-2.md (paradis2-noms, paradis2-notes, paradis2-normal, paradis2-sadique).
+# SPOILERS : le titre de la mission est masqué (`titre_revelateur`). Le nom du boss dévoile l'histoire, mais c'est aussi un mot du nom
+# de la série : le marquer `revelateur` le masquerait partout sur le site. La fiche écrit donc « Le boss ». La quête qui ouvre ce
+# combat et le PNJ qui la donne ne sont pas nommés non plus : voir le fichier de sources.
+# Carte n5ra/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400, donc 4 pixels par unité du jeu, le point (100, 100) au centre.
+# Recadrage (x 50, y 48.5, côté 12) : 1 unité = 1,63 % ; x = 50 + (X - 100) × 1,63 ; y = 50 + (Z - 92,32) × 1,63.
+# Terrain (ffxiv_bossmod, conforme à la carte) : plateforme centrale X 87 à 113, Z 85 à 115 ; deux plateformes étroites X 71 à 79 et
+# 121 à 129, Z 70 à 100 ; entre elles, le poison, en rouge sur chaque schéma. Les ponts passent à Z 92,5.
+# La taille des zones vient de la feuille Action. La place du boss, des poteaux, des piliers et des joueurs est indicative.
+brouillon: true
+slug: pandaemonium-paradis-2
+type: raid
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 938
+    deblocage:
+      - texte: "Ce combat est le deuxième des quatre du dernier palier du Pandæmonium, la série de raids facultative d'Endwalker. Il faut avoir fini en normal les deux paliers précédents, puis ouvrir celui-ci avec la quête ci-dessous."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-noms"
+      - {quete: 70292}
+      - texte: "Gagnez le premier combat du palier, rendez sa quête, puis acceptez la quête suivante de la série. Nous ne nommons ni cette quête ni celui qui la donne, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-noms"
+      - texte: "Il faut un niveau d'objet moyen de 615 ou plus. Le combat se joue à 8 et n'a pas de Renforts (Duty Support). On s'y inscrit seul par l'outil de mission (Duty Finder). Depuis le patch 6.5, ses récompenses n'ont plus de limite par semaine."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 48.5, cote: 12}
+        parties:
+          - titre: "Les toiles et les piliers"
+            phases: [n-toile, n-piliers, n-ultima, n-partage]
+          - titre: "Les ponts"
+            phases: [n-ponts, n-rayon, n-plumes, n-saut]
+          - titre: "Le grand recul, puis la fin"
+            phases: [n-assaut, n-tours, n-suite]
+
+  sadique:
+    mission: 939
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Nemjiji, au Labyrinthos. Aucun palier sadique précédent n'est demandé."
+        fiab: R
+        source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-noms"
+      - texte: "Depuis le patch 6.57, on entre directement dans le combat de son choix, sans avoir battu le premier en sadique. Il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-notes"
+      - texte: "Depuis le patch 7.0, l'inscription ne passe plus par l'outil de raid (Raid Finder) mais par l'outil de mission (Duty Finder). Il faut un niveau d'objet moyen de 635 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 48.5, cote: 12}
+        parties:
+          - titre: "Les premières toiles"
+            phases: [s-groupe, s-ultima, s-ailes, s-anneau, s-envol, s-piliers]
+          - titre: "Les liens à retardement"
+            phases: [s-crachat, s-liens, s-tourelles, s-rayon, s-triple, s-plateformes]
+          - titre: "Le mur de toile, puis la fin"
+            phases: [s-mur, s-assaut, s-fin]
+
+phases:
+  n-toile:
+    titre: "Trois toiles : écartez-vous"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+        - {forme: cercle, x: 50, y: 46.2, r: 11.4}
+        - {forme: cercle, x: 35.4, y: 69, r: 11.4}
+        - {forme: cercle, x: 64.6, y: 69, r: 11.4}
+      surs: [{x: 50, y: 82.5, r: 4}]
+      objets: [{x: 28.8, y: 50.3, etiquette: poteau}, {x: 71.2, y: 50.3, etiquette: poteau}, {x: 28.8, y: 86.9, etiquette: poteau}, {x: 71.2, y: 86.9, etiquette: poteau}]
+    consignes:
+      tous: {long: "Ne marchez jamais dans le liquide vert, à gauche et à droite : c'est un poison violent. On peut aussi tomber des bords. Crachat de toile (Silkspit) marque trois joueurs d'un grand cercle. Un lien s'affiche entre un marqué et tout joueur ou poteau trop proche : éloignez-vous jusqu'à ce qu'il disparaisse. Marqué : placez-vous entre deux poteaux, loin des autres. Si un joueur finit collé dans une toile, courez à travers le fil pour le libérer : sinon, il tombe en quelques secondes.", court: "Loin de tous ; libérez les collés"}
+
+  n-piliers:
+    titre: "Six tours, puis cage ou lasers"
+    quand: "Aussitôt après"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+        - {forme: cercle, x: 38.6, y: 62.5, r: 6.5}
+        - {forme: anneau, x: 59, y: 62.5, r_int: 4.9, r_ext: 11.4}
+      surs: [{x: 59, y: 62.5, r: 3.8}, {x: 49, y: 83, r: 4}]
+      objets: [{x: 38.6, y: 72.5, etiquette: cage}, {x: 59, y: 77.5, etiquette: lasers}]
+    consignes:
+      tank: {long: "Piliers pandæmoniaques (Pandæmoniac Pillars) fait apparaître six cercles au sol : un joueur dans chacun, sinon tout le groupe est touché. Un pilier tombe ensuite à chaque place. Cage aux chaînes plantées dans le sol : il frappe autour de lui, sortez-en. Auréole et lasers violets : il frappe en anneau, restez sous lui ou partez loin. Dans le doute, éloignez-vous de tous les piliers. La première fois, ce sont des cages. Si vous êtes touché, un compte à rebours mortel s'affiche : un soigneur doit vous le retirer. Schéma : un exemple de chaque.", court: "Un par cercle, puis loin des piliers"}
+      soin: {long: "Piliers pandæmoniaques (Pandæmoniac Pillars) fait apparaître six cercles au sol : un joueur dans chacun, sinon tout le groupe est touché. Un pilier tombe ensuite à chaque place. Cage aux chaînes plantées dans le sol : il frappe autour de lui, sortez-en. Auréole et lasers violets : il frappe en anneau, restez sous lui ou partez loin. Dans le doute, éloignez-vous de tous les piliers. Un joueur touché reçoit un compte à rebours mortel : retirez-le tout de suite avec Guérison (Esuna). Schéma : un exemple de chaque.", court: "Un par cercle ; Guérison si touché"}
+      dps: {long: "Piliers pandæmoniaques (Pandæmoniac Pillars) fait apparaître six cercles au sol : un joueur dans chacun, sinon tout le groupe est touché. Un pilier tombe ensuite à chaque place. Cage aux chaînes plantées dans le sol : il frappe autour de lui, sortez-en. Auréole et lasers violets : il frappe en anneau, restez sous lui ou partez loin. Dans le doute, éloignez-vous de tous les piliers. La première fois, ce sont des cages. Si vous êtes touché, un compte à rebours mortel s'affiche : un soigneur doit vous le retirer. Schéma : un exemple de chaque.", court: "Un par cercle, puis loin des piliers"}
+
+  n-ultima:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Après les premiers piliers"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    consignes:
+      tank: {long: "Ultima touche tout le groupe, puis ronge la vie quelques instants : impossible à esquiver, réduisez les dégâts. De nouveaux piliers suivent, cette fois avec des lasers.", court: "Dégâts sur tous, puis piliers"}
+      soin: {long: "Ultima touche tout le groupe, puis ronge la vie quelques instants : impossible à esquiver, soignez et continuez un peu. De nouveaux piliers suivent, cette fois avec des lasers.", court: "Soignez tous, et encore un peu après"}
+      dps: {long: "Ultima touche tout le groupe, puis ronge la vie quelques instants : impossible à esquiver, les soigneurs s'en occupent. De nouveaux piliers suivent, cette fois avec des lasers.", court: "Dégâts sur tous, puis piliers"}
+
+  n-partage:
+    titre: "Une ligne à partager, puis les tanks"
+    quand: "Ensuite, et plusieurs fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    consignes:
+      tank: {long: "Fusion pandæmoniaque (Pandæmoniac Meltdown) tire une ligne sur un joueur : tous ensemble, pour partager le coup. Saisie d'âme (Soul Grasp) frappe ensuite quatre fois de suite le tank que le boss attaque : les deux tanks se mettent l'un sur l'autre, loin du groupe, avec une réduction de dégâts. Restez ensemble jusqu'au quatrième coup.", court: "Groupés ; puis à deux, quatre coups"}
+      soin: {long: "Fusion pandæmoniaque (Pandæmoniac Meltdown) tire une ligne sur un joueur : tous ensemble, pour partager le coup. Saisie d'âme (Soul Grasp) frappe ensuite quatre fois de suite les deux tanks réunis : éloignez-vous d'eux et soignez-les.", court: "Groupés ; puis soignez les deux tanks"}
+      dps: {long: "Fusion pandæmoniaque (Pandæmoniac Meltdown) tire une ligne sur un joueur : tous ensemble, pour partager le coup. Saisie d'âme (Soul Grasp) frappe ensuite quatre fois de suite les deux tanks réunis : éloignez-vous d'eux.", court: "Groupés ; puis loin des deux tanks"}
+
+  n-ponts:
+    titre: "Des toiles qui deviennent des ponts"
+    quand: "Grande toile"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+        - {forme: cercle, x: 28.8, y: 50.3, r: 16.3}
+        - {forme: cercle, x: 71.2, y: 50.3, r: 16.3}
+        - {forme: cercle, x: 28.8, y: 86.9, r: 16.3}
+        - {forme: cercle, x: 71.2, y: 86.9, r: 16.3}
+      surs: [{x: 50, y: 66, r: 6}]
+    consignes:
+      tous: {long: "Grande toile (Entangling Web) dessine de grands cercles autour des poteaux, et de plus petits sous quelques joueurs : sortez de tous. Quand une toile touche un poteau de l'avant, un pont blanc se forme vers la plateforme d'à côté. Regardez de quel côté il y en a un : il vous servira bientôt. Il est étroit, traversez-le bien droit, sans toucher le vert. Les fils qui restent au sol ralentissent ceux qui les touchent. Un nouveau Crachat de toile (Silkspit) suit, sur quatre joueurs : écartez-vous encore.", court: "Hors des cercles ; repérez les ponts"}
+
+  n-rayon:
+    titre: "Il regarde un côté : allez de l'autre"
+    quand: "Rayon pandæmoniaque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 74.4, y1: 13.7, x2: 74.4, y2: 86.9, largeur: 48.8}
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+      surs: [{x: 39, y: 65, r: 7}]
+    consignes:
+      tous: {long: "Rayon pandæmoniaque (Pandæmoniac Ray) : le boss tend le cou, ses yeux s'allument et il regarde vers la gauche ou la droite de l'arène, quand vous êtes face à lui. Toute la moitié qu'il regarde va être frappée, plateforme de ce côté comprise. Passez de l'autre côté, derrière sa tête. Un joueur touché court au hasard et peut tomber de l'arène. Schéma : il regarde à droite.", court: "À l'opposé de son regard"}
+
+  n-plumes:
+    titre: "Un éventail qui tourne"
+    quand: "Plumes fendantes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+        - {forme: cercle, x: 50, y: 62.5, r: 13}
+        - {forme: cone, x: 50, y: 62.5, angle: 45, ouverture: 20, rayon: 28}
+        - {forme: cone, x: 50, y: 62.5, angle: 225, ouverture: 20, rayon: 28}
+      surs: [{x: 42, y: 79.5, r: 3}]
+      fleches: [[40.5, 78.5, 35.5, 77]]
+    consignes:
+      tous: {long: "Plumes fendantes (Parted Plumes) pose un cercle au milieu de l'arène : n'y entrez pas. Des parts étroites s'affichent ensuite une à une autour de lui, à partir de deux côtés opposés, en tournant dans un sens ou dans l'autre. Placez-vous là où la dernière part s'affiche : c'est juste à côté de la première, du côté encore vide. Dès que la première a explosé, glissez à sa place. Schéma : les deux premières parts, et l'éventail tourne dans le sens des aiguilles d'une montre.", court: "Sur la dernière part, puis la première"}
+
+  n-saut:
+    titre: "Tout le centre explose : prenez le pont"
+    quand: "Atterrissage"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 62.5, r: 32.6}
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+      surs: [{x: 90.7, y: 38, r: 5}]
+      fleches: [[69, 50.3, 88, 50.3]]
+    consignes:
+      tous: {long: "Une nouvelle Grande toile (Entangling Web) ne forme cette fois qu'un seul pont : repérez-le. Un Rayon pandæmoniaque (Pandæmoniac Ray) suit, et il touche aussi les plateformes : attendez qu'il soit passé. Puis Atterrissage (Touchdown) couvre toute la plateforme centrale et tue : traversez aussitôt le pont, bien droit, et avancez jusqu'au milieu de la plateforme d'à côté. Revenez au centre après l'explosion. Schéma : le pont est à droite.", court: "Après le rayon, traversez le pont"}
+
+  n-assaut:
+    titre: "Huit coups, puis poussés en arrière"
+    quand: "Assaut sismique, après une ligne à partager"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 50, y1: 46.2, x2: 50, y2: 86.9, largeur: 42.4}
+      surs: [{x: 50, y: 42.1, r: 4}]
+      fleches: [[40, 43, 40, 81], [60, 43, 60, 81]]
+    consignes:
+      tank: {long: "C'est l'attaque la plus dangereuse du combat. Assaut sismique (Harrowing Hell) frappe huit fois tout le groupe : gardez vos réductions de dégâts pour ce moment, surtout celles qui protègent les autres. Le dernier coup repousse tout le monde vers l'arrière, et rien ne l'annule : collez-vous au bord avant, tout près du boss, sinon vous tombez.", court: "Collés au boss ; protégez le groupe"}
+      soin: {long: "C'est l'attaque la plus dangereuse du combat. Assaut sismique (Harrowing Hell) frappe huit fois tout le groupe : gardez vos meilleurs soins de groupe pour ce moment, et soignez sans arrêt. Le dernier coup repousse tout le monde vers l'arrière, et rien ne l'annule : collez-vous au bord avant, tout près du boss, sinon vous tombez.", court: "Collés au boss ; soignez sans arrêt"}
+      dps: {long: "C'est l'attaque la plus dangereuse du combat. Assaut sismique (Harrowing Hell) frappe huit fois tout le groupe : si vous avez une action qui réduit les dégâts, c'est le moment. Le dernier coup repousse tout le monde vers l'arrière, et rien ne l'annule : collez-vous au bord avant, tout près du boss, sinon vous tombez.", court: "Collés au boss, au bord avant"}
+
+  n-tours:
+    titre: "Deux tours pour les tanks"
+    quand: "Pattes effilées"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    consignes:
+      tank: {long: "Pattes effilées (Wicked Step) fait apparaître deux grandes tours, à gauche et à droite : un tank dans chacune, avec une réduction de dégâts. Celle de gauche frappe d'abord, celle de droite un peu après : restez-y jusqu'au bout. D'après un guide, si l'autre tank est à terre, vous pouvez prendre celle de gauche, puis courir à droite avec Sprint.", court: "Une tour chacun, jusqu'au bout"}
+      soin: {long: "Pattes effilées (Wicked Step) fait apparaître deux grandes tours, à gauche et à droite : elles sont pour les tanks. N'y entrez pas, et soignez les deux.", court: "Tours : aux tanks. Soignez-les"}
+      dps: {long: "Pattes effilées (Wicked Step) fait apparaître deux grandes tours, à gauche et à droite : elles sont pour les tanks. N'y entrez pas et continuez d'attaquer.", court: "Tours : aux tanks. Attaquez"}
+
+  n-suite:
+    titre: "Les mêmes attaques, mélangées"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-normal"
+    consignes:
+      tous: {long: "Plus rien de nouveau : piliers, Grande toile (Entangling Web), puis Atterrissage (Touchdown), donc cherchez le pont. Crachat de toile (Silkspit), Rayon pandæmoniaque (Pandæmoniac Ray), Plumes fendantes (Parted Plumes) et les coups à partager reviennent aussi, jusqu'à la victoire. Le nombre de toiles augmente : gardez vos distances et libérez ceux qui sont collés.", court: "Comme avant ; cherchez le pont"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Décidez d'avance : deux équipes de quatre (un tank, un soigneur, deux DPS) ; des paires, un DPS avec un tank ou un soigneur ; une place pour chacun quand il faut s'écarter ; et une tour pour chacun, car il y en a maintenant huit. Le plus souvent, tanks et soigneurs vont à gauche, DPS à droite. Le liquide vert est presque toujours mortel : il ronge la vie pendant 45 secondes. D'après un guide, la plupart des erreurs affaiblissent aussi vos dégâts.", court: "Équipe, paire, place et tour à soi"}
+
+  s-ultima:
+    titre: "Dégâts sur tous, puis quatre coups"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tank: {long: "Ultima touche fort tout le groupe, puis ronge la vie : réduisez les dégâts. Saisie d'âme (Soul Grasp) frappe ensuite quatre fois le tank que le boss attaque : partagez à deux, l'un sur l'autre, ou prenez-la seul avec votre action d'invulnérabilité. Gardez une réduction de dégâts pour les tours qui suivent.", court: "Quatre coups à deux, loin du groupe"}
+      soin: {long: "Ultima touche fort tout le groupe, puis ronge la vie : protégez avant, soignez après, et continuez. Saisie d'âme (Soul Grasp) frappe ensuite quatre fois les deux tanks réunis : éloignez-vous d'eux et soignez-les.", court: "Soignez tous, puis les deux tanks"}
+      dps: {long: "Ultima touche fort tout le groupe, puis ronge la vie : réduisez les dégâts si vous le pouvez. Saisie d'âme (Soul Grasp) frappe ensuite quatre fois les deux tanks réunis : éloignez-vous d'eux.", court: "Dégâts sur tous ; loin des tanks"}
+
+  s-ailes:
+    titre: "Deux cônes, et deux groupes collés"
+    quand: "Ailes fendantes et Toile dense"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "Deux objets ailés apparaissent au centre, chacun relié à un joueur : un DPS, et un tank ou soigneur. Ailes fendantes (Dividing Wings) tire un très large cône vers chacun des deux. En même temps, Toile dense (Steel Web) marque deux autres joueurs : le coup se partage à trois. Relié : allez du côté de votre objet, sans croiser les liens, et tirez le cône loin des groupes. Pas relié : formez deux groupes de trois, tanks et soigneurs d'un côté, DPS de l'autre, en gardant un peu d'espace entre vous trois : trop serrés, les fils deviennent impossibles à rompre. Aussitôt après, chaque joueur relié court à travers les trois fils d'un groupe pour le libérer. Il perd alors beaucoup de vie : il faut le soigner.", court: "Relié : cône dehors. Sinon : à trois"}
+
+  s-anneau:
+    titre: "Près ou loin : lisez le nom"
+    quand: "Juste après, puis souvent dans le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: anneau, x: 50, y: 38.1, r_int: 19.5, r_ext: 49}
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+      surs: [{x: 50, y: 46, r: 7}]
+    consignes:
+      tous: {long: "Le boss lance l'une de deux attaques, et la zone ne se dessine qu'au tout dernier moment : lisez le nom. Anneau pandæmoniaque (Circles of Pandæmonium) : tout près du boss. Miracle pandæmoniaque (Pandæmon's Holy) : loin de lui, juste hors du cercle qui l'entoure au sol. Schéma : l'anneau.", court: "Anneau : près. Miracle : loin"}
+
+  s-envol:
+    titre: "Les tanks s'envolent, puis deux ponts"
+    quand: "Pattes effilées, puis Grande toile"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tank: {long: "Pattes effilées (Wicked Step) : une tour chacun, avec une réduction de dégâts. Le coup vous projette sur la plateforme opposée : depuis la tour de gauche, vous atterrissez à droite. Placez-vous donc dans la tour du côté de l'arrivée, bien en face, sinon vous tombez. D'après un guide, une tour vide tue le groupe. Grande toile (Entangling Web) vise ensuite les deux tanks, un soigneur et un DPS : deux joueurs de chaque côté, leurs cercles doivent se toucher et toucher les poteaux. Un pont se forme. Sortez du cercle avant qu'il éclate, puis revenez vite au centre.", court: "Tour, vol en face, pont, retour"}
+      soin: {long: "Pattes effilées (Wicked Step) projette les tanks sur les deux plateformes : soignez-les. Grande toile (Entangling Web) vise ensuite les deux tanks, un soigneur et un DPS : deux joueurs de chaque côté. Si c'est vous, allez au bord de la plateforme centrale, près du poteau, du côté convenu : votre cercle doit toucher celui du tank et le poteau. Un pont se forme. Sortez du cercle avant qu'il éclate.", court: "Visé : au poteau, face au tank"}
+      dps: {long: "Pattes effilées (Wicked Step) projette les tanks sur les deux plateformes : n'entrez pas dans les tours. Grande toile (Entangling Web) vise ensuite les deux tanks, un soigneur et un DPS : deux joueurs de chaque côté. Si c'est vous, allez au bord de la plateforme centrale, près du poteau, du côté convenu : votre cercle doit toucher celui du tank et le poteau. Un pont se forme. Sortez du cercle avant qu'il éclate.", court: "Visé : au poteau, face au tank"}
+
+  s-piliers:
+    titre: "Huit tours, et tout à la fois"
+    quand: "Dès les ponts formés"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "Piliers pandæmoniaques (Pandæmoniac Pillars) pose huit cercles : trois à gauche, deux au milieu, trois à droite, un joueur dans chacun. Les tanks reviennent par les ponts et prennent les deux de l'avant. Puis tout arrive ensemble. L'arrière de l'arène est toujours balayé par une ligne. Les autres piliers sont des cages, à fuir, ou des lasers, sous lesquels on est à l'abri. Et le boss lance Anneau pandæmoniaque (Circles of Pandæmonium), donc près de lui, ou Miracle pandæmoniaque (Pandæmon's Holy), donc loin. Repérez la bonne rangée, puis glissez-vous sous un pilier à lasers. Si deux sont voisins, tenez-vous du côté extérieur : leurs anneaux se chevauchent. Un joueur touché reçoit un compte à rebours mortel, que Guérison (Esuna) retire.", court: "Bonne rangée, puis sous des lasers"}
+
+  s-crachat:
+    titre: "Huit toiles : chacun sa place"
+    quand: "Crachat de toile"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+      objets: [{x: 28.8, y: 50.3, etiquette: poteau}, {x: 71.2, y: 50.3, etiquette: poteau}, {x: 28.8, y: 86.9, etiquette: poteau}, {x: 71.2, y: 86.9, etiquette: poteau}]
+      roles: {tank: [[9.3, 18], [90.7, 18]], soin: [[50, 46.2], [50, 82]], dps: [[9.3, 36], [90.7, 36], [35.4, 69], [64.6, 69]]}
+    consignes:
+      tous: {long: "Crachat de toile (Silkspit) marque cette fois les huit joueurs. Personne ne doit être près d'un autre joueur ni d'un poteau, y compris celui qui tient le pont sur chaque plateforme. L'arène centrale ne suffit pas : quatre joueurs y restent, comme aux quatre pointes d'une croix, et deux vont sur chaque plateforme par les ponts. Les tanks et les DPS au corps à corps prennent souvent les plateformes. Les dégâts sont forts : protégez-vous. Schéma : exemple de places.", court: "Quatre au centre, deux par côté"}
+
+  s-liens:
+    titre: "Deux comptes à rebours à lire"
+    quand: "Lien pandæmoniaque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "Lien pandæmoniaque (Dæmoniac Bonds) pose des effets qui exploseront plus tard. Tout le monde a le lien simple : il faut s'écarter. Certains en ont un second. Double lien (Duodæmoniac Bonds), sur quatre joueurs : par paires, à deux exactement, même si vous n'avez pas l'effet vous-même. Quadruple lien (Tetradæmoniac Bonds), sur deux joueurs : tanks et soigneurs d'un côté, DPS de l'autre, à quatre exactement. Regardez lequel finit en premier : c'est l'ordre des deux gestes. Avant cela, Fusion pandæmoniaque (Pandæmoniac Meltdown) : deux joueurs marqués d'orange s'écartent l'un de l'autre et du groupe, les six autres partagent la ligne au milieu. Puis Atterrissage (Touchdown) : tous sur les plateformes, une seule ou les deux selon ce que le groupe a décidé. Les liens éclatent aussitôt après. Le second geste fait, revenez tout de suite au centre : d'après un guide, l'Ultima qui suit efface les ponts.", court: "Lisez l'ordre : écartés ou groupés"}
+
+  s-tourelles:
+    titre: "Quatre salves de tourelles"
+    quand: "Deuxièmes liens"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tank: {long: "Les liens reviennent, toujours simple et double : retenez l'ordre. Tourelles pandæmoniaques (Pandæmoniac Turrets) pose huit cercles, un joueur dans chacun, puis huit tourelles numérotées de 1 à 4, deux par numéro. Les 1 et 3 sont à l'avant, les 2 et 4 à l'arrière. Chacune vise le joueur le plus proche, tire une ligne et repousse très loin : faites-vous pousser dans la longueur de l'arène, de l'avant vers l'arrière ou l'inverse, jamais vers un bord de côté. Le premier de la file ne peut plus en prendre d'autre en tête. Mettez-vous donc juste derrière le joueur prévu aux salves 1, 2 et 3, pour partager, sans jamais être plus près de la tourelle que lui. Prenez la quatrième seul, avec une réduction de dégâts. Les liens éclatent juste après : écartés et par paires, dans l'ordre lu.", court: "Derrière trois fois, seul à la 4"}
+      soin: {long: "Les liens reviennent, toujours simple et double : retenez l'ordre. Tourelles pandæmoniaques (Pandæmoniac Turrets) pose huit cercles, un joueur dans chacun, puis huit tourelles numérotées de 1 à 4, deux par numéro. Les 1 et 3 sont à l'avant, les 2 et 4 à l'arrière. Chacune vise le joueur le plus proche, tire une ligne et repousse très loin : faites-vous pousser dans la longueur de l'arène, de l'avant vers l'arrière ou l'inverse, jamais vers un bord de côté. À votre salve, convenue d'avance, soyez le plus près de votre tourelle, avec un tank derrière vous. Aux autres salves, restez loin des tourelles qui vont tirer et hors de leurs lignes. Les liens éclatent juste après : écartés et par paires, dans l'ordre lu.", court: "Votre salve en tête, puis à l'écart"}
+      dps: {long: "Les liens reviennent, toujours simple et double : retenez l'ordre. Tourelles pandæmoniaques (Pandæmoniac Turrets) pose huit cercles, un joueur dans chacun, puis huit tourelles numérotées de 1 à 4, deux par numéro. Les 1 et 3 sont à l'avant, les 2 et 4 à l'arrière. Chacune vise le joueur le plus proche, tire une ligne et repousse très loin : faites-vous pousser dans la longueur de l'arène, de l'avant vers l'arrière ou l'inverse, jamais vers un bord de côté. À votre salve, convenue d'avance, soyez le plus près de votre tourelle, avec un tank derrière vous. Aux autres salves, restez loin des tourelles qui vont tirer et hors de leurs lignes. Les liens éclatent juste après : écartés et par paires, dans l'ordre lu.", court: "Votre salve en tête, puis à l'écart"}
+
+  s-rayon:
+    titre: "La moitié de l'arène, puis des lignes"
+    quand: "Rayon pandæmoniaque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "Rayon pandæmoniaque (Pandæmoniac Ray) frappe la moitié que le boss regarde : allez de l'autre côté. Des sphères apparaissent ensuite du côté frappé, et chacune tire une fine ligne à travers toute l'arène : tenez-vous entre deux lignes, à hauteur d'un vide entre les sphères. Après cela, Ultima, Saisie d'âme (Soul Grasp), puis les tours et les ponts reviennent.", court: "Côté opposé, puis entre les sphères"}
+
+  s-triple:
+    titre: "Toiles, piliers, rayon : le plus dur"
+    quand: "Troisièmes liens"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "D'après deux guides, c'est ici que les groupes échouent le plus. Tout s'enchaîne : les ponts, Crachat de toile (Silkspit), puis les liens, toujours simple et quadruple. Lisez l'ordre tout de suite. Ceux des plateformes reviennent vite pour les huit cercles des piliers, puis tout le monde cherche son abri, près ou loin du boss. Rayon pandæmoniaque (Pandæmoniac Ray) suit : passez du bon côté, et faites-y le premier geste, écartés ou à quatre. Le second geste tombe avec les lignes des sphères : restez entre elles en le faisant.", court: "Bon côté : 1er geste. Lignes : 2e"}
+
+  s-plateformes:
+    titre: "Cônes et groupes sur les plateformes"
+    quand: "Deuxièmes Ailes fendantes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 62.5, r: 32.6}
+        - {forme: cone, x: 9.3, y: 48, angle: 180, ouverture: 120, rayon: 14}
+        - {forme: cone, x: 90.7, y: 48, angle: 180, ouverture: 120, rayon: 14}
+      surs: [{x: 9.3, y: 23, r: 6}, {x: 90.7, y: 23, r: 6}]
+      objets: [{x: 9.3, y: 57, etiquette: relié}, {x: 90.7, y: 57, etiquette: relié}]
+    consignes:
+      tous: {long: "Ailes fendantes (Dividing Wings) et Toile dense (Steel Web) reviennent, mais Atterrissage (Touchdown) couvre le centre. Tanks et soigneurs sur une plateforme, DPS sur l'autre. Les deux joueurs reliés suivent leur lien, même s'il mène chez les autres. Relié : à l'arrière de la plateforme, le cône vers l'arrière. Les autres : à l'avant, à trois, sans se coller. Le joueur relié libère ensuite les trois autres, puis tout le monde revient au centre pour le soigner. Une Fusion pandæmoniaque (Pandæmoniac Meltdown) et une Saisie d'âme (Soul Grasp) ferment cette partie.", court: "Relié : arrière. Les autres : avant"}
+
+  s-mur:
+    titre: "Deux rangées de toiles à l'arrière"
+    quand: "Toile pandæmoniaque"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    schema:
+      boss: {x: 50, y: 29.9}
+      dangers:
+        - {forme: bande, x1: 22.3, y1: 38.1, x2: 22.3, y2: 62.5, largeur: 13}
+        - {forme: bande, x1: 77.7, y1: 38.1, x2: 77.7, y2: 62.5, largeur: 13}
+        - {forme: cercle, x: 35, y: 84, r: 8.1}
+        - {forme: cercle, x: 50, y: 84, r: 8.1}
+        - {forme: cercle, x: 65, y: 84, r: 8.1}
+      objets: [{x: 28.8, y: 86.9, etiquette: poteau}, {x: 71.2, y: 86.9, etiquette: poteau}, {x: 50, y: 67, etiquette: à trois}]
+      fleches: [[38, 64, 31, 64], [62, 64, 69, 64]]
+    consignes:
+      tous: {long: "Il faut bâtir un mur qui vous retiendra juste après. Toile pandæmoniaque (Pandæmoniac Web) marque trois joueurs d'un cercle : ils s'alignent tout au bord arrière, un à chaque poteau et un au milieu, leurs cercles doivent se toucher. Attendez que le cercle se fixe au sol, puis sortez-en aussitôt. Un quatrième porte un coup à partager à trois, avec les deux joueurs sans marque, un peu plus près du boss mais hors du cercle qui l'entoure, car un Miracle pandæmoniaque (Pandæmon's Holy) tombe aussi. Les deux joueurs reliés restent eux aussi hors du cercle du boss et tirent leur cône droit vers la gauche et la droite, jamais vers l'arrière. Ceux qui ont posé les toiles libèrent vite les trois collés : ces derniers sont marqués à leur tour et font une deuxième rangée, juste devant la première, sans traverser celle-ci. Là encore, attendez que le cercle se fixe, puis sortez-en. Le jeu affiche un message quand le mur est assez solide.", court: "Un mur d'un poteau à l'autre, deux fois"}
+
+  s-assaut:
+    titre: "Huit coups contre le mur de toile"
+    quand: "Assaut sismique"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tank: {long: "Assaut sismique (Harrowing Hell) frappe huit fois, de plus en plus vite. Les deux joueurs les plus proches du boss prennent beaucoup plus : ce doit être vous deux, devant tout le monde. Utilisez tout ce que vous avez, invulnérabilité comprise ; des guides conseillent aussi la Transcendance (Limit Break) de tank. Le dernier coup repousse, et rien ne l'annule : le mur de toile vous arrête. Des quatrièmes liens éclatent juste après : lisez l'ordre pendant les coups, et élancez-vous vers le boss pour faire de la place.", court: "Les deux tanks devant ; puis liens"}
+      soin: {long: "Assaut sismique (Harrowing Hell) frappe huit fois, de plus en plus vite. Restez derrière les deux tanks. Gardez vos meilleures protections et soins de groupe, surtout pour les derniers coups, qui sont les plus serrés. Le dernier repousse, et rien ne l'annule : le mur de toile vous arrête. Des quatrièmes liens éclatent juste après, simple avec double ou quadruple : lisez l'ordre pendant les coups, et placez-vous d'avance.", court: "Derrière les tanks ; tout soigner"}
+      dps: {long: "Assaut sismique (Harrowing Hell) frappe huit fois, de plus en plus vite. Restez derrière les deux tanks, et utilisez vos actions qui réduisent les dégâts. Le dernier coup repousse, et rien ne l'annule : le mur de toile vous arrête. Des quatrièmes liens éclatent juste après, simple avec double ou quadruple : lisez l'ordre pendant les coups, et placez-vous d'avance. Au corps à corps, élancez-vous vers le boss après le recul, pour faire de la place.", court: "Derrière les tanks ; puis liens"}
+
+  s-fin:
+    titre: "Tout revient, puis la limite de temps"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-2.md#paradis2-sadique"
+    consignes:
+      tous: {long: "Ultima, Saisie d'âme (Soul Grasp), les tours et les ponts reviennent. Plumes fendantes (Parted Plumes) est la seule nouveauté : placez-vous sur la dernière part affichée, puis glissez sur la première. Rayon pandæmoniaque (Pandæmoniac Ray) arrive pendant ce temps : tournez avec l'éventail jusqu'à la bonne moitié, évitez les lignes, puis lisez l'attaque suivante, près ou loin. Viennent encore les huit toiles, les piliers et la ligne à partager. Enfin, un second Assaut sismique (Harrowing Hell), cette fois sans mur : le dernier coup jette tout le monde dehors. Il faut gagner avant, en dix minutes et demie environ d'après un guide. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.0, aide à tenir cette limite.", court: "Plumes et rayon ; gagnez avant la fin"}
