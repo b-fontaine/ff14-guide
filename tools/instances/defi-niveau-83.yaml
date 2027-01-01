@@ -1,0 +1,583 @@
+# Défi d'épopée de niveau 83 d'Endwalker (patch 6.0), version normale et extrême.
+# Sources : sources/game/instances-defi-niveau-83.md (noms révélateurs : voir son ancre -spoiler).
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, boss non nommé. La quête de la version normale est un texte :
+# son nom, son PNJ et son lieu dévoilent l'histoire. L'attaque qui ferme la première partie n'est pas citée ; celle du
+# début non plus, parce que son nom est celui d'un boss qu'une autre fiche masque.
+# Beaucoup d'attaques portent le même nom en français et en anglais : il n'est alors écrit qu'une fois.
+# Échelle : arène carrée de 40 unités de côté, de 8 à 92 dans le recadrage ; une unité vaut 2,1. Le boss est hors de
+# l'arène, sur un bord appelé « nord ». Les formes suivent les données du jeu ; les côtés, les couloirs et le sens de
+# rotation sont des exemples, qui changent à chaque fois. Quand le sol tourne, les zones sont dessinées APRÈS la
+# rotation, et les étiquettes montrent le départ.
+slug: defi-niveau-83
+type: defi
+titre_revelateur: true
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 802
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le défi s'ouvre au niveau 83, pendant une quête de l'épopée. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+      - texte: "Aucun niveau d'objet minimum n'est demandé. Au-dessus du niveau 84, votre personnage est ramené à 84, et son équipement au niveau d'objet 533. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : les signes et les créatures"
+            phases: [normal-un-pv, normal-triangle, normal-carre, normal-tank, normal-betes, normal-serpents, normal-cercles, normal-melange]
+          - titre: "Deuxième partie : l'arène tourne"
+            phases: [normal-tourne-betes, normal-poings, normal-rayons, normal-diagonale, normal-tourne-serpents]
+          - titre: "Dernière partie : les étoiles"
+            phases: [normal-etoiles, normal-trois-signes, normal-fin]
+
+  extreme:
+    mission: 803
+    deblocage:
+      - texte: "Terminez l'épopée d'Endwalker telle qu'elle est sortie (mise à jour 6.0), au niveau 90."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+      - {quete: 69707}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Vieille Sharlayan : il ouvre l'extrême, sans autre quête."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+      - texte: "Il faut un niveau d'objet moyen de 560 ou plus ; au-dessus de 660, votre équipement est ramené à 660."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+      - texte: "Au niveau 90, c'est un combat difficile, d'un peu plus de onze minutes, à préparer avec un groupe organisé. Il n'y a pas de place fixe à apprendre, mais il faut lire vite : entraînez-vous d'abord en normal à prévoir la rotation du sol."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+      - texte: "Votre personnage a dépassé le niveau 90 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile."
+        fiab: R
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 9.3}
+        parties:
+          - titre: "Première partie : les signes et les créatures"
+            phases: [extreme-coups, extreme-oiseaux, extreme-deux-signes, extreme-oiseaux-diagonale, extreme-serpents-signe, extreme-serpents-poings]
+          - titre: "Interlude : quatre sphères"
+            phases: [extreme-spheres]
+          - titre: "Deuxième partie : les étoiles et le feu"
+            phases: [extreme-etoiles, extreme-feu-oiseaux, extreme-signe-diagonale, extreme-quatre-oiseaux, extreme-trois-signes]
+          - titre: "Dernière partie : tout revient, en plus serré"
+            phases: [extreme-fin-serpents, extreme-fin-rayons, extreme-fin-betes, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-un-pv:
+    titre: "Tout le monde tombe à 1 point de vie"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      roles: {tank: [[50, 18.5], [66.8, 24.8]], soin: [[41.6, 58.4], [58.4, 58.4]], dps: [[33.2, 50], [66.8, 50], [43.7, 71], [56.3, 71]]}
+    consignes:
+      tank: {long: "La première attaque laisse chacun à 1 point de vie. C'est prévu et cela ne tue personne : attendez les soins. Le boss reste sur un côté de l'arène, qu'on appelle ici le nord ; frappez-le depuis ce bord. Rien n'arrête une chute : gardez un peu d'espace avec le vide.", court: "Attendez les soins ; loin du vide"}
+      soin: {long: "La première attaque laisse chacun à 1 point de vie. C'est prévu et cela ne tue personne, mais d'autres attaques suivent : lancez tout de suite vos soins de groupe, et répétez-les jusqu'à ce que tout le monde soit remonté. Rien n'arrête une chute : gardez un peu d'espace avec le vide.", court: "Soins de groupe tout de suite"}
+      dps: {long: "La première attaque laisse chacun à 1 point de vie. C'est prévu et cela ne tue personne : attendez les soins et commencez à frapper. Le boss reste sur un côté de l'arène, qu'on appelle ici le nord. Rien n'arrête une chute : gardez un peu d'espace avec le vide.", court: "Frappez ; restez loin du vide"}
+
+  normal-triangle:
+    titre: "Un triangle violet : allez à côté de lui"
+    quand: "Peu après le début, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cone, x: 5.9, y: 50, angle: 90, ouverture: 60, rayon: 98.7}
+      surs: [{x: 16.4, y: 22.7, r: 8}, {x: 16.4, y: 77.3, r: 8}]
+      objets: [{x: 15.4, y: 50, etiquette: "triangle"}]
+    consignes:
+      tous: {long: "Avec Exoterikos, un rayon part du boss vers un bord de l'arène et y dessine un signe. Un triangle violet lance un grand cône qui s'élargit jusqu'au bord d'en face. Courez vers ce bord-là et collez-vous à côté du triangle, pas devant : le cône y est encore étroit. Le côté change à chaque fois.", court: "Même bord que lui, mais pas devant"}
+
+  normal-carre:
+    titre: "Un carré rouge : allez en face"
+    quand: "En alternance avec le triangle"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 5.9, x2: 27.9, y2: 94.1, largeur: 44.1}
+      surs: [{x: 73.1, y: 50, r: 12}]
+      objets: [{x: 13.2, y: 50, etiquette: "carré"}]
+      fleches: [[33.2, 66.8, 62.6, 66.8]]
+    consignes:
+      tous: {long: "Si le signe est un carré rouge ou rose, toute la moitié de l'arène de son côté est frappée. Passez dans l'autre moitié. Pour vous en souvenir : triangle, je m'approche ; carré, je m'éloigne. La couleur du rayon annonce le signe avant même qu'il soit dessiné.", court: "Passez dans l'autre moitié"}
+
+  normal-tank:
+    titre: "Un gros coup pour le tank"
+    quand: "Entre deux signes, puis de temps en temps"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 50, y: 20.6, r: 6.3}
+      roles: {tank: [[50, 20.6], [75.2, 29]], soin: [[37.4, 58.4], [62.6, 58.4]], dps: [[24.8, 37.4], [29, 62.6], [71, 62.6], [50, 71]]}
+    consignes:
+      tank: {long: "Ania frappe fort le tank que le boss attaque, dans un petit cercle autour de lui. Lancez une action qui réduit les dégâts, et tenez-vous un peu à l'écart des autres.", court: "Réduisez les dégâts, à l'écart"}
+      soin: {long: "Ania frappe fort le tank que le boss attaque, dans un petit cercle autour de lui. Restez loin de lui, car le cercle peut vous tuer, puis remontez-le.", court: "Loin du tank, puis soignez-le"}
+      dps: {long: "Ania frappe fort le tank que le boss attaque, dans un petit cercle autour de lui. Ne restez pas collé à lui : un DPS pris dans le cercle peut en mourir.", court: "Ne restez pas collé au tank"}
+
+  normal-betes:
+    titre: "Deux bêtes : deux grands cercles"
+    quand: "Avec Paradeigma"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 27.9, y: 27.9, r: 31.5}
+        - {forme: cercle, x: 72, y: 27.9, r: 31.5}
+      surs: [{x: 27.9, y: 77.3, r: 10}, {x: 72, y: 77.3, r: 10}]
+      objets: [{x: 27.9, y: 27.9, etiquette: "bête"}, {x: 72, y: 27.9, etiquette: "bête"}]
+    consignes:
+      tous: {long: "Paradeigma fait apparaître deux créatures qu'on ne peut pas attaquer. Si ce sont deux grosses bêtes à cornes (des béhémoths), chacune explose en un grand cercle qui couvre son quart de l'arène et déborde sur les voisins. Allez dans un quart sans bête, du côté du bord.", court: "Un quart sans bête, vers le bord"}
+
+  normal-serpents:
+    titre: "Deux serpents : deux couloirs"
+    quand: "Avec Paradeigma, à la place des bêtes"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 38.5, y1: 5.9, x2: 38.5, y2: 94.1, largeur: 23.1}
+        - {forme: bande, x1: 82.6, y1: 5.9, x2: 82.6, y2: 94.1, largeur: 23.1}
+      surs: [{x: 17.4, y: 50, r: 8}, {x: 61.5, y: 50, r: 8}]
+      objets: [{x: 38.5, y: 8, etiquette: "serpent"}, {x: 82.6, y: 8, etiquette: "serpent"}]
+    consignes:
+      tous: {long: "Si Paradeigma fait apparaître deux serpents au bord de l'arène, chacun crache tout droit devant lui. L'arène se partage en quatre couloirs : deux sont frappés, deux sont sûrs. Placez-vous dans un couloir qui n'a pas de serpent au bout.", court: "Un couloir sans serpent au bout"}
+
+  normal-cercles:
+    titre: "Trois cercles sous les pieds, puis tous ensemble"
+    quand: "Après les créatures"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      surs: [{x: 50, y: 58.4, r: 10.5}]
+      roles: {tank: [[43.7, 54.2], [56.3, 54.2]], soin: [[43.7, 62.6], [56.3, 62.6]], dps: [[50, 51], [50, 65.8], [47.9, 58.4], [57.4, 58.4]]}
+    consignes:
+      tank: {long: "Phlégéthon (Phlegethon) pose des cercles sous les joueurs, trois fois de suite : bougez sans vous arrêter, sans en poser sur les autres. Puis Styx marque un joueur et frappe cinq fois. Serrez-vous tous contre lui, comme sur le schéma, jusqu'au dernier coup, et lancez une protection de groupe.", court: "Bougez, puis serrés ; protégez"}
+      soin: {long: "Phlégéthon (Phlegethon) pose des cercles sous les joueurs, trois fois de suite : bougez sans vous arrêter, sans en poser sur les autres. Puis Styx marque un joueur et frappe cinq fois. Serrez-vous tous contre lui, comme sur le schéma, jusqu'au dernier coup, et soignez le groupe pendant les coups.", court: "Bougez, puis serrés ; soignez"}
+      dps: {long: "Phlégéthon (Phlegethon) pose des cercles sous les joueurs, trois fois de suite : bougez sans vous arrêter, sans en poser sur les autres. Puis Styx marque un joueur et frappe cinq fois. Serrez-vous tous contre lui, comme sur le schéma, jusqu'au dernier coup : à huit, les dégâts se partagent.", court: "Bougez, puis tous serrés : 5 coups"}
+
+  normal-melange:
+    titre: "Un signe et des créatures en même temps"
+    quand: "À la fin de cette partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 5.9, x2: 27.9, y2: 94.1, largeur: 44.1}
+        - {forme: cercle, x: 27.9, y: 27.9, r: 31.5}
+        - {forme: cercle, x: 72, y: 27.9, r: 31.5}
+      surs: [{x: 75.2, y: 77.3, r: 9}]
+      objets: [{x: 13.2, y: 50, etiquette: "carré"}, {x: 27.9, y: 27.9, etiquette: "bête"}, {x: 72, y: 27.9, etiquette: "bête"}]
+    consignes:
+      tous: {long: "Le signe et les créatures arrivent ensemble. Ne cherchez pas tout à la fois : réglez d'abord le signe (triangle, à côté ; carré, en face), puis, dans ce qui reste, trouvez la place sans bête ou sans serpent. Une scène coupe ensuite le combat et la deuxième partie commence. Le schéma est un exemple.", court: "Le signe d'abord, les bêtes ensuite"}
+
+  normal-tourne-betes:
+    titre: "L'arène tourne, mais pas vous"
+    quand: "Dès le début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 27.9, y: 72, r: 31.5}
+        - {forme: cercle, x: 72, y: 72, r: 31.5}
+      surs: [{x: 27.9, y: 22.7, r: 10}, {x: 72, y: 22.7, r: 10}]
+      objets: [{x: 72, y: 27.9, etiquette: "départ"}, {x: 72, y: 72, etiquette: "départ"}]
+      fleches: [[87.8, 33.2, 87.8, 66.8], [66.8, 87.8, 33.2, 87.8]]
+    consignes:
+      tous: {long: "Flux astral (Astral Flow) fait tourner le sol d'un quart de tour, dans le sens des flèches qui entourent l'arène. Les bêtes tournent avec le sol ; vous, vous ne pouvez plus bouger. Trouvez donc la place sûre, suivez-la du regard d'un quart de tour, et allez là où elle va arriver avant la fin de l'incantation (la barre qui se remplit sous le nom du boss). Sur le schéma, les deux bêtes partent de l'est et finissent au sud : on attend au nord. La première fois est montrée par une petite scène.", court: "Allez là où la place sûre arrivera"}
+
+  normal-poings:
+    titre: "Deux énormes cercles sur les côtés"
+    quand: "Peu après la première rotation"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 5.9, y: 50, r: 44.1}
+        - {forme: cercle, x: 94.1, y: 50, r: 44.1}
+      surs: [{x: 50, y: 16.4, r: 8}, {x: 50, y: 83.6, r: 8}]
+    consignes:
+      tous: {long: "Adikia frappe l'ouest puis l'est de l'arène, avec deux cercles géants qui se touchent au milieu. Seuls restent sûrs le milieu du bord nord, devant le boss, et le milieu du bord sud. N'attendez pas au centre de l'arène : il est frappé.", court: "Milieu du bord nord ou du bord sud"}
+
+  normal-rayons:
+    titre: "Trois rayons verts, dans l'ordre"
+    quand: "Juste après d'autres cercles sous les pieds"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 50, y1: 5.9, x2: 50, y2: 94.1, largeur: 29.4}
+      surs: [{x: 20.6, y: 50, r: 9}, {x: 79.4, y: 50, r: 9}]
+      objets: [{x: 50, y: 20.6, etiquette: "1"}, {x: 20.6, y: 20.6, etiquette: "2"}, {x: 79.4, y: 20.6, etiquette: "2"}]
+      fleches: [[26.9, 71, 43.7, 71], [73.1, 71, 56.3, 71]]
+    consignes:
+      tous: {long: "Rayon ésotérique triple (Triple Esoteric Ray) place trois signes verts côte à côte devant le boss. Ils n'apparaissent pas tous ensemble : soit celui du milieu d'abord, soit les deux des côtés. Chacun tire tout droit, dans le même ordre. Restez devant un signe apparu en second, puis passez à la place du premier dès qu'il a tiré. Le schéma montre le milieu en premier.", court: "Devant le 2e, puis là où a tiré le 1er"}
+
+  normal-diagonale:
+    titre: "Le boss file dans un coin : fuyez la diagonale"
+    quand: "Quand le boss change de place"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 92, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 94.1, y1: 5.9, x2: 5.9, y2: 94.1, largeur: 63}
+      surs: [{x: 17.4, y: 17.4, r: 8}, {x: 82.6, y: 82.6, r: 8}]
+    consignes:
+      tous: {long: "Avec Algedon, le boss se pose dans un coin du bord nord et balaie toute la diagonale jusqu'au coin opposé. La bande est très large, et elle projette dans le vide. Allez dans un des deux coins qu'il ne vise pas, à sa gauche ou à sa droite, jamais dans le coin en face de lui. La zone s'affiche tard : partez dès que le boss bouge.", court: "Un des deux coins qu'il ne vise pas"}
+
+  normal-tourne-serpents:
+    titre: "La rotation revient, avec les serpents"
+    quand: "Après la diagonale"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 38.5, y1: 5.9, x2: 38.5, y2: 94.1, largeur: 23.1}
+        - {forme: bande, x1: 82.6, y1: 5.9, x2: 82.6, y2: 94.1, largeur: 23.1}
+      surs: [{x: 17.4, y: 50, r: 8}, {x: 61.5, y: 50, r: 8}]
+      objets: [{x: 85.7, y: 38.5, etiquette: "départ"}, {x: 85.7, y: 82.6, etiquette: "départ"}]
+      fleches: [[87.8, 29, 71, 12.2]]
+    consignes:
+      tous: {long: "Cette fois, ce sont les couloirs des serpents qui tournent. Le plus simple : les serpents tirent le long de deux bords de l'arène, l'un frappé, l'autre non. Repérez celui qui n'est pas frappé, et allez là où il va arriver. Après le quart de tour, les couloirs qui allaient d'est en ouest vont du nord au sud, ou l'inverse. Vous pouvez continuer à attaquer pendant que le sol tourne. Sur le schéma, les serpents partent de l'est et finissent au nord.", court: "Allez là où le bord sûr arrivera"}
+
+  normal-etoiles:
+    titre: "Trois ciels étoilés tombent sur l'arène"
+    quand: "Au début de la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 20.6, r: 21}
+        - {forme: cercle, x: 50, y: 50, r: 21}
+        - {forme: cercle, x: 50, y: 79.4, r: 21}
+        - {forme: cercle, x: 79.4, y: 20.6, r: 21}
+        - {forme: cercle, x: 20.6, y: 79.4, r: 21}
+      surs: [{x: 18.5, y: 18.5, r: 8}, {x: 18.5, y: 50, r: 7}, {x: 81.5, y: 50, r: 7}, {x: 81.5, y: 81.5, r: 8}]
+      objets: [{x: 15.4, y: 33.2, etiquette: "étoiles"}]
+    consignes:
+      tous: {long: "Éclipse astrale (Astral Eclipse) : le boss fait le tour de l'arène et laisse un dessin d'étoiles dans le ciel, sur trois côtés : à l'ouest, puis au sud, puis à l'est. Ensuite, chaque dessin tombe sur l'arène, dans le même ordre. Regardez-le de face et imaginez qu'il bascule vers vous comme une page : les étoiles du bas tombent près de ce bord, celles du haut tombent de l'autre côté. Placez-vous où il n'y a pas d'étoile, puis passez au dessin suivant. Le schéma montre un premier dessin, venu de l'ouest.", court: "Le dessin bascule : allez dans un trou"}
+
+  normal-trois-signes:
+    titre: "Trois signes, l'un après l'autre"
+    quand: "Un peu après les étoiles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 5.9, x2: 27.9, y2: 94.1, largeur: 44.1}
+      surs: [{x: 73.1, y: 29, r: 7}]
+      objets: [{x: 12.2, y: 50, etiquette: "1"}, {x: 50, y: 84.7, etiquette: "2"}, {x: 87.8, y: 50, etiquette: "3"}]
+    consignes:
+      tous: {long: "Trimorphos Exoterikos pose trois signes, un par côté libre, dans un ordre variable. Ils frappent dans l'ordre où ils sont apparus. La règle ne change pas : triangle, à côté ; carré, en face. Retenez l'ordre, et déplacez-vous entre deux coups si besoin. Le schéma ne montre que le premier coup.", court: "Un signe à la fois, dans l'ordre"}
+
+  normal-fin:
+    titre: "Les mêmes attaques, deux par deux"
+    quand: "Jusqu'à la victoire"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-normal"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 5.9, y: 50, r: 44.1}
+        - {forme: cercle, x: 94.1, y: 50, r: 44.1}
+        - {forme: bande, x1: 5.9, y1: 72, x2: 94.1, y2: 72, largeur: 44.1}
+      surs: [{x: 50, y: 16.4, r: 8}]
+      objets: [{x: 50, y: 84.7, etiquette: "carré"}]
+    consignes:
+      tous: {long: "Il n'y a plus rien de nouveau. Le boss mélange ce que vous connaissez : par exemple les deux cercles géants avec un carré, ou les trois rayons verts avec un signe. Cherchez toujours d'abord la place que laisse le signe, puis réglez le reste. Le schéma montre les deux cercles géants avec un carré au sud : il ne reste que le milieu du bord nord.", court: "Le signe d'abord, puis le reste"}
+
+  # --- version extrême
+  extreme-coups:
+    titre: "Trois coups à connaître"
+    quand: "Dès le début, puis tout au long du combat"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 50, y: 16.4, r: 6.3}
+      roles: {tank: [[50, 16.4], [68.9, 24.8]], soin: [[43.7, 56.3], [56.3, 56.3]], dps: [[35.3, 43.7], [64.7, 43.7], [43.7, 68.9], [56.3, 68.9]]}
+    consignes:
+      tank: {long: "La première attaque met tout le monde à 1 point de vie. Ania frappe le tank que le boss attaque, dans un petit cercle, et le laisse très fragile pendant 30 secondes (Déluge de Ténèbres, Umbral Rays) : écartez-vous du groupe pour le prendre, puis l'autre tank attire le boss sur lui avec Provocation (Provoke). Phobos blesse tout le groupe et fait saigner (la vie baisse encore pendant quelques secondes) : lancez une protection de groupe pendant l'incantation.", court: "Ania : à l'écart, puis échangez"}
+      soin: {long: "La première attaque met tout le monde à 1 point de vie : soins de groupe aussitôt. Ania frappe le tank que le boss attaque, dans un petit cercle : restez loin de lui et remontez-le. Phobos blesse tout le groupe et fait saigner environ 15 secondes : protégez le groupe pendant l'incantation, puis soignez jusqu'à la fin du saignement.", court: "Soins de groupe ; loin du tank"}
+      dps: {long: "La première attaque met tout le monde à 1 point de vie. Ania frappe le tank que le boss attaque, dans un petit cercle : restez loin de lui, car être touché rend très fragile. Phobos blesse tout le groupe et fait saigner (la vie baisse encore pendant quelques secondes) : utilisez vos actions qui réduisent les dégâts du boss.", court: "Loin du tank pendant Ania"}
+
+  extreme-oiseaux:
+    titre: "Quatre oiseaux : restez sous l'un d'eux"
+    quand: "La première fois que des créatures apparaissent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: anneau, x: 27.9, y: 27.9, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 27.9, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 72, y: 27.9, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 72, y: 72, r_int: 10.5, r_ext: 31.5}
+      surs: [{x: 27.9, y: 27.9, r: 8}]
+      objets: [{x: 72, y: 27.9, etiquette: "oiseau"}, {x: 27.9, y: 72, etiquette: "oiseau"}, {x: 72, y: 72, etiquette: "oiseau"}]
+    consignes:
+      tank: {long: "Paradeigma a une créature de plus qu'en normal : l'oiseau. Il frappe tout autour de lui, sauf juste sous lui. Quatre oiseaux occupent les quatre quarts : mettez-vous tous sous le même, par exemple au nord-ouest. Aussitôt après, Styx marque un joueur et frappe six fois : restez serrés jusqu'au dernier coup. Styx revient avec un coup de plus presque à chaque fois, jusqu'à neuf au moins. Lancez vos protections de groupe.", court: "Tous sous le même ; protégez"}
+      soin: {long: "Paradeigma a une créature de plus qu'en normal : l'oiseau. Il frappe tout autour de lui, sauf juste sous lui. Quatre oiseaux occupent les quatre quarts : mettez-vous tous sous le même, par exemple au nord-ouest. Aussitôt après, Styx marque un joueur et frappe six fois : restez serrés jusqu'au dernier coup. Styx revient avec un coup de plus presque à chaque fois, jusqu'à neuf au moins. Gardez de gros soins de groupe.", court: "Tous sous le même ; gros soins"}
+      dps: {long: "Paradeigma a une créature de plus qu'en normal : l'oiseau. Il frappe tout autour de lui, sauf juste sous lui. Quatre oiseaux occupent les quatre quarts : mettez-vous tous sous le même, par exemple au nord-ouest. Aussitôt après, Styx marque un joueur et frappe six fois : restez serrés jusqu'au dernier coup. Styx revient avec un coup de plus presque à chaque fois, jusqu'à neuf au moins.", court: "Tous sous le même, puis serrés"}
+
+  extreme-deux-signes:
+    titre: "Deux signes frappent en même temps"
+    quand: "Après le premier échange de tanks"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cone, x: 5.9, y: 50, angle: 90, ouverture: 60, rayon: 98.7}
+        - {forme: bande, x1: 5.9, y1: 27.9, x2: 94.1, y2: 27.9, largeur: 44.1}
+      surs: [{x: 18.5, y: 79.4, r: 8}]
+      objets: [{x: 15.4, y: 50, etiquette: "triangle"}, {x: 50, y: 20.6, etiquette: "carré"}]
+    consignes:
+      tous: {long: "Exoterikos pose un signe sur un côté, puis Esoterikos en ajoute un devant le boss. Ils frappent ensemble. Mêmes règles qu'en normal : à côté d'un triangle, à l'opposé d'un carré. Cherchez la place qui convient aux deux. Le schéma montre un triangle à l'ouest et un carré au nord, en exemple. Un conseil d'un guide : marquez un joueur sûr de lui et suivez-le. Sauf pendant Ania, tout le groupe peut rester ensemble.", court: "À côté du triangle, loin du carré"}
+
+  extreme-oiseaux-diagonale:
+    titre: "Le bon oiseau, hors de la diagonale"
+    quand: "La deuxième fois que des créatures apparaissent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 92, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 27.9, y: 27.9, r: 31.5}
+        - {forme: cercle, x: 72, y: 27.9, r: 31.5}
+        - {forme: anneau, x: 27.9, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 72, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: bande, x1: 94.1, y1: 5.9, x2: 5.9, y2: 94.1, largeur: 63}
+      surs: [{x: 75.8, y: 75.8, r: 4}]
+      objets: [{x: 27.9, y: 27.9, etiquette: "bête"}, {x: 72, y: 27.9, etiquette: "bête"}, {x: 27.9, y: 72, etiquette: "oiseau"}]
+    consignes:
+      tous: {long: "Deux oiseaux et deux bêtes, pendant que le boss prépare sa diagonale (Algedon) depuis un coin. Un seul oiseau reste possible : celui que la diagonale ne recouvre pas entièrement. Mettez-vous sous lui, puis décalez-vous encore vers le coin de l'arène : la moitié de sa place sûre est frappée. Sur le schéma, le boss vise depuis le nord-est : la place est sous l'oiseau du sud-est.", court: "Oiseau hors diagonale, côté du coin"}
+
+  extreme-serpents-signe:
+    titre: "Serpents, signe et rotation"
+    quand: "Après le premier Phobos"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cone, x: 5.9, y: 50, angle: 90, ouverture: 60, rayon: 98.7}
+        - {forme: bande, x1: 5.9, y1: 17.4, x2: 94.1, y2: 17.4, largeur: 23.1}
+        - {forme: bande, x1: 5.9, y1: 61.5, x2: 94.1, y2: 61.5, largeur: 23.1}
+      surs: [{x: 15.6, y: 36.1, r: 5.5}, {x: 35.3, y: 82.6, r: 7}]
+      objets: [{x: 15.4, y: 50, etiquette: "triangle"}, {x: 17.4, y: 87.8, etiquette: "départ"}, {x: 61.5, y: 87.8, etiquette: "départ"}]
+      fleches: [[29, 87.8, 12.2, 71]]
+    consignes:
+      tous: {long: "Le sol tourne avec les serpents, mais ni vous ni le signe ne bougez. Allez d'abord du bon côté du signe : il ne changera plus. Regardez ensuite le sens des flèches, et choisissez un couloir que les serpents n'atteindront pas après le quart de tour. Sur le schéma, le triangle est à l'ouest, les serpents partent du sud et finissent à l'ouest. Vous pouvez attaquer pendant la rotation.", court: "Le signe d'abord, puis le couloir"}
+
+  extreme-serpents-poings:
+    titre: "Serpents et cercles géants"
+    quand: "Après le deuxième échange de tanks"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: cercle, x: 5.9, y: 50, r: 44.1}
+        - {forme: cercle, x: 94.1, y: 50, r: 44.1}
+        - {forme: bande, x1: 5.9, y1: 38.5, x2: 94.1, y2: 38.5, largeur: 23.1}
+        - {forme: bande, x1: 5.9, y1: 82.6, x2: 94.1, y2: 82.6, largeur: 23.1}
+      surs: [{x: 50, y: 16.4, r: 8}]
+      objets: [{x: 16.4, y: 38.5, etiquette: "serpent"}, {x: 16.4, y: 82.6, etiquette: "serpent"}]
+    consignes:
+      tous: {long: "Deux serpents, à l'ouest ou à l'est, et les deux cercles géants d'Adikia. Rejoignez le milieu du bord nord, puis regardez les serpents : si aucun ne vise ce bord, restez-y ; sinon, passez au milieu du bord sud, ou reculez juste derrière le couloir frappé, sans aller jusqu'au centre : les deux cercles s'y touchent. Le schéma montre le premier cas.", court: "Milieu nord ; serpent ? milieu sud"}
+
+  extreme-spheres:
+    titre: "Détruisez les quatre sphères"
+    quand: "Quand on ne peut plus cibler le boss"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 20.6, y: 5.9, angle: 180, ouverture: 60, rayon: 98.7}
+        - {forme: cone, x: 79.4, y: 5.9, angle: 180, ouverture: 60, rayon: 98.7}
+        - {forme: bande, x1: 50, y1: 5.9, x2: 50, y2: 94.1, largeur: 29.4}
+      surs: [{x: 30.5, y: 12.6, r: 3.5}, {x: 69.5, y: 12.6, r: 3.5}]
+      objets: [{x: 33.2, y: 33.2, etiquette: "A"}, {x: 66.8, y: 33.2, etiquette: "A"}, {x: 33.2, y: 66.8, etiquette: "B"}, {x: 66.8, y: 66.8, etiquette: "B"}]
+    consignes:
+      tous: {long: "Il faut détruire quatre sphères en 40 secondes environ, avant que la jauge du boss atteigne 100 : sinon, tout le groupe meurt. Pendant ce temps, trois rangées de trois signes frappent depuis le nord, l'une après l'autre, dans un ordre variable. Un carré au milieu : allez au sud, au milieu. Sinon, collez-vous au bord nord, entre le signe du milieu et un signe de côté. Le schéma montre un signe vert au milieu, qui tire tout droit, et deux triangles. Les joueurs à distance commencent par les sphères du sud (B), ceux qui frappent au corps à corps par celles du nord (A). Quand la dernière tombe, un gros coup blesse tout le groupe : protection et soins.", court: "Sphères avant 100 ; évitez les signes"}
+
+  extreme-etoiles:
+    titre: "Les étoiles ne laissent que deux trous"
+    quand: "Au retour du boss"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 20.6, y: 20.6, r: 21}
+        - {forme: cercle, x: 20.6, y: 79.4, r: 21}
+        - {forme: cercle, x: 50, y: 20.6, r: 21}
+        - {forme: cercle, x: 50, y: 50, r: 21}
+        - {forme: cercle, x: 79.4, y: 20.6, r: 21}
+        - {forme: cercle, x: 79.4, y: 50, r: 21}
+        - {forme: cercle, x: 79.4, y: 79.4, r: 21}
+      surs: [{x: 50, y: 81.5, r: 7}, {x: 20.6, y: 50, r: 7}]
+      objets: [{x: 15.4, y: 33.2, etiquette: "étoiles"}]
+    consignes:
+      tous: {long: "Éclipse astrale (Astral Eclipse) marche comme en normal : ouest, sud, est, et chaque dessin bascule vers vous comme une page. Mais chaque dessin a sept étoiles pour neuf places : il ne reste que deux trous. Repérez les trois dessins pendant que le boss fait le tour, et passez d'un trou à l'autre dès que les étoiles tombent. Le trou suivant est le plus souvent juste à côté ; sinon, utilisez Sprint. Les trois rayons verts suivent aussitôt : regardez le nord. Le schéma est un exemple.", court: "2 trous par dessin ; puis rayons verts"}
+
+  extreme-feu-oiseaux:
+    titre: "Une ligne de feu tourne avec le sol"
+    quand: "Après les rayons verts"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: anneau, x: 72, y: 27.9, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 27.9, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: cercle, x: 27.9, y: 27.9, r: 31.5}
+        - {forme: cercle, x: 72, y: 72, r: 31.5}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 59.4}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 90, rayon: 59.4}
+      surs: [{x: 68.3, y: 24.2, r: 4}, {x: 31.7, y: 75.8, r: 4}]
+      objets: [{x: 16.4, y: 27.9, etiquette: "oiseau"}, {x: 83.6, y: 72, etiquette: "oiseau"}]
+      fleches: [[12.2, 37.4, 12.2, 62.6], [87.8, 62.6, 87.8, 37.4]]
+    consignes:
+      tous: {long: "À partir d'ici, chaque rotation entraîne une ligne de feu (Courant infernal, Infernal Stream) tendue d'un coin à l'autre. En tournant, elle brûle deux grands triangles opposés qui se touchent au centre : nord et sud, ou ouest et est. Suivez chaque bout de la ligne dans le sens des flèches, sur un quart de tour : tout ce côté brûle. Trouvez le coin où un oiseau va arriver, puis décalez-vous dans la moitié de sa place sûre qui ne brûle pas. Sur le schéma, les oiseaux et les bouts de la ligne partent du nord-ouest et du sud-est, et tournent dans le sens inverse des aiguilles d'une montre ; le feu balaie l'ouest et l'est.", court: "Futur oiseau, du côté sans feu"}
+
+  extreme-signe-diagonale:
+    titre: "Un signe et la diagonale"
+    quand: "Après un échange de tanks"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 92, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 5.9, x2: 27.9, y2: 94.1, largeur: 44.1}
+        - {forme: bande, x1: 94.1, y1: 5.9, x2: 5.9, y2: 94.1, largeur: 63}
+      surs: [{x: 82.6, y: 82.6, r: 8}]
+      objets: [{x: 13.2, y: 50, etiquette: "carré"}]
+    consignes:
+      tous: {long: "Un signe sur un côté, puis le boss part dans un coin pour sa diagonale (Algedon). Les deux frappent en même temps. Parmi les deux coins que le boss ne vise pas, prenez celui que le signe épargne : loin d'un carré, à côté d'un triangle. Le schéma montre un carré à l'ouest et le boss au nord-est : il ne reste que le coin du sud-est.", court: "Coin non visé, épargné par le signe"}
+
+  extreme-quatre-oiseaux:
+    titre: "Quatre oiseaux, deux serpents, le feu"
+    quand: "Juste après"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: anneau, x: 27.9, y: 27.9, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 27.9, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 72, y: 27.9, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 72, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: bande, x1: 5.9, y1: 38.5, x2: 94.1, y2: 38.5, largeur: 23.1}
+        - {forme: bande, x1: 5.9, y1: 82.6, x2: 94.1, y2: 82.6, largeur: 23.1}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 59.4}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 59.4}
+      surs: [{x: 24.4, y: 66.4, r: 3.3}, {x: 75.6, y: 66.4, r: 3.3}]
+      objets: [{x: 17.4, y: 87.8, etiquette: "départ"}, {x: 61.5, y: 87.8, etiquette: "départ"}]
+      fleches: [[73.1, 87.8, 87.8, 73.1]]
+    consignes:
+      tank: {long: "Il y a un oiseau dans chaque coin : n'importe lequel convient, mais sa place sûre est coupée par le feu et par un serpent. Restez sous l'oiseau, du côté que le feu ne balaie pas, et hors du couloir des serpents après la rotation : il reste un tout petit coin. Le schéma montre les deux places les plus larges ; les serpents y partent du sud et finissent à l'est. Mettez-vous si possible au même endroit que les autres, car Styx frappe sept fois aussitôt après. Protections de groupe.", court: "Petit coin sûr, puis serrés ; protégez"}
+      soin: {long: "Il y a un oiseau dans chaque coin : n'importe lequel convient, mais sa place sûre est coupée par le feu et par un serpent. Restez sous l'oiseau, du côté que le feu ne balaie pas, et hors du couloir des serpents après la rotation : il reste un tout petit coin. Le schéma montre les deux places les plus larges ; les serpents y partent du sud et finissent à l'est. Mettez-vous si possible au même endroit que les autres, car Styx frappe sept fois aussitôt après. Gros soins de groupe.", court: "Petit coin sûr, puis serrés ; soignez"}
+      dps: {long: "Il y a un oiseau dans chaque coin : n'importe lequel convient, mais sa place sûre est coupée par le feu et par un serpent. Restez sous l'oiseau, du côté que le feu ne balaie pas, et hors du couloir des serpents après la rotation : il reste un tout petit coin. Le schéma montre les deux places les plus larges ; les serpents y partent du sud et finissent à l'est. Mettez-vous si possible au même endroit que les autres, car Styx frappe sept fois aussitôt après. Courez vers le joueur marqué si vous êtes loin.", court: "Petit coin sûr, puis tous serrés"}
+
+  extreme-trois-signes:
+    titre: "Trois signes, puis les cercles géants"
+    quand: "Après Styx"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 5.9, x2: 27.9, y2: 94.1, largeur: 44.1}
+      surs: [{x: 73.1, y: 29, r: 7}]
+      objets: [{x: 12.2, y: 50, etiquette: "1"}, {x: 50, y: 84.7, etiquette: "2"}, {x: 87.8, y: 50, etiquette: "3"}]
+    consignes:
+      tous: {long: "Trimorphos Exoterikos pose trois signes, un par côté libre, qui frappent dans leur ordre d'apparition. Déplacez-vous entre deux coups si besoin. Adikia suit de près : en évitant le troisième signe, rapprochez-vous déjà du milieu du bord nord ou du bord sud. Le schéma ne montre que le premier signe.", court: "Un par un, puis milieu nord ou sud"}
+
+  extreme-fin-serpents:
+    titre: "Étoiles, diagonale, puis serpents et feu"
+    quand: "Au début de la dernière partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    consignes:
+      tank: {long: "Les étoiles reviennent. Dès que le troisième dessin est tombé, la diagonale (Algedon) arrive : regardez où se pose le boss. Après Ania et un échange de tanks, deux serpents et la ligne de feu tournent avec le sol, pendant qu'un signe, lui, ne bouge pas. Dans l'ordre : le bon côté du signe, puis un côté sans feu, puis un couloir sans serpent. Trois cercles tombent ensuite sous chaque joueur (Phlégéthon, Phlegethon) : bougez tous ensemble, puis restez serrés pour les huit coups de Styx. Gardez une protection de groupe pour Styx.", court: "Signe, feu, couloir ; puis serrés"}
+      soin: {long: "Les étoiles reviennent. Dès que le troisième dessin est tombé, la diagonale (Algedon) arrive : regardez où se pose le boss. Après Ania et un échange de tanks, deux serpents et la ligne de feu tournent avec le sol, pendant qu'un signe, lui, ne bouge pas. Dans l'ordre : le bon côté du signe, puis un côté sans feu, puis un couloir sans serpent. Trois cercles tombent ensuite sous chaque joueur (Phlégéthon, Phlegethon) : bougez tous ensemble, puis restez serrés pour les huit coups de Styx. Gros soins de groupe pendant Styx.", court: "Signe, feu, couloir ; serrés, soignez"}
+      dps: {long: "Les étoiles reviennent. Dès que le troisième dessin est tombé, la diagonale (Algedon) arrive : regardez où se pose le boss. Après Ania et un échange de tanks, deux serpents et la ligne de feu tournent avec le sol, pendant qu'un signe, lui, ne bouge pas. Dans l'ordre : le bon côté du signe, puis un côté sans feu, puis un couloir sans serpent. Trois cercles tombent ensuite sous chaque joueur (Phlégéthon, Phlegethon) : bougez tous ensemble, puis restez serrés pour les huit coups de Styx.", court: "Signe, feu, couloir ; puis serrés"}
+
+  extreme-fin-rayons:
+    titre: "Un signe avec les rayons verts"
+    quand: "Après Styx"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: bande, x1: 27.9, y1: 5.9, x2: 27.9, y2: 94.1, largeur: 44.1}
+        - {forme: bande, x1: 50, y1: 5.9, x2: 50, y2: 94.1, largeur: 29.4}
+      surs: [{x: 79.4, y: 50, r: 9}]
+      objets: [{x: 13.2, y: 50, etiquette: "carré"}, {x: 50, y: 20.6, etiquette: "1"}, {x: 20.6, y: 20.6, etiquette: "2"}, {x: 79.4, y: 20.6, etiquette: "2"}]
+      fleches: [[73.1, 71, 56.3, 71]]
+    consignes:
+      tous: {long: "Un signe à l'ouest ou à l'est frappe en même temps que les premiers rayons verts. Trouvez la place sûre pour les deux, puis passez là où les premiers rayons ont tiré. Le schéma montre un carré à l'ouest et le rayon du milieu en premier.", court: "Signe et 1er rayon, puis changez"}
+
+  extreme-fin-betes:
+    titre: "Un carré au sud : tout se joue au nord"
+    quand: "Après les rayons verts"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    schema:
+      boss: {x: 50, y: 3.8}
+      dangers:
+        - {forme: anneau, x: 27.9, y: 27.9, r_int: 10.5, r_ext: 31.5}
+        - {forme: anneau, x: 72, y: 72, r_int: 10.5, r_ext: 31.5}
+        - {forme: cercle, x: 72, y: 27.9, r: 31.5}
+        - {forme: cercle, x: 27.9, y: 72, r: 31.5}
+        - {forme: bande, x1: 5.9, y1: 72, x2: 94.1, y2: 72, largeur: 44.1}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 59.4}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 90, rayon: 59.4}
+      surs: [{x: 31.7, y: 24.2, r: 4}]
+      objets: [{x: 50, y: 84.7, etiquette: "carré"}, {x: 16.4, y: 72, etiquette: "oiseau"}, {x: 83.6, y: 27.9, etiquette: "oiseau"}]
+      fleches: [[12.2, 62.6, 12.2, 37.4], [87.8, 37.4, 87.8, 62.6]]
+    consignes:
+      tous: {long: "Deux oiseaux, deux bêtes, le feu, et un carré au sud, face au boss : la moitié sud est perdue. Cherchez la bête du côté nord : en tournant, elle s'en va et un oiseau prend sa place. Mettez-vous là, du côté que le feu ne balaie pas. Sur le schéma, le sol tourne dans le sens des aiguilles d'une montre : l'oiseau arrive au nord-ouest. Phobos suit : protections et soins de groupe.", court: "Sur la bête du nord, côté sans feu"}
+
+  extreme-fin:
+    titre: "Dernière ligne droite"
+    quand: "Juste avant la fin"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-83.md#defi-niveau-83-extreme"
+    consignes:
+      tank: {long: "Trois signes de suite, puis la diagonale (Algedon) dès le troisième : filez vers un coin que le boss ne vise pas. Styx frappe alors neuf fois. Quatre oiseaux, deux serpents, un signe et le feu reviennent une dernière fois : le signe élimine deux oiseaux, finissez sous un des deux autres, du côté sans feu et hors du couloir des serpents. Un dernier Styx, puis le boss incante Apomnemoneumata, qui tue tout le groupe : il doit tomber avant. Gardez vos protections pour les deux Styx.", court: "Gardez vos protections pour Styx"}
+      soin: {long: "Trois signes de suite, puis la diagonale (Algedon) dès le troisième : filez vers un coin que le boss ne vise pas. Styx frappe alors neuf fois. Quatre oiseaux, deux serpents, un signe et le feu reviennent une dernière fois : le signe élimine deux oiseaux, finissez sous un des deux autres, du côté sans feu et hors du couloir des serpents. Un dernier Styx, puis le boss incante Apomnemoneumata, qui tue tout le groupe : il doit tomber avant. Gardez vos gros soins pour les deux Styx.", court: "Gardez vos gros soins pour Styx"}
+      dps: {long: "Trois signes de suite, puis la diagonale (Algedon) dès le troisième : filez vers un coin que le boss ne vise pas. Styx frappe alors neuf fois. Quatre oiseaux, deux serpents, un signe et le feu reviennent une dernière fois : le signe élimine deux oiseaux, finissez sous un des deux autres, du côté sans feu et hors du couloir des serpents. Un dernier Styx, puis le boss incante Apomnemoneumata, qui tue tout le groupe : il doit tomber avant. Continuez à frapper jusqu'au bout.", court: "Tout en dégâts avant la fin"}
