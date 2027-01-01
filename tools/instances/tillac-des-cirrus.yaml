@@ -1,0 +1,488 @@
+# Le Tillac des Cirrus (the Cloud Deck) : défi facultatif de Shadowbringers (patch 5.5), et sa version extrême.
+# Sources : sources/game/instances-tillac-des-cirrus.md.
+# SPOILER : le nom du boss est masqué (revelateur: true). Les quêtes et les attaques dont le nom le laisse deviner sont
+# décrites sans être nommées, ou données en français seulement (voir #tillac-des-cirrus-spoiler).
+# Les schémas sont indicatifs. Échelle : deux plateformes de 20 sur 40 unités du jeu, séparées de 20 ; à l'ouest de 8 à 36
+# en largeur, à l'est de 64 à 92, toutes deux de 22 à 78 en hauteur ; une unité vaut 1,4.
+brouillon: true
+slug: tillac-des-cirrus
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 781
+    deblocage:
+      - texte: "Ce défi est facultatif : il termine une série de quêtes à part, « La Complainte de Werlyt ». Elle s'ouvre au niveau 80, une fois finie la première quête que la mise à jour 5.2 ajoute à l'épopée de Shadowbringers (l'histoire principale)."
+        fiab: O
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - {quete: 69319}
+      - texte: "Suivez ensuite la série dans l'ordre : les quêtes suivantes se prennent aussi aux Lacs. La cinquième ouvre ce défi. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - texte: "Il faut un niveau d'objet moyen de 495 ou plus. Au-dessus de 530, votre équipement est ramené à 530. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Arme Diamant", en: "the Diamond Weapon"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 14}
+        parties:
+          - titre: "Première partie : deux plateformes"
+            phases: [normal-places, normal-griffes, normal-salve, normal-rayon]
+          - titre: "Deuxième partie : une seule plateforme"
+            phases: [normal-tornade, normal-zigzag, normal-coups, normal-cercle, normal-fente]
+          - titre: "Dernière partie : deux plateformes de nouveau"
+            phases: [normal-poursuite, normal-mains, normal-tours, normal-lasers]
+
+  extreme:
+    mission: 782
+    deblocage:
+      - texte: "Réussissez d'abord la version normale, puis finissez la quête qui la suit : c'est la sixième et dernière de la série. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: R
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - {quete: 69378}
+      - texte: "Cette quête sert aussi aux autres défis extrêmes de la série. Si vous l'avez déjà faite, reparlez simplement au même personnage."
+        fiab: R
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - texte: "Il faut un niveau d'objet moyen de 510 ou plus ; au-dessus de 530, votre équipement est ramené à 530."
+        fiab: O
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - texte: "Au niveau 80, c'est un combat difficile, à préparer avec un groupe organisé. Avant de commencer, formez deux groupes de quatre (un tank, un soigneur, deux DPS) et donnez à chacun sa plateforme : la bleue, à l'ouest, ou la rouge, à l'est."
+        fiab: V
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+      - texte: "Votre personnage a dépassé le niveau 80 ? Un groupe déjà formé peut cocher « Sans restriction » (Unrestricted Party) : chacun garde son vrai niveau, et le combat devient bien plus facile."
+        fiab: R
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Arme Diamant", en: "the Diamond Weapon"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 14}
+        parties:
+          - titre: "Première partie : quatre par plateforme"
+            phases: [extreme-quatre, extreme-griffes, extreme-salve]
+          - titre: "Deuxième partie : une seule plateforme"
+            phases: [extreme-liens, extreme-zigzag, extreme-tanks, extreme-cercle, extreme-fente, extreme-zigzag-mains, extreme-cercle-mains]
+          - titre: "Dernière partie : les numéros et les tours"
+            phases: [extreme-numeros, extreme-griffes-mains, extreme-poursuite, extreme-tours, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-places:
+    titre: "Un tank à chaque bout, le groupe au milieu"
+    quand: "Dès le début, et chaque fois que le boss flotte entre les plateformes"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 46, y1: 47.5, x2: 10, y2: 24.5, largeur: 4}
+        - {forme: bande, x1: 46, y1: 52.5, x2: 10, y2: 75.5, largeur: 4}
+      objets: [{x: 34, y: 36, etiquette: "télé."}, {x: 34, y: 64, etiquette: "télé."}]
+      roles: {tank: [[14, 27], [14, 73]], soin: [[16, 46], [16, 54]], dps: [[26, 46], [26, 54]]}
+    consignes:
+      tank: {long: "Le boss flotte entre deux plateformes. Ses attaques normales visent les deux tanks à la fois, en ligne droite. Attaquez tous les deux, et tenez-vous chacun à un bout de la plateforme : loin l'un de l'autre, et loin du groupe. Le combat s'ouvre sur un coup qui blesse tout le monde.", court: "Chacun à un bout, loin du groupe"}
+      soin: {long: "Le combat s'ouvre sur un coup qui blesse lourdement tout le monde, et qui revient plus tard : soignez aussitôt. Restez loin des tanks : les attaques normales du boss partent vers eux deux, en ligne droite, et touchent ceux qui sont sur le trajet.", court: "Loin des tanks ; soins de groupe"}
+      dps: {long: "Restez loin des tanks : les attaques normales du boss partent vers eux deux, en ligne droite, et touchent ceux qui sont sur le trajet. Chaque plateforme a deux téléporteurs, des ronds au sol près du boss : ils mènent à l'autre plateforme. Repérez-les dès maintenant, et gare au bord : on peut tomber.", court: "Loin des tanks ; repérez les ronds"}
+
+  normal-griffes:
+    titre: "Une main brille : changez de plateforme"
+    quand: "Souvent, dans la première et la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 22, y1: 22, x2: 22, y2: 78, largeur: 28}
+      objets: [{x: 20, y: 50, etiquette: "griffes"}]
+      fleches: [[34, 36, 66, 36], [34, 64, 66, 64]]
+      surs: [{x: 78, y: 50, r: 10}]
+    consignes:
+      tous: {long: "Avec Armure adaptative, regardez les mains du boss. De grandes griffes rouges s'allument d'un côté : après un compte à rebours, Ruée de griffes (Claw Swipe) balaie toute la plateforme de ce côté et met K.-O. tous ceux qui y sont. Si c'est la vôtre, prenez un téléporteur vers l'autre plateforme. Arrêtez-vous bien dessus : si vous le traversez en courant, vous pouvez tomber. Ne changez pas de plateforme sans raison.", court: "Griffes de votre côté : téléportez-vous"}
+
+  normal-salve:
+    titre: "Une grosse explosion sur chaque tank"
+    quand: "Après les griffes"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 12, y: 26, r: 22}
+        - {forme: cercle, x: 88, y: 26, r: 22}
+      roles: {tank: [[12, 26], [88, 26]], soin: [[20, 70], [24, 74]], dps: [[28, 70], [32, 74]]}
+    consignes:
+      tank: {long: "Salve photonique (Photon Burst) marque les deux tanks. Plus on est près de vous, plus l'explosion fait mal. L'un de vous passe sur l'autre plateforme, comme sur le schéma ; sinon, restez chacun à un bout. Dans tous les cas, loin du groupe, et réduisez les dégâts.", court: "Loin de tous, et réduisez les dégâts"}
+      soin: {long: "Salve photonique (Photon Burst) marque les deux tanks. Plus on est près d'eux, plus l'explosion fait mal : éloignez-vous le plus possible de chacun, au bout opposé s'il n'y en a qu'un sur votre plateforme. Remontez ensuite leurs PV.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Salve photonique (Photon Burst) marque les deux tanks. Plus on est près d'eux, plus l'explosion fait mal : éloignez-vous le plus possible de chacun, au bout opposé s'il n'y en a qu'un sur votre plateforme.", court: "Le plus loin possible des tanks"}
+
+  normal-rayon:
+    titre: "La poitrine s'ouvre : tous ensemble"
+    quand: "Après l'explosion sur les tanks, puis de temps en temps dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 46, y1: 50, x2: 8, y2: 50, largeur: 8.4}
+      roles: {tank: [[28, 48], [28, 53]], soin: [[16, 48], [16, 53]], dps: [[22, 48], [22, 53]]}
+    consignes:
+      tous: {long: "Armure adaptative a une autre forme : un canon jaune brille sur la poitrine du boss. Après un compte à rebours, un large rayon part en ligne droite vers un joueur pris au hasard. Mettez-vous tous sur la même ligne que lui, serrés, pour partager les dégâts. Soigneurs : remontez la vie du groupe ensuite.", court: "Canon jaune : tous sur la même ligne"}
+
+  normal-tornade:
+    titre: "Collez-vous au cercle bleu, puis fuyez"
+    quand: "Au début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 22, y: 72, r: 7}
+        - {forme: cercle, x: 78, y: 72, r: 7}
+      fleches: [[22, 60, 22, 32], [78, 60, 78, 32]]
+      surs: [{x: 22, y: 62, r: 2.5}, {x: 78, y: 62, r: 2.5}]
+    consignes:
+      tous: {long: "Avec Code Chi-Xi-Stigma, le boss change de forme. Tornade aoranne (Auri Cyclone) pose un cercle bleu sur chaque plateforme, et vous projette loin de lui. Mettez-vous tout contre le cercle, sans y entrer, du côté où la plateforme est la plus longue : vous volerez dans ce sens au lieu de tomber. Aussitôt après, Fléau aérien (Airship's Bane) marque une plateforme entière et la détruit, avec ceux qui y restent. Si c'est la vôtre, prenez un téléporteur.", court: "Contre le cercle, puis fuyez la zone"}
+
+  normal-zigzag:
+    titre: "Le zigzag : trouvez le trou, puis traversez"
+    quand: "Après la perte d'une plateforme, puis avant la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 22, y: 50}
+      dangers:
+        - {forme: bande, x1: 5, y1: 72.4, x2: 39, y2: 61.2, largeur: 14}
+        - {forme: bande, x1: 39, y1: 61.2, x2: 5, y2: 50, largeur: 14}
+        - {forme: bande, x1: 5, y1: 50, x2: 39, y2: 38.8, largeur: 14}
+        - {forme: bande, x1: 39, y1: 38.8, x2: 5, y2: 27.6, largeur: 14}
+      objets: [{x: 78, y: 50, etiquette: "détruite"}]
+      fleches: [[20, 54, 9, 70]]
+      surs: [{x: 34, y: 50, r: 2}, {x: 10, y: 38.8, r: 2}]
+    consignes:
+      tous: {long: "Des boules bleues entourent la plateforme. Avec Art martial aoran (Auri Arts), le boss va rebondir de l'une à l'autre en zigzag : son trajet s'affiche un court instant au sol. Glissez-vous au bord, dans un trou entre deux bandes : par exemple à côté de la boule du milieu, du côté auquel le boss tourne le dos. Être touché vous repousse et vous affaiblit. Après le zigzag, une dernière bande droite couvre toute une moitié de la plateforme, dans la longueur : passez vite sur l'autre moitié. Le schéma montre un exemple, sur la plateforme de l'ouest.", court: "Dans un trou, puis sur l'autre moitié"}
+
+  normal-coups:
+    titre: "Un coup sur tous, un coup sur le tank"
+    quand: "Entre les bonds du boss"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    consignes:
+      tank: {long: "Indignation (Outrage) blesse tout le groupe : rien à éviter. Calamité aoranne (Auri Doomstead) frappe fort un tank, dans un cercle. Si c'est vous, réduisez les dégâts et restez à l'écart des autres.", court: "Réduisez les dégâts, à l'écart"}
+      soin: {long: "Indignation (Outrage) blesse tout le groupe : gardez tout le monde en bonne santé. Calamité aoranne (Auri Doomstead) frappe ensuite fort un tank, dans un cercle : restez loin de lui et remontez sa vie.", court: "Soignez le groupe, puis le tank"}
+      dps: {long: "Indignation (Outrage) blesse tout le groupe : rien à éviter. Calamité aoranne (Auri Doomstead) frappe ensuite fort un tank, dans un cercle : restez loin de lui.", court: "Loin du tank"}
+
+  normal-cercle:
+    titre: "La bande du milieu et le grand cercle"
+    quand: "Après le premier zigzag"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 22, y: 80}
+      dangers:
+        - {forme: bande, x1: 22, y1: 22, x2: 22, y2: 78, largeur: 14}
+        - {forme: cercle, x: 22, y: 64, r: 22.4}
+      objets: [{x: 78, y: 50, etiquette: "détruite"}]
+      surs: [{x: 11.5, y: 30, r: 3}, {x: 32.5, y: 30, r: 3}]
+    consignes:
+      tous: {long: "Art martial aoran (Auri Arts) a une seconde forme. Le boss traverse la plateforme par le milieu, dans la longueur, puis frappe un grand cercle à un bout. Les deux zones s'affichent : allez sur un côté, hors de la bande du milieu, et au bout que le cercle ne touche pas. Un coup qui repousse tout le monde suit aussitôt : dès que le cercle a frappé, préparez-vous à revenir vers le milieu d'un grand côté.", court: "Sur un côté, loin du grand cercle"}
+
+  normal-fente:
+    titre: "Repoussé : visez un coin éloigné"
+    quand: "Juste après le grand cercle"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 3, y: 50}
+      fleches: [[14, 57, 31, 74], [14, 43, 31, 26]]
+      objets: [{x: 78, y: 50, etiquette: "détruite"}]
+      surs: [{x: 11.5, y: 53.5, r: 1.5}, {x: 11.5, y: 46.5, r: 1.5}]
+    consignes:
+      tous: {long: "Le boss se place au milieu d'un grand côté de la plateforme. Fente verticale (Vertical Cleave) repousse alors tout le monde loin de lui. Collez-vous au repère, un peu décalé, pour être envoyé en diagonale vers un coin : en travers, la plateforme est étroite et vous risquez de tomber. Les actions contre le recul marchent aussi : Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre rôle.", court: "Collé au repère, visez un coin"}
+
+  normal-poursuite:
+    titre: "Deux joueurs poursuivis par des cercles"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 74, y: 30, r: 11.2}
+        - {forme: cercle, x: 88, y: 42, r: 11.2}
+      fleches: [[90, 56, 90, 72]]
+      roles: {dps: [[90, 54]], soin: [[16, 62]], tank: [[14, 28]]}
+    consignes:
+      tous: {long: "Le boss reprend sa première forme, et la seconde plateforme revient. Deux joueurs sont marqués : de grands cercles explosent sous eux, plusieurs fois de suite, en les suivant. Si vous êtes marqué, éloignez-vous du groupe, de préférence sur l'autre plateforme, et courez le long du bord sans vous arrêter. Si vous ne l'êtes pas, laissez-leur la place. Soigneurs : ces coups font mal, surveillez les deux joueurs visés.", court: "Marqué : loin du groupe, courez"}
+
+  normal-mains:
+    titre: "Les mains tirent droit devant elles"
+    quand: "Dans la dernière partie, souvent avec les griffes"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 36, y1: 64, x2: 8, y2: 64, largeur: 28}
+        - {forme: bande, x1: 64, y1: 36, x2: 92, y2: 36, largeur: 28}
+      objets: [{x: 41, y: 66, etiquette: "mains"}, {x: 59, y: 34, etiquette: "mains"}]
+      surs: [{x: 22, y: 36, r: 8}, {x: 78, y: 64, r: 8}]
+    consignes:
+      tous: {long: "Bras autonome (Articulated Bits) fait apparaître cinq mains devant chaque plateforme. Elles tirent droit devant elles et couvrent une moitié de chaque plateforme : allez sur l'autre moitié. Elles se déplacent ensuite et tirent encore : placez-vous entre deux mains. Attention, les griffes viennent souvent en même temps : regardez aussi les mains du boss, et changez de plateforme si les griffes sont de votre côté.", court: "Hors des mains ; gare aux griffes"}
+
+  normal-tours:
+    titre: "Un joueur dans chaque cercle"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 22, y: 36, etiquette: "1"}, {x: 22, y: 64, etiquette: "1"}, {x: 78, y: 36, etiquette: "1"}, {x: 78, y: 64, etiquette: "1"}]
+    consignes:
+      tous: {long: "Quatre cercles à météore apparaissent, deux par plateforme. Il faut un joueur dans chacun avant l'impact. Si un cercle près de vous est vide, entrez-y et restez-y. S'il en manque sur l'autre plateforme, un téléporteur vous y mène. Un guide conseille de laisser ces places aux DPS.", court: "Un joueur dans chacun des 4 cercles"}
+
+  normal-lasers:
+    titre: "Les épaules s'ouvrent : écartez-vous"
+    quand: "Dans la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 14, y: 30, r: 7}
+        - {forme: cercle, x: 30, y: 30, r: 7}
+        - {forme: cercle, x: 14, y: 50, r: 7}
+        - {forme: cercle, x: 30, y: 50, r: 7}
+        - {forme: cercle, x: 14, y: 70, r: 7}
+        - {forme: cercle, x: 30, y: 70, r: 7}
+      roles: {tank: [[14, 30], [14, 70]], soin: [[14, 50]], dps: [[30, 30], [30, 50], [30, 70]]}
+    consignes:
+      tous: {long: "C'est la troisième forme d'Armure adaptative : les épaules du boss s'ouvrent. Après un compte à rebours, Laser auto-guidé (Homing Laser) frappe chaque joueur, dans un cercle. Écartez-vous les uns des autres pour que les cercles ne se touchent pas. Soigneurs : soignez tout le groupe ensuite. Plus rien de nouveau n'arrive après : les attaques déjà vues reviennent jusqu'à la victoire.", court: "Épaules ouvertes : écartez-vous"}
+
+  # --- version extrême
+  extreme-quatre:
+    titre: "Quatre par plateforme avant le coup de groupe"
+    quand: "Dès le début, puis plusieurs fois dans la première et la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 34, y: 36, etiquette: "télé."}, {x: 66, y: 36, etiquette: "télé."}, {x: 34, y: 64, etiquette: "télé."}, {x: 66, y: 64, etiquette: "télé."}]
+      roles: {tank: [[14, 27], [86, 27]], soin: [[16, 62], [84, 62]], dps: [[20, 50], [20, 72], [80, 50], [80, 72]]}
+    consignes:
+      tank: {long: "Dès que la seconde plateforme arrive, le groupe de l'est s'y téléporte. Le coup qui blesse tout le monde affaiblit chacun autant de fois qu'il y a de joueurs sur sa plateforme : à quatre, on tient avec des soins ; à six ou plus, on meurt presque à coup sûr. Les deux tanks doivent rester les deux joueurs que le boss attaque en priorité, et se tenir loin des autres : ses attaques normales partent vers eux en ligne droite.", court: "Quatre par côté ; tank loin du groupe"}
+      soin: {long: "Dès que la seconde plateforme arrive, le groupe de l'est s'y téléporte. Le coup qui blesse tout le monde affaiblit chacun autant de fois qu'il y a de joueurs sur sa plateforme : à quatre, on tient avec des soins ; à six ou plus, on meurt presque à coup sûr. Un soigneur par plateforme. Après un passage, Téléportation impossible (System Lock) vous retient 20 secondes.", court: "Quatre par côté, un soigneur chacun"}
+      dps: {long: "Dès que la seconde plateforme arrive, le groupe de l'est s'y téléporte. Le coup qui blesse tout le monde affaiblit chacun autant de fois qu'il y a de joueurs sur sa plateforme : à quatre, on tient avec des soins ; à six ou plus, on meurt presque à coup sûr. Après un passage, Téléportation impossible (System Lock) vous retient 20 secondes : c'est donc toujours le groupe qui vient de rester sur place qui bouge ensuite.", court: "Quatre par côté, toujours"}
+
+  extreme-griffes:
+    titre: "Les griffes, puis ensemble ou écartés"
+    quand: "Trois fois dans la première partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 22, y1: 22, x2: 22, y2: 78, largeur: 28}
+      objets: [{x: 20, y: 50, etiquette: "griffes"}]
+      fleches: [[34, 36, 66, 36], [34, 64, 66, 64]]
+      surs: [{x: 78, y: 50, r: 10}]
+    consignes:
+      tous: {long: "Comme en normal, le côté des griffes doit se téléporter : vous voilà huit sur la même plateforme. Regardez aussitôt le boss. Canon jaune sur la poitrine : serrez-vous tous sur une ligne pour partager le rayon. Épaules ouvertes : écartez-vous, un petit cercle frappe chacun. Ensuite, le groupe qui n'avait pas bougé part sur l'autre plateforme. La première et la troisième fois, l'une des deux suites arrive, jamais la même ; la deuxième fois, rien ne suit sauf le coup de groupe : repassez vite à quatre par plateforme.", court: "Huit ensemble, puis repartez à quatre"}
+
+  extreme-salve:
+    titre: "Les tanks au nord, le groupe au sud"
+    quand: "Deux fois dans la première partie, puis souvent dans la dernière"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 12, y: 26, r: 28}
+        - {forme: cercle, x: 88, y: 26, r: 28}
+      roles: {tank: [[12, 26], [88, 26]], soin: [[20, 72], [80, 72]], dps: [[26, 66], [30, 74], [74, 66], [70, 74]]}
+    consignes:
+      tank: {long: "Salve photonique (Photon Burst) frappe les deux tanks, et de moins en moins fort quand on s'éloigne. Un tank par plateforme, tout au nord, avec une bonne protection.", court: "Tout au nord, un tank par plateforme"}
+      soin: {long: "Salve photonique (Photon Burst) frappe les deux tanks. Allez tout au sud de votre plateforme : à 20 mètres, l'essentiel des dégâts disparaît. Soignez ensuite les tanks.", court: "Tout au sud, puis soignez les tanks"}
+      dps: {long: "Salve photonique (Photon Burst) frappe les deux tanks. Allez tout au sud de votre plateforme : à 20 mètres, l'essentiel des dégâts disparaît. Le tank de l'autre plateforme n'est pas un danger pour vous.", court: "Tout au sud de votre plateforme"}
+
+  extreme-liens:
+    titre: "Un lien avec une main : envolez-vous loin d'elle"
+    quand: "Au début de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      dangers:
+        - {forme: cercle, x: 22, y: 72, r: 7}
+        - {forme: cercle, x: 78, y: 72, r: 7}
+      objets: [{x: 22, y: 48, etiquette: "mains"}, {x: 78, y: 48, etiquette: "mains"}]
+      fleches: [[32, 72, 66, 72], [18, 62, 18, 32]]
+      surs: [{x: 31.5, y: 72, r: 2}, {x: 20, y: 62.5, r: 2}]
+    consignes:
+      tous: {long: "Quatre mains apparaissent sur chaque plateforme, et chacune se lie à un joueur : il faut finir loin de la sienne. Un cercle bleu va vous projeter à environ 25 mètres. Lien rose et hérissé : votre main est sur votre plateforme ; mettez-vous contre le cercle, du côté du vide central, pour voler jusqu'à l'autre plateforme. Lien violet : elle est en face ; mettez-vous contre le cercle, du côté le plus long, pour rester sur la vôtre. Ne prenez surtout pas de téléporteur : il vous en faut un juste après, quand une plateforme entière est marquée puis détruite. Le schéma montre les deux départs sur la plateforme de l'ouest.", court: "Rose : en face ; violet : restez"}
+
+  extreme-zigzag:
+    titre: "Le zigzag : dans le dos du boss"
+    quand: "Après deux coups sur tout le groupe"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 22, y: 50}
+      dangers:
+        - {forme: bande, x1: 5, y1: 72.4, x2: 39, y2: 61.2, largeur: 14}
+        - {forme: bande, x1: 39, y1: 61.2, x2: 5, y2: 50, largeur: 14}
+        - {forme: bande, x1: 5, y1: 50, x2: 39, y2: 38.8, largeur: 14}
+        - {forme: bande, x1: 39, y1: 38.8, x2: 5, y2: 27.6, largeur: 14}
+      objets: [{x: 78, y: 50, etiquette: "détruite"}]
+      fleches: [[20, 54, 9, 70]]
+      surs: [{x: 34, y: 50, r: 2}, {x: 10, y: 38.8, r: 2}]
+    consignes:
+      tous: {long: "Cinq boules bleues bordent chaque grand côté. Le boss se tourne vers une boule de coin, puis part en zigzag. Allez au bord, devant la boule du milieu, du côté auquel il tourne le dos. Un autre refuge existe : du côté qu'il vise, la quatrième boule en partant de la sienne. Après le zigzag, le boss se suspend au centre, tête en bas, et regarde la boule du nord ou celle du sud. Chacune est décalée vers l'est ou vers l'ouest : il balaiera, dans la longueur, la moitié est ou ouest où se trouve celle qu'il regarde. Fiez-vous à sa tête, pas à son corps, et passez sur l'autre moitié. Le schéma montre un exemple, à l'ouest.", court: "Boule du milieu, dans son dos"}
+
+  extreme-tanks:
+    titre: "Un gros coup, et les tanks échangent"
+    quand: "Deux fois dans la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    consignes:
+      tank: {long: "Calamité aoranne (Auri Doomstead) frappe très fort le tank que le boss attaque, dans un cercle, et le laisse fragile aux coups physiques pendant 50 secondes. Réduisez les dégâts, à l'écart du groupe ; l'autre tank prend ensuite le boss avec Provocation (Provoke).", court: "Réduisez, à l'écart, puis échangez"}
+      soin: {long: "Indignation (Outrage) blesse tout le groupe à plusieurs reprises : soignez entre chaque bond. Calamité aoranne (Auri Doomstead) frappe très fort un tank, dans un cercle : restez loin de lui et remontez sa vie.", court: "Soins de groupe, puis le tank"}
+      dps: {long: "Calamité aoranne (Auri Doomstead) frappe très fort un tank, dans un cercle : restez loin de lui. Indignation (Outrage) blesse tout le groupe : rien à éviter.", court: "Loin du tank"}
+
+  extreme-cercle:
+    titre: "Une ou deux boules : où tombe le cercle ?"
+    quand: "Après le gros coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 22, y: 80}
+      dangers:
+        - {forme: bande, x1: 22, y1: 22, x2: 22, y2: 78, largeur: 14}
+        - {forme: cercle, x: 22, y: 64, r: 22.4}
+      objets: [{x: 78, y: 50, etiquette: "détruite"}, {x: 22, y: 18, etiquette: "boule"}]
+      surs: [{x: 11.5, y: 30, r: 3}, {x: 32.5, y: 30, r: 3}]
+    consignes:
+      tous: {long: "Le boss se pose sur une boule, au nord ou au sud. Regardez en face de lui. Pas de seconde boule : il saute sur l'autre bout et frappe un grand cercle ; restez du côté d'où il part. Une seconde boule en face : il traverse la plateforme par le milieu, rebondit dessus et revient frapper le grand cercle là d'où il est parti ; mettez-vous sur un bord, hors du milieu, du côté opposé à son départ. Le schéma montre ce second cas.", court: "Une boule : près de lui ; deux : loin"}
+
+  extreme-fente:
+    titre: "Repoussé de 20 mètres : visez un coin"
+    quand: "Juste après le grand cercle"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 3, y: 50}
+      fleches: [[14, 57, 31, 74], [14, 43, 31, 26]]
+      objets: [{x: 78, y: 50, etiquette: "détruite"}]
+      surs: [{x: 11.5, y: 53.5, r: 1.5}, {x: 11.5, y: 46.5, r: 1.5}]
+    consignes:
+      tous: {long: "Une boule flotte au-dessus d'un grand côté de la plateforme, avec un trait de lumière jusqu'au sol : le boss y saute. Fente verticale (Vertical Cleave) vous repousse alors d'environ 20 mètres. Collez-vous au trait de lumière, un peu décalé, pour partir en diagonale vers un coin. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annule le recul, mais ne sera pas prêt pour les deux fois : un guide conseille de les garder pour la seconde Fente verticale, plus difficile.", court: "Collé au trait, visez un coin"}
+
+  extreme-zigzag-mains:
+    titre: "Le zigzag, avec les mains en plus"
+    quand: "Après la première Fente verticale"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 22, y: 50}
+      dangers:
+        - {forme: bande, x1: 29, y1: 22, x2: 29, y2: 78, largeur: 14}
+      objets: [{x: 29, y: 17, etiquette: "mains"}, {x: 78, y: 50, etiquette: "détruite"}]
+      fleches: [[20, 54, 9, 70]]
+      surs: [{x: 10, y: 38.8, r: 2}]
+    consignes:
+      tous: {long: "Les mains tirent d'abord sur une moitié de la plateforme, dans la longueur : commencez sur l'autre moitié. Le refuge du zigzag dépend du boss. Il tourne le dos à votre moitié : devant la boule du milieu, comme avant. Il regarde votre moitié : devant la boule voisine de celle du milieu, du côté éloigné du coin qu'il vise (c'est le schéma). Ensuite les mains s'espacent le long d'un grand côté : quand le boss balaie une moitié, passez sur l'autre, entre deux mains. Un tir de main n'est pas mortel si vous avez toute votre vie ; le boss passe en premier.", court: "Loin des mains, puis entre elles"}
+
+  extreme-cercle-mains:
+    titre: "Le grand cercle, avec les mains en plus"
+    quand: "Juste avant la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 3, y: 50}
+      dangers:
+        - {forme: bande, x1: 8, y1: 36, x2: 36, y2: 36, largeur: 28}
+      objets: [{x: 42, y: 32, etiquette: "mains"}, {x: 78, y: 50, etiquette: "détruite"}]
+      fleches: [[14, 57, 31, 74]]
+      surs: [{x: 11.5, y: 53.5, r: 1.5}]
+    consignes:
+      tous: {long: "Le boss refait le grand cercle, dans la version que vous n'avez pas encore vue : une ou deux boules. En même temps, les mains couvrent la moitié est ou ouest : tenez-vous sur l'autre. Puis elles se placent pour tirer sur la moitié nord ou sud pendant Fente verticale (Vertical Cleave). Faites-vous repousser vers le coin qu'elles ne visent pas, comme sur le schéma, ou annulez le recul et restez du bon côté.", court: "Repoussé vers le coin sans mains"}
+
+  extreme-numeros:
+    titre: "Un numéro sur chacun, un cône après l'autre"
+    quand: "Au début de la dernière partie, puis une seconde fois"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 328, ouverture: 90, rayon: 48}
+      objets: [{x: 34, y: 25, etiquette: "1"}, {x: 66, y: 25, etiquette: "2"}, {x: 34, y: 75, etiquette: "3"}, {x: 66, y: 75, etiquette: "4"}, {x: 24, y: 50, etiquette: "5-7"}, {x: 76, y: 50, etiquette: "6-8"}]
+    consignes:
+      tous: {long: "Chaque joueur reçoit un numéro de 1 à 8. Les numéros bleus, impairs, vont sur la plateforme bleue (ouest) ; les rouges, pairs, sur la rouge (est). Déluge de rayons (Flood Ray) frappe ensuite un large cône vers chacun, dans l'ordre. Les 1, 2, 3 et 4 se placent dans les coins proches du boss ; les 5, 6, 7 et 8 attendent au milieu de leur plateforme. Dès que vous êtes touché, échangez votre place : 1 avec 5, 2 avec 6, 3 avec 7, 4 avec 8. Ne prenez jamais deux cônes : le premier affaiblit. À la fin, revenez à vos deux groupes de quatre.", court: "Impairs ouest, pairs est ; échangez"}
+
+  extreme-griffes-mains:
+    titre: "Les griffes, avec les mains en plus"
+    quand: "Dans la dernière partie, à chaque Armure adaptative"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 36, y1: 64, x2: 8, y2: 64, largeur: 28}
+        - {forme: bande, x1: 64, y1: 36, x2: 92, y2: 36, largeur: 28}
+      objets: [{x: 15, y: 27, etiquette: "griffes"}, {x: 41, y: 66, etiquette: "mains"}, {x: 59, y: 34, etiquette: "mains"}]
+      fleches: [[34, 36, 66, 36]]
+      surs: [{x: 24, y: 41, r: 6}, {x: 78, y: 64, r: 8}]
+    consignes:
+      tous: {long: "Les mains visent la moitié nord d'une plateforme et la moitié sud de l'autre. Attendez leur tir dans la moitié libre. Juste après, si les griffes sont de votre côté, téléportez-vous. Les mains s'espacent alors : placez-vous entre deux d'entre elles. Au même moment arrive la suite des griffes : canon sur la poitrine, serrez-vous sur une ligne ; épaules ouvertes, écartez-vous. Puis le groupe qui n'a pas bougé change de plateforme, pour être quatre de chaque côté avant le coup de groupe. Sur le schéma, les griffes sont à l'ouest : ce groupe-là attend le tir, puis passe à l'est.", court: "Attendez le tir, puis téléportez-vous"}
+
+  extreme-poursuite:
+    titre: "Posez le cercle au bord, puis téléportez-vous"
+    quand: "Une fois, au milieu de la dernière partie"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 36, y1: 36, x2: 8, y2: 36, largeur: 28}
+        - {forme: cercle, x: 11.2, y: 36, r: 11.2}
+      objets: [{x: 41, y: 25, etiquette: "mains"}]
+      fleches: [[14, 36, 32, 36], [36, 36, 64, 36], [68, 36, 88, 42]]
+      surs: [{x: 88, y: 44, r: 4}]
+    consignes:
+      tous: {long: "Cette fois, les huit joueurs sont poursuivis par de grands cercles, pendant que les mains visent une moitié de chaque plateforme. Serrez-vous du côté des mains, mais contre le bord extérieur, loin du boss. Dès que les cercles apparaissent sous vos pieds, courez (Sprint) jusqu'au téléporteur tout proche, puis filez au bord extérieur de l'autre plateforme. Les cercles explosent quatre fois et s'arrêtent avant de vous rattraper. Le schéma montre le trajet du groupe de l'ouest ; celui de l'est fait l'inverse, au sud.", court: "Cercle au bord, puis téléporteur"}
+
+  extreme-tours:
+    titre: "Évitez les mains, puis chacun sa tour"
+    quand: "Juste après les cercles qui poursuivent"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 36, y1: 27.6, x2: 8, y2: 27.6, largeur: 7}
+        - {forme: bande, x1: 36, y1: 38.8, x2: 8, y2: 38.8, largeur: 7}
+        - {forme: bande, x1: 36, y1: 50, x2: 8, y2: 50, largeur: 7}
+        - {forme: bande, x1: 36, y1: 61.2, x2: 8, y2: 61.2, largeur: 7}
+        - {forme: bande, x1: 36, y1: 72.4, x2: 8, y2: 72.4, largeur: 7}
+      objets: [{x: 78, y: 33, etiquette: "1"}, {x: 78, y: 45, etiquette: "1"}, {x: 78, y: 60.5, etiquette: "1"}, {x: 78, y: 72.5, etiquette: "1"}]
+      surs: [{x: 22, y: 33.2, r: 2}, {x: 22, y: 44.4, r: 2}, {x: 22, y: 55.6, r: 2}, {x: 22, y: 66.8, r: 2}]
+    consignes:
+      tous: {long: "Huit cercles à météore apparaissent, quatre par plateforme : un par joueur encore en vie. Convenez d'avance d'un ordre, du nord au sud. Les mains tirent d'abord, à intervalles réguliers : attendez entre deux d'entre elles, tout près de votre cercle. Entrez-y seulement après leur tir. Un cercle vide blesse tout le groupe. Sur le schéma : les tirs à l'ouest, les cercles à l'est ; en jeu, chaque plateforme a les deux.", court: "Évitez les mains, puis entrez"}
+
+  extreme-fin:
+    titre: "La boucle, et la limite de 12 minutes"
+    quand: "Jusqu'à la fin"
+    fiab: V
+    source: "sources/game/instances-tillac-des-cirrus.md#tillac-des-cirrus-extreme"
+    consignes:
+      tank: {long: "Il n'y a plus rien de nouveau : Salve photonique, les griffes avec les mains, le coup de groupe, puis de nouveau les numéros. Gardez une protection pour chaque Salve photonique. Après les numéros, vérifiez qu'il y a bien un tank par plateforme. Vers 12 minutes, un dernier Déluge de rayons (Flood Ray) tue tout le monde.", court: "Un tank par côté ; fin à 12 minutes"}
+      soin: {long: "Il n'y a plus rien de nouveau : Salve photonique, les griffes avec les mains, le coup de groupe, puis de nouveau les numéros. Après les numéros, vérifiez qu'il y a bien un soigneur par plateforme. Vers 12 minutes, un dernier Déluge de rayons (Flood Ray) tue tout le monde.", court: "Un soigneur par côté ; 12 minutes"}
+      dps: {long: "Il n'y a plus rien de nouveau : Salve photonique, les griffes avec les mains, le coup de groupe, puis de nouveau les numéros. Vers 12 minutes, un dernier Déluge de rayons (Flood Ray) tue tout le monde : gardez vos plus fortes attaques pour les moments où vous n'avez pas à bouger.", court: "Battez-le avant 12 minutes"}

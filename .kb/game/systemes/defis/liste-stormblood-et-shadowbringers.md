@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour", "game.instances.tillac-des-cirrus.carrefour"]
 ---
 
 Liste des défis de Stormblood (niveau 70) et de Shadowbringers (niveau 80), patch 7.58. Tous se font à 8 joueurs, sauf Chasse au Rathalos (extrême) à 4 `[R]`.
@@ -71,5 +71,9 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 
 - Memoria Misera (extrême) est lié à l'opération de terrain de Bozja `[R]` : voir [[game.systemes.bozja.carrefour]].
 - Au niveau 70 et 80, la mission aléatoire « défis » prend les versions normales ; au niveau 80, l'IL de synchro de la mission aléatoire est élevé `[R]`.
+
+Guides de combat sur le site :
+
+- [[game.instances.tillac-des-cirrus.carrefour]] : Le Tillac des Cirrus, normal et extrême.
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.defis.carrefour]].
