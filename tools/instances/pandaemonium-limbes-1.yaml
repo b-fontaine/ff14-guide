@@ -1,0 +1,392 @@
+# Premier combat des Limbes du Pandæmonium, premier palier du raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-limbes-1.md (limbes1-noms, limbes1-notes, limbes1-normal, limbes1-sadique).
+# SPOILERS : le nom du boss est masqué (`revelateur`). Le titre (« Parvis ») ne dit rien et reste affiché : le masquer masquerait aussi
+# le nom de la quête qui ouvre toute la série. La quête suivante n'est pas nommée : son PNJ et son lieu dévoilent l'histoire.
+# Carte n5r1/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400, un carré clair centré de 50 unités environ.
+# Le combat se joue dans un carré de 40 unités, ou un cercle de rayon 20 (ffxiv_bossmod) : la bande rouge de chaque schéma est le mur mortel.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,953 % du recadrage ; l'arène va de 10,9 à 89,1.
+# La taille des zones vient de la feuille Action et de bossmod ; les cases extérieures du sol rond sont dessinées en rectangles, faute
+# d'une forme « part d'anneau ». Les orientations (côté de la chaîne, couleurs) sont des exemples, et les places des joueurs indicatives.
+brouillon: true
+slug: pandaemonium-limbes-1
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 808
+    deblocage:
+      - texte: "C'est ici que commence le Pandæmonium, une série de raids facultative d'Endwalker : trois paliers de quatre combats. Il faut un job de combat au niveau 90 et avoir fini l'épopée d'Endwalker telle qu'à sa sortie (6.0)."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-noms"
+      - {quete: 70011}
+      - texte: "Cette quête ne donne pas encore accès au combat : suivez-la jusqu'au bout. La suivante se propose sur place, dès la fin de la première, et c'est elle qui ouvre le combat. Nous ne la nommons pas, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-noms"
+      - texte: "Il faut un niveau d'objet moyen de 565 ou plus. Le combat se joue à 8 et n'a pas de Renforts (Duty Support) : on s'y inscrit, même seul, par l'outil de mission (Duty Finder). Depuis le patch 6.1, ses récompenses n'ont plus de limite par semaine."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Érichthonios", en: "Erichthonios"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "La salle carrée"
+            phases: [n-chaine, n-coups, n-ligne, n-cristaux]
+          - titre: "La salle ronde"
+            phases: [n-cases, n-double]
+          - titre: "Tout se mélange"
+            phases: [n-melange, n-suite]
+
+  sadique:
+    mission: 809
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Nemjiji, au Labyrinthos."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-noms"
+      - texte: "Depuis le patch 6.18, on entre directement dans le combat de son choix, et il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-notes"
+      - texte: "On s'inscrit par l'outil de mission (Duty Finder) depuis le patch 6.2. Il faut un niveau d'objet moyen de 570 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici. Depuis le patch 6.3, l'Écho augmente de 20 % les PV, les dégâts et les soins de tout le groupe."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Érichthonios", en: "Erichthonios"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les bases"
+            phases: [s-groupe, s-maudites, s-armes, s-echange]
+          - titre: "Les neuf cases"
+            phases: [s-neuf, s-milieu, s-permute]
+          - titre: "La salle ronde, puis retour au carré"
+            phases: [s-cercle, s-retard, s-quatre, s-neuf-bis]
+          - titre: "La fin du combat"
+            phases: [s-blocs, s-fin]
+
+phases:
+  n-chaine:
+    titre: "La chaîne qui tourne : changez de côté"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 55.3}
+      surs: [{x: 70, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Chaîne punitive (Gaoler's Flail) frappe toute une moitié de la salle, et rien ne s'affiche au sol. Regardez les mains du boss : il fait tourner une chaîne d'un seul côté. Allez de l'autre côté de lui. Il recommence souvent, et pas toujours du même côté : regardez sa main à chaque fois. Ne touchez jamais le mur qui entoure la salle : il tue. Schéma : exemple, la chaîne tourne à l'ouest.", court: "Du côté où rien ne tourne"}
+
+  n-coups:
+    titre: "Dégâts sur tous, et coup sur le tank"
+    quand: "Souvent dans le combat"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    consignes:
+      tank: {long: "Chaînes torrentielles (Warder's Wrath) blesse tout le groupe, sans esquive possible. Chaîne de supplice (Heavy Hand) frappe fort le tank que le boss attaque : utilisez une réduction de dégâts.", court: "Chaîne de supplice : réduction"}
+      soin: {long: "Chaînes torrentielles (Warder's Wrath) blesse tout le groupe, sans esquive possible. Soignez aussitôt à chaque fois. Chaîne de supplice (Heavy Hand) frappe fort le tank que le boss attaque : gardez-le en bonne santé.", court: "Soignez tout le monde, puis le tank"}
+      dps: {long: "Chaînes torrentielles (Warder's Wrath) blesse tout le groupe, sans esquive possible. Chaîne de supplice (Heavy Hand) ne vise que le tank. Vous n'avez rien à faire de particulier : attaquez.", court: "Rien à faire : attaquez"}
+
+  n-ligne:
+    titre: "La ligne, puis tous ensemble"
+    quand: "Un joueur visé au hasard"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 10.9, largeur: 11.7}
+      surs: [{x: 50, y: 69, r: 8}]
+      objets: [{x: 50, y: 38, etiquette: "visé"}]
+      fleches: [[57, 38, 57, 16.5]]
+    consignes:
+      tank: {long: "Chaîne transperçante (Pitiless Flail) vise un joueur au hasard : une longue ligne part du boss et le suit. Elle blesse et repousse loin tous ceux qu'elle touche. Si c'est vous, collez-vous au boss, à l'écart des autres, pour ne pas finir dans le mur. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) empêchent le recul. Si ce n'est pas vous, sortez de la ligne. Juste après, Miracle véritable (True Holy) tombe sur le joueur visé : tout le monde se serre contre lui pour partager les dégâts. Schéma : exemple.", court: "Visé : près du boss. Puis groupés"}
+      soin: {long: "Chaîne transperçante (Pitiless Flail) vise un joueur au hasard : une longue ligne part du boss et le suit. Elle blesse et repousse loin tous ceux qu'elle touche. Si c'est vous, collez-vous au boss, à l'écart des autres, pour ne pas finir dans le mur. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) empêchent le recul. Si ce n'est pas vous, sortez de la ligne. Juste après, Miracle véritable (True Holy) tombe sur le joueur visé : tout le monde se serre contre lui pour partager les dégâts. Schéma : exemple. Gardez un soin de groupe pour ce moment.", court: "Visé : près du boss. Puis groupés"}
+      dps: {long: "Chaîne transperçante (Pitiless Flail) vise un joueur au hasard : une longue ligne part du boss et le suit. Elle blesse et repousse loin tous ceux qu'elle touche. Si c'est vous, collez-vous au boss, à l'écart des autres, pour ne pas finir dans le mur. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) empêchent le recul. Si ce n'est pas vous, sortez de la ligne. Juste après, Miracle véritable (True Holy) tombe sur le joueur visé : tout le monde se serre contre lui pour partager les dégâts. Schéma : exemple.", court: "Visé : près du boss. Puis groupés"}
+
+  n-cristaux:
+    titre: "Rouge et bleu : prenez la couleur inverse"
+    quand: "Corrosion élémentaire"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 10.9, y1: 29.5, x2: 48.0, y2: 29.5, largeur: 37.1}
+        - {forme: bande, x1: 52.0, y1: 70.5, x2: 89.1, y2: 70.5, largeur: 37.1}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 4}
+        - {forme: bande, x1: 10.9, y1: 50, x2: 89.1, y2: 50, largeur: 4}
+      surs: [{x: 70.5, y: 29.5, r: 10}, {x: 29.5, y: 70.5, r: 10}]
+      objets: [{x: 29.5, y: 29.5, etiquette: "rouge"}, {x: 70.5, y: 29.5, etiquette: "bleu"}, {x: 29.5, y: 70.5, etiquette: "bleu"}, {x: 70.5, y: 70.5, etiquette: "rouge"}]
+    consignes:
+      tous: {long: "Corrosion élémentaire (Intemperance) coupe la salle en quatre et vous donne une couleur, affichée au-dessus de votre tête : rouge (feu) ou bleu (glace). Au-dessus de chaque quart flottent trois cristaux. Exécution corrosive (Intemperate Torment) les fait exploser un étage après l'autre, en partant du bas. Mettez-vous dans un quart dont le cristal du bas est de la couleur contraire à la vôtre. L'explosion vous donne sa couleur : regardez alors le cristal suivant, et changez de quart s'il le faut. Trois explosions en tout. Ne restez jamais sur la croix entre les quarts : elle tue à chaque explosion. Schéma : exemple, vous êtes rouge.", court: "La couleur inverse ; hors de la croix"}
+
+  n-cases:
+    titre: "Le sol à deux couleurs : évitez celle des boules"
+    quand: "La salle devient ronde"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 44}
+        - {forme: cone, x: 50, y: 50, angle: 22.5, ouverture: 45, rayon: 22.5}
+        - {forme: cone, x: 50, y: 50, angle: 112.5, ouverture: 45, rayon: 22.5}
+        - {forme: cone, x: 50, y: 50, angle: 202.5, ouverture: 45, rayon: 22.5}
+        - {forme: cone, x: 50, y: 50, angle: 292.5, ouverture: 45, rayon: 22.5}
+        - {forme: bande, x1: 71.5, y1: 41.1, x2: 85.5, y2: 35.3, largeur: 18}
+        - {forme: bande, x1: 58.9, y1: 71.5, x2: 64.7, y2: 85.5, largeur: 18}
+        - {forme: bande, x1: 28.5, y1: 58.9, x2: 14.5, y2: 64.7, largeur: 18}
+        - {forme: bande, x1: 41.1, y1: 28.5, x2: 35.3, y2: 14.5, largeur: 18}
+      surs: [{x: 63.5, y: 44.4, r: 5}, {x: 55.6, y: 63.5, r: 5}, {x: 36.5, y: 55.6, r: 5}, {x: 44.4, y: 36.5, r: 5}, {x: 61.7, y: 21.7, r: 6}, {x: 78.3, y: 61.7, r: 6}, {x: 38.3, y: 78.3, r: 6}, {x: 21.7, y: 38.3, r: 6}]
+    consignes:
+      tank: {long: "Geôle limbique (Shining Cells) blesse tout le groupe. La salle devient ronde, un peu plus petite, avec des cases rouges et des cases claires, sur deux anneaux. Chaînes explosives (Aetherchain) : des boules tournent autour du boss. Boules rouges, toutes les cases rouges explosent ; boules claires, toutes les cases claires. Mettez-vous sur l'autre couleur : elle est toujours à un pas. Il le fait deux fois : regardez de nouveau les boules la seconde fois. Réduisez les dégâts de la Geôle si vous le pouvez.", court: "Boules rouges : case claire, et inverse"}
+      soin: {long: "Geôle limbique (Shining Cells) blesse tout le groupe. La salle devient ronde, un peu plus petite, avec des cases rouges et des cases claires, sur deux anneaux. Chaînes explosives (Aetherchain) : des boules tournent autour du boss. Boules rouges, toutes les cases rouges explosent ; boules claires, toutes les cases claires. Mettez-vous sur l'autre couleur : elle est toujours à un pas. Il le fait deux fois : regardez de nouveau les boules la seconde fois. Soignez le groupe après la Geôle.", court: "Boules rouges : case claire, et inverse"}
+      dps: {long: "Geôle limbique (Shining Cells) blesse tout le groupe. La salle devient ronde, un peu plus petite, avec des cases rouges et des cases claires, sur deux anneaux. Chaînes explosives (Aetherchain) : des boules tournent autour du boss. Boules rouges, toutes les cases rouges explosent ; boules claires, toutes les cases claires. Mettez-vous sur l'autre couleur : elle est toujours à un pas. Il le fait deux fois : regardez de nouveau les boules la seconde fois.", court: "Boules rouges : case claire, et inverse"}
+
+  n-double:
+    titre: "Le bon côté d'abord, la couleur ensuite"
+    quand: "Chaîne de rétribution"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 44}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 39.1}
+        - {forme: cone, x: 50, y: 50, angle: 22.5, ouverture: 45, rayon: 22.5}
+        - {forme: cone, x: 50, y: 50, angle: 112.5, ouverture: 45, rayon: 22.5}
+        - {forme: bande, x1: 71.5, y1: 41.1, x2: 85.5, y2: 35.3, largeur: 18}
+        - {forme: bande, x1: 58.9, y1: 71.5, x2: 64.7, y2: 85.5, largeur: 18}
+      surs: [{x: 63.5, y: 44.4, r: 5}, {x: 55.6, y: 63.5, r: 5}, {x: 61.7, y: 21.7, r: 6}, {x: 78.3, y: 61.7, r: 6}]
+    consignes:
+      tous: {long: "Chaîne de rétribution (Aetherflail) réunit deux attaques déjà vues. Le boss fait tourner une chaîne d'un côté, et des boules d'une couleur tournent autour de lui. Réglez les choses dans l'ordre : passez du côté où rien ne tourne, puis posez-vous sur une case de l'autre couleur que les boules. Tout tombe presque en même temps. La ligne qui repousse peut revenir pendant cette partie : restez près du boss si elle vous vise. Schéma : exemple, chaîne à l'ouest.", court: "Le côté sans chaîne, puis la couleur"}
+
+  n-melange:
+    titre: "Les cristaux et la chaîne ensemble"
+    quand: "La salle redevient carrée"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 55.3}
+        - {forme: bande, x1: 52.0, y1: 70.5, x2: 89.1, y2: 70.5, largeur: 37.1}
+        - {forme: bande, x1: 50, y1: 10.9, x2: 50, y2: 89.1, largeur: 4}
+        - {forme: bande, x1: 10.9, y1: 50, x2: 89.1, y2: 50, largeur: 4}
+      surs: [{x: 70.5, y: 29.5, r: 10}]
+      objets: [{x: 29.5, y: 29.5, etiquette: "rouge"}, {x: 70.5, y: 29.5, etiquette: "bleu"}, {x: 29.5, y: 70.5, etiquette: "bleu"}, {x: 70.5, y: 70.5, etiquette: "rouge"}]
+    consignes:
+      tank: {long: "Occlusion terminale (Slam Shut) blesse tout le groupe, et la salle redevient carrée. Les cristaux reviennent, comme la première fois, mais le boss fait tourner une chaîne pendant la dernière explosion. Regardez sa main et choisissez un quart qui convient deux fois : la couleur inverse de la vôtre, du côté où rien ne tourne. Si vous vous êtes trompé de côté, attendez l'explosion du cristal, puis courez de l'autre côté du boss : la chaîne frappe juste après. Schéma : exemple, vous êtes rouge et la chaîne tourne à l'ouest.", court: "Couleur inverse, côté sans chaîne"}
+      soin: {long: "Occlusion terminale (Slam Shut) blesse tout le groupe, et la salle redevient carrée. Les cristaux reviennent, comme la première fois, mais le boss fait tourner une chaîne pendant la dernière explosion. Regardez sa main et choisissez un quart qui convient deux fois : la couleur inverse de la vôtre, du côté où rien ne tourne. Si vous vous êtes trompé de côté, attendez l'explosion du cristal, puis courez de l'autre côté du boss : la chaîne frappe juste après. Schéma : exemple, vous êtes rouge et la chaîne tourne à l'ouest. Soignez le groupe après l'Occlusion.", court: "Couleur inverse, côté sans chaîne"}
+      dps: {long: "Occlusion terminale (Slam Shut) blesse tout le groupe, et la salle redevient carrée. Les cristaux reviennent, comme la première fois, mais le boss fait tourner une chaîne pendant la dernière explosion. Regardez sa main et choisissez un quart qui convient deux fois : la couleur inverse de la vôtre, du côté où rien ne tourne. Si vous vous êtes trompé de côté, attendez l'explosion du cristal, puis courez de l'autre côté du boss : la chaîne frappe juste après. Schéma : exemple, vous êtes rouge et la chaîne tourne à l'ouest.", court: "Couleur inverse, côté sans chaîne"}
+
+  n-suite:
+    titre: "Vous avez tout vu"
+    quand: "Jusqu'à la victoire"
+    fiab: R
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-normal"
+    consignes:
+      tank: {long: "Deux Chaînes torrentielles (Warder's Wrath) blessent tout le groupe l'une après l'autre, puis un coup lourd vous vise : gardez une réduction de dégâts. Ensuite la salle redevient ronde, et les mêmes attaques reviennent jusqu'à la victoire. Il n'y en a pas de nouvelle.", court: "Gardez une réduction ; tout se répète"}
+      soin: {long: "Deux Chaînes torrentielles (Warder's Wrath) blessent tout le groupe l'une après l'autre : soignez vite après la première. Un coup lourd sur le tank suit. Ensuite la salle redevient ronde, et les mêmes attaques reviennent jusqu'à la victoire. Il n'y en a pas de nouvelle.", court: "Soignez vite entre les deux coups"}
+      dps: {long: "Deux Chaînes torrentielles (Warder's Wrath) blessent tout le groupe l'une après l'autre, puis un coup lourd vise le tank. Ensuite la salle redevient ronde, et les mêmes attaques reviennent jusqu'à la victoire. Il n'y en a pas de nouvelle.", court: "Tout se répète, rien de neuf"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+      roles: {tank: [[50, 43.6], [50, 56.4]], soin: [[43.6, 50], [56.4, 50]], dps: [[30.5, 30.5], [69.5, 30.5], [30.5, 69.5], [69.5, 69.5]]}
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Donnez d'avance à chacun une place autour du boss, et à chacun un partenaire d'échange : un joueur placé près avec un joueur placé loin. Plan courant : un tank au nord, l'autre au sud, un soigneur à l'ouest et un à l'est, tous contre le centre ; un DPS vers chaque coin. Beaucoup de groupes posent huit repères au sol, quatre près et quatre loin. Le mur tue toujours. Chaînes torrentielles (Warder's Wrath) revient sans cesse : soignez et réduisez les dégâts à tour de rôle. Schéma : ces places.", court: "Une place, et un partenaire"}
+
+  s-maudites:
+    titre: "Violet près, rouge loin"
+    quand: "Chaîne de malédiction"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: cercle, x: 50, y: 43.6, r: 7.8}
+        - {forme: cercle, x: 56.4, y: 50, r: 7.8}
+        - {forme: cercle, x: 50, y: 56.4, r: 7.8}
+        - {forme: cercle, x: 43.6, y: 50, r: 7.8}
+        - {forme: cercle, x: 30.5, y: 30.5, r: 15.6}
+        - {forme: cercle, x: 69.5, y: 30.5, r: 15.6}
+        - {forme: cercle, x: 30.5, y: 69.5, r: 15.6}
+        - {forme: cercle, x: 69.5, y: 69.5, r: 15.6}
+      roles: {tank: [[50, 43.6], [50, 56.4]], soin: [[43.6, 50], [56.4, 50]], dps: [[30.5, 30.5], [69.5, 30.5], [30.5, 69.5], [69.5, 69.5]]}
+    consignes:
+      tous: {long: "Chaîne de malédiction (Aetherial Shackles) marque deux joueurs au hasard. Le violet et les trois joueurs les plus proches de lui explosent en petit cercle ; le rouge et les trois plus éloignés, en grand cercle. Chacun ne doit être touché que par son propre cercle : deux à la fois tuent. Allez à votre place. Le violet doit être près du centre et le rouge dans un coin : si ce n'est pas le cas, le joueur marqué change de place avec son partenaire. Vous avez un peu moins de vingt secondes. Chaînes torrentielles (Warder's Wrath) tombe pendant ce temps. Schéma : les huit cercles.", court: "Violet près, rouge loin ; échangez"}
+
+  s-armes:
+    titre: "Deux armes : esquivez dans l'ordre"
+    quand: "Chaîne punitive"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 270, rayon: 55.3}
+      surs: [{x: 75, y: 50, r: 8}]
+      fleches: [[66, 50, 34, 50]]
+    consignes:
+      tous: {long: "Chaîne punitive (Gaoler's Flail) : le boss sort deux armes, l'une après l'autre, et frappe dans le même ordre. Retenez-les. Faucille : tout est touché, sauf le quart de salle du côté opposé à l'arme. Boule à pointes : un grand cercle sous lui, éloignez-vous. Anneau : tout sauf le dessous du boss, collez-vous à lui. Soit deux faucilles, et l'on passe d'un flanc à l'autre ; soit la boule et l'anneau, dans un ordre ou dans l'autre. Trois secondes séparent les deux coups. Il le fait deux fois dans cette partie, une fois avec chaque paire. Schéma : première faucille à l'ouest, puis la seconde.", court: "Boule : loin. Anneau : près"}
+
+  s-echange:
+    titre: "Coup lourd, recul, et l'échange des tanks"
+    quand: "Chaîne transperçante"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    consignes:
+      tank: {long: "Chaîne transperçante (Pitiless Flail) frappe fort le tank visé, le repousse loin et le rend fragile à la magie. Tank visé : collez-vous au boss, le dos vers un coin, avec une réduction de dégâts. L'autre tank : utilisez Provocation (Provoke) pendant l'incantation, car le second coup suit le boss. Version sacrée (of Grace) : Miracle véritable (True Holy), à partager avec le groupe, sans le premier tank. Version infernale (of Purgation) : Brasier véritable (True Flare), loin de tout le monde, l'autre tank compris. Une réduction de dégâts chacun.", court: "Visé : près du boss. L'autre : provoque"}
+      soin: {long: "Chaîne transperçante (Pitiless Flail) repousse un tank ; restez hors de la ligne. Le second coup vise l'autre tank. Version sacrée (of Grace) : serrez-vous contre lui pour partager les dégâts. Version infernale (of Purgation) : éloignez-vous de lui le plus possible. Le nom affiché vous le dit d'avance. Soignez les deux tanks.", court: "Sacrée : groupés. Infernale : loin"}
+      dps: {long: "Chaîne transperçante (Pitiless Flail) repousse un tank ; restez hors de la ligne. Le second coup vise l'autre tank. Version sacrée (of Grace) : serrez-vous contre lui pour partager les dégâts. Version infernale (of Purgation) : éloignez-vous de lui le plus possible. Le nom affiché vous le dit d'avance.", court: "Sacrée : groupés. Infernale : loin"}
+
+  s-neuf:
+    titre: "Neuf cases : un joueur par case"
+    quand: "Corrosion élémentaire"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 36.3, y1: 10.9, x2: 36.3, y2: 89.1, largeur: 3.9}
+        - {forme: bande, x1: 63.7, y1: 10.9, x2: 63.7, y2: 89.1, largeur: 3.9}
+        - {forme: bande, x1: 10.9, y1: 36.3, x2: 89.1, y2: 36.3, largeur: 3.9}
+        - {forme: bande, x1: 10.9, y1: 63.7, x2: 89.1, y2: 63.7, largeur: 3.9}
+      roles: {tank: [[50, 26], [50, 74]], soin: [[26, 50], [74, 50]], dps: [[26, 26], [74, 26], [26, 74], [74, 74]]}
+    consignes:
+      tous: {long: "Corrosion élémentaire (Intemperance) découpe la salle en neuf cases. Huit portent trois cristaux ; celle du centre est vide. Exécution corrosive (Intemperate Torment) les fait exploser étage par étage. Main levée, cela commence par le haut ; main baissée, par le bas. À la première explosion, un joueur par case, chacun à sa place : vous prenez la couleur du cristal. Une case rouge ou bleue laissée vide blesse gravement tout le groupe et affaiblit ses dégâts. Recevoir deux fois la même couleur de suite fait presque toujours tomber. Les lignes entre les cases sont mortelles ou presque. Restez du côté du centre de votre case, pour être à portée des soins.", court: "Chacun sa case, près du centre"}
+
+  s-milieu:
+    titre: "La deuxième explosion se joue au milieu"
+    quand: "Cristaux violets"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 23.6, y1: 10.9, x2: 23.6, y2: 89.1, largeur: 25.4}
+        - {forme: bande, x1: 76.4, y1: 10.9, x2: 76.4, y2: 89.1, largeur: 25.4}
+        - {forme: bande, x1: 36.3, y1: 10.9, x2: 36.3, y2: 89.1, largeur: 3.9}
+        - {forme: bande, x1: 63.7, y1: 10.9, x2: 63.7, y2: 89.1, largeur: 3.9}
+        - {forme: bande, x1: 10.9, y1: 36.3, x2: 89.1, y2: 36.3, largeur: 3.9}
+        - {forme: bande, x1: 10.9, y1: 63.7, x2: 89.1, y2: 63.7, largeur: 3.9}
+      surs: [{x: 50, y: 24, r: 9}, {x: 50, y: 50, r: 9}, {x: 50, y: 76, r: 9}]
+      objets: [{x: 50, y: 24, etiquette: "rouge"}, {x: 50, y: 76, etiquette: "bleu"}]
+    consignes:
+      tous: {long: "À la deuxième explosion, le cristal est violet partout sauf au nord et au sud, et le violet tue. Tout le monde va donc dans la colonne du milieu. Comparez le premier et le dernier cristal de votre case. Couleurs différentes : attendez au centre. Même couleur : changez de couleur. Si vous êtes bleu, allez au nord, qui est toujours rouge ; si vous êtes rouge, au sud, toujours bleu. Ces deux cases doivent avoir au moins un joueur. À la troisième explosion, retournez à votre case. La première fois, Chaînes torrentielles (Warder's Wrath) tombe entre les explosions.", court: "Même couleur : changez. Sinon : centre"}
+
+  s-permute:
+    titre: "Deux joueurs échangent parfois leur case"
+    quand: "Tank du nord et un DPS voisin"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    consignes:
+      tous: {long: "Choisissez d'avance deux joueurs : le tank du nord et un DPS d'un coin voisin. À la deuxième explosion, ces deux-là changent toujours de couleur, quels que soient leurs cristaux : bleu, au nord ; rouge, au sud. Puis ils regardent leur dernier cristal. S'il est de leur nouvelle couleur, ils échangent leurs deux cases ; sinon, chacun retourne à la sienne. Repère pour tout le groupe : trois cristaux bleus au sud, pas d'échange ; un cristal rouge au sud, échange. Les six autres suivent la règle normale.", court: "Un rouge au sud : les deux échangent"}
+
+  s-cercle:
+    titre: "Un côté, une distance, une couleur"
+    quand: "Chaîne de rétribution"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 44}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 270, rayon: 39.1}
+        - {forme: cercle, x: 50, y: 50, r: 23.4}
+        - {forme: bande, x1: 71.5, y1: 41.1, x2: 85.5, y2: 35.3, largeur: 18}
+      surs: [{x: 78.9, y: 62.0, r: 6}]
+    consignes:
+      tous: {long: "Geôle limbique (Shining Cells) fait très mal : tout le monde réduit les dégâts. La salle devient ronde, avec des cases rouges et claires sur deux anneaux. Chaîne de rétribution (Aetherflail) demande trois choses. Faucille : mettez-vous au flanc opposé. Boule à pointes : sur l'anneau extérieur du sol ; arme en anneau : près du boss. Enfin, la couleur des boules qui tournent autour du boss : sur une case de l'autre couleur. Il reste une seule case sûre : trouvez-la dans cet ordre, et restez-y tant que les deux coups ne sont pas passés. Il le fait deux fois, avec l'échange des tanks entre les deux ; le tank repoussé se colle au boss, car la salle est plus petite. Schéma : exemple, faucille à l'ouest et boule à pointes.", court: "Flanc, distance, puis couleur"}
+
+  s-retard:
+    titre: "Le joueur marqué seul sur sa couleur"
+    quand: "Chaîne à retardement"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    consignes:
+      tank: {long: "Chaîne à retardement (Shackles of Time) marque un joueur. Une quinzaine de secondes plus tard, toutes les cases de la couleur où il se tient explosent, sauf pour lui. Méthode courante : le joueur marqué se met sur une case claire et n'en bouge plus, tous les autres sur une case rouge. Se tromper laisse de gros dégâts dans la durée. Chaîne de supplice (Heavy Hand) frappe le tank juste avant. Occlusion terminale (Slam Shut) suit, blesse tout le groupe et rend la salle carrée. Réduisez les dégâts du coup, sur la bonne couleur.", court: "Marqué : case claire. Autres : rouge"}
+      soin: {long: "Chaîne à retardement (Shackles of Time) marque un joueur. Une quinzaine de secondes plus tard, toutes les cases de la couleur où il se tient explosent, sauf pour lui. Méthode courante : le joueur marqué se met sur une case claire et n'en bouge plus, tous les autres sur une case rouge. Se tromper laisse de gros dégâts dans la durée. Chaîne de supplice (Heavy Hand) frappe le tank juste avant. Occlusion terminale (Slam Shut) suit, blesse tout le groupe et rend la salle carrée. Soignez le tank, puis tout le groupe.", court: "Marqué : case claire. Autres : rouge"}
+      dps: {long: "Chaîne à retardement (Shackles of Time) marque un joueur. Une quinzaine de secondes plus tard, toutes les cases de la couleur où il se tient explosent, sauf pour lui. Méthode courante : le joueur marqué se met sur une case claire et n'en bouge plus, tous les autres sur une case rouge. Se tromper laisse de gros dégâts dans la durée. Chaîne de supplice (Heavy Hand) frappe le tank juste avant. Occlusion terminale (Slam Shut) suit, blesse tout le groupe et rend la salle carrée.", court: "Marqué : case claire. Autres : rouge"}
+
+  s-quatre:
+    titre: "Quatre fois de suite : ne bougez plus"
+    quand: "Chaîne de malédiction quadruple"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 6, y1: 8.5, x2: 94, y2: 8.5, largeur: 4.9}
+        - {forme: bande, x1: 6, y1: 91.5, x2: 94, y2: 91.5, largeur: 4.9}
+        - {forme: bande, x1: 8.5, y1: 10.9, x2: 8.5, y2: 89.1, largeur: 4.9}
+        - {forme: bande, x1: 91.5, y1: 10.9, x2: 91.5, y2: 89.1, largeur: 4.9}
+      roles: {tank: [[50, 43.6], [50, 56.4]], soin: [[43.6, 50], [56.4, 50]], dps: [[30.5, 30.5], [69.5, 30.5], [30.5, 69.5], [69.5, 69.5]]}
+    consignes:
+      tous: {long: "Chaîne de malédiction quadruple (Fourfold Shackles) marque tout le monde : quatre violets, quatre rouges, avec des durées de 3, 8, 13 et 18 secondes. Les violets vont près du centre, au nord, à l'est, au sud et à l'ouest ; les rouges vers les quatre coins. Pour ne pas hésiter, décidez d'avance d'un ordre : la durée la plus courte prend la première place, et l'on tourne dans le sens des aiguilles d'une montre. Une fois placés, ne bougez plus avant la quatrième explosion, même si la vôtre est passée : les distances comptent à chaque fois. Soignez tout du long. Schéma : les mêmes huit places que la première fois ; ici, c'est votre couleur qui décide, pas votre rôle.", court: "Violets près, rouges loin ; immobiles"}
+
+  s-neuf-bis:
+    titre: "Les neuf cases, avec les armes au milieu"
+    quand: "La salle carrée, encore"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    consignes:
+      tous: {long: "Les neuf cases reviennent, avec les mêmes règles et le même échange. Cette fois, Chaîne punitive (Gaoler's Flail) s'y ajoute : toujours la boule et l'anneau, dans un ordre ou dans l'autre. L'ordre des coups est fixe : première explosion, deuxième explosion, les deux armes, troisième explosion. Le boss sort ses armes avant la deuxième explosion : retenez leur ordre, mais n'esquivez qu'après elle. Éloignez-vous puis rapprochez-vous du boss, ou l'inverse, et filez à votre case pour le dernier cristal.", court: "2 cristaux, 2 armes, 1 cristal"}
+
+  s-blocs:
+    titre: "Deux mélanges, dans un ordre variable"
+    quand: "La salle ronde, encore"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    consignes:
+      tous: {long: "Après une nouvelle Geôle limbique (Shining Cells), deux mélanges arrivent, l'un ou l'autre en premier. Premier mélange : Chaîne à retardement (Shackles of Time) avec l'échange des tanks. Le joueur marqué reste sur une case claire, les autres sur des cases rouges, tout en se regroupant ou en fuyant selon la version, sacrée ou infernale. Second mélange : Chaîne de malédiction (Aetherial Shackles) avec deux Chaînes explosives (Aetherchain). Reprenez les huit places, violet près et rouge loin, et décalez-vous d'une case selon la couleur des boules. Les cercles explosent en même temps que la seconde couleur : ne regardez pas que vos voisins.", court: "Vos places, mais sur la bonne couleur"}
+
+  s-fin:
+    titre: "Trois esquives, puis la limite de temps"
+    quand: "Après les deux mélanges"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-limbes-1.md#limbes1-sadique"
+    consignes:
+      tous: {long: "Chaîne de rétribution (Aetherflail) revient trois fois : flanc, distance, couleur, à chaque fois. Puis trois Chaînes torrentielles (Warder's Wrath) se suivent : gardez des soins et des réductions de dégâts pour elles. Enfin, vers dix minutes de combat, Descente aux limbes (Lethe) tue tout le groupe si le boss est encore debout.", court: "3 esquives, 3 coups, puis la fin"}
