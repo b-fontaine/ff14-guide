@@ -51,7 +51,7 @@ Adversaire : « Vaincre Brute Bomber » (InstanceContentTextData 40200, les deux
 
 Déblocage du normal `[O]` (feuille Quest) :
 
-- 70496 « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), niveau 100, homme au chapeau de cow-boy, Solution Neuf, X:19.1 Y:18.8 (position aussi chez CGW et Icy Veins) ; demande 70495, la dernière quête de l'épopée à la sortie de Dawntrail.
+- 70496 « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), niveau 100, homme au chapeau de cow-boy, Solution Neuf, X:19.2 Y:18.8 (calculé des données ; CGW et Icy Veins écrivent X:19.1) ; demande 70495, la dernière quête de l'épopée à la sortie de Dawntrail.
 - 70497 ouvre le match 1 (30135), 70498 le match 2 (30137), 70499 n'a pas de combat ; chacune demande la précédente, dans les Locaux de la Société de l'Arcadion (*Greenroom*).
 - 70500 « Une brute explosive et sans scrupules » (*Vile Heat*), Yaana, même lieu, demande 70499 ; c'est elle qui porte la mission (INSTANCEDUNGEON0 = 30139). Icy Veins l'appelle par erreur la deuxième quête de la série.
 
