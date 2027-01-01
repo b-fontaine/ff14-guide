@@ -1,0 +1,558 @@
+# Poids lourds CCA - match 3 (AAC Heavyweight M3) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-lourds-3.md (match3-noms, match3-notes, match3-normal, match3-sadique).
+# Carte x6rb/00 (« Ring du champion »), la même pour les deux missions : 2048 × 2048, SizeFactor 400.
+# Le ring est le carré clair au centre de la carte, x et y de 46.1 à 53.9 : 40 unités du jeu de côté.
+# Le recadrage (x 50, y 50, côté 11) est plus large que le ring : une fois coupé, celui-ci s'étend à l'est et à l'ouest.
+# 1 unité = 1,776 % du recadrage ; ring entier de 14.5 à 85.5 ; plateformes de 3.8 à 39.3 et de 60.7 à 96.2.
+# Rayons et largeurs : feuille Action ; trou de la faux et plateformes : relevé tiers BossmodReborn. Places des joueurs indicatives.
+brouillon: true
+slug: arcadion-poids-lourds-3
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 1072
+    deblocage:
+      - texte: "Il faut avoir fini les deux premiers paliers de l'Arcadion en normal, poids mi-lourds puis poids lourds-légers : huit combats. L'Arcadion est une série facultative, qui commence à Solution Neuf (Solution Nine) par « Le nouveau challenger de l'Arcadion » (A New Challenger Appears)."
+        fiab: R
+        source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-noms"
+      - {quete: 70971}
+      - texte: "Gagnez ensuite les matchs 1 et 2 des poids lourds en normal, en suivant les quêtes de Yaana."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-noms"
+      - {quete: 70974}
+      - {quete: 70975}
+    boss:
+      - id: the-tyrant
+        nom: {fr: "The Tyrant", en: "The Tyrant"}
+        salle: {x: 50, y: 50, cote: 11}
+        parties:
+          - titre: "Les trois armes"
+            phases: [n-souverain, n-hache, n-faux, n-epee, n-cometes, n-arsenal]
+          - titre: "Les armes, en plus difficile"
+            phases: [n-danse, n-ecrasement, n-maelstrom, n-six]
+          - titre: "Les météores"
+            phases: [n-unique, n-rochers, n-liens, n-annihilation]
+          - titre: "Le ring coupé en deux"
+            phases: [n-coupure, n-pluie, n-queue, n-envol, n-arcadion]
+          - titre: "Jusqu'à la fin"
+            phases: [n-talon, n-reprise, n-courants]
+
+  sadique:
+    mission: 1073
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: V
+        source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-noms"
+      - texte: "L'inscription passe par l'outil de raid (Raid Finder), pas par l'outil de mission : on y cherche ou on y amène un groupe de huit."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-notes"
+    boss:
+      - id: the-tyrant
+        nom: {fr: "The Tyrant", en: "The Tyrant"}
+        salle: {x: 50, y: 50, cote: 11}
+        parties:
+          - titre: "Les trois armes"
+            phases: [s-regles, s-ecrasement, s-hache, s-faux, s-epee, s-arsenal, s-cometes]
+          - titre: "Six armes à la suite"
+            phases: [s-danse, s-six, s-maelstroms]
+          - titre: "Les météores"
+            phases: [s-courants, s-orbitale, s-rochers, s-liens, s-annihilation]
+          - titre: "Le ring coupé en deux"
+            phases: [s-coupure, s-envol, s-souffle, s-arcadion]
+          - titre: "La fin"
+            phases: [s-ruee, s-ruee-tours, s-flammes, s-talon, s-limite]
+
+phases:
+  # --- normal
+  n-souverain:
+    titre: "Les dégâts sur tout le groupe"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Souverain de l'Arcadion (Crown of Arcadia) touche tout le groupe, sans esquive possible. Réduisez les dégâts si vous le pouvez. Restez loin du vide : on peut tomber du ring, et la chute tue.", court: "Dégâts sur tous ; loin du vide"}
+      soin: {long: "Souverain de l'Arcadion (Crown of Arcadia) touche tout le groupe, sans esquive possible : remontez la vie de chacun. Restez loin du vide : on peut tomber du ring, et la chute tue.", court: "Dégâts sur tous : soignez le groupe"}
+      dps: {long: "Souverain de l'Arcadion (Crown of Arcadia) touche tout le groupe, sans esquive possible. Restez loin du vide : on peut tomber du ring, et la chute tue.", court: "Dégâts sur tous ; loin du vide"}
+
+  n-hache:
+    titre: "La hache : éloignez-vous"
+    quand: "Quand le boss sort une hache"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.2}
+    consignes:
+      tous: {long: "Avec Génération d'arme : assaut (Draw Steel), le boss fait apparaître une arme, puis frappe avec Assaut du tyran (Smashdown). La zone ne s'affiche au sol que tard : c'est l'arme qui vous dit où aller. La hache frappe un cercle autour de lui : reculez, un peu au-delà de la portée du corps à corps.", court: "Hache : loin du boss"}
+
+  n-faux:
+    titre: "La faux : collez-vous au boss"
+    quand: "Quand le boss sort une faux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 8.9, r_ext: 50}
+      surs: [{x: 50, y: 50, r: 8}]
+    consignes:
+      tous: {long: "La faux frappe tout le ring, sauf un petit rond sous le boss : courez à ses pieds, même si vous jouez à distance.", court: "Faux : aux pieds du boss"}
+
+  n-epee:
+    titre: "L'épée : évitez la croix"
+    quand: "Quand le boss sort une épée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 17.8}
+        - {forme: bande, x1: 14.5, y1: 50, x2: 85.5, y2: 50, largeur: 17.8}
+      surs: [{x: 67, y: 67, r: 7}, {x: 33, y: 67, r: 7}, {x: 67, y: 33, r: 7}, {x: 33, y: 33, r: 7}]
+    consignes:
+      tank: {long: "L'épée frappe en croix : devant le boss, derrière lui et sur ses deux côtés. Mettez-vous en diagonale par rapport à lui. La croix suit la direction de son regard : évitez de le faire tourner, elle sera plus facile à lire pour tous. Schéma : le boss regarde le nord.", court: "Épée : en diagonale du boss"}
+      soin: {long: "L'épée frappe en croix : devant le boss, derrière lui et sur ses deux côtés. Mettez-vous en diagonale par rapport à lui. La croix suit la direction de son regard : s'il est tourné, elle est de travers. Schéma : le boss regarde le nord.", court: "Épée : en diagonale du boss"}
+      dps: {long: "L'épée frappe en croix : devant le boss, derrière lui et sur ses deux côtés. Mettez-vous en diagonale par rapport à lui. La croix suit la direction de son regard : s'il est tourné, elle est de travers. Schéma : le boss regarde le nord.", court: "Épée : en diagonale du boss"}
+
+  n-cometes:
+    titre: "Trois comètes sur chacun"
+    quand: "Après la première arme"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Pluie de comètes (Void Stardust) marque chaque joueur d'un cercle et d'une flèche : une comète va lui tomber dessus trois fois. Chaque comète retombe une seconde fois au même endroit, juste après. Écartez-vous des autres, puis avancez à petits pas, toujours hors du cercle que vous venez de laisser. Ne courez pas partout : vous toucheriez les autres. Une attaque à l'épée suit : regardez vers où le boss est tourné.", court: "Écartez-vous, avancez à petits pas"}
+
+  n-arsenal:
+    titre: "Trois armes à la suite"
+    quand: "Quand trois armes sont plantées au sol"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Armes trophées (Trophy Weapons) plante une hache, une faux et une épée dans le ring. Arsenal d'assaut (Assault Evolved) : un lien part du boss vers une première arme, puis de celle-ci aux suivantes. Le boss saute de l'une à l'autre dans cet ordre et frappe à chaque fois comme d'habitude : loin de la hache, tout contre la faux, en diagonale de l'épée. Repérez surtout la faux, car il faut y être à temps. La croix de l'épée s'aligne sur la direction du saut.", court: "Suivez les liens ; repérez la faux"}
+
+  n-danse:
+    titre: "Les entailles au sol"
+    quand: "Après les trois armes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Danse de la domination (Dance of Domination) frappe tout le groupe plusieurs fois de suite : réduisez les dégâts. Des traits blancs restent au sol et explosent en larges bandes. Du nord au sud ou d'est en ouest, un axe du ring n'a pas de trait : tenez-vous sur cet axe, entre le centre et le bord, au milieu de la partie vide.", court: "Sur l'axe du ring sans trait"}
+      soin: {long: "Danse de la domination (Dance of Domination) frappe tout le groupe plusieurs fois de suite : soignez pendant toute la série. Des traits blancs restent au sol et explosent en larges bandes. Du nord au sud ou d'est en ouest, un axe du ring n'a pas de trait : tenez-vous sur cet axe, entre le centre et le bord, au milieu de la partie vide.", court: "Soignez ; sur l'axe sans trait"}
+      dps: {long: "Danse de la domination (Dance of Domination) frappe tout le groupe plusieurs fois de suite. Des traits blancs restent au sol et explosent en larges bandes. Du nord au sud ou d'est en ouest, un axe du ring n'a pas de trait : tenez-vous sur cet axe, entre le centre et le bord, au milieu de la partie vide.", court: "Sur l'axe du ring sans trait"}
+
+  n-ecrasement:
+    titre: "Tanks ensemble, les autres écartés"
+    quand: "La hache revient, après les entailles"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Écrasement du tyran (Raw Steel) : un gros coup sur un tank, à partager entre les deux. Mettez-vous l'un sur l'autre, loin du groupe, avec une réduction de dégâts.", court: "Les 2 tanks ensemble"}
+      soin: {long: "Écrasement du tyran (Raw Steel) : les deux tanks partagent un gros coup, et chaque autre joueur reçoit un cercle. Restez loin des tanks et de tous les autres. Pas besoin de remonter tout le monde au maximum ensuite : l'attaque suivante met chacun à 1 PV.", court: "Seul, loin des tanks"}
+      dps: {long: "Écrasement du tyran (Raw Steel) : les deux tanks partagent un gros coup, et chaque autre joueur reçoit un cercle. Restez loin des tanks et de tous les autres.", court: "Seul, loin des tanks"}
+
+  n-maelstrom:
+    titre: "Tout le monde à 1 PV"
+    quand: "Après l'écrasement"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Maelström (Charybdistopia) laisse chacun à 1 PV. C'est prévu : rien ne frappe aussitôt. Les soigneurs remontent le groupe ; soyez en place pour les armes qui arrivent.", court: "1 PV : normal, attendez les soins"}
+      soin: {long: "Maelström (Charybdistopia) laisse chacun à 1 PV. C'est prévu : rien ne frappe aussitôt. Utilisez vos soins de groupe tout de suite, avant la première des armes qui arrivent.", court: "1 PV : soignez le groupe aussitôt"}
+      dps: {long: "Maelström (Charybdistopia) laisse chacun à 1 PV. C'est prévu : rien ne frappe aussitôt. Les soigneurs remontent le groupe ; soyez en place pour les armes qui arrivent.", court: "1 PV : normal, attendez les soins"}
+
+  n-six:
+    titre: "Six armes, puis deux tourbillons"
+    quand: "Juste après Maelström"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Six armes sortent du sol l'une après l'autre, sans lien entre elles : retenez leur ordre, le boss les frappe dans le même. Chaque faux vous sert de repère : allez-y dès qu'elle est la prochaine. Deux armes entourées de vent laissent un tourbillon : ne le touchez pas. À la fin, Ouragan violent (Powerful Gust) : chaque tourbillon lance des cônes, puis d'autres dans les intervalles. Attendez entre deux cônes, puis entrez là où un cône vient de frapper.", court: "Retenez l'ordre ; fuyez le vent"}
+
+  n-unique:
+    titre: "Le boss change de style"
+    quand: "Après les six armes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Seul et unique (One and Only) : un très gros coup sur tout le groupe, annoncé longtemps à l'avance. Gardez une réduction de dégâts pour lui. Le boss range ensuite ses armes et passe aux météores.", court: "Gros coup : réduction de dégâts"}
+      soin: {long: "Seul et unique (One and Only) : un très gros coup sur tout le groupe, annoncé longtemps à l'avance. Ayez tout le monde en pleine santé et un bouclier prêt. Le boss range ensuite ses armes et passe aux météores.", court: "Gros coup : groupe au maximum"}
+      dps: {long: "Seul et unique (One and Only) : un très gros coup sur tout le groupe, annoncé longtemps à l'avance. Si vous avez une action qui réduit les dégâts du boss, c'est le moment. Il range ensuite ses armes et passe aux météores.", court: "Gros coup sur tous"}
+
+  n-rochers:
+    titre: "Un joueur dans chaque tour"
+    quand: "Pluie de météorites, deux fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Pluie de météorites (Meteorain) fait apparaître quatre tours, des cercles au sol où il faut se tenir : deux près du boss, deux plus loin, en diagonale. Il faut au moins un joueur dans chacune : si l'une est vide, prenez-la. Chaque tour laisse un rocher, qui servira d'abri : ne le faites pas exploser. Quatre autres tours suivent un peu plus tard.", court: "Au moins 1 joueur par tour"}
+
+  n-liens:
+    titre: "Les tanks protègent les rochers"
+    quand: "Après chaque série de tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Pluie fatale (Foregone Fatality) : deux portails, au nord et au sud, se lient chacun à un rocher. Chaque tank se place sur un lien, entre le portail et le rocher, pour le prendre à sa place : un gros coup suit, prévoyez une réduction de dégâts. Un rocher resté lié explose et blesse tout le groupe. Par prudence, prenez le coup à l'écart des autres et des rochers.", court: "Un lien chacun, loin du groupe"}
+      soin: {long: "Météore imposant (Massive Meteor) marque un joueur, le plus souvent un soigneur : tout le groupe, sauf les tanks, partage le coup avec lui. Mettez-vous au centre, loin des rochers. Pendant ce temps, les tanks prennent un gros coup chacun : soignez-les.", court: "Groupés au centre, loin des rochers"}
+      dps: {long: "Météore imposant (Massive Meteor) marque un joueur, le plus souvent un soigneur : rejoignez-le au centre, loin des rochers, pour partager le coup. Laissez les liens aux tanks : ne passez pas entre un portail et un rocher.", court: "Avec le soigneur, loin des rochers"}
+
+  n-annihilation:
+    titre: "Cachés derrière deux rochers"
+    quand: "Après les deux séries de tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 61, y: 39, etiquette: "1"}, {x: 71, y: 29, etiquette: "2"}]
+      surs: [{x: 79, y: 21, r: 5}]
+    consignes:
+      tous: {long: "Double annihilation tyrannique (Double Tyrannhilation) : deux explosions couvrent tout le ring, et seul un rocher vous en protège. Chacune détruit les rochers les plus proches du boss. Trouvez deux rochers alignés depuis le centre et cachez-vous derrière le plus éloigné : il tient pour les deux coups. Schéma : un exemple, avec les rochers 1 et 2.", court: "Derrière le 2e de deux rochers alignés"}
+
+  n-coupure:
+    titre: "Le ring se coupe en deux"
+    quand: "Dernière ligne"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 21.3}
+      fleches: [[43, 50, 16, 50], [57, 50, 84, 50]]
+    consignes:
+      tank: {long: "Dernière ligne (Flatliner) blesse tout le groupe, vous projette loin du boss et détruit la bande du milieu. Collez-vous au boss, sur son côté est ou ouest, pour retomber sur une moitié du ring. On peut rester sur la bande dessinée. Ne vous placez ni au nord ni au sud : vous tomberiez dans le vide. Les actions contre le recul ne marchent pas. Il faut au moins deux joueurs de chaque côté : allez là où il manque du monde. Schéma : les deux moitiés s'étendent au-delà du carré de la carte.", court: "Collé au boss, à l'est ou à l'ouest"}
+      soin: {long: "Dernière ligne (Flatliner) blesse tout le groupe, vous projette loin du boss et détruit la bande du milieu. Collez-vous au boss, sur son côté est ou ouest, pour retomber sur une moitié du ring. On peut rester sur la bande dessinée. Ne vous placez ni au nord ni au sud : vous tomberiez dans le vide. Les actions contre le recul ne marchent pas. Il faut au moins deux joueurs de chaque côté ; allez de préférence à l'opposé de l'autre soigneur. Schéma : les deux moitiés s'étendent au-delà du carré de la carte.", court: "Collé au boss, un soigneur par côté"}
+      dps: {long: "Dernière ligne (Flatliner) blesse tout le groupe, vous projette loin du boss et détruit la bande du milieu. Collez-vous au boss, sur son côté est ou ouest, pour retomber sur une moitié du ring. On peut rester sur la bande dessinée. Ne vous placez ni au nord ni au sud : vous tomberiez dans le vide. Les actions contre le recul ne marchent pas. Il faut au moins deux joueurs de chaque côté : allez là où il manque du monde. Schéma : les deux moitiés s'étendent au-delà du carré de la carte.", court: "Collé au boss, à l'est ou à l'ouest"}
+
+  n-pluie:
+    titre: "Cercles au sol, puis larges lignes"
+    quand: "Météore du champion"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Météore du champion (Majestic Meteor) pose trois vagues de cercles sous des joueurs : bougez à chaque fois. En même temps, des portails s'ouvrent au bord du ring, et un fin trait blanc part de chacun : une large bande va frapper le long de ce trait. Cherchez l'espace sans trait et tenez-vous-y.", court: "Bougez, puis entre les traits blancs"}
+
+  n-queue:
+    titre: "Cônes et gros météores"
+    quand: "Juste après les lignes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 21.3}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 90, rayon: 50}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 90, rayon: 50}
+      objets: [{x: 20, y: 20, etiquette: "météore"}, {x: 80, y: 80, etiquette: "météore"}]
+      surs: [{x: 30, y: 80, r: 4}, {x: 70, y: 20, r: 4}]
+    consignes:
+      tous: {long: "Deux météores géants sont annoncés, dans deux coins opposés du ring : plus vous êtes près, plus ils font mal, et tout près ils tuent. Queue enflammée (Fire and Fury) frappe en même temps deux grands cônes, devant et derrière le boss. Chaque moitié du ring garde deux endroits hors des cônes : allez dans celui qui n'a pas de météore. Partez tôt, mais laissez d'abord passer les bandes des portails. Schéma : un exemple de coins.", court: "Hors des cônes, loin du météore"}
+
+  n-envol:
+    titre: "Les tours qui vous projettent"
+    quand: "Après les cônes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Deux tours apparaissent sur chaque moitié, quatre en tout : il faut un joueur dans chacune, sinon elle explose. La tour vous projette au loin, à l'opposé de son centre. Le plus simple : tenez-vous du côté de la tour qui regarde l'autre bout de votre moitié, pour la survoler en longueur. On peut aussi viser l'autre moitié, tout droit par-dessus le vide. Les actions contre le recul ne marchent pas.", court: "1 par tour, visez la longueur"}
+
+  n-arcadion:
+    titre: "Le boss arrache une moitié du ring"
+    quand: "Quand il n'y a plus que deux tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 21.6, y1: 14.5, x2: 21.6, y2: 85.5, largeur: 35.5}
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 21.3}
+      fleches: [[34, 50, 72, 50]]
+    consignes:
+      tous: {long: "Cercles, bandes et gros météores reviennent, puis une seule tour par moitié. Écrasement de l'Arcadion (Arcadion Avalanche) : regardez vers quelle moitié le boss est tourné. Il va l'arracher et tuer ceux qui y sont. Si c'est la vôtre, entrez tous dans la tour, même si quelqu'un y est déjà, et tenez-vous du côté qui regarde l'autre moitié, pour voler vers elle. Si c'est l'autre, un joueur prend la tour et reste de votre côté, en longueur. Le boss abat ensuite le morceau sur la moitié restante : courez vers le bord que la zone au sol épargne. Revenez ensuite près du boss : un Souverain de l'Arcadion répare le ring, et le bord extérieur disparaît. Schéma : le boss regarde l'ouest.", court: "Quittez la moitié qu'il regarde"}
+
+  n-talon:
+    titre: "Cinq coups à partager, deux fois"
+    quand: "Une fois le ring réparé"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    schema:
+      surs: [{x: 50, y: 50, r: 7.1}]
+    consignes:
+      tank: {long: "Talon déchirant (Heartbreak Kick) : une tour au centre, frappée cinq fois. Tout le groupe y entre et y reste jusqu'au dernier coup : les coups sont espacés, ne sortez pas trop tôt. Cela recommence aussitôt : répartissez vos réductions de dégâts entre les deux. Une tour vide explose très fort.", court: "Tous au centre, 5 coups, 2 fois"}
+      soin: {long: "Talon déchirant (Heartbreak Kick) : une tour au centre, frappée cinq fois. Tout le groupe y entre et y reste jusqu'au dernier coup : les coups sont espacés, soignez entre chacun. Cela recommence aussitôt : gardez des soins de groupe pour la seconde. Une tour vide explose très fort.", court: "Au centre, soignez entre les coups"}
+      dps: {long: "Talon déchirant (Heartbreak Kick) : une tour au centre, frappée cinq fois. Tout le groupe y entre et y reste jusqu'au dernier coup : les coups sont espacés, ne sortez pas trop tôt. Cela recommence aussitôt. Une tour vide explose très fort.", court: "Tous au centre, 5 coups, 2 fois"}
+
+  n-reprise:
+    titre: "Les mêmes attaques, sur le ring entier"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Cercles au sol, bandes des portails, gros météores et cônes reviennent, avec toute la place pour esquiver . Pluie de comètes (Void Stardust) revient aussi, mêlée aux bandes et aux météores. Les deux cônes partent de l'endroit où vous tenez le boss : gardez-le près du centre et ne le tournez pas au dernier moment. Puis la tour à cinq coups recommence, et ainsi de suite jusqu'à la défaite du boss.", court: "Boss au centre ; esquives connues"}
+      soin: {long: "Cercles au sol, bandes des portails, gros météores et cônes reviennent, avec toute la place pour esquiver . Pluie de comètes (Void Stardust) revient aussi, mêlée aux bandes et aux météores. Restez près du boss pendant la fuite des météores : le chemin vers l'endroit sûr est plus court. Puis la tour à cinq coups recommence, et ainsi de suite jusqu'à la défaite du boss.", court: "Près du boss ; esquives connues"}
+      dps: {long: "Cercles au sol, bandes des portails, gros météores et cônes reviennent, avec toute la place pour esquiver . Pluie de comètes (Void Stardust) revient aussi, mêlée aux bandes et aux météores. Restez près du boss pendant la fuite des météores : le chemin vers l'endroit sûr est plus court. Puis la tour à cinq coups recommence, et ainsi de suite jusqu'à la défaite du boss.", court: "Près du boss ; esquives connues"}
+
+  n-courants:
+    titre: "Une ligne de feu sur les tanks"
+    quand: "Avant que les attaques se répètent"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Courants de feu (Great Wall of Fire) : un gros coup en ligne, à partager entre les deux tanks. Mettez-vous ensemble, loin du groupe, puis quittez aussitôt la ligne : elle explose juste après.", court: "Ensemble, puis quittez la ligne"}
+      soin: {long: "Courants de feu (Great Wall of Fire) : un gros coup en ligne sur les tanks. Ne restez pas entre eux et le boss, soignez-les, et évitez la ligne laissée au sol : elle explose juste après.", court: "Hors de la ligne ; soignez les tanks"}
+      dps: {long: "Courants de feu (Great Wall of Fire) : un gros coup en ligne sur les tanks. Ne restez pas entre eux et le boss, et évitez la ligne laissée au sol : elle explose juste après.", court: "Restez hors de la ligne"}
+
+  # --- sadique
+  s-regles:
+    titre: "Avant de commencer"
+    quand: "Pendant tout le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile et demande un groupe préparé. Formez d'avance deux équipes de quatre (un tank, un soigneur, deux DPS) et donnez à chacun une place fixe autour du boss. La place se compte d'après son regard : quand il se tourne, vous tournez avec lui. Posez aussi les repères au sol de votre guide : une mécanique du milieu du combat en dépend.", court: "2 équipes de 4, places fixes"}
+
+  s-ecrasement:
+    titre: "Hache ou faux : le coup sur les tanks"
+    quand: "Au début, puis avant Maelström"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Regardez l'arme. Hache : les deux tanks ensemble, pour partager le coup. Faux : les tanks s'écartent l'un de l'autre et du groupe, chacun reçoit un cône. La faux vise les deux premiers en inimitié : activez tous les deux votre posture, qui attire le boss. La seconde fois, c'est toujours l'autre arme.", court: "Hache : ensemble. Faux : écartés"}
+      soin: {long: "Regardez l'arme. Hache : écartez-vous de tout le monde, chacun reçoit un cercle que rien n'affiche. Faux : groupez-vous derrière le boss, loin des tanks, pour partager un cône. La seconde fois, c'est toujours l'autre arme.", court: "Hache : écartés. Faux : groupés"}
+      dps: {long: "Regardez l'arme. Hache : écartez-vous de tout le monde, chacun reçoit un cercle que rien n'affiche. Faux : groupez-vous derrière le boss, loin des tanks, pour partager un cône. La seconde fois, c'est toujours l'autre arme.", court: "Hache : écartés. Faux : groupés"}
+
+  s-hache:
+    titre: "La hache : loin du boss, tous ensemble"
+    quand: "Quand le boss frappe une hache"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.2}
+    consignes:
+      tous: {long: "Même cercle qu'en normal autour de l'arme, et en plus un coup à partager à huit. Sortez du cercle, tous du même côté, vers le centre du ring.", court: "Hors du cercle, les 8 ensemble"}
+
+  s-faux:
+    titre: "La faux : sous le boss, chacun sa place"
+    quand: "Quand le boss frappe une faux"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 8.9, r_ext: 50}
+      surs: [{x: 50, y: 50, r: 8}]
+    consignes:
+      tous: {long: "Seul le petit rond sous le boss est sûr, comme en normal, mais un cône part aussi vers chaque joueur. Prenez votre place fixe parmi les huit directions, d'après le regard du boss, en restant dans le rond.", court: "Dans le rond, 8 directions"}
+
+  s-epee:
+    titre: "L'épée : une équipe de chaque côté"
+    quand: "Quand le boss frappe une épée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 17.8}
+        - {forme: bande, x1: 14.5, y1: 50, x2: 85.5, y2: 50, largeur: 17.8}
+    consignes:
+      tous: {long: "La croix est la même qu'en normal, et chaque soigneur reçoit en plus un coup en ligne à partager à quatre. Une équipe va à gauche du boss, l'autre à droite, entre deux branches de la croix. Schéma : le boss regarde le nord.", court: "Une équipe à gauche, une à droite"}
+
+  s-arsenal:
+    titre: "Trois armes, dans le sens horaire"
+    quand: "Armes trophées, deux fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Armes trophées (Trophy Weapons), puis Arsenal d'assaut (Assault Evolved). Il n'y a pas de lien à suivre : le boss se tourne vers la première arme, puis prend les suivantes dans le sens des aiguilles d'une montre. À chaque saut, il se tourne vers l'arme d'après : lisez votre place d'après ce nouveau regard. De l'épée à la faux, une équipe a un long trajet : partez tôt.", court: "1re arme : son regard ; puis horaire"}
+
+  s-cometes:
+    titre: "Trois cercles, puis groupés ou écartés"
+    quand: "Autour de la deuxième série d'armes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Pluie de comètes (Void Stardust) : trois cercles tombent sous chaque joueur. Partez groupés derrière le boss et tournez ensemble dans le sens horaire ; à distance, on peut aussi les poser à l'extérieur. Ensuite, regardez les marques : un cercle sur chacun, écartez-vous ; une seule marque, groupez-vous. Après les trois armes, les cercles reviennent sans prévenir, et la fin est toujours l'autre des deux.", court: "3 cercles, puis groupés ou écartés"}
+
+  s-danse:
+    titre: "Les entailles, à deux par abri"
+    quand: "Danse de la domination"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Danse de la domination (Dance of Domination) frappe tout le groupe plusieurs fois : réduisez les dégâts. Les traits au sol laissent quatre abris : deux près du boss, deux au bord. Repérez le bord du ring qui n'a pas de trait : il sert de repère à tous. Chaque abri accueille deux joueurs, un DPS avec un tank ou un soigneur, pour partager un coup. Les tanks et le corps à corps prennent d'ordinaire les abris proches.", court: "2 par abri ; vous, près du boss"}
+      soin: {long: "Danse de la domination (Dance of Domination) frappe tout le groupe plusieurs fois : soignez pendant la série. Les traits au sol laissent quatre abris : deux près du boss, deux au bord. Repérez le bord du ring qui n'a pas de trait : il sert de repère à tous. Chaque abri accueille deux joueurs, un DPS avec un tank ou un soigneur, pour partager un coup. Les soigneurs et la distance prennent d'ordinaire les abris du bord.", court: "2 par abri ; vous, au bord"}
+      dps: {long: "Danse de la domination (Dance of Domination) frappe tout le groupe plusieurs fois. Les traits au sol laissent quatre abris : deux près du boss, deux au bord. Repérez le bord du ring qui n'a pas de trait : il sert de repère à tous. Chaque abri accueille deux joueurs, un DPS avec un tank ou un soigneur, pour partager un coup. Le corps à corps prend d'ordinaire les abris proches, la distance ceux du bord.", court: "2 par abri, un DPS dans chacun"}
+
+  s-six:
+    titre: "Six armes à la suite"
+    quand: "Après Maelström"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Maelström (Charybdistopia) met chacun à 1 PV. Six armes sortent ensuite l'une après l'autre, et le boss les frappe dans cet ordre : mêmes places que pour trois armes, avec moins de temps pour lire. Elles se suivent toujours dans le même sens, horaire ou inverse, et la sixième est au nord. Les dernières laissent un tourbillon : quittez l'endroit dès que l'arme a frappé, car le toucher vous projette et réduit vos dégâts.", court: "Ordre d'apparition ; fuyez le vent"}
+      soin: {long: "Maelström (Charybdistopia) met chacun à 1 PV : inutile de soigner juste avant, gardez vos gros soins pour juste après. Six armes sortent ensuite l'une après l'autre, et le boss les frappe dans cet ordre : mêmes places que pour trois armes, avec moins de temps pour lire. Elles se suivent toujours dans le même sens, horaire ou inverse, et la sixième est au nord. Les dernières laissent un tourbillon : quittez l'endroit dès que l'arme a frappé, car le toucher vous projette et réduit vos dégâts.", court: "Gros soins après Maelström, pas avant"}
+      dps: {long: "Maelström (Charybdistopia) met chacun à 1 PV. Six armes sortent ensuite l'une après l'autre, et le boss les frappe dans cet ordre : mêmes places que pour trois armes, avec moins de temps pour lire. Elles se suivent toujours dans le même sens, horaire ou inverse, et la sixième est au nord. Gardez Sprint pour les longs trajets. Les dernières laissent un tourbillon : quittez l'endroit dès que l'arme a frappé, car le toucher vous projette et réduit vos dégâts.", court: "Ordre d'apparition ; fuyez le vent"}
+
+  s-maelstroms:
+    titre: "Deux joueurs par tourbillon"
+    quand: "Après la sixième arme"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Quatre tourbillons restent, au nord, à l'est, au sud et à l'ouest. Ouragan violent (Powerful Gust) : chacun lance un cône sur ses deux joueurs les plus proches. Allez à deux vers le tourbillon convenu, sans le toucher, et placez-vous pour que les cônes partent vers l'extérieur, loin des voisins. Revenez ensuite : Seul et unique (One and Only), le plus gros coup sur le groupe, arrive.", court: "2 par tourbillon, cônes au-dehors"}
+
+  s-courants:
+    titre: "Deux lignes de feu sur les tanks"
+    quand: "Au début des météores, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Courants de feu (Great Wall of Fire) : deux gros coups en ligne, à partager entre les deux tanks. Celui de devant garde un malus : restez ensemble, l'un devant pour le premier coup, l'autre devant pour le second. Ou bien un seul tank prend les deux avec son invulnérabilité ; plutôt pas un paladin, dont elle ne serait pas revenue pour la fin. Après chaque coup, quittez la ligne, qui explose.", court: "Ensemble ; changez qui est devant"}
+      soin: {long: "Courants de feu (Great Wall of Fire) : deux gros coups en ligne sur les tanks, qui échangent leur place entre les deux. Restez hors de la ligne, soignez-les, et ne marchez pas sur le tracé, qui explose.", court: "Hors de la ligne ; soignez les tanks"}
+      dps: {long: "Courants de feu (Great Wall of Fire) : deux gros coups en ligne sur les tanks, qui échangent leur place entre les deux. Restez hors de la ligne, et ne marchez pas sur le tracé, qui explose.", court: "Restez hors de la ligne"}
+
+  s-orbitale:
+    titre: "Les lignes croisées"
+    quand: "Pluie orbitale, deux fois dans le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 90, rayon: 50}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 90, rayon: 50}
+      surs: [{x: 62, y: 50, r: 5}, {x: 38, y: 50, r: 5}]
+    consignes:
+      tank: {long: "Pluie orbitale (Orbital Omen) ouvre huit portails, par paires : un au nord, un à l'est. Chaque paire frappera deux bandes qui se croisent, dans l'ordre d'apparition. Tenez le boss face au nord avant Queue enflammée (Fire and Fury), ses deux cônes devant et derrière. Repérez le croisement de la deuxième paire, toujours près du centre, et attendez-y, sur un flanc du boss. La première paire frappe, puis les cônes : dès que les cônes sont partis, passez en diagonale dans le premier croisement, puis revenez dès que la deuxième a frappé. Schéma : les deux cônes.", court: "Boss au nord ; 2e croisement, 1er, 2e"}
+      soin: {long: "Pluie orbitale (Orbital Omen) ouvre huit portails, par paires : un au nord, un à l'est. Chaque paire frappera deux bandes qui se croisent, dans l'ordre d'apparition. Queue enflammée (Fire and Fury) frappe aussi devant et derrière le boss : restez sur ses flancs. Repérez le croisement de la deuxième paire, toujours près du centre, et attendez-y. La première paire frappe, puis les cônes : dès que les cônes sont partis, passez en diagonale dans le premier croisement, puis revenez dès que la deuxième a frappé. Schéma : les deux cônes.", court: "2e croisement, 1er, puis retour"}
+      dps: {long: "Pluie orbitale (Orbital Omen) ouvre huit portails, par paires : un au nord, un à l'est. Chaque paire frappera deux bandes qui se croisent, dans l'ordre d'apparition. Queue enflammée (Fire and Fury) frappe aussi devant et derrière le boss : restez sur ses flancs. Repérez le croisement de la deuxième paire, toujours près du centre, et attendez-y. La première paire frappe, puis les cônes : dès que les cônes sont partis, passez en diagonale dans le premier croisement, puis revenez dès que la deuxième a frappé. Schéma : les deux cônes.", court: "2e croisement, 1er, puis retour"}
+
+  s-rochers:
+    titre: "Poser les rochers, partager les rayons"
+    quand: "Pluie de météorites, trois poses"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Pluie de météorites (Meteorain) : les deux joueurs les plus proches du boss sont marqués et laisseront chacun un rocher, trois fois de suite. Ce n'est pas à vous de les poser : ne restez pas sous le boss. Rayon incandescent (Fearsome Fireball) frappe en ligne : pour le premier, mettez-vous devant le groupe avec une réduction de dégâts, celui de devant prend le plus. Ensuite, occupez-vous des liens.", court: "Devant pour le 1er rayon, puis liens"}
+      soin: {long: "Pluie de météorites (Meteorain) : les deux joueurs les plus proches du boss sont marqués et laisseront chacun un rocher, trois fois de suite. Les soigneurs, la distance et le corps à corps y vont chacun leur tour, deux par deux, dans un ordre fixé d'avance. Un des deux rochers s'ajoute à la rangée d'abris, l'autre protégera le groupe. Ne posez jamais deux rochers trop près : ils explosent. Rayon incandescent (Fearsome Fireball) frappe quatre fois en ligne. Marqué : restez hors du rayon et posez votre rocher. Sinon : partagez-le avec le groupe, derrière un rocher dès le deuxième.", court: "Votre tour au boss ; rochers espacés"}
+      dps: {long: "Pluie de météorites (Meteorain) : les deux joueurs les plus proches du boss sont marqués et laisseront chacun un rocher, trois fois de suite. Les soigneurs, la distance et le corps à corps y vont chacun leur tour, deux par deux, dans un ordre fixé d'avance. Un des deux rochers s'ajoute à la rangée d'abris, l'autre protégera le groupe. Ne posez jamais deux rochers trop près : ils explosent. Rayon incandescent (Fearsome Fireball) frappe quatre fois en ligne. Marqué : restez hors du rayon et posez votre rocher. Sinon : partagez-le avec le groupe, derrière un rocher dès le deuxième.", court: "Votre tour au boss ; rochers espacés"}
+
+  s-liens:
+    titre: "Les liens vers les rochers"
+    quand: "Après chaque pose, trois fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Pluie fatale (Foregone Fatality) : deux portails se lient à deux rochers. Prenez un lien chacun, selon un partage fait d'avance, sinon le rocher explose. C'est un gros coup à chaque fois, trois fois de suite : étalez vos réductions de dégâts, et ne soyez pas dans le rayon que le groupe partage.", court: "Un lien chacun, hors du rayon"}
+      soin: {long: "Pluie fatale (Foregone Fatality) : deux portails se lient à deux rochers, et chaque tank prend un lien. Ne passez pas entre un portail et un rocher. Les tanks prennent un gros coup à chaque fois : gardez-leur des soins, même s'ils sont loin du groupe.", court: "Laissez les liens ; soignez les tanks"}
+      dps: {long: "Pluie fatale (Foregone Fatality) : deux portails se lient à deux rochers, et chaque tank prend un lien. Ne passez pas entre un portail et un rocher.", court: "Laissez les liens aux tanks"}
+
+  s-annihilation:
+    titre: "Cachés derrière trois rochers"
+    quand: "Après les trois poses"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      objets: [{x: 41, y: 59, etiquette: "1"}, {x: 31, y: 69, etiquette: "2"}, {x: 22, y: 78, etiquette: "3"}]
+      surs: [{x: 17, y: 83, r: 2}]
+    consignes:
+      tous: {long: "Triple annihilation tyrannique (Triple Tyrannhilation) : trois explosions sur tout le ring, et chacune détruit un rocher de la rangée. Il en faut donc trois alignés depuis le boss, et tout le groupe derrière le plus éloigné. Les guides lus font la rangée au sud-ouest : laissez de la place entre le dernier rocher et le bord.", court: "Tous derrière le 3e rocher"}
+
+  s-coupure:
+    titre: "Une équipe de chaque côté"
+    quand: "Dernière ligne"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 21.3}
+      fleches: [[43, 50, 16, 50], [57, 50, 84, 50]]
+    consignes:
+      tous: {long: "Dernière ligne (Flatliner) coupe le ring comme en normal et vous projette loin du boss. Collez-vous à lui, une équipe de quatre à l'ouest, l'autre à l'est. On peut rester sur la bande dessinée. Schéma : les deux moitiés s'étendent au-delà du carré de la carte.", court: "Collés au boss, 4 à l'ouest, 4 à l'est"}
+
+  s-envol:
+    titre: "Deux joueurs par tour, quatre liens"
+    quand: "Météore du champion, deux fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Quatre tours, deux par moitié : deux joueurs dans chacune, sinon elle explose. Quatre joueurs reçoivent un lien vers un portail du bord, à étirer le plus possible. Sans lien : faites-vous projeter en longueur, sur votre moitié. Avec un lien qui part de votre côté : traversez vers l'autre moitié. Avec un lien qui part d'en face : restez sur la vôtre. Il doit rester quatre joueurs par moitié.", court: "2 par tour ; étirez votre lien"}
+
+  s-souffle:
+    titre: "Un rayon ou un lien, jamais les deux"
+    quand: "Juste après les tours, deux fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Souffle enflammé (Fire Breath) vise les quatre joueurs les plus proches du boss : ceux qui n'ont pas de lien se collent à lui, les autres restent plus loin jusqu'à ce que les marques soient posées. Trois cercles tombent ensuite sous chacun : posez-les en allant vers le nord ou le sud. À chaque bout de moitié, un joueur lié et un joueur marqué : le lié va au bord, le marqué plus à l'intérieur, à sa place fixe. Une bande frappe aussi la moitié de chaque plateforme, côté boss ou côté extérieur : tenez-vous sur l'autre.", court: "Sans lien : au boss. Lié : au bord"}
+
+  s-arcadion:
+    titre: "Le boss arrache une moitié du ring"
+    quand: "Après les deux séries de liens"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 21.6, y1: 14.5, x2: 21.6, y2: 85.5, largeur: 35.5}
+        - {forme: bande, x1: 50, y1: 14.5, x2: 50, y2: 85.5, largeur: 21.3}
+      fleches: [[34, 50, 72, 50]]
+    consignes:
+      tank: {long: "Météore imposant (Massive Meteor) d'abord : sur chaque moitié, les quatre joueurs partagent plusieurs coups. Écrasement de l'Arcadion (Arcadion Avalanche) : deux joueurs par tour, et tous atterrissent sur la moitié que le boss ne regarde pas. Il soulève ensuite l'autre et la rabat très vite sur vous. Elle penche : le côté sûr est celui où elle est la plus basse. Courez-y jusqu'au bord, puis revenez près du boss : la réparation du ring fait disparaître le bord extérieur. Schéma : le boss regarde l'ouest.", court: "Dans son dos, puis côté le plus bas"}
+      soin: {long: "Météore imposant (Massive Meteor) d'abord : sur chaque moitié, les quatre joueurs partagent plusieurs coups ; soignez entre chacun. Écrasement de l'Arcadion (Arcadion Avalanche) : deux joueurs par tour, et tous atterrissent sur la moitié que le boss ne regarde pas. Il soulève ensuite l'autre et la rabat très vite sur vous. Elle penche : le côté sûr est celui où elle est la plus basse. Courez-y jusqu'au bord, puis revenez près du boss : la réparation du ring fait disparaître le bord extérieur. Schéma : le boss regarde l'ouest.", court: "Dans son dos, puis côté le plus bas"}
+      dps: {long: "Météore imposant (Massive Meteor) d'abord : sur chaque moitié, les quatre joueurs partagent plusieurs coups. Écrasement de l'Arcadion (Arcadion Avalanche) : deux joueurs par tour, et tous atterrissent sur la moitié que le boss ne regarde pas. Il soulève ensuite l'autre et la rabat très vite sur vous. Elle penche : le côté sûr est celui où elle est la plus basse. Courez-y jusqu'au bord, puis revenez près du boss : la réparation du ring fait disparaître le bord extérieur. Schéma : le boss regarde l'ouest.", court: "Dans son dos, puis côté le plus bas"}
+
+  s-ruee:
+    titre: "Deux joueurs au bord, six au centre"
+    quand: "Après de nouveaux Courants de feu et Pluie orbitale"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Ruée de météores (Ecliptic Stampede) : restez sous le boss. Deux météores géants tombent dans deux coins opposés. Les six joueurs du centre posent ensemble six cercles : groupés sous le boss, puis vers le nord, puis dans le sens horaire.", court: "Sous le boss, 6 cercles ensemble"}
+      soin: {long: "Ruée de météores (Ecliptic Stampede) marque deux des joueurs les plus loin du boss : soigneurs et distance se tiennent donc loin de lui, les uns au nord, les autres au sud. Deux météores géants tombent dans deux coins opposés : fuyez-les. Marqué : posez vos flaques le long du bord nord ou sud, sans jamais remplir un coin, puis finissez vers l'intérieur. Pas marqué : rejoignez le groupe sous le boss et posez avec lui six cercles, vers le nord puis dans le sens horaire.", court: "Loin ; marqué : flaques hors des coins"}
+      dps: {long: "Ruée de météores (Ecliptic Stampede) marque deux des joueurs les plus loin du boss : les DPS à distance se tiennent loin de lui, avec les soigneurs, et le corps à corps reste dessous. Deux météores géants tombent dans deux coins opposés : fuyez-les. Marqué : posez vos flaques le long du bord nord ou sud, sans jamais remplir un coin, puis finissez vers l'intérieur. Pas marqué : restez groupés sous le boss et posez ensemble six cercles, vers le nord puis dans le sens horaire.", court: "Mêlée dessous, distance au loin"}
+
+  s-ruee-tours:
+    titre: "Quatre tours pour les six du centre"
+    quand: "Après le sixième cercle"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Quatre tours apparaissent en diagonale autour du boss : deux frappent très fort et sont pour les tanks, une chacun, avec une réduction de dégâts. L'un cherche la sienne dans le sens horaire, l'autre dans le sens inverse, chacun à partir d'un point convenu d'avance.", court: "Une tour de tank chacun"}
+      soin: {long: "Quatre tours apparaissent en diagonale autour du boss : deux sont pour les tanks, les deux autres demandent deux joueurs chacune, parmi ceux qui n'ont pas posé de flaques. Décidez d'avance qui cherche dans quel sens, et à partir d'où.", court: "Sans flaque : tour à 2 joueurs"}
+      dps: {long: "Quatre tours apparaissent en diagonale autour du boss : deux sont pour les tanks, les deux autres demandent deux joueurs chacune, parmi ceux qui n'ont pas posé de flaques. Décidez d'avance qui cherche dans quel sens, et à partir d'où.", court: "Sans flaque : tour à 2 joueurs"}
+
+  s-flammes:
+    titre: "Liens dans les coins, flammes au centre"
+    quand: "Juste après les tours"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Un joueur de chaque tour reçoit un lien : courez au bord opposé à votre portail, puis dans le coin, dans le sens horaire. Les quatre autres restent près du boss, qui lance des lignes à partager. Flammes tournoyante croisées (Four-way Fireball, orthographe du jeu) : quatre lignes, deux joueurs par ligne, en diagonale. Double spirale enflammée (Two-way Fireball) : deux lignes, quatre joueurs à l'est, quatre à l'ouest. Dans les deux cas, ceux qui n'avaient pas de lien se mettent devant ; les autres les rejoignent derrière, une fois leur lien parti.", court: "Lié : au coin. Sinon : près du boss"}
+
+  s-talon:
+    titre: "Trois tours à plusieurs coups"
+    quand: "À la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    schema:
+      surs: [{x: 50, y: 50, r: 7.1}]
+    consignes:
+      tank: {long: "Talon déchirant (Heartbreak Kick) : une tour au centre, trois fois, avec cinq, puis six, puis sept coups. Beaucoup de groupes la laissent aux tanks : invulnérabilité de l'un pour la première, de l'autre pour la deuxième, et toutes les réductions de dégâts pour la troisième. Une invulnérabilité ne couvre pas une tour entière à partir de la deuxième : prévoyez un relais. Décidez-le avant le combat.", court: "5, 6, 7 coups : plan décidé d'avance"}
+      soin: {long: "Talon déchirant (Heartbreak Kick) : une tour au centre, trois fois, avec cinq, puis six, puis sept coups. Selon le plan du groupe, les tanks la prennent seuls ou tout le monde y entre. Soignez entre chaque coup et gardez vos plus gros soins pour la troisième.", court: "5, 6, 7 coups : soignez entre chacun"}
+      dps: {long: "Talon déchirant (Heartbreak Kick) : une tour au centre, trois fois, avec cinq, puis six, puis sept coups. Selon le plan du groupe, les tanks la prennent seuls ou tout le monde y entre. Si vous avez une action qui réduit les dégâts du boss ou du groupe, gardez-la pour la troisième.", court: "5, 6, 7 coups : suivez le plan"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Après la troisième tour"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Ruine-cœur (Heartbreaker) met fin au combat : le boss doit être vaincu avant la fin de cette incantation, vers la onzième minute. L'Écho, un bonus de 17 % aux PV, aux dégâts et aux soins depuis le patch 7.58, actif dès le début du combat, rend cette limite plus facile à tenir.", court: "Boss vaincu avant Ruine-cœur"}
