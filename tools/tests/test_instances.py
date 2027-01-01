@@ -707,3 +707,81 @@ def test_assembler_equipes_dans_une_mission_a_une_equipe():
         "normal : la phase eruption parle d'équipes (A, B, C), mais la mission « le Cratère des Tisons » "
         "n'en a qu'une d'après le jeu",
     ]
+
+
+# --- noms qui dévoilent l'histoire
+
+def test_revelateur_admis():
+    f = fiche_valide()
+    f["titre_revelateur"] = True
+    f["difficultes"]["normal"]["boss"][0]["revelateur"] = True
+    assert erreurs(f) == []
+
+
+def test_titre_revelateur_pas_booleen():
+    f = fiche_valide(); f["titre_revelateur"] = "oui"
+    assert erreurs(f) == ["titre_revelateur doit être un booléen"]
+
+
+def test_boss_revelateur_pas_booleen():
+    f = fiche_valide(); f["difficultes"]["normal"]["boss"][0]["revelateur"] = 1
+    assert erreurs(f) == ["normal / boss ifrit : revelateur doit être un booléen"]
+
+
+def test_assembler_revelateur_absent():
+    inst, _ = assembler_trois()
+    assert inst["titre_revelateur"] is False
+    assert [b["revelateur"] for d in inst["difficultes"] for b in d["boss"]] == [False, False, False]
+
+
+def test_assembler_revelateur():
+    """Le titre et chaque boss se marquent séparément, difficulté par difficulté."""
+    f = fiche_trois()
+    f["titre_revelateur"] = True
+    f["difficultes"]["extreme"]["boss"][0]["revelateur"] = True
+    inst, _ = assembler_trois(f)
+    assert inst["titre_revelateur"] is True
+    assert [b["revelateur"] for d in inst["difficultes"] for b in d["boss"]] == [False, False, True]
+
+
+def test_assembler_nom_revelateur_en_abrege():
+    """Le site masque le nom entier : un texte qui n'en cite qu'un mot le laisserait lire, d'où un avertissement."""
+    f = fiche_valide()
+    boss = f["difficultes"]["normal"]["boss"][0]
+    boss["nom"] = {"fr": "reine Zoé Éternelle", "en": "Queen Zoe"}
+    f["phases"]["souffle"]["quand"] = "Quand Éternelle lève la main"
+    f["phases"]["clou"]["titre"] = "La reine Zoé Éternelle se relève"
+    args = dict(quete=lambda i: QUETE_66584, coche=lambda i: None, epopee=lambda c: None)
+    assert assembler(f, MISSIONS, **args)[1] == []
+    boss["revelateur"] = True
+    assert assembler(f, MISSIONS, **args)[1] == [
+        "phase souffle / quand : « Éternelle » vient d'un nom marqué révélateur et resterait lisible"]
+
+
+def test_assembler_titre_revelateur_en_abrege():
+    f = fiche_valide()
+    f["titre_revelateur"] = True
+    f["difficultes"]["normal"]["trajet"]["consignes"]["tank"] = "Entrez dans le Cratère."
+    avert = assembler(f, MISSIONS, quete=lambda i: QUETE_66584, coche=lambda i: None, epopee=lambda c: None)[1]
+    assert avert == ["normal / trajet / consignes / tank : « Cratère » vient d'un nom marqué révélateur et resterait lisible"]
+
+
+def test_boss_revelateur_sans_nom():
+    """« Le boss » (nom que le jeu masque déjà) n'a rien à masquer : le marquer masquerait le mot « boss » partout."""
+    f = fiche_valide()
+    boss = f["difficultes"]["normal"]["boss"][0]
+    boss.update(nom={"fr": "Le boss", "en": "Le boss"}, revelateur=True)
+    assert erreurs(f) == ["normal / boss ifrit : revelateur : « Le boss » n'est pas un nom à masquer"]
+    boss["revelateur"] = False
+    assert erreurs(f) == []
+
+
+def test_nom_revelateur_reconnu_comme_sur_le_site():
+    """Article contracté, apostrophe typographique, initiale minuscule : le site les masque, pas d'avertissement."""
+    f = fiche_valide()
+    f["titre_revelateur"] = True
+    f["difficultes"]["normal"]["boss"][0].update(nom={"fr": "Reine d'Or Zorgua", "en": "Nullchu"}, revelateur=True)
+    f["phases"]["souffle"]["quand"] = "Au fond du Cratère des Tisons, la reine d’Or Zorgua frappe"
+    f["phases"]["clou"]["quand"] = "Le nullchu arrive"
+    avert = assembler(f, MISSIONS, quete=lambda i: QUETE_66584, coche=lambda i: None, epopee=lambda c: None)[1]
+    assert avert == ["phase clou / quand : « nullchu » vient d'un nom marqué révélateur et resterait lisible"]

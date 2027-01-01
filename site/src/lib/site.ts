@@ -12,6 +12,7 @@ import equipement from '../data/equipement.json';
 import { rolesVisibles } from './equipement';
 import donneesInstances from '../data/instances.json';
 import { instancesVisibles, type Instance } from './instances';
+import { marques } from './noms';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -21,6 +22,9 @@ const instances = instancesVisibles(donneesInstances as unknown as Instance[], p
 
 export { meta, chapitres, parcours, jobs, vol, guides, collections, cesoir, equipement, instances };
 export type { Instance };
+
+/** Noms à masquer dans les pages : ceux que marquent les fiches construites (lib/noms.ts). */
+export const MARQUES = marques(instances, meta.extensions);
 
 /**
  * Vrai quand la construction doit aussi produire les rôles de la rubrique Équipement en brouillon

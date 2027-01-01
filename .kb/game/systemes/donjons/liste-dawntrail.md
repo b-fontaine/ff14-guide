@@ -11,7 +11,7 @@ fiabilite: O
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.dawntrail.carrefour", "game.systemes.donjons.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.dawntrail.carrefour", "game.systemes.donjons.carrefour", "game.instances.clyteum.carrefour", "game.instances.sillage-brumeux.carrefour"]
 ---
 
 Liste des donjons de Dawntrail (niveaux 91 à 100), au patch 7.58 ; niveau maximum du jeu : 100. Niveaux 91 à 99 : « gain de niveaux » ; niveau 100 : missions aléatoires « donjons supérieurs » (anciens donjons) et « expert » (les plus récents). Les noms marqués `SPOILER` révèlent l'intrigue.
@@ -38,5 +38,8 @@ Repères :
 - La composition des missions aléatoires expert et donjons supérieurs bouge à chaque patch : ici l'état lu sur le wiki (7.5x) ; vérifier dans l'Outil de mission `[?]`.
 - Les donjons experts demandent IL 735 (Le Sillage brumeux) et IL 750 (Le Clyteum) `[O]` ; la mission aléatoire « expert » exige IL moyen 750 `[O]`.
 - Evercold (8.0, 2027-02-23) ajoutera de nouveaux donjons et le niveau maximum montera : cette note sera à revoir `[R]`.
+
+Guide de combat sur le site : [[game.instances.clyteum.carrefour]] (Le Clyteum).
+Guide de combat sur le site : [[game.instances.sillage-brumeux.carrefour]].
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.dawntrail.carrefour]], [[game.systemes.donjons.carrefour]].

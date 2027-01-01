@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { cesoir, parcours, vol, meta, guides, u } from '../lib/site';
+import { cesoir, parcours, vol, meta, guides, u, MARQUES } from '../lib/site';
+import { marquesDeLaPage, neutraliser } from '../lib/noms';
 import { cibleDeblocage } from '../lib/ce-soir';
 
 // Tout est rendu ici : toutes les lignes possibles, toutes les étapes candidates. Le script masque et ordonne.
@@ -16,6 +17,15 @@ const lienDeblocage = (ouvre: string[]) => {
   if (!cible) return null;
   return cible.sorte === 'item' ? u(`parcours/#item-${cible.id.slice(2)}`) : u(`parcours/#cat-${cible.id}`);
 };
+
+// Le script lit les titres et les phrases dans cesoir.json : ceux qui citent un nom masqué lui sont donnés ici, neutres.
+const marquesIci = marquesDeLaPage(MARQUES, '/ce-soir/');
+const rdvNeutres = Object.fromEntries(
+  cesoir.rendez_vous
+    .map((r) => [r, { titre: neutraliser(r.titre, marquesIci), phrase: neutraliser(r.phrase, marquesIci) }] as const)
+    .filter(([r, n]) => n.titre !== r.titre || n.phrase !== r.phrase)
+    .map(([r, n]) => [r.id, n]),
+);
 
 const TUILES = [
   { id: 'niveau', titre: 'Monter en niveau', ids: uniques(cesoir.tuiles.niveau.paliers.flatMap((p) => p.etapes)), lien: 'parcours/', libelle: 'Tout le parcours' },
@@ -38,7 +48,7 @@ const zones = vol.map((z) => ({
 const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 ---
 <Base titre="Ce soir" page="ce-soir" description="Ce soir dans Final Fantasy XIV : ce qui revient chaque jour et chaque semaine, et ce qui fait avancer, à votre niveau.">
-  <div class="cs-page" data-cs-page>
+  <div class="cs-page" data-cs-page data-rdv-neutres={Object.keys(rdvNeutres).length ? JSON.stringify(rdvNeutres) : undefined}>
     <div class="cs-titre">
       <h1>Ce soir</h1>
       <span class="cs-date" data-date></span>
@@ -889,7 +899,9 @@ const fermer = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
   } from '../lib/ce-soir';
 
   const HORAIRES = cesoir.horaires as Horaires;
-  const RDV = cesoir.rendez_vous as RendezVous[];
+  // Noms qui dévoilent l'histoire : le texte neutre calculé à la construction remplace celui des données.
+  const NEUTRES = JSON.parse(document.querySelector<HTMLElement>('[data-cs-page]')!.dataset.rdvNeutres ?? '{}') as Record<string, Partial<RendezVous>>;
+  const RDV = (cesoir.rendez_vous as RendezVous[]).map((r) => ({ ...r, ...NEUTRES[r.id] }));
   const PAR_ID = new Map(RDV.map((r) => [r.id, r]));
   const { plafonds: PLAFONDS, paliers: PALIERS } = cesoir.tuiles.niveau;
   const CHAPITRES = new Map(chapitres.map((c) => [c.id, c]));
