@@ -91,14 +91,14 @@ Ennemis `[O]` : pylônes de feu, de glace et de foudre (12858 à 12860) ; sphèr
 
 ## worqor-lar-dor-normal
 
-Mission 832. CGW, Thonky, Icy Veins et les deux pages Game8 concordent.
+Mission 832. CGW, Thonky, Icy Veins et les deux pages Game8 concordent, sauf sur les points signalés.
 
 - Plateforme d'où l'on peut tomber, boss toujours au nord `[V]` (Icy Veins, CGW pour la chute ; Game8).
 - Trois gestes sans barre d'incantation, zone affichée tard `[V]` (CGW, Game8) : il tourne, rester au centre ; il lève les griffes, sortir du grand cercle de ciblage ; il ouvre le bec, coins nord-est et nord-ouest `[V]` (CGW, Thonky, Game8).
 - Un coup de ces gestes donne Début de commotion cérébrale ; deux, Commotion cérébrale, qui immobilise `[V]` (CGW, Icy Veins, Game8).
 - Serres de glace : un cercle sur chaque tank, puis des dégâts périodiques `[V]` (CGW, Thonky).
 - Désastre vivant : dégâts de groupe, puis sol de foudre ou de neige, dans un ordre variable `[V]` (Icy Veins, CGW, Game8 japonais).
-- Foudre : 12 cases, les quatre coins et les deux du milieu font flotter `[R]` (CGW ; mêmes cases dans BossMod et sur les schémas de Hector). Game8 japonais en compte cinq : écarté. Souffle du dragon : flotter `[V]`. Quatre plumes, chacune blesse le groupe `[V]` (CGW, Game8). Ensuite la foudre frappe ceux qui flottent et chaque plume explose `[V]` (CGW, Game8 japonais et anglais). Cinq cercles violets, une rangée libre `[V]` (CGW, Thonky, Game8).
+- Foudre : 12 cases, les quatre coins et les deux du milieu font flotter `[R]` (CGW ; mêmes cases dans BossMod et sur les schémas de Hector). Game8 japonais en compte cinq : écarté. Souffle du dragon : flotter `[V]`. Quatre plumes, chacune blesse le groupe `[V]` (CGW, Game8). Ensuite la foudre frappe ceux qui flottent et chaque plume explose `[V]` (CGW, Game8 japonais et anglais) ; Thonky écrit que des joueurs au hasard reçoivent un cercle, à ne pas superposer, sans flotter. Cinq cercles violets, une rangée libre `[V]` (CGW, Thonky, Game8).
 - Neige : avalanche en biais, annoncée par des flèches `[V]` ; repousse `[R]` (CGW). Poussière glaçante : bouger deux ou trois secondes `[V]` (deux pour CGW, trois pour Game8 japonais). Libérer les joueurs gelés `[V]` (Icy Veins, Game8). Deux sphères à huit lignes, ensemble `[V]` ; s'éloigner un peu `[R]` (Game8).
 - Plongeon calamiteux : tour à deux tanks, poussée depuis le nord, cercles au fond `[V]` (CGW, Thonky, Game8). La tour se résout avant la poussée `[V]` (CGW, Game8 japonais). Poussée annulable `[V]` (CGW, Game8). Le nombre de cercles n'est donné qu'en extrême : la fiche dit « des cercles ».
 - Trois pylônes à détruire avant 100, cônes alternés, ligne à partager `[V]` (CGW, Thonky, Icy Veins, Game8). Puis Désastre du Tural, trois coups `[V]`, avec le temps de soigner entre eux `[R]` (Game8 japonais).
@@ -110,22 +110,25 @@ Mission 832. CGW, Thonky, Icy Veins et les deux pages Game8 concordent.
 Mission 833. Icy Veins, WTFDIG (Hector) et MmoGah (Mrhappy) écrivent séparément ; CGW décrit les attaques ; BossMod donne l'ordre.
 
 - Deux groupes de quatre, paires d'un DPS et d'un tank ou soigneur `[V]` (Icy Veins, MmoGah, WTFDIG).
-- Stalactopointe : dix tracés, blocs de glace qui explosent dans l'ordre `[V]` (CGW, Icy Veins). Départ contre le mur du côté du deuxième tracé, traversée après deux coups `[V]` (WTFDIG, MmoGah). Icy Veins décrit le trajet autrement (suivre les courbes depuis le bord où elles commencent) `[?]` : la fiche suit les deux autres.
+- Stalactopointe : des tracés en série, blocs de glace qui explosent dans l'ordre `[V]` (CGW, Icy Veins) ; dix tracés `[V]` (CGW, BossMod). Départ contre le mur du côté où va le deuxième tracé, traversée après deux coups `[V]` (WTFDIG, MmoGah). Icy Veins décrit le trajet autrement (suivre les courbes depuis le bord où elles commencent) `[?]` : la fiche suit les deux autres.
 - Flammes toujours en premier ; neige ou foudre ensuite, ordre variable `[V]` (Icy Veins, MmoGah, BossMod).
 - Volcan, puis petits cercles, deux séries `[V]` (Icy Veins, MmoGah, WTFDIG). Geste puis partage par deux `[V]`. Petite catastrophe de glace par moitié du groupe, bouger environ deux secondes `[V]` (CGW, Icy Veins, WTFDIG).
 - Feu de montagne : six coups, tour pour un tank, cône sûr derrière lui à l'opposé du boss `[V]` (CGW, Icy Veins, MmoGah, WTFDIG). Alterner `[V]`. Icy Veins permet trois coups sous invulnérabilité, WTFDIG dit que les dégâts périodiques durent plus longtemps qu'elle `[?]` : la fiche ne la conseille pas.
 - Trois partages à quatre avec flaques `[V]` ; sens de la marche : du fond vers le boss pour Icy Veins et WTFDIG `[V]`, l'inverse pour MmoGah.
 - Catastrophe de foudre : un cercle sur chacun `[V]`.
-- Pylônes : côtés d'abord, puis milieu ; lignes sur les deux tanks ou les deux soigneurs à tour de rôle, le plus proche du boss prend le plus `[V]` (Icy Veins, MmoGah). Les dégâts du boss montent à chaque cri `[V]` (CGW, Icy Veins, MmoGah).
-- Neige : tanks dans les coins du côté du boss, soigneurs et DPS au fond, à trois `[V]` (Icy Veins, MmoGah, WTFDIG). Avalanche avec un geste `[V]`. Cinq sphères, deux abris possibles près du boss, à l'opposé de la sphère la plus au nord `[V]` (Icy Veins et MmoGah pour les deux places, WTFDIG pour la règle). Stalactopointe avec avalanche `[V]`. Geste, sphères, avalanche, Poussière glaçante, éclairs `[V]` (MmoGah, BossMod ; Icy Veins sans détail). Serres de glace sur les deux premiers de la liste d'hostilité `[V]` (CGW, WTFDIG).
+- Pylônes : côtés d'abord, puis milieu ; lignes sur les deux tanks ou les deux soigneurs à tour de rôle, le plus proche du boss prend le plus `[V]` (Icy Veins, MmoGah). Au milieu, les deux groupes restent séparés `[R]` (MmoGah) ; le coup rend vulnérable à la magie `[R]` (Icy Veins). Les dégâts du boss montent à chaque cri `[V]` (CGW, Icy Veins, MmoGah).
+- Neige : tanks dans les coins du côté du boss, soigneurs et DPS au fond, à trois `[V]` (Icy Veins, MmoGah, WTFDIG). Avalanche avec un geste `[V]`. Cinq sphères, deux abris possibles près du boss, à l'opposé de la sphère la plus au nord `[V]` (Icy Veins et MmoGah pour les deux places, WTFDIG pour la règle). Stalactopointe avec avalanche `[V]`. Geste, sphères, avalanche, Poussière glaçante, éclairs `[V]` (Icy Veins, MmoGah, BossMod). Serres de glace sur les deux premiers de la liste d'hostilité `[V]` (CGW, WTFDIG).
 - Foudre : partage à quatre ; ne pas flotter pour Icy Veins, tous au même niveau pour WTFDIG `[?]` : rester au sol satisfait les deux. Six plumes dont le choc dépend de la distance, première à l'est ou à l'ouest, tourner, détruire la première `[V]` (Icy Veins, MmoGah, WTFDIG). Foudre au sol, glace en l'air, puis l'inverse `[V]`. Flotter pendant Éclairs de foudre catastrophiques tue `[R]` (MmoGah). Geste puis un cercle sous chacun `[V]`. Cinq lignes et Souffle du dragon `[V]`.
 - Plongeon calamiteux : tour à deux tanks, trois cercles au fond `[V]` (CGW, schéma de Hector) ; annuler la poussée `[V]` (WTFDIG, Icy Veins, MmoGah).
-- Fin : Rage déployée, Feu de montagne, Désastre du Tural fatal au troisième coup `[V]` (Icy Veins, MmoGah, CGW, WTFDIG, BossMod).
+- Fin : Rage déployée, Feu de montagne, Désastre du Tural fatal au troisième coup `[V]` (Icy Veins, BossMod ; CGW et WTFDIG pour le troisième coup). MmoGah place Désastre du Tural avant Feu de montagne `[?]`.
 
 ## worqor-lar-dor-schemas
 
 - Carte `[O]` : `y6fa/00`, SizeFactor 400, la même pour les deux territoires (1195 et 1196). L'arène y est un rectangle centré (50 %, 50 %) de 7,8 % sur 5,9 % de l'image, soit 40 sur 30 unités (mesuré sur l'image ; même taille dans BossMod).
 - Tailles des attaques : feuille Action. Le sens de ses champs CastType, EffectRange et Omen n'est documenté par aucune source lue `[?]` ; les formes concordent avec les guides.
-- Points d'origine du demi-cercle et du cône, places des pylônes, des tanks, des paires, des flaques, des dalles vertes et des cinq sphères : relevés à l'œil sur les schémas de Hector et ramenés à l'échelle `[?]`. Le motif des cinq sphères a été vérifié par le calcul : l'abri est hors de toutes les lignes.
+- Points d'origine du demi-cercle et du cône, places des pylônes, des tanks, des paires, des flaques, des dalles vertes et des cinq sphères : relevés à l'œil sur les schémas de Hector et ramenés à l'échelle `[?]`. Le motif des cinq sphères a été vérifié par le calcul : l'abri est hors de toutes les lignes, avec une marge d'une unité seulement.
 - En normal, la place des quatre plumes, des deux sphères, des cercles du fond et de la rangée libre est un exemple `[?]` ; les cercles du fond reprennent le schéma de l'extrême.
 - L'avalanche couvre une moitié de l'arène, coupée selon une diagonale du nord-ouest au sud-est, côté nord-est ou sud-ouest (BossMod, schéma de Hector) `[R]`.
+- Cônes des pylônes : ouverture de 20° `[O]`, orientation relevée sur le schéma de Hector, qui coupe l'arène en dix bandes d'environ 18° `[?]`. La fiche dessine des cônes de 18°.
+- Poussée de Plongeon calamiteux : 21 unités en normal, 25 en extrême `[R]` (BossMod).
+- Bec ouvert pendant une avalanche : la limite de l'avalanche passe par le coin nord-ouest ; rester en retrait contre le bord est une déduction du calcul `[?]`.
