@@ -6,9 +6,13 @@ import Schema from '../../components/Schema.astro';
 import Deblocage from '../../components/Deblocage.astro';
 import CarteDonjon from '../../components/CarteDonjon.astro';
 import ConsignesEquipes from '../../components/ConsignesEquipes.astro';
-import { instances, u, cartePrete, urlSalle, LIBELLE_FIAB, type Instance } from '../../lib/site';
+import NomCache from '../../components/NomCache.astro';
+import BoutonNoms from '../../components/BoutonNoms.astro';
+import { MARQUES, instances, u, cartePrete, urlSalle, LIBELLE_FIAB, type Instance } from '../../lib/site';
 import { LIBELLE_DIFFICULTE, LIBELLE_TYPE, effectif, libelleOnglet, majuscule, nomAnglais, textesSalle, type Boss, type Difficulte, type PhaseInstance } from '../../lib/instances';
 import { EQUIPES } from '../../lib/schema';
+import { chapitreRevelateur, libelleBoss, libelleTitre, neutraliser, nombreDeNoms } from '../../lib/noms';
+import { libelleChapitre } from '../../lib/chapitres';
 
 export function getStaticPaths() {
   return instances.map((instance) => ({ params: { slug: instance.slug }, props: { instance } }));
@@ -23,6 +27,11 @@ const ROLES = [
 const premiere = instance.difficultes[0];
 const nom = majuscule(instance.nom.fr);
 const nomEn = nomAnglais(instance.nom);
+// Noms qui dévoilent l'histoire (lib/noms.ts) : le titre et les boss marqués sont servis masqués.
+const cache = { slug: instance.slug, ch: chapitreRevelateur(instance) };
+const nbNoms = nombreDeNoms(instance);
+const titreNeutre = instance.titre_revelateur ? libelleTitre(instance) : null;
+const titre = titreNeutre ?? nom;
 // Des difficultés qui ne portent pas le même nom : le titre suit la difficulté affichée (CSS pour le h1, script pour l'onglet).
 const titres = new Set(instance.difficultes.map((d) => d.nom.fr)).size > 1
   ? Object.fromEntries(instance.difficultes.map((d) => [d.cle, majuscule(d.nom.fr)]))
@@ -43,30 +52,45 @@ const numeroter = (b: Boss) => {
 };
 // Onglets de la vue Rappel : la carte s'il y a un trajet, puis une partie de boss (ou de passage) par onglet.
 const onglets = (d: Difficulte) => [
-  ...(d.trajet ? [{ cle: 'carte', libelle: 'Carte', boss: null, partie: null }] : []),
+  ...(d.trajet ? [{ cle: 'carte', libelle: 'Carte', neutre: null, boss: null, partie: null }] : []),
   ...d.boss.flatMap((b, i) =>
-    numeroter(b).map((p, k) => ({
-      cle: `b${i}-${k}`,
-      libelle: libelleOnglet({ rang: i + 1, partie: k, parties: b.parties.length, nom: b.nom.fr, titre: p.titre }),
-      boss: b,
-      partie: p,
-    })),
+    numeroter(b).map((p, k) => {
+      const libelle = (nom: string) => libelleOnglet({ rang: i + 1, partie: k, parties: b.parties.length, nom, titre: p.titre });
+      return {
+        cle: `b${i}-${k}`,
+        libelle: libelle(b.nom.fr),
+        // Une partie au-delà de la première ne porte que son titre : rien à masquer.
+        neutre: b.revelateur && libelle(b.nom.fr) !== libelle('') ? libelle(libelleBoss(d.boss, i)) : null,
+        boss: b,
+        partie: p,
+      };
+    }),
   ),
 ];
+// Le titre d'une vignette est une boîte flexible : un nom masqué au milieu la couperait en colonnes sans enveloppe.
+const citeUnNom = (texte: string) => neutraliser(texte, MARQUES) !== texte;
 const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.titre} » : ${ph.quand}`;
 ---
-<Base titre={nom} page="instances" brouillon={instance.brouillon} description={`${nom} : comment le débloquer et que faire à chaque phase, selon votre rôle.`}>
-  <div class="instance" data-instance data-difficultes={instance.difficultes.map((d) => d.cle).join(',')} data-d={premiere.cle} data-vue="lire" data-titres={titres ? JSON.stringify(titres) : undefined}>
+<Base titre={titre} page="instances" brouillon={instance.brouillon} description={`${titre} : comment le débloquer et que faire à chaque phase, selon votre rôle.`}>
+  <div class="instance" data-instance data-difficultes={instance.difficultes.map((d) => d.cle).join(',')} data-d={premiere.cle} data-vue="lire" data-titres={titres && !titreNeutre ? JSON.stringify(titres) : undefined} {...(titreNeutre ? { 'data-nom': cache.slug, 'data-nom-ch': cache.ch, 'data-titre-neutre': titreNeutre, 'data-noms-reels': JSON.stringify(titres ?? { [premiere.cle]: nom }) } : {})}>
     <nav class="fil" aria-label="Fil d'Ariane">
       <ol role="list">
         <li><a href={u('instances/')}>Donjons, raids et défis</a></li>
-        <li aria-current="page">{nom}</li>
+        <li aria-current="page">{titreNeutre ? <NomCache {...cache} neutre={titreNeutre}>{nom}</NomCache> : nom}</li>
       </ol>
     </nav>
 
     <header class="tete-page instance-tete">
       <p class="surtitre">{LIBELLE_TYPE[instance.type]} · {instance.extension}</p>
-      {titres ? (
+      {titreNeutre ? (
+        <h1>
+          <NomCache {...cache} neutre={titreNeutre}>
+            {titres ? instance.difficultes.map((d) => (
+              <span data-d-titre={d.cle}>{majuscule(d.nom.fr)}{' '}{nomAnglais(d.nom) && <span class="instance-en" lang="en">{nomAnglais(d.nom)}</span>}</span>
+            )) : <>{nom}{' '}{nomEn && <span class="instance-en" lang="en">{nomEn}</span>}</>}
+          </NomCache>
+        </h1>
+      ) : titres ? (
         <h1>
           {instance.difficultes.map((d) => (
             <span data-d-titre={d.cle}>{majuscule(d.nom.fr)} {nomAnglais(d.nom) && <span class="instance-en" lang="en">{nomAnglais(d.nom)}</span>}</span>
@@ -74,6 +98,9 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
         </h1>
       ) : (
         <h1>{nom} {nomEn && <span class="instance-en" lang="en">{nomEn}</span>}</h1>
+      )}
+      {titreNeutre && (
+        <p class="nom-note">Ce nom dévoile l'histoire{cache.ch > 0 && ` (épopée : ${libelleChapitre(cache.ch)})`}. <BoutonNoms {...cache} nombre={nbNoms} /></p>
       )}
       {instance.difficultes.map((d) => (
         <ul class="instance-faits" role="list" data-d-faits={d.cle}>
@@ -104,6 +131,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
           ))}
         </div>
       )}
+      {nbNoms > 0 && <div class="instance-groupe nom-reglage"><BoutonNoms {...cache} nombre={nbNoms} /></div>}
     </div>
 
     {instance.difficultes.map((d) => (
@@ -144,8 +172,13 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
               <section class="instance-bloc instance-boss" aria-labelledby={`${d.cle}-boss-${i}`}>
                 <h2 id={`${d.cle}-boss-${i}`}>
                   <span class="instance-num">{i + 1}</span>
-                  {majuscule(b.nom.fr)} {nomAnglais(b.nom) && <span class="instance-en" lang="en">{nomAnglais(b.nom)}</span>}{b.passage && ' '}{b.passage && <span class="instance-passage">Passage sans boss</span>}
+                  {b.revelateur ? (
+                    <NomCache {...cache} neutre={`${libelleBoss(d.boss, i)} (nom masqué)`}>{majuscule(b.nom.fr)}{' '}{nomAnglais(b.nom) && <span class="instance-en" lang="en">{nomAnglais(b.nom)}</span>}</NomCache>
+                  ) : (
+                    <>{majuscule(b.nom.fr)} {nomAnglais(b.nom) && <span class="instance-en" lang="en">{nomAnglais(b.nom)}</span>}</>
+                  )}{b.passage && ' '}{b.passage && <span class="instance-passage">Passage sans boss</span>}
                 </h2>
+                {b.revelateur && <p class="nom-note"><BoutonNoms {...cache} nombre={nbNoms} /></p>}
                 {salle && (
                   <div class="instance-salle">
                     <img src={salle} alt={textes.alt} width="256" height="256" loading="lazy" />
@@ -212,7 +245,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
               <>
                 <div class="instance-onglets" role="tablist" aria-label={d.boss.some((b) => b.passage) ? 'Boss, passages et parties' : 'Boss et parties'}>
                   {liste.map((o, k) => (
-                    <button type="button" role="tab" id={`${d.cle}-onglet-${o.cle}`} aria-controls={`${d.cle}-panneau-${o.cle}`} aria-selected={k === actif ? 'true' : 'false'} tabindex={k === actif ? 0 : -1}>{o.libelle}</button>
+                    <button type="button" role="tab" id={`${d.cle}-onglet-${o.cle}`} aria-controls={`${d.cle}-panneau-${o.cle}`} aria-selected={k === actif ? 'true' : 'false'} tabindex={k === actif ? 0 : -1}>{o.neutre ? <NomCache {...cache} neutre={o.neutre}>{o.libelle}</NomCache> : o.libelle}</button>
                   ))}
                 </div>
                 {liste.map((o, k) => {
@@ -234,7 +267,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
                           {o.partie.phases.map(({ ph, n }) => (
                             <div class:list={['boite', 'instance-vignette', { 'instance-vignette--propre': ph.propre, 'instance-vignette--sans-schema': !ph.schema }]}>
                               <h3>
-                                <span class="instance-num">{n}</span>{ph.titre}
+                                <span class="instance-num">{n}</span>{citeUnNom(ph.titre) ? <span>{ph.titre}</span> : ph.titre}
                                 {ph.propre && <span class="visuellement-cache"> (propre à cette difficulté)</span>}
                               </h3>
                               {ph.schema && (
@@ -285,6 +318,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
 <script>
   import '../../scripts/instance';
   import { ajuster } from '../../lib/ajuste';
+  import { EVT_NOMS } from '../../lib/noms';
 
   // Vue Rappel sur grand écran : les vignettes se dimensionnent sur la hauteur disponible, le texte suit --z.
   const GRAND = matchMedia('(min-width: 1200px)');
@@ -333,6 +367,7 @@ const altSchema = (ph: PhaseInstance) => `Schéma indicatif de la phase « ${ph.
     // Le rôle change la consigne courte de chaque vignette, donc la place du texte.
     observateur.observe(document.documentElement, { attributes: true, attributeFilter: ['data-role-choisi'] });
     addEventListener('resize', planifier);
+    addEventListener(EVT_NOMS, planifier);
     document.fonts?.ready.then(ajusterTout);
   }
 </script>

@@ -1,0 +1,12 @@
+---
+// « Afficher le nom » / « Masquer le nom » pour toute une fiche. Caché sans script, qui en tient aussi le libellé.
+import { libelleBascule } from '../lib/noms';
+interface Props {
+  slug: string;
+  ch: number;
+  /** Nombre de noms que la fiche masque. */
+  nombre: number;
+}
+const { slug, ch, nombre } = Astro.props;
+---
+<button type="button" class="bouton-discret nom-bascule" data-nom-bascule data-nom={slug} data-nom-ch={ch} data-nom-pluriel={nombre > 1 ? '' : undefined} hidden>{libelleBascule(false, nombre > 1)}</button>

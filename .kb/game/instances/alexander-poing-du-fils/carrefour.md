@@ -27,7 +27,7 @@ On affronte deux fausts puis l'hummelfaust (*Hummelfaust*), et enfin Ratfinx le 
 - Flaque violette : tout le monde devient oiseau quand Ratfinx lance Contraction musculaire (*Boost*) `[V]`.
 - Au quatrième cumul de Traumatisme (*Headache*), l'autre tank reprend le boss `[V]`.
 
-Le guide du raid (déblocage, trajet, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/alexander-poing-du-fils.yaml` et publiée sur la page `/instances/alexander-poing-du-fils/` une fois relue. Les faits et leurs sources sont dans `sources/game/instances-alexander-poing-du-fils.md` ; la plupart des guides lus datent de 2016, et aucune note officielle lue n'annonce de refonte.
+Le guide du raid (déblocage, trajet, phases, consignes par rôle) est une fiche du site, rédigée dans `tools/instances/alexander-poing-du-fils.yaml` et publiée sur la page `/instances/alexander-poing-du-fils/`. Les faits et leurs sources sont dans `sources/game/instances-alexander-poing-du-fils.md` ; la plupart des guides lus datent de 2016, et aucune note officielle lue n'annonce de refonte.
 
 Voir aussi :
 
