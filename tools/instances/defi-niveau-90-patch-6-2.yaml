@@ -1,0 +1,541 @@
+# La Toison des tempêtes (Storm's Crown) : défi de l'épopée d'Endwalker au patch 6.2, et sa version extrême.
+# Sources : sources/game/instances-defi-niveau-90-patch-6-2.md.
+# SPOILER : la fiche ne nomme pas le boss et ne dit rien de l'histoire (voir #defi-niveau-90-patch-6-2-spoiler).
+# nom.en répète nom.fr pour cette raison. Les attaques dont le nom décrit le boss sont racontées sans être citées,
+# ou données dans la seule langue qui ne dit rien. Les noms sont dans le fichier de sources.
+# Schémas indicatifs, à l'échelle : l'arène est un disque de 20 unités du jeu de rayon, soit 48,8 dans le recadrage ;
+# une unité vaut 2,44. En deuxième partie, le bord dangereux commence à 15 unités (36,6).
+brouillon: true
+slug: defi-niveau-90-patch-6-2
+titre_revelateur: true
+type: defi
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 870
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : la mission s'ouvre au niveau 90, pendant les quêtes ajoutées par la mise à jour 6.2. La quête n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-acces"
+      - texte: "Il faut un niveau d'objet moyen de 585 ou plus. Au-dessus de 660, votre équipement est ramené à 660. Le défi se joue à 8 : le jeu n'y propose pas de Renforts (Duty Support). Il fait aussi partie de la mission aléatoire « défis »."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-acces"
+      - texte: "Pas de panique si le groupe échoue : après un échec survenu au bout de 3 minutes ou plus, tout le monde revient plus fort de 10 %, jusqu'à 50 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : l'épée"
+            phases: [normal-ligne, normal-anneau, normal-eventail, normal-tanks, normal-liens, normal-serres, normal-transition]
+          - titre: "Deuxième partie : tout va plus vite"
+            phases: [normal-ruee, normal-spirales, normal-rocher, normal-poings, normal-opposes, normal-tornades]
+          - titre: "Fin du combat : tout se mélange"
+            phases: [normal-coups, normal-liens-recul, normal-recul, normal-liens-tornades]
+
+  extreme:
+    mission: 871
+    deblocage:
+      - texte: "Suivez l'épopée d'Endwalker (l'histoire principale) jusqu'à la fin de la quête qui ouvre aussi la version normale, au niveau 90. Elle n'est pas nommée ici, pour ne rien dévoiler."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-acces"
+      - {quete: 69707}
+      - texte: "Reparlez ensuite au ménestrel errant (the Wandering Minstrel), à Vieille Sharlayan : il ouvre l'extrême, sans autre quête. Il faut un niveau d'objet moyen de 600 ou plus ; au-dessus de 660, votre équipement est ramené à 660."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-acces"
+      - texte: "C'est un combat difficile, à préparer avec un groupe organisé : il demande d'esquiver vite et de connaître sa place. Avant de commencer, donnez à chacun une place fixe autour du boss (tanks au nord et au sud, soigneurs à l'est et à l'ouest, DPS dans les diagonales), un groupe de quatre (un tank, un soigneur, deux DPS) et un partenaire : chaque DPS prend le tank ou le soigneur qui le suit dans le sens des aiguilles d'une montre."
+        fiab: V
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+      - texte: "Après un échec survenu au bout de 3 minutes ou plus, le groupe revient plus fort de 5 %, jusqu'à 25 % (effet Écho, Echo)."
+        fiab: O
+        source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-acces"
+    boss:
+      - id: boss
+        nom: {fr: "Le boss", en: "Le boss"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Première partie : l'épée"
+            phases: [extreme-epee, extreme-suite, extreme-echange, extreme-liens, extreme-transition]
+          - titre: "Deuxième partie : les poings"
+            phases: [extreme-ruee, extreme-rochers, extreme-paires, extreme-poings, extreme-recul, extreme-liens-tornades]
+          - titre: "Troisième partie : l'épée, par deux"
+            phases: [extreme-duos, extreme-duos-partage]
+          - titre: "Quatrième partie : les poings, puis la fin"
+            phases: [extreme-centre, extreme-recul-ecartes, extreme-melange, extreme-fin]
+
+phases:
+  # --- version normale
+  normal-ligne:
+    titre: "Fuyez la flèche ; lames en l'air : sur le côté"
+    quand: "Au début du combat, l'une des deux versions du lancer"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 1.2, x2: 50, y2: 98.8, largeur: 29.3}
+        - {forme: cercle, x: 98.8, y: 50, r: 48.8}
+      fleches: [[62, 50, 90, 50]]
+      surs: [{x: 22, y: 50, r: 9}]
+    consignes:
+      tous: {long: "Le boss s'apprête à lancer son épée : une flèche courbe part de lui vers un bord de l'arène. L'épée va tomber là, et un cercle immense y explosera. Allez du côté opposé. Regardez aussi les lames rouges. Si elles passent en arc au-dessus de lui, comme ici, il frappe une large ligne devant et derrière lui : restez sur son flanc, hors de cette ligne. Le schéma met la flèche à l'est, en exemple.", court: "Loin de la flèche, sur son flanc"}
+
+  normal-anneau:
+    titre: "Lames tout autour de lui : collez-vous à lui"
+    quand: "L'autre version du lancer, dans un ordre variable"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 14.6, r_ext: 48.8}
+        - {forme: cercle, x: 98.8, y: 50, r: 48.8}
+      fleches: [[66, 50, 90, 50]]
+      surs: [{x: 41, y: 50, r: 5}]
+    consignes:
+      tous: {long: "Même attaque, mais les lames rouges tournent en cercle autour du boss. Toute l'arène est frappée, sauf ses pieds. Entrez dans le cercle dessiné au sol sous lui, et tenez-vous du côté opposé à la flèche, car le grand cercle explose toujours à l'endroit où elle pointe.", court: "Sous lui, à l'opposé de la flèche"}
+
+  normal-eventail:
+    titre: "Courez au mur, à côté de l'épée"
+    quand: "Juste après chaque lancer d'épée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 1.2, angle: 180, ouverture: 120, rayon: 97.6}
+      objets: [{x: 50, y: 6, etiquette: "épée"}]
+      surs: [{x: 27, y: 10.8, r: 3}, {x: 73, y: 10.8, r: 3}]
+    consignes:
+      tous: {long: "Un lien relie le boss à son épée, plantée près du mur. Il va sauter dessus, se retourner et balayer presque toute l'arène. Courez jusqu'au mur et placez-vous à gauche ou à droite de l'épée : ce sont les deux seuls endroits sûrs. Les fois suivantes, des joueurs portent en plus un cercle : répartissez-vous des deux côtés pour ne pas vous toucher. Un guide signale parfois deux partages à la place : serrez-vous alors autour des joueurs marqués.", court: "Au mur, à gauche ou à droite de l'épée"}
+
+  normal-tanks:
+    titre: "Un gros coup que les deux tanks partagent"
+    quand: "Entre deux lancers d'épée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 30, r: 12.2}
+      roles: {tank: [[47, 30], [53, 30]], soin: [[43, 70], [57, 70]], dps: [[43, 62], [57, 62], [46, 77], [54, 77]]}
+    consignes:
+      tank: {long: "Méga Vent du néant (Void Aero III) vise l'un de vous deux, dans un cercle. C'est un coup à partager entre tanks : mettez-vous l'un sur l'autre, à l'écart du groupe, et réduisez les dégâts.", court: "Les deux tanks ensemble, à l'écart"}
+      soin: {long: "Méga Vent du néant (Void Aero III) vise un tank, dans un cercle que les deux tanks partagent. Restez loin d'eux, ce coup vous tuerait sans doute, et soignez-les aussitôt après.", court: "Loin des tanks ; soignez-les"}
+      dps: {long: "Méga Vent du néant (Void Aero III) vise un tank, dans un cercle que les deux tanks partagent. N'entrez pas dedans, même si la marque ressemble à un partage de groupe : ce coup vous tuerait sans doute.", court: "N'entrez pas dans leur cercle"}
+
+  normal-liens:
+    titre: "Attaché : restez dans le cercle vert"
+    quand: "Après deux lancers d'épée, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 50, y: 20.7, r: 19.5}, {x: 79.3, y: 50, r: 19.5}, {x: 50, y: 79.3, r: 19.5}, {x: 20.7, y: 50, r: 19.5}]
+      objets: [{x: 50, y: 20.7, etiquette: "2"}, {x: 79.3, y: 50, etiquette: "2"}, {x: 50, y: 79.3, etiquette: "2"}, {x: 20.7, y: 50, etiquette: "2"}]
+    consignes:
+      tous: {long: "Emmêlement railleur (Teasing Tangles) : quatre cercles explosent au nord, à l'est, au sud et à l'ouest, sortez-en. Chacun est ensuite attaché dans l'un d'eux, à deux par cercle, et marche au ralenti. Ne franchissez jamais le bord vert : vous seriez ramené au milieu de votre cercle et blessé pendant un moment. Brise secrète (Secret Breeze) lance alors deux séries d'éventails. Placez-vous entre ceux de la première, puis glissez à l'endroit qu'ils viennent de frapper. Si un cercle apparaît sous vos pieds (Vent du néant, Void Aero), sortez-en, toujours sans quitter le vert. Le schéma montre les quatre cercles, pas les éventails.", court: "Dans le vert ; entre les éventails"}
+
+  normal-serres:
+    titre: "Tous ensemble, puis soignez"
+    quand: "Une fois détachés"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    consignes:
+      tank: {long: "Nœud fatal (Deadly Twist) marque un joueur pris au hasard : serrez-vous tous sur lui pour diviser les dégâts. Giga Vent du néant (Void Aero IV), qui revient souvent, blesse tout le groupe sans qu'on puisse l'éviter. Si des cercles apparaissent sous vos pieds (Vent du néant, Void Aero), sortez-en.", court: "Tous sur le joueur marqué"}
+      soin: {long: "Nœud fatal (Deadly Twist) marque un joueur pris au hasard : serrez-vous tous sur lui pour diviser les dégâts. Giga Vent du néant (Void Aero IV), qui revient souvent, blesse tout le groupe sans qu'on puisse l'éviter : soignez tout le monde. Si des cercles apparaissent sous vos pieds (Vent du néant, Void Aero), sortez-en.", court: "Tous sur le marqué ; soin de groupe"}
+      dps: {long: "Nœud fatal (Deadly Twist) marque un joueur pris au hasard : serrez-vous tous sur lui pour diviser les dégâts. Giga Vent du néant (Void Aero IV), qui revient souvent, blesse tout le groupe sans qu'on puisse l'éviter. Si des cercles apparaissent sous vos pieds (Vent du néant, Void Aero), sortez-en.", court: "Tous sur le joueur marqué"}
+
+  normal-transition:
+    titre: "Loin du centre, puis une énorme attaque"
+    quand: "À la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    consignes:
+      tank: {long: "Le boss revient au milieu et prépare Boucle de fer : sortez du cercle sous lui, puis tout le monde est repoussé et assommé. Une scène suit, puis Catabase (Catabasis), l'attaque la plus forte du combat : lancez une protection de groupe. Un guide conseille même la transcendance du tank (limit break) s'il ne reste aucune protection.", court: "Protection de groupe avant Catabase"}
+      soin: {long: "Le boss revient au milieu et prépare Boucle de fer : sortez du cercle sous lui, puis tout le monde est repoussé et assommé. Remontez les PV. Une scène suit, puis Catabase (Catabasis), l'attaque la plus forte du combat : posez vos boucliers et protections avant, soignez fort après.", court: "Boucliers avant Catabase, soins après"}
+      dps: {long: "Le boss revient au milieu et prépare Boucle de fer : sortez du cercle sous lui, puis tout le monde est repoussé et assommé. Une scène suit, puis Catabase (Catabasis), l'attaque la plus forte du combat. Rien à éviter : si votre job peut réduire les dégâts du groupe, faites-le maintenant.", court: "Hors du centre ; aidez à protéger"}
+
+  normal-ruee:
+    titre: "Le bord devient dangereux ; un pas de côté"
+    quand: "Au début de la deuxième partie, puis sans cesse"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+        - {forme: bande, x1: 50, y1: 50, x2: 76, y2: 24, largeur: 9.8}
+      fleches: [[63, 37, 74, 46]]
+    consignes:
+      tous: {long: "Un anneau de vent entoure désormais l'arène : le toucher blesse et laisse une brûlure pendant 12 secondes. Le terrain est donc plus petit jusqu'à la fin. Le boss fonce ensuite sur des joueurs l'un après l'autre (Ruée brutale, Brutal Rush), et chaque charge est suivie, une seconde plus tard, d'une ligne étroite (Rafale brutale, Brutal Gust). Dès qu'il vous touche, faites un pas de côté. Écartez-vous un peu les uns des autres pour ne pas tous prendre la même ligne.", court: "Touché ? Un pas de côté. Évitez le bord"}
+
+  normal-spirales:
+    titre: "Spirales, doubles, puis spirales encore"
+    quand: "Dans la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+    consignes:
+      tous: {long: "Un cercle rouge se dessine sous le boss, et six bras courbes en partent vers le bord (Vent sinueux, Winding Gale). Tenez-vous entre deux bras, hors du centre. Des doubles du boss apparaissent ensuite au bord et traversent l'arène en lignes droites, deux séries de suite : placez-vous hors de la première, puis décalez-vous pour la seconde. Le cercle et les bras reviennent une dernière fois. Le schéma montre seulement le centre et le bord, toujours dangereux ici ; les bras courbes se lisent au sol.", court: "Entre les bras, puis entre les lignes"}
+
+  normal-rocher:
+    titre: "Serrés, sortez du cercle, loin des tanks"
+    quand: "Juste après les doubles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+        - {forme: cercle, x: 50, y: 66, r: 24.4}
+        - {forme: cercle, x: 27, y: 32, r: 12.2}
+        - {forme: cercle, x: 73, y: 32, r: 12.2}
+      fleches: [[55, 50, 52, 38], [45, 50, 48, 38]]
+      roles: {tank: [[27, 32], [73, 32]], soin: [[47, 32], [53, 32]], dps: [[46, 26], [54, 26], [47, 20], [53, 20]]}
+    consignes:
+      tank: {long: "Un joueur porte la marque de partage, un autre un gros rocher. Serrez-vous tous ensemble, puis sortez vite du grand cercle qui s'ouvre sous le joueur au rocher (Conglomérat, Boulder). Aussitôt après, Conglomérat pesant (Boulder Break) vous vise tous les deux : séparez-vous, loin du groupe, et réduisez les dégâts. Le schéma montre les places à la fin, en exemple.", court: "Serrés, puis chaque tank seul"}
+      soin: {long: "Un joueur porte la marque de partage, un autre un gros rocher. Serrez-vous tous ensemble, puis sortez vite du grand cercle qui s'ouvre sous le joueur au rocher (Conglomérat, Boulder). Conglomérat pesant (Boulder Break) vise aussitôt les deux tanks, chacun dans un cercle : restez loin d'eux et soignez-les. Le schéma montre les places à la fin, en exemple.", court: "Serrés, sortez, loin des tanks"}
+      dps: {long: "Un joueur porte la marque de partage, un autre un gros rocher. Serrez-vous tous ensemble, puis sortez vite du grand cercle qui s'ouvre sous le joueur au rocher (Conglomérat, Boulder). Conglomérat pesant (Boulder Break) vise aussitôt les deux tanks, chacun dans un cercle mortel pour vous : restez loin d'eux. Le schéma montre les places à la fin, en exemple.", court: "Serrés, sortez, loin des tanks"}
+
+  normal-poings:
+    titre: "Onze coups sur tout le groupe"
+    quand: "Après le coup sur les tanks, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    consignes:
+      tank: {long: "Batterie de poings (Knuckle Drum) : le boss martèle le sol et blesse tout le groupe une dizaine de fois de suite, le dernier coup étant le plus fort. Rien à éviter. Lancez une protection de groupe au début.", court: "Protection de groupe"}
+      soin: {long: "Batterie de poings (Knuckle Drum) : le boss martèle le sol et blesse tout le groupe une dizaine de fois de suite, le dernier coup étant le plus fort. Rassemblez-vous et soignez pendant toute la série : ne laissez personne bas avant la fin.", court: "Soins de groupe du début à la fin"}
+      dps: {long: "Batterie de poings (Knuckle Drum) : le boss martèle le sol et blesse tout le groupe une dizaine de fois de suite, le dernier coup étant le plus fort. Rien à éviter : restez près des soigneurs et frappez.", court: "Près des soigneurs ; frappez"}
+
+  normal-opposes:
+    titre: "Un tank d'un côté, le groupe de l'autre"
+    quand: "Ensuite, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[50, 36, 50, 24]]
+      roles: {tank: [[50, 19], [50, 73]], soin: [[46, 77], [54, 77]], dps: [[43, 72], [57, 72], [47, 82], [53, 82]]}
+    consignes:
+      tank: {long: "Grand conglomérat (Bold Boulder) marque l'un de vous deux : plus on est près de lui, plus on est blessé. En même temps, un autre joueur porte un partage. Si vous avez la marque, partez seul du côté opposé au groupe, sans toucher le bord, et réduisez les dégâts. Sinon, allez partager avec le groupe.", court: "Marqué : seul, à l'opposé du groupe"}
+      soin: {long: "Un tank marqué par Grand conglomérat (Bold Boulder) blesse d'autant plus qu'on est près de lui : restez du côté opposé. Le boss saute en même temps sur un joueur marqué (Martèlement, Trample) : serrez-vous tous sur lui pour diviser les dégâts, puis soignez.", court: "Serrés, à l'opposé du tank marqué"}
+      dps: {long: "Un tank marqué par Grand conglomérat (Bold Boulder) blesse d'autant plus qu'on est près de lui : restez du côté opposé. Le boss saute en même temps sur un joueur marqué (Martèlement, Trample) : serrez-vous tous sur lui pour diviser les dégâts.", court: "Serrés, à l'opposé du tank marqué"}
+
+  normal-tornades:
+    titre: "Dehors, dedans, puis écartez-vous"
+    quand: "Pendant et après le partage"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 26.8}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[50, 82, 50, 68], [82, 50, 68, 50]]
+      surs: [{x: 50, y: 81.7, r: 4}, {x: 81.7, y: 50, r: 4}, {x: 18.3, y: 50, r: 4}, {x: 50, y: 18.3, r: 4}]
+    consignes:
+      tous: {long: "Un cercle explose au centre, sortez-en. De petites tornades vertes en sortent, lentement, vers le bord : ne vous laissez pas toucher, elles projettent en l'air. Pendant ce temps, Chaîne de tornades (Tornado Chain) frappe d'abord un grand cercle au milieu, puis tout le reste. Attendez entre ce cercle et le bord, puis, dès qu'il a explosé, avancez de quelques pas, sans aller jusqu'au milieu, d'où sortent les tornades. Juste après, des joueurs portent un cercle : écartez-vous les uns des autres.", court: "Dehors, puis dedans, puis écartés"}
+
+  normal-coups:
+    titre: "Des cercles partout : ne vous arrêtez pas"
+    quand: "Après une autre série de coups de poing"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    consignes:
+      tous: {long: "Coups convulsifs (Blow Away) fait apparaître de grands cercles sous des joueurs, plusieurs fois de suite, pendant que des charges suivies de lignes continuent (Ruée brutale, Brutal Rush). Avancez sans vous arrêter, à petits pas, en regardant où la place se libère. Ne reculez pas dans l'anneau de vent. En cas de doute, sortir du cercle passe avant frapper.", court: "Bougez sans arrêt, pas dans le bord"}
+
+  normal-liens-recul:
+    titre: "Attaché : allez vers le point qui repousse"
+    quand: "Quand les cercles verts reviennent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    consignes:
+      tous: {long: "Vous voilà de nouveau attaché dans un cercle vert, au ralenti. Chaîne de tornades (Tornado Chain) frappe encore le centre de l'arène, puis le tour : restez près du milieu de votre cercle vert, hors du grand cercle, puis avancez d'un pas vers le centre dès qu'il a explosé. Un repère au sol annonce aussi que le boss va atterrir et repousser tout le monde (Atterrissage, Touchdown). Rapprochez-vous de ce repère, sans sortir du cercle vert : le recul pourrait vous en faire sortir ou vous pousser dans l'anneau de vent. Une action qui empêche d'être repoussé marche aussi. Une fois tout le monde détaché, les deux tanks sont de nouveau visés, chacun dans un cercle : les tanks s'isolent, les autres s'éloignent d'eux.", court: "Vers le repère, sans sortir du vert"}
+
+  normal-recul:
+    titre: "Près du cercle bleu, jamais dedans"
+    quand: "Plus tard dans le combat, s'il dure"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[50, 68, 50, 82]]
+      surs: [{x: 50, y: 68, r: 3}, {x: 50, y: 32, r: 3}, {x: 32, y: 50, r: 3}, {x: 68, y: 50, r: 3}]
+    consignes:
+      tous: {long: "Impact (Impact) repousse tout le monde depuis le centre. N'entrez pas dans le cercle du milieu : un guide le dit mortel. Mais restez tout près, sinon le recul vous envoie dans l'anneau de vent. Une action qui empêche d'être repoussé marche aussi. De petits cercles au hasard (Coups secs, Dry Blows) et de nouvelles charges suivent : continuez de bouger.", court: "Tout près du cercle, pas dedans"}
+
+  normal-liens-tornades:
+    titre: "Attaché parmi les tornades"
+    quand: "Après le recul, puis tout recommence"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-normal"
+    consignes:
+      tank: {long: "Dernière variante : attaché au ralenti dans votre cercle vert, vous devez laisser passer les petites tornades qui viennent du centre. Chaîne de tornades (Tornado Chain) s'y ajoute : restez près du milieu de votre cercle vert, juste hors du grand cercle qui occupe le centre de l'arène, pour n'avoir qu'un pas à faire vers ce centre dès qu'il a explosé. Batterie de poings (Knuckle Drum) suit : gardez une protection de groupe. Ensuite, les attaques de cette partie reviennent jusqu'à la victoire.", court: "Évitez les tornades, restez dans le vert"}
+      soin: {long: "Dernière variante : attaché au ralenti dans votre cercle vert, vous devez laisser passer les petites tornades qui viennent du centre. Chaîne de tornades (Tornado Chain) s'y ajoute : restez près du milieu de votre cercle vert, juste hors du grand cercle qui occupe le centre de l'arène, pour n'avoir qu'un pas à faire vers ce centre dès qu'il a explosé. Batterie de poings (Knuckle Drum) suit : gardez de gros soins de groupe. Ensuite, les attaques de cette partie reviennent jusqu'à la victoire.", court: "Évitez les tornades ; gardez des soins"}
+      dps: {long: "Dernière variante : attaché au ralenti dans votre cercle vert, vous devez laisser passer les petites tornades qui viennent du centre. Chaîne de tornades (Tornado Chain) s'y ajoute : restez près du milieu de votre cercle vert, juste hors du grand cercle qui occupe le centre de l'arène, pour n'avoir qu'un pas à faire vers ce centre dès qu'il a explosé. Batterie de poings (Knuckle Drum) suit : tout le groupe est blessé. Ensuite, les attaques de cette partie reviennent jusqu'à la victoire.", court: "Évitez les tornades, restez dans le vert"}
+
+  # --- version extrême
+  extreme-epee:
+    titre: "L'épée lancée : sur le flanc, ou sous lui"
+    quand: "Dès le début, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 14.6, r_ext: 48.8}
+        - {forme: cercle, x: 98.8, y: 50, r: 48.8}
+      fleches: [[66, 50, 90, 50]]
+      surs: [{x: 41, y: 50, r: 5}]
+    consignes:
+      tous: {long: "Le lancer d'épée fonctionne comme en normal : fuyez la flèche, qui montre où l'épée tombera. Lisez la pose du boss. Épée levée : une large ligne devant et derrière lui, restez sur son flanc. Épée baissée, le corps droit (le schéma) : tout est frappé sauf ses pieds, entrez sous lui du côté opposé à la flèche. Il fait toujours les deux versions, l'une après l'autre : la seconde est donc connue d'avance.", court: "Levée : au flanc ; baissée : sous lui"}
+
+  extreme-suite:
+    titre: "Accroupi : au mur ; en l'air : sous lui"
+    quand: "Juste après chaque lancer d'épée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      dangers:
+        - {forme: cone, x: 50, y: 1.2, angle: 180, ouverture: 120, rayon: 97.6}
+      objets: [{x: 50, y: 6, etiquette: "épée"}]
+      surs: [{x: 27, y: 10.8, r: 3}, {x: 73, y: 10.8, r: 3}]
+    consignes:
+      tank: {long: "Un lien relie le boss à son épée. S'il s'accroupit (le schéma), courez au mur, un groupe de quatre de chaque côté de l'épée : il saute dessus et balaie toute l'arène. S'il flotte, restez sous lui : il frappe tout le reste. Une marque s'ajoute : un partage par soigneur (à quatre), ou un cercle sur chacun (écartez-vous). Au mur, avec les cercles, les tanks restent contre le mur, tout près de l'épée. Si le boss flotte et que chacun porte un cercle, restez sous lui jusqu'au coup, puis courez à votre place fixe. Dans tous les cas, ne bougez qu'après avoir vu le coup partir : il tombe après la fin de l'incantation. La seconde fois, tout est inversé.", court: "Accroupi : mur ; en l'air : sous lui"}
+      soin: {long: "Un lien relie le boss à son épée. S'il s'accroupit (le schéma), courez au mur, un groupe de quatre de chaque côté de l'épée : il saute dessus et balaie toute l'arène. S'il flotte, restez sous lui : il frappe tout le reste. Une marque s'ajoute : un partage sur chaque soigneur (à quatre, donc un soigneur par côté), ou un cercle sur chacun (écartez-vous). Au mur, avec les cercles, éloignez-vous de l'épée le long du mur. Si le boss flotte et que chacun porte un cercle, restez sous lui jusqu'au coup, puis courez à votre place fixe. Dans tous les cas, ne bougez qu'après avoir vu le coup partir : il tombe après la fin de l'incantation. La seconde fois, tout est inversé.", court: "Accroupi : mur ; en l'air : sous lui"}
+      dps: {long: "Un lien relie le boss à son épée. S'il s'accroupit (le schéma), courez au mur, un groupe de quatre de chaque côté de l'épée : il saute dessus et balaie toute l'arène. S'il flotte, restez sous lui : il frappe tout le reste. Une marque s'ajoute : un partage par soigneur (à quatre), ou un cercle sur chacun (écartez-vous). Au mur, avec les cercles, les DPS de mêlée avancent vers l'intérieur dès que le coup est passé, et les DPS à distance s'éloignent le long du mur. Si le boss flotte et que chacun porte un cercle, restez sous lui jusqu'au coup, puis courez à votre place fixe. Dans tous les cas, ne bougez qu'après avoir vu le coup partir : il tombe après la fin de l'incantation. La seconde fois, tout est inversé.", court: "Accroupi : mur ; en l'air : sous lui"}
+
+  extreme-echange:
+    titre: "Les tanks échangent"
+    quand: "Après les deux lancers d'épée"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 30, r: 12.2}
+      roles: {tank: [[50, 30], [66, 42]], soin: [[43, 70], [57, 70]], dps: [[43, 62], [57, 62], [46, 77], [54, 77]]}
+    consignes:
+      tank: {long: "Giga Vent du néant (Void Aero IV) blesse tout le groupe, puis Méga Vent du néant (Void Aero III) vise le premier tank, seul cette fois, dans un cercle. Il y perd sa résistance au vent pendant 30 secondes. Premier tank : réduisez les dégâts, à l'écart du groupe. Second tank : utilisez Provocation (Provoke) pour attirer le boss, pendant l'incantation d'après un guide.", court: "Échangez : le second tank provoque"}
+      soin: {long: "Giga Vent du néant (Void Aero IV) blesse tout le groupe, puis Méga Vent du néant (Void Aero III) vise le premier tank, dans un cercle. Restez loin de lui et soignez-le : les tanks échangent à ce moment.", court: "Loin du tank visé ; soignez-le"}
+      dps: {long: "Giga Vent du néant (Void Aero IV) blesse tout le groupe, puis Méga Vent du néant (Void Aero III) vise le premier tank, dans un cercle. Restez loin de lui.", court: "Loin du tank visé"}
+
+  extreme-liens:
+    titre: "Attachés : deux coins à deux, deux coins seuls"
+    quand: "À la fin de la première partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 48.8}
+      objets:
+        - {x: 33.3, y: 15.8, etiquette: "seul"}
+        - {x: 15.8, y: 33.3, etiquette: "seul"}
+        - {x: 66.7, y: 84.2, etiquette: "seul"}
+        - {x: 84.2, y: 66.7, etiquette: "seul"}
+      surs: [{x: 64.7, y: 35.3, r: 7.3}, {x: 35.3, y: 64.7, r: 7.3}]
+    consignes:
+      tous: {long: "Emmêlement railleur (Teasing Tangles) vous attache par deux, un DPS avec un tank ou un soigneur, dans quatre cercles verts : n'en sortez pas. Lisez votre marque. Grand cercle rouge : reculez vers le nord-ouest ou le sud-est, le plus loin possible des autres. Partage à deux (Upbraid), ou rien du tout : allez vers le nord-est ou le sud-ouest, contre le bord du vert, pour toucher le joueur du cercle voisin. Évitez en même temps les quatre éventails de Brise secrète (Secret Breeze). Aussitôt après, un éventail invisible part vers chaque joueur : dès que l'éventail visible a frappé, l'un des deux glisse à sa place pour s'écarter de l'autre. Les coins se fixent avant le combat.", court: "Rouge : NO ou SE ; sinon NE ou SO"}
+
+  extreme-transition:
+    titre: "Serrez-vous et gardez vos protections"
+    quand: "Entre l'épée et les poings"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    consignes:
+      tank: {long: "Encore un Giga Vent du néant (Void Aero IV), puis Boucle de fer : sortez du cercle sous le boss, qui repousse et blesse. Il disparaît ensuite, puis revient avec Catabase (Catabasis), énorme. Regroupez-vous et lancez vos protections de groupe une fois qu'il a disparu.", court: "Protégez dès qu'il disparaît"}
+      soin: {long: "Encore un Giga Vent du néant (Void Aero IV), puis Boucle de fer : sortez du cercle sous le boss, qui repousse et blesse. Il disparaît ensuite, puis revient avec Catabase (Catabasis), énorme. Regroupez-vous, remontez les PV et posez vos boucliers une fois qu'il a disparu.", court: "PV au maximum, boucliers, puis soins"}
+      dps: {long: "Encore un Giga Vent du néant (Void Aero IV), puis Boucle de fer : sortez du cercle sous le boss, qui repousse et blesse. Il disparaît ensuite, puis revient avec Catabase (Catabasis), énorme. Regroupez-vous, et réduisez les dégâts du groupe si votre job le peut.", court: "Regroupés ; aidez à protéger"}
+
+  extreme-ruee:
+    titre: "Quatre charges : prenez-les près du boss"
+    quand: "Au début de la deuxième partie, puis souvent"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 13.4, largeur: 9.8}
+      fleches: [[50, 31, 58, 27]]
+      roles: {tank: [[50, 33], [50, 67]], soin: [[33, 50], [67, 50]], dps: [[36, 36], [64, 36], [36, 64], [64, 64]]}
+    consignes:
+      tous: {long: "L'anneau de vent ferme le bord de l'arène : n'y mettez pas les pieds. Quatre liens fins désignent soit les tanks et les soigneurs, soit les quatre DPS, en général à tour de rôle (Ruée brutale, Brutal Rush). Le boss fonce sur chacun, dans un ordre imprévisible, et une ligne suit une seconde plus tard. Prenez votre place fixe, assez près du boss. Dès qu'il vous touche, un pas de côté, sans gêner vos voisins. Tanks et soigneurs sont visés en premier.", court: "À votre place ; touché, pas de côté"}
+
+  extreme-rochers:
+    titre: "Au centre, posez les rochers, puis chacun sa place"
+    quand: "Après les premières charges"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 24.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[50, 41, 50, 27], [59, 50, 73, 50], [50, 59, 50, 73], [41, 50, 27, 50]]
+      roles: {tank: [[50, 18.5], [50, 81.5]], soin: [[18.5, 50], [81.5, 50]], dps: [[27.7, 27.7], [72.3, 27.7], [27.7, 72.3], [72.3, 72.3]]}
+    consignes:
+      tank: {long: "Vent sinueux (Winding Gale) : restez entre deux bras courbes, hors du centre. En même temps, Conglomérat pesant (Boulder Break) vise l'un de vous deux : partagez ce coup à deux, loin du groupe (un seul tank suffit s'il se rend invincible). Il tombe juste après la disparition des bras : restez à l'écart jusque-là, puis rejoignez les autres au centre, à l'abri des lignes des doubles. Un rocher s'affiche sur chacun : attendez que les grands cercles se posent là, puis courez à votre place fixe (le schéma), car chacun porte alors un cercle. Les bras courbes reviennent à ce moment-là, et le schéma ne les montre pas : décalez-vous si l'un d'eux traverse votre place.", court: "Coup à deux ; centre ; votre place"}
+      soin: {long: "Vent sinueux (Winding Gale) : restez entre deux bras courbes, hors du centre et loin des tanks, qui partagent un gros coup. Dès que les premiers bras ont disparu, allez tous au centre, à l'abri des lignes des doubles. Un rocher s'affiche sur chacun : attendez que les grands cercles se posent là, puis courez à votre place fixe (le schéma), car chacun porte alors un cercle. Les bras courbes reviennent à ce moment-là, et le schéma ne les montre pas : décalez-vous si l'un d'eux traverse votre place.", court: "Entre les bras ; centre ; votre place"}
+      dps: {long: "Vent sinueux (Winding Gale) : restez entre deux bras courbes, hors du centre et loin des tanks, qui partagent un gros coup. Dès que les premiers bras ont disparu, allez tous au centre, à l'abri des lignes des doubles. Un rocher s'affiche sur chacun : attendez que les grands cercles se posent là, puis courez à votre place fixe (le schéma), car chacun porte alors un cercle. Les bras courbes reviennent à ce moment-là, et le schéma ne les montre pas : décalez-vous si l'un d'eux traverse votre place.", court: "Entre les bras ; centre ; votre place"}
+
+  extreme-paires:
+    titre: "Rentrez par deux dès que le centre explose"
+    quand: "Juste après les rochers"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 26.8, r_ext: 48.8}
+      fleches: [[50, 15, 50, 25], [85, 50, 75, 50], [50, 85, 50, 75], [15, 50, 25, 50]]
+      roles: {tank: [[53.5, 32], [46.5, 68]], soin: [[32, 46.5], [68, 53.5]], dps: [[46.5, 32], [68, 46.5], [53.5, 68], [32, 53.5]]}
+    consignes:
+      tank: {long: "Chaîne de tornades (Tornado Chain) frappe d'abord un grand cercle au centre, puis tout le reste (le schéma montre ce second coup). Vous portez un partage à deux (Upbraid) : restez à votre place, près du bord mais sans toucher le vent, attendez votre DPS, et entrez ensemble dès que le centre a explosé.", court: "À votre place, puis dedans, à deux"}
+      soin: {long: "Chaîne de tornades (Tornado Chain) frappe d'abord un grand cercle au centre, puis tout le reste (le schéma montre ce second coup). Vous portez un partage à deux (Upbraid) : restez à votre place, près du bord mais sans toucher le vent, attendez votre DPS, et entrez ensemble dès que le centre a explosé.", court: "À votre place, puis dedans, à deux"}
+      dps: {long: "Chaîne de tornades (Tornado Chain) frappe d'abord un grand cercle au centre, puis tout le reste (le schéma montre ce second coup). Chaque tank et chaque soigneur porte un partage à deux (Upbraid) : tournez dans le sens des aiguilles d'une montre jusqu'à votre partenaire, et entrez ensemble dès que le centre a explosé. Les charges reviennent aussitôt après, sur les DPS cette fois.", court: "Sens horaire, rejoignez votre duo"}
+
+  extreme-poings:
+    titre: "Serrés, puis tournez ensemble quatre fois"
+    quand: "Au milieu de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 68, r: 14.6}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      objets:
+        - {x: 50, y: 68, etiquette: "1"}
+        - {x: 32, y: 50, etiquette: "2"}
+        - {x: 50, y: 32, etiquette: "3"}
+        - {x: 68, y: 50, etiquette: "4"}
+      fleches: [[43, 65, 35, 57], [35, 43, 43, 35], [57, 35, 65, 43]]
+    consignes:
+      tank: {long: "Batterie de poings (Knuckle Drum) : onze coups sur tout le groupe, le dernier bien plus fort. Serrez-vous tous au même endroit et lancez une protection de groupe. Restez groupés : Coups convulsifs (Blow Away) pose quatre séries de cercles sous vous. À chaque série, avancez ensemble dans le sens des aiguilles d'une montre, juste hors du cercle précédent. Des charges visent en même temps les tanks et les soigneurs : évitez leurs lignes. Le groupe doit finir au sud, et vous irez ensuite au nord : partez du sud par quarts de tour (le schéma), ou du nord à plus petits pas. Fixez-le avant le combat.", court: "Protégez ; tournez ensemble, 4 cercles"}
+      soin: {long: "Batterie de poings (Knuckle Drum) : onze coups sur tout le groupe, le dernier bien plus fort. Serrez-vous tous au même endroit, protégez et soignez sans relâche. Restez groupés : Coups convulsifs (Blow Away) pose quatre séries de cercles sous vous. À chaque série, avancez ensemble dans le sens des aiguilles d'une montre, juste hors du cercle précédent. Des charges visent en même temps les tanks et les soigneurs : évitez leurs lignes. Le groupe doit finir au sud : partez du sud par quarts de tour (le schéma), ou du nord à plus petits pas. Fixez-le avant le combat.", court: "Soignez ; tournez ensemble, 4 cercles"}
+      dps: {long: "Batterie de poings (Knuckle Drum) : onze coups sur tout le groupe, le dernier bien plus fort. Serrez-vous tous au même endroit. Restez groupés : Coups convulsifs (Blow Away) pose quatre séries de cercles sous vous. À chaque série, avancez ensemble dans le sens des aiguilles d'une montre, juste hors du cercle précédent, sans prendre d'avance. Des charges visent en même temps les tanks et les soigneurs : évitez leurs lignes. Le groupe doit finir au sud : partez du sud par quarts de tour (le schéma), ou du nord à plus petits pas. Fixez-le avant le combat.", court: "Serrés ; tournez ensemble, 4 cercles"}
+
+  extreme-recul:
+    titre: "Tanks au nord, groupe au sud, près du bleu"
+    quand: "Juste après les quatre cercles"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[38, 35, 29, 24], [62, 35, 71, 24], [50, 73, 50, 84]]
+      roles: {tank: [[39, 37], [61, 37]], soin: [[48, 67], [52, 67]], dps: [[44, 67.5], [56, 67.5], [47.5, 71], [52.5, 71]]}
+    consignes:
+      tank: {long: "Trois choses à la fois. Impact (Impact) repousse tout le monde depuis le centre : collez-vous au cercle bleu sans y entrer, des guides le disent mortel. Grand conglomérat (Bold Boulder) vous marque tous les deux : plus on est près de vous, plus on est blessé. Mettez-vous donc au nord, un à gauche, un à droite, et réduisez les dégâts. Le schéma montre les places avant le recul. Une action qui empêche d'être repoussé marche aussi.", court: "Au nord, un de chaque côté"}
+      soin: {long: "Trois choses à la fois. Impact (Impact) repousse tout le monde depuis le centre : collez-vous au cercle bleu sans y entrer, des guides le disent mortel. Les deux tanks, marqués, partent au nord : restez au sud avec les DPS. Le boss saute enfin sur un soigneur marqué (Martèlement, Trample) : juste après le recul, resserrez-vous aussitôt à six sur lui pour diviser les dégâts. Protégez le groupe, ces coups sont très forts. Des charges visent ensuite les DPS, encore tout près de vous : évitez leurs lignes. Le schéma montre les places avant le recul.", court: "Au sud, près du bleu, puis serrés à 6"}
+      dps: {long: "Trois choses à la fois. Impact (Impact) repousse tout le monde depuis le centre : collez-vous au cercle bleu sans y entrer, des guides le disent mortel. Les deux tanks, marqués, partent au nord : restez au sud avec les soigneurs. Le boss saute enfin sur un soigneur marqué (Martèlement, Trample) : juste après le recul, resserrez-vous aussitôt à six sur lui pour diviser les dégâts. Des charges visent ensuite les DPS, qui sont encore groupés : évitez bien les lignes. Le schéma montre les places avant le recul.", court: "Au sud, près du bleu, puis serrés à 6"}
+
+  extreme-liens-tornades:
+    titre: "Attachés : DPS dans un sens, les autres dans l'autre"
+    quand: "À la fin de la deuxième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 26.8, r_ext: 48.8}
+      roles: {tank: [[37.5, 33.2], [62.5, 66.8]], soin: [[66.8, 37.5], [33.2, 62.5]], dps: [[62.5, 33.2], [66.8, 62.5], [37.5, 66.8], [33.2, 37.5]]}
+    consignes:
+      tank: {long: "De nouveau attachés par deux dans les cercles verts, au ralenti. Commencez près du milieu de votre cercle vert, hors du grand cercle central. Évitez les petites tornades qui sortent du centre et les petits cercles au sol. Chaîne de tornades (Tornado Chain) frappe ensuite le milieu de l'arène, puis le tour. Après le premier coup, avancez vers le centre et vers le cercle voisin, côté sens inverse des aiguilles d'une montre (à confirmer avec le groupe avant le combat) : un DPS vous y rejoint pour un partage à deux (Upbraid). Ne sortez jamais du vert. Batterie de poings (Knuckle Drum) termine la partie : protection de groupe.", court: "Dans le vert ; duo, sens antihoraire"}
+      soin: {long: "De nouveau attachés par deux dans les cercles verts, au ralenti. Commencez près du milieu de votre cercle vert, hors du grand cercle central. Évitez les petites tornades qui sortent du centre et les petits cercles au sol. Chaîne de tornades (Tornado Chain) frappe ensuite le milieu de l'arène, puis le tour. Après le premier coup, avancez vers le centre et vers le cercle voisin, côté sens inverse des aiguilles d'une montre (à confirmer avec le groupe avant le combat) : un DPS vous y rejoint pour un partage à deux (Upbraid). Ne sortez jamais du vert. Batterie de poings (Knuckle Drum) termine la partie : gardez de gros soins.", court: "Dans le vert ; duo, sens antihoraire"}
+      dps: {long: "De nouveau attachés par deux dans les cercles verts, au ralenti. Commencez près du milieu de votre cercle vert, hors du grand cercle central. Évitez les petites tornades qui sortent du centre et les petits cercles au sol. Chaîne de tornades (Tornado Chain) frappe ensuite le milieu de l'arène, puis le tour. Après le premier coup, avancez vers le centre et vers le cercle voisin, côté sens des aiguilles d'une montre (à confirmer avec le groupe avant le combat) : un tank ou un soigneur vous y rejoint pour un partage à deux (Upbraid). Ne sortez jamais du vert. Batterie de poings (Knuckle Drum) termine la partie.", court: "Dans le vert ; duo, sens horaire"}
+
+  extreme-duos:
+    titre: "Même symbole, même coin, puis écartez-vous"
+    quand: "Au début de la troisième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 45, rayon: 48.8}
+        - {forme: cone, x: 50, y: 50, angle: 270, ouverture: 45, rayon: 48.8}
+      roles: {tank: [[65.2, 26.5], [34.8, 73.5]], soin: [[73.5, 65.2], [26.5, 34.8]], dps: [[73.5, 34.8], [65.2, 73.5], [26.5, 65.2], [34.8, 26.5]]}
+    consignes:
+      tous: {long: "Le bord redevient sûr et le boss reprend son épée. Enchevêtrement (Entanglement) donne à chacun un symbole : rond, croix, triangle ou carré. Un DPS et un tank ou soigneur ont le même et vont être attachés l'un à l'autre, à quelques pas au plus. Rejoignez votre partenaire dans une diagonale : Brise secrète (Secret Breeze) frappe les quatre directions droites. Dès que ces éventails sont passés, écartez-vous l'un de l'autre, sans dépasser la distance permise : un éventail invisible part vers chaque joueur. Le schéma montre les places une fois écartés, et les premiers éventails. Fixez avant quel symbole va dans quel coin.", court: "Votre duo en diagonale, puis écartés"}
+
+  extreme-duos-partage:
+    titre: "Un duo marqué rejoint un duo sans marque"
+    quand: "Après un coup sur les tanks, plus loin dans la partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    consignes:
+      tank: {long: "Entre les deux : un lancer d'épée et sa suite, Giga Vent du néant (Void Aero IV), et un nouvel échange entre tanks. Puis les symboles reviennent. Cette fois, deux duos portent chacun deux partages à deux (Upbraid), et les deux autres n'ont rien. Chaque duo sans marque va sur le duo marqué le plus proche : un joueur de l'un avec un joueur de l'autre, en deux paires séparées. L'autre lancer d'épée suit, puis le boss repart au centre pour Boucle de fer, sortez du cercle sous lui : protection de groupe.", court: "Une paire : un marqué, un sans marque"}
+      soin: {long: "Entre les deux : un lancer d'épée et sa suite, Giga Vent du néant (Void Aero IV), et un nouvel échange entre tanks. Puis les symboles reviennent. Cette fois, deux duos portent chacun deux partages à deux (Upbraid), et les deux autres n'ont rien. Chaque duo sans marque va sur le duo marqué le plus proche : un joueur de l'un avec un joueur de l'autre, en deux paires séparées. L'autre lancer d'épée suit, puis le boss repart au centre pour Boucle de fer, sortez du cercle sous lui : PV au maximum et boucliers.", court: "Une paire : un marqué, un sans marque"}
+      dps: {long: "Entre les deux : un lancer d'épée et sa suite, Giga Vent du néant (Void Aero IV), et un nouvel échange entre tanks. Puis les symboles reviennent. Cette fois, deux duos portent chacun deux partages à deux (Upbraid), et les deux autres n'ont rien. Chaque duo sans marque va sur le duo marqué le plus proche : un joueur de l'un avec un joueur de l'autre, en deux paires séparées. L'autre lancer d'épée suit, puis le boss repart au centre pour Boucle de fer, sortez du cercle sous lui.", court: "Une paire : un marqué, un sans marque"}
+
+  extreme-centre:
+    titre: "Quatre cercles, puis tous au centre"
+    quand: "Au début de la quatrième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 24.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[50, 41, 50, 27], [59, 50, 73, 50], [50, 59, 50, 73], [41, 50, 27, 50]]
+      roles: {tank: [[50, 18.5], [50, 81.5]], soin: [[18.5, 50], [81.5, 50]], dps: [[27.7, 27.7], [72.3, 27.7], [27.7, 72.3], [72.3, 72.3]]}
+    consignes:
+      tank: {long: "L'anneau de vent revient. Des charges visent les tanks et les soigneurs, puis Batterie de poings (Knuckle Drum) frappe tout le groupe : serrez-vous et protégez. Tournez ensemble pour les quatre séries de cercles, en gardant le centre libre. Après la quatrième, courez tous au centre y poser les gros rochers, puis regagnez votre place fixe (le schéma), car chacun porte un cercle. Des charges visent les DPS au même moment.", court: "4 cercles ; centre ; votre place"}
+      soin: {long: "L'anneau de vent revient. Des charges visent les tanks et les soigneurs, puis Batterie de poings (Knuckle Drum) frappe tout le groupe : serrez-vous, protégez et soignez. Tournez ensemble pour les quatre séries de cercles, en gardant le centre libre. Après la quatrième, courez tous au centre y poser les gros rochers, puis regagnez votre place fixe (le schéma), car chacun porte un cercle. Des charges visent les DPS au même moment.", court: "4 cercles ; centre ; votre place"}
+      dps: {long: "L'anneau de vent revient. Des charges visent les tanks et les soigneurs, puis Batterie de poings (Knuckle Drum) frappe tout le groupe : serrez-vous. Tournez ensemble pour les quatre séries de cercles, en gardant le centre libre. Après la quatrième, courez tous au centre y poser les gros rochers, puis regagnez votre place fixe (le schéma), car chacun porte un cercle. Des charges vous visent au même moment : évitez la ligne sans toucher vos voisins.", court: "4 cercles ; centre ; évitez la ligne"}
+
+  extreme-recul-ecartes:
+    titre: "Chacun sa place, tout près du cercle bleu"
+    quand: "Juste après les rochers"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 14.6}
+        - {forme: anneau, x: 50, y: 50, r_int: 36.6, r_ext: 48.8}
+      fleches: [[50, 27, 50, 17], [73, 50, 83, 50], [50, 73, 50, 83], [27, 50, 17, 50]]
+      roles: {tank: [[50, 31.5], [50, 68.5]], soin: [[31.5, 50], [68.5, 50]], dps: [[36.9, 36.9], [63.1, 36.9], [36.9, 63.1], [63.1, 63.1]]}
+    consignes:
+      tous: {long: "Chaîne de tornades (Tornado Chain) d'abord : dehors, puis dedans. Impact (Impact) va ensuite repousser tout le monde, et chacun porte un cercle. Placez-vous à votre place fixe, juste au bord du cercle bleu sans y entrer, ou utilisez une action qui empêche d'être repoussé en restant écartés. Le schéma montre les places avant le recul. Des charges visent aussitôt les tanks et les soigneurs.", court: "Votre place, au ras du cercle bleu"}
+
+  extreme-melange:
+    titre: "Regardez le sol : tout s'enchaîne"
+    quand: "Dans la quatrième partie"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    consignes:
+      tank: {long: "Des tornades sortent du centre, de petits cercles tombent au hasard, et Chaîne de tornades (Tornado Chain) frappe dehors puis dedans. Retrouvez-vous au nord pour partager Conglomérat pesant (Boulder Break), ou qu'un seul se rende invincible. Puis viennent les bras courbes et les lignes des doubles, avec une nouvelle Chaîne de tornades : cette fois, le centre n'est pas un refuge. Enfin, Grand conglomérat (Bold Boulder) vous marque tous les deux : attendez que les derniers bras aient disparu, vous avez le temps, puis allez au nord, écartés l'un de l'autre. Il n'y a pas de recul. Batterie de poings (Knuckle Drum) suit : protection de groupe.", court: "Coup à deux ; puis au nord, écartés"}
+      soin: {long: "Des tornades sortent du centre, de petits cercles tombent au hasard, et Chaîne de tornades (Tornado Chain) frappe dehors puis dedans. Restez loin des tanks, qui partagent un gros coup. Puis viennent les bras courbes et les lignes des doubles, avec une nouvelle Chaîne de tornades : cette fois, le centre n'est pas un refuge. Enfin, des marques apparaissent : attendez que les derniers bras aient disparu, vous avez le temps, puis serrez-vous au sud avec les DPS sur le soigneur marqué (Martèlement, Trample), loin des tanks. Il n'y a pas de recul. Batterie de poings (Knuckle Drum) suit aussitôt : gardez vos plus gros soins.", court: "Évitez tout ; puis serrés au sud"}
+      dps: {long: "Des tornades sortent du centre, de petits cercles tombent au hasard, et Chaîne de tornades (Tornado Chain) frappe dehors puis dedans. Restez loin des tanks, qui partagent un gros coup. Puis viennent les bras courbes et les lignes des doubles, avec une nouvelle Chaîne de tornades : cette fois, le centre n'est pas un refuge. Enfin, des marques apparaissent : attendez que les derniers bras aient disparu, vous avez le temps, puis serrez-vous au sud sur le soigneur marqué (Martèlement, Trample), loin des tanks. Il n'y a pas de recul. Batterie de poings (Knuckle Drum) suit.", court: "Évitez tout ; puis serrés au sud"}
+
+  extreme-fin:
+    titre: "Une dernière fois l'épée, et c'est la limite"
+    quand: "Après la dernière série de coups de poing"
+    fiab: V
+    source: "sources/game/instances-defi-niveau-90-patch-6-2.md#defi-niveau-90-patch-6-2-extreme"
+    consignes:
+      tous: {long: "Le bord redevient sûr. Les symboles et les duos reviennent avec Brise secrète (Secret Breeze), puis un lancer d'épée et sa suite, puis Giga Vent du néant (Void Aero IV). Rien de nouveau. Le boss prépare ensuite Charybde (Maelstrom), à un peu plus de 11 minutes de combat : cette attaque tue tout le monde. Il doit tomber avant la fin de l'incantation, qui dure 9 secondes : donnez tout ce qu'il vous reste.", court: "Battez-le avant la fin de Charybde"}
