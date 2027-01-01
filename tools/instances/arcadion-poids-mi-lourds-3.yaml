@@ -1,0 +1,413 @@
+# Poids mi-lourds CCA - match 3 (AAC Light-heavyweight M3) : raid à 8, normal et sadique.
+# Sources : sources/game/instances-arcadion-poids-mi-lourds-3.md (match3-noms, match3-notes, match3-normal, match3-sadique).
+# Nom de scène de l'adversaire : non masqué, il ne dévoile rien. Les quêtes 70499 (sans combat) et 70501 (match 4) ne sont pas nommées.
+# Carte x6r3/00 : le carré clair (70 unités du jeu) déborde le ring praticable (30 unités), qui est entouré de feu.
+# Avec le recadrage (x 50, y 50, côté 8), 1 unité = 2,44 % ; les bords du ring sont à 13.4 et 86.6. Les quatre bandes de
+# chaque schéma dessinent ce feu. Tailles des zones : feuille Action et relevé bossmod. Places des joueurs : indicatives.
+slug: arcadion-poids-mi-lourds-3
+type: raid
+brouillon: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 989
+    deblocage:
+      - texte: "Il faut avoir fini l'épopée de Dawntrail telle qu'elle était à sa sortie (patch 7.0). L'Arcadion est une série facultative de combats à huit, qui commence à Solution Neuf (Solution Nine) par cette quête."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-noms"
+      - {quete: 70496}
+      - texte: "Battez ensuite les matchs 1 et 2, puis suivez les quêtes dans les Locaux de la Société de l'Arcadion : après une quête sans combat, Yaana propose celle qui ouvre le match 3."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-noms"
+      - {quete: 70500}
+    boss:
+      - id: brute-bomber
+        nom: {fr: "Brute Bomber", en: "Brute Bomber"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Avant le dopage"
+            phases: [n-impact, n-poings, n-lariat, n-vapeur, n-tours, n-toupie, n-bombos]
+          - titre: "Après le dopage"
+            phases: [n-combo, n-brulure, n-toupie-infernale, n-bombos-combo, n-tours-bombos, n-suite]
+
+  sadique:
+    mission: 990
+    deblocage:
+      - texte: "Finissez les quatre matchs des poids mi-lourds en normal, puis parlez à Gabbro, à Solution Neuf (Solution Nine)."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-notes"
+      - texte: "Depuis le patch 7.18, on entre directement dans le match de son choix : les matchs 1 et 2 en sadique ne sont plus un passage obligé. Il n'y a plus de limite de butin par semaine."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-notes"
+      - texte: "Depuis le patch 7.2, l'inscription passe par l'outil de mission (Duty Finder)."
+        fiab: O
+        source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-notes"
+    boss:
+      - id: brute-bomber
+        nom: {fr: "Brute Bomber", en: "Brute Bomber"}
+        salle: {x: 50, y: 50, cote: 8}
+        parties:
+          - titre: "Avant le dopage"
+            phases: [s-groupe, s-impact, s-lariat, s-explongeon, s-tours]
+          - titre: "Après le premier dopage"
+            phases: [s-flammes, s-chaine, s-bombos, s-meches]
+          - titre: "Après le deuxième dopage"
+            phases: [s-speciale, s-chaine-bombos, s-fixation, s-tours-combo]
+          - titre: "Après le troisième dopage"
+            phases: [s-limite]
+
+phases:
+  n-impact:
+    titre: "Les dégâts en plusieurs coups"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Impact brutal (Brutal Impact) touche tout le groupe quatre fois de suite, puis six vers la moitié du combat, quand le boss s'est dopé. Impossible à esquiver. Réduisez les dégâts. Tout le tour du ring est en feu : ne le touchez pas.", court: "Dégâts sur tous ; loin du feu"}
+      soin: {long: "Impact brutal (Brutal Impact) touche tout le groupe quatre fois de suite, puis six vers la moitié du combat, quand le boss s'est dopé. Impossible à esquiver. Soignez pendant toute la série. Tout le tour du ring est en feu : ne le touchez pas.", court: "Dégâts sur tous : soignez chaque coup"}
+      dps: {long: "Impact brutal (Brutal Impact) touche tout le groupe quatre fois de suite, puis six vers la moitié du combat, quand le boss s'est dopé. Impossible à esquiver. Les soigneurs s'en occupent. Tout le tour du ring est en feu : ne le touchez pas.", court: "Dégâts sur tous ; loin du feu"}
+
+  n-poings:
+    titre: "Le coup à partager entre tanks"
+    quand: "Après les premiers dégâts, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Sandwich de poings (Knuckle Sandwich) marque un des deux tanks. Mettez-vous l'un sur l'autre pour partager le coup, loin du groupe, avec une réduction de dégâts.", court: "Les 2 tanks ensemble, à l'écart"}
+      soin: {long: "Sandwich de poings (Knuckle Sandwich) marque un des deux tanks, qui partagent le coup. N'allez pas dans leur cercle, puis remontez leur vie.", court: "Loin des tanks, puis soignez-les"}
+      dps: {long: "Sandwich de poings (Knuckle Sandwich) marque un des deux tanks, qui partagent le coup. N'allez pas dans leur cercle.", court: "Loin des tanks"}
+
+  n-lariat:
+    titre: "La charge, côté bras qui brille"
+    quand: "Deux fois de suite, puis entre les bombes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 17}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 62.2, y1: 13.4, x2: 62.2, y2: 86.6, largeur: 48.8}
+      surs: [{x: 25.6, y: 50, r: 10}]
+      fleches: [[50, 28, 50, 82]]
+    consignes:
+      tous: {long: "Lariat brutal (Brutal Lariat) : le boss saute au bord du ring et un de ses bras brille. Il traverse tout le ring en balayant ce côté, et même un peu plus loin que le milieu. Filez de l'autre côté, dans le dernier tiers du ring, sans toucher le feu. Schéma : exemple, le boss part du nord et son bras côté est brille ; la flèche montre sa charge.", court: "Loin du bras qui brille, bien au bord"}
+
+  n-vapeur:
+    titre: "Passez dans son dos"
+    quand: "Vapeur venimeuse"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 52}
+      surs: [{x: 50, y: 72, r: 9}]
+    consignes:
+      tank: {long: "Vapeur venimeuse (Murderous Mist) : le boss s'entoure d'une fumée verte, puis frappe tout le ring sauf le quart situé derrière lui. Regardez où il est tourné et passez dans son dos. Touché, vous êtes empoisonné.", court: "Derrière le boss"}
+      soin: {long: "Vapeur venimeuse (Murderous Mist) : le boss s'entoure d'une fumée verte, puis frappe tout le ring sauf le quart situé derrière lui. Regardez où il est tourné et passez dans son dos. Guérison (Esuna) retire le poison de ceux qui ont été touchés.", court: "Derrière le boss ; poison : Guérison"}
+      dps: {long: "Vapeur venimeuse (Murderous Mist) : le boss s'entoure d'une fumée verte, puis frappe tout le ring sauf le quart situé derrière lui. Regardez où il est tourné et passez dans son dos. Touché, vous êtes empoisonné.", court: "Derrière le boss"}
+
+  n-tours:
+    titre: "Quatre tours qui vous projettent"
+    quand: "Bombardement brutal"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+      surs: [{x: 35.4, y: 35.4, r: 9.8}, {x: 64.6, y: 35.4, r: 9.8}, {x: 35.4, y: 64.6, r: 9.8}, {x: 64.6, y: 64.6, r: 9.8}]
+      fleches: [[40, 40, 77, 77]]
+    consignes:
+      tous: {long: "Bombardement brutal (Barbarous Barrage) pose quatre tours autour du boss, des cercles où il faut se tenir : il faut au moins un joueur dans chacune. L'explosion vous projette loin du centre de la tour. Tenez-vous sur le bord de la tour le plus proche du boss : vous traversez le ring au lieu de finir dans le feu. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) empêche la projection.", court: "Une tour chacun, côté boss"}
+
+  n-toupie:
+    titre: "La flamme qui fait le tour"
+    quand: "Toupie enflammée"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 52}
+      surs: [{x: 30, y: 33, r: 6}]
+      fleches: [[32, 29, 47, 24]]
+    consignes:
+      tous: {long: "Toupie enflammée (Fire Spin) : le boss crache un cône de feu et tourne sur lui-même, un tour complet, dans le sens des flèches affichées autour de lui. Attendez juste à côté du premier cône, du côté d'où il s'éloigne. Dès qu'il a frappé, entrez au milieu de cet endroit : il n'y reviendra pas. Schéma : exemple, le boss regarde le nord et tourne vers la droite ; la flèche montre où entrer.", court: "Entrez là où il vient de frapper"}
+
+  n-bombos:
+    titre: "Mèche courte, mèche longue"
+    quand: "Bombos à mèche"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Bombos à mèche (Fuses of Fury) fait apparaître huit bombes vivantes, les bombos. Quatre ont une mèche courte et explosent d'abord, quatre une mèche longue et explosent ensuite. Attendez près d'une mèche longue. Dès que les courtes ont explosé, entrez à leur place. La suite vient deux fois, avec une charge du boss entre les deux.", court: "Près d'une longue, puis entrez"}
+
+  n-combo:
+    titre: "La charge, deux fois"
+    quand: "Après le dopage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Dopage (Doping Draught) : le boss frappe désormais plus fort. Combo de lariats (Lariat Combo) est la même charge, puis une seconde au retour, du bord opposé. Le second bras qui brille peut désigner le même côté du ring ou l'autre : regardez-le dès que le boss s'arrête, puis restez ou traversez.", court: "Évitez, regardez encore, évitez"}
+
+  n-brulure:
+    titre: "Tous sur le joueur marqué, puis six coups"
+    quand: "Juste après une double charge"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Brûlure brutale (Brutal Burn) marque un joueur : mettez-vous tous sur lui pour partager le coup. Impact brutal (Brutal Impact) suit aussitôt, avec six coups : réduisez les dégâts.", court: "Tous ensemble, puis 6 coups : réduisez"}
+      soin: {long: "Brûlure brutale (Brutal Burn) marque un joueur : mettez-vous tous sur lui pour partager le coup. Impact brutal (Brutal Impact) suit aussitôt, avec six coups : remontez vite la vie de tous et soignez pendant la série.", court: "Tous ensemble, puis soignez 6 coups"}
+      dps: {long: "Brûlure brutale (Brutal Burn) marque un joueur : mettez-vous tous sur lui pour partager le coup. Impact brutal (Brutal Impact) suit aussitôt, avec six coups.", court: "Tous ensemble, puis 6 coups"}
+
+  n-toupie-infernale:
+    titre: "La toupie, avec des anneaux"
+    quand: "Toupie infernale"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 60, rayon: 52}
+      surs: [{x: 30, y: 30, r: 6}]
+      fleches: [[34, 31, 48, 38]]
+    consignes:
+      tous: {long: "Toupie infernale (Infernal Spin) : suivez le cône comme avant, en ajoutant un va-et-vient. Un cercle explose autour du boss, puis un anneau autour de ce cercle, puis un autre plus loin, et cela recommence. Restez juste à la limite du cercle : entrez quand il a explosé, ressortez quand l'anneau a explosé. Ensuite, trois vagues de cercles sombres visent des joueurs : bougez, et regardez déjà le boss, car une double charge suit tout de suite. Schéma : exemple, le boss regarde le nord et tourne vers la droite.", court: "Dehors, dedans, dehors ; suivez le cône"}
+
+  n-bombos-combo:
+    titre: "Les bombes et la double charge"
+    quand: "Bombos à mèche, avec la charge"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Bombos à mèche (Fuses of Fury) et Combo de lariats (Lariat Combo) arrivent ensemble. Attendez près d'une mèche longue et regardez quel bras brille. Quand les courtes ont explosé, entrez à la place de l'une d'elles, du côté du bras qui ne brille pas : les longues explosent en même temps que la charge. Puis évitez la charge du retour.", court: "Près d'une longue, puis loin du bras"}
+
+  n-tours-bombos:
+    titre: "Les tours et les bombes"
+    quand: "Bombardement brutal, avec les bombes"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tous: {long: "Bombardement brutal (Barbarous Barrage) revient avec les bombes. Prenez une tour en vous plaçant pour être projeté près d'une mèche longue, sans finir dans le feu. Avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast), vous restez sur place : il suffit ensuite d'éviter les bombes. Les courtes explosent peu après : entrez à leur place. Passez enfin derrière le boss pour Vapeur venimeuse (Murderous Mist).", court: "Vers une longue, puis dos du boss"}
+
+  n-suite:
+    titre: "La fin, puis tout recommence"
+    quand: "Jusqu'à la fin du combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-normal"
+    consignes:
+      tank: {long: "Brûlure brutale (Brutal Burn), à partager à huit, puis Impact brutal (Brutal Impact) et ses six coups. La suite reprend ensuite à Toupie infernale (Infernal Spin), jusqu'à la victoire. Sandwich de poings (Knuckle Sandwich) revient aussi : les deux tanks ensemble.", court: "Tous ensemble, 6 coups, tanks à deux"}
+      soin: {long: "Brûlure brutale (Brutal Burn), à partager à huit, puis Impact brutal (Brutal Impact) et ses six coups. La suite reprend ensuite à Toupie infernale (Infernal Spin), jusqu'à la victoire. Sandwich de poings (Knuckle Sandwich) touche aussi les tanks : soignez-les.", court: "Tous ensemble, puis soignez 6 coups"}
+      dps: {long: "Brûlure brutale (Brutal Burn), à partager à huit, puis Impact brutal (Brutal Impact) et ses six coups. La suite reprend ensuite à Toupie infernale (Infernal Spin), jusqu'à la victoire. Sandwich de poings (Knuckle Sandwich) touche aussi les tanks : écartez-vous d'eux.", court: "Tous ensemble, 6 coups, loin des tanks"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Décidez d'avance de deux équipes de quatre (un tank, un soigneur, deux DPS), d'une place autour du boss pour chacun et d'un partenaire : un DPS avec un tank ou un soigneur. Habitude courante : tanks et soigneurs au nord, au sud, à l'est et à l'ouest, DPS dans les diagonales. Toucher le feu du bord tue. Dans les noms d'attaque, « quadruple » veut dire par paires, « octuple » chacun seul.", court: "Quadruple : paires. Octuple : seul"}
+
+  s-impact:
+    titre: "Des coups de plus en plus nombreux"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Impact brutal (Brutal Impact) touche tout le groupe, et Sandwich de poings (Knuckle Sandwich) le tank que le boss attaque. Quatre coups au début, six après le premier dopage, huit après le deuxième. Partagez Sandwich de poings à deux, ou prenez-le seul avec votre invulnérabilité, lancée tard. Il y en a cinq dans le combat : décidez d'avance qui prend lesquels. Les deux derniers, à huit coups, sont les plus durs.", court: "À deux, ou seul sans rien subir"}
+      soin: {long: "Impact brutal (Brutal Impact) touche tout le groupe : quatre coups au début, six après le premier dopage, huit après le deuxième. Gardez des soins de groupe pour chaque série. Sandwich de poings (Knuckle Sandwich) frappe autant de fois un ou deux tanks : restez loin d'eux et soignez-les.", court: "4, 6, puis 8 coups : soignez la série"}
+      dps: {long: "Impact brutal (Brutal Impact) touche tout le groupe : quatre coups au début, six après le premier dopage, huit après le deuxième. Au corps à corps, Restreinte (Feint) réduit ces dégâts. Sandwich de poings (Knuckle Sandwich) vise les tanks : restez loin d'eux.", court: "4, 6, puis 8 coups ; loin des tanks"}
+
+  s-lariat:
+    titre: "Éloignez-vous, à deux ou seul"
+    quand: "Quadruple ou octuple lariat"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: cercle, x: 50, y: 50, r: 24.4}
+      roles: {tank: [[50, 20], [50, 80]], soin: [[20, 50], [80, 50]], dps: [[28, 28], [72, 28], [28, 72], [72, 72]]}
+    consignes:
+      tous: {long: "Le boss frappe un cercle autour de lui : sortez-en, il tue. En même temps, des cônes partent vers les joueurs. Quadruple lariat (Quadruple Lariat) : par paires, un DPS avec un tank ou un soigneur, collés l'un à l'autre, car le cône est très fin. Octuple lariat (Octuple Lariat) : chacun seul, à sa place. Schéma : octuple.", court: "Hors du cercle ; paires ou seul"}
+
+  s-explongeon:
+    titre: "Le grand saut vers un bord"
+    quand: "Quadruple ou octuple explongeon"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Le boss saute sur le bord qu'il regarde : plus on est près, plus on a mal. Attendez du côté opposé, puis revenez vite vers lui. Quadruple explongeon (Quadroboom Dive) : par paires, chaque tank avec un DPS de corps à corps. Octuple explongeon (Octoboom Dive) : chacun seul, sans toucher les autres.", court: "Loin du saut, puis paires ou seul"}
+      soin: {long: "Le boss saute sur le bord qu'il regarde : plus on est près, plus on a mal. Attendez du côté opposé. Quadruple explongeon (Quadroboom Dive) : par paires, chaque soigneur avec un DPS à distance. Octuple explongeon (Octoboom Dive) : chacun seul, sans toucher les autres.", court: "Loin du saut, puis paires ou seul"}
+      dps: {long: "Le boss saute sur le bord qu'il regarde : plus on est près, plus on a mal. Attendez du côté opposé ; au corps à corps, revenez ensuite vite vers lui. Quadruple explongeon (Quadroboom Dive) : par paires, corps à corps avec un tank, distance avec un soigneur. Octuple explongeon (Octoboom Dive) : chacun seul, sans toucher les autres.", court: "Loin du saut, puis paires ou seul"}
+
+  s-tours:
+    titre: "Trois tours à la suite"
+    quand: "Bombardement brutal"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+      surs: [{x: 50, y: 23.2, r: 9.8}, {x: 50, y: 76.8, r: 9.8}, {x: 23.2, y: 23.2, r: 9.8}, {x: 76.8, y: 23.2, r: 9.8}, {x: 23.2, y: 76.8, r: 9.8}, {x: 76.8, y: 76.8, r: 9.8}, {x: 50, y: 50, r: 9.8}]
+      objets: [{x: 50, y: 23.2, etiquette: "4"}, {x: 50, y: 76.8, etiquette: "4"}, {x: 23.2, y: 23.2, etiquette: "2"}, {x: 76.8, y: 23.2, etiquette: "2"}, {x: 23.2, y: 76.8, etiquette: "2"}, {x: 76.8, y: 76.8, etiquette: "2"}, {x: 50, y: 50, etiquette: "8"}]
+      fleches: [[47, 31, 29, 68], [53, 31, 71, 68], [26, 74, 42, 58], [74, 74, 58, 58]]
+    consignes:
+      tous: {long: "Bombardement brutal (Barbarous Barrage) pose trois tours sur deux bords opposés. D'abord les deux du milieu, à quatre joueurs : en général tanks et corps à corps au nord ou à l'ouest, soigneurs et distance au sud ou à l'est. Placez-vous pour être projeté en diagonale vers un coin d'en face, deux par coin. De là, laissez-vous projeter vers la tour du centre, à huit. Le boss s'est posé dans un coin : la dernière projection doit vous envoyer derrière lui, car Vapeur venimeuse (Murderous Mist) frappe tout le reste. Gardez vos actions contre la projection pour plus tard.", court: "4 joueurs, coin à 2, centre, son dos"}
+
+  s-flammes:
+    titre: "Ses bras en feu changent tout"
+    quand: "Après le premier dopage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: anneau, x: 50, y: 50, r_int: 24.4, r_ext: 52}
+      roles: {tank: [[50, 32], [50, 68]], soin: [[32, 50], [68, 50]], dps: [[37, 37], [63, 37], [37, 63], [63, 63]]}
+    consignes:
+      tous: {long: "Dopage (Doping Draught) : regardez désormais ses bras. En feu, les lariats frappent tout sauf un disque autour du boss : collez-vous à lui, toujours par paires ou chacun seul. En feu, les explongeons projettent tout le groupe depuis le bord où il saute : Portée de bras (Arm's Length) ou Stoïcisme (Surecast) l'empêche ; sinon, placez-vous près de ce bord. Ensuite, toujours par paires ou seul. Bras sans feu : comme avant. La première fois, ses bras sont toujours en feu ; ensuite, c'est au hasard. Schéma : octuple lariat, bras en feu.", court: "Bras en feu : près de lui"}
+
+  s-chaine:
+    titre: "Faites-vous toucher par votre double"
+    quand: "Combat d'équipe, Chaîne de la mort"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 62.2, y1: 13.4, x2: 62.2, y2: 86.6, largeur: 48.8}
+        - {forme: bande, x1: 13.4, y1: 62.2, x2: 86.6, y2: 62.2, largeur: 48.8}
+      surs: [{x: 70, y: 26, r: 8}, {x: 26, y: 70, r: 8}]
+      objets: [{x: 50, y: 17, etiquette: "double"}, {x: 17, y: 50, etiquette: "double"}]
+      fleches: [[72, 36, 74, 66], [36, 72, 66, 74]]
+    consignes:
+      tous: {long: "Combat d'équipe (Tag Team) : deux doubles du boss se placent sur deux bords voisins. Chaîne de la mort (Chain Deathmatch) vous relie à l'un d'eux, et vous seul voyez votre chaîne. Il faut subir la première charge de votre double, sinon vous tombez quelques secondes plus tard, et éviter celle de l'autre. Ils reviennent ensuite : allez dans le coin que les deux ont frappé la première fois. Schéma : exemple avec un double au nord et un à l'ouest. Relié à celui du nord, commencez au nord-est ; à celui de l'ouest, au sud-ouest. Puis tous au sud-est.", court: "Touché par le vôtre, puis coin frappé"}
+
+  s-bombos:
+    titre: "Une mèche sur chaque joueur"
+    quand: "Bombos à mèche sadiques"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: cercle, x: 28.4, y: 28.4, r: 19.5}
+        - {forme: cercle, x: 32.1, y: 50, r: 19.5}
+        - {forme: cercle, x: 50, y: 67.9, r: 19.5}
+        - {forme: cercle, x: 71.6, y: 71.6, r: 19.5}
+      surs: [{x: 56, y: 44, r: 4}, {x: 55, y: 20, r: 4}, {x: 82, y: 18, r: 4}, {x: 80, y: 45, r: 4}, {x: 23, y: 77, r: 4}]
+      objets: [{x: 50, y: 32.1, etiquette: "longue"}, {x: 71.6, y: 28.4, etiquette: "longue"}, {x: 67.9, y: 50, etiquette: "longue"}, {x: 28.4, y: 71.6, etiquette: "longue"}]
+    consignes:
+      tous: {long: "Bombos à mèche sadiques (Final Fusedown) : huit bombes, et une mèche sur chaque joueur. Tous les DPS ont la même longueur, les tanks et les soigneurs l'autre : regardez la mèche sur votre personnage. Mèche courte : écartez-vous chacun près d'une bombe à mèche longue. Mèche longue : serrez-vous près du centre, côté des trois longues. Après l'explosion, échangez : les longues s'écartent là où les bombes viennent d'exploser, les courtes se serrent près du centre, de l'autre côté. Ne touchez personne avec votre explosion. Schéma : première explosion, exemple avec trois longues au nord-est.", court: "Courte : écart. Longue : centre. Échange"}
+
+  s-meches:
+    titre: "Huit mèches à éteindre, une par une"
+    quand: "Champs de mèches"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tank: {long: "Champs de mèches (Fusefield) : huit mèches, quatre courtes et quatre longues, mènent à une flaque au centre. Si une étincelle l'atteint, tout le groupe tombe. Votre compte à rebours, Bombarium, est court (26 secondes) ou long (44) : prenez une mèche de la même longueur, dans l'ordre convenu, et éteignez-la avant la fin du compte à rebours, qui tue. On éteint une étincelle en marchant dessus, les courtes d'abord. Chaque fois, tout le groupe est blessé et fragilisé deux secondes : attendez que la vie soit remontée. N'en touchez pas une seconde, et n'entrez pas dans la flaque. Attendez votre tour à côté de votre mèche, pas sur le passage de l'étincelle. Réduisez les dégâts tout du long.", court: "Chacun sa mèche, une à la fois"}
+      soin: {long: "Champs de mèches (Fusefield) : huit mèches, quatre courtes et quatre longues, mènent à une flaque au centre. Si une étincelle l'atteint, tout le groupe tombe. Votre compte à rebours, Bombarium, est court (26 secondes) ou long (44) : prenez une mèche de la même longueur, dans l'ordre convenu, et éteignez-la avant la fin du compte à rebours, qui tue. On éteint une étincelle en marchant dessus, les courtes d'abord. Chaque fois, tout le groupe est blessé et fragilisé deux secondes : attendez que la vie soit remontée. N'en touchez pas une seconde, et n'entrez pas dans la flaque. Attendez votre tour à côté de votre mèche, pas sur le passage de l'étincelle. Soignez le groupe entre deux mèches : c'est vous qui donnez le rythme.", court: "Une mèche, soignez, la suivante"}
+      dps: {long: "Champs de mèches (Fusefield) : huit mèches, quatre courtes et quatre longues, mènent à une flaque au centre. Si une étincelle l'atteint, tout le groupe tombe. Votre compte à rebours, Bombarium, est court (26 secondes) ou long (44) : prenez une mèche de la même longueur, dans l'ordre convenu, et éteignez-la avant la fin du compte à rebours, qui tue. On éteint une étincelle en marchant dessus, les courtes d'abord. Chaque fois, tout le groupe est blessé et fragilisé deux secondes : attendez que la vie soit remontée. N'en touchez pas une seconde, et n'entrez pas dans la flaque. Attendez votre tour à côté de votre mèche, pas sur le passage de l'étincelle.", court: "Chacun sa mèche, une à la fois"}
+
+  s-speciale:
+    titre: "Loin, tout près, puis un coin"
+    quand: "Quadruple ou octuple spéciale brutale"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+        - {forme: cercle, x: 50, y: 50, r: 19.5}
+      surs: [{x: 34, y: 34, r: 3}, {x: 66, y: 34, r: 3}, {x: 34, y: 66, r: 3}, {x: 66, y: 66, r: 3}]
+      fleches: [[34, 34, 17, 17], [66, 34, 83, 17], [34, 66, 17, 83], [66, 66, 83, 83]]
+    consignes:
+      tank: {long: "Quadruple ou Octuple spéciale brutale (Quadroboom, Octoboom Bombarian Special) : cinq gros coups sur tout le groupe. Puis un cercle autour du boss : éloignez-vous. Aussitôt, tout sauf un petit disque : collez-vous à lui. Il quitte enfin le ring et retombe au centre : sortez du grand cercle marqué au sol, mais restez juste au bord, en diagonale, pour être projeté vers un coin, deux joueurs par coin. À l'arrivée, restez par paires si c'est quadruple, écartez-vous aussitôt si c'est octuple. Réduisez les dégâts dès le début.", court: "Loin, près, puis bord du cercle"}
+      soin: {long: "Quadruple ou Octuple spéciale brutale (Quadroboom, Octoboom Bombarian Special) : cinq gros coups sur tout le groupe. Puis un cercle autour du boss : éloignez-vous. Aussitôt, tout sauf un petit disque : collez-vous à lui. Il quitte enfin le ring et retombe au centre : sortez du grand cercle marqué au sol, mais restez juste au bord, en diagonale, pour être projeté vers un coin, deux joueurs par coin. À l'arrivée, restez par paires si c'est quadruple, écartez-vous aussitôt si c'est octuple. Soignez sans arrêt du premier au dernier coup.", court: "Loin, près, bord du cercle ; soignez"}
+      dps: {long: "Quadruple ou Octuple spéciale brutale (Quadroboom, Octoboom Bombarian Special) : cinq gros coups sur tout le groupe. Puis un cercle autour du boss : éloignez-vous. Aussitôt, tout sauf un petit disque : collez-vous à lui. Il quitte enfin le ring et retombe au centre : sortez du grand cercle marqué au sol, mais restez juste au bord, en diagonale, pour être projeté vers un coin, deux joueurs par coin. À l'arrivée, restez par paires si c'est quadruple, écartez-vous aussitôt si c'est octuple. Évitez surtout de partir droit vers un bord : le feu tue.", court: "Loin, près, puis bord du cercle"}
+
+  s-chaine-bombos:
+    titre: "Deux chaînes à la fois"
+    quand: "Bombos à mèche, puis Combat d'équipe"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Bombos à mèche (Fuses of Fury) : huit bombes, disposées comme avant, sans mèche sur les joueurs. Attendez près d'une longue, puis entrez là où les courtes ont explosé. Chaîne de la mort (Chain Deathmatch) vous relie cette fois à un double et au boss lui-même. Il faut donc être touché par les deux : ne passez pas derrière le boss pendant Vapeur venimeuse (Murderous Mist), et subissez la première charge de votre double, pas celle de l'autre. Tout le monde est alors empoisonné : les soigneurs remontent la vie. Finissez dans le coin que les deux doubles ont frappé.", court: "Touché par le boss et votre double"}
+
+  s-fixation:
+    titre: "La toupie, puis chacun sa place"
+    quand: "Fixation de bombo à mèche"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 0, y1: 6.7, x2: 100, y2: 6.7, largeur: 13.4}
+        - {forme: bande, x1: 0, y1: 93.3, x2: 100, y2: 93.3, largeur: 13.4}
+        - {forme: bande, x1: 6.7, y1: 13.4, x2: 6.7, y2: 86.6, largeur: 13.4}
+        - {forme: bande, x1: 93.3, y1: 13.4, x2: 93.3, y2: 86.6, largeur: 13.4}
+      roles: {tank: [[50, 26], [50, 74]], soin: [[23, 77], [77, 77]], dps: [[26, 50], [74, 50], [23, 23], [77, 23]]}
+    consignes:
+      tank: {long: "Fixation de bombo à mèche (Fuse or Foe) pose une mèche sur chacun ; sa longueur n'a pas d'importance. Évitez d'abord Toupie infernale (Infernal Spin) : partez à côté du premier cône, entrez là où il a frappé, et traversez par le milieu quand les anneaux s'élargissent. Allez ensuite vite à votre place, au nord ou au sud, aussi loin du boss que vos coups le permettent, et restez écarté pour les deux explosions, en évitant les derniers anneaux par de petits pas autour de votre place.", court: "Évitez, puis nord ou sud, écarté"}
+      soin: {long: "Fixation de bombo à mèche (Fuse or Foe) pose une mèche sur chacun ; sa longueur n'a pas d'importance. Évitez d'abord Toupie infernale (Infernal Spin) : partez à côté du premier cône, entrez là où il a frappé, et traversez par le milieu quand les anneaux s'élargissent. Allez ensuite vite dans votre coin et restez écarté pour les deux explosions, en évitant les derniers anneaux par de petits pas autour de votre place.", court: "Évitez, puis votre coin, écarté"}
+      dps: {long: "Fixation de bombo à mèche (Fuse or Foe) pose une mèche sur chacun ; sa longueur n'a pas d'importance. Évitez d'abord Toupie infernale (Infernal Spin) : partez à côté du premier cône, entrez là où il a frappé, et traversez par le milieu quand les anneaux s'élargissent. Allez ensuite vite à votre place : corps à corps à l'est ou à l'ouest, distance dans un coin. Restez écarté pour les deux explosions, en évitant les derniers anneaux par de petits pas autour de votre place.", court: "Évitez, puis votre place, écarté"}
+
+  s-tours-combo:
+    titre: "Les trois tours, puis la charge"
+    quand: "Bombardement brutal, seconde fois"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Bombardement brutal (Barbarous Barrage) se joue comme la première fois jusqu'à la tour du centre. Le boss se pose alors au milieu d'un bord et prépare Combo de lariats (Lariat Combo) : regardez son bras qui brille et laissez-vous projeter de l'autre côté, vers un coin. Tout droit vers le bord, vous finiriez dans le feu. Regardez son bras une seconde fois pour la charge du retour : restez ou traversez.", court: "Centre, puis un coin loin du bras"}
+
+  s-limite:
+    titre: "La limite de temps"
+    quand: "Après le troisième dopage"
+    fiab: V
+    source: "sources/game/instances-arcadion-poids-mi-lourds-3.md#match3-sadique"
+    consignes:
+      tous: {long: "Un dernier Sandwich de poings (Knuckle Sandwich), un troisième Dopage (Doping Draught), puis Spéciale brutale ultime (Special Bombarian Special) : les coups sur tout le groupe, loin du boss, tout près de lui, et une dernière chute qui met fin au combat. Il faut avoir vaincu le boss avant, un peu après onze minutes. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.3, actif dès le début du combat, rend cette limite plus facile à tenir.", court: "Boss vaincu avant sa dernière chute"}
