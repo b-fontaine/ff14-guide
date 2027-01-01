@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#defis
   - sources/game/audit-systemes.md
-liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour", "game.instances.tillac-des-cirrus.carrefour"]
+liens: ["game.systemes.defis.deblocage-extremes", "game.systemes.bozja.carrefour", "game.systemes.defis.types-de-defis", "game.extensions.shadowbringers.carrefour", "game.systemes.defis.carrefour", "game.instances.tillac-des-cirrus.carrefour", "game.instances.castrum-marinum.carrefour"]
 ---
 
 Liste des défis de Stormblood (niveau 70) et de Shadowbringers (niveau 80), patch 7.58. Tous se font à 8 joueurs, sauf Chasse au Rathalos (extrême) à 4 `[R]`.
@@ -75,5 +75,7 @@ Les données sont celles du jeu `[O]` ; un défi « brutal » (*Hard*) est un d�
 Guides de combat sur le site :
 
 - [[game.instances.tillac-des-cirrus.carrefour]] : Le Tillac des Cirrus, normal et extrême.
+- Guides de combat sur le site :
+  - [[game.instances.castrum-marinum.carrefour]] (Castrum Marinum, normal et extrême)
 
 Voir aussi : [[game.systemes.defis.types-de-defis]], [[game.extensions.shadowbringers.carrefour]], [[game.systemes.defis.carrefour]].
