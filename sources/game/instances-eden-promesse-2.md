@@ -60,7 +60,7 @@ Déblocage du normal :
 
 Déblocage du sadique : aucune de ces quêtes ne porte la mission 30100 `[O]`, donc pas d'entrée au catalogue du site. Il faut parler à Lewrey `[O]`, après « Le jardin de l'espoir » (*Where I Belong*, 69515), la quête qui suit le quatrième combat normal (CGW ; enchaînement dans les données) `[V]`.
 
-Carte `[O]` : n4ga/00, SizeFactor 400, un carré clair centré de 199 pixels, soit 9,7 % de l'image. CGW et ffxiv_bossmod donnent une arène de 40 unités de côté `[V]`, qui ne ferait que 160 pixels à cette échelle : le dessin est plus grand que l'arène, sans explication connue `[?]`. La fiche cale le dessin sur les schémas par le côté du recadrage ; sortir du carré tue (CGW), « bord mortel » (Digital Trends) `[V]`.
+Carte `[O]` : n4ga/00, SizeFactor 400, un carré clair centré de 199 pixels, soit 9,7 % de l'image. CGW et ffxiv_bossmod donnent une arène de 40 unités de côté `[V]`, qui ne ferait que 160 pixels à cette échelle : le dessin est plus grand que l'arène, sans explication connue `[?]`. La fiche cale le dessin sur les schémas par le côté du recadrage ; sortir de l'arène tue (CGW), « bord mortel » (Digital Trends) `[V]`.
 
 Attaques `[O]` (Action ; taille en unités du jeu) :
 
