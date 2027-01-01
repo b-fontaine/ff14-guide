@@ -2,16 +2,17 @@
 id: game.systemes.raids.butin-hebdomadaire
 titre: "Butin hebdomadaire des raids : ce qu'on peut ramasser par semaine"
 type: fiche
-resume: "Les raids de l'extension en cours limitent le butin à un jeton par combat et par semaine ; les extrêmes et les raids anciens n'ont pas de limite."
+resume: "Un raid à 8 normal limite son butin à un jeton par combat et par semaine à sa sortie ; cette limite est levée pour tout le dernier palier de Dawntrail au patch 7.58. Les extrêmes et les raids anciens n'en ont pas."
 tags: ["raids", "butin", "hebdomadaire", "jetons", "reset"]
 publics: ["reprise", "niveau-max"]
 patch: "7.58"
-maj: 2026-12-29
+maj: 2027-01-01
 fiabilite: R
 perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
+  - sources/game/instances-arcadion-poids-lourds-1.md
 liens: ["game.systemes.roulettes.reinitialisation", "game.systemes.roulettes.recompenses-quotidiennes", "game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour"]
 ---
 
@@ -28,9 +29,11 @@ Le butin des raids récents est plafonné chaque semaine ; les limites sautent q
 
 `[R]` (Console Games Wiki, page Raid).
 
+**Au patch 7.58**, le dernier palier de raid à 8 normal de Dawntrail (Poids lourds CCA) n'a plus de limite par semaine : elle est levée depuis la 7.5, sauf pour la récompense de fin du match 4, libérée en 7.58 `[O]`.
+
 ## À retenir
 - Le « jeton » est une pièce d'échange : on la remet à un PNJ de la ville de l'extension pour une pièce d'équipement.
-- Pour un joueur à une heure par soir : viser 1 combat par soir de raid normal ou 1 raid en alliance par semaine suffit.
+- Pour un joueur à une heure par soir : viser 1 combat par soir de raid normal ou 1 raid en alliance par semaine suffit. Sur le palier normal actuel, on peut aussi refaire le même combat autant qu'on veut.
 - Les mémoquartz plafonnés (mnémoniques) ont leur propre plafond hebdomadaire : voir [[game.systemes.roulettes.recompenses-quotidiennes]].
 
 Voir aussi : [[game.systemes.raids.raids-normaux-fonctionnement]], [[game.systemes.raids.raids-alliance]], [[game.systemes.raids.carrefour]].

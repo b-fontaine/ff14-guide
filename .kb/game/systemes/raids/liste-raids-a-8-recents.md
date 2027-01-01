@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-3.carrefour"]
+liens: ["game.systemes.raids.raids-normaux-fonctionnement", "game.systemes.raids.liste-raids-a-8-anciens", "game.systemes.raids.butin-hebdomadaire", "game.extensions.shadowbringers.carrefour", "game.extensions.endwalker.carrefour", "game.extensions.dawntrail.carrefour", "game.systemes.raids.carrefour", "game.instances.arcadion-poids-lourds-1.carrefour", "game.instances.arcadion-poids-lourds-2.carrefour", "game.instances.arcadion-poids-lourds-3.carrefour"]
 ---
 
 Les trois séries de raids à 8 les plus récentes, avec un palier à chaque patch pair (x.0, x.2, x.4) `[R]`. Fonctionnement : [[game.systemes.raids.raids-normaux-fonctionnement]] ; séries plus anciennes : [[game.systemes.raids.liste-raids-a-8-anciens]].
@@ -46,6 +46,7 @@ Quête de départ : « “Tous les démons” » (*The Crystal from Beyond*), Ne
 
 Quête de départ : « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*), homme au chapeau de cow-boy (*Stylish Stranger*, c'est-à-dire Metem), Solution Neuf (*Solution Nine*) `[O]` (coordonnées non vérifiées `[?]`). Voir [[game.extensions.dawntrail.carrefour]].
 
+Guides sur le site, palier Poids lourds : [[game.instances.arcadion-poids-lourds-1.carrefour]], premier combat ; [[game.instances.arcadion-poids-lourds-2.carrefour]], deuxième combat.
 Guides sur le site : [[game.instances.arcadion-poids-lourds-1.carrefour]], premier combat du palier Poids lourds ; [[game.instances.arcadion-poids-lourds-3.carrefour]], troisième combat.
 
 Remarques :
