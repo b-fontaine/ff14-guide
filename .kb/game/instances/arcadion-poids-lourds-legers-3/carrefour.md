@@ -17,7 +17,7 @@ sources:
 liens: ["game.systemes.raids.carrefour", "game.systemes.raids.liste-raids-a-8-recents", "game.systemes.raids.butin-hebdomadaire", "game.systemes.raids.sadique-et-fatal"]
 ---
 
-Poids lourds-légers CCA - match 3 (*AAC Cruiserweight M3*) est le troisième des quatre combats du deuxième palier de l'Arcadion, le raid à 8 joueurs de Dawntrail `[O]`. Le nom du boss dévoile l'histoire : il n'est donné que dans le fichier de sources, marqué `SPOILER`. Deux versions, sur les trois mêmes arènes `[O]` :
+Poids lourds-légers CCA - match 3 (*AAC Cruiserweight M3*) est le troisième des quatre combats du deuxième palier de l'Arcadion, le raid à 8 joueurs de Dawntrail `[O]`. Le nom du boss dévoile l'histoire : il n'est donné que dans le fichier de sources, marqué `SPOILER`. Deux versions, sur les trois mêmes arènes `[V]` :
 
 - Normal : niveau 100, IL 715 `[O]`. « Le mal rongeur d'âme » (*Souls under Siege*), Yaana, Solution Neuf, ouvre le palier `[O]`, une fois le premier palier fini `[V]`. Les quêtes suivantes de Yaana, aux Locaux de la Société de l'Arcadion, ouvrent les matchs 1, 2, puis 3 `[O]`.
 - Sadique : niveau 100, IL 740 `[O]`. Pas de quête propre : on parle à Gabbro, Solution Neuf X:22.3 Y:17.1 `[O]`, après avoir fini les quatre matchs du palier en normal `[V]`. Il est difficile et demande un groupe préparé.

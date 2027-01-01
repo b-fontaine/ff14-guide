@@ -54,6 +54,7 @@ SPOILER. Adversaire : « Vaincre Brute Bombinator » (InstanceContentTextData 42
 Déblocage du normal :
 
 - Il faut avoir fini le premier palier : Icy Veins demande le quatrième match des poids mi-lourds, CGW la quête qui le termine (*The Neoteric Witch*), et les données la donnent comme quête préalable (70501) `[V]`.
+- La série commence à Solution Neuf par « Le nouveau challenger de l'Arcadion » (*A New Challenger Appears*) `[O]` (note `game.systemes.raids.liste-raids-a-8-recents`).
 - « Le mal rongeur d'âme » (*Souls under Siege*, 70825), niveau 100, Yaana, Solution Neuf : ouvre le palier `[O]`.
 - 70826 ouvre le match 1, 70827 le match 2, chacune demande la précédente ; Yaana, Locaux de la Société de l'Arcadion (*Greenroom*) `[O]`.
 - SPOILER : « La revanche du roi de la triche » (*Twisted Vengeance*, 70828), même PNJ et même lieu, demande 70827 ; c'est elle qui porte la mission (INSTANCEDUNGEON0 = 30149) `[O]`. Son nom annonce l'adversaire : la fiche ne la nomme pas.
@@ -83,7 +84,7 @@ Attaques `[O]` (Action ; taille en unités du jeu, N = normal, S = sadique) :
 | Grande tempête de vent | Hurricane Force | S 42348 | tout le terrain |
 | Vague de pétrification | Quarry Swamp | N 42285 ; S 42357 | tout ce que le boss voit |
 | Explosion | Explosion | N 42286 ; S 42358 | dégâts selon la distance |
-| Néo-spéciale brutale | Neo Bombarian Special | N 42287 ; S 42364 | tout le terrain, projection |
+| Néo-spéciale brutale (SPOILER) | Neo Bombarian Special | N 42287 ; S 42364 | tout le terrain, projection |
 | Regard brutal | Glower Power | N 42310, 43339 ; S 42373, 43340, 43338, 43358 | bande, largeur 14 |
 | Frappe de foudre (S : Doigt filiforme) | Electrogenetic Force | N 42311 ; S 42374 | cercle de 6 par joueur |
 | Étincelle brutale | Abominable Blink | N 42306, 43154 ; S 42377, 43156 | dégâts selon la distance |
@@ -101,7 +102,9 @@ Attaques `[O]` (Action ; taille en unités du jeu, N = normal, S = sadique) :
 | Mise à mort épineuse emprisonnée | Debris Deathmatch | S 42416 | quatre liens |
 | Dissémination de graines | Strange Seeds | S 42391, 42392, 43274 | cercle de 6 |
 | Grosse graine | Killer Seeds | S 42395 | cercle de 6 |
-| Spéciale brutale ultime | Special Bombarian Special | S 42417 à 42419 | tout le terrain |
+| Spéciale brutale ultime (SPOILER) | Special Bombarian Special | S 42417 à 42419 | tout le terrain |
+
+SPOILER : « Spéciale brutale » est l'attaque propre au boss du match 3 du premier palier (37899 à 37908 et 37931 à 37941) `[O]`. La fiche décrit ces deux attaques sans les nommer. « Impact brutal » et « Lariat épineux » rappellent aussi ce boss, plus faiblement : la fiche les garde, le joueur les lit à l'écran.
 
 États `[O]` (Status) : Mise à mort épineuse I à IV (*Thorns of Death*, 4499 à 4502 et 4466 à 4469 : au niveau IV, les PV tombent d'un coup), Malédiction pétrificante (*Stone Curse*, 4537 : une attaque met à terre).
 
@@ -114,7 +117,7 @@ CGW = Console Games Wiki, IV = Icy Veins, GE = Gamer Escape, G8 = Game8, IM = �
 - Plateforme carrée, on peut en tomber (CGW, IV, IM) `[V]`.
 - Impact brutal : trois coups (CGW, GE, G8, BM), puis six (CGW, GE, BM), puis huit (GE, IM ; G8 dit huit dès la première fois de la dernière arène) `[V]`. CGW ne cite pas les huit.
 - Massue : cercle autour du boss ; épée : tout sauf près du boss (tous) `[V]`. L'arme se voit dans sa main (GE, IM). Puis coup partagé entre les deux tanks (tous) `[V]`. Quel tank est marqué : le second pour CGW, l'un des deux pour GE et IM ; la fiche dit « un tank ».
-- Sac de spores : quatre cercles, deux tiges chacun, huit cercles (CGW, GE, IM) `[V]` ; deux places sûres au milieu (IV, GE, SK), deux dans des coins (GE, recoupé par IV et G8 en sadique) `[V]`. Le dessin exact n'est pas documenté en normal : pas de schéma.
+- Sac de spores : quatre cercles, deux tiges chacun (CGW, GE, G8, IM), un cercle au bout de chaque tige (les quatre) `[V]`. Les quatre premiers points explosent-ils une seconde fois ? Oui pour G8 et IM (douze cercles), CGW et GE n'en comptent que huit `[?]` : la fiche conseille de ne pas s'y réfugier. Il reste deux places sûres au milieu (IV, GE, SK), deux dans des coins (GE, recoupé par IV et G8 en sadique) `[V]`. Le dessin exact n'est pas documenté en normal : pas de schéma.
 - Impact épineux : partage à huit, sur un soigneur (IV), un joueur au hasard (CGW, IM) ; puis cercle rouge et huit cônes (CGW, GE, G8) `[V]`. Angle de 30° : BM ; orientation non sourcée, le schéma le dit.
 - Plantes : trois croix, un anneau (CGW, GE, G8, SK) ; à interrompre (CGW, IV, G8, IM) ; l'anneau d'abord (GE, G8, IM, SK) `[V]`. Les corps servent d'abri (CGW, IV, G8, IM) `[V]`.
 - Vague de pétrification : se cacher derrière une plante, vivante ou non (tous) `[V]`. Se retourner : GE le conseille en plus et dit que cela ne suffit pas ; SK dit que c'est inutile. Pétrifié, tout dégât est mortel (CGW, IV, BG) `[V]`.
@@ -125,28 +128,28 @@ CGW = Console Games Wiki, IV = Icy Veins, GE = Gamer Escape, G8 = Game8, IM = �
 - Nuage de spores : trois vagues (CGW, IV, GE, G8, IM) avec l'épée et un saut (CGW, G8, IM) `[V]` ; aller vers le mur à la liane (CGW, IV, GE, IM) `[V]` ; SK dit l'inverse, écarté.
 - Explongeon : gros dégâts, le sol casse (tous) `[V]`.
 - Troisième arène : bord en feu (CGW, SK), zone de dégâts (IM) `[V]`. Deux armes, celle qui brille (tous) ; Règne des épines sans incantation (CGW, GE, G8) `[V]`.
-- Lariat : le côté du bras qui brille, plus de la moitié (CGW, GE, G8, BG, SK) ; il finit au mur d'en face (CGW, IV, GE) `[V]`. Puis l'arme opposée (GE, IV, CGW) `[V]`. Quel bras brille par rapport à l'arme : non précisé en normal, voir sadique.
+- Lariat : le côté du bras qui brille, plus de la moitié (CGW, GE, G8, BG, SK) ; il finit au mur d'en face (CGW, IV, GE) `[V]`. Puis l'arme opposée (GE, IV, CGW) `[V]`. Un tiers de l'arène reste sûr (CGW) `[R]`. Quel bras brille par rapport à l'arme : non précisé en normal, voir sadique.
 - Plongeon brutal, tour à prendre tous ensemble (tous) `[V]`. Puis pétrification (CGW, GE, G8, IM) et Impact brutal (CGW, GE, G8, BM) `[V]`.
-- Suite : arme simple et coup des tanks, Impact épineux, deux armes avec Regard brutal (CGW, GE, G8, BM) `[V]`, puis répétition (tous) `[V]`.
+- Suite : arme simple et coup des tanks, Impact épineux, deux armes avec Regard brutal (CGW, GE, G8, BM), Règne des épines avec la seconde (CGW, G8, BM) `[V]`, puis répétition (tous) `[V]`.
 
 ## match3-sadique
 
 IV, G8, CGW et BM comme ci-dessus ; HL = MMOGAH, d'après Hector Lectures.
 
-- Une esquive ratée : Dégâts réduits de 35 % pendant 30 s (CGW) `[R]`. Deux équipes de quatre et places fixes (IV, G8) `[V]`.
+- Une esquive ratée : dégâts réduits de 35 % (*Damage Down*) pendant 30 s (CGW) `[R]`. Deux équipes de quatre et places fixes (IV, G8) `[V]`.
 - Impact brutal : six coups, jusqu'à huit (G8, HL) `[V]`.
-- Balayage proche ou éloigné après la zone de l'arme (IV, G8, HL) `[V]` ; invulnérabilité d'un tank possible (G8, HL) `[V]`.
+- Balayage proche ou éloigné après la zone de l'arme (IV, G8, HL) `[V]` ; invulnérabilité d'un tank possible (G8, HL) `[V]`, dans la première arène seulement (G8) `[R]`. Quatre fois (IV, BM) `[V]`.
 - Éparpillement des graines : les quatre plus proches et les quatre plus loin, attribution au hasard (HL, IV, G8) ; graines et lignes en huit directions ; quatre cercles à déposer, qui réexplosent en plus grand (IV, G8, HL) `[V]`. Le sens de rotation et les places changent selon la méthode : la fiche n'en impose pas.
-- Ensevelissement : un partage par soigneur, quatre et quatre (IV, G8, HL ; BM : deux à quatre joueurs) `[V]` ; est et ouest, ou coins intérieurs, selon l'attribution (IV) `[R]`. Vulnérabilité magique (IV) `[R]`.
-- Plantes : deux anneaux et deux croix, les tanks interrompent les anneaux (G8, IV, HL) ; Grande tempête de vent si elles survivent (G8, HL) `[V]`.
+- Ensevelissement : un partage par soigneur, quatre et quatre (IV, G8, HL ; BM : deux à quatre joueurs) `[V]` ; est et ouest, ou coins intérieurs, selon l'attribution (IV), toujours est et ouest dans une méthode de HL : la fiche renvoie à la méthode du groupe. Les cercles déposés explosent en grand environ 5 s après (BM) ; s'en éloigner (IV, HL) `[V]`. Vulnérabilité magique (IV) `[R]`.
+- Plantes : deux anneaux et deux croix, les tanks interrompent les anneaux (G8, IV, HL) ; Grande tempête de vent si elles survivent, fatale au groupe (HL, BM ; G8 et IV donnent la même échéance) `[V]`.
 - Impact épineux : partage, puis un cône par joueur, chacun sa direction (IV, G8, HL) `[V]`. Projection au nord (IV, G8, HL) `[V]`.
 - Suite mur, Regard brutal, Règne des épines, trois fois (IV ; G8 et HL pour les deux premières et la dernière) `[V]` ; cercles des joueurs non affichés (IV) `[R]`.
 - Mise à mort épineuse : lien sur le joueur visé en priorité, blesse selon la distance ; échange par Provocation si le tank lié est marqué (IV, G8, HL) `[V]`.
 - Mise à mort épineuse gigantesque : trois liens (IV, G8, HL) `[V]` ; échangeables avant de devenir une ronce seulement (HL) `[R]`. Étincelle dans le coin (IV, HL) `[V]`.
 - Dissémination de graines : quatre fois deux joueurs, un DPS et un tank ou soigneur (IV, HL), puis Grosse graine par paires (IV, G8, HL) `[V]`. Méthodes différentes d'un guide à l'autre (Bilibili, Zenith, さり式, いしあ式, EU Fixed) : aucune n'est détaillée.
-- Troisième arène : bord mortel (IV) `[R]`. Lariat : l'arme utilisée disparaît et le boss balaie de ce côté ; côté sûr, le bras qui tient encore une arme (IV dans sa liste des attaques, G8) `[V]`. IV, dans sa stratégie, dit « du côté de l'arme qui brillait avant le saut », et HL « à l'opposé de l'arme qui brille » : formules moins claires, non reprises.
+- Troisième arène : bord mortel (IV) `[R]`. Lariat : l'arme utilisée disparaît et le boss balaie de ce côté ; côté sûr, le bras qui tient encore une arme (IV dans sa liste des attaques, G8, et HL : à l'opposé de l'arme qui a brillé) `[V]`. IV, dans sa stratégie, dit l'inverse de sa propre liste : non repris.
 - Plongeon brutal pris par un tank invulnérable (IV, G8, HL) `[V]`.
 - Mise à mort épineuse emprisonnée : quatre liens pour soigneurs et distance (IV, G8, HL) ; un lien trop tendu tue (G8, HL) ; Grosse graine par paires aux quatre côtés ; plantes pétrifiées puis tuées d'un coup (IV, G8, HL) `[V]`.
-- Seconde série de graines : mêlée au nord-ouest (IV, G8, HL) ; places aux bords ou un peu à l'intérieur des coins (IV, G8) `[V]`.
+- Seconde série de graines : mêlée au nord-ouest (IV, G8, HL) ; places aux bords ou un peu à l'intérieur des coins ; puis regroupement au centre si la mêlée a les graines, au sud-ouest sinon (IV, G8) `[V]`.
 - Dernier mélange : quatre graines d'un groupe de rôles, arme, Lariat, quatre autres graines, seconde arme, Plongeon (IV, G8, HL) `[V]`.
 - Fin : balayage, Impact brutal, puis Spéciale brutale ultime, qui met fin au combat (IV, G8, HL) `[V]` ; vers 11 min 10 s (IV seul) `[R]`.
