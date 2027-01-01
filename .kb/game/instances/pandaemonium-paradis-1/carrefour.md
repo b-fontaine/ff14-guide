@@ -19,7 +19,7 @@ liens: ["game.systemes.raids.carrefour", "game.systemes.raids.liste-raids-a-8-re
 
 Ce combat (*Anabaseios: The Ninth Circle*, souvent abrégé P9) est le premier des quatre du Paradis du Pandæmonium, troisième et dernier palier du raid à 8 joueurs d'Endwalker `[O]`. Cette note ne nomme ni son titre français ni son boss, et ne dit rien de l'histoire. Deux versions, dans la même arène ronde `[O]` :
 
-- Normal : niveau 90, IL 615, équipement plafonné à 660 par le niveau, sans Renforts `[O]`. Il s'ouvre auprès de Ruissenaud, au Labyrinthos X:8.6 Y:27.5 `[O]`, une fois finis en normal les deux premiers paliers du Pandæmonium et leurs quêtes `[V]`.
+- Normal : niveau 90, niveau d'objet (IL) 615, équipement plafonné à 660 par le niveau, sans Renforts `[O]`. Il s'ouvre auprès de Ruissenaud, au Labyrinthos X:8.6 Y:27.5 `[O]`, une fois finis en normal les deux premiers paliers du Pandæmonium et leurs quêtes `[V]`.
 - Sadique : niveau 90, IL 630 `[O]`. Pas de quête propre : on parle à Nemjiji, Labyrinthos X:8.4 Y:27.4 `[O]`, après les quatre combats du palier en normal et la quête qui les suit `[R]`. Il est difficile et demande un groupe préparé.
 
 Ce qu'il faut retenir en normal `[V]` :
