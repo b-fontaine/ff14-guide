@@ -1,0 +1,570 @@
+# La tour de la Contingence (The Tower at Paradigm's Breach) : raid en alliance de Shadowbringers (patch 5.5), 24 joueurs en
+# trois équipes de 8 (A, B, C), niveau 80, niveau d'objet 495. Troisième et dernier raid de la série YoRHa: Dark Apocalypse.
+# Une seule version : clé `normal`.
+# Sources : sources/game/instances-tour-de-la-contingence.md (contingence-noms, -mission, -deblocage, -patchs, -salles, -jack,
+# -duo, -parefeu-c, -parefeu-d, -plateforme, -sommet, -limites).
+# Titre : ne dévoile rien, et la base le publie déjà sans marque ; il n'est pas masqué.
+# Noms des boss : les objectifs ne nomment que des lieux ; les noms viennent de la page officielle de la mission.
+# SPOILER : les deux derniers boss portent un nom qui dévoile l'histoire de la série (`revelateur: true`). Le dernier change de
+# nom en cours de combat : la fiche ne donne que celui de la page officielle et parle de « seconde forme ». Les ennemies du
+# passage « pare-feu C » ont elles aussi un nom évocateur : la fiche dit « ennemies ».
+# Huit cartes, n4r3/01 à /08. Pas de `trajet` : les salles de combat ne sont pas sur la même carte.
+# Salles : le lieu que nomme l'objectif, placé par les repères et le dessin des cartes ; l'attribution des combats suit l'ordre
+# des objectifs (voir #contingence-salles).
+# Aucune consigne par équipe : les sources se contredisent sur l'équipe qui prend chaque boss du deuxième combat.
+# Schémas : indicatifs, en % du recadrage (côté 8 = 82 m du jeu, soit 1,2 % par mètre). Tailles lues dans la feuille Action ;
+# côtés, sens, couleurs et places sont des exemples : le jeu les change à chaque fois.
+brouillon: true
+slug: tour-de-la-contingence
+type: raid
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 779
+    deblocage:
+      - texte: "Raid facultatif, le troisième de la série YoRHa: Dark Apocalypse. La série commence à Kholusia par la quête « Rencontre en noir et blanc » (Word about Komra) et continue une fois finie l'épopée de base de Shadowbringers. Suivez-la dans l'ordre, avec ses deux premiers raids, jusqu'à « Au chevet de Konogg » (Konogg, Alone)."
+        fiab: O
+        source: "sources/game/instances-tour-de-la-contingence.md#contingence-deblocage"
+      - {quete: 69571}
+      - texte: "Niveau 80 et niveau d'objet moyen de 495 au moins. On s'inscrit par l'Outil de mission, seul ou en équipe. Un équipement au-dessus de 530 est ramené à 530."
+        fiab: O
+        source: "sources/game/instances-tour-de-la-contingence.md#contingence-mission"
+      - texte: "Attention si vous êtes sensible aux lumières qui clignotent ou au mal des transports : le Console Games Wiki signale des flashs et des joueurs pris de nausées ou de maux de tête dans ce raid."
+        fiab: R
+        source: "sources/game/instances-tour-de-la-contingence.md#contingence-mission"
+    boss:
+      - id: jack
+        nom: {fr: "Jack", en: "Knave of Hearts"}
+        salle: {x: 49.3, y: 58.4, cote: 8, carte: "n4r3/02"}
+        parties:
+          - titre: "Les bases"
+            phases: [essentiel-raid, jack-impact, jack-doubles, jack-marques]
+          - titre: "Les blocs et la charge"
+            phases: [jack-bond, jack-charge, jack-lignes, jack-charge-impact]
+      - id: duo
+        nom: {fr: "Hansel et Gretel", en: "Hansel & Gretel"}
+        salle: {x: 49.25, y: 36.25, cote: 8, carte: "n4r3/02"}
+        phases: [duo-bouclier, duo-coups, duo-balayage, duo-ruee, duo-grande-ruee, duo-lance, duo-dernier]
+      - id: parefeu-c
+        passage: true
+        nom: {fr: "le pare-feu C", en: "Staging Node C"}
+        salle: {x: 45.55, y: 53.5, cote: 8, carte: "n4r3/03"}
+        phases: [c-vagues]
+      - id: parefeu-d
+        nom: {fr: "Fille en rouge", en: "Red Girl"}
+        revelateur: true
+        salle: {x: 54.3, y: 43.6, cote: 8, carte: "n4r3/03"}
+        parties:
+          - titre: "Première partie : les murs blancs et noirs"
+            phases: [d-couleurs, d-marques, d-rayons, d-meteore, d-copies, d-tanks]
+          - titre: "Le petit jeu de tir"
+            phases: [d-jeu]
+          - titre: "Seconde partie : le boss géant"
+            phases: [d-chaines, d-rayons-mixtes, d-deux-meteores, d-copies-tirees]
+      - id: plateforme
+        passage: true
+        nom: {fr: "la plateforme élévatrice", en: "the ascension platform"}
+        salle: {x: 50.2, y: 53.95, cote: 8, carte: "n4r3/04"}
+        phases: [p-armement, p-lasers]
+      - id: dernier
+        nom: {fr: "Déesse factice", en: "False Idol"}
+        revelateur: true
+        salle: {x: 50.05, y: 50.05, cote: 8, carte: "n4r3/05"}
+        parties:
+          - titre: "Première forme"
+            phases: [s-roue, s-croix, s-cercles, s-bascule]
+          - titre: "Seconde forme : ce qui vient du décor"
+            phases: [s-immeuble, s-trains, s-piliers, s-chute]
+          - titre: "Seconde forme : ce qui vient du boss"
+            phases: [s-bras, s-couleurs, s-tirs, s-enchaine]
+
+phases:
+  # --- tout le raid
+  essentiel-raid:
+    titre: "À 24 : suivre le groupe"
+    quand: "Avant d'entrer"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-mission"
+    consignes:
+      tank: {long: "Trois équipes de 8, avec un seul tank chacune : vous êtes celui de la vôtre, et plusieurs attaques visent les trois tanks à la fois. Six étapes : deux combats, des vagues d'ennemis, un troisième boss, deux machines, puis le dernier boss. Beaucoup d'attaques se lisent sur les gestes du boss, pas au sol.", court: "Un tank par équipe, trois en tout"}
+      soin: {long: "Trois équipes de 8, avec deux soigneurs chacune : soignez la vôtre d'abord. Six étapes : deux combats, des vagues d'ennemis, un troisième boss, deux machines, puis le dernier boss. Beaucoup d'attaques se lisent sur les gestes du boss, pas au sol.", court: "Votre équipe d'abord"}
+      dps: {long: "Trois équipes de 8. Six étapes : deux combats, des vagues d'ennemis, un troisième boss, deux machines, puis le dernier boss. Beaucoup d'attaques se lisent sur les gestes du boss, pas au sol. Dans le doute, suivez le groupe.", court: "Regardez le boss, suivez le groupe"}
+
+  # --- Jack
+  jack-impact:
+    titre: "Bouche rouge : sur les côtés"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    schema:
+      boss: {x: 50, y: 17}
+      dangers:
+        - {forme: bande, x1: 50, y1: 13.3, x2: 50, y2: 86.7, largeur: 24.4}
+      surs:
+        - {x: 25.6, y: 45, r: 7}
+        - {x: 74.4, y: 45, r: 7}
+    consignes:
+      tous: {long: "On peut tomber de cette arène. Attaque puissante (Colossal Impact) frappe en longues bandes, et la zone ne s'affiche qu'un instant : lisez le geste. Si une lueur rouge brille dans sa bouche, il frappe la bande du milieu : allez sur un côté. S'il serre les poings en tirant les bras en arrière, il frappe les deux côtés : restez au milieu. D'après le wiki, il fait les deux à la suite la première fois. (Schéma : bouche rouge.)", court: "Rouge : côtés. Poings : milieu"}
+
+  jack-doubles:
+    titre: "Les doubles : compter les cubes"
+    quand: "Après les premières attaques"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    consignes:
+      tous: {long: "Réplication (Replicate) fait apparaître un double au bord gauche ou droit, et plus tard un de chaque côté. On ne peut pas les attaquer. Combinaison (Stacking the Deck) affiche des cubes devant chacun : un cube frappe en premier, deux cubes en deuxième, trois en dernier. Chacun fait alors Attaque puissante (Colossal Impact) depuis son bord, avec les mêmes gestes : bouche rouge ou poings serrés. Évitez le premier coup, puis tournez la caméra vers le suivant.", court: "Un cube d'abord, puis deux, trois"}
+
+  jack-marques:
+    titre: "Cercles sur vous, billes rouges"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    consignes:
+      tank: {long: "Balles magiques percutantes β (Magic Artillery Beta) frappe les trois tanks d'un gros coup en cercle : écartez-vous de tous, avec une action défensive. Balles magiques percutantes α (Magic Artillery Alpha) pose un cercle sur plusieurs joueurs pendant que des sphères envoient des billes rouges : écartez-vous sans toucher les billes, qui vous rendent plus fragile.", court: "Seul, avec une défense"}
+      soin: {long: "Rugissement (Roar) blesse tout le raid : soignez. Balles magiques percutantes β (Magic Artillery Beta) frappe les trois tanks : restez loin d'eux et soignez le vôtre. Balles magiques percutantes α (Magic Artillery Alpha) pose un cercle sur plusieurs joueurs pendant que des sphères envoient des billes rouges : écartez-vous sans toucher les billes, qui vous rendent plus fragile.", court: "Écartez-vous, évitez les billes"}
+      dps: {long: "Balles magiques percutantes α (Magic Artillery Alpha) pose un cercle sur plusieurs joueurs : écartez-vous. D'après un joueur, deux cercles superposés tuent. En même temps, des sphères envoient des billes rouges : ne les touchez pas, elles vous rendent plus fragile. Balles magiques percutantes β (Magic Artillery Beta) vise les trois tanks : restez loin d'eux.", court: "Écartez-vous, évitez les billes"}
+
+  jack-bond:
+    titre: "Il saute : courez au bord du boss"
+    quand: "Après les billes, puis régulièrement"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    schema:
+      dangers:
+        - {forme: cercle, x: 30, y: 50, r: 15}
+        - {forme: cercle, x: 70, y: 50, r: 15}
+      surs:
+        - {x: 50, y: 20, r: 6}
+    consignes:
+      tous: {long: "Bond (Light Leap) : le boss saute et retombe des deux pieds, un à gauche et un à droite de l'arène. Plus vous êtes près d'un des deux points, plus le coup fait mal. Courez vers l'avant, à la place du boss : c'est l'endroit le plus sûr, et le meilleur pour la suite. Des blocs blancs sortent du sol au même moment : repérez-les.", court: "Devant, à la place du boss"}
+
+  jack-charge:
+    titre: "Un bloc blanc dans le dos"
+    quand: "Juste après le saut"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    schema:
+      boss: {x: 50, y: 17}
+      objets:
+        - {x: 50, y: 64, etiquette: "bloc"}
+      surs:
+        - {x: 50, y: 54, r: 4}
+      fleches: [[50, 27, 50, 46]]
+    consignes:
+      tous: {long: "Charge (Lunge) repousse tout le monde très loin, depuis celui qui charge, et on tombe dans le vide. Ne vous cachez pas derrière un bloc blanc : mettez-vous devant, le bloc dans votre dos, pour qu'il vous arrête. Le bloc casse, d'autres sortent ailleurs, et un double charge aussitôt depuis son bord : courez vous placer de la même façon, face à lui cette fois. D'après un joueur, Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent la poussée.", court: "Le bloc dans le dos, deux fois"}
+
+  jack-lignes:
+    titre: "Les lignes venues des côtés"
+    quand: "Seconde moitié du combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    consignes:
+      tous: {long: "Déploiement de sphères (Spheroids) pose maintenant des sphères à gauche et à droite. Elles tirent des lignes qui traversent l'arène, en deux fois. Attendez sur une ligne de la seconde série, puis entrez là où la première vient de frapper. Au même moment, plusieurs joueurs reçoivent un cercle de Balles magiques percutantes α (Magic Artillery Alpha) : gardez de la place entre vous.", court: "Entrez où la 1re a frappé"}
+
+  jack-charge-impact:
+    titre: "Le bon bloc, pas n'importe lequel"
+    quand: "En fin de combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-jack"
+    consignes:
+      tous: {long: "C'est le moment le plus dangereux. À la seconde Charge (Lunge), celle du double, le vrai boss fait en même temps Attaque puissante (Colossal Impact). Regardez d'abord son geste : bouche rouge pour le milieu, poings serrés pour les côtés. Choisissez ensuite un bloc hors de la bande visée, et mettez-le dans votre dos face au double. Être pris par les deux coups tue presque à coup sûr.", court: "Un bloc hors de la bande visée"}
+
+  # --- Hansel et Gretel
+  duo-bouclier:
+    titre: "Frapper la lance, pas le bouclier"
+    quand: "Dès le début, puis tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    consignes:
+      tank: {long: "Deux boss à la fois : deux tanks en prennent un chacun et les gardent loin l'un de l'autre. S'ils se rapprochent, un lien les unit et les deux renvoient alors les coups de dos et de côté. Le plus blessé des deux reçoit Renforcement : bouclier (Upgraded Shield), qui renvoie tout coup porté de côté ou de dos. Si c'est le vôtre, tournez sa face vers le groupe : il ne frappe pas en zone devant lui.", court: "Séparez-les, bouclier face au groupe"}
+      soin: {long: "Deux boss à la fois. L'un reçoit Renforcement : bouclier (Upgraded Shield) : tout coup porté de côté ou de dos vous est renvoyé, et fort. Évitez donc vos attaques de zone près de lui. L'autre reçoit Renforcement : lance (Upgraded Lance) : il frappe plus fort, surveillez le tank qui le tient.", court: "Pas d'attaque sur le bouclier"}
+      dps: {long: "Deux boss à la fois. Lisez leurs incantations : frappez celui qui a reçu Renforcement : lance (Upgraded Lance). Celui qui a reçu Renforcement : bouclier (Upgraded Shield) renvoie tout coup porté de côté ou de dos, et fort : gare aux attaques de zone. On ne peut le frapper que de face. Le bouclier va toujours au plus blessé des deux : relisez les incantations à chaque fois et changez de cible. D'après un guide, la lance est marquée d'une épée rouge, le bouclier d'un bouclier blanc.", court: "Frappez la lance, pas le bouclier"}
+
+  duo-coups:
+    titre: "Cri, gros coup, partage"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    consignes:
+      tank: {long: "Coup handicapant (Crippling Blow) est un gros coup sur le tank qui tient le boss : action défensive. Pilonnage magique (Riot of Magic) marque un joueur que les autres rejoignent pour partager le coup, pendant que Balles magiques α (Seed of Magic Alpha) pose un cercle sur d'autres : si vous avez un cercle, éloignez-vous. Plus tard, des ronds se posent aussi sous des joueurs : sortez-en.", court: "Défense sur le gros coup"}
+      soin: {long: "Cri déchirant (Wail) blesse tout le raid pendant que l'autre boss porte Coup handicapant (Crippling Blow) sur son tank : préparez les deux soins. Pilonnage magique (Riot of Magic) marque un joueur : rejoignez-le pour partager le coup. Balles magiques α (Seed of Magic Alpha) pose un cercle sur d'autres : si c'est vous, éloignez-vous. Plus tard, des ronds se posent aussi sous des joueurs : sortez-en.", court: "Partage ensemble ; cercles écartés"}
+      dps: {long: "Pilonnage magique (Riot of Magic) marque un joueur : rejoignez-le pour partager le coup. En même temps, Balles magiques α (Seed of Magic Alpha) pose un cercle sur d'autres joueurs : si c'est vous, éloignez-vous du groupe. Balles magiques β (Seed of Magic Beta) pose plus tard des ronds sous des joueurs : sortez-en.", court: "Partage ensemble ; cercles écartés"}
+
+  duo-balayage:
+    titre: "Deux lances : lire de quel côté"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    schema:
+      objets:
+        - {x: 31, y: 25, etiquette: "Hansel"}
+        - {x: 69, y: 25, etiquette: "Gretel"}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 270, rayon: 36}
+      surs:
+        - {x: 50, y: 73, r: 6}
+    consignes:
+      tous: {long: "Combinaison : balayage tranchant (Tandem Assault: Bloody Sweep). Les deux boss filent côte à côte au bord, et chacun frappe toute la moitié de l'arène du côté de sa lance enflammée. Lances tournées l'une vers l'autre : allez au bord opposé, loin d'eux. Lances tournées vers l'extérieur : mettez-vous entre les deux boss. Plus tard, une double flèche rouge et bleue les relie : ils vont échanger leurs places juste avant de frapper, donc faites l'inverse. (Schéma : lances à l'intérieur.)", court: "Dedans : loin. Dehors : entre eux"}
+
+  duo-ruee:
+    titre: "Le trou dans la ligne de feu"
+    quand: "Après les premiers balayages"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    schema:
+      objets:
+        - {x: 17, y: 50, etiquette: "duo"}
+      dangers:
+        - {forme: bande, x1: 20, y1: 50, x2: 80, y2: 50, largeur: 29.3}
+        - {forme: bande, x1: 37, y1: 20, x2: 37, y2: 80, largeur: 32}
+        - {forme: bande, x1: 76, y1: 20, x2: 76, y2: 80, largeur: 12}
+      surs:
+        - {x: 61.5, y: 27, r: 5}
+        - {x: 61.5, y: 73, r: 5}
+    consignes:
+      tous: {long: "Combinaison : ruée des lances (Tandem Assault: Passing Lance). Les deux boss croisent leurs lances au bord et vont foncer tout droit au milieu. Devant eux, une ligne de boules de feu va éclater vers les deux côtés. Cherchez l'endroit où il manque une boule : mettez-vous à sa hauteur, contre le bord, hors du passage des boss. (Schéma : ils partent de la gauche.)", court: "Là où il manque une boule, au bord"}
+
+  duo-grande-ruee:
+    titre: "Le choc au centre, puis un côté"
+    quand: "Avec les disques jaunes"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    schema:
+      objets:
+        - {x: 50, y: 17, etiquette: "Hansel"}
+        - {x: 50, y: 83, etiquette: "Gretel"}
+      dangers:
+        - {forme: bande, x1: 65, y1: 20, x2: 65, y2: 80, largeur: 30}
+        - {forme: cercle, x: 50, y: 50, r: 16}
+      surs:
+        - {x: 24, y: 50, r: 5}
+    consignes:
+      tous: {long: "Disques magiques (Wandering Trail) : des disques jaunes tournent au bord de l'arène et blessent plusieurs fois de suite. Puis Combinaison : grande ruée (Tandem Assault: Breakthrough) : les boss partent de deux bords opposés et se percutent au centre. Plus vous êtes près du centre, plus le choc fait mal, et toute la moitié du côté de leurs lances est frappée. Allez au bord du côté sans lance, en laissant passer les disques. (Schéma : lances à droite.)", court: "Au bord, du côté sans lance"}
+
+  duo-lance:
+    titre: "Deux éventails dos à dos"
+    quand: "Avec les disques qui traversent"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 0, ouverture: 120, rayon: 36}
+        - {forme: cone, x: 50, y: 50, angle: 180, ouverture: 120, rayon: 36}
+      surs:
+        - {x: 27, y: 50, r: 5}
+        - {x: 73, y: 50, r: 5}
+    consignes:
+      tous: {long: "Les disques jaunes traversent maintenant l'arène en passant par le centre : quittez le milieu et passez entre eux, vers le bord. Puis Lance tranchante (Hungry Lance) : les deux boss, dos à dos au centre, frappent chacun un large éventail devant eux. Mettez-vous sur un côté, entre les deux éventails. Évitez les disques d'abord : les éventails laissent plus de temps.", court: "Hors du centre, puis sur un côté"}
+
+  duo-dernier:
+    titre: "Le survivant frappe sans arrêt"
+    quand: "Quand l'un des deux est vaincu"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-duo"
+    consignes:
+      tank: {long: "Dès qu'un des deux tombe, l'autre répète Lamentation jusqu'à la fin : chaque fois, tout le raid est blessé. Il vaut mieux les vaincre presque en même temps. En frappant toujours celui qui a la lance renforcée, cela se fait à peu près tout seul. Gardez une action défensive pour votre équipe.", court: "Vaincus presque en même temps"}
+      soin: {long: "Dès qu'un des deux tombe, l'autre répète Lamentation jusqu'à la fin : chaque fois, tout le raid est lourdement blessé, et des cercles se posent sous des joueurs. Gardez vos meilleurs soins de zone pour ce moment.", court: "Gros soins de zone à la fin"}
+      dps: {long: "Dès qu'un des deux tombe, l'autre répète Lamentation jusqu'à la fin : chaque fois, tout le raid est blessé, et des cercles se posent sous des joueurs. Baissez donc les deux boss ensemble, puis finissez vite le second.", court: "Baissez-les ensemble, finissez vite"}
+
+  # --- Pare-feu C
+  c-vagues:
+    titre: "Trois au sol, puis trois en vol"
+    quand: "Après le deuxième boss"
+    fiab: R
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-c"
+    consignes:
+      tank: {long: "Trois ennemies d'abord, puis trois autres en vol. Les trois tanks se les partagent : n'en laissez pas une sans adversaire. En vol, elles préparent l'une après l'autre Lame éclair (Lightfast Blade), qui frappe toute la moitié de l'arène devant elles : passez derrière chacune, dans l'ordre d'apparition. Si une ligne vous vise, tournez-la là où il n'y a personne, puis sortez-en.", court: "Une par tank, puis dans leur dos"}
+      soin: {long: "Trois ennemies d'abord, puis trois autres en vol. En vol, elles préparent l'une après l'autre Lame éclair (Lightfast Blade), qui frappe toute la moitié de l'arène devant elles : passez derrière chacune, dans l'ordre d'apparition. Si une ligne vous vise, tournez-la là où il n'y a personne, puis sortez-en.", court: "Dans leur dos, l'une après l'autre"}
+      dps: {long: "Trois ennemies d'abord, puis trois autres en vol. En vol, elles préparent l'une après l'autre Lame éclair (Lightfast Blade), qui frappe toute la moitié de l'arène devant elles : passez derrière chacune, dans l'ordre d'apparition. Si une ligne vous vise, tournez-la là où il n'y a personne, puis sortez-en.", court: "Dans leur dos, l'une après l'autre"}
+
+  # --- Pare-feu D
+  d-couleurs:
+    titre: "Même couleur protège, l'autre casse"
+    quand: "À savoir avant de commencer"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tous: {long: "C'est le combat le plus difficile du raid. Tout y est blanc ou noir, avec une seule règle : un mur arrête une attaque de sa couleur, et casse sous une attaque de l'autre couleur. Pour vous protéger, mettez-vous donc derrière un mur de la même couleur que l'attaque. Des bandes rouge orangé apparaissent au bord, et parfois au centre : les toucher tue. Vous avez un instant pour en sortir quand elles se dessinent.", court: "Attaque blanche : mur blanc"}
+
+  d-marques:
+    titre: "Votre cercle ouvre un passage"
+    quand: "Dès que les murs sortent"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tous: {long: "Onde de choc (Shockwave) pose un cercle blanc ou noir sur plusieurs joueurs, puis Matérialisation : murs (Generate: Barrier) coupe l'arène en croix. Si vous avez un cercle blanc, collez-vous à un mur noir ; s'il est noir, à un mur blanc : en éclatant, il casse le mur et ouvre un passage. Restez loin des autres : plusieurs cercles superposés tuent. Sans cercle, écartez-vous des joueurs marqués.", court: "Cassez un mur de l'autre couleur"}
+
+  d-rayons:
+    titre: "Les flèches venues du bord"
+    quand: "Juste après les murs en croix"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    schema:
+      objets:
+        - {x: 15, y: 40, etiquette: "blanc"}
+        - {x: 50, y: 40, etiquette: "mur blanc"}
+      fleches: [[22, 40, 43, 40]]
+      surs:
+        - {x: 67, y: 40, r: 5}
+    consignes:
+      tous: {long: "Des flèches pointillées, toutes de la même couleur, partent d'un bord de l'arène : elles montrent le sens de Blanc : poignardage (Point: White) ou Noir : poignardage (Point: Black). Ces tirs traversent toute l'arène. Mettez un mur de leur couleur entre le bord d'où elles partent et vous. (Schéma : tirs blancs venus de la gauche.)", court: "Derrière un mur de leur couleur"}
+
+  d-meteore:
+    titre: "Le carré, puis le météore"
+    quand: "Après la croix"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    schema:
+      objets:
+        - {x: 48, y: 50, etiquette: "météore"}
+        - {x: 67, y: 50, etiquette: "mur"}
+      surs:
+        - {x: 75, y: 50, r: 3}
+    consignes:
+      tous: {long: "Cette fois, les murs forment un carré et une partie des joueurs est enfermée au centre. Ceux qui ont un cercle cassent un mur de l'autre couleur pour les libérer. Puis Recréation : météore (Recreate Meteor) tombe au milieu et tue quiconque n'est pas abrité. Regardez la couleur du rond qui bat au sol : sortez du carré et mettez-vous derrière un mur de cette couleur. (Schéma : météore blanc, mur blanc.)", court: "Abri : mur de la couleur du météore"}
+
+  d-copies:
+    titre: "Tourner dans le dos d'une copie"
+    quand: "Plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    schema:
+      objets:
+        - {x: 50, y: 50, etiquette: "copie"}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 120, rayon: 14.6}
+      surs:
+        - {x: 42, y: 50, r: 3}
+      fleches: [[67, 57, 59, 66]]
+    consignes:
+      tous: {long: "Réplication (Replicate) remplit l'arène de copies. Chacune tire un éventail devant elle, Tirs dispersés (Diffuse Energy), puis recommence en tournant, plusieurs fois. Le sens s'affiche au départ. N'essayez pas de tout regarder : choisissez une seule copie, de préférence près du bord, collez-vous dans son dos et tournez avec elle, au plus près.", court: "Collé au dos d'une seule copie"}
+
+  d-tanks:
+    titre: "Coups sur les tanks, coups sur tous"
+    quand: "Tout le combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tank: {long: "Concentration énergétique (Manipulate Energy) frappe les trois tanks d'un gros coup en petit cercle : écartez-vous de tous, avec une action défensive.", court: "À l'écart, avec une défense"}
+      soin: {long: "Embûche (Cruelty) blesse lourdement tout le raid et revient souvent. Concentration énergétique (Manipulate Energy) frappe les trois tanks. Vers la moitié du combat, Abstraction (Sublime Transcendence) fait encore plus mal, puis vous envoie dans un petit jeu où l'on ne peut pas soigner : remontez tout le monde vite, avant le départ.", court: "Soignez avant le petit jeu"}
+      dps: {long: "Embûche (Cruelty) blesse tout le raid et revient souvent. Concentration énergétique (Manipulate Energy) frappe les trois tanks : restez loin d'eux. Vers la moitié du combat, Abstraction (Sublime Transcendence) vous envoie dans un petit jeu où vos actions habituelles disparaissent.", court: "Restez loin des tanks"}
+
+  d-jeu:
+    titre: "Tirer : autre couleur. Parer : la même"
+    quand: "Vers la moitié de ses points de vie"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tous: {long: "Vous devenez un petit vaisseau, avec deux actions : Tir (Liminal Fire) et Inversion de polarité (F-0 Switch), qui vous fait passer du blanc au noir, et inversement. Cassez les murs, puis tirez sur la sphère du centre, de n'importe quelle couleur. Des piliers apparaissent près d'elle : détruisez-les vite, avant qu'ils n'explosent. Murs et piliers ne cassent qu'avec l'autre couleur. Quand la sphère prépare Blanc : onde (Wave: White) ou Noir : onde (Wave: Black), prenez la même couleur que l'onde. Ne traînez pas : si la sphère tient trop longtemps, c'est l'échec.", court: "Mur blanc : noir. Onde blanche : blanc"}
+
+  d-chaines:
+    titre: "Enchaîné : on marche malgré soi"
+    quand: "Dès que le boss devient géant"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tous: {long: "Le boss est géant et reste hors de l'arène. Marionnettiste (Child's Play) enchaîne plusieurs joueurs, qui marcheront tout seuls sur environ la moitié de l'arène. La flèche près de sa main donne le sens : gauche, droite, ou vers le boss. Jamais en s'éloignant de lui. Placez-vous pour finir hors des bandes qui tuent et hors des ronds sombres, qui explosent après la marche ; partir d'un rond est normal. Pas de Sprint : d'après un guide, il allonge la marche. Sans chaîne mais avec un cercle sur vous, restez loin du trajet des autres.", court: "Visez votre point d'arrivée"}
+
+  d-rayons-mixtes:
+    titre: "Flèches des deux couleurs"
+    quand: "Seconde partie, deux fois de suite"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tous: {long: "Les murs reviennent en croix, avec des trous déjà ouverts et sans cercle sur les joueurs. Les flèches sont maintenant blanches et noires, et partent de deux bords opposés, une ligne sur deux. Choisissez un mur proche, ne regardez que les flèches de sa couleur, et mettez-vous du côté où elles ne passent plus. Puis tout recommence aussitôt dans l'autre sens : haut et bas au lieu de gauche et droite, ou l'inverse.", court: "Derrière un mur de la même couleur"}
+
+  d-deux-meteores:
+    titre: "Deux météores : un seul bon coin"
+    quand: "Après les flèches mêlées"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    schema:
+      objets:
+        - {x: 28, y: 28, etiquette: "blanc"}
+        - {x: 72, y: 72, etiquette: "noir"}
+        - {x: 50, y: 29, etiquette: "mur blanc"}
+        - {x: 71, y: 50, etiquette: "mur noir"}
+      surs:
+        - {x: 67, y: 33, r: 5}
+    consignes:
+      tous: {long: "Recréation : météore (Recreate Meteor) fait tomber un météore blanc et un noir, dans deux coins opposés. D'après le wiki, une dernière volée de flèches casse encore des murs avant. Les murs en croix partagent l'arène en quatre : le bon endroit est l'un des deux coins sans météore, celui où un mur blanc vous sépare du blanc et un mur noir du noir. Il n'y en a qu'un. Cherchez-le tôt, ou suivez le gros du groupe. (Schéma : exemple.)", court: "Mur blanc côté blanc, noir côté noir"}
+
+  d-copies-tirees:
+    titre: "Les copies changent de place"
+    quand: "Si le combat dure"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-parefeu-d"
+    consignes:
+      tous: {long: "Plusieurs boss géants entourent l'arène, et leurs chaînes tirent cette fois les copies, pas les joueurs. Les copies tournent et tirent tout en se déplaçant. Gardez la même méthode : restez dans le dos d'une copie près du bord. Si elle s'en va, ou si une autre arrive sur vous, passez dans le dos de la plus proche.", court: "Toujours dans le dos d'une copie"}
+
+  # --- La plateforme élévatrice
+  p-armement:
+    titre: "Deux machines, deux gestes"
+    quand: "Pendant la montée"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-plateforme"
+    schema:
+      boss: {x: 50, y: 24}
+      dangers:
+        - {forme: bande, x1: 50, y1: 19.7, x2: 50, y2: 80.3, largeur: 22}
+      surs:
+        - {x: 28, y: 50, r: 6}
+        - {x: 72, y: 50, r: 6}
+    consignes:
+      tous: {long: "Une machine, Xun-Zi, puis une seconde, Meng-Zi, sur un autre bord. Activation de l'armement (Deploy Armaments) se lit comme les gestes du premier boss. Deux barres pleines d'électricité devant elle : elle frappe au milieu, allez sur un côté. Des panneaux qui s'ouvrent sur ses flancs : elle frappe les deux côtés, restez dans l'axe, en face d'elle. Quand elles sont deux, elles frappent l'une après l'autre, parfois presque ensemble : gardez-les toutes les deux à l'écran. (Schéma : les barres.)", court: "Barres : côtés. Panneaux : en face"}
+
+  p-lasers:
+    titre: "Lignes sur vous et billes lentes"
+    quand: "Pendant la montée"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-plateforme"
+    consignes:
+      tank: {long: "Laser surpuissant (High-powered Laser) vise plusieurs joueurs avec une ligne : si c'est vous, tournez-la vers le bord, là où il n'y a personne, puis sortez-en. Des billes roses flottent ensuite lentement : ne les touchez pas. Ces machines ne portent pas de gros coup au tank, d'après un guide.", court: "Ligne vers le bord, sans toucher"}
+      soin: {long: "Attaque multidirectionnelle (Universal Assault) blesse tout le raid : soignez. Laser surpuissant (High-powered Laser) vise plusieurs joueurs avec une ligne : si c'est vous, tournez-la vers le bord, là où il n'y a personne, puis sortez-en. Des billes roses flottent ensuite lentement : ne les touchez pas.", court: "Ligne vers le bord, gare aux billes"}
+      dps: {long: "Laser surpuissant (High-powered Laser) vise plusieurs joueurs avec une ligne : si c'est vous, tournez-la vers le bord, là où il n'y a personne, puis sortez-en. Des billes roses flottent ensuite lentement : ne les touchez pas.", court: "Ligne vers le bord, gare aux billes"}
+
+  # --- Le sommet, première forme
+  s-roue:
+    titre: "La roue : fuir du côté opposé"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    schema:
+      boss: {x: 50, y: 13}
+      objets:
+        - {x: 50, y: 24, etiquette: "roue"}
+      dangers:
+        - {forme: bande, x1: 62, y1: 19.7, x2: 62, y2: 80.3, largeur: 36.6}
+      surs:
+        - {x: 29, y: 50, r: 6}
+      fleches: [[56, 15, 70, 15]]
+    consignes:
+      tous: {long: "Déferlante magique (Made Magic) : une roue rouge tourne devant le boss. Imaginez-la posée au sol : elle va rouler du côté vers lequel elle tourne, et frapper plus de la moitié de l'arène de ce côté. Allez franchement de l'autre côté, pas juste au milieu. (Schéma : elle roule vers la droite.)", court: "À l'opposé du sens de la roue"}
+
+  s-croix:
+    titre: "Les ronds fléchés"
+    quand: "Dans les deux formes"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tank: {long: "Noir : imprécation (Darker Note) : gros coup en cercle sur les trois tanks, écartez-vous de tous avec une action défensive. Blanc : imprécation (Lighter Note) : trois joueurs traînent un rond avec deux flèches ; il se fige, puis des explosions partent dans le sens des flèches, jusqu'aux bords. Si c'est vous, posez-le et sortez-en vite. Sinon, ne restez pas dans l'axe des flèches.", court: "Hors des flèches ; seul, en défense"}
+      soin: {long: "Récital (Screaming Score) blesse tout le raid : soignez. Noir : imprécation (Darker Note) frappe les trois tanks en cercle. Blanc : imprécation (Lighter Note) : trois joueurs traînent un rond avec deux flèches ; il se fige, puis des explosions partent dans le sens des flèches, jusqu'aux bords. Si c'est vous, posez-le et sortez-en vite. Sinon, ne restez pas dans l'axe des flèches.", court: "Hors de l'axe des flèches"}
+      dps: {long: "Blanc : imprécation (Lighter Note) : trois joueurs traînent un rond avec deux flèches ; il se fige, puis des explosions partent dans le sens des flèches, jusqu'aux bords. Si c'est vous, posez-le et sortez-en vite. Sinon, ne restez pas dans l'axe des flèches. Noir : imprécation (Darker Note) frappe les trois tanks en cercle : restez loin d'eux.", court: "Hors de l'axe des flèches"}
+
+  s-cercles:
+    titre: "La bille touche l'anneau : ligne"
+    quand: "Après la roue"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tous: {long: "Cercles d'incantation (Rhythm Rings) : une rangée d'anneaux se forme sur un bord et des billes rouges y tombent lentement. Quand une bille touche son anneau, un rayon part droit devant et traverse l'arène. Mettez-vous en face d'un anneau sans bille au-dessus, et changez de place quand il en vient une. Balles magiques (Seed of Magic) pose en même temps des ronds sous des joueurs : sortez-en. D'après un guide, le rayon part en premier : laissez-le passer avant de bouger.", court: "Face à un anneau sans bille"}
+
+  s-bascule:
+    titre: "Le changement de forme"
+    quand: "À la fin de la première forme"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tank: {long: "Autorité (Eminence) blesse tout le raid et vous met à terre ; c'est normal. Le combat reprend avec une seconde forme, et le boss vient cette fois sur l'arène. En cas d'échec après ce moment, on repart d'ici, pas du début.", court: "À terre, puis seconde forme"}
+      soin: {long: "Autorité (Eminence) blesse tout le raid et vous met à terre ; c'est normal. Soignez tout le monde dès la reprise. La seconde forme vient sur l'arène. En cas d'échec après ce moment, on repart d'ici, pas du début.", court: "Soignez dès la reprise"}
+      dps: {long: "Autorité (Eminence) blesse tout le raid et vous met à terre ; c'est normal. Le combat reprend avec une seconde forme, et le boss vient cette fois sur l'arène. En cas d'échec après ce moment, on repart d'ici, pas du début.", court: "À terre, puis seconde forme"}
+
+  # --- Le sommet, seconde forme
+  s-immeuble:
+    titre: "L'immeuble qui monte du sol"
+    quand: "Dès le début de la seconde forme, deux fois"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    schema:
+      dangers:
+        - {forme: bande, x1: 19.7, y1: 50, x2: 80.3, y2: 50, largeur: 36.6}
+      surs:
+        - {x: 50, y: 26, r: 4}
+        - {x: 50, y: 74, r: 4}
+    consignes:
+      tous: {long: "On peut tomber de cette arène. Perméabilisation (Pervasion) rend le sol transparent : tournez la caméra vers le bas. Recréation : immeuble (Recreate Structure) montre sous vos pieds un grand bâtiment, avec un compte à rebours. Il va monter à travers l'arène, et ceux qu'il touche sont projetés au loin et meurent. Il est plus long que large et couvre plus de la moitié de l'arène : partez tout de suite, par son grand côté. Cela recommence aussitôt. (Schéma : un sens possible.)", court: "Regardez dessous, sortez vite"}
+
+  s-trains:
+    titre: "Feu rouge : restez sur la voie"
+    quand: "Après les immeubles, deux fois"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    schema:
+      objets:
+        - {x: 87, y: 37.9, etiquette: "vert"}
+        - {x: 87, y: 50, etiquette: "rouge"}
+      dangers:
+        - {forme: bande, x1: 80.3, y1: 37.9, x2: 19.7, y2: 37.9, largeur: 12.1}
+      surs:
+        - {x: 50, y: 50, r: 5}
+    consignes:
+      tous: {long: "Recréation : feux de circulation (Recreate Signal) pose cinq voies ferrées, avec un feu au bout de chacune. Allumage des feux (Mixed Signals) les fait passer au rouge ou au vert. Un feu vert laisse passer un train, qui tue. Un feu rouge l'arrête : mettez-vous sur une voie au feu rouge, bien au milieu. Les feux changent ensuite, et il faut recommencer. (Schéma : deux voies sur cinq.)", court: "Sur une voie au feu rouge"}
+
+  s-piliers:
+    titre: "De rocher en rocher"
+    quand: "Après les cercles de couleur"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    schema:
+      objets:
+        - {x: 25, y: 25, etiquette: "1er"}
+        - {x: 75, y: 75, etiquette: "2e"}
+      dangers:
+        - {forme: cercle, x: 25, y: 25, r: 8.5}
+        - {forme: cercle, x: 75, y: 75, r: 8.5}
+      surs:
+        - {x: 34.5, y: 34.5, r: 3}
+      fleches: [[39, 39, 64, 64]]
+    consignes:
+      tous: {long: "Éboulis (Pillar Impact) : deux énormes rochers tombent l'un après l'autre dans deux coins opposés, et chacun repousse tout le monde très loin. Repérez le premier : un rond bleu au sol. Mettez-vous juste à côté, hors du rond, entre lui et le centre : vous êtes poussé vers le second rocher, qui vous renvoie. De loin, vous tombez dans le vide. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) marchent aussi ; lancés au dernier moment, ils couvrent les deux chocs, d'après un guide.", court: "Collé au 1er rond bleu, côté centre"}
+
+  s-chute:
+    titre: "Les rochers basculent"
+    quand: "Juste après les deux poussées"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tous: {long: "Écroulement (Towerfall) : les deux rochers dressés se penchent, s'arrêtent un instant, puis s'abattent en travers de l'arène. Être dessous tue. Regardez de quel côté chacun penche, et sortez de cette ligne. Fiez-vous au rocher lui-même : d'après un guide, son ombre peut tromper. Vous avez le temps : ne courez pas au hasard.", court: "Jamais du côté où ça penche"}
+
+  s-bras:
+    titre: "Deux ailes ou une massue"
+    quand: "Toute la seconde forme"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 31.2, y1: 19.7, x2: 31.2, y2: 80.3, largeur: 23}
+        - {forme: bande, x1: 68.8, y1: 19.7, x2: 68.8, y2: 80.3, largeur: 23}
+      surs:
+        - {x: 50, y: 30, r: 5}
+        - {x: 50, y: 70, r: 5}
+    consignes:
+      tous: {long: "Bras armé (Heavy Arms) : des rochers s'assemblent autour du boss. Deux rochers, un de chaque côté, comme des ailes : il frappe les deux côtés, mettez-vous devant ou derrière lui, bien dans l'axe. Un seul long rocher, qu'il enfourche : il frappe une ligne devant et derrière, mettez-vous sur un côté. Décidez au geste : quand la zone s'affiche, il est presque trop tard. (Schéma : les ailes.)", court: "Ailes : dans l'axe. Massue : côté"}
+
+  s-couleurs:
+    titre: "Noir devant, blanc derrière"
+    quand: "Toute la seconde forme"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tous: {long: "Corruption (Distortion) entoure chaque joueur d'un anneau : noir devant lui, blanc derrière. Puis Ultime cantate (The Final Song) fait tomber de grands anneaux au centre de l'arène, l'un après l'autre. Anneau noir : regardez le centre. Anneau blanc : tournez le dos au centre. Il faut être bien tourné quand l'anneau touche le sol. Attaquer vous retourne vers votre cible : au besoin, arrêtez-vous un instant.", court: "Noir : face. Blanc : dos au centre"}
+
+  s-tirs:
+    titre: "Le train s'arrête, les billes arrivent"
+    quand: "Plus tard dans la seconde forme"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tous: {long: "Une seule voie apparaît, au bord de l'arène. Un train s'y arrête et des silhouettes en descendent : elles envoient sans cesse des billes lentes à travers l'arène. Glissez-vous entre les billes, en gardant un œil sur ce bord, car les anneaux de couleur, les bras armés et les ronds fléchés continuent en même temps.", court: "Glissez-vous entre les billes"}
+
+  s-enchaine:
+    titre: "Tout à la suite"
+    quand: "En fin de combat"
+    fiab: V
+    source: "sources/game/instances-tour-de-la-contingence.md#contingence-sommet"
+    consignes:
+      tous: {long: "Les attaques connues s'enchaînent : les cinq voies, puis les bras armés, puis les deux rochers. Pendant les voies revient Anneau d'incantation (Rhythm Rings), les anneaux à billes de la première forme ; d'après le wiki, ils gênent la vue. Traitez-les une par une. Repérez votre voie au feu rouge dès qu'il s'allume, puis les anneaux. Ensuite, la boucle recommence jusqu'à la victoire.", court: "Le feu rouge d'abord, puis le reste"}
