@@ -123,17 +123,17 @@ Recoupé par CGW, GE et Imasara au moins `[V]`, sauf mention contraire.
 
 - Les deux dieux trop proches se lient et se renforcent (CGW, Game8, Playguide, Skycoach).
 - Points de vie partagés (CGW, GE, Imasara, Playguide).
-- Limite de temps : environ 8 minutes (CGW), 9 (Playguide) ; puis attaque qui tue tout le raid (CGW, Playguide, Skycoach). Fin du compte à rebours dès qu'un des deux est vaincu : CGW `[R]`, non repris.
+- Limite de temps : environ 8 minutes (CGW), 9 (Playguide) ; puis attaque qui tue tout le raid (CGW, Playguide, Skycoach). Le compte à rebours s'arrête dès qu'un des deux est vaincu : CGW `[R]`.
 - Quelle équipe prend quel dieu : B pour Althyk et C pour Nymeia (Game8), A et C (Imasara) : désaccord `[?]`, la fiche n'attribue rien.
-- Cartes : sens et couleurs d'après GE, Game8, Playguide et CGW ; états recoupés avec la feuille Status. Cœurs ou soleils, jamais les deux dans un combat : CGW `[R]` ; Playguide et Imasara disent « l'un ou l'autre ». Cartes à l'envers après les premières : CGW, GE, Playguide. Se préparer 2 à 3 secondes avant : Imasara.
+- Cartes : sens et couleurs d'après GE, Game8, Playguide et CGW ; états recoupés avec la feuille Status. Cœurs ou soleils, jamais les deux dans un combat : CGW `[R]`, non repris ; Playguide et Imasara disent « l'un ou l'autre ». Cartes différentes selon les joueurs après les premières (CGW, GE). Cartes à l'envers après les premières : CGW, GE, Playguide. Se préparer 2 à 3 secondes avant : Imasara.
 - Accélération quand il reste environ 8 secondes (GE, Imasara) ; message du jeu « Accélération du temps dans 3 secondes… » (InstanceContentTextData 35167 à 35170) `[O]`.
-- Grande hache : cône vers un joueur, tue presque à coup sûr (CGW) `[R]`.
-- Bandes sombres permanentes (CGW, Skycoach) ; à éviter, sauf pour Manipulation gravitationnelle (toutes les sources). Douze joueurs pour Hydroptôse (Imasara) `[R]` : la fiche dit « une douzaine ».
+- Grande hache : cône de 60° vers un joueur, après une carte non accélérée (ordre de GE et d'Imasara) ; tue presque à coup sûr (CGW) `[R]`, non repris. Cône « pas trop large » (GE), « large » (Skycoach).
+- Bandes sombres permanentes (CGW, Skycoach) ; à éviter, sauf pour Manipulation gravitationnelle (toutes les sources). Douze joueurs pour Hydroptôse (Imasara) `[R]` : la fiche dit « plusieurs ».
 - Hydrorythme : ligne au milieu, puis vers l'est et l'ouest (Playguide) `[R]` ; poussée annulable (Game8) `[R]`.
 - Hydrostase : ordre par losanges ; deux poussées annulables sur trois (CGW, Game8).
 - Flaques accélérées : la flaque reliée passe première (CGW, GE, Imasara, Playguide, Game8). Le CGW et Game8 disent que c'est la troisième ; Playguide la deuxième ou la troisième : la fiche ne donne pas de numéro fixe.
 - Pétra : deux tanks, celui d'Althyk et le tank libre (Imasara, Playguide, Game8). Skycoach dit les trois : écarté.
-- Vague avec carte accélérée : entrer dans la première ligne puis obéir à la carte (CGW ; suite confirmée par GE).
+- Vague avec carte accélérée : entrer dans la première ligne puis obéir à la carte (CGW). L'accélération touche la vague d'après le CGW, la carte d'après GE : la consigne convient aux deux.
 
 ## euphrosyne-glacier
 
@@ -146,16 +146,16 @@ CGW, GE et Imasara `[V]`.
 
 Recoupé par CGW, GE et Imasara au moins `[V]`, sauf mention contraire.
 
-- Tetrapagos : quatre zones montrées, puis frappées dans le même ordre. À l'abri des deux premières, puis à l'opposé : CGW. Retenir la première et la troisième : Imasara. Deux coups reçus tuent : Skycoach `[R]`, non repris.
+- Tetrapagos : quatre zones montrées, puis frappées dans le même ordre. À l'abri des deux premières, puis à l'opposé : CGW, pour la plupart des ordres seulement. Ordre tiré au sort (CGW, GE, Imasara) ; Playguide pense que le premier est fixe, sans certitude. Retenir la première et la troisième : Imasara. Deux coups reçus tuent : Skycoach `[R]`, non repris.
 - Lance du destin : A au nord-ouest, B au sud, C au nord-est (Game8) ; A à l'ouest, B au sud, C à l'est (Imasara) : même répartition `[V]`. GE dit d'aller selon la lettre de son équipe et conseille des marques au nord-est, au nord-ouest et au sud. C'est une habitude de joueurs, pas une règle du jeu.
 - Une tour vide blesse gravement le raid : CGW `[R]`.
 - Transpercement millénaire : les cercles se rassemblent du côté frappé (CGW, GE, Game8, Playguide, Imasara).
 - Lochos : deux moitiés, un quart libre (toutes les sources).
 - Volonté de Halone : anneaux du bord vers le centre ; entrer dans le premier, puis rester au bord (toutes les sources). Gel (CGW, GE, Imasara).
-- Lances de glace : trois, une par équipe, même répartition que les tours (Game8, Imasara) `[V]` ; une quatrième au centre. Murs de glace (CGW, Game8, GE, Imasara) ; les soins ne passent pas (GE) `[R]`. Hors des zones libres : Gelure (CGW). Lance détruite : mur levé, centre attaquable (CGW, GE, Imasara). Cheimon tourne (toutes) ; il cesse quand une première lance tombe (GE, Playguide) `[V]`, non repris.
+- Lances de glace : trois, une par équipe, même répartition que les tours (Game8, Imasara) `[V]` ; une quatrième au centre. Murs de glace (CGW, Game8, GE, Imasara) ; les soins ne passent pas (GE) `[R]`. Hors des zones libres : Gelure (CGW). Lance détruite : mur levé, centre attaquable (CGW, GE, Imasara). Cheimon tourne (toutes) ; aller du côté non balayé (CGW, GE, Playguide, Imasara), Skycoach conseille de suivre la rotation : écarté ; il cesse quand une première lance tombe (GE, Playguide) `[V]`, non repris.
 - Jauge : 100 = défaite (CGW, Playguide, Skycoach). Égide : plusieurs coups puis un plus fort (GE, Playguide) ; plus forte selon la jauge (Imasara, Skycoach).
 - Lochos avec Transpercement : un huitième libre (CGW, Imasara).
-- Khalaza : huit cercles et un partage (Imasara) ; GE ne cite que les cercles, CGW les deux.
+- Khalaza : huit cercles et un partage (Imasara) ; GE ne cite que les cercles, CGW les deux. Sans incantation d'après GE ; avec, d'après Imasara et la feuille Action (3 s).
 - Transpercement tetrapagos : les cercles rouges apparaissent pendant les coups (Game8) ou les annonces (CGW). Garder Sprint : Game8 `[R]`.
 
 ## euphrosyne-menphina
@@ -168,7 +168,7 @@ Recoupé par CGW, GE et Imasara au moins `[V]`, sauf mention contraire.
 - Coucher de lune puis Halo hivernal : le boss finit au troisième cercle (toutes les sources).
 - Quatre lunes : demi-lunes d'abord, noires ensuite (CGW, GE, Imasara, Game8) ; feuille Action : 6 puis 12 secondes.
 - Quatre piliers avant 100, sinon défaite (CGW ; Skycoach, Imasara, Playguide, Game8 pour l'urgence). Élémentaires non attaquables et cônes : CGW ; cônes : GE.
-- Griffe levée du chien : moitié gauche ou droite (toutes les sources). Le chien n'est pas attaquable (Imasara). Il va au nord d'après Playguide `[R]`, « à un bord » d'après les autres.
+- Griffe levée du chien : moitié gauche ou droite (toutes les sources). Le chien n'est pas attaquable (Imasara) `[R]`. Il va au nord d'après Playguide `[R]`, « à un bord » d'après les autres.
 - Impacts : deux, à l'opposé l'un de l'autre (CGW, GE). Se placer au bord (Imasara) ; « à mi-chemin des deux » est déduit de leur place.
 - Verglas : glissade courte (GE) `[R]` ; priorité au dessous de Menphina (Game8) `[R]`.
 - Grande lune avec le chien au bord : la ligne d'abord, les moitiés ensuite (CGW, GE).
