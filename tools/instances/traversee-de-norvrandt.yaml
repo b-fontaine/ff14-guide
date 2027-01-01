@@ -1,0 +1,378 @@
+# La Traversée de Norvrandt : donjon d'épopée de niveau 80 (IL 460), Shadowbringers (patch 5.3), une seule version.
+# Sources : sources/game/instances-traversee-de-norvrandt.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Guides rédigés séparément : Console Games Wiki, Gamer Escape, PC Invasion, Thonky, Digital Trends, et en japonais
+# Kamigame, Game Ranbu et Tofu Games ; formes d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures.
+# SPOILER : titre affiché (un nom de région, que les notes officielles donnent en clair) ; les trois boss sont masqués.
+# Le déblocage est un texte, sans nom de quête. Les ennemis du chemin, les alliés et les lieux des objectifs ne sont pas nommés.
+# Les attaques dont le nom trahit un boss sont décrites sans être citées.
+# Trois cartes (n4db/01 à /03, SizeFactor 200), un boss sur chacune. Limite du format : un seul trajet, sur une seule carte.
+# La première est retenue ; les deux autres boss ont leur carte dans `salle`.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données ; places et orientations :
+# des exemples, sauf mention.
+slug: traversee-de-norvrandt
+type: donjon
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 737
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée de Shadowbringers (l'histoire principale) : le donjon s'ouvre au niveau 80, pendant les quêtes ajoutées par la mise à jour 5.3. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 460 pour s'inscrire. Au-delà de 500, l'équipement est ramené à 500.", fiab: O, source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: O, source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"}
+    trajet:
+      points:
+        - [50.3, 69.3]   # 0 bout du sud : départ supposé
+        - [51.5, 67.1]
+        - [53.0, 65.7]
+        - [55.2, 63.5]
+        - [55.5, 61.5]
+        - [55.2, 59.1]
+        - [55.2, 56.6]
+        - [55.0, 54.7]
+        - [54.9, 53.2]
+        - [54.4, 51.3]
+        - [53.5, 49.3]
+        - [51.0, 48.1]
+        - [49.1, 46.6]
+        - [48.1, 44.4]
+        - [47.4, 42.5]
+        - [45.7, 39.3]
+        - [45.0, 37.1]
+        - [44.7, 34.3]   # 17 salle du premier boss
+      consignes:
+        tous: "Un seul chemin. Ce plan ne montre que la première des trois parties, du sud au nord ; le point de départ est supposé. Chacune des deux autres a sa propre carte et finit aussi par un boss. En route, des personnages du jeu combattent parfois à vos côtés. Après le premier boss, leurs attaques se dessinent en bleu au sol : elles visent les ennemis."
+        tank: "Rien ne presse : prenez un groupe d'ennemis à la fois si c'est votre première visite. Après le premier boss, amenez les ennemis dans les zones bleues de vos alliés."
+        soin: "Suivez le tank et soignez-le pendant les groupes d'ennemis. Des cercles visent un joueur au hasard : sortez-en. Si le cercle vous suit, écartez-vous des autres."
+        dps: "Attaquez le même groupe que le tank. Avant le premier boss, des ennemis alignés tirent chacun une longue ligne droite : passez entre les lignes, ou attendez qu'elles s'arrêtent."
+      fiab: R
+      source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Voleur spectral", en: "Spectral Thief"}
+        revelateur: true
+        # Salle carrée de 39 unités : de 26,2 à 73,8.
+        salle: {x: 44.7, y: 34.3, cote: 8}
+        point: 17
+        phases: [un-tank, un-elan, un-groupe, un-couteaux, un-double, un-ensemble]
+      - id: deuxieme
+        nom: {fr: "Nécromancienne spectrale", en: "Spectral Necromancer"}
+        revelateur: true
+        # Salle ronde, rayon 19,5 unités (23,8 %).
+        salle: {x: 65.4, y: 61.4, cote: 8, carte: "n4db/02"}
+        phases: [deux-cone, deux-debout, deux-flaques, deux-rampants, deux-coups, deux-suite]
+      - id: dernier
+        nom: {fr: "Berserker spectral", en: "Spectral Berserker"}
+        revelateur: true
+        # Salle carrée, puis croix : branches de 20 unités (24,4 %), larges de 20 (d'après BossMod).
+        salle: {x: 67.9, y: 49.4, cote: 8, carte: "n4db/03"}
+        phases: [fin-cri, fin-partage, fin-tranches, fin-poussee, fin-rochers, fin-cratere]
+
+phases:
+  un-tank:
+    titre: "Un gros coup sur le tank"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    consignes:
+      tank: {long: "Le boss vous frappe trois fois de suite, très fort : lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Le boss frappe le tank trois fois de suite, très fort : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Le boss frappe très fort le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  un-elan:
+    titre: "Il saute sur la marque : fuyez la marque"
+    quand: "Juste après le premier coup sur le tank"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cercle de 15 unités (18,3 %) d'après les données ; place du boss et de la marque : un exemple.
+      boss: {x: 38, y: 62}
+      dangers:
+        - {forme: cercle, x: 60, y: 42, r: 18.3}
+      objets:
+        - {x: 60, y: 42, etiquette: "marque"}
+      fleches: [[41, 59, 53, 48]]
+      surs: [{x: 31, y: 68, r: 4}]
+    consignes:
+      tous: {long: "Élan (Dash) dessine un grand cercle autour du boss et pose une marque violette ailleurs dans la salle, reliée à lui par un trait. Ne fuyez pas le cercle : c'est la marque qu'il faut fuir. Quand les boules vertes autour du boss ont toutes disparu, il saute sur la marque et le grand cercle frappe là-bas.", court: "Loin de la marque, pas du boss"}
+
+  un-groupe:
+    titre: "Un coup de groupe, puis un cercle chacun"
+    quand: "Après le premier saut, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cercles de 5 unités (6,1 %) d'après les données ; places des joueurs : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 36, y: 36, r: 6.1}
+        - {forme: cercle, x: 64, y: 36, r: 6.1}
+        - {forme: cercle, x: 36, y: 64, r: 6.1}
+        - {forme: cercle, x: 64, y: 64, r: 6.1}
+      roles: {tank: [[36, 36]], soin: [[36, 64]], dps: [[64, 36], [64, 64]]}
+    consignes:
+      tank: {long: "Un tourbillon blesse tout le groupe et ne s'évite pas. Ensuite, un petit cercle suit chaque joueur : écartez-vous des autres, pour que les cercles ne se touchent pas.", court: "Cercle sur vous : écartez-vous"}
+      soin: {long: "Un tourbillon blesse tout le groupe et ne s'évite pas : soignez tout le monde. Ensuite, un petit cercle suit chaque joueur et le blesse : écartez-vous des autres, pour que les cercles ne se touchent pas, puis soignez encore.", court: "Écartez-vous, puis soignez le groupe"}
+      dps: {long: "Un tourbillon blesse tout le groupe et ne s'évite pas. Ensuite, un petit cercle suit chaque joueur : écartez-vous des autres, pour que les cercles ne se touchent pas.", court: "Cercle sur vous : écartez-vous"}
+
+  un-couteaux:
+    titre: "Quatre couteaux dans les coins"
+    quand: "Quand des couteaux apparaissent aux coins"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Lignes de 2 unités de large (2,4 %) d'après les données, depuis les quatre coins (CGW) ; place du groupe : un exemple.
+      dangers:
+        - {forme: bande, x1: 28, y1: 28, x2: 72, y2: 72, largeur: 2.4}
+        - {forme: bande, x1: 72, y1: 28, x2: 28, y2: 72, largeur: 2.4}
+      objets:
+        - {x: 28, y: 28, etiquette: "couteau"}
+        - {x: 72, y: 28, etiquette: "couteau"}
+        - {x: 28, y: 72, etiquette: "couteau"}
+        - {x: 72, y: 72, etiquette: "couteau"}
+      fleches: [[50, 46, 50, 36]]
+    consignes:
+      tous: {long: "Lancer de couteau de poltron (Chicken Knife) fait apparaître un couteau dans chaque coin de la salle. Chacun vise un joueur, puis tire une ligne étroite qui traverse la salle. Restez groupés jusqu'à ce que les lignes se dessinent : il reste ainsi plus de place libre. Faites alors un pas de côté.", court: "Groupés, puis un pas de côté"}
+
+  un-double:
+    titre: "Deux marques et des bandes : un tiers est sûr"
+    quand: "Avec les premiers couteaux"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Bandes de 14 unités (17,1 %) d'après les données ; trois couloirs (Gamer Escape). Couloirs touchés et sens : un exemple.
+      dangers:
+        - {forme: bande, x1: 32.9, y1: 26.2, x2: 32.9, y2: 73.8, largeur: 17.1}
+        - {forme: bande, x1: 50, y1: 26.2, x2: 50, y2: 73.8, largeur: 17.1}
+      objets:
+        - {x: 32.9, y: 40, etiquette: "marque"}
+        - {x: 50, y: 60, etiquette: "marque"}
+      surs: [{x: 66.5, y: 50, r: 6}]
+      fleches: [[54, 50, 63, 50]]
+    consignes:
+      tous: {long: "Élan d'ombre (Shadowdash) pose deux marques au lieu d'une, et le boss se dédouble pour frapper aux deux en même temps. Regardez le dessin autour de lui. Si c'est une large bande, elle frappera sur chaque marque, dans le même sens : deux tiers de la salle sont touchés. Évitez d'abord les lignes des couteaux, puis allez dans le tiers sans marque. Si c'est un grand cercle, éloignez-vous des deux marques.", court: "Couteaux d'abord, puis tiers libre"}
+
+  un-ensemble:
+    titre: "Deux marques rondes et un cercle chacun"
+    quand: "Plus tard, quand tout arrive ensemble"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cercles de 15 unités (18,3 %) d'après les données ; place des marques : un exemple.
+      dangers:
+        - {forme: cercle, x: 37, y: 37, r: 18.3}
+        - {forme: cercle, x: 63, y: 63, r: 18.3}
+      objets:
+        - {x: 37, y: 37, etiquette: "marque"}
+        - {x: 63, y: 63, etiquette: "marque"}
+      surs: [{x: 66, y: 34, r: 5}, {x: 34, y: 66, r: 5}]
+    consignes:
+      tous: {long: "Les deux marques reviennent, parfois avec un grand cercle au lieu de la bande. En même temps, les couteaux tirent et un petit cercle suit chaque joueur. Éloignez-vous des deux marques, et gardez un peu d'écart entre vous dans la place qui reste.", court: "Loin des deux marques, et écartés"}
+
+  deux-cone:
+    titre: "Un large cône : sortez-en, il peut tuer"
+    quand: "Dès le début, puis plus tard"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cône de 120° d'après les données, coupé au bord de la salle ; direction : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cone, x: 50, y: 50, angle: 90, ouverture: 120, rayon: 23.8}
+      fleches: [[57, 43, 47, 37]]
+      surs: [{x: 37, y: 50, r: 6}]
+    consignes:
+      tank: {long: "Extra Ténèbres absolues (Absolute Dark II) frappe un très large cône vers un joueur au hasard : un tiers de la salle. Sortez-en, par le côté ou en passant derrière le boss. Qui est touché reçoit Glas (Doom), un compte à rebours mortel que le soigneur peut retirer.", court: "Sortez du cône, passez derrière"}
+      soin: {long: "Extra Ténèbres absolues (Absolute Dark II) frappe un très large cône vers un joueur au hasard : un tiers de la salle. Sortez-en, par le côté ou en passant derrière le boss. Qui est touché reçoit Glas (Doom), un compte à rebours mortel : lancez aussitôt Guérison (Esuna) sur ce joueur.", court: "Sortez du cône ; Glas : Guérison"}
+      dps: {long: "Extra Ténèbres absolues (Absolute Dark II) frappe un très large cône vers un joueur au hasard : un tiers de la salle. Sortez-en, par le côté ou en passant derrière le boss. Qui est touché reçoit Glas (Doom), un compte à rebours mortel que le soigneur peut retirer.", court: "Sortez du cône, passez derrière"}
+
+  deux-debout:
+    titre: "Zombies debout : tous au même endroit"
+    quand: "Quand des zombies debout courent vers vous"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Explosions de 8 unités (9,8 %) d'après les données ; place des corps près du centre : conseil de trois guides.
+      dangers:
+        - {forme: cercle, x: 48, y: 48, r: 9.8}
+        - {forme: cercle, x: 52, y: 48, r: 9.8}
+        - {forme: cercle, x: 48, y: 52, r: 9.8}
+        - {forme: cercle, x: 52, y: 52, r: 9.8}
+      objets:
+        - {x: 50, y: 50, etiquette: "corps"}
+      fleches: [[43, 43, 35, 35], [57, 43, 65, 35], [43, 57, 35, 65], [57, 57, 65, 65]]
+    consignes:
+      tous: {long: "Quatre zombies apparaissent, chacun relié par un trait clair à un joueur. Ils ne peuvent pas être battus : ils vous suivent, frappent un peu, puis s'écroulent d'eux-mêmes. Menez-les tous au même endroit, près du boss. Dès qu'ils tombent, éloignez-vous : leurs corps explosent peu après, et aucune zone ne se dessine au sol.", court: "Zombies groupés, puis éloignez-vous"}
+
+  deux-flaques:
+    titre: "Des flaques sur la moitié de la salle"
+    quand: "Après la première explosion"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cinq cercles de 9 unités (11 %) d'après les données : un au centre, quatre en arc d'un côté (Gamer Escape). Côté et places exactes : un exemple.
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11}
+        - {forme: cercle, x: 53.8, y: 35.9, r: 11}
+        - {forme: cercle, x: 63.3, y: 43.8, r: 11}
+        - {forme: cercle, x: 63.3, y: 56.2, r: 11}
+        - {forme: cercle, x: 53.8, y: 64.1, r: 11}
+      surs: [{x: 32, y: 50, r: 5}]
+    consignes:
+      tous: {long: "Marécage de souffrance (Pain Mire) dessine cinq grands cercles : un au centre, quatre d'un même côté. Allez de l'autre côté. Ils laissent des flaques vertes qui vous blessent tant que vous restez dessus : n'y marchez pas. D'après un guide, elles changent de côté plus tard : les anciennes disparaissent juste avant que les nouvelles tombent, et il faut alors traverser.", court: "Du côté sans flaques"}
+
+  deux-rampants:
+    titre: "Zombies rampants : chacun loin des autres"
+    quand: "Juste après les flaques"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Flaques de l'exemple précédent ; joueurs à plus de 9 unités (11 %) les uns des autres, pour des explosions de 8 : un exemple.
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 11}
+        - {forme: cercle, x: 53.8, y: 35.9, r: 11}
+        - {forme: cercle, x: 63.3, y: 43.8, r: 11}
+        - {forme: cercle, x: 63.3, y: 56.2, r: 11}
+        - {forme: cercle, x: 53.8, y: 64.1, r: 11}
+      roles: {tank: [[42.9, 30.5]], dps: [[31, 41.8], [31, 58.2]], soin: [[42.9, 69.5]]}
+    consignes:
+      tank: {long: "Cette fois, les zombies rampent et le trait qui vous relie est sombre. Ils finissent toujours par bondir sur leur joueur : vous ne pouvez plus bouger, puis ils explosent. Cette explosion-là ne s'évite pas, mais celle des voisins, si. Écartez-vous donc les uns des autres avant d'être attrapé, le plus loin possible, sans marcher dans les flaques.", court: "Écartez-vous avant d'être pris"}
+      soin: {long: "Cette fois, les zombies rampent et le trait qui vous relie est sombre. Ils finissent toujours par bondir sur leur joueur : vous ne pouvez plus bouger, puis ils explosent. Cette explosion-là ne s'évite pas, mais celle des voisins, si. Écartez-vous donc des autres avant d'être attrapé, sans marcher dans les flaques, et soignez tout le groupe ensuite.", court: "Écartez-vous, puis soignez le groupe"}
+      dps: {long: "Cette fois, les zombies rampent et le trait qui vous relie est sombre. Ils finissent toujours par bondir sur leur joueur : vous ne pouvez plus bouger, puis ils explosent. Cette explosion-là ne s'évite pas, mais celle des voisins, si. Écartez-vous donc les uns des autres avant d'être attrapé, le plus loin possible, sans marcher dans les flaques.", court: "Écartez-vous avant d'être pris"}
+
+  deux-coups:
+    titre: "Un coup de groupe, et un coup sur le tank"
+    quand: "Plusieurs fois pendant le combat"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    consignes:
+      tank: {long: "Tempête de chaos (Chaos Storm) blesse tout le groupe et ne s'évite pas. Toucher purulent (Twisted Touch) est un gros coup sur vous seul : lancez une action qui réduit les dégâts pendant l'incantation.", court: "Coup sur vous : protégez-vous"}
+      soin: {long: "Tempête de chaos (Chaos Storm) blesse tout le groupe et ne s'évite pas : soignez tout le monde. Toucher purulent (Twisted Touch) est un gros coup sur le tank : gardez-lui un soin.", court: "Soignez le groupe, et surtout le tank"}
+      dps: {long: "Tempête de chaos (Chaos Storm) blesse tout le groupe et ne s'évite pas. Toucher purulent (Twisted Touch) est un gros coup sur le tank seul. Continuez à frapper.", court: "Rien à éviter : continuez à frapper"}
+
+  deux-suite:
+    titre: "Les deux sortes de zombies à la suite"
+    quand: "Plus tard dans le combat"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    consignes:
+      tous: {long: "Les zombies debout arrivent d'abord, puis les rampants aussitôt après. Menez les premiers ensemble vers le milieu. Vague noire (Dark Deluge) pose alors un cercle sous vos pieds : sortez-en. Courez ensuite vers le bord, chacun de son côté, loin des corps et des autres joueurs, avant que les rampants ne vous attrapent. Une explosion se supporte ; deux à la fois vous laissent très peu de vie, et trois vous mettent K.O.", court: "Corps au milieu, puis chacun au bord"}
+
+  fin-cri:
+    titre: "Un cri, et les bords deviennent dangereux"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Les bords et les quatre coins, hors d'une croix dont les branches font 20 unités de large (24,4 %), d'après BossMod.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 30.1, y1: 22.5, x2: 30.1, y2: 37.8, largeur: 15.3}
+        - {forme: bande, x1: 69.9, y1: 22.5, x2: 69.9, y2: 37.8, largeur: 15.3}
+        - {forme: bande, x1: 30.1, y1: 62.2, x2: 30.1, y2: 77.5, largeur: 15.3}
+        - {forme: bande, x1: 69.9, y1: 62.2, x2: 69.9, y2: 77.5, largeur: 15.3}
+        - {forme: bande, x1: 50, y1: 22.5, x2: 50, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 50, y1: 74.4, x2: 50, y2: 77.5, largeur: 24.4}
+        - {forme: bande, x1: 22.5, y1: 50, x2: 25.6, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 74.4, y1: 50, x2: 77.5, y2: 50, largeur: 24.4}
+    consignes:
+      tank: {long: "Bête en furie (Beastly Fury) blesse tout le groupe et ne s'évite pas. La première fois, elle rend aussi dangereux les bords et les quatre coins de la salle : il ne reste qu'une croix sûre. Hors de la croix, vous perdez de la vie jusqu'à ce que vous y reveniez.", court: "Coup de groupe ; restez dans la croix"}
+      soin: {long: "Bête en furie (Beastly Fury) blesse tout le groupe et ne s'évite pas : soignez tout le monde. La première fois, elle rend aussi dangereux les bords et les quatre coins de la salle : il ne reste qu'une croix sûre. Hors de la croix, vous perdez de la vie jusqu'à ce que vous y reveniez.", court: "Soignez ; restez dans la croix"}
+      dps: {long: "Bête en furie (Beastly Fury) blesse tout le groupe et ne s'évite pas. La première fois, elle rend aussi dangereux les bords et les quatre coins de la salle : il ne reste qu'une croix sûre. Hors de la croix, vous perdez de la vie jusqu'à ce que vous y reveniez.", court: "Coup de groupe ; restez dans la croix"}
+
+  fin-partage:
+    titre: "Une marque sur un seul joueur : tous ensemble"
+    quand: "Après le premier cri"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cercle de 6 unités (7,3 %) d'après les données ; place : un exemple.
+      boss: {x: 50, y: 42}
+      surs: [{x: 50, y: 57.5, r: 7.3}]
+      roles: {tank: [[45, 53]], soin: [[55, 62]], dps: [[55, 53], [45, 62]]}
+    consignes:
+      tous: {long: "Soubresaut bestial (Wild Anguish) marque un joueur : réunissez-vous tous sur lui pour partager les dégâts. S'il n'y a aucun rocher dans la salle, c'est bien cela qu'il faut faire ; avec des rochers, c'est l'inverse (voir plus bas).", court: "Tous sur le joueur marqué"}
+
+  fin-tranches:
+    titre: "Des lignes invisibles, l'une après l'autre"
+    quand: "Après le partage, puis par séries de trois"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Ligne de 6 unités de large (7,3 %) d'après les données, coupée au bord de la salle ; direction : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 74.4, largeur: 7.3}
+      fleches: [[50, 61, 59, 57]]
+      roles: {tank: [[43, 45]], soin: [[41, 57]], dps: [[57, 43], [60, 52]]}
+    consignes:
+      tous: {long: "Déchiquetage enragé (Raging Slice) : le boss se tourne vers un joueur au hasard et frappe une longue ligne droite devant lui. Rien ne se dessine au sol. Regardez où il se tourne et sortez de devant lui, sur le côté ou dans son dos. Il enchaîne deux coups au début, trois ensuite, et se retourne à chaque fois vers un joueur au hasard.", court: "Jamais devant lui : côté ou dos"}
+
+  fin-poussee:
+    titre: "Cercle bleu : tout près, du côté du centre"
+    quand: "Après le deuxième cri"
+    fiab: R
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cercle de 8 unités (9,8 %) et poussée de 15 (18,3 %), à 12 unités du centre : données et BossMod. Côté (ouest) : un exemple.
+      dangers:
+        - {forme: cercle, x: 35.4, y: 50, r: 9.8}
+        - {forme: bande, x1: 30.1, y1: 22.5, x2: 30.1, y2: 37.8, largeur: 15.3}
+        - {forme: bande, x1: 69.9, y1: 22.5, x2: 69.9, y2: 37.8, largeur: 15.3}
+        - {forme: bande, x1: 30.1, y1: 62.2, x2: 30.1, y2: 77.5, largeur: 15.3}
+        - {forme: bande, x1: 69.9, y1: 62.2, x2: 69.9, y2: 77.5, largeur: 15.3}
+        - {forme: bande, x1: 50, y1: 22.5, x2: 50, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 50, y1: 74.4, x2: 50, y2: 77.5, largeur: 24.4}
+        - {forme: bande, x1: 22.5, y1: 50, x2: 25.6, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 74.4, y1: 50, x2: 77.5, y2: 50, largeur: 24.4}
+      fleches: [[47.5, 50, 65.8, 50]]
+    consignes:
+      tous: {long: "Colère bestiale (Wild Rage) pose un cercle bleu sur un côté de la salle, à gauche ou à droite. N'y restez pas : il met K.O. Il repousse aussi tout le monde loin de lui. Placez-vous juste à côté du cercle. Le mieux est du côté du centre (c'est déduit de la place du cercle, aucun guide ne le précise) : vous glissez alors le long de la croix, sans finir dans un coin dangereux. Portée de bras (Arm's Length, tanks et DPS physiques) ou Stoïcisme (Surecast, soigneurs et mages) empêche d'être repoussé. Le coup laisse un cratère : n'y entrez pas tout de suite. La seconde fois, le premier cratère se trouve en face : annulez la poussée, ou ressortez-en aussitôt si vous y tombez.", court: "Collé au cercle, du côté du centre"}
+
+  fin-rochers:
+    titre: "Un rocher chacun : restez avec le vôtre"
+    quand: "Juste après le cratère"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Cercles de partage de 6 unités (7,3 %) d'après les données ; places : un exemple, à l'écart du cratère de l'exemple précédent.
+      surs:
+        - {x: 50, y: 33, r: 7.3}
+        - {x: 50, y: 67, r: 7.3}
+        - {x: 67, y: 50, r: 7.3}
+        - {x: 51, y: 50, r: 7.3}
+      objets:
+        - {x: 35.4, y: 50, etiquette: "cratère"}
+      roles: {tank: [[51, 50]], soin: [[67, 50]], dps: [[50, 33], [50, 67]]}
+    consignes:
+      tous: {long: "Un grand cercle suit chaque joueur : écartez-vous bien les uns des autres. Un rocher tombe alors sur chacun et reste au sol. Ensuite, les quatre joueurs reçoivent une marque de partage : ne vous regroupez surtout pas. Restez chacun contre votre rocher, c'est avec lui que vous partagez les dégâts.", court: "Écartés, chacun contre son rocher"}
+
+  fin-cratere:
+    titre: "Toute la salle explose : dans le cratère"
+    quand: "Juste après les rochers"
+    fiab: V
+    source: "sources/game/instances-traversee-de-norvrandt.md#norvrandt-normal"
+    schema:
+      # Toute la salle est touchée, sauf le cratère (rayon 7 unités, 8,5 %, d'après BossMod). Côté : un exemple.
+      dangers:
+        - {forme: bande, x1: 30.1, y1: 22.5, x2: 30.1, y2: 37.8, largeur: 15.3}
+        - {forme: bande, x1: 69.9, y1: 22.5, x2: 69.9, y2: 37.8, largeur: 15.3}
+        - {forme: bande, x1: 30.1, y1: 62.2, x2: 30.1, y2: 77.5, largeur: 15.3}
+        - {forme: bande, x1: 69.9, y1: 62.2, x2: 69.9, y2: 77.5, largeur: 15.3}
+        - {forme: bande, x1: 50, y1: 22.5, x2: 50, y2: 25.6, largeur: 24.4}
+        - {forme: bande, x1: 50, y1: 74.4, x2: 50, y2: 77.5, largeur: 24.4}
+        - {forme: bande, x1: 22.5, y1: 50, x2: 25.6, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 74.4, y1: 50, x2: 77.5, y2: 50, largeur: 24.4}
+        - {forme: bande, x1: 53.1, y1: 25.6, x2: 53.1, y2: 74.4, largeur: 18.3}
+        - {forme: bande, x1: 40.9, y1: 25.6, x2: 40.9, y2: 41.5, largeur: 6.1}
+        - {forme: bande, x1: 40.9, y1: 58.5, x2: 40.9, y2: 74.4, largeur: 6.1}
+        - {forme: bande, x1: 31.7, y1: 37.8, x2: 31.7, y2: 41.5, largeur: 12.2}
+        - {forme: bande, x1: 31.7, y1: 58.5, x2: 31.7, y2: 62.2, largeur: 12.2}
+        - {forme: bande, x1: 62.2, y1: 50, x2: 74.4, y2: 50, largeur: 24.4}
+      surs: [{x: 35.4, y: 50, r: 8.5}]
+      fleches: [[56, 50, 42, 50]]
+    consignes:
+      tous: {long: "Rage bestiale (Wild Rampage) frappe toute la salle et met presque à coup sûr K.O. Le seul abri est un cratère. N'y allez pas trop tôt : un compteur y monte environ chaque seconde. À huit, votre personnage ne vous obéit plus : il attaque le boss et se blesse à chaque coup. Entrez pendant l'incantation, plutôt vers la fin, et sortez dès que le coup est passé.", court: "Dans le cratère, et sortez aussitôt"}

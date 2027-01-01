@@ -11,7 +11,7 @@ fiabilite: R
 sources:
   - sources/game/systemes-c.md#raids
   - sources/game/audit-systemes.md
-liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.windurst-troisieme-perambulation.carrefour", "game.instances.san-d-oria-deuxieme-perambulation.carrefour", "game.instances.jeuno-premiere-perambulation.carrefour", "game.instances.domaine-divin-thalie.carrefour", "game.instances.domaine-divin-euphrosyne.carrefour", "game.instances.domaine-divin-aglae.carrefour", "game.instances.tour-de-la-contingence.carrefour"]
+liens: ["game.systemes.raids.raids-alliance", "game.systemes.raids.carrefour", "game.systemes.roulettes.liste-des-roulettes", "game.instances.dedale-antique.carrefour", "game.instances.arche-du-neant.carrefour", "game.instances.windurst-troisieme-perambulation.carrefour", "game.instances.san-d-oria-deuxieme-perambulation.carrefour", "game.instances.jeuno-premiere-perambulation.carrefour", "game.instances.domaine-divin-thalie.carrefour", "game.instances.domaine-divin-euphrosyne.carrefour", "game.instances.domaine-divin-aglae.carrefour", "game.instances.tour-de-la-contingence.carrefour", "game.instances.base-militaire-des-pantins.carrefour"]
 ---
 
 Les raids en alliance (*Alliance Raids*) réunissent 24 joueurs en 3 groupes de 8. Chaque série compte 3 raids, à faire dans l'ordre ; ils sont optionnels pour l'épopée, à une exception : la série de niveau 50 (Tour de Cristal, *Crystal Tower*), qui fait partie du scénario d'après le wiki `[R]`. Fonctionnement : [[game.systemes.raids.raids-alliance]].
@@ -58,7 +58,7 @@ Quête de départ : « Les artistes maudits » (*Dramatis Personae*), Keiten, Ku
 
 Quête de départ : « Rencontre en noir et blanc » (*Word about Komra*), Nain colporteur de rumeurs (*Gossipy Dwarf*), Kholusia `[O]`.
 
-Guide du troisième raid : [[game.instances.tour-de-la-contingence.carrefour]].
+Guide du deuxième raid : [[game.instances.base-militaire-des-pantins.carrefour]]. Guide du troisième raid : [[game.instances.tour-de-la-contingence.carrefour]].
 
 ### Le Mythe éorzéen (*Myths of the Realm*)
 | Raid (FR) | Niv. | IL min |
