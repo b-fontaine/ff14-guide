@@ -12,7 +12,7 @@ perime_apres: 2027-02-19
 sources:
   - sources/game/systemes-c.md#donjons
   - sources/game/audit-systemes.md
-liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour", "game.instances.reve-electrique-de-stigma-4.carrefour"]
+liens: ["game.systemes.donjons.fonctionnement", "game.systemes.roulettes.liste-des-roulettes", "game.extensions.endwalker.carrefour", "game.systemes.donjons.carrefour", "game.instances.donjon-niveau-90-patch-6-5.carrefour", "game.instances.ile-de-haam.carrefour", "game.instances.lapis-manalis.carrefour", "game.instances.donjon-niveau-90-patch-6-2.carrefour", "game.instances.donjon-niveau-90-patch-6-1.carrefour", "game.instances.donjon-niveau-90-patch-6-0.carrefour", "game.instances.reve-electrique-de-stigma-4.carrefour", "game.instances.risette-sur-lune.carrefour"]
 ---
 
 Liste des donjons d'Endwalker (niveaux 81 à 90), au patch 7.58. Niveaux 81 à 89 : « gain de niveaux » ; niveau 90 : « donjons avancés ». Les noms marqués `SPOILER` révèlent des éléments d'intrigue.
@@ -49,5 +49,6 @@ Guides de combat sur le site :
 - [[game.instances.donjon-niveau-90-patch-6-1.carrefour]] (le donjon de niveau 90 du patch 6.1)
 - [[game.instances.donjon-niveau-90-patch-6-0.carrefour]] (le donjon de niveau 90 du patch 6.0)
 - [[game.instances.reve-electrique-de-stigma-4.carrefour]] (Rêve électrique de Stigma-4)
+- [[game.instances.risette-sur-lune.carrefour]] (Risette-sur-lune)
 
 Voir aussi : [[game.systemes.donjons.fonctionnement]], [[game.systemes.roulettes.liste-des-roulettes]], [[game.extensions.endwalker.carrefour]], [[game.systemes.donjons.carrefour]].
