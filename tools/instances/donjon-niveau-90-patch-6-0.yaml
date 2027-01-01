@@ -1,0 +1,360 @@
+# Donjon d'épopée de niveau 90 (IL 540), Endwalker (patch 6.0), une seule version.
+# Sources : sources/game/instances-donjon-niveau-90-patch-6-0.md (noms révélateurs : voir son ancre -noms-spoiler).
+# Six guides rédigés séparément : Console Games Wiki, Thonky, Icy Veins, Prima Games, Gamer Guides, Gamepur, et les formes
+# d'attaques des données du jeu. Le code de BossMod Reborn n'a servi qu'à des mesures et à des emplacements.
+# SPOILER : titre masqué (`titre_revelateur`), slug neutre, trois boss masqués. Le déblocage est un texte, sans numéro de
+# quête : la page afficherait un PNJ et un lieu qui dévoilent l'histoire. Non repris, parce qu'ils racontent l'histoire ou
+# répètent un nom masqué : objectifs, noms de partie, de salle et d'ennemis, et plusieurs noms d'attaque des boss 2 et 3.
+# Trois cartes (u5d1/01, /02, /03, SizeFactor 200), un boss sur chacune. Limite du format : un seul trajet, sur une seule
+# carte. La première est retenue : c'est celle que le jeu donne à la mission, et elle a l'entrée du donjon.
+# Salles : repères à icône de la carte ; centres et tailles confirmés par BossMod.
+# Schémas indicatifs, en % du recadrage (cote 8 : une unité du jeu vaut 1,22 %). Tailles d'après les données du jeu ; places,
+# nombres et orientations : des exemples, sauf mention.
+brouillon: true
+slug: donjon-niveau-90-patch-6-0
+type: donjon
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 792
+    renforts: true
+    deblocage:
+      - {texte: "Suivez l'épopée d'Endwalker (l'histoire principale) : le donjon s'ouvre au niveau 90, tout à la fin de la version 6.0. La quête n'est pas nommée ici, pour ne rien dévoiler.", fiab: V, source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"}
+      - {texte: "Il faut un niveau d'objet moyen de 540 pour s'inscrire. Au-delà de 570, l'équipement est ramené à 570.", fiab: O, source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"}
+      - {texte: "Vous pouvez le faire sans autres joueurs, avec les Renforts (Duty Support) ou l'Adjuration (Trust). Dans ce cas, si un boss vous met K.O., vous recevez à l'essai suivant un effet qui vous évite un ou plusieurs K.O.", fiab: V, source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"}
+    trajet:
+      points:
+        - [57.0, 70.5]   # 0 bout du sud : départ supposé
+        - [58.3, 67.0]
+        - [59.5, 62.0]
+        - [58.5, 58.0]
+        - [55.6, 56.6]
+        - [54.9, 53.0]
+        - [51.8, 51.8]
+        - [49.6, 48.8]
+        - [50.1, 45.0]
+        - [48.6, 41.8]
+        - [45.8, 40.7]   # 10 virage vers la salle
+        - [45.8, 34.2]   # 11 salle du premier boss
+        - [45.8, 30.0]   # vers la deuxième partie
+      consignes:
+        tous: "Le donjon a trois parties et un seul chemin : une porte s'ouvre quand les ennemis qui la gardent sont morts. Ce plan montre la première partie, jusqu'au premier boss et à la sortie qui le suit ; son point de départ est supposé. Les deux autres parties ont chacune leur carte, et un boss au bout. Dans la première, ne marchez pas dans les flaques : elles empoisonnent tant que vous restez dedans. Dans la deuxième, des tirs tombent sur le chemin : contournez les cercles dessinés au sol."
+        tank: "Les ennemis frappent plus fort que dans les donjons d'avant. Prenez un groupe à la fois si c'est votre première visite, et gardez une action qui réduit les dégâts pour chacun. Ne les combattez pas dans une flaque de poison."
+        soin: "Les ennemis frappent plus fort que dans les donjons d'avant : surveillez surtout les points de vie du tank quand il prend deux groupes à la fois."
+        dps: "Attaquez tous le même groupe que le tank, avec vos attaques de zone. Dans la troisième partie, certains ennemis visent un joueur au hasard avec un cône : sortez-en dès qu'il est dessiné."
+      fiab: R
+      source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    boss:
+      - id: premier
+        nom: {fr: "Grébuloff en stade terminal", en: "Caustic Grebuloff"}
+        revelateur: true
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 45.8, y: 34.2, cote: 8}
+        point: 11
+        phases: [un-vent, un-toux, un-anneau, un-ensemble, un-tank, un-marques]
+      - id: deuxieme
+        nom: {fr: "Pacificateur", en: "Peacekeeper"}
+        revelateur: true
+        # Salle ronde, rayon de 19,5 unités (23,8 %), réduit à 16 (19,5 %) par le feu.
+        salle: {x: 43.7, y: 36.4, cote: 8, carte: "u5d1/02"}
+        phases: [deux-feu, deux-canons, deux-salves, deux-ronde, deux-recul, deux-tank]
+      - id: dernier
+        nom: {fr: "Ra-la", en: "Ra-la"}
+        revelateur: true
+        # Salle ronde, rayon de 19,5 unités (23,8 %).
+        salle: {x: 42.2, y: 31.0, cote: 8, carte: "u5d1/03"}
+        phases: [fin-groupe, fin-tank, fin-sauts, fin-papillons, fin-aile, fin-marques, fin-ensemble]
+
+phases:
+  un-vent:
+    titre: "Le vent pousse les nuages"
+    quand: "Dès le début, puis pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Vent du nord vers le sud. Cercles de 6 unités (7,3 %) d'après les données ; nombre et places : un exemple.
+      dangers:
+        - {forme: cercle, x: 35, y: 38, r: 7.3}
+        - {forme: cercle, x: 65, y: 38, r: 7.3}
+        - {forme: cercle, x: 42, y: 53, r: 7.3}
+        - {forme: cercle, x: 58, y: 53, r: 7.3}
+      fleches: [[35, 38, 35, 52], [65, 38, 65, 52], [42, 53, 42, 67], [58, 53, 58, 67]]
+      surs: [{x: 50, y: 35, r: 4.5}]
+    consignes:
+      tank: {long: "Le vent se lève vers le nord ou vers le sud : un message le dit à l'écran. Puis Propagation de la toxine (Miasmata) blesse tout le groupe et fait apparaître des nuages. Chacun explose en cercle, avance dans le sens du vent, explose encore, et ainsi de suite. Placez-vous entre deux nuages, plutôt du côté d'où vient le vent : après la première explosion, ils s'éloignent de vous. Être touché donne Toxine mortelle (Necrosis), qui tue si le soigneur ne la retire pas.", court: "D'où vient le vent, entre deux nuages"}
+      soin: {long: "Le vent se lève vers le nord ou vers le sud : un message le dit à l'écran. Puis Propagation de la toxine (Miasmata) blesse tout le groupe et fait apparaître des nuages. Chacun explose en cercle, avance dans le sens du vent, explose encore, et ainsi de suite. Placez-vous entre deux nuages, plutôt du côté d'où vient le vent : après la première explosion, ils s'éloignent de vous. Un joueur touché reçoit Toxine mortelle (Necrosis), qui le tue au bout du compte à rebours : retirez-la aussitôt avec Guérison (Esuna).", court: "D'où vient le vent ; Esuna si touché"}
+      dps: {long: "Le vent se lève vers le nord ou vers le sud : un message le dit à l'écran. Puis Propagation de la toxine (Miasmata) blesse tout le groupe et fait apparaître des nuages. Chacun explose en cercle, avance dans le sens du vent, explose encore, et ainsi de suite. Placez-vous entre deux nuages, plutôt du côté d'où vient le vent : après la première explosion, ils s'éloignent de vous. Être touché donne Toxine mortelle (Necrosis), qui tue si le soigneur ne la retire pas.", court: "D'où vient le vent, entre deux nuages"}
+
+  un-toux:
+    titre: "Trois cercles à fuir, puis tous ensemble"
+    quand: "Après les nuages"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tous: {long: "Avec Épanchement pleural (Cough Up), un cercle apparaît sous chaque joueur, trois fois de suite. Écartez-vous un peu les uns des autres et avancez à chaque nouveau cercle. Juste après, une flèche rouge apparaît au-dessus des têtes : c'est Sentiment d'isolement (Craven Companionship). Cette fois, rejoignez vite les autres et restez ensemble jusqu'à ce que l'effet disparaisse. Un joueur resté seul reçoit Hystérie (Hysteria) : son personnage court tout seul pendant quelques secondes, et l'attaque suivante risque de le toucher.", court: "Bougez trois fois, puis tous ensemble"}
+
+  un-anneau:
+    titre: "Toute la salle, sauf sous le boss"
+    quand: "Après le regroupement"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Anneau de 6 à 40 unités (7,3 % au dedans) d'après les données ; dessiné jusqu'au mur.
+      # Le boss, au centre, n'est pas dessiné : son repère cacherait l'abri.
+      dangers: [{forme: anneau, x: 50, y: 50, r_int: 7.3, r_ext: 24.4}]
+      surs: [{x: 50, y: 50, r: 6.8}]
+    consignes:
+      tank: {long: "Torrent de toxine (Wave of Nausea) frappe toute la salle, sauf un petit rond sous le boss. Entrez dans le boss et attendez. Être touché donne encore Toxine mortelle (Necrosis).", court: "Collez-vous sous le boss"}
+      soin: {long: "Torrent de toxine (Wave of Nausea) frappe toute la salle, sauf un petit rond sous le boss. Entrez dans le boss et attendez. Un joueur touché reçoit encore Toxine mortelle (Necrosis) : retirez-la aussitôt avec Guérison (Esuna).", court: "Sous le boss ; Esuna si touché"}
+      dps: {long: "Torrent de toxine (Wave of Nausea) frappe toute la salle, sauf un petit rond sous le boss. Entrez dans le boss et attendez. Être touché donne encore Toxine mortelle (Necrosis).", court: "Collez-vous sous le boss"}
+
+  un-ensemble:
+    titre: "Les nuages et l'anneau à la fois"
+    quand: "Au retour du vent"
+    fiab: R
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Vent du nord vers le sud. Deux nuages à 5 unités du centre et abri côté vent : BossMod. Anneau et cercles : données.
+      # Le boss, au centre, n'est pas dessiné : son repère cacherait l'abri, que montre la petite flèche.
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 7.3, r_ext: 24.4}
+        - {forme: cercle, x: 43.9, y: 50, r: 7.3}
+        - {forme: cercle, x: 56.1, y: 50, r: 7.3}
+      fleches: [[33, 43, 33, 57], [67, 43, 67, 57], [50, 52, 50, 46]]
+      surs: [{x: 50, y: 44, r: 1.2}]
+    consignes:
+      tous: {long: "Plus tard, l'anneau revient en même temps que les nuages. Restez sous le boss pour éviter l'anneau, mais pas dans le cercle d'un nuage : l'abri est petit, entre deux nuages, du côté d'où vient le vent. Dès que l'anneau est parti, cherchez un trou entre les nuages qui arrivent.", court: "Sous le boss, entre deux nuages"}
+
+  un-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tank: {long: "Poing variolé (Pox Flail) est un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Poing variolé (Pox Flail) est un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Poing variolé (Pox Flail) est un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  un-marques:
+    titre: "Se grouper ou s'écarter, selon la marque"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tous: {long: "Deux attaques à ne pas confondre. Eau contaminée (Blighted Water) marque un seul joueur : rejoignez-le tous, pour partager les dégâts. Bombe de pus (Befoulment) pose un cercle sur chaque joueur : écartez-vous, pour que les cercles ne se touchent pas.", court: "Une marque : groupés. Quatre : écartés"}
+
+  deux-feu:
+    titre: "Le feu au bord, le courant au centre"
+    quand: "Dès le début"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Feu à partir de 16 unités (19,5 %) : BossMod. Champ électrique de 9 unités (11 %) : données.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 24.4}
+        - {forme: cercle, x: 50, y: 50, r: 11}
+      surs: [{x: 50, y: 65.2, r: 3.6}]
+    consignes:
+      tank: {long: "Rayonnement incinérateur (Decimation) blesse tout le groupe, puis un anneau de feu borde la salle. Ensuite, Hyperdécharge électromagnétique (Electromagnetic Repellant) remplit le sol sous le boss d'un champ électrique, qui dure un moment. Restez dans la bande entre les deux : le feu et le courant blessent tant qu'on est dedans.", court: "Ni sous le boss, ni au bord"}
+      soin: {long: "Rayonnement incinérateur (Decimation) blesse tout le groupe, puis un anneau de feu borde la salle : soignez. Ensuite, Hyperdécharge électromagnétique (Electromagnetic Repellant) remplit le sol sous le boss d'un champ électrique, qui dure un moment. Restez dans la bande entre les deux : le feu et le courant blessent tant qu'on est dedans.", court: "Soignez ; ni sous le boss, ni au bord"}
+      dps: {long: "Rayonnement incinérateur (Decimation) blesse tout le groupe, puis un anneau de feu borde la salle. Ensuite, Hyperdécharge électromagnétique (Electromagnetic Repellant) remplit le sol sous le boss d'un champ électrique, qui dure un moment. Restez dans la bande entre les deux, et frappez le boss sans entrer dans ce champ.", court: "Ni sous le boss, ni au bord"}
+
+  deux-canons:
+    titre: "Des tirs en étoile, et un cercle sur chacun"
+    quand: "Quand de petits canons entourent le boss"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Lignes de 4 unités (4,9 %) : données. Feu au bord : BossMod. Huit canons et leur orientation : un exemple. Un jeton
+      # est plus large que l'écart : seul son centre compte. Les cercles des joueurs (6 unités) ne sont pas dessinés.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 24.4}
+        - {forme: bande, x1: 50, y1: 39, x2: 50, y2: 26, largeur: 4.9}
+        - {forme: bande, x1: 57.8, y1: 42.2, x2: 67, y2: 33, largeur: 4.9}
+        - {forme: bande, x1: 61, y1: 50, x2: 74, y2: 50, largeur: 4.9}
+        - {forme: bande, x1: 57.8, y1: 57.8, x2: 67, y2: 67, largeur: 4.9}
+        - {forme: bande, x1: 50, y1: 61, x2: 50, y2: 74, largeur: 4.9}
+        - {forme: bande, x1: 42.2, y1: 57.8, x2: 33, y2: 67, largeur: 4.9}
+        - {forme: bande, x1: 39, y1: 50, x2: 26, y2: 50, largeur: 4.9}
+        - {forme: bande, x1: 42.2, y1: 42.2, x2: 33, y2: 33, largeur: 4.9}
+      roles: {tank: [[56.1, 35.2]], soin: [[43.9, 64.8]], dps: [[64.8, 56.1], [35.2, 43.9]]}
+    consignes:
+      tous: {long: "De petits canons se placent autour du boss, tournés vers l'extérieur. Avec Ordre d'attaquer (Order to Fire), chacun tire une ligne droite devant lui. Mettez-vous entre deux canons, plutôt vers l'extérieur, où l'écart est plus large, sans toucher le feu. Souvent, un cercle se pose en plus sur chaque joueur : prenez chacun un écart différent.", court: "Entre deux canons, chacun le sien"}
+
+  deux-salves:
+    titre: "Des cercles partout, par vagues"
+    quand: "Quand des cibles couvrent le sol"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tous: {long: "Le boss tire sur toute la salle : deux vagues de cercles la première fois, trois ensuite. Elles partent du boss vers le bord, ou du bord vers le boss. Attendez dans un trou de la première vague, puis, dès qu'elle a explosé, entrez là où elle vient de frapper. Le sol sous le boss n'est jamais sûr. Un cercle peut aussi se poser sur chaque joueur : prenez des trous différents si vous le pouvez, mais évitez d'abord les cercles du sol.", court: "Un trou, puis là où ça a explosé"}
+
+  deux-ronde:
+    titre: "De grands cercles tournent autour du boss"
+    quand: "Quand le centre est électrifié"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Cercles de 10 unités (12,2 %) et champ de 9 (11 %) : données. Deux cercles de chaque côté : Gamer Guides.
+      # Distance au centre (17 unités, 20,8 %) reprise du schéma du recul ; angles : un exemple. Feu au bord : BossMod.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 24.4}
+        - {forme: cercle, x: 66.8, y: 37.8, r: 12.2}
+        - {forme: cercle, x: 66.8, y: 62.2, r: 12.2}
+        - {forme: cercle, x: 33.2, y: 62.2, r: 12.2}
+        - {forme: cercle, x: 33.2, y: 37.8, r: 12.2}
+        - {forme: cercle, x: 50, y: 50, r: 11}
+      surs: [{x: 50, y: 34.5, r: 3}, {x: 50, y: 65.5, r: 3}]
+      fleches: [[54, 35, 61.9, 40], [46, 65, 38.1, 60]]
+    consignes:
+      tous: {long: "De grands cercles apparaissent de chaque côté du boss et explosent en tournant autour de lui, dans le sens des aiguilles d'une montre. Le centre est électrifié : vous ne pouvez pas vous y abriter. Tournez dans le même sens que les cercles, en entrant là où ils viennent d'exploser. Plus tard, les petits canons reviennent pendant cette ronde : arrêtez-vous entre deux canons, puis repartez dès qu'ils ont tiré.", court: "Tournez avec les cercles"}
+
+  deux-recul:
+    titre: "Repoussés depuis le centre"
+    quand: "Quand de grands cercles bordent la salle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Cercles de 10 unités (12,2 %) : données. Distance au centre (17 unités, 20,8 %) : déduite de l'angle de 36° que
+      # BossMod interdit de chaque côté d'un cercle. Recul de 11 unités (13,4 %) et feu au bord : BossMod. Nombre de cercles et places des trous : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 24.4}
+        - {forme: cercle, x: 50, y: 29.2, r: 12.2}
+        - {forme: cercle, x: 68, y: 39.6, r: 12.2}
+        - {forme: cercle, x: 50, y: 70.8, r: 12.2}
+        - {forme: cercle, x: 32, y: 60.4, r: 12.2}
+      fleches: [[52.6, 51.5, 64.2, 58.2], [47.4, 48.5, 35.8, 41.8]]
+      surs: [{x: 64.2, y: 58.2, r: 2.4}, {x: 35.8, y: 41.8, r: 2.4}]
+    consignes:
+      tank: {long: "De grands cercles se posent au bord, avec quelques trous entre eux. Puis Purge des gaz (Eclipsing Exhaust) repousse tout le monde depuis le centre. Cette fois, rapprochez-vous du boss. Placez-vous tout près du centre, à peine décalé vers un trou : vous y serez poussé. Trop loin du centre, vous finiriez dans le feu. Portée de bras (Arm's Length) annule le recul.", court: "Près du centre, face à un trou"}
+      soin: {long: "De grands cercles se posent au bord, avec quelques trous entre eux. Puis Purge des gaz (Eclipsing Exhaust) repousse tout le monde depuis le centre. Cette fois, rapprochez-vous du boss. Placez-vous tout près du centre, à peine décalé vers un trou : vous y serez poussé. Trop loin du centre, vous finiriez dans le feu. Stoïcisme (Surecast) annule le recul.", court: "Près du centre, face à un trou"}
+      dps: {long: "De grands cercles se posent au bord, avec quelques trous entre eux. Puis Purge des gaz (Eclipsing Exhaust) repousse tout le monde depuis le centre. Cette fois, rapprochez-vous du boss. Placez-vous tout près du centre, à peine décalé vers un trou : vous y serez poussé. Trop loin du centre, vous finiriez dans le feu. Portée de bras (Arm's Length) ou Stoïcisme (Surecast), selon votre job, annule le recul.", court: "Près du centre, face à un trou"}
+
+  deux-tank:
+    titre: "Une large ligne sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Ligne de 10 unités (12,2 %), plus longue que la salle : données. Direction : un exemple.
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 19.5, r_ext: 24.4}
+        - {forme: bande, x1: 50, y1: 50, x2: 50, y2: 26, largeur: 12.2}
+      roles: {tank: [[50, 35]], soin: [[38, 60]], dps: [[62, 60], [50, 65]]}
+    consignes:
+      tank: {long: "Laser antipersonnel (Elimination) est un gros coup en ligne droite, large, tiré vers vous. Placez-vous à l'écart des autres et lancez une action qui réduit les dégâts.", court: "Loin des autres, protégez-vous"}
+      soin: {long: "Laser antipersonnel (Elimination) est un gros coup en ligne droite, large, tiré vers le tank. Ne restez pas de son côté, et gardez-lui un soin : d'après un guide, la ligne peut tuer les autres joueurs qu'elle touche.", court: "Loin du tank ; soignez-le"}
+      dps: {long: "Laser antipersonnel (Elimination) est un gros coup en ligne droite, large, tiré vers le tank. Ne restez pas de son côté : d'après un guide, la ligne peut tuer les autres joueurs qu'elle touche.", court: "Restez loin du tank"}
+
+  fin-groupe:
+    titre: "Un coup sur tout le groupe"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tank: {long: "Une lumière blesse tout le groupe, d'environ la moitié des points de vie d'après un guide. Elle ne s'évite pas : lancez une action qui protège le groupe si vous en avez une.", court: "Protégez le groupe"}
+      soin: {long: "Une lumière blesse tout le groupe, d'environ la moitié des points de vie d'après un guide. Elle ne s'évite pas : posez un bouclier ou un soin progressif avant, puis soignez tout le monde.", court: "Soignez tout le groupe"}
+      dps: {long: "Une lumière blesse tout le groupe, d'environ la moitié des points de vie d'après un guide. Elle ne s'évite pas : continuez à frapper.", court: "Rien à éviter : continuez"}
+
+  fin-tank:
+    titre: "Le gros coup sur le tank"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tank: {long: "Le boss prépare un gros coup sur vous seul. Lancez une action qui réduit les dégâts pendant l'incantation.", court: "Gros coup : protégez-vous"}
+      soin: {long: "Le boss prépare un gros coup sur le tank : gardez-lui un soin.", court: "Gros coup sur le tank : soignez-le"}
+      dps: {long: "Le boss prépare un gros coup sur le tank seul. Rien à faire pour vous : continuez à frapper.", court: "Coup sur le tank : rien à faire"}
+
+  fin-sauts:
+    titre: "Quatre bonds : du dernier cercle au premier"
+    quand: "Quand le boss bondit dans la salle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Cercles de 15 unités (18,3 %) : données. Places et ordre : un exemple. Le chiffre est l'ordre des bonds.
+      # Le quatrième cercle n'est pas dessiné en danger : c'est là qu'on attend.
+      dangers:
+        - {forme: cercle, x: 50, y: 31.7, r: 18.3}
+        - {forme: cercle, x: 68.3, y: 50, r: 18.3}
+        - {forme: cercle, x: 50, y: 68.3, r: 18.3}
+      objets:
+        - {x: 50, y: 29, etiquette: "1"}
+        - {x: 69, y: 50, etiquette: "2"}
+        - {x: 50, y: 71, etiquette: "3"}
+        - {x: 29.5, y: 56, etiquette: "4"}
+      surs: [{x: 33, y: 48, r: 3.4}]
+      fleches: [[35.5, 44.5, 42.5, 36]]
+    consignes:
+      tous: {long: "Avec Cabriole (Prance), le boss bondit à quatre endroits et laisse à chacun un cercle doré qui grandit. Les cercles explosent dans l'ordre des bonds. Attendez dans le dernier, là où aucun autre ne déborde. Dès que le premier a explosé, allez vite à sa place et restez-y : les autres explosent peu après.", court: "Du dernier cercle, allez au premier"}
+
+  fin-papillons:
+    titre: "Une rangée de papillons : passez derrière"
+    quand: "Quand le boss bondit au bord de la salle"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Lignes de 4 unités (4,9 %) : données. Papillons tournés deux par deux : CGW. Nombre, écart et sens : un exemple.
+      dangers:
+        - {forme: bande, x1: 28.6, y1: 50, x2: 28.6, y2: 39.5, largeur: 4.9}
+        - {forme: bande, x1: 34.7, y1: 50, x2: 34.7, y2: 31.8, largeur: 4.9}
+        - {forme: bande, x1: 40.9, y1: 50, x2: 40.9, y2: 72, largeur: 4.9}
+        - {forme: bande, x1: 47, y1: 50, x2: 47, y2: 73.6, largeur: 4.9}
+        - {forme: bande, x1: 53, y1: 50, x2: 53, y2: 26.4, largeur: 4.9}
+        - {forme: bande, x1: 59.1, y1: 50, x2: 59.1, y2: 28, largeur: 4.9}
+        - {forme: bande, x1: 65.3, y1: 50, x2: 65.3, y2: 68.2, largeur: 4.9}
+        - {forme: bande, x1: 71.4, y1: 50, x2: 71.4, y2: 60.5, largeur: 4.9}
+      surs: [{x: 44, y: 44, r: 3.6}, {x: 56, y: 56, r: 3.6}]
+    consignes:
+      tank: {long: "Le boss bondit au bord, puis tire une large ligne à travers le milieu, Vitalisme (Lifesbreath) : écartez-vous du milieu. À la place de la ligne apparaît une rangée de papillons, tournés d'un côté ou de l'autre, deux par deux. Chacun tire une ligne droite devant lui, Phosphorescence (Lamellar Light) : mettez-vous juste derrière un papillon. Vous pouvez traverser la rangée avant leur tir. Être touché donne Glas (Doom), qui tue si vos points de vie ne sont pas remontés au maximum.", court: "Hors du milieu ; derrière un papillon"}
+      soin: {long: "Le boss bondit au bord, puis tire une large ligne à travers le milieu, Vitalisme (Lifesbreath) : écartez-vous du milieu. À la place de la ligne apparaît une rangée de papillons, tournés d'un côté ou de l'autre, deux par deux. Chacun tire une ligne droite devant lui, Phosphorescence (Lamellar Light) : mettez-vous juste derrière un papillon. Un joueur touché reçoit Glas (Doom), un compte à rebours mortel. Guérison (Esuna) ne le retire pas : remontez ses points de vie au maximum.", court: "Derrière ; Glas : soignez à fond"}
+      dps: {long: "Le boss bondit au bord, puis tire une large ligne à travers le milieu, Vitalisme (Lifesbreath) : écartez-vous du milieu. À la place de la ligne apparaît une rangée de papillons, tournés d'un côté ou de l'autre, deux par deux. Chacun tire une ligne droite devant lui, Phosphorescence (Lamellar Light) : mettez-vous juste derrière un papillon. Vous pouvez traverser la rangée avant leur tir. Être touché donne Glas (Doom), qui tue si vos points de vie ne sont pas remontés au maximum.", court: "Hors du milieu ; derrière un papillon"}
+
+  fin-aile:
+    titre: "L'aile qui brille frappe son côté"
+    quand: "Quand le boss lève une aile"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Demi-cercle de 45 unités, toute une moitié de la salle : données. Côté : un exemple.
+      boss: {x: 50, y: 50}
+      dangers: [{forme: cone, x: 50, y: 50, angle: 270, ouverture: 180, rayon: 24.4}]
+      objets: [{x: 36, y: 50, etiquette: "aile"}]
+      surs: [{x: 64, y: 50, r: 5}]
+    consignes:
+      tous: {long: "Le boss lève une aile, qui se met à briller. Il frappe ensuite toute la moitié de la salle de ce côté. Passez du côté de l'autre aile, et restez-y jusqu'au coup.", court: "Du côté de l'aile éteinte"}
+
+  fin-marques:
+    titre: "Se grouper ou s'écarter, selon la marque"
+    quand: "Pendant le combat"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    consignes:
+      tous: {long: "Deux attaques à ne pas confondre. Si un seul joueur est marqué, rejoignez-le tous pour partager les dégâts. Si chaque joueur a son cercle, écartez-vous, pour que les cercles ne se touchent pas.", court: "Une marque : groupés. Quatre : écartés"}
+
+  fin-ensemble:
+    titre: "Les papillons et l'aile à la fois"
+    quand: "Au retour des papillons"
+    fiab: V
+    source: "sources/game/instances-donjon-niveau-90-patch-6-0.md#donjon-90-60-normal"
+    schema:
+      # Le boss, au bord ouest, frappe la moitié nord ; au sud, seuls comptent les papillons tournés vers le sud. Un exemple.
+      boss: {x: 28, y: 50}
+      dangers:
+        - {forme: cone, x: 28, y: 50, angle: 0, ouverture: 180, rayon: 46}
+        - {forme: bande, x1: 40.9, y1: 50, x2: 40.9, y2: 72, largeur: 4.9}
+        - {forme: bande, x1: 47, y1: 50, x2: 47, y2: 73.6, largeur: 4.9}
+        - {forme: bande, x1: 65.3, y1: 50, x2: 65.3, y2: 68.2, largeur: 4.9}
+        - {forme: bande, x1: 71.4, y1: 50, x2: 71.4, y2: 60.5, largeur: 4.9}
+      objets: [{x: 56, y: 46, etiquette: "papillons"}]
+      surs: [{x: 56, y: 62, r: 4}]
+    consignes:
+      tous: {long: "La rangée de papillons revient, et le boss lève une aile en même temps. Regardez d'abord quelle aile brille : sa moitié de la salle sera frappée. Dans l'autre moitié, mettez-vous derrière un papillon qui vous tourne le dos. Les papillons tirent juste avant le coup d'aile.", court: "Côté aile éteinte, derrière un papillon"}
