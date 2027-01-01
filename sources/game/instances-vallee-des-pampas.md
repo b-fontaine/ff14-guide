@@ -96,7 +96,7 @@ Noms officiels lus dans XIVAPI v2 `[O]` :
 - Le nom français du dernier boss se termine par un point d'interrogation, l'anglais non. La fiche suit le français.
 - « Flanc épineux » traduit à la fois *Prickly Left* et *Prickly Right* : en français, le nom de l'attaque ne dit pas le côté.
 - « Charbons ardents » (coup sur le tank) et « Charbons actifs » (à partager) se ressemblent.
-- Deux attaques du dernier boss et le nom de sa salle contiennent un mot qui le trahit. La fiche écrit ces deux attaques en anglais seulement (*Bouncy Council*, *Moist Summoning*) et ne nomme pas la salle.
+- Deux attaques du dernier boss et le nom de sa salle contiennent un mot qui le trahit. La fiche écrit ces deux attaques en anglais seulement (*Bouncy Council*, *Moist Summoning*) et ne nomme pas la salle. À l'inverse, le nom anglais de Labyrinthe turalien et d'Inondation turalienne contient un mot du nom anglais du boss : la fiche ne donne que le français.
 
 Choix de masquage : le jeu affiche le nom du dernier boss dans ses objectifs et la Base de données d'Éorzéa aussi, mais Gamer Escape avertit que c'est une surprise à garder pour la première visite. Il est masqué par prudence. Le titre, la quête et les deux premiers boss ne dévoilent rien.
 
