@@ -1,0 +1,445 @@
+# Troisième combat du Paradis du Pandæmonium, dernier palier du raid à 8 d'Endwalker : normal et sadique.
+# Sources : sources/game/instances-pandaemonium-paradis-3.md (paradis3-noms, paradis3-notes, paradis3-normal, paradis3-sadique).
+# SPOILERS : le titre de la mission et le nom du boss sont masqués (`titre_revelateur`, `revelateur`). La quête qui ouvre le combat, son
+# PNJ et son lieu ne sont pas affichés, ni le nom de l'arène. L'attaque « Médiation » est donnée en français seul : son nom anglais
+# dit qui est le boss.
+# Carte n5rb/00, la même pour les deux missions : 2048 × 2048, SizeFactor 400, un disque clair centré sur l'image.
+# Avec le recadrage (x 50, y 50, côté 10), 1 unité = 1,95 % du recadrage ; l'arène a un rayon de 20 unités, soit 39. L'anneau rouge des
+# schémas du sadique est le mur bleu, mortel.
+# La taille des zones vient de la feuille Action et du relevé bossmod. Les places des joueurs et des doubles sont indicatives.
+brouillon: true
+slug: pandaemonium-paradis-3
+type: raid
+titre_revelateur: true
+patch: "7.58"
+maj: 2027-01-01
+
+difficultes:
+  normal:
+    mission: 940
+    deblocage:
+      - texte: "Le Pandæmonium est une série de raids facultative d'Endwalker, en trois paliers de quatre combats. Elle commence à la Vieille Sharlayan (Old Sharlayan), auprès de Nemjiji, une fois finie l'épopée d'Endwalker telle qu'à sa sortie (6.0)."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-noms"
+      - texte: "Il faut avoir fini en normal les deux premiers paliers, soit huit combats, et les quêtes qui les suivent. La quête ci-dessous ouvre alors le troisième palier et son premier combat."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-noms"
+      - {quete: 70292}
+      - texte: "Gagnez ensuite en normal les deux premiers combats de ce palier, en suivant la série de quêtes : la quête qui vient après le deuxième ouvre celui-ci. Nous ne la nommons pas, pour ne rien dévoiler."
+        fiab: V
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-noms"
+      - texte: "Il faut un niveau d'objet moyen de 615 ou plus. Le combat se joue à 8 et n'a pas de Renforts (Duty Support). On s'y inscrit seul par l'outil de mission (Duty Finder). Depuis le patch 6.5, ses récompenses n'ont plus de limite par semaine."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Thémis", en: "Themis"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Violet ou doré : la règle du combat"
+            phases: [n-couleurs, n-ligne, n-cercles]
+          - titre: "Recul, sauts et coups à partager"
+            phases: [n-recul, n-dike, n-cercles-recul, n-saut-violet, n-saut-dore, n-styx]
+          - titre: "Les doubles du boss"
+            phases: [n-melange, n-doubles, n-doubles-suite, n-ecart, n-suite]
+
+  sadique:
+    mission: 941
+    deblocage:
+      - texte: "Finissez en normal les quatre combats de ce palier et la quête qui le termine, puis parlez à Nemjiji, au Labyrinthos. Aucun palier sadique précédent n'est demandé."
+        fiab: R
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-noms"
+      - texte: "Depuis le patch 6.57, on entre directement dans le combat de son choix, et il n'y a plus de limite par semaine, ni sur l'entrée ni sur les coffres."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-notes"
+      - texte: "Depuis le patch 7.0, l'inscription ne passe plus par l'outil de raid (Raid Finder) mais par l'outil de mission (Duty Finder). Il faut un niveau d'objet moyen de 640 ou plus, sauf pour un groupe de huit déjà formé, ce qui est de toute façon conseillé ici."
+        fiab: O
+        source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-notes"
+    boss:
+      - id: boss
+        nom: {fr: "Thémis", en: "Themis"}
+        revelateur: true
+        salle: {x: 50, y: 50, cote: 10}
+        parties:
+          - titre: "Les attaques de base"
+            phases: [s-groupe, s-dike, s-lignes, s-saut, s-partage, s-styx, s-panneaux]
+          - titre: "Les doubles et les rayons"
+            phases: [s-doubles, s-doubles-suite, s-doubles-liens, s-rayons]
+          - titre: "Les liens entre joueurs"
+            phases: [s-liens, s-orbes, s-liens-suite, s-courant]
+          - titre: "Tout à la fois, puis la fin"
+            phases: [s-loi, s-tours, s-loi-fin, s-fin]
+
+phases:
+  n-couleurs:
+    titre: "Dégâts sur tous, puis lisez la couleur"
+    quand: "Dès le début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    consignes:
+      tank: {long: "Eunomia (Eunomia) blesse tout le groupe, puis ronge la vie quelques instants : impossible à esquiver, réduisez les dégâts. Ensuite, une règle vaut pour tout le combat. Avant ses attaques en deux temps, le boss s'entoure d'anneaux de couleur. Violets (ténèbres) : après le premier coup, rapprochez-vous. Dorés (lumière) : éloignez-vous.", court: "Violet : approchez. Doré : reculez"}
+      soin: {long: "Eunomia (Eunomia) blesse tout le groupe, puis ronge la vie quelques instants : impossible à esquiver, soignez tout le monde et continuez. Ensuite, une règle vaut pour tout le combat. Avant ses attaques en deux temps, le boss s'entoure d'anneaux de couleur. Violets (ténèbres) : après le premier coup, rapprochez-vous. Dorés (lumière) : éloignez-vous.", court: "Soignez. Violet : près. Doré : loin"}
+      dps: {long: "Eunomia (Eunomia) blesse tout le groupe, puis ronge la vie quelques instants : impossible à esquiver, les soigneurs s'en occupent. Ensuite, une règle vaut pour tout le combat. Avant ses attaques en deux temps, le boss s'entoure d'anneaux de couleur. Violets (ténèbres) : après le premier coup, rapprochez-vous. Dorés (lumière) : éloignez-vous.", court: "Violet : approchez. Doré : reculez"}
+
+  n-ligne:
+    titre: "Une large ligne à travers le boss"
+    quand: "Partage et décision, plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 31.2}
+      surs: [{x: 79, y: 50, r: 8}, {x: 21, y: 50, r: 8}]
+      fleches: [[72, 62, 58, 62], [28, 62, 42, 62]]
+    consignes:
+      tous: {long: "Partage et décision (Divisive Ruling) trace une large ligne devant et derrière le boss : mettez-vous sur un côté. Regardez ensuite la couleur. Violet : ce sont les deux côtés qui explosent, entrez dans la ligne dès qu'elle a frappé. Doré : la ligne frappe de nouveau, plus large, écartez-vous encore un peu vers le bord. Schéma : le premier coup, avec les deux côtés sûrs ; les flèches montrent le violet.", court: "Sur le côté. Violet : dans la ligne"}
+
+  n-cercles:
+    titre: "Le cercle de la couleur opposée"
+    quand: "Médiation Lumière-Ténèbres"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 26.6, y: 50, r: 15.6}, {x: 73.4, y: 50, r: 15.6}]
+    consignes:
+      tous: {long: "Médiation Lumière-Ténèbres (Dark and Light) dessine deux cercles au sol, un de lumière et un de ténèbres, à l'ouest et à l'est. Pentacles de dissonance (Sigils of Discord) vous marque ensuite d'une des deux couleurs : allez dans le cercle de l'autre couleur, sinon vous perdez de la vie sans arrêt. Diné (Dineis) fait alors tomber deux fois de petites zones sous vos pieds : restez groupés, puis faites quelques pas sans sortir du cercle. Ne le quittez pas avant la fin de Médiation : elle tue ceux qui sont dans le mauvais cercle, ou dehors.", court: "Cercle de l'autre couleur, sans sortir"}
+
+  n-recul:
+    titre: "Repoussés du centre, puis la couleur"
+    quand: "Rejet et décision, deux fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 25.4}
+      fleches: [[57, 43, 72, 28], [57, 57, 72, 72], [43, 57, 28, 72], [43, 43, 28, 28]]
+    consignes:
+      tous: {long: "Rejet et décision (Dismissal Ruling) repousse tout le monde depuis le centre : restez près du boss, pour ne pas finir au bord. Aussitôt après, lisez la couleur. Violet : tout explose sauf le pied du boss, revenez vite au centre. Doré : un grand cercle explose sous lui, plus large que le recul : éloignez-vous encore. Portée de bras (Arm's Length) ou Stoïcisme (Surecast) annulent le recul, ce qui aide surtout avec le violet. Schéma : le recul, puis la zone dangereuse en doré.", court: "Violet : au centre. Doré : plus loin"}
+
+  n-dike:
+    titre: "Un coup lourd sur chaque tank"
+    quand: "Diké"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    consignes:
+      tank: {long: "Diké (Dike) frappe fort les deux tanks, chacun de son côté. Utilisez une réduction de dégâts, même si le boss ne vous attaque pas.", court: "Réduction de dégâts, les deux tanks"}
+      soin: {long: "Diké (Dike) frappe fort les deux tanks, chacun de son côté. Protégez-les avant, soignez-les après, tous les deux.", court: "Protégez et soignez les deux tanks"}
+      dps: {long: "Diké (Dike) frappe fort les deux tanks, chacun de son côté. Rien à faire, continuez d'attaquer.", court: "Rien à faire : attaquez"}
+
+  n-cercles-recul:
+    titre: "Le recul, sans quitter votre cercle"
+    quand: "Quand les deux cercles reviennent"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      boss: {x: 50, y: 50}
+      surs: [{x: 26.6, y: 50, r: 15.6}, {x: 73.4, y: 50, r: 15.6}]
+      fleches: [[61, 50, 82, 50], [39, 50, 18, 50]]
+    consignes:
+      tous: {long: "Les cercles de lumière et de ténèbres reviennent, avec votre marque : allez dans la couleur opposée. Rejet et décision (Dismissal Ruling) vous repousse pendant que vous y êtes. Placez-vous dans votre cercle, du côté du boss : vous serez poussé vers l'autre bord sans en sortir. Lisez ensuite la couleur du boss, toujours à l'intérieur de votre cercle. Violet : revenez du côté du boss. Doré : restez du côté opposé au boss. Attendez la fin de Médiation pour sortir.", court: "Côté boss du cercle, puis la couleur"}
+
+  n-saut-violet:
+    titre: "Le boss saute sur un tank"
+    quand: "Maintien et décision, en violet"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 25.4}
+      fleches: [[50, 18, 50, 38], [50, 82, 50, 62]]
+      roles: {tank: [[50, 50], [50, 15]], soin: [[18, 50], [82, 50]], dps: [[27, 27], [73, 27], [27, 73], [73, 73]]}
+    consignes:
+      tank: {long: "Maintien et décision (Upheld Ruling) relie le boss à un tank par un lien que rien ne casse. Si c'est vous : restez vers le centre, loin de tous les autres, et utilisez une forte réduction de dégâts. Le boss vous saute dessus et frappe un très grand cercle. Ne bougez plus : tout explose ensuite, sauf l'endroit où il a sauté. Si le lien est sur l'autre tank, restez loin, puis courez à l'endroit du saut.", court: "Lié : au centre. Sinon : loin, puis près"}
+      soin: {long: "Maintien et décision (Upheld Ruling) relie le boss à un tank. Il lui saute dessus et frappe un très grand cercle : restez près du bord, loin de ce tank, et protégez-le. Juste après, tout explose sauf l'endroit du saut : courez-y dès que le coup est passé.", court: "Loin du tank, puis courez vers lui"}
+      dps: {long: "Maintien et décision (Upheld Ruling) relie le boss à un tank. Il lui saute dessus et frappe un très grand cercle : restez près du bord, loin de ce tank. Juste après, tout explose sauf l'endroit du saut : courez-y dès que le coup est passé.", court: "Loin du tank, puis courez vers lui"}
+
+  n-saut-dore:
+    titre: "Partagez le saut, puis partez"
+    quand: "Maintien et décision, en doré"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      dangers:
+        - {forme: cercle, x: 50, y: 50, r: 25.4}
+      fleches: [[50, 42, 50, 19], [58, 50, 81, 50], [50, 58, 50, 81], [42, 50, 19, 50]]
+    consignes:
+      tous: {long: "Cette fois, Maintien et décision (Upheld Ruling) vise un joueur au hasard, et le coup se partage : mettez-vous tous sur lui, vers le centre. Un grand cercle explose ensuite à l'endroit du saut : courez vers le bord dès que le coup est passé.", court: "Tous ensemble, puis courez au bord"}
+
+  n-styx:
+    titre: "Cinq coups à partager"
+    quand: "Styx"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    consignes:
+      tank: {long: "Styx (Styx) vise un joueur et frappe cinq fois de suite : mettez-vous tous sur lui et restez groupés jusqu'au dernier coup. Réduisez les dégâts.", court: "Groupés jusqu'au cinquième coup"}
+      soin: {long: "Styx (Styx) vise un joueur et frappe cinq fois de suite : mettez-vous tous sur lui et restez groupés jusqu'au dernier coup. Soignez sans vous arrêter.", court: "Groupés ; soignez sans arrêt"}
+      dps: {long: "Styx (Styx) vise un joueur et frappe cinq fois de suite : mettez-vous tous sur lui et restez groupés jusqu'au dernier coup.", court: "Groupés jusqu'au cinquième coup"}
+
+  n-melange:
+    titre: "Les mêmes attaques, dans votre cercle"
+    quand: "Quand les cercles reviennent encore"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    consignes:
+      tous: {long: "Les deux cercles reviennent une fois de plus : couleur opposée à votre marque. Partage et décision (Divisive Ruling) frappe pendant que vous y êtes : évitez la ligne puis suivez la couleur, sans sortir du cercle. Rejet et décision (Dismissal Ruling) suit : côté boss du cercle pour le recul, puis la couleur. Après Médiation viennent des attaques connues : Diké (Dike) sur les tanks, deux petites zones sous vos pieds, la ligne, un saut et Eunomia (Eunomia).", court: "Restez dans le cercle ; lisez la couleur"}
+
+  n-doubles:
+    titre: "Deux doubles, une croix : aux coins"
+    quand: "Fantasmagorie des préceptes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 31.2}
+        - {forme: bande, x1: 11, y1: 50, x2: 89, y2: 50, largeur: 31.2}
+      surs: [{x: 73.4, y: 26.6, r: 6}, {x: 73.4, y: 73.4, r: 6}, {x: 26.6, y: 73.4, r: 6}, {x: 26.6, y: 26.6, r: 6}]
+      objets: [{x: 50, y: 7, etiquette: doré}, {x: 7, y: 50, etiquette: violet}]
+    consignes:
+      tous: {long: "Fantasmagorie des préceptes (Shadowed Messengers) fait apparaître deux doubles du boss au bord de l'arène, sur deux côtés voisins. Chacun trace une large ligne à travers toute l'arène : les deux lignes se croisent au milieu. Mettez-vous dans un coin, entre deux lignes. Profitez-en pour repérer le double violet : c'est vers sa ligne que vous irez ensuite. Schéma : exemple, avec le violet à gauche et le doré en haut.", court: "Dans un coin ; repérez le violet"}
+
+  n-doubles-suite:
+    titre: "Dans la ligne du violet, près du bord"
+    quand: "Juste après la croix"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    schema:
+      dangers:
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 50.8}
+        - {forme: bande, x1: 11, y1: 18.8, x2: 89, y2: 18.8, largeur: 31.2}
+        - {forme: bande, x1: 11, y1: 81.2, x2: 89, y2: 81.2, largeur: 31.2}
+      surs: [{x: 82, y: 50, r: 6}, {x: 18, y: 50, r: 6}]
+      objets: [{x: 50, y: 7, etiquette: doré}, {x: 7, y: 50, etiquette: violet}]
+    consignes:
+      tous: {long: "Dès que les deux lignes ont frappé, entrez dans celle du double violet, tout près du bord de l'arène. Les côtés de la ligne violette explosent, et la ligne dorée frappe de nouveau, plus large : le milieu de l'arène n'est donc pas sûr. Il reste deux places, aux deux bouts de la ligne violette. Schéma : suite de l'exemple, avec le violet à gauche et le doré en haut.", court: "Ligne violette, près du bord"}
+
+  n-ecart:
+    titre: "Écartez-vous, puis le recul"
+    quand: "Juste après les doubles"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    consignes:
+      tous: {long: "Lumière aveuglante (Blinding Light) marque tous les joueurs d'un cercle : écartez-vous les uns des autres. Il explose avant l'attaque suivante, vous avez le temps de revenir. Rejet et décision (Dismissal Ruling) repousse alors tout le monde depuis le centre : lisez la couleur, comme avant. Styx (Styx) suit : tous groupés.", court: "Écartez-vous ; recul ; puis groupés"}
+
+  n-suite:
+    titre: "Tout recommence"
+    quand: "Jusqu'à la fin du combat"
+    fiab: R
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-normal"
+    consignes:
+      tous: {long: "Le boss n'a plus de nouvelle attaque. Attendez-vous aux petites zones sous vos pieds, à la ligne, au saut et à Eunomia (Eunomia), puis le combat semble reprendre aux cercles de lumière et de ténèbres. Gardez la même règle jusqu'à la victoire : violet, on se rapproche ; doré, on s'éloigne.", court: "Violet : approchez. Doré : reculez"}
+
+  s-groupe:
+    titre: "Un combat à préparer"
+    quand: "Avant de commencer"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Le sadique est difficile : venez avec un groupe préparé. Décidez d'avance de trois choses : la place de chacun autour du boss, comme les heures d'une horloge ; deux équipes de quatre (un tank, un soigneur, deux DPS), une à l'ouest et une à l'est ; et des paires, un DPS avec un tank ou un soigneur. Presque toutes ses attaques de couleur finissent par un coup à partager, et la couleur le décide. Doré (lumière) : par équipes de quatre. Violet (ténèbres) : par paires. Le mur bleu autour de l'arène tue dès qu'on le touche, et la plupart des erreurs affaiblissent vos dégâts.", court: "Doré : par quatre. Violet : par deux"}
+
+  s-dike:
+    titre: "Les deux tanks échangent leur place"
+    quand: "Au début, puis plusieurs fois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tank: {long: "Eunomia (Eunomia) blesse tout le groupe et fait saigner. Diké (Dike) frappe ensuite les deux tanks, deux fois de suite, chacun avec un élément différent : le second tank doit être deuxième dans la liste d'inimitié du boss. Le même élément ne doit pas toucher deux fois le même tank : entre les deux coups, le second tank utilise Provocation (Provoke). Une forte réduction de dégâts chacun.", court: "Échange entre les deux coups"}
+      soin: {long: "Eunomia (Eunomia) blesse tout le groupe et fait saigner : soignez, et continuez. Diké (Dike) frappe ensuite les deux tanks, deux fois de suite, pendant qu'ils échangent leur place : protégez-les tous les deux.", court: "Soignez ; protégez les deux tanks"}
+      dps: {long: "Eunomia (Eunomia) blesse tout le groupe et fait saigner. Diké (Dike) ne frappe que les deux tanks, qui échangent leur place : ne prenez pas l'attention du boss.", court: "Dégâts sur tous ; tanks visés"}
+
+  s-lignes:
+    titre: "Chacun sa ligne, puis regroupez-vous"
+    quand: "Jugement et annulation"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+      roles: {tank: [[50, 23], [50, 77]], soin: [[23, 50], [77, 50]], dps: [[30.9, 30.9], [69.1, 30.9], [30.9, 69.1], [69.1, 69.1]]}
+    consignes:
+      tous: {long: "Jugement et annulation (Jury Overruling) tire une ligne sur chaque joueur : tous à votre place d'horloge. Chacun laisse une zone là où il se tenait. Doré : un cercle explose à chaque place, quittez la vôtre et rejoignez votre équipe de quatre, à l'ouest ou à l'est, près du boss. Violet : un anneau explose autour de chaque place, et seul son milieu est sûr. Dans chaque paire, l'un ne bouge pas et l'autre vient exactement sur lui. Convenez avant de qui bouge, et dans quel sens. Schéma : les huit places de départ.", court: "Horloge ; doré : par 4. Violet : par 2"}
+
+  s-saut:
+    titre: "Le saut, au centre"
+    quand: "Maintien et annulation"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tank: {long: "Maintien et annulation (Upheld Overruling) relie le boss à un joueur. Lien violet, sur un tank : si c'est vous, allez seul au centre exact avec une forte réduction de dégâts ; l'autre tank s'éloigne avec le groupe, bien au-delà du cercle du boss. Revenez ensuite tous au pied du boss, par paires. Lien doré, sur un autre joueur : tous au centre pour partager, puis sortez bien au-delà du cercle du boss, par équipes à l'ouest et à l'est.", court: "Violet sur vous : seul au centre"}
+      soin: {long: "Maintien et annulation (Upheld Overruling) relie le boss à un joueur. Lien violet, sur un tank : éloignez-vous bien au-delà du cercle du boss, car le coup tue les autres, puis revenez tous au pied du boss, par paires. Lien doré, sur un joueur qui n'est pas tank : tous au centre pour partager, puis sortez bien au-delà du cercle du boss, par équipes à l'ouest et à l'est : vous êtes la cible du coup à partager.", court: "Violet : loin, puis près. Doré : inverse"}
+      dps: {long: "Maintien et annulation (Upheld Overruling) relie le boss à un joueur. Lien violet, sur un tank : éloignez-vous bien au-delà du cercle du boss, car le coup tue les autres, puis revenez tous au pied du boss, par paires. Lien doré, sur un joueur qui n'est pas tank : tous au centre pour partager, puis sortez bien au-delà du cercle du boss, par équipes à l'ouest et à l'est.", court: "Violet : loin, puis près. Doré : inverse"}
+
+  s-partage:
+    titre: "La ligne, puis par quatre ou par deux"
+    quand: "Partage et annulation"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+        - {forme: bande, x1: 50, y1: 11, x2: 50, y2: 89, largeur: 31.2}
+      surs: [{x: 81, y: 50, r: 6}, {x: 19, y: 50, r: 6}]
+    consignes:
+      tous: {long: "Partage et annulation (Divisive Overruling) est la ligne du mode normal, avec un coup à partager à la fin. Mettez-vous de chaque côté de la ligne (à l'ouest et à l'est si le boss regarde le nord), aussi loin que possible en touchant encore le boss. Doré : restez-y, la ligne s'élargit, et partagez par équipes de quatre. Violet : entrez dans la ligne dès qu'elle a frappé, et partagez par paires, sans vous mélanger.", court: "Doré : restez. Violet : dans la ligne"}
+
+  s-styx:
+    titre: "Un coup de plus à chaque fois"
+    quand: "Styx"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tank: {long: "Styx (Styx) frappe cinq fois la première fois, puis six, sept et huit fois quand il revient. Tous groupés au centre jusqu'au dernier coup. Gardez des réductions de dégâts pour les derniers : ils font très mal.", court: "Groupés ; 5, 6, 7, puis 8 coups"}
+      soin: {long: "Styx (Styx) frappe cinq fois la première fois, puis six, sept et huit fois quand il revient. Tous groupés au centre jusqu'au dernier coup. Gardez vos protections de groupe pour les derniers : ils font très mal.", court: "Groupés ; 5, 6, 7, puis 8 coups"}
+      dps: {long: "Styx (Styx) frappe cinq fois la première fois, puis six, sept et huit fois quand il revient. Tous groupés au centre jusqu'au dernier coup. Si vous avez une protection de groupe, gardez-la pour les derniers.", court: "Groupés ; 5, 6, 7, puis 8 coups"}
+
+  s-panneaux:
+    titre: "Des panneaux de deux couleurs, et un recul"
+    quand: "Déploiement arcanique"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Attendez à l'ouest et à l'est, par équipes. Déploiement arcanique (Arcane Revelation) fait apparaître des panneaux violets et dorés au bord de l'arène. Ceux de la couleur du boss tirent une ligne à travers l'arène, les autres ne font rien : il reste deux places sûres, toujours dans deux coins opposés. Une équipe dans chacun. En même temps, Rejet et annulation (Dismissal Overruling) repousse tout le monde depuis le centre : approchez-vous pour être poussé dans votre coin, ou annulez le recul avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Lisez alors la nouvelle couleur. Doré : éloignez-vous encore du boss, par quatre. Violet : au pied du boss, par deux.", court: "Un coin sûr par équipe, puis la couleur"}
+
+  s-doubles:
+    titre: "Deux doubles, une croix en diagonale"
+    quand: "Fantasmagorie des préceptes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+        - {forme: bande, x1: 22.4, y1: 22.4, x2: 77.6, y2: 77.6, largeur: 31.2}
+        - {forme: bande, x1: 77.6, y1: 22.4, x2: 22.4, y2: 77.6, largeur: 31.2}
+      surs: [{x: 82, y: 50, r: 5}, {x: 18, y: 50, r: 5}]
+      objets: [{x: 18, y: 18, etiquette: violet}, {x: 82, y: 18, etiquette: doré}]
+    consignes:
+      tous: {long: "Fantasmagorie des préceptes (Shadowed Messengers) : deux doubles du boss, un violet et un doré, apparaissent dans deux coins voisins. Leurs lignes se croisent au milieu. Une équipe à l'ouest, l'autre à l'est, entre les lignes, et repérez le double violet. Le boss prépare en même temps sa propre ligne : retenez sa couleur. Schéma : exemple, avec le violet en haut à gauche et le doré en haut à droite.", court: "Ouest et est ; repérez le violet"}
+
+  s-doubles-suite:
+    titre: "Ligne violette, puis évitez celle du boss"
+    quand: "Juste après la croix"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tank: {long: "Dès que la croix a frappé, tournez tous dans le même sens jusque dans la ligne du double violet, près du bord. Évitez aussitôt la ligne du boss, puis suivez sa couleur : doré, restez loin, par quatre ; violet, dans la ligne, par deux. Le tank principal peut aider : si le boss regarde vers le double doré, ou à l'opposé, tout le monde n'a qu'un petit déplacement à faire.", court: "Ligne violette ; boss vers le doré"}
+      soin: {long: "Dès que la croix a frappé, tournez tous dans le même sens jusque dans la ligne du double violet, près du bord. Évitez aussitôt la ligne du boss, puis suivez sa couleur : doré, restez loin, par quatre ; violet, dans la ligne, par deux.", court: "Dans la violette ; évitez celle du boss"}
+      dps: {long: "Dès que la croix a frappé, tournez tous dans le même sens jusque dans la ligne du double violet, près du bord. Évitez aussitôt la ligne du boss, puis suivez sa couleur : doré, restez loin, par quatre ; violet, dans la ligne, par deux.", court: "Dans la violette ; évitez celle du boss"}
+
+  s-doubles-liens:
+    titre: "Deux liens à la fois : tank au nord"
+    quand: "Juste après la ligne du boss"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+        - {forme: cercle, x: 50, y: 53, r: 25.4}
+      surs: [{x: 50, y: 19, r: 6}]
+      fleches: [[50, 44, 50, 27]]
+      roles: {tank: [[50, 18], [44, 53]], soin: [[50, 53], [56, 53]], dps: [[44, 60], [50, 60], [56, 60], [50, 67]]}
+    consignes:
+      tank: {long: "Les liens arrivent pendant la ligne du boss : finissez d'abord celle-ci et son partage. Deux nouveaux doubles lancent Maintien et décision (Upheld Ruling) : l'un se lie à un tank, l'autre à un joueur qui n'est pas tank. Lien violet sur vous : allez au nord, loin de tous mais sans toucher le mur, avec une réduction de dégâts, et n'en bougez plus. Pas de lien : au centre avec le groupe, pour partager. Tout le monde court ensuite à l'endroit où le tank a été frappé. Jugement et annulation (Jury Overruling) suit aussitôt : à vos places d'horloge.", court: "Lien : au nord, seul. Sinon : au centre"}
+      soin: {long: "Les liens arrivent pendant la ligne du boss : finissez d'abord celle-ci et son partage. Deux nouveaux doubles lancent Maintien et décision (Upheld Ruling) : l'un se lie à un tank, l'autre à un joueur qui n'est pas tank. Restez groupés au centre, ou juste au sud, pour partager le coup. Courez ensuite à l'endroit où le tank a été frappé, au nord : c'est la seule place sûre. Jugement et annulation (Jury Overruling) suit aussitôt : à vos places d'horloge.", court: "Au centre, puis courez vers le tank"}
+      dps: {long: "Les liens arrivent pendant la ligne du boss : finissez d'abord celle-ci et son partage. Deux nouveaux doubles lancent Maintien et décision (Upheld Ruling) : l'un se lie à un tank, l'autre à un joueur qui n'est pas tank. Restez groupés au centre, ou juste au sud, pour partager le coup. Courez ensuite à l'endroit où le tank a été frappé, au nord : c'est la seule place sûre. Jugement et annulation (Jury Overruling) suit aussitôt : à vos places d'horloge.", court: "Au centre, puis courez vers le tank"}
+
+  s-rayons:
+    titre: "Trois rayons qui tournent"
+    quand: "Flux lumineux"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+        - {forme: bande, x1: 50, y1: 89, x2: 50, y2: 11, largeur: 19.5}
+        - {forme: bande, x1: 83.8, y1: 30.5, x2: 16.2, y2: 69.5, largeur: 19.5}
+        - {forme: bande, x1: 16.2, y1: 30.5, x2: 83.8, y2: 69.5, largeur: 19.5}
+      surs: [{x: 18, y: 50, r: 5}]
+      objets: [{x: 50, y: 90, etiquette: orange}, {x: 85, y: 29, etiquette: bleu}, {x: 15, y: 29, etiquette: bleu}]
+      fleches: [[52, 15, 68, 19], [22, 70, 34, 82], [80, 66, 85, 50]]
+    consignes:
+      tous: {long: "Flux lumineux (Lightstream) pose trois orbes au bord de l'arène : au sud, au nord-est et au nord-ouest. Chacun tire un rayon qui tourne. Flèches orange : dans le sens des aiguilles d'une montre. Bleues : dans l'autre sens. Cherchez l'orbe qui ne tourne pas comme les deux autres, et regardez-le depuis le centre. S'il est bleu, allez à gauche ; s'il est orange, à droite. Tous ensemble, près du bord, mais sans toucher le mur. Le boss enchaîne avec Partage et annulation (Divisive Overruling) : face à lui, une équipe à gauche de la ligne, l'autre à droite, sans entrer trop tôt dans un rayon. Eunomia (Eunomia), puis Maintien et annulation (Upheld Overruling) suivent. Schéma : exemple, l'orbe du sud est orange, les deux autres bleus.", court: "Orbe isolé bleu : gauche. Sinon : droite"}
+
+  s-liens:
+    titre: "Lien d'une couleur : loin. Deux : près"
+    quand: "Médiation Lumière-Ténèbres"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Médiation Lumière-Ténèbres (Dark and Light) relie chaque tank et chaque soigneur à un DPS. Un lien d'une seule couleur, tout violet ou tout doré, doit rester très long : un de chaque côté de l'arène. Un lien de deux couleurs doit rester très court : l'un sur l'autre. Si la distance est mauvaise, vous perdez beaucoup de vie et recevez une marque qui peut vous tuer à la fin : corrigez vite. Gardez la bonne distance pendant toutes les attaques qui suivent, jusqu'au bout de Médiation. Décidez avant le combat des places de départ et du sens dans lequel tout le monde tourne.", court: "Une couleur : loin. Deux : collés"}
+
+  s-orbes:
+    titre: "L'orbe de l'autre couleur"
+    quand: "Déploiement arcanique, avec les liens"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Déploiement arcanique (Arcane Revelation) pose cette fois quatre orbes, deux violets et deux dorés, ceux de même couleur face à face. Les deux orbes de la couleur du boss explosent en très grand cercle : mettez-vous près d'un orbe de l'autre couleur. Si le vôtre est mauvais, tournez tous dans le même sens, pour que les liens gardent leur longueur.", court: "Orbe de l'autre couleur que le boss"}
+
+  s-liens-suite:
+    titre: "Lignes et partage, toujours reliés"
+    quand: "Juste après les orbes"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Jugement et annulation (Jury Overruling), puis Partage et annulation (Divisive Overruling) : les mêmes règles que d'habitude, sans casser les liens. Doré : par équipes de quatre. Violet : par deux, et vous ne serez pas toujours avec votre paire habituelle. Ceux d'un lien court restent ensemble ; ceux d'un lien long se mettent avec quelqu'un de l'autre lien long, toujours un DPS avec un tank ou un soigneur. Ne bougez plus avant la fin de Médiation, qui tue ceux qui portent la marque. Styx (Styx) suit, avec sept coups, puis Diké (Dike).", court: "Gardez la distance jusqu'à Médiation"}
+
+  s-courant:
+    titre: "Suivez les cercles qui tournent"
+    quand: "Flux sombre"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+        - {forme: cercle, x: 50, y: 50, r: 15.6}
+        - {forme: cercle, x: 50, y: 24.6, r: 15.6}
+        - {forme: cercle, x: 50, y: 75.4, r: 15.6}
+      surs: [{x: 80, y: 50, r: 7}, {x: 20, y: 50, r: 7}]
+      fleches: [[62, 22, 75, 33], [38, 78, 25, 67]]
+    consignes:
+      tous: {long: "Flux sombre (Dark Current) pose trois grands cercles en ligne, un au centre et un de chaque côté, du nord au sud ou d'ouest en est. Deux arcs roses montrent dans quel sens ils vont tourner. Une équipe de chaque côté, dans les espaces libres : suivez les cercles, au même rythme. En même temps, Lumière aveuglante (Blinding Light) marque tout le monde : gardez vos distances, les uns près des cercles, les autres plus en arrière. Viennent ensuite les lignes sur chacun, le saut et la ligne du boss, puis Eunomia (Eunomia). Schéma : exemple, du nord au sud, dans le sens des aiguilles d'une montre.", court: "Suivez les cercles, bien écartés"}
+
+  s-loi:
+    titre: "Orbes et panneaux à la fois"
+    quand: "Fantasmagorie des lois"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tank: {long: "Fantasmagorie des lois (Letter of the Law) enchaîne tout ce que vous connaissez. Double déploiement arcanique (Twofold Revelation) fait apparaître les orbes et les panneaux ensemble : tout ce qui est de la couleur du boss explose. Deux doubles lancent aussi leur lien. Lien violet sur vous : allez à l'orbe sûr opposé à celui du groupe, un peu décalé pour éviter les lignes des panneaux. Dès l'explosion passée, courez au centre, seul, avec une réduction de dégâts. Pas de lien : restez avec le groupe pour partager, puis courez au centre, plutôt du côté opposé à votre point de départ.", court: "Lien : à l'opposé, puis au centre"}
+      soin: {long: "Fantasmagorie des lois (Letter of the Law) enchaîne tout ce que vous connaissez. Double déploiement arcanique (Twofold Revelation) fait apparaître les orbes et les panneaux ensemble : tout ce qui est de la couleur du boss explose. Tout le groupe va au même orbe sûr, un peu décalé pour éviter les lignes des panneaux, et le tank au lien violet va à l'orbe d'en face. Restez groupés loin du centre pour partager le coup du lien doré, puis courez tous au centre, là où le tank a été frappé, plutôt du côté opposé à votre point de départ : un grand cercle explose là où vous étiez.", court: "Orbe sûr, partage, puis au centre"}
+      dps: {long: "Fantasmagorie des lois (Letter of the Law) enchaîne tout ce que vous connaissez. Double déploiement arcanique (Twofold Revelation) fait apparaître les orbes et les panneaux ensemble : tout ce qui est de la couleur du boss explose. Tout le groupe va au même orbe sûr, un peu décalé pour éviter les lignes des panneaux, et le tank au lien violet va à l'orbe d'en face. Restez groupés loin du centre pour partager le coup du lien doré, puis courez tous au centre, là où le tank a été frappé, plutôt du côté opposé à votre point de départ : un grand cercle explose là où vous étiez.", court: "Orbe sûr, partage, puis au centre"}
+
+  s-tours:
+    titre: "Deux joueurs par tour"
+    quand: "Onde pénale"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    schema:
+      boss: {x: 50, y: 50}
+      dangers:
+        - {forme: anneau, x: 50, y: 50, r_int: 39.1, r_ext: 49}
+      objets: [{x: 65.9, y: 34.1, etiquette: tour}, {x: 65.9, y: 65.9, etiquette: tour}, {x: 34.1, y: 65.9, etiquette: tour}, {x: 34.1, y: 34.1, etiquette: tour}]
+    consignes:
+      tous: {long: "Onde pénale (Heart of Judgment) a posé quatre tours dans les quatre coins. Juste après le passage au centre, chaque paire entre dans la sienne, décidée avant le combat. Une tour vide blesse gravement tout le groupe ; deux tours vides, et c'est perdu.", court: "Votre tour, par paire"}
+
+  s-loi-fin:
+    titre: "Encore une croix, puis le recul"
+    quand: "Juste après les tours"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Deux doubles lancent de nouveau leurs lignes en croix. Par équipes, à l'ouest et à l'est, puis dans la ligne du double violet, près du bord. Rejet et annulation (Dismissal Overruling) suit sans attendre : approchez-vous du centre pour le recul, ou annulez-le avec Portée de bras (Arm's Length) ou Stoïcisme (Surecast). Lisez la couleur : doré, éloignez-vous encore, par quatre ; violet, au pied du boss et par deux. Styx (Styx) termine, avec huit coups.", court: "Ligne violette ; recul ; la couleur"}
+
+  s-fin:
+    titre: "Plus rien de nouveau"
+    quand: "Jusqu'à la limite de temps"
+    fiab: V
+    source: "sources/game/instances-pandaemonium-paradis-3.md#paradis3-sadique"
+    consignes:
+      tous: {long: "Le boss répète des attaques déjà vues : les trois rayons et sa ligne, Diké (Dike) sur les tanks, une ligne sur chacun, puis Eunomia (Eunomia). Il prépare alors Médiation ultime (Ultimate Verdict) : si l'incantation se termine, tout le groupe tombe. Il faut donc gagner avant, en un peu plus de onze minutes d'après un guide. L'Écho, un bonus de 20 % aux PV, aux dégâts et aux soins depuis le patch 7.0, aide à tenir cette limite.", court: "Boss vaincu avant la fin du sort"}
